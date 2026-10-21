@@ -1537,6 +1537,7 @@ Handle both JavaScript initialization failures and PHP failures. The host exampl
 - **The process prints nothing:** add the `output` listener and forward the captured text as above. Waiting for `php.run()` alone does not print PHP output.
 - **The extension or a side module fails to load:** use PHP `8.4`, `php-wasm@0.1.0`, and the complete generated package. Do not mix assets from lazy and startup archives.
 - **The autoloader is missing:** pass the imported descriptor in `sharedLibs` before awaiting `php.binary`. Node's `vendor/` directory is not PHP's virtual `/vendor/` directory.
+- **A child PHP process stops with empty output:** the recorded exit status and termination signal, and the retained failing probe directory, are described in [PHP-Wasm failure diagnostics](evidence/php-wasm-failure-diagnostics-20261012.md). The [PHP-Wasm refinement CI audit](evidence/php-wasm-refinement-ci-audit-20261021.md) lists which hosted workflow requires each refinement combination.
 
 
 ## Values and cleanup

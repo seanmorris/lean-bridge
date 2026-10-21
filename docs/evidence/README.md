@@ -114,6 +114,8 @@ The [production-hardening review from 14 August 2026](production-hardening-revie
 - [Nested checked records in PHP-Wasm, 16 October 2026](nested-checked-record-php-wasm-20261016/index.json)
 - [Nested checked records in Rust, 16 October 2026](nested-checked-record-rust-20261016/index.json)
 - [Recursive checked records in Perl, 16 October 2026](recursive-checked-record-perl-20261016.md)
+- [PHP-Wasm failure diagnostics and universal fixture selection, 12 October 2026](php-wasm-failure-diagnostics-20261012.md)
+- [PHP-Wasm refinement CI audit, 21 October 2026](php-wasm-refinement-ci-audit-20261021.md)
 
 ## Performance
 
