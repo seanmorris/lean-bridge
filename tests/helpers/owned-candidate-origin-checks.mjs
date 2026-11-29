@@ -1,7 +1,7 @@
 /** @file Exercise trust boundaries without downloading a package or making a network request. */
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assertNpmCandidateArtifact, assertNpmCandidateRun } from "../../scripts/lib/npm-candidate-origin.mjs";
+import { assertOwnedCandidateArtifact, assertOwnedCandidateRun } from "../../scripts/lib/owned-candidate-origin.mjs";
 import { ownedCheckedRecordHostedLanes } from "./owned-checked-record-hosted-contracts.mjs";
 
 const sha = "c".repeat(40), repo = {full_name: "seanmorris/lean-bridge"};
@@ -22,19 +22,33 @@ const artifact = {
 };
 
 test("accept the selected successful scoped producer and its upload", () => {
-	assertNpmCandidateRun(run, "42", sha);
-	assertNpmCandidateArtifact(run, job, artifact);
+	assertOwnedCandidateRun("javascript", run, "42", sha);
+	assertOwnedCandidateArtifact("javascript", run, job, artifact);
 });
 test("reject another candidate, a fork, an unrelated workflow or an unfinished or failed run", () => {
 	for(const changes of [
 		{head_sha: "d".repeat(40)}, {head_repository: {full_name: "fork/repo"}}
 		, {path: lane.workflow}, {status: "in_progress"}, {conclusion: "failure"}
-	]) assert.throws(() => assertNpmCandidateRun({...run,...changes}, "42", sha));
+	]) assert.throws(() => assertOwnedCandidateRun("javascript", {...run,...changes}, "42", sha));
 });
 test("reject stale rerun evidence and artifacts that are unavailable or too large", () => {
 	for(const changes of [
 		{created_at: "2025-12-31T23:59:59Z"}, {expired: true}
 		, {size_in_bytes: 129 * 1024 ** 2}, {workflow_run: {id: 41, head_sha: sha}}
-	]) assert.throws(() => assertNpmCandidateArtifact(run, job, {...artifact,...changes}));
-	assert.throws(() => assertNpmCandidateArtifact(run, {...job,run_attempt: 1}, artifact));
+	]) assert.throws(() => assertOwnedCandidateArtifact("javascript", run, job, {...artifact,...changes}));
+	assert.throws(() => assertOwnedCandidateArtifact("javascript", run, {...job,run_attempt: 1}, artifact));
+});
+
+test("PHP-Wasm cannot use npm jobs, artifacts or a native PHP workflow", () => {
+	const php = ownedCheckedRecordHostedLanes["php-wasm"];
+	const producer = {...run,path: php.workflow,event: "workflow_dispatch"}, build = {...job,name: php.job};
+	const upload = {...artifact,name: php.prefix + "-" + sha};
+	assertOwnedCandidateRun("php-wasm", producer, "42", sha);
+	assertOwnedCandidateArtifact("php-wasm", producer, build, upload);
+	assert.throws(() => assertOwnedCandidateRun("php-wasm", run, "42", sha));
+	assert.throws(() => assertOwnedCandidateRun("javascript", producer, "42", sha));
+	assert.throws(() => assertOwnedCandidateRun("php-native", producer, "42", sha));
+	assert.throws(() => assertOwnedCandidateRun("php-wasm", {...producer,event: "schedule"}, "42", sha));
+	assert.throws(() => assertOwnedCandidateArtifact("php-wasm", producer, job, upload));
+	assert.throws(() => assertOwnedCandidateArtifact("php-wasm", producer, build, artifact));
 });

@@ -318,6 +318,28 @@ npm/browser and PHP-Wasm keep their independent producer identities. Progress go
 to stderr, and the verification receipt appears on stdout only after every lane
 passes. This command runs no compilers and changes no support claims or archives.
 
+### Qualify the PHP-Wasm candidate archives
+
+Run the **Installed owned checked records in PHP-Wasm** workflow on the same
+commit as the other release shards. When it succeeds, run this from a checkout
+with the producer commit in its Git history, npm dependencies installed, and
+`gh` authenticated for Actions artifact reads:
+
+```sh
+npm run check:candidate:php-wasm -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_OUTPUT_DIR"
+```
+
+The hosted job builds each of the four ordinary/reviewed, full/result-only
+package sets twice and runs the installed PHP callers in Node and Chromium.
+The local command checks the run, attempt, job and ZIP digest. It verifies the
+retained npm and Composer archives against the rebuilt packages and checks the
+recorded executions against the producer's original sources. It does not run
+another compiler or browser. Use a trusted producer commit for this replay.
+
+Keep `acceptance.json`, the original ZIP, and the three GitHub metadata files
+together. The receipt qualifies the owned checked-record cases on PHP-Wasm;
+native PHP requires its own job and archives.
+
 ### Check PHP-Wasm owned-context isolation
 
 `npm run test:owned-checked-record-php-wasm` includes a separately built
