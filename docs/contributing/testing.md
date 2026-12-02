@@ -340,6 +340,26 @@ Keep `acceptance.json`, the original ZIP, and the three GitHub metadata files
 together. The receipt qualifies the owned checked-record cases on PHP-Wasm;
 native PHP requires its own job and archives.
 
+### Check one WIT/WASI candidate
+
+Dispatch `owned-checked-record-managed.yml` on the candidate ref with
+`wit_only=true`. Confirm that the run built the intended commit and contains
+only **Owned checked records in wit packages**. After it succeeds, use the
+full SHA, run ID and a new output directory:
+
+```sh
+npm run check:candidate:wit -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_OUTPUT_DIR"
+```
+
+The hosted job installs and runs a Wasmtime C consumer for each of four
+package sets: ordinary and reviewed authors, each with a full and a result-only
+API. It removes the handoff, relocates the installation and runs the consumer
+again. The verifier authenticates the original ZIP, checks each package against
+its receipt and reassembled archive digest, and compares the recorded results
+before and after relocation. This checks package reassembly from the same
+compiler outputs; it is not a second Lean compilation. Keep the original ZIP,
+its three metadata files and `acceptance.json` together.
+
 ### Check PHP-Wasm owned-context isolation
 
 `npm run test:owned-checked-record-php-wasm` includes a separately built

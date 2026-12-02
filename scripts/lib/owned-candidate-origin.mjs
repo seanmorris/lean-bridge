@@ -4,6 +4,23 @@ import { ownedCheckedRecordHostedLanes } from "../../tests/helpers/owned-checked
 import { ownedCheckedRecordNpmWorkflow } from "../../tests/helpers/owned-checked-record-npm-producer.mjs";
 
 const repository = "seanmorris/lean-bridge";
+const archiveMiB = new Map([["javascript", 128], ["php-wasm", 128], ["wit", 256]]);
+
+/**
+ * Select the single lane job; a managed sweep is not a WIT-only dispatch.
+ *
+ * @param profile - Expected candidate lane.
+ * @param list - Jobs on this specific attempt.
+ */
+export function selectOwnedCandidateJob(profile, list)
+{
+	assert.ok(archiveMiB.has(profile), "Unknown candidate lane");
+	assert.equal(list.total_count, list.jobs.length, "Incomplete job list");
+	if(profile === "wit") assert.equal(list.total_count, 1, "Expected a WIT-only dispatch");
+	const jobs = list.jobs.filter(job => job.name === ownedCheckedRecordHostedLanes[profile].job);
+	assert.equal(jobs.length, 1, "Expected exactly one matching job");
+	return jobs[0].id;
+}
 
 /**
  * Refuse other commits, workflows, repositories and non-successful runs.
@@ -17,10 +34,10 @@ export function assertOwnedCandidateRun(profile, run, id, commit)
 {
 	assert.equal(String(run.id), id);
 	assert.equal(run.head_sha, commit, "This run did not build the requested candidate");
-	assert.ok(profile === "javascript" || profile === "php-wasm", "Unknown candidate lane");
+	assert.ok(archiveMiB.has(profile), "Unknown candidate lane");
 	assert.equal(run.path, profile === "javascript" ? ownedCheckedRecordNpmWorkflow : ownedCheckedRecordHostedLanes[profile].workflow);
-	if(profile === "php-wasm")
-		assert.equal(run.event, "workflow_dispatch", "Select the explicitly dispatched PHP-Wasm candidate, not a scheduled sweep");
+	if(profile !== "javascript")
+		assert.equal(run.event, "workflow_dispatch", "Expected an explicitly dispatched candidate");
 	assert.equal(run.repository.full_name, repository);
 	assert.equal(run.head_repository.full_name, repository);
 	assert.equal(run.status, "completed", "Wait for the original run to finish");
@@ -37,7 +54,7 @@ export function assertOwnedCandidateRun(profile, run, id, commit)
  */
 export function assertOwnedCandidateArtifact(profile, run, job, artifact)
 {
-	assert.ok(profile === "javascript" || profile === "php-wasm", "Unknown candidate lane");
+	assert.ok(archiveMiB.has(profile), "Unknown candidate lane");
 	const lane = ownedCheckedRecordHostedLanes[profile];
 	assert.equal(job.name, lane.job);
 	assert.equal(job.run_id, run.id);
@@ -52,5 +69,5 @@ export function assertOwnedCandidateArtifact(profile, run, job, artifact)
 	assert.ok(Date.parse(job.started_at) <= created && created <= Date.parse(job.completed_at)
 		, "Artifact is not from this job attempt");
 	assert.ok(Number.isSafeInteger(artifact.size_in_bytes) && artifact.size_in_bytes > 0);
-	assert.ok(artifact.size_in_bytes <= 128 * 1024 ** 2, "Inspect unexpected candidate shard size before downloading");
+	assert.ok(artifact.size_in_bytes <= archiveMiB.get(profile) * 1024 ** 2, "Inspect unexpected candidate shard size before downloading");
 }

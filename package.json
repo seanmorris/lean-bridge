@@ -1482,6 +1482,7 @@
     "test:typescript-ticket-positions": "node --test --test-concurrency=1 tests/helpers/typescript-ticket-positions-installed.mjs",
     "check:candidate:npm": "node scripts/check-npm-candidate.mjs",
     "check:candidate:php-wasm": "node scripts/check-php-wasm-candidate.mjs",
+    "check:candidate:wit": "node scripts/check-wit-candidate.mjs",
     "test:candidate:npm": "node --test tests/helpers/owned-candidate-origin-checks.mjs",
     "test:typescript-receiver-lifetime": "node --test --test-concurrency=1 tests/helpers/typescript-receiver-lifetime-installed.mjs",
     "test:resource-ticket-positions": "node --test --test-concurrency=1 tests/helpers/resource-ticket-positions-audit.mjs",

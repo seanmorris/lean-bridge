@@ -11,7 +11,8 @@ import {checkNpmCandidateConsumer} from "../../tests/helpers/npm-candidate-consu
 import {ownedCheckedRecordHostedLanes} from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 import {assertOwnedCheckedRecordHostedSteps, ownedCheckedRecordHostedWorkflowContract} from "../../tests/helpers/owned-checked-record-hosted-evidence.mjs";
 import {replayOwnedCheckedRecordHostedOutput} from "../../tests/helpers/owned-checked-record-hosted-output.mjs";
-import {assertOwnedCandidateArtifact, assertOwnedCandidateRun} from "./owned-candidate-origin.mjs";
+import {assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob} from "./owned-candidate-origin.mjs";
+import { downloadOwnedCandidateZip, verifyWitCandidateRoutes } from "./owned-candidate-replay.mjs";
 
 /**
  * Check one pinned release shard, retaining original bytes; write acceptance only after complete replay.
@@ -21,7 +22,6 @@ import {assertOwnedCandidateArtifact, assertOwnedCandidateRun} from "./owned-can
  */
 export async function checkOwnedCandidate(profile, args)
 {
-	assert.ok(profile === "javascript" || profile === "php-wasm", "Unknown candidate lane");
 	const [commit,id,output,...extra] = args;
 	assert.ok(/^[a-f0-9]{40}$/u.test(commit ?? "") && /^[1-9]\d*$/u.test(id ?? "")
 		&& output && extra.length === 0, "Expected: <full candidate SHA> <Actions run ID> <new output directory>");
@@ -36,10 +36,9 @@ export async function checkOwnedCandidate(profile, args)
 		, api("runs/"+id+"/artifacts?per_page=100")
 	]);
 	const jobList = JSON.parse(jobs), artifactList = JSON.parse(artifacts);
-	assert.equal(jobList.total_count,jobList.jobs.length);
 	assert.equal(artifactList.total_count,artifactList.artifacts.length);
 	const only = matches => { assert.equal(matches.length,1,"Expected exactly one matching GitHub record"); return matches[0]; };
-	const jobId = only(jobList.jobs.filter(j=>j.name===lane.job)).id;
+	const jobId = selectOwnedCandidateJob(profile,jobList);
 	const artifactId = only(artifactList.artifacts.filter(a=>a.name===lane.prefix+"-"+commit)).id;
 	const [jobBytes,artifactBytes] = await Promise.all([api("jobs/"+jobId),api("artifacts/"+artifactId)]);
 	const job = JSON.parse(jobBytes), artifact = JSON.parse(artifactBytes);
@@ -54,7 +53,7 @@ export async function checkOwnedCandidate(profile, args)
 		await writeFile(selected[name+"-json"],bytes,{flag: "wx"});
 	}
 	selected["artifact-zip"] = join(root,"artifact.zip");
-	await writeFile(selected["artifact-zip"],await api("artifacts/"+artifact.id+"/zip",artifact.size_in_bytes+1),{flag: "wx"});
+	await downloadOwnedCandidateZip(artifact,selected["artifact-zip"]);
 	const hosted = await inspectCallbackSubtypeHostedArtifact(selected,ownedCheckedRecordHostedWorkflowContract(lane,run));
 	assert.equal(hosted.revision,commit); assertOwnedCheckedRecordHostedSteps(lane,jobBytes);
 	const extracted = await extractCallbackSubtypeHostedArtifact(selected["artifact-zip"]);
@@ -67,6 +66,7 @@ export async function checkOwnedCandidate(profile, args)
 			assert.equal(report.schemaVersion,2,"Require the two independent author builds");
 		}
 		const producer = await replayOwnedCheckedRecordHostedOutput(profile,extracted.root,commit);
+		if(profile === "wit") await verifyWitCandidateRoutes(packageRoot,lane.report,producer.routes);
 		const scope = profile === "javascript" ? "npm" : profile;
 		const receipt = {
 			schemaVersion: 1, scope: scope + "-owned-checked-records"

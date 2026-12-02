@@ -1,7 +1,9 @@
 /** @file Exercise trust boundaries without downloading a package or making a network request. */
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assertOwnedCandidateArtifact, assertOwnedCandidateRun } from "../../scripts/lib/owned-candidate-origin.mjs";
+import { assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob } from "../../scripts/lib/owned-candidate-origin.mjs";
+import { assertWitCandidateRoute, copyCandidateZip } from "../../scripts/lib/owned-candidate-replay.mjs";
+import { Readable, Writable } from "node:stream";
 import { ownedCheckedRecordHostedLanes } from "./owned-checked-record-hosted-contracts.mjs";
 
 const sha = "c".repeat(40), repo = {full_name: "seanmorris/lean-bridge"};
@@ -51,4 +53,39 @@ test("PHP-Wasm cannot use npm jobs, artifacts or a native PHP workflow", () => {
 	assert.throws(() => assertOwnedCandidateRun("php-wasm", {...producer,event: "schedule"}, "42", sha));
 	assert.throws(() => assertOwnedCandidateArtifact("php-wasm", producer, job, upload));
 	assert.throws(() => assertOwnedCandidateArtifact("php-wasm", producer, build, artifact));
+});
+
+test("WIT requires a WIT-only dispatch, original upload and bounded WIT-sized ZIP", () => {
+	const wit = ownedCheckedRecordHostedLanes.wit, producer = {...run,path: wit.workflow,event: "workflow_dispatch"};
+	const build = {...job,id: 71,name: wit.job}, upload = {...artifact,name: wit.prefix+"-"+sha,size_in_bytes: 246798249};
+	assertOwnedCandidateRun("wit", producer, "42", sha);
+	assert.equal(selectOwnedCandidateJob("wit", {jobs: [build],total_count: 1}), 71);
+	assertOwnedCandidateArtifact("wit", producer, build, upload);
+	for(const jobs of [[job], [job, build], [build, build], []])
+		assert.throws(() => selectOwnedCandidateJob("wit", {jobs,total_count: jobs.length}));
+	assert.throws(() => selectOwnedCandidateJob("wit", {jobs: [build],total_count: 2}));
+	assert.throws(() => assertOwnedCandidateRun("wit", {...producer,event: "schedule"}, "42", sha));
+	assert.throws(() => assertOwnedCandidateArtifact("wit", producer, build, artifact));
+	assert.throws(() => assertOwnedCandidateArtifact("wit", producer, {...build,run_attempt: 1}, upload));
+	assert.throws(() => assertOwnedCandidateArtifact("wit", producer, build, {...upload,size_in_bytes: 256*1024**2+1}));
+});
+
+test("WIT checks relocated stdout, result-only coverage and the reassembled package digest", () => {
+	const route = "ordinary-result-only", digest = "b".repeat(64);
+	const receipt = {packages: [{artifacts: [{path: "archives/test.tar.gz",sha256: digest}]}]};
+	const repeated = {"wit-wasi": {checks: 14,stdout: "owned-checked-record-result-only-wit-wasi:14\n"}};
+	const entry = {route,repeated,reassembled: {packages: [{archive: "test.tar.gz",sha256: digest}]}};
+	const row = {route,checks: {"wit-wasi": 14}};
+	assertWitCandidateRoute(entry,row,receipt);
+	assert.throws(() => assertWitCandidateRoute({...entry,repeated: {}},row,receipt));
+	assert.throws(() => assertWitCandidateRoute(entry,{...row,checks: {"wit-wasi": 4}},receipt));
+	assert.throws(() => assertWitCandidateRoute({...entry,reassembled: {packages: []}},row,receipt));
+});
+
+test("candidate ZIP download rejects truncated and oversized streams", async () => {
+	const copy = n => copyCandidateZip(Readable.from([Buffer.from("abc")]),
+		new Writable({write: (chunk, encoding, done) => done()}), n);
+	await copy(3);
+	await assert.rejects(copy(4), /Incomplete candidate ZIP/u);
+	await assert.rejects(copy(2), /exceeds advertised size/u);
 });
