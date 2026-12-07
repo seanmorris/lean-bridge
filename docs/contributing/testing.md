@@ -340,6 +340,13 @@ Keep `acceptance.json`, the original ZIP, and the three GitHub metadata files
 together. The receipt qualifies the owned checked-record cases on PHP-Wasm;
 native PHP requires its own job and archives.
 
+### Identify which candidate archive tests still need evidence
+
+Use the [#1224 gap ledger](../evidence/candidate-95fcc027/README.md) before
+dispatching a producer. It joins the pinned type inventory to verified
+receipts and distinguishes missing candidate evidence from failed tests.
+One ZIP can contain evidence for more than the family in its workflow name.
+
 ### Check the Python, Ruby and Rust candidate archives
 
 Dispatch `owned-checked-record-languages.yml` on the candidate ref. It runs one

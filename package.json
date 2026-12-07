@@ -1493,6 +1493,8 @@
     "check:candidate:jvm": "node scripts/check-managed-candidate.mjs jvm",
     "check:candidate:php-native": "node scripts/check-managed-candidate.mjs php",
     "test:candidate:managed": "node --test tests/helpers/managed-candidate-checks.mjs",
+    "candidate:gaps": "node scripts/candidate-release-gaps.mjs",
+    "test:candidate:gaps": "node --test tests/helpers/candidate-release-gaps-checks.mjs",
     "compare:candidate:dotnet": "node scripts/compare-owned-candidate-builds.mjs dotnet",
     "compare:candidate:jvm": "node scripts/compare-owned-candidate-builds.mjs jvm",
     "compare:candidate:php-native": "node scripts/compare-owned-candidate-builds.mjs php",

@@ -1,0 +1,88 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "aaabbdb3c18a0e02a708a51c8c22781d70a4efff38acdd7c328f9274bef8cc8e",
+      "artifactId": 16043479093,
+      "attempt": 1,
+      "jobId": 146502457613,
+      "runId": 47781847975,
+      "runner": "GitHub Actions 1000085328",
+      "zipSha256": "7d69a761b280e6127a950c36401f3648e5162128ca3b4a37f176239980080237"
+    },
+    {
+      "acceptanceSha256": "4e971822976b0dd5c43df0986565ce3d9b652d98c81a8a9ced45ca1d4b1afe9b",
+      "artifactId": 16044942757,
+      "attempt": 1,
+      "jobId": 146514955176,
+      "runId": 47785588226,
+      "runner": "GitHub Actions 1000085352",
+      "zipSha256": "c227c539389f340690800c41b2fb8afcbdd52ef3c01860d545fdcabebed110a3"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 54017491,
+          "path": "archives/LeanBridge.OwnedCheckedRecords.1.0.0.nupkg",
+          "sha256": "73a311b360e308cd87f42dea090cfb70b1c8706634b76264d10b0b8289d021be"
+        }
+      ],
+      "checks": {
+        "dotnet": 190
+      },
+      "differences": [],
+      "receiptSha256": "9459bc358746aa1db7a18264f243e7e38d786f9830842c42612a6abe989aad8d",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53912587,
+          "path": "archives/LeanBridge.OwnedCheckedRecords.ResultOnly.1.0.0.nupkg",
+          "sha256": "481b2b20c389466b0931e3f09c8204d427d228016c73c72514479b3e3db6e856"
+        }
+      ],
+      "checks": {
+        "dotnet": 4
+      },
+      "differences": [],
+      "receiptSha256": "447e378db1164dd81cfc50ec8d33adf000abcc8989d063b370b872defce09314",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 54021262,
+          "path": "archives/LeanBridge.OwnedCheckedRecords.1.0.0.nupkg",
+          "sha256": "b19e91915ab5404d65beef59cbe07816da597b10f899487051354b81f75ba7a2"
+        }
+      ],
+      "checks": {
+        "dotnet": 190
+      },
+      "differences": [],
+      "receiptSha256": "0df96e8cd68d4c00c73a5fd6e0e36ae43bb2954d1ba2ae7d5169ea37609e2e03",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53915788,
+          "path": "archives/LeanBridge.OwnedCheckedRecords.ResultOnly.1.0.0.nupkg",
+          "sha256": "8c8df5e1fda9222632ee7f8e14fce4ee4318eb093c205eebe29cf1cbea894512"
+        }
+      ],
+      "checks": {
+        "dotnet": 4
+      },
+      "differences": [],
+      "receiptSha256": "5db54b07effceb48e71ec08f4d9da2eec2cdef400fd6c9e4f9925c060cf6dfda",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "dotnet-owned-checked-records-clean-builds",
+  "status": "identical"
+}

@@ -1,0 +1,112 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "64a7843e29f2f91e069de33a3f3b109f935293ab365b8720aa7e0dd2a7160ba4",
+      "artifactId": 16044057549,
+      "attempt": 1,
+      "jobId": 146502458320,
+      "runId": 47781847975,
+      "runner": "GitHub Actions 1000085331",
+      "zipSha256": "0d4abdf44cd22b594a893b19ec9e6480214533f5380e575483a0ad91c0905363"
+    },
+    {
+      "acceptanceSha256": "335ddefaee9ca09d0cf578a92a14a276b13a5cb28ee534e6c170f45edfee487c",
+      "artifactId": 16045218575,
+      "attempt": 1,
+      "jobId": 146514956186,
+      "runId": 47785588226,
+      "runner": "GitHub Actions 1000085355",
+      "zipSha256": "aeba3a89102fdd913a58c91edf2097df6b89299f08710326ce56a2e2b6f18f74"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 54197514,
+          "path": "archives/owned-checked-records-1.0.0.jar",
+          "sha256": "9958f04e082677db94ddbec131e097fff9ecf60fbc3e266df9eba7f13922e95d"
+        },
+        {
+          "bytes": 597,
+          "path": "archives/owned-checked-records-1.0.0.pom",
+          "sha256": "5d51fa437372d63161a44500d61f6d177e164f0008a21d00d818082914b2cc2f"
+        }
+      ],
+      "checks": {
+        "java": 181,
+        "kotlin": 177
+      },
+      "differences": [],
+      "receiptSha256": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 54026069,
+          "path": "archives/owned-checked-records-result-only-1.0.0.jar",
+          "sha256": "ce698208954af4129d786a58de9c578cdb947c4557bb4e6fe41b9b2dfd7b0652"
+        },
+        {
+          "bytes": 623,
+          "path": "archives/owned-checked-records-result-only-1.0.0.pom",
+          "sha256": "e9185b5d9bdd08bd039ae81486e816ff65e0295dca018ce5eab5cff73cfa8479"
+        }
+      ],
+      "checks": {
+        "java": 4,
+        "kotlin": 4
+      },
+      "differences": [],
+      "receiptSha256": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 54201454,
+          "path": "archives/owned-checked-records-1.0.0.jar",
+          "sha256": "1bd5980590435dd62883b11bfc3e314b05d1bc4fa8cc9270f9228158d2f76aa0"
+        },
+        {
+          "bytes": 631,
+          "path": "archives/owned-checked-records-1.0.0.pom",
+          "sha256": "b2b1301c6bbb5ec2c9306aaf152484c75d1ebcaa7f8521b7dc9165aee475e2b2"
+        }
+      ],
+      "checks": {
+        "java": 181,
+        "kotlin": 177
+      },
+      "differences": [],
+      "receiptSha256": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 54029325,
+          "path": "archives/owned-checked-records-result-only-1.0.0.jar",
+          "sha256": "c24ac113e42294c81dcb4a2025e5b20aaf4e55859c3b6cd57e1638355bba7c24"
+        },
+        {
+          "bytes": 643,
+          "path": "archives/owned-checked-records-result-only-1.0.0.pom",
+          "sha256": "7df89732e291ee89f3b99c305838666e1ae5a854c4bdd4751e6f67761aa8fe54"
+        }
+      ],
+      "checks": {
+        "java": 4,
+        "kotlin": 4
+      },
+      "differences": [],
+      "receiptSha256": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "jvm-owned-checked-records-clean-builds",
+  "status": "identical"
+}

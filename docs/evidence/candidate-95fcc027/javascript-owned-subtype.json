@@ -1,0 +1,77 @@
+{
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:b19b599a15c86778752d644cb6038f1401286212b6705ea49c833826f53bd2d3",
+      "bytes": 11307902,
+      "createdAt": "2026-11-29T01:28:01Z",
+      "expiresAt": "2026-12-29T01:28:00Z",
+      "id": 15289822233,
+      "name": "owned-javascript-wasm-95fcc027f5b7941499d9330eaa47421b88a88175",
+      "sha256": "b19b599a15c86778752d644cb6038f1401286212b6705ea49c833826f53bd2d3"
+    },
+    "conclusions": {
+      "job": "success",
+      "run": "success"
+    },
+    "createdAt": "2026-11-29T00:18:31Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-11-29T01:28:02Z",
+      "id": 141167933143,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Owned JavaScript and production Wasm runtime",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000082158",
+      "startedAt": "2026-11-29T00:18:35Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 46205751945,
+    "updatedAt": "2026-11-29T01:28:03Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/46205751945",
+    "workflow": ".github/workflows/owned-checked-record-npm-browser.yml"
+  },
+  "replay": {
+    "acceptanceLogSha256": "8e7f9425e54aa215d037dbbcd51436d4dd0ae7f990863e5b6ace00559acead37",
+    "accepted": {
+      "profile": "installed-owned-subtype-javascript",
+      "reportSha256": "ba636c7b9dc9f0c866f8429141e640c9c99f826e064588c069389db445916abd",
+      "routes": [
+        {
+          "archiveBytes": 1782837,
+          "archives": 2,
+          "browserExecutions": 12,
+          "receiptSha256": "b0d603fd9cf703b2aa7b4a0c9f81a904447802a9e7189aa999c5c4849c6aee04",
+          "route": "ordinary"
+        },
+        {
+          "archiveBytes": 1784553,
+          "archives": 2,
+          "browserExecutions": 12,
+          "receiptSha256": "f8d9e898ca45f1f645439b64f0ea30e4f5b9214fd30bb59717d6e69ae4107b57",
+          "route": "reviewed"
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "kind": "owned-subtype-hosted-replay",
+    "lane": "javascript",
+    "producerCommit": "95fcc027f5b7941499d9330eaa47421b88a88175",
+    "profiles": [
+      "node-javascript",
+      "node-typescript",
+      "browser-javascript",
+      "browser-react",
+      "browser-worker"
+    ],
+    "reportSha256": "ba636c7b9dc9f0c866f8429141e640c9c99f826e064588c069389db445916abd",
+    "schemaVersion": 1,
+    "tests": 12
+  },
+  "schemaVersion": 1,
+  "scope": "owned-subtype-npm-browser",
+  "sourceReceiptSha256": "c80d639fbf01353c167cf23e63a771d3d741c6c7fe3eee9e5e3860e232414ee3"
+}

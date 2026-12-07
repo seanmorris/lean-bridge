@@ -1,0 +1,88 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "f35a58b6b8b93a3da2856fc928c89619619e096c6ccb4f33547198b7b47fc2f9",
+      "artifactId": 16042689182,
+      "attempt": 1,
+      "jobId": 146502458105,
+      "runId": 47781847975,
+      "runner": "GitHub Actions 1000085330",
+      "zipSha256": "e747a7a5d642230f6df61ccd3455a66bd388604db0f3137165df859c89cdf5dc"
+    },
+    {
+      "acceptanceSha256": "92877452899ded3b99ef4035866e38d6252749c1105c8b5b04801b5cd7cb8d5a",
+      "artifactId": 16045337678,
+      "attempt": 1,
+      "jobId": 146514956044,
+      "runId": 47785588226,
+      "runner": "GitHub Actions 1000085353",
+      "zipSha256": "aa8b1693e13965d4d5b6df9effbb5674cf9a18cfc8bb8a2adeaa477ccf879375"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 53995131,
+          "path": "archives/leanbridge-owned-checked-records-1.0.0-linux-x86_64.zip",
+          "sha256": "a20335705ffa9111e0df13bffaef8a86e504d50cee6eadaf68b4cd46631e1a71"
+        }
+      ],
+      "checks": {
+        "php-native": 180
+      },
+      "differences": [],
+      "receiptSha256": "1b48b625bc9525ea7671823dcf240fc1a744e8d358d464c778a2d01180b2d5fa",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53898214,
+          "path": "archives/leanbridge-owned-checked-records-result-only-1.0.0-linux-x86_64.zip",
+          "sha256": "005fd13443338f028b915af310db449380ff38e8e41e92cd0b6211477ef6bdd3"
+        }
+      ],
+      "checks": {
+        "php-native": 4
+      },
+      "differences": [],
+      "receiptSha256": "726faef920d74335fd3227b8939f1d80f2960cd2747b38e3c8686bda2df1df4f",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53998923,
+          "path": "archives/leanbridge-owned-checked-records-1.0.0-linux-x86_64.zip",
+          "sha256": "9459eab730bcb25920b22bedd7d51edcedddf7da4f16062b8b5d353d2f05dfd5"
+        }
+      ],
+      "checks": {
+        "php-native": 180
+      },
+      "differences": [],
+      "receiptSha256": "e24e9baedabdbfe91e49373c7ead9b6d974a778c7d62c5eea5b64bbf48b54ae0",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53901371,
+          "path": "archives/leanbridge-owned-checked-records-result-only-1.0.0-linux-x86_64.zip",
+          "sha256": "8484f1ba69b7427a811c820eef8ce8a77887c5a7aa34ec3aefe299b5eee074c1"
+        }
+      ],
+      "checks": {
+        "php-native": 4
+      },
+      "differences": [],
+      "receiptSha256": "b8a1083fb4c7a425ab790d64b29064d407f2274685a53644edc3813be96dbf1c",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "php-owned-checked-records-clean-builds",
+  "status": "identical"
+}

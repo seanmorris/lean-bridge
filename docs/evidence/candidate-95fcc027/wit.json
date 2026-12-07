@@ -1,0 +1,80 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "28cd3e8c105b3b63d3e97699f8096d8036eb0b0045ef4044a24dc5e786714548",
+      "artifactId": 15583340757,
+      "attempt": 1,
+      "jobId": 143302837723,
+      "runId": 46835507444,
+      "runner": "GitHub Actions 1000083192",
+      "zipSha256": "39bda4d7b4ce32f1574774617f9fcaa399603680d6b0a845280217659d63d6ea"
+    },
+    {
+      "acceptanceSha256": "2f0befadd62406227cc68500215e08a558873d4c37b4621c00d95e1adca73bc4",
+      "artifactId": 16031404156,
+      "attempt": 1,
+      "jobId": 146410811923,
+      "runId": 47753281276,
+      "runner": "GitHub Actions 1000085142",
+      "zipSha256": "f2d9e378a9c2f8c435e0448c39bccc3e13f8d8b3f46cfc256d964153e56a1ca0"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 61871724,
+          "path": "archives/owned-checked-records-1.0.0-wit-wasi.tar.gz",
+          "sha256": "e18d23ab76ae15866b1ffa63cf75f1ab7603f7f2c6aafb84434225cee899392a"
+        }
+      ],
+      "checks": 928,
+      "differences": [],
+      "receiptSha256": "e549960bef3e99abe905465a2bcbfc0bd09fdc0ccec2f5e8e2fd28a18fa452a3",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 61753817,
+          "path": "archives/owned-checked-records-result-only-1.0.0-wit-wasi.tar.gz",
+          "sha256": "64769b5fb907296bd3320418dd889f0238568e112648d07fc57461463e70c017"
+        }
+      ],
+      "checks": 14,
+      "differences": [],
+      "receiptSha256": "4f5e65a14b5fb5c82458ee3b5a16ca3c00cfc0011efbac09077f603a1bd954d0",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 61873745,
+          "path": "archives/owned-checked-records-1.0.0-wit-wasi.tar.gz",
+          "sha256": "b5beaa2a52a3ae51e26c5a6fcb8b0270a6f9a05e6042c689eb8dff95de80c766"
+        }
+      ],
+      "checks": 928,
+      "differences": [],
+      "receiptSha256": "e47d3ade45ef28871b89642020132974833b21088fe98b5dd653bf0a3b70b266",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 61754861,
+          "path": "archives/owned-checked-records-result-only-1.0.0-wit-wasi.tar.gz",
+          "sha256": "2981dedb7a71b4f6011fd6163c992afc6f21afe00ecc42be8912e0491ce0e3ad"
+        }
+      ],
+      "checks": 14,
+      "differences": [],
+      "receiptSha256": "178afe95c907bb6eb41713e96b413e8c3aa3dcb6c2214c218b39e75f276d763f",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "wit-owned-checked-records-clean-builds",
+  "status": "identical"
+}

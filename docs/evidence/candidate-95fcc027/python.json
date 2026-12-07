@@ -1,0 +1,88 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "da45e7801a46a9dbecafb6336f56ce85ccd25963461adda7ea6c1ba91ca736cd",
+      "artifactId": 16037977457,
+      "attempt": 1,
+      "jobId": 146456359707,
+      "runId": 47767621585,
+      "runner": "GitHub Actions 1000085254",
+      "zipSha256": "1072ffc5ab2144f9bc06d4a99c52aef4f5e8ad546bd611369f5c132d8c481bda"
+    },
+    {
+      "acceptanceSha256": "f2a540361267ce481f6dce49f9582caa618a2b5bc6039c59779789ab4fb58be7",
+      "artifactId": 16039323937,
+      "attempt": 1,
+      "jobId": 146467615445,
+      "runId": 47771129920,
+      "runner": "GitHub Actions 1000085284",
+      "zipSha256": "12216eee9cc874c8fc9893fd7cfa9d75bc3d0c7b3b12b4e2dc1bfda698cc5fa1"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 53952768,
+          "path": "archives/lean_owned_checked_records-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "100eeed318e19204933f1098267fefd60c12d4b79444e57b1e3c1036b3f689cb"
+        }
+      ],
+      "checks": {
+        "python": 219
+      },
+      "differences": [],
+      "receiptSha256": "b107b9effa091bb71a259634ef0727d98ccc57023c3b213f8922fbee3e8b3780",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53873405,
+          "path": "archives/lean_owned_checked_records_result_only-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "635b5b7181fe05a61c9382774e954c2b14cc0f153c6b52d8fe8d4bf9041958e0"
+        }
+      ],
+      "checks": {
+        "python": 5
+      },
+      "differences": [],
+      "receiptSha256": "56d0137d014a23a9c2a00cbc3f5d4ca0c827b2da0610804a31e19b36fb183acc",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53956555,
+          "path": "archives/lean_owned_checked_records-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "b9d36b3778905eb92907ee1d2b1116bac332c07881069c2fb80256dee217a0da"
+        }
+      ],
+      "checks": {
+        "python": 219
+      },
+      "differences": [],
+      "receiptSha256": "f352b5761ea855849897cf7ef518f1806431df6f455aa0913228f435777177a1",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53876568,
+          "path": "archives/lean_owned_checked_records_result_only-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "801146ab3d2cbd581c2387ca7d071d1cfe19a2cd853bf5a63104b20e15f4222a"
+        }
+      ],
+      "checks": {
+        "python": 5
+      },
+      "differences": [],
+      "receiptSha256": "11b2284f4a72c27d415ed44612d0245a5f3414798c9d4670e2237dd7ad1ef6d1",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "python-owned-checked-records-clean-builds",
+  "status": "identical"
+}

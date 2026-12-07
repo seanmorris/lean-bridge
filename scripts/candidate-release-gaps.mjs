@@ -1,0 +1,31 @@
+/** @file Print the complete candidate release gap list (JSON lines), or an eight-family summary. */
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { candidateGapRows, checkedCandidateSlices } from "./lib/candidate-release-gaps.mjs";
+
+const [mode = "--summary",filter,...extra] = process.argv.slice(2);
+assert.ok(["--summary","--rows","--gaps"].includes(mode) && !extra.length,"Usage: candidate-release-gaps [--summary|--rows|--gaps] [profile]");
+const dir = new URL("../docs/evidence/candidate-95fcc027/",import.meta.url);
+const ledger = JSON.parse(readFileSync(new URL("ledger.json",dir)));
+const slices = checkedCandidateSlices(ledger,lane=>readFileSync(new URL(lane+".json",dir)));
+const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
+assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
+const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
+assert.ok(!filter || doc.profiles.some(p=>p.id===filter),"Unknown profile: "+filter);
+const families = {};
+for(const row of candidateGapRows(doc,slices))
+{
+	if(filter && row.profile!==filter) continue;
+	const f = families[row.family] ??= {required: 0,excluded: 0,historicalInstalledPassed: 0,withCandidateSlice: 0,withoutCandidateReceipt: 0};
+	if(row.requirement==="reviewed-exclusion") f.excluded++;
+	else
+	{
+		f.required++;
+		if(row.installedState==="passed") f.historicalInstalledPassed++;
+		if(row.candidateSlices.length) f.withCandidateSlice++; else f.withoutCandidateReceipt++;
+	}
+	if(mode==="--rows" || (mode==="--gaps" && !row.candidateSlices.length && row.requirement!=="reviewed-exclusion")) console.log(JSON.stringify(row));
+}
+if(mode==="--summary") console.log(JSON.stringify({candidate: ledger.candidate,inventoryBlob: ledger.inventoryBlob,families},null,2));
