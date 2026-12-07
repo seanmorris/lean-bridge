@@ -21,9 +21,9 @@ A cell can have several separate use cases. The 180 are **partial, scoped matche
 From the verifier checkout, with the candidate Git object available:
 
 ```sh
-npm run --silent candidate:gaps
-npm run --silent candidate:gaps -- --gaps java
-npm run --silent candidate:gaps -- --rows node-typescript
+npm run --silent candidate:gaps -- --candidate 95fcc027
+npm run --silent candidate:gaps -- --candidate 95fcc027 --gaps java
+npm run --silent candidate:gaps -- --candidate 95fcc027 --rows node-typescript
 ```
 
 The last two commands emit JSON Lines, one record per profile / shape / author route / position. `--gaps` lists required cells with no candidate slice. Use `--rows` when auditing a partially matched cell: each row lists the original installed-stage evidence IDs, the candidate slices that actually match, and their VO comments. Do not schedule one job per ID: different historical records can describe overlapping cases. Before claiming a row complete, match its public valid, rejected, and boundary cases (or its proof-erasure contract) to the exact installed caller. A result-only API, for instance, is not evidence that a constructor rejects an invalid input.
@@ -38,6 +38,6 @@ The last two commands emit JSON Lines, one record per profile / shape / author r
 
 The Node nominal primitive-base Subtype fixture exercises 19 bases in full and result-only packages, with ordinary and reviewed sources. Its npm job builds each package twice, compares release bytes, installs offline and executes after relocation. It tests a different use case from an owned Nat field. No earlier run of that producer existed on this candidate.
 
-The [first candidate run](https://github.com/seanmorris/lean-bridge/actions/runs/47791672975/job/146535178703) stopped **before compilation**. The component engine's Nix source list omits four imported modules. No archive was uploaded and no Subtype case was executed. [The isolated repair](https://github.com/seanmorris/lean-bridge/commit/226b7fe8db2bfef130b0587bcfabd9b218e1f759) passes the formerly failing engine checks. The candidate has not moved. Do not retry the unchanged SHA or treat a run on the repair branch as evidence for it.
+The [first candidate run](https://github.com/seanmorris/lean-bridge/actions/runs/47791672975/job/146535178703) stopped **before compilation**. The component engine's Nix source list omits four imported modules. No archive was uploaded and no Subtype case was executed. [The isolated repair](https://github.com/seanmorris/lean-bridge/commit/226b7fe8db2bfef130b0587bcfabd9b218e1f759) passes the formerly failing engine checks. No run on the repair commit qualifies the unchanged SHA.
 
-If a new candidate is selected, pin it explicitly, run the single npm producer, and reconcile prior receipts against the new source/build identities before carrying anything forward. Do not automatically redispatch the other lanes.
+PR #11 subsequently advanced to [candidate `226b7fe8`](../candidate-226b7fe8/README.md). This ledger and its 180 scoped matches remain pinned to `95fcc027`; see the successor ledger for the rerun and receipt reconciliation.

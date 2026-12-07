@@ -1,0 +1,157 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:42d2b00eaf7d6b8525534e3649db50f9a9c74080b714e45ddbe9b56ff956019d",
+      "bytes": 7178569,
+      "createdAt": "2026-12-07T10:31:57Z",
+      "expiresAt": "2027-01-06T10:31:55Z",
+      "id": 16049508966,
+      "name": "nominal-primitive-subtype-npm-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "42d2b00eaf7d6b8525534e3649db50f9a9c74080b714e45ddbe9b56ff956019d"
+    },
+    "createdAt": "2026-12-07T10:00:02Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-07T10:32:00Z",
+      "id": 146548644297,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Four primitive-base nominal Subtype selections in npm",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085357",
+      "startedAt": "2026-12-07T10:00:09Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47795643655,
+    "updatedAt": "2026-12-07T10:32:01Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47795643655",
+    "workflow": ".github/workflows/nominal-primitive-subtype-npm.yml"
+  },
+  "routes": [
+    {
+      "artifacts": {
+        "@lean-bridge/runtime": {
+          "bytes": 1676845,
+          "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+          "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "nominalprimitivesubtypes": {
+          "bytes": 56909,
+          "integrity": "sha512-K3vKlpLmkwf5nBwjM3pek4oEmVUlW+UO+sBw7pgVURLFgmIcyOhaGP2/rotn3HdSsYVt8piUvCwRm39wH1ZQEQ==",
+          "sha256": "600acca53debc1f40df9a6a5fabee7acba8966e4c9099b261c467e6d3ec34c54"
+        }
+      },
+      "checks": 1213,
+      "dispatchObserved": false,
+      "executions": 2,
+      "mode": "full",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "68aca9fc495e24254c1b7d2a67239755f36881ce4473cf69b1ef4449f00e1b05",
+      "rejections": 283,
+      "rounds": 256,
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "1a6969937675f023b940710b145bc95b1cceb692d2b15eba3405e9902e1f776f",
+      "wordBits": 32
+    },
+    {
+      "artifacts": {
+        "@lean-bridge/runtime": {
+          "bytes": 1676845,
+          "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+          "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "nominalprimitivesubtypes": {
+          "bytes": 30175,
+          "integrity": "sha512-YcicUOSrTnYfivqDglroOLxqBHUST/QocYC80xVllMQFOnLE/dDoHM3vFa1WYlww3tP5eqceKLFCsFGU3DogHw==",
+          "sha256": "52f6ff643e82665df40b39fef619334b1ece5172eb62026a847b59a056a5d004"
+        }
+      },
+      "checks": 578,
+      "dispatchObserved": false,
+      "executions": 2,
+      "mode": "result-only",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "097cef2058247cb329518f70a08611d46e55ffb34ef94667dff2c2e062aab26c",
+      "rejections": 0,
+      "rounds": 256,
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "13bc2f9aa4ba36f5f2c80d93289499a3a25204535826f1c15745e91d03596d6e",
+      "wordBits": 32
+    },
+    {
+      "artifacts": {
+        "@lean-bridge/runtime": {
+          "bytes": 1676845,
+          "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+          "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "nominalprimitivesubtypes": {
+          "bytes": 53363,
+          "integrity": "sha512-L4zNpzPnAh/ilbqW3ed9qiAGKeZyiH9Mkvlbn5DnT1qECeJrOZPEKzMNqhx+xkAECXcSQhcg5JxkiCDKdgEzMg==",
+          "sha256": "fe9c84a3502caa5e4335345b328cb7fc9e5d1d5cba75bf0f4134aa8385283b9f"
+        }
+      },
+      "checks": 1213,
+      "dispatchObserved": false,
+      "executions": 2,
+      "mode": "full",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "f00013289ead0afe124525adb46104c7db8d87397d3d8bc7cf8dd5fb9c0b9bea",
+      "rejections": 283,
+      "rounds": 256,
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "ba4fb2ac3157d8d9406595b7f560a308a477ec4db7015bb291587213bf0877a9",
+      "wordBits": 32
+    },
+    {
+      "artifacts": {
+        "@lean-bridge/runtime": {
+          "bytes": 1676845,
+          "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+          "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "nominalprimitivesubtypes": {
+          "bytes": 29838,
+          "integrity": "sha512-Avo/YecErP1+ZU2OWEmF7/0ouH+sxSp1yCUGzodDKe+XfFv3rMPjrIINn4ZZFHj4epbZomPm4rcfH2gg6SkfrA==",
+          "sha256": "d782f211fad45bb6345da26adfee487507d78c4898fbf4b088533317c953c5e6"
+        }
+      },
+      "checks": 578,
+      "dispatchObserved": false,
+      "executions": 2,
+      "mode": "result-only",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "91707227ad5658ab81774d3b9c819fc144a62ba8b9400a6aba257e4948d602bb",
+      "rejections": 0,
+      "rounds": 256,
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "f69375ff6f8e0a9714c7fb3f757051490958c73ef6b41fd977459c7933b49f91",
+      "wordBits": 32
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "nominal-primitive-subtype-npm"
+}

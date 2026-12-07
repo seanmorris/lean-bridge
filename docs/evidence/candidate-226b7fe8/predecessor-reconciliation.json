@@ -1,0 +1,123 @@
+{
+  "predecessor": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "engines": {
+    "95fcc027f5b7941499d9330eaa47421b88a88175": {
+      "boundarySha256": "c0d7109e0e5e595b171f20a9e5495ea0339e6b118d9f443b1ad65f16b4b57f81",
+      "identitySha256": "b7e468313c8b1508057322aa9870d8528f89fe07d0de7402ecacbb5c00ff926e",
+      "fileCount": 175
+    },
+    "226b7fe8db2bfef130b0587bcfabd9b218e1f759": {
+      "boundarySha256": "b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c",
+      "identitySha256": "39cac55b7cdb702d3bd294de60667a16ccff56fe2e00c974cf6758760977f0bc",
+      "fileCount": 179
+    }
+  },
+  "previousReceipts": [
+    {
+      "lane": "javascript",
+      "receiptSha256": "c80d639fbf01353c167cf23e63a771d3d741c6c7fe3eee9e5e3860e232414ee3",
+      "routes": 4,
+      "archiveOccurrences": 8,
+      "currentRuntimeMatchRoutes": [
+        "ordinary-full",
+        "ordinary-result-only",
+        "reviewed-full",
+        "reviewed-result-only"
+      ],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "php-wasm",
+      "receiptSha256": "8af4f6742f0b0072d5a54ccfa6bed3b59748416971f019b50b907fc332b961e3",
+      "routes": 4,
+      "archiveOccurrences": 12,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "wit",
+      "receiptSha256": "300f65416f61634d7de58c00ffce445e3678b641ceb56c956c1cf4571d3ef814",
+      "routes": 4,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "native",
+      "receiptSha256": "a3a225ad86fba43d2225fd8eeca61cf5dd16e33492b662e3e1ee1c6af7d2ae36",
+      "routes": 4,
+      "archiveOccurrences": 8,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "perl",
+      "receiptSha256": "a37478aafcc1e30d095dea7837038f5153c93c536b2630ea63583801e25c41f8",
+      "routes": 4,
+      "archiveOccurrences": 8,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "python",
+      "receiptSha256": "91fb548ad4985d2d2d574fc1ebb5e6d29f6350ebeea9ae8809658a40be3befc2",
+      "routes": 4,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "ruby",
+      "receiptSha256": "3d3107f1e2a6e436b2efd1ef7a707e4ee96d09f70676dbc7ebb5e1717a02f3e3",
+      "routes": 4,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "rust",
+      "receiptSha256": "127f290c98295f71e0eca0a1bc5b3a0ab5d0abfd94d094020b40f1e420140563",
+      "routes": 4,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "dotnet",
+      "receiptSha256": "f5417ec904ca94ec7c659e6f1f29ee492155d93f1603669f96775b386b65ff73",
+      "routes": 4,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "jvm",
+      "receiptSha256": "e505635caaef462dc427047d51280be80401768eaacc07359e3a35e15fb43c7f",
+      "routes": 4,
+      "archiveOccurrences": 8,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "php",
+      "receiptSha256": "dd36cd4bbede4b897d490b3068ed29c106735c3d13353478cafe4506d28ee5c4",
+      "routes": 4,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [],
+      "currentComponentMatches": 0
+    },
+    {
+      "lane": "javascript-owned-subtype",
+      "receiptSha256": "29ea7072f86d995ade42ae8b67197005eda17f7a3a918e218a7c64dad25c0586",
+      "routes": 2,
+      "archiveOccurrences": 4,
+      "currentRuntimeMatchRoutes": [
+        "ordinary",
+        "reviewed"
+      ],
+      "currentComponentMatches": 0
+    }
+  ],
+  "carriedForward": 0
+}

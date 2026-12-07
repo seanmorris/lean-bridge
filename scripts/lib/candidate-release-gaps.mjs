@@ -57,6 +57,37 @@ export function checkedCandidateSlices(ledger, read)
 }
 
 /**
+ * Match the new pinned Node receipt only to the profiles, routes and positions it exercised.
+ *
+ * @param ledger - Current candidate ledger.
+ * @param read - Read the stored receipt bytes.
+ */
+export function nominalNpmSlices(ledger, read)
+{
+	const raw = read("nominal-subtype-npm");
+	assert.equal(sha256(raw),ledger.nominalSubtypeNpm.sha256,"Wrong Node nominal-Subtype receipt");
+	const r = JSON.parse(raw), hosts = ["node-javascript","node-typescript"];
+	assert.equal(r.scope,"nominal-primitive-subtype-npm");
+	assert.equal(r.candidate,ledger.candidate);
+	assert.deepEqual(r.routes.map(x=>x.route+"-"+x.mode),routes);
+	const slices = new Map(hosts.map(host=>[host,[]]));
+	for(const row of r.routes)
+	{
+		assert.equal(row.producerCommit,ledger.candidate);
+		const full = row.mode==="full";
+		assert.equal(row.checks,full ? 1213 : 578);
+		assert.equal(row.rejections,full ? 283 : 0);
+		assert.equal(row.executions,2);
+		assert.deepEqual(Object.keys(row.artifacts).sort(),["@lean-bridge/runtime","nominalprimitivesubtypes"]);
+		const path = row.route==="ordinary" ? "ordinary-source" : "reviewed-ir";
+		const evidence = "nominal-primitive-subtype-npm-"+row.route+"-"+row.mode+"-installed";
+		for(const host of hosts) for(const position of full ? ["parameter","result","field"] : ["result"])
+			slices.get(host).push({shape: "subtype",path,position,evidence,voComment: ledger.nominalSubtypeNpm.voComment});
+	}
+	return slices;
+}
+
+/**
  * Emit every baseline identity, retaining its historical state separately from candidate evidence.
  *
  * @param doc - Inventory read from the candidate commit, never the verifier working tree.
@@ -82,7 +113,7 @@ export function* candidateGapRows(doc, slices)
 				const prior = installed?.evidence ?? [];
 				const requirement = excluded.has(profile+"/"+shape) ? "reviewed-exclusion" : family==="proof" ? "required-erasure" : "required";
 				const matches = (slices.get(profile) ?? []).filter(s => requirement!=="reviewed-exclusion"
-					&& s.shape===shape && (!s.position || s.position===position)
+					&& s.shape===shape && (!s.position || s.position===position) && (!s.path || s.path===path)
 					&& installed?.state==="passed" && o.stages.packaging?.state==="passed"
 					&& prior.includes(s.evidence) && o.stages.packaging.evidence.includes(s.evidence));
 				yield {
