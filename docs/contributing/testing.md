@@ -360,6 +360,23 @@ before and after relocation. This checks package reassembly from the same
 compiler outputs; it is not a second Lean compilation. Keep the original ZIP,
 its three metadata files and `acceptance.json` together.
 
+To check **independent clean builds**, dispatch the WIT-only workflow a second
+time on the same commit. Use a new run, not a rerun of the first attempt. Run
+`check:candidate:wit` for each, and record the SHA-256 of each successful
+`acceptance.json` in the evidence ledger when you verify it.
+
+```sh
+npm run compare:candidate:wit -- "$CANDIDATE_SHA" \
+  "$FIRST_DIR" "$FIRST_ACCEPTANCE_SHA256" \
+  "$SECOND_DIR" "$SECOND_ACCEPTANCE_SHA256" "$NEW_REPORT"
+```
+
+The comparison works offline with those trusted hashes and the retained bundles.
+It requires distinct GitHub-hosted jobs and verifies each handoff against its
+receipt. The outer Actions ZIPs may differ; the four **package archives and their
+receipts** must match their counterparts byte for byte. A mismatch writes both
+sides to the report and exits nonzero; invalid inputs do not produce a report.
+
 ### Check PHP-Wasm owned-context isolation
 
 `npm run test:owned-checked-record-php-wasm` includes a separately built
