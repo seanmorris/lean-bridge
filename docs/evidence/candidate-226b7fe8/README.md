@@ -2,7 +2,7 @@
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**12 of 6,732 required cells have scoped evidence on this SHA.** They are nominal primitive-base Subtypes at parameter, result, and field positions for Node JavaScript and strict TypeScript, through ordinary and reviewed authoring. Full API evidence covers all three positions; a result-only run does not establish input validation. This does not cover direct primitive APIs, callbacks, or browsers.
+**30 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, and 18 for browser JavaScript, React, and workers. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. Neither receipt qualifies direct primitive APIs or callbacks.
 
 ```sh
 npm run --silent candidate:gaps -- --candidate 226b7fe8
@@ -26,4 +26,11 @@ The shared npm runtime is byte-identical on four old checked-record routes and t
 
 ## Browser coverage
 
-The [single browser job](https://github.com/seanmorris/lean-bridge/actions/runs/47805586712/job/146582599555) exercises Chromium, Firefox and WebKit on the same commit. Its dispatch is separate from the accepted Node receipt. Add browser cells only after checking its own original package, installed observations and host-specific reports.
+The [browser job](https://github.com/seanmorris/lean-bridge/actions/runs/47805586712/job/146582599555) passed on Chromium, Firefox and WebKit. [VO #1224 receipt 5926](nominal-subtype-browser.json) records 48 hosted executions across four routes. Each route's component archive, runtime archive and handoff receipt matched the separate Node job byte for byte (SHA-256). The three engines validate the same three browser profiles; they do not multiply the cell count. Node execution inside the browser job earns no additional Node credit.
+
+Replay the browser upload separately:
+
+```sh
+node scripts/check-nominal-subtype-npm-candidate.mjs --browser \
+  226b7fe8db2bfef130b0587bcfabd9b218e1f759 47805586712 build/browser-47805586712-replay
+```

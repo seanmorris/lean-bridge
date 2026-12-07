@@ -1,18 +1,21 @@
-/** @file Authenticate and replay four exact npm nominal-Subtype handoffs from one candidate job. */
+/** @file Authenticate and replay four exact npm handoffs from a Node or browser nominal-Subtype job. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir,readFile,realpath,rm,writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
+import { nativeArtifactPaths } from "../src/build/native-artifacts.mjs";
 import { inspectCallbackSubtypeHostedArtifact,extractCallbackSubtypeHostedArtifact } from "../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { checkNominalPrimitiveSubtypeNpmCiRecords } from "../tests/helpers/nominal-primitive-subtype-npm-ci-report.mjs";
+import { checkNominalPrimitiveSubtypeBrowserCiRecords } from "../tests/helpers/nominal-primitive-subtype-browser-ci-report.mjs";
 import { downloadOwnedCandidateZip } from "./lib/owned-candidate-replay.mjs";
 
-const [candidate,id,output,...extra] = process.argv.slice(2);
+const browser = process.argv[2]==="--browser";
+const [candidate,id,output,...extra] = process.argv.slice(browser ? 3 : 2);
 assert.match(candidate,/^[0-9a-f]{40}$/u);
 assert.match(id,/^[1-9]\d*$/u);
-assert.ok(output && !extra.length,"Expected: <full candidate SHA> <run ID> <new evidence directory>");
-const repo = "seanmorris/lean-bridge", prefix = "nominal-primitive-subtype-npm";
+assert.ok(output && !extra.length,"Expected: [--browser] <full candidate SHA> <run ID> <new evidence directory>");
+const repo = "seanmorris/lean-bridge", prefix = "nominal-primitive-subtype-"+(browser ? "browser" : "npm");
 const api = path=>execFileSync("gh",["api","--hostname","github.com","repos/"+repo+"/actions/"+path],{maxBuffer: 16<<20,timeout: 90_000});
 const runBytes = api("runs/"+id), run = JSON.parse(runBytes);
 assert.equal(String(run.id),id);
@@ -28,7 +31,7 @@ assert.equal(jobs.total_count,1); assert.equal(jobs.jobs.length,1);
 assert.equal(uploads.total_count,1); assert.equal(uploads.artifacts.length,1);
 const jobBytes = api("jobs/"+jobs.jobs[0].id), job = JSON.parse(jobBytes);
 const artifactBytes = api("artifacts/"+uploads.artifacts[0].id), artifact = JSON.parse(artifactBytes);
-const jobName = "Four primitive-base nominal Subtype selections in npm";
+const jobName = "Four primitive-base nominal Subtype selections in "+(browser ? "Node and three browsers" : "npm");
 assert.equal(job.id,jobs.jobs[0].id); assert.equal(job.run_attempt,run.run_attempt);
 assert.equal(job.run_id,run.id); assert.equal(job.head_sha,candidate);
 assert.equal(job.name,jobName); assert.equal(job.conclusion,"success");
@@ -63,15 +66,28 @@ try
 		const folder = join(extracted.root,prefix+"-ci",route+"-"+mode);
 		const directory = join(folder,"records",route,mode), tap = join(folder,"run.tap");
 		const read = path=>readFile(join(directory,path)), tapBytes = await readFile(tap);
-		const checked = await checkNominalPrimitiveSubtypeNpmCiRecords({route,mode,producer: candidate,directory,tap},
-			{read,runtime,tap: tapBytes.toString()});
+		const selection = {route,mode,producer: candidate,directory,tap};
+		const inputs = {read,runtime,tap: tapBytes.toString()};
+		const additional = {};
+		let checked;
+		if(browser)
+		{
+			const runtimeFile = join(folder,"runtime-before.json"), before = await readFile(runtimeFile);
+			assert.deepEqual(before,await readFile(join(folder,"runtime-after.json")));
+			assert.deepEqual(JSON.parse(before),runtime);
+			checked = await checkNominalPrimitiveSubtypeBrowserCiRecords({...selection,runtime: runtimeFile},
+				{...inputs,paths: await nativeArtifactPaths(directory)});
+			const handoff = JSON.parse(await read("handoff/component-package-receipt.json"));
+			additional.archiveSha256 = {component: handoff.package.sha256,runtime: handoff.runtime.sha256};
+		}
+		else checked = await checkNominalPrimitiveSubtypeNpmCiRecords(selection,inputs);
 		assert.equal(await readFile(join(folder,"verification.json"),"utf8"),canonicalJson(checked));
-		routes.push({...checked,tapSha256: sha256(tapBytes),receiptSha256: sha256(await read("handoff/component-package-receipt.json"))});
+		routes.push({...checked,...additional,tapSha256: sha256(tapBytes),receiptSha256: sha256(await read("handoff/component-package-receipt.json"))});
 	}
-	const receipt = {schemaVersion: 1,scope: "nominal-primitive-subtype-npm",candidate,hosted: hostedRun,routes};
+	const receipt = {schemaVersion: 1,scope: prefix,candidate,hosted: hostedRun,routes};
 	const raw = canonicalJson(receipt);
 	await writeFile(join(root,"acceptance.json"),raw,{flag: "wx"});
-	console.log("Verified four nominal-Subtype npm routes; receipt SHA-256 "+sha256(raw));
+	console.log("Verified four "+prefix+" routes; receipt SHA-256 "+sha256(raw));
 }
 finally
 {

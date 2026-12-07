@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { candidateGapRows,checkedCandidateSlices,nominalNpmSlices } from "../../scripts/lib/candidate-release-gaps.mjs";
+import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "../../scripts/lib/candidate-release-gaps.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
@@ -61,21 +61,37 @@ test("the repaired candidate does not inherit predecessor evidence or credit inp
 	const current = new URL("../candidate-226b7fe8/",dir);
 	const bytes = name=>readFileSync(new URL(name+".json",current));
 	const next = JSON.parse(bytes("ledger"));
-	const slices = nominalNpmSlices(next,bytes);
-	assert.deepEqual([...slices.keys()],["node-javascript","node-typescript"]);
-	for(const items of slices.values())
+	const slices = nominalCandidateSlices(next,bytes);
+	assert.deepEqual([...slices.keys()],["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"]);
+	for(const [host,items] of slices)
 	{
+		const browser = host.startsWith("browser-");
+		assert.ok(items.every(s=>s.voComment===(browser ? 5926 : 5924)));
+		assert.ok(items.every(s=>s.evidence.startsWith("nominal-primitive-subtype-"+(browser ? "browser-" : "npm-"))));
 		assert.equal(items.length,8);
 		assert.ok(items.every(s=>s.shape==="subtype" && ["parameter","result","field"].includes(s.position)));
 		assert.deepEqual(items.filter(s=>s.evidence.includes("result-only")).map(s=>[s.position,s.path]),
 			[["result","ordinary-source"],["result","reviewed-ir"]]);
 	}
-	assert.throws(()=>nominalNpmSlices(next,()=>read("javascript")));
-	assert.throws(()=>nominalNpmSlices({...next,candidate: ledger.candidate},bytes));
+	assert.throws(()=>nominalCandidateSlices(next,()=>read("javascript")));
+	assert.throws(()=>nominalCandidateSlices({...next,candidate: ledger.candidate},bytes));
 	const changed = JSON.parse(bytes("nominal-subtype-npm"));
 	changed.routes[1].producerCommit = ledger.candidate;
 	const raw = Buffer.from(JSON.stringify(changed));
-	assert.throws(()=>nominalNpmSlices({...next,nominalSubtypeNpm: {sha256: sha256(raw)}},()=>raw));
+	assert.throws(()=>nominalCandidateSlices({...next,nominalSubtypeNpm: {sha256: sha256(raw)}},()=>raw));
+	const mutations = [
+		row=>row.engines.pop(),row=>row.profiles.pop(),row=>row.browserExecutions--
+		, row=>{row.archiveSha256.component = "f".repeat(64);}
+		, row=>{row.receiptSha256 = "e".repeat(64);}
+	];
+	for(const change of mutations)
+	{
+		const bad = JSON.parse(bytes("nominal-subtype-browser"));
+		change(bad.routes[0]);
+		const edited = Buffer.from(JSON.stringify(bad));
+		const pin = {...next.nominalSubtypeBrowser,sha256: sha256(edited)};
+		assert.throws(()=>nominalCandidateSlices({...next,nominalSubtypeBrowser: pin},p=>p==="nominal-subtype-browser" ? edited : bytes(p)));
+	}
 	const comparison = JSON.parse(bytes("predecessor-reconciliation"));
 	assert.equal(comparison.predecessor,ledger.candidate); assert.equal(comparison.candidate,next.candidate);
 	assert.notEqual(comparison.engines[next.candidate].identitySha256,comparison.engines[ledger.candidate].identitySha256);
@@ -85,10 +101,10 @@ test("the repaired candidate does not inherit predecessor evidence or credit inp
 	assert.equal(comparison.carriedForward,0);
 });
 
-test("default gap report selects only the repaired candidate's twelve nominal Node cells", () => {
+test("default gap report counts the 12 Node and 18 browser cells once per position, not per engine", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
-	assert.equal(families["checked-value"].withCandidateSlice,12);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),12);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),6720);
+	assert.equal(families["checked-value"].withCandidateSlice,30);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),30);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),6702);
 });

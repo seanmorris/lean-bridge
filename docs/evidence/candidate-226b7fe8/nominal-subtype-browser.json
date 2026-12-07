@@ -1,0 +1,193 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:c860b88b44a077609a437e29717b2088bc1f8be95cff4e9bc4b411a21dfbf12c",
+      "bytes": 7568802,
+      "createdAt": "2026-12-07T11:28:41Z",
+      "expiresAt": "2027-01-06T11:28:38Z",
+      "id": 16056170710,
+      "name": "nominal-primitive-subtype-browser-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "c860b88b44a077609a437e29717b2088bc1f8be95cff4e9bc4b411a21dfbf12c"
+    },
+    "createdAt": "2026-12-07T10:59:40Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-07T11:28:45Z",
+      "id": 146582599555,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Four primitive-base nominal Subtype selections in Node and three browsers",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085399",
+      "startedAt": "2026-12-07T10:59:44Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47805586712,
+    "updatedAt": "2026-12-07T11:28:45Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47805586712",
+    "workflow": ".github/workflows/nominal-primitive-subtype-browser.yml"
+  },
+  "routes": [
+    {
+      "archiveSha256": {
+        "component": "600acca53debc1f40df9a6a5fabee7acba8966e4c9099b261c467e6d3ec34c54",
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+      },
+      "browserExecutions": 12,
+      "browserVersions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "webkit": "26.5"
+      },
+      "checks": 1213,
+      "dispatchObserved": false,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "lifecycleObservations": 51,
+      "mode": "full",
+      "nodeExecutions": 2,
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "receiptSha256": "68aca9fc495e24254c1b7d2a67239755f36881ce4473cf69b1ef4449f00e1b05",
+      "rejections": 283,
+      "rounds": 256,
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "d2fd244c9dc7a7cd044c5bca39a89b04abb7e4b439aa8c90c6d9e7eba134362a",
+      "wordBits": 32
+    },
+    {
+      "archiveSha256": {
+        "component": "52f6ff643e82665df40b39fef619334b1ece5172eb62026a847b59a056a5d004",
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+      },
+      "browserExecutions": 12,
+      "browserVersions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "webkit": "26.5"
+      },
+      "checks": 578,
+      "dispatchObserved": false,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "lifecycleObservations": 51,
+      "mode": "result-only",
+      "nodeExecutions": 2,
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "receiptSha256": "097cef2058247cb329518f70a08611d46e55ffb34ef94667dff2c2e062aab26c",
+      "rejections": 0,
+      "rounds": 256,
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "c69d78be4840d06d1863f25d3083be345ab52e0337a7284609bbe6763ea56476",
+      "wordBits": 32
+    },
+    {
+      "archiveSha256": {
+        "component": "fe9c84a3502caa5e4335345b328cb7fc9e5d1d5cba75bf0f4134aa8385283b9f",
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+      },
+      "browserExecutions": 12,
+      "browserVersions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "webkit": "26.5"
+      },
+      "checks": 1213,
+      "dispatchObserved": false,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "lifecycleObservations": 51,
+      "mode": "full",
+      "nodeExecutions": 2,
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "receiptSha256": "f00013289ead0afe124525adb46104c7db8d87397d3d8bc7cf8dd5fb9c0b9bea",
+      "rejections": 283,
+      "rounds": 256,
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "eaafd234fe33720f883c81ab8b28b20c65358670330bee3ce14c15b72055e47f",
+      "wordBits": 32
+    },
+    {
+      "archiveSha256": {
+        "component": "d782f211fad45bb6345da26adfee487507d78c4898fbf4b088533317c953c5e6",
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+      },
+      "browserExecutions": 12,
+      "browserVersions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "webkit": "26.5"
+      },
+      "checks": 578,
+      "dispatchObserved": false,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "lifecycleObservations": 51,
+      "mode": "result-only",
+      "nodeExecutions": 2,
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "receiptSha256": "91707227ad5658ab81774d3b9c819fc144a62ba8b9400a6aba257e4948d602bb",
+      "rejections": 0,
+      "rounds": 256,
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "tapSha256": "401b64f5e552fa3605937272d95b38611e37dc2fa7cf83f012b22460b2a5cfa5",
+      "wordBits": 32
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "nominal-primitive-subtype-browser"
+}

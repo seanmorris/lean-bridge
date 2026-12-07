@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { ownedCheckedRecordHostedRoutes as routes } from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 import { ownedCheckedRecordPromotionProfiles as hosts } from "../../tests/helpers/owned-checked-record-promotion.mjs";
+import { nominalPrimitiveSubtypeBrowserEngines,nominalPrimitiveSubtypeBrowserProfiles } from "../../tests/helpers/nominal-primitive-subtype-browser-fixture.mjs";
 
 /**
  * Check each receipt against its VO digest, target and route identity before joining.
@@ -57,32 +58,53 @@ export function checkedCandidateSlices(ledger, read)
 }
 
 /**
- * Match the new pinned Node receipt only to the profiles, routes and positions it exercised.
+ * Match two independent receipts to disjoint Node and browser profiles, using the same four handoffs.
  *
  * @param ledger - Current candidate ledger.
  * @param read - Read the stored receipt bytes.
  */
-export function nominalNpmSlices(ledger, read)
+export function nominalCandidateSlices(ledger, read)
 {
-	const raw = read("nominal-subtype-npm");
-	assert.equal(sha256(raw),ledger.nominalSubtypeNpm.sha256,"Wrong Node nominal-Subtype receipt");
-	const r = JSON.parse(raw), hosts = ["node-javascript","node-typescript"];
-	assert.equal(r.scope,"nominal-primitive-subtype-npm");
-	assert.equal(r.candidate,ledger.candidate);
-	assert.deepEqual(r.routes.map(x=>x.route+"-"+x.mode),routes);
-	const slices = new Map(hosts.map(host=>[host,[]]));
-	for(const row of r.routes)
+	const slices = new Map(), handoffs = new Map();
+	for(const lane of ["npm","browser"])
 	{
-		assert.equal(row.producerCommit,ledger.candidate);
-		const full = row.mode==="full";
-		assert.equal(row.checks,full ? 1213 : 578);
-		assert.equal(row.rejections,full ? 283 : 0);
-		assert.equal(row.executions,2);
-		assert.deepEqual(Object.keys(row.artifacts).sort(),["@lean-bridge/runtime","nominalprimitivesubtypes"]);
-		const path = row.route==="ordinary" ? "ordinary-source" : "reviewed-ir";
-		const evidence = "nominal-primitive-subtype-npm-"+row.route+"-"+row.mode+"-installed";
-		for(const host of hosts) for(const position of full ? ["parameter","result","field"] : ["result"])
-			slices.get(host).push({shape: "subtype",path,position,evidence,voComment: ledger.nominalSubtypeNpm.voComment});
+		const browser = lane==="browser", pin = browser ? ledger.nominalSubtypeBrowser : ledger.nominalSubtypeNpm;
+		const profiles = browser ? nominalPrimitiveSubtypeBrowserProfiles : ["node-javascript","node-typescript"];
+		const raw = read("nominal-subtype-"+lane);
+		assert.equal(sha256(raw),pin.sha256,"Wrong nominal-Subtype "+lane+" receipt");
+		const receipt = JSON.parse(raw);
+		assert.equal(receipt.scope,"nominal-primitive-subtype-"+lane);
+		assert.equal(receipt.candidate,ledger.candidate);
+		assert.deepEqual(receipt.routes.map(x=>x.route+"-"+x.mode),routes);
+		for(const host of profiles) slices.set(host,[]);
+		for(const row of receipt.routes)
+		{
+			const full = row.mode==="full", key = row.route+"-"+row.mode;
+			assert.equal(row.producerCommit,ledger.candidate);
+			assert.equal(row.checks,full ? 1213 : 578);
+			assert.equal(row.rejections,full ? 283 : 0);
+			if(browser)
+			{
+				assert.deepEqual(row.profiles,profiles);
+				assert.deepEqual(row.engines,nominalPrimitiveSubtypeBrowserEngines);
+				assert.equal(row.browserExecutions,12);
+				assert.deepEqual({receipt: row.receiptSha256,...row.archiveSha256},handoffs.get(key));
+			}
+			else
+			{
+				assert.equal(row.executions,2);
+				assert.deepEqual(Object.keys(row.artifacts).sort(),["@lean-bridge/runtime","nominalprimitivesubtypes"]);
+				handoffs.set(key,{
+					receipt: row.receiptSha256
+					, component: row.artifacts.nominalprimitivesubtypes.sha256
+					, runtime: row.artifacts["@lean-bridge/runtime"].sha256
+				});
+			}
+			const path = row.route==="ordinary" ? "ordinary-source" : "reviewed-ir";
+			const evidence = receipt.scope+"-"+key+"-installed";
+			for(const host of profiles) for(const position of full ? ["parameter","result","field"] : ["result"])
+				slices.get(host).push({shape: "subtype",path,position,evidence,voComment: pin.voComment});
+		}
 	}
 	return slices;
 }

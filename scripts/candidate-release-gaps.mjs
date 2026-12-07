@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { candidateGapRows, checkedCandidateSlices, nominalNpmSlices } from "./lib/candidate-release-gaps.mjs";
+import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -13,7 +13,7 @@ assert.ok(["--summary","--rows","--gaps"].includes(mode) && !extra.length,"Usage
 const dir = new URL("../docs/evidence/candidate-"+key+"/",import.meta.url);
 const ledger = JSON.parse(readFileSync(new URL("ledger.json",dir)));
 assert.equal(ledger.candidate.slice(0,8),key);
-const verify = key==="95fcc027" ? checkedCandidateSlices : nominalNpmSlices;
+const verify = key==="95fcc027" ? checkedCandidateSlices : nominalCandidateSlices;
 const slices = verify(ledger,lane=>readFileSync(new URL(lane+".json",dir)));
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
