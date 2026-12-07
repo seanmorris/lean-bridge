@@ -7,10 +7,10 @@ import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { extractCallbackSubtypeHostedArtifact, inspectCallbackSubtypeHostedArtifact } from "../../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { ownedCheckedRecordHostedLanes, ownedCheckedRecordHostedRoutes } from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
-import { assertOwnedCandidateRun, assertOwnedCandidateArtifact, selectOwnedCandidateJob } from "./owned-candidate-origin.mjs";
+import { assertOwnedCandidateRun, assertOwnedCandidateArtifact, selectOwnedCandidateJob, languageCandidates } from "./owned-candidate-origin.mjs";
 import { perlAbis, perlCandidateChecks } from "./native-perl-candidate.mjs";
 
-const requireProfile = profile => assert.ok(["wit","native","perl"].includes(profile), "Unsupported comparison profile");
+const requireProfile = profile => assert.ok(["wit","native","perl",...languageCandidates].includes(profile), "Unsupported comparison profile");
 
 /**
  * Require the hosted compiler diagnostic once for each route, not just an archive upload.

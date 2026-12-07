@@ -4,15 +4,17 @@ import { ownedCheckedRecordHostedLanes } from "../../tests/helpers/owned-checked
 import { ownedCheckedRecordNpmWorkflow } from "../../tests/helpers/owned-checked-record-npm-producer.mjs";
 
 const repository = "seanmorris/lean-bridge";
-const archiveMiB = new Map([["javascript", 128], ["php-wasm", 128], ["wit", 256], ["native", 448], ["perl", 224]]);
-const paired = profile => profile === "native" || profile === "perl";
+export const languageCandidates = Object.freeze(["python","ruby","rust"]);
+const groups = [["native","perl"], languageCandidates];
+const groupFor = profile => groups.find(group => group.includes(profile));
+const archiveMiB = new Map([["javascript",128], ["php-wasm",128], ["wit",256], ["native",448], ["perl",224], ...languageCandidates.map(p => [p,224])]);
 
 /**
  * Select the single lane job; a managed sweep is not a WIT-only dispatch.
  *
  * @param profile - Expected candidate lane.
  * @param list - Jobs on this specific attempt.
- * @param run - Original run for the paired native/Perl workflow.
+ * @param run - Original run for a multi-job candidate workflow.
  */
 export function selectOwnedCandidateJob(profile, list, run)
 {
@@ -21,20 +23,21 @@ export function selectOwnedCandidateJob(profile, list, run)
 	if(profile === "wit") assert.equal(list.total_count, 1, "Expected a WIT-only dispatch");
 	const jobs = list.jobs.filter(job => job.name === ownedCheckedRecordHostedLanes[profile].job);
 	assert.equal(jobs.length, 1, "Expected exactly one matching job");
-	if(paired(profile))
+	const group = groupFor(profile);
+	if(group)
 	{
-		const other = ownedCheckedRecordHostedLanes[profile === "perl" ? "native" : "perl"].job;
-		assert.deepEqual(list.jobs.map(j => j.name).toSorted(), [jobs[0].name, other].toSorted());
+		assert.deepEqual(list.jobs.map(j => j.name).toSorted(), group.map(p => ownedCheckedRecordHostedLanes[p].job).toSorted());
 		for(const j of list.jobs)
 		{
 			assert.equal(j.run_id, run.id);
 			assert.equal(j.run_attempt, run.run_attempt);
 			assert.equal(j.head_sha, run.head_sha);
 			assert.equal(j.status, "completed");
+			assert.ok(["success","failure"].includes(j.conclusion), "Missing terminal sibling result");
 		}
 		assert.equal(jobs[0].conclusion, "success", "Selected job did not pass");
-		assert.equal(list.jobs.find(j => j.name === other).conclusion, run.conclusion,
-			"Only the sibling may account for a failed workflow");
+		assert.equal(list.jobs.some(j => j.conclusion === "failure") ? "failure" : "success", run.conclusion,
+			"Only a sibling may account for a failed workflow");
 	}
 	return jobs[0].id;
 }
@@ -58,7 +61,7 @@ export function assertOwnedCandidateRun(profile, run, id, commit)
 	assert.equal(run.repository.full_name, repository);
 	assert.equal(run.head_repository.full_name, repository);
 	assert.equal(run.status, "completed", "Wait for the original run to finish");
-	if(paired(profile)) assert.ok(["success", "failure"].includes(run.conclusion), "Ineligible paired workflow");
+	if(groupFor(profile)) assert.ok(["success", "failure"].includes(run.conclusion), "Ineligible matrix workflow");
 	else assert.equal(run.conclusion, "success", "A failed producer cannot qualify this candidate");
 }
 

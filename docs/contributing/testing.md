@@ -340,6 +340,38 @@ Keep `acceptance.json`, the original ZIP, and the three GitHub metadata files
 together. The receipt qualifies the owned checked-record cases on PHP-Wasm;
 native PHP requires its own job and archives.
 
+### Check the Python, Ruby and Rust candidate archives
+
+Dispatch `owned-checked-record-languages.yml` on the candidate ref. It runs one
+installed-package job per language. After the workflow finishes, verify each
+successful job in a **new directory**:
+
+```sh
+npm run check:candidate:python -- "$CANDIDATE_SHA" "$RUN_ID" "$PYTHON_DIR"
+npm run check:candidate:ruby   -- "$CANDIDATE_SHA" "$RUN_ID" "$RUBY_DIR"
+npm run check:candidate:rust   -- "$CANDIDATE_SHA" "$RUN_ID" "$RUST_DIR"
+```
+
+Each verifier checks the wheel, gem or crate named by each route's receipt,
+the package digest after reassembly, and the installed consumer's result after
+relocation. Keep each output bundle and record its `acceptance.json` SHA-256.
+Only after all three pass, dispatch the workflow again on the **same commit**
+and verify its three jobs in new directories.
+
+Compare one language at a time. For example:
+
+```sh
+npm run compare:candidate:python -- "$CANDIDATE_SHA" \
+  "$FIRST_PYTHON_DIR" "$FIRST_PYTHON_SHA256" \
+  "$SECOND_PYTHON_DIR" "$SECOND_PYTHON_SHA256" "$NEW_PYTHON_REPORT"
+```
+
+Use `compare:candidate:ruby` and `compare:candidate:rust` with their own
+bundles and hashes. The hashes supplied to the command are those of the verified
+acceptance receipts, not the outer Actions ZIPs. A clean-build match requires
+identical handoff receipts, package archives and installed check counts for all
+four routes. A missing, failed or different result does not qualify that language.
+
 ### Check the C/C++ and Perl candidate archives
 
 Dispatch `owned-checked-record-native-perl.yml` once on the candidate commit.

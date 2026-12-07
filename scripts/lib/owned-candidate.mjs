@@ -14,6 +14,7 @@ import {replayOwnedCheckedRecordHostedOutput} from "../../tests/helpers/owned-ch
 import {assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob} from "./owned-candidate-origin.mjs";
 import { downloadOwnedCandidateZip, verifyWitCandidateRoutes } from "./owned-candidate-replay.mjs";
 import { checkNativePerlCandidateReport } from "./native-perl-candidate.mjs";
+import { checkLanguageCandidateReport } from "./language-candidate.mjs";
 
 /**
  * Check one pinned release shard, retaining original bytes; write acceptance only after complete replay.
@@ -48,7 +49,8 @@ export async function checkOwnedCandidate(profile, args)
 	const destination = resolve(output); await mkdir(destination);
 	const root = await realpath(destination);
 	const nativePerl = profile === "native" || profile === "perl";
-	if(nativePerl) await writeFile(join(root,"attempt-jobs.json"),jobs,{flag: "wx"});
+	const multiJob = nativePerl || lane.kind === "language";
+	if(multiJob) await writeFile(join(root,"attempt-jobs.json"),jobs,{flag: "wx"});
 	const selected = {};
 	for(const [name,bytes] of [["run",runBytes],["job",jobBytes],["artifact",artifactBytes]])
 	{
@@ -59,7 +61,7 @@ export async function checkOwnedCandidate(profile, args)
 	await downloadOwnedCandidateZip(artifact,selected["artifact-zip"]);
 	const contract = ownedCheckedRecordHostedWorkflowContract(lane,run);
 	// Job selection proved the selected job passed, even if its sibling failed.
-	if(nativePerl) contract.conclusions = {run: run.conclusion, job: "success"};
+	if(multiJob) contract.conclusions = {run: run.conclusion, job: "success"};
 	const hosted = await inspectCallbackSubtypeHostedArtifact(selected,contract);
 	assert.equal(hosted.revision,commit); assertOwnedCheckedRecordHostedSteps(lane,jobBytes);
 	const extracted = await extractCallbackSubtypeHostedArtifact(selected["artifact-zip"]);
@@ -74,12 +76,13 @@ export async function checkOwnedCandidate(profile, args)
 		const producer = await replayOwnedCheckedRecordHostedOutput(profile,extracted.root,commit);
 		if(profile === "wit") await verifyWitCandidateRoutes(packageRoot,lane.report,producer.routes);
 		if(nativePerl) checkNativePerlCandidateReport(profile,JSON.parse(await readFile(join(packageRoot,lane.report))),producer.routes);
+		if(lane.kind === "language") checkLanguageCandidateReport(profile,JSON.parse(await readFile(join(packageRoot,lane.report))),producer.routes);
 		const scope = profile === "javascript" ? "npm" : profile;
 		const receipt = {
 			schemaVersion: 1, scope: scope + "-owned-checked-records"
 			, candidate: commit, hosted: hosted.hostedRun, producer
 		};
-		if(nativePerl) receipt.attemptJobsSha256 = sha256(jobs);
+		if(multiJob) receipt.attemptJobsSha256 = sha256(jobs);
 		if(profile === "javascript")
 		{
 			receipt.consumers = [];
