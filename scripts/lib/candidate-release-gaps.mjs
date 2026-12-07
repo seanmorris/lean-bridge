@@ -6,6 +6,7 @@ import { ownedCheckedRecordPromotionProfiles as hosts } from "../../tests/helper
 import { nominalPrimitiveSubtypeBrowserEngines,nominalPrimitiveSubtypeBrowserProfiles } from "../../tests/helpers/nominal-primitive-subtype-browser-fixture.mjs";
 import { nominalPrimitiveSubtypePythonCounts,nominalPrimitiveSubtypePythonMinors } from "../../tests/helpers/nominal-primitive-subtype-python-fixture.mjs";
 import { nominalPrimitiveSubtypeNativeCounts,nominalPrimitiveSubtypeNativeProfiles } from "../../tests/helpers/nominal-primitive-subtype-native-fixture.mjs";
+import { nominalPrimitiveSubtypeJvmCounts,nominalPrimitiveSubtypeJvmProfiles } from "../../tests/helpers/nominal-primitive-subtype-jvm-fixture.mjs";
 
 /**
  * Check each receipt against its VO digest, target and route identity before joining.
@@ -73,6 +74,7 @@ export function nominalCandidateSlices(ledger, read)
 		, ["browser",ledger.nominalSubtypeBrowser,nominalPrimitiveSubtypeBrowserProfiles]
 		, ["python",ledger.nominalSubtypePython,["python"]]
 		, ["native",ledger.nominalSubtypeNative,nominalPrimitiveSubtypeNativeProfiles]
+		, ...Object.hasOwn(ledger,"nominalSubtypeJvm") ? [["jvm",ledger.nominalSubtypeJvm,nominalPrimitiveSubtypeJvmProfiles]] : []
 	]) {
 		const raw = read("nominal-subtype-"+lane);
 		assert.equal(sha256(raw),pin.sha256,"Wrong nominal-Subtype "+lane+" receipt");
@@ -85,7 +87,7 @@ export function nominalCandidateSlices(ledger, read)
 		{
 			const full = row.mode==="full", key = row.route+"-"+row.mode;
 			assert.equal(row.producerCommit,ledger.candidate);
-			const libc = lane==="python" || lane==="native";
+			const libc = lane==="python" || lane==="native" || lane==="jvm";
 			if(!libc)
 			{
 				assert.equal(row.checks,full ? 1213 : 578);
@@ -94,14 +96,29 @@ export function nominalCandidateSlices(ledger, read)
 			if(libc)
 			{
 				assert.equal(receipt.schemaVersion,1);
-				assert.equal(row.executions,4);
+				assert.equal(row.executions,lane==="jvm" ? 6 : 4);
 				assert.equal(row.floor,"2.38");
 				assert.equal(row.runtime.platform,"linux"); assert.equal(row.runtime.arch,"x64");
 				assert.match(row.runtime.glibc,/^2\.\d+$/u);
 				assert.ok(Number(row.runtime.glibc.split(".")[1])>=38);
-				assert.equal(row.dispatchObserved,false);
+				if(lane!=="jvm") assert.equal(row.dispatchObserved,false);
 				for(const digest of [row.receiptSha256,row.tapSha256]) assert.match(digest,/^[a-f0-9]{64}$/u);
-				if(lane==="python")
+				if(lane==="jvm")
+				{
+					assert.deepEqual(row.profiles,profiles);
+					assert.match(row.javaVersion,/^openjdk 22\.0\.2 /u);
+					assert.match(row.kotlinVersion,/^info: kotlinc-jvm 2\.2\.0 \(JRE 22\.0\.2[+)]/u);
+					for(const key of ["checks","rejections","hostRejections","snapshotControls"])
+						assert.equal(row[key],3*profiles.reduce((sum,p)=>sum+nominalPrimitiveSubtypeJvmCounts[p][row.mode][key],0));
+					assert.deepEqual(row.artifacts.map(a=>a.path).sort(),["jar","pom"].map(ext=>"archives/nominalprimitivesubtypes-1.0.0."+ext));
+					for(const artifact of row.artifacts)
+					{
+						assert.ok(Number.isSafeInteger(artifact.bytes) && artifact.bytes>0);
+						assert.match(artifact.sha256,/^[a-f0-9]{64}$/u);
+					}
+					for(const digest of [row.toolsSha256,row.verificationSha256,row.reportSha256]) assert.match(digest,/^[a-f0-9]{64}$/u);
+				}
+				else if(lane==="python")
 				{
 					assert.deepEqual(row.minors,nominalPrimitiveSubtypePythonMinors);
 					assert.deepEqual(row.counts,nominalPrimitiveSubtypePythonCounts[row.mode]);

@@ -6,10 +6,20 @@ import test from "node:test";
 import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "../../scripts/lib/candidate-release-gaps.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
+import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
 const read = name=>readFileSync(new URL(name+".json",dir));
 const ledger = JSON.parse(read("ledger"));
+
+test("JVM replay requires one exact copy of the uploaded report in the independent runner log", () => {
+	const obj = {version: "observed"}, raw = JSON.stringify(obj,null,2)+"\n";
+	const log = raw.trimEnd().split("\n").map(line=>"2026-12-07T14:00:01.123Z "+line).join("\r\n")+"\r\n";
+	assert.deepEqual(loggedJvmCandidateReport(log,raw),obj);
+	for(const bad of ["",log+log,log.replace("observed","unrelated"),log.replace("}","")])
+		assert.throws(()=>loggedJvmCandidateReport(bad,raw));
+	assert.throws(()=>loggedJvmCandidateReport(log,JSON.stringify(obj)));
+});
 
 test("reviewed ledger refuses edited, swapped, missing and duplicate receipts", () => {
 	assert.equal(checkedCandidateSlices(ledger,read).size,17);
