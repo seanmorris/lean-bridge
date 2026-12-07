@@ -63,12 +63,12 @@ test("the repaired candidate does not inherit predecessor evidence or credit inp
 	const bytes = name=>readFileSync(new URL(name+".json",current));
 	const next = JSON.parse(bytes("ledger"));
 	const slices = nominalCandidateSlices(next,bytes);
-	assert.deepEqual([...slices.keys()],["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker","python"]);
+	assert.deepEqual([...slices.keys()],["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker","python","c","cpp"]);
 	for(const [host,items] of slices)
 	{
-		const browser = host.startsWith("browser-"), python = host==="python";
-		assert.ok(items.every(s=>s.voComment===(python ? 5928 : browser ? 5926 : 5924)));
-		assert.ok(items.every(s=>s.evidence.startsWith("nominal-primitive-subtype-"+(python ? "python-" : browser ? "browser-" : "npm-"))));
+		const browser = host.startsWith("browser-"), python = host==="python", native = host==="c" || host==="cpp";
+		assert.ok(items.every(s=>s.voComment===(native ? 5930 : python ? 5928 : browser ? 5926 : 5924)));
+		assert.ok(items.every(s=>s.evidence.startsWith("nominal-primitive-subtype-"+(native ? "native-" : python ? "python-" : browser ? "browser-" : "npm-"))));
 		assert.equal(items.length,8);
 		assert.ok(items.every(s=>s.shape==="subtype" && ["parameter","result","field"].includes(s.position)));
 		assert.deepEqual(items.filter(s=>s.evidence.includes("result-only")).map(s=>[s.position,s.path]),
@@ -121,12 +121,12 @@ test("Python credit requires the exact four wheel selections on both interpreter
 	}
 });
 
-test("default gap report counts 12 Node, 18 browser and 6 Python cells, not executions", () => {
+test("default gap report counts 12 Node, 18 browser, 6 Python and 12 native cells, not executions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
-	assert.equal(families["checked-value"].withCandidateSlice,36);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),36);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),6696);
+	assert.equal(families["checked-value"].withCandidateSlice,48);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),48);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),6684);
 });
 
 test("native ledger rejects single-host, incomplete, or substituted C/C++ package evidence", () => {

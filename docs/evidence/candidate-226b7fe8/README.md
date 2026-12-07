@@ -2,7 +2,7 @@
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**36 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, and 6 for Python. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.
+**48 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, 6 for Python, and 12 for C and C++. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.
 
 ```sh
 npm run --silent candidate:gaps -- --candidate 226b7fe8
@@ -45,4 +45,14 @@ To replay the original upload, point `TMPDIR` at a filesystem with room for the 
 mkdir -p build
 TMPDIR="$PWD/build" node scripts/check-nominal-subtype-candidate.mjs --python \
   226b7fe8db2bfef130b0587bcfabd9b218e1f759 47818393102 build/python-47818393102-replay
+```
+
+## Native C and C++ coverage
+
+The [C/C++ job](https://github.com/seanmorris/lean-bridge/actions/runs/47834007107/job/146680012910) exercised two separately packaged consumers on Linux x86_64: C11 with GMP and C++20. [VO #1224 receipt 5930](nominal-subtype-native.json) records both archive digests for each of the four author-route/API selections. Each caller ran after offline installation and again after relocation (16 replays total, in addition to eight setup executions). Full and result-only runs overlap at the result position; they do not add a second result cell.
+
+```sh
+mkdir -p build
+TMPDIR="$PWD/build" node scripts/check-nominal-subtype-candidate.mjs --native \
+  226b7fe8db2bfef130b0587bcfabd9b218e1f759 47834007107 build/native-47834007107-replay
 ```
