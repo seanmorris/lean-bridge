@@ -5,7 +5,7 @@ import {mkdir, readFile, realpath, rm, writeFile} from "node:fs/promises";
 import {createRequire} from "node:module";
 import {join, resolve} from "node:path";
 import {promisify} from "node:util";
-import {canonicalJson} from "../../src/capsule/node.mjs";
+import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {extractCallbackSubtypeHostedArtifact, inspectCallbackSubtypeHostedArtifact} from "../../tests/helpers/callback-subtype-hosted-archive.mjs";
 import {checkNpmCandidateConsumer} from "../../tests/helpers/npm-candidate-consumer.mjs";
 import {ownedCheckedRecordHostedLanes} from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
@@ -13,6 +13,7 @@ import {assertOwnedCheckedRecordHostedSteps, ownedCheckedRecordHostedWorkflowCon
 import {replayOwnedCheckedRecordHostedOutput} from "../../tests/helpers/owned-checked-record-hosted-output.mjs";
 import {assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob} from "./owned-candidate-origin.mjs";
 import { downloadOwnedCandidateZip, verifyWitCandidateRoutes } from "./owned-candidate-replay.mjs";
+import { checkNativePerlCandidateReport } from "./native-perl-candidate.mjs";
 
 /**
  * Check one pinned release shard, retaining original bytes; write acceptance only after complete replay.
@@ -38,7 +39,7 @@ export async function checkOwnedCandidate(profile, args)
 	const jobList = JSON.parse(jobs), artifactList = JSON.parse(artifacts);
 	assert.equal(artifactList.total_count,artifactList.artifacts.length);
 	const only = matches => { assert.equal(matches.length,1,"Expected exactly one matching GitHub record"); return matches[0]; };
-	const jobId = selectOwnedCandidateJob(profile,jobList);
+	const jobId = selectOwnedCandidateJob(profile,jobList,run);
 	const artifactId = only(artifactList.artifacts.filter(a=>a.name===lane.prefix+"-"+commit)).id;
 	const [jobBytes,artifactBytes] = await Promise.all([api("jobs/"+jobId),api("artifacts/"+artifactId)]);
 	const job = JSON.parse(jobBytes), artifact = JSON.parse(artifactBytes);
@@ -46,6 +47,8 @@ export async function checkOwnedCandidate(profile, args)
 	assertOwnedCandidateArtifact(profile,run,job,artifact);
 	const destination = resolve(output); await mkdir(destination);
 	const root = await realpath(destination);
+	const nativePerl = profile === "native" || profile === "perl";
+	if(nativePerl) await writeFile(join(root,"attempt-jobs.json"),jobs,{flag: "wx"});
 	const selected = {};
 	for(const [name,bytes] of [["run",runBytes],["job",jobBytes],["artifact",artifactBytes]])
 	{
@@ -54,7 +57,10 @@ export async function checkOwnedCandidate(profile, args)
 	}
 	selected["artifact-zip"] = join(root,"artifact.zip");
 	await downloadOwnedCandidateZip(artifact,selected["artifact-zip"]);
-	const hosted = await inspectCallbackSubtypeHostedArtifact(selected,ownedCheckedRecordHostedWorkflowContract(lane,run));
+	const contract = ownedCheckedRecordHostedWorkflowContract(lane,run);
+	// Job selection proved the selected job passed, even if its sibling failed.
+	if(nativePerl) contract.conclusions = {run: run.conclusion, job: "success"};
+	const hosted = await inspectCallbackSubtypeHostedArtifact(selected,contract);
 	assert.equal(hosted.revision,commit); assertOwnedCheckedRecordHostedSteps(lane,jobBytes);
 	const extracted = await extractCallbackSubtypeHostedArtifact(selected["artifact-zip"]);
 	try
@@ -67,11 +73,13 @@ export async function checkOwnedCandidate(profile, args)
 		}
 		const producer = await replayOwnedCheckedRecordHostedOutput(profile,extracted.root,commit);
 		if(profile === "wit") await verifyWitCandidateRoutes(packageRoot,lane.report,producer.routes);
+		if(nativePerl) checkNativePerlCandidateReport(profile,JSON.parse(await readFile(join(packageRoot,lane.report))),producer.routes);
 		const scope = profile === "javascript" ? "npm" : profile;
 		const receipt = {
 			schemaVersion: 1, scope: scope + "-owned-checked-records"
 			, candidate: commit, hosted: hosted.hostedRun, producer
 		};
+		if(nativePerl) receipt.attemptJobsSha256 = sha256(jobs);
 		if(profile === "javascript")
 		{
 			receipt.consumers = [];

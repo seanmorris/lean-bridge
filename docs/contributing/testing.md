@@ -340,6 +340,25 @@ Keep `acceptance.json`, the original ZIP, and the three GitHub metadata files
 together. The receipt qualifies the owned checked-record cases on PHP-Wasm;
 native PHP requires its own job and archives.
 
+### Check the C/C++ and Perl candidate archives
+
+Dispatch `owned-checked-record-native-perl.yml` once on the candidate commit.
+It runs two jobs. After the workflow finishes, verify each successful job in
+its own new directory:
+
+```sh
+npm run check:candidate:native -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_NATIVE_DIR"
+npm run check:candidate:perl -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_PERL_DIR"
+```
+
+Each verifier checks the original ZIP and the four installed package handoffs.
+The native check compares C and C++ observations before and after relocation,
+including the full C++ sanitizer runs. The Perl check requires both prebuilt
+and XS-fallback installations on threaded and unthreaded Perl 5.36.3 and 5.38.2.
+Keep each acceptance receipt with its original ZIP and GitHub metadata, including
+`attempt-jobs.json`. A failed sibling never earns credit from a passing job;
+one dispatch does not establish reproducibility across independent clean builds.
+
 ### Check one WIT/WASI candidate
 
 Dispatch `owned-checked-record-managed.yml` on the candidate ref with
