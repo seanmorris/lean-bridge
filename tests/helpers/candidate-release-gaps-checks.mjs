@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "../../scripts/lib/candidate-release-gaps.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
 const read = name=>readFileSync(new URL(name+".json",dir));
@@ -126,4 +127,50 @@ test("default gap report counts 12 Node, 18 browser and 6 Python cells, not exec
 	assert.equal(families["checked-value"].withCandidateSlice,36);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),36);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),6696);
+});
+
+test("native ledger rejects single-host, incomplete, or substituted C/C++ package evidence", () => {
+	const current = new URL("../candidate-226b7fe8/",dir), name = "nominal-subtype-native";
+	const bytes = key=>readFileSync(new URL(key+".json",current));
+	const next = JSON.parse(bytes("ledger")), profiles = ["c","cpp"];
+	// Synthetic inputs test the join only; they are never written to the release ledger.
+	const make = () => ({
+		schemaVersion: 1,candidate: next.candidate
+		, scope: "nominal-primitive-subtype-native"
+		, routes: ["ordinary","reviewed"].flatMap(route=>["full","result-only"].map(mode=>({
+			route,mode,producerCommit: next.candidate,profiles
+			, executions: 4,initialExecutions: 2
+			, counts: Object.fromEntries(profiles.map(p=>[p,nominalPrimitiveSubtypeNativeCounts[p][mode]]))
+			, runtime: {platform: "linux",arch: "x64",glibc: "2.39"}
+			, floor: "2.38",dispatchObserved: false
+			, receiptSha256: "a".repeat(64),tapSha256: "b".repeat(64)
+			, packages: profiles.map(profile=>({
+				profile
+				, artifact: {path: "archives/nominalprimitivesubtypes-1.0.0-"+profile+".tar.gz",sha256: "c".repeat(64),bytes: 1}
+				, receiptSha256: "d".repeat(64),packageFileSetSha256: "e".repeat(64)
+			}))
+		})))
+	});
+	const check = receipt => {
+		const raw = Buffer.from(JSON.stringify(receipt)), pin = {voComment: 1,sha256: sha256(raw)};
+		return nominalCandidateSlices({...next,nominalSubtypeNative: pin},k=>k===name ? raw : bytes(k));
+	};
+	const slices = check(make());
+	for(const host of profiles)
+	{
+		const items = slices.get(host);
+		assert.equal(items.length,8);
+		assert.deepEqual(items.filter(s=>s.evidence.includes("result-only")).map(s=>s.position),["result","result"]);
+	}
+	for(const mutate of [
+		r=>r.routes.pop(),r=>r.routes[0].packages.pop()
+		, r=>{r.routes[0].profiles = ["cpp","c"];}
+		, r=>{r.routes[0].packages[1].artifact.path = r.routes[0].packages[0].artifact.path;}
+		, r=>{r.routes[1].packages[1].packageFileSetSha256 = "";}
+		, r=>{r.routes[0].counts.c = r.routes[0].counts.cpp;}
+		, r=>{r.routes[0].initialExecutions = 1;}
+		, r=>{r.routes[0].producerCommit = ledger.candidate;}
+	]) {
+		const receipt = make(); mutate(receipt); assert.throws(()=>check(receipt));
+	}
 });

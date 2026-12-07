@@ -10,14 +10,17 @@ import { inspectCallbackSubtypeHostedArtifact,extractCallbackSubtypeHostedArtifa
 import { checkNominalPrimitiveSubtypeNpmCiRecords } from "../tests/helpers/nominal-primitive-subtype-npm-ci-report.mjs";
 import { checkNominalPrimitiveSubtypeBrowserCiRecords } from "../tests/helpers/nominal-primitive-subtype-browser-ci-report.mjs";
 import { checkNominalPrimitiveSubtypePythonCiRecords } from "../tests/helpers/nominal-primitive-subtype-python-ci-report.mjs";
+import { checkNominalPrimitiveSubtypeNativeCiRecords } from "../tests/helpers/nominal-primitive-subtype-native-ci-report.mjs";
 import { downloadOwnedCandidateZip } from "./lib/owned-candidate-replay.mjs";
 
-const browser = process.argv[2]==="--browser", python = process.argv[2]==="--python";
-const [candidate,id,output,...extra] = process.argv.slice(browser || python ? 3 : 2);
+const args = process.argv.slice(2), lane = args[0]?.startsWith("--") ? args.shift().slice(2) : "npm";
+assert.ok(["npm","browser","python","native"].includes(lane),"Unknown nominal-Subtype lane");
+const browser = lane==="browser", python = lane==="python", native = lane==="native", usesLibc = python || native;
+const [candidate,id,output,...extra] = args;
 assert.match(candidate,/^[0-9a-f]{40}$/u);
 assert.match(id,/^[1-9]\d*$/u);
-assert.ok(output && !extra.length,"Expected: [--browser|--python] <full candidate SHA> <run ID> <new evidence directory>");
-const repo = "seanmorris/lean-bridge", prefix = "nominal-primitive-subtype-"+(python ? "python" : browser ? "browser" : "npm");
+assert.ok(output && !extra.length,"Expected: [--npm|--browser|--python|--native] <full candidate SHA> <run ID> <new evidence directory>");
+const repo = "seanmorris/lean-bridge", prefix = "nominal-primitive-subtype-"+lane;
 const api = path=>execFileSync("gh",["api","--hostname","github.com","repos/"+repo+"/actions/"+path],{maxBuffer: 16<<20,timeout: 90_000});
 const runBytes = api("runs/"+id), run = JSON.parse(runBytes);
 assert.equal(String(run.id),id);
@@ -34,11 +37,13 @@ assert.equal(uploads.total_count,1); assert.equal(uploads.artifacts.length,1);
 const jobBytes = api("jobs/"+jobs.jobs[0].id), job = JSON.parse(jobBytes);
 const artifactBytes = api("artifacts/"+uploads.artifacts[0].id), artifact = JSON.parse(artifactBytes);
 const jobName = python ? "Four primitive-base nominal selections on both Python floors"
-	: "Four primitive-base nominal Subtype selections in "+(browser ? "Node and three browsers" : "npm");
+	: native ? "Four primitive-base nominal selections in C and C++"
+		: "Four primitive-base nominal Subtype selections in "+(browser ? "Node and three browsers" : "npm");
 assert.equal(job.id,jobs.jobs[0].id); assert.equal(job.run_attempt,run.run_attempt);
 assert.equal(job.run_id,run.id); assert.equal(job.head_sha,candidate);
 assert.equal(job.name,jobName); assert.equal(job.conclusion,"success");
-const acceptance = python ? "Require both source routes and API modes on both Python floors" : "Require both source routes and both primitive-base nominal API modes";
+const acceptance = python ? "Require both source routes and API modes on both Python floors"
+	: native ? "Require both source routes and API modes in C and C++" : "Require both source routes and both primitive-base nominal API modes";
 for(const name of [acceptance,"Preserve original and partial installed records",...python ? ["Select Python 3.11","Select Python 3.12"] : []])
 	assert.deepEqual(job.steps.filter(s=>s.name===name).map(s=>s.conclusion),["success"]);
 assert.equal(artifact.id,uploads.artifacts[0].id);
@@ -46,13 +51,13 @@ assert.equal(artifact.name,prefix+"-"+candidate);
 assert.equal(artifact.expired,false);
 assert.equal(artifact.workflow_run.id,run.id);
 assert.equal(artifact.workflow_run.head_sha,candidate);
-assert.ok(artifact.size_in_bytes>0 && artifact.size_in_bytes<=(python ? 256 : 16)*1024**2);
+assert.ok(artifact.size_in_bytes>0 && artifact.size_in_bytes<=(native ? 512 : python ? 256 : 16)*1024**2);
 assert.ok(Date.parse(job.started_at)<=Date.parse(artifact.created_at) && Date.parse(artifact.created_at)<=Date.parse(job.completed_at));
 const log = api("jobs/"+job.id+"/logs").toString();
-const versions = log.matchAll(python ? /^\S+ Processing triggers for libc-bin \((2\.\d+)-/gmu : /^\S+ node: (v22\.\d+\.\d+)\s*$/gmu);
+const versions = log.matchAll(usesLibc ? /^\S+ Processing triggers for libc-bin \((2\.\d+)-/gmu : /^\S+ node: (v22\.\d+\.\d+)\s*$/gmu);
 const observed = [...new Set(Array.from(versions,v=>v[1]))];
 assert.equal(observed.length,1,"Expected one runtime version from the hosted runner log");
-const runtime = {[python ? "glibc" : "node"]: observed[0],platform: "linux",arch: "x64"};
+const runtime = {[usesLibc ? "glibc" : "node"]: observed[0],platform: "linux",arch: "x64"};
 await mkdir(output);
 const root = await realpath(output), selected = {"artifact-zip": join(root,"artifact.zip")};
 for(const [key,bytes] of [["run",runBytes],["job",jobBytes],["artifact",artifactBytes]])
@@ -64,7 +69,7 @@ const space = await statfs(root);
 assert.ok(space.bavail*space.bsize>artifact.size_in_bytes + 128*1024**2,"Not enough free space for original ZIP");
 await downloadOwnedCandidateZip(artifact,selected["artifact-zip"]);
 const {hostedRun} = await inspectCallbackSubtypeHostedArtifact(selected,{workflow: run.path,jobName,artifactPrefix: prefix});
-if(python)
+if(usesLibc)
 {
 	const listing = execFileSync("/usr/bin/unzip",["-Z","-t",selected["artifact-zip"]],{encoding: "utf8",env: {...process.env,LC_ALL: "C"}});
 	const bytes = Number(listing.match(/(\d+) bytes uncompressed/u)?.[1]), scratch = await statfs(tmpdir());
@@ -81,9 +86,10 @@ try
 		const read = path=>readFile(join(directory,path)), tapBytes = await readFile(tap);
 		const selection = {route,mode,producer: candidate,directory,tap};
 		const inputs = {read,runtime,tap: tapBytes.toString()};
-		const additional = {}, receiptName = python ? "package-set-receipt.json" : "component-package-receipt.json";
+		const additional = {}, receiptName = usesLibc ? "package-set-receipt.json" : "component-package-receipt.json";
 		let checked;
 		if(python) checked = await checkNominalPrimitiveSubtypePythonCiRecords({...selection,glibc: "2.38"},inputs);
+		else if(native) checked = await checkNominalPrimitiveSubtypeNativeCiRecords({...selection,glibc: "2.38"},inputs);
 		else if(browser)
 		{
 			const runtimeFile = join(folder,"runtime-before.json"), before = await readFile(runtimeFile);
