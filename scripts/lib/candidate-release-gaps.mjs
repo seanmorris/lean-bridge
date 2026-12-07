@@ -4,6 +4,7 @@ import { sha256 } from "../../src/capsule/node.mjs";
 import { ownedCheckedRecordHostedRoutes as routes } from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 import { ownedCheckedRecordPromotionProfiles as hosts } from "../../tests/helpers/owned-checked-record-promotion.mjs";
 import { nominalPrimitiveSubtypeBrowserEngines,nominalPrimitiveSubtypeBrowserProfiles } from "../../tests/helpers/nominal-primitive-subtype-browser-fixture.mjs";
+import { nominalPrimitiveSubtypePythonCounts,nominalPrimitiveSubtypePythonMinors } from "../../tests/helpers/nominal-primitive-subtype-python-fixture.mjs";
 
 /**
  * Check each receipt against its VO digest, target and route identity before joining.
@@ -58,7 +59,7 @@ export function checkedCandidateSlices(ledger, read)
 }
 
 /**
- * Match two independent receipts to disjoint Node and browser profiles, using the same four handoffs.
+ * Join Node and browser receipts for identical npm handoffs; verify Python against its own wheels.
  *
  * @param ledger - Current candidate ledger.
  * @param read - Read the stored receipt bytes.
@@ -66,10 +67,11 @@ export function checkedCandidateSlices(ledger, read)
 export function nominalCandidateSlices(ledger, read)
 {
 	const slices = new Map(), handoffs = new Map();
-	for(const lane of ["npm","browser"])
-	{
-		const browser = lane==="browser", pin = browser ? ledger.nominalSubtypeBrowser : ledger.nominalSubtypeNpm;
-		const profiles = browser ? nominalPrimitiveSubtypeBrowserProfiles : ["node-javascript","node-typescript"];
+	for(const [lane,pin,profiles] of [
+		["npm",ledger.nominalSubtypeNpm,["node-javascript","node-typescript"]]
+		, ["browser",ledger.nominalSubtypeBrowser,nominalPrimitiveSubtypeBrowserProfiles]
+		, ["python",ledger.nominalSubtypePython,["python"]]
+	]) {
 		const raw = read("nominal-subtype-"+lane);
 		assert.equal(sha256(raw),pin.sha256,"Wrong nominal-Subtype "+lane+" receipt");
 		const receipt = JSON.parse(raw);
@@ -81,9 +83,26 @@ export function nominalCandidateSlices(ledger, read)
 		{
 			const full = row.mode==="full", key = row.route+"-"+row.mode;
 			assert.equal(row.producerCommit,ledger.candidate);
-			assert.equal(row.checks,full ? 1213 : 578);
-			assert.equal(row.rejections,full ? 283 : 0);
-			if(browser)
+			if(lane!=="python")
+			{
+				assert.equal(row.checks,full ? 1213 : 578);
+				assert.equal(row.rejections,full ? 283 : 0);
+			}
+			if(lane==="python")
+			{
+				assert.equal(receipt.schemaVersion,1);
+				assert.deepEqual(row.minors,nominalPrimitiveSubtypePythonMinors);
+				assert.deepEqual(row.counts,nominalPrimitiveSubtypePythonCounts[row.mode]);
+				assert.equal(row.executions,4);
+				assert.equal(row.floor,"2.38");
+				assert.equal(row.runtime.platform,"linux"); assert.equal(row.runtime.arch,"x64");
+				assert.match(row.runtime.glibc,/^2\.\d+$/u);
+				assert.ok(Number(row.runtime.glibc.split(".")[1])>=38);
+				assert.equal(row.dispatchObserved,false);
+				assert.equal(row.handoff.archivePath,"handoff/archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl");
+				for(const digest of [row.handoff.archiveSha256,row.receiptSha256,row.tapSha256]) assert.match(digest,/^[a-f0-9]{64}$/u);
+			}
+			else if(lane==="browser")
 			{
 				assert.deepEqual(row.profiles,profiles);
 				assert.deepEqual(row.engines,nominalPrimitiveSubtypeBrowserEngines);

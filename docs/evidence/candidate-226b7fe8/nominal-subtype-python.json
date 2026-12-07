@@ -1,0 +1,169 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:5cce62b685b463cdd798323d20dcfc7baec7e94af8d4e0306427de107b2d0bd1",
+      "bytes": 208004635,
+      "createdAt": "2026-12-07T12:39:50Z",
+      "expiresAt": "2027-01-06T12:39:42Z",
+      "id": 16059798258,
+      "name": "nominal-primitive-subtype-python-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "5cce62b685b463cdd798323d20dcfc7baec7e94af8d4e0306427de107b2d0bd1"
+    },
+    "createdAt": "2026-12-07T12:16:40Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-07T12:39:54Z",
+      "id": 146626324478,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Four primitive-base nominal selections on both Python floors",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085460",
+      "startedAt": "2026-12-07T12:16:44Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47818393102,
+    "updatedAt": "2026-12-07T12:39:54Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47818393102",
+    "workflow": ".github/workflows/nominal-primitive-subtype-python.yml"
+  },
+  "routes": [
+    {
+      "counts": {
+        "checks": 1225,
+        "rejections": 283,
+        "rounds": 256,
+        "snapshotControls": 9,
+        "wordBits": 64
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorModules": 21,
+      "handoff": {
+        "archivePath": "handoff/archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "archiveSha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f",
+        "members": 31
+      },
+      "minors": [
+        "3.11",
+        "3.12"
+      ],
+      "mode": "full",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "f8f6b203d7f04bb98d6f5dc7b0e7dadf6771d7e2cc46c7c40b308d097d4b54e3",
+      "records": 64,
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "69290e6d09df610096a255343b3aa5138aeb3b478ff840c78475aefd6336abd0"
+    },
+    {
+      "counts": {
+        "checks": 587,
+        "rejections": 0,
+        "rounds": 256,
+        "snapshotControls": 9,
+        "wordBits": 64
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorModules": 21,
+      "handoff": {
+        "archivePath": "handoff/archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "archiveSha256": "858eab1267eb3dc452434ceebe4196ef687c3a801a7a0bb114ba77e83c124ab5",
+        "members": 31
+      },
+      "minors": [
+        "3.11",
+        "3.12"
+      ],
+      "mode": "result-only",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "01256cd681194e0ab928d630c559318d383f3fc4e14f6d519f812971f690d7e8",
+      "records": 64,
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "04dd7941653e23e5d96d267565932162eaca03cde2b1dfa8c79ff59bc8ccbd24"
+    },
+    {
+      "counts": {
+        "checks": 1225,
+        "rejections": 283,
+        "rounds": 256,
+        "snapshotControls": 9,
+        "wordBits": 64
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorModules": 21,
+      "handoff": {
+        "archivePath": "handoff/archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "archiveSha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef",
+        "members": 31
+      },
+      "minors": [
+        "3.11",
+        "3.12"
+      ],
+      "mode": "full",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "a33b2c967493f21bcaba49b1a911c393f421669fc2aeeabc849c6a27a03c43f6",
+      "records": 66,
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "28b5a42a7a64c19942b35313b6c2a54986aac34c98d89c44ac6d7e278728a86c"
+    },
+    {
+      "counts": {
+        "checks": 587,
+        "rejections": 0,
+        "rounds": 256,
+        "snapshotControls": 9,
+        "wordBits": 64
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorModules": 21,
+      "handoff": {
+        "archivePath": "handoff/archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "archiveSha256": "46cd528747590cbb777f0b4c2e31508c81c3f23aec0beb4a4456eb70e922f541",
+        "members": 31
+      },
+      "minors": [
+        "3.11",
+        "3.12"
+      ],
+      "mode": "result-only",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "receiptSha256": "f9b5d1f6d7910636e17ce66a7752b4a623fdc2162cbfab803daaf8da47b20e04",
+      "records": 66,
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "e2d047593f204746448cd23e74e7ea09e81ab4704d7ad08f18ee8bb5a789ed33"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "nominal-primitive-subtype-python"
+}

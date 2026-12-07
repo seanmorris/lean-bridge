@@ -2,7 +2,7 @@
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**30 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, and 18 for browser JavaScript, React, and workers. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. Neither receipt qualifies direct primitive APIs or callbacks.
+**36 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, and 6 for Python. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.
 
 ```sh
 npm run --silent candidate:gaps -- --candidate 226b7fe8
@@ -12,7 +12,7 @@ npm run --silent candidate:gaps -- --candidate 226b7fe8 --rows node-typescript
 To replay the npm receipt from its original GitHub upload, use a new directory. The checker requires the candidate Git object, authenticated GitHub CLI access, and the original Actions archive and job log.
 
 ```sh
-node scripts/check-nominal-subtype-npm-candidate.mjs \
+node scripts/check-nominal-subtype-candidate.mjs \
   226b7fe8db2bfef130b0587bcfabd9b218e1f759 47795643655 build/npm-47795643655-replay
 ```
 
@@ -31,6 +31,18 @@ The [browser job](https://github.com/seanmorris/lean-bridge/actions/runs/4780558
 Replay the browser upload separately:
 
 ```sh
-node scripts/check-nominal-subtype-npm-candidate.mjs --browser \
+node scripts/check-nominal-subtype-candidate.mjs --browser \
   226b7fe8db2bfef130b0587bcfabd9b218e1f759 47805586712 build/browser-47805586712-replay
+```
+
+## Python wheel coverage
+
+The [Python wheel job](https://github.com/seanmorris/lean-bridge/actions/runs/47818393102/job/146626324478) ran each caller on CPython 3.11 and 3.12, first after offline installation and again after moving the installation. [VO #1224 receipt 5928](nominal-subtype-python.json) records all four wheel digests and 16 executions. Each full caller ran 1,225 checks, including 283 rejections; each result-only caller ran 587 checks. Both Python versions exercise the same six cells.
+
+To replay the original upload, point `TMPDIR` at a filesystem with room for the extracted wheels. The checker retains the downloaded ZIP in the new evidence directory and removes its temporary extraction.
+
+```sh
+mkdir -p build
+TMPDIR="$PWD/build" node scripts/check-nominal-subtype-candidate.mjs --python \
+  226b7fe8db2bfef130b0587bcfabd9b218e1f759 47818393102 build/python-47818393102-replay
 ```
