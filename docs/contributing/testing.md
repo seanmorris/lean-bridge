@@ -372,10 +372,11 @@ npm run compare:candidate:wit -- "$CANDIDATE_SHA" \
 ```
 
 The comparison works offline with those trusted hashes and the retained bundles.
-It requires distinct GitHub-hosted jobs and verifies each handoff against its
-receipt. The outer Actions ZIPs may differ; the four **package archives and their
-receipts** must match their counterparts byte for byte. A mismatch writes both
-sides to the report and exits nonzero; invalid inputs do not produce a report.
+It requires distinct GitHub-hosted jobs, checks both logs for a Lean compilation
+for every route, and verifies each handoff against its receipt. The outer Actions
+ZIPs may differ; each of the four package archives and its receipt must match
+the corresponding files from the other build byte for byte. A mismatch writes
+both sides to the report and exits nonzero; invalid inputs do not produce a report.
 
 ### Check PHP-Wasm owned-context isolation
 

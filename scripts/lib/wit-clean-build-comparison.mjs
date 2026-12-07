@@ -12,6 +12,23 @@ import { assertOwnedCandidateRun, assertOwnedCandidateArtifact } from "./owned-c
 const lane = ownedCheckedRecordHostedLanes.wit;
 
 /**
+ * Require the hosted compiler diagnostic once for each route, not just an archive upload.
+ *
+ * @param log - Original acceptance TAP bound to the authenticated upload.
+ * @param digest - Log identity from the successful WIT verifier.
+ */
+export function assertWitCompileSteps(log, digest)
+{
+	assert.equal(sha256(log), digest, "Wrong WIT acceptance log");
+	const lines = log.toString("utf8").split(/\r?\n/u);
+	for(const route of ownedCheckedRecordHostedRoutes)
+	{
+		const marker = "# wit/" + route + ": Compiling checked native Lean exports";
+		assert.equal(lines.filter(line => line === marker).length, 1, "Expected one compilation for " + route);
+	}
+}
+
+/**
  * Reopen a successful WIT verifier bundle using an independently retained acceptance hash.
  *
  * @param candidate - Requested full Git commit.
@@ -46,6 +63,8 @@ export async function readWitBuild(candidate, directory, pin)
 	const zip = await extractCallbackSubtypeHostedArtifact(selected["artifact-zip"]);
 	try
 	{
+		const log = await readFile(join(zip.root, lane.ci, "acceptance.log"));
+		assertWitCompileSteps(log, acceptance.producer.acceptanceLogSha256);
 		const routes = [];
 		for(const row of acceptance.producer.routes)
 		{

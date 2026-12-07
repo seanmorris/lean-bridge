@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { compareWitBuilds, readWitBuild } from "../../scripts/lib/wit-clean-build-comparison.mjs";
+import { assertWitCompileSteps, compareWitBuilds, readWitBuild } from "../../scripts/lib/wit-clean-build-comparison.mjs";
 import { ownedCheckedRecordHostedRoutes } from "./owned-checked-record-hosted-contracts.mjs";
 
 const build = id => {
@@ -28,6 +28,18 @@ test("reject a changed acceptance receipt or a different commit before opening t
 	await writeFile(join(dir, "acceptance.json"), bytes);
 	await assert.rejects(readWitBuild(commit, dir, "a".repeat(64)), /trusted digest/u);
 	await assert.rejects(readWitBuild("d".repeat(40), dir, sha256(bytes)), {code: "ERR_ASSERTION"});
+});
+
+test("require a compiler invocation for each route, not just passing install or reassembly tests", () => {
+	const lines = ownedCheckedRecordHostedRoutes.map(route => "# wit/" + route + ": Compiling checked native Lean exports");
+	const log = Buffer.from(lines.join("\n"));
+	assertWitCompileSteps(log,sha256(log));
+	assert.throws(() => assertWitCompileSteps(log,"a".repeat(64)), /Wrong WIT acceptance log/u);
+	for(const entries of [lines.slice(1), [...lines, lines[0]]])
+	{
+		const changed = Buffer.from(entries.join("\n"));
+		assert.throws(() => assertWitCompileSteps(changed,sha256(changed)), /Expected one compilation/u);
+	}
 });
 
 test("different Actions wrappers do not make identical package bytes differ", () => {
