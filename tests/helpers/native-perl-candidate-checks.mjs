@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob } from "../../scripts/lib/owned-candidate-origin.mjs";
-import { checkNativePerlCandidateReport } from "../../scripts/lib/native-perl-candidate.mjs";
+import { checkNativePerlCandidateReport, perlCandidateChecks } from "../../scripts/lib/native-perl-candidate.mjs";
+import { assertCompileSteps, compareOwnedBuilds } from "../../scripts/lib/owned-clean-build-comparison.mjs";
+import { sha256 } from "../../src/capsule/node.mjs";
 import { ownedCheckedRecordHostedLanes as lanes, ownedCheckedRecordHostedRoutes as routes } from "./owned-checked-record-hosted-contracts.mjs";
 
 const sha = "f".repeat(40), repo = {full_name: "seanmorris/lean-bridge"};
@@ -79,4 +81,54 @@ test("Perl requires both install modes for each named ABI in every route", () =>
 	assert.throws(() => checkNativePerlCandidateReport("perl",{reports},rows));
 	rows[1].checks[keys[0].replace("5.36.3","5.40.0")] = 9;
 	assert.throws(() => checkNativePerlCandidateReport("perl",{reports},rows));
+});
+
+test("clean build comparison binds the native Lean and per-ABI XS compiler log to every route", () => {
+	const abis = ["5.36.3-threaded","5.36.3-unthreaded","5.38.2-threaded","5.38.2-unthreaded"];
+	const native = routes.map(route => "# "+route+": Compiling checked native Lean exports");
+	const xs = routes.flatMap(route => abis.map(abi => "# "+route+": Compiling XS for /work/.toolchains/perl/"+abi+"/bin/perl"));
+	const check = (lane, lines) => {
+		const log = Buffer.from(lines.join("\n"));
+		assertCompileSteps(lane,log,sha256(log));
+	};
+	check("native",native);
+	check("perl",[...native,...xs]);
+	assert.throws(() => check("native",native.slice(1)), /Expected one compilation/u);
+	assert.throws(() => check("perl",[...native,...xs.slice(1)]), /XS compilation/u);
+	assert.throws(() => check("perl",[...native,...xs,xs[0]]), /XS compilation/u);
+});
+
+test("compare counts by Perl ABI and mode without making the runner path part of the result", () => {
+	const make = (root,n) => {
+		const checks = {};
+		for(const v of ["5.36.3","5.38.2"]) for(const f of ["threaded","unthreaded"])
+			for(const m of ["build-xs","prebuilt-only"]) checks[root+"/.toolchains/perl/"+v+"-"+f+"/bin/perl/"+m] = n;
+		return {route: routes[0], checks};
+	};
+	assert.deepEqual(perlCandidateChecks(make("/a",3)),perlCandidateChecks(make("/b",3)));
+	assert.notDeepEqual(perlCandidateChecks(make("/a",3)),perlCandidateChecks(make("/a",2)));
+	const duplicate = make("/a",3);
+	duplicate.checks["/b/.toolchains/perl/5.36.3-threaded/bin/perl/build-xs"] = 3;
+	assert.throws(() => perlCandidateChecks(duplicate));
+});
+
+test("do not cross-credit paired jobs or overlook a changed second package in one route", () => {
+	const make = (profile,id) => {
+		const source = {runId: id, jobId: id+2, runner: "host-"+id, artifactId: id+4};
+		const entries = routes.map(route => {
+			const archives = ["component","runtime"].map(path => ({path,bytes: 2,sha256: "c".repeat(64)}));
+			return {route,receiptSha256: "b".repeat(64),archives,checks: {c: 14,cpp: 3}};
+		});
+		return {profile,candidate: sha,source,routes: entries};
+	};
+	const first = make("native",1), second = make("native",2);
+	assert.throws(() => compareOwnedBuilds(first,make("perl",2)), /different profiles/u);
+	const matched = compareOwnedBuilds(first,second);
+	assert.equal(matched.scope,"native-owned-checked-records-clean-builds");
+	assert.equal(matched.status,"identical");
+	second.routes[3].archives[1].sha256 = "d".repeat(64);
+	const drift = compareOwnedBuilds(first,second);
+	assert.equal(drift.status,"different");
+	assert.deepEqual(drift.routes[3].differences,["archives"]);
+	assert.deepEqual(drift.routes[3].baseline.archives,first.routes[3].archives);
 });

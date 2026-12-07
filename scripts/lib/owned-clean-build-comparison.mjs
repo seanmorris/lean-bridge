@@ -1,61 +1,80 @@
 /** @file Compare release bytes, not the logs and timestamps in their Actions ZIPs. */
 import assert from "node:assert/strict";
-import { readFile, realpath, rm } from "node:fs/promises";
+import { readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { sha256 } from "../../src/capsule/node.mjs";
+import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { extractCallbackSubtypeHostedArtifact, inspectCallbackSubtypeHostedArtifact } from "../../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { ownedCheckedRecordHostedLanes, ownedCheckedRecordHostedRoutes } from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
-import { assertOwnedCandidateRun, assertOwnedCandidateArtifact } from "./owned-candidate-origin.mjs";
+import { assertOwnedCandidateRun, assertOwnedCandidateArtifact, selectOwnedCandidateJob } from "./owned-candidate-origin.mjs";
+import { perlAbis, perlCandidateChecks } from "./native-perl-candidate.mjs";
 
-const lane = ownedCheckedRecordHostedLanes.wit;
+const requireProfile = profile => assert.ok(["wit","native","perl"].includes(profile), "Unsupported comparison profile");
 
 /**
  * Require the hosted compiler diagnostic once for each route, not just an archive upload.
  *
+ * @param profile - Selected verifier lane.
  * @param log - Original acceptance TAP bound to the authenticated upload.
- * @param digest - Log identity from the successful WIT verifier.
+ * @param digest - Log identity from the successful installed verifier.
  */
-export function assertWitCompileSteps(log, digest)
+export function assertCompileSteps(profile, log, digest)
 {
-	assert.equal(sha256(log), digest, "Wrong WIT acceptance log");
+	requireProfile(profile);
+	assert.equal(sha256(log), digest, "Wrong acceptance log");
 	const lines = log.toString("utf8").split(/\r?\n/u);
 	for(const route of ownedCheckedRecordHostedRoutes)
 	{
-		const marker = "# wit/" + route + ": Compiling checked native Lean exports";
+		const marker = "# " + (profile === "wit" ? "wit/" : "") + route + ": Compiling checked native Lean exports";
 		assert.equal(lines.filter(line => line === marker).length, 1, "Expected one compilation for " + route);
+		if(profile === "perl")
+		{
+			const prefix = "# " + route + ": Compiling XS for ";
+			const abis = lines.filter(line => line.startsWith(prefix)).map(line =>
+				line.slice(prefix.length).match(/(?:^|\/)\.toolchains\/perl\/([^/]+)\/bin\/perl$/u)?.[1]);
+			assert.deepEqual(abis.toSorted(), perlAbis.toSorted(), "Expected XS compilation for each pinned Perl ABI: "+route);
+		}
 	}
 }
 
 /**
- * Reopen a successful WIT verifier bundle using an independently retained acceptance hash.
+ * Reopen a successful verifier bundle using an independently retained acceptance hash.
  *
+ * @param profile - Expected installed package lane.
  * @param candidate - Requested full Git commit.
- * @param directory - Output from check:candidate:wit.
+ * @param directory - Output from the lane's candidate verifier.
  * @param pin - SHA-256 of the previously accepted receipt, from the evidence ledger.
  */
-export async function readWitBuild(candidate, directory, pin)
+export async function readOwnedBuild(profile, candidate, directory, pin)
 {
+	requireProfile(profile);
+	const lane = ownedCheckedRecordHostedLanes[profile];
 	assert.match(candidate, /^[a-f0-9]{40}$/u);
 	assert.match(pin, /^[a-f0-9]{64}$/u);
 	const root = await realpath(directory), bytes = await readFile(join(root, "acceptance.json"));
 	assert.equal(sha256(bytes), pin, "Acceptance receipt differs from its trusted digest");
 	const acceptance = JSON.parse(bytes);
 	assert.equal(acceptance.schemaVersion, 1);
-	assert.equal(acceptance.scope, "wit-owned-checked-records");
+	assert.equal(acceptance.scope, profile+"-owned-checked-records");
 	assert.equal(acceptance.candidate, candidate);
-	assert.equal(acceptance.producer.lane, "wit");
+	assert.equal(acceptance.producer.lane, profile);
 	assert.equal(acceptance.producer.producerCommit, candidate);
 	const selected = {"artifact-zip": join(root, "artifact.zip")};
 	for(const name of ["run", "job", "artifact"]) selected[name+"-json"] = join(root, name+".json");
 	const [run, job, artifact] = await Promise.all(["run", "job", "artifact"].map(async name =>
 		JSON.parse(await readFile(selected[name+"-json"]))));
-	assertOwnedCandidateRun("wit", run, String(acceptance.hosted.runId), candidate);
-	assertOwnedCandidateArtifact("wit", run, job, artifact);
-	const hosted = await inspectCallbackSubtypeHostedArtifact(selected, {
-		workflow: lane.workflow, jobName: lane.job, artifactPrefix: lane.prefix
-	});
+	assertOwnedCandidateRun(profile, run, String(acceptance.hosted.runId), candidate);
+	assertOwnedCandidateArtifact(profile, run, job, artifact);
+	const contract = {workflow: lane.workflow, jobName: lane.job, artifactPrefix: lane.prefix};
+	if(profile !== "wit")
+	{
+		const jobs = await readFile(join(root,"attempt-jobs.json"));
+		assert.equal(sha256(jobs), acceptance.attemptJobsSha256, "Wrong paired workflow jobs");
+		assert.equal(selectOwnedCandidateJob(profile,JSON.parse(jobs),run),job.id);
+		contract.conclusions = {run: run.conclusion, job: "success"};
+	}
+	const hosted = await inspectCallbackSubtypeHostedArtifact(selected, contract);
 	assert.deepEqual(hosted.hostedRun, acceptance.hosted, "Wrong Actions attempt or uploaded bytes");
 	assert.equal(job.runner_group_name, "GitHub Actions", "Require independent hosted builds");
 	assert.ok(job.runner_name);
@@ -64,7 +83,7 @@ export async function readWitBuild(candidate, directory, pin)
 	try
 	{
 		const log = await readFile(join(zip.root, lane.ci, "acceptance.log"));
-		assertWitCompileSteps(log, acceptance.producer.acceptanceLogSha256);
+		assertCompileSteps(profile, log, acceptance.producer.acceptanceLogSha256);
 		const routes = [];
 		for(const row of acceptance.producer.routes)
 		{
@@ -77,14 +96,15 @@ export async function readWitBuild(candidate, directory, pin)
 			assert.equal(result.archives, row.archives);
 			const archives = receipt.packages.flatMap(pkg => pkg.artifacts);
 			assert.equal(archives.reduce((n, a) => n + a.bytes, 0), row.archiveBytes);
-			routes.push({route: row.route, receiptSha256: result.receiptSha256, archives, checks: row.checks["wit-wasi"]});
+			const checks = profile === "wit" ? row.checks["wit-wasi"] : profile === "perl" ? perlCandidateChecks(row) : row.checks;
+			routes.push({route: row.route, receiptSha256: result.receiptSha256, archives, checks});
 		}
 		const source = {
 			runId: run.id, attempt: run.run_attempt, jobId: job.id
 			, runner: job.runner_name, artifactId: artifact.id
 			, zipSha256: hosted.hostedRun.artifact.sha256, acceptanceSha256: pin
 		};
-		return {candidate, source, routes};
+		return {profile, candidate, source, routes};
 	}
 	finally
 	{
@@ -98,8 +118,10 @@ export async function readWitBuild(candidate, directory, pin)
  * @param first - Baseline authenticated build.
  * @param second - Independently dispatched and authenticated build.
  */
-export function compareWitBuilds(first, second)
+export function compareOwnedBuilds(first, second)
 {
+	requireProfile(first.profile);
+	assert.equal(first.profile, second.profile, "Cannot compare different profiles");
 	assert.equal(first.candidate, second.candidate, "Cannot compare different commits");
 	for(const field of ["runId", "jobId", "runner", "artifactId"])
 		assert.notEqual(first.source[field], second.source[field], "Not two independent builds: "+field);
@@ -111,8 +133,28 @@ export function compareWitBuilds(first, second)
 	});
 	const status = routes.some(row => row.differences.length) ? "different" : "identical";
 	return {
-		schemaVersion: 1, scope: "wit-owned-checked-records-clean-builds"
+		schemaVersion: 1, scope: first.profile+"-owned-checked-records-clean-builds"
 		, candidate: first.candidate, status, builds: [first.source, second.source]
 		, routes
 	};
+}
+
+/**
+ * Read the two accepted bundles sequentially and write a new report; never overwrite evidence.
+ *
+ * @param profile - Expected package lane.
+ * @param args - Commit, two directory/acceptance-hash pairs, and a new report path.
+ */
+export async function writeOwnedBuildComparison(profile, args)
+{
+	requireProfile(profile);
+	assert.equal(args.length, 6, "Expected: <commit> <first-dir> <first-acceptance-sha256> <second-dir> <second-acceptance-sha256> <new-report>");
+	const [commit, first, firstPin, second, secondPin, output] = args;
+	assert.notEqual(firstPin, secondPin, "Supply receipts for two independent builds");
+	const baseline = await readOwnedBuild(profile, commit, first, firstPin);
+	const rebuild = await readOwnedBuild(profile, commit, second, secondPin);
+	const report = compareOwnedBuilds(baseline, rebuild);
+	await writeFile(output, canonicalJson(report), {flag: "wx"});
+	console.log(report.status + ": " + output);
+	return report.status === "identical" ? 0 : 1;
 }

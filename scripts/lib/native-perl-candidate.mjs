@@ -2,8 +2,25 @@
 import assert from "node:assert/strict";
 import { ownedCheckedRecordHostedRoutes } from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 
-const perlCells = ["5.36.3", "5.38.2"].flatMap(version => ["threaded", "unthreaded"].flatMap(flavor =>
-	["prebuilt-only", "build-xs"].map(mode => version + "-" + flavor + "/bin/perl/" + mode))).toSorted();
+export const perlAbis = Object.freeze(["5.36.3", "5.38.2"].flatMap(version =>
+	["threaded","unthreaded"].map(flavor => version+"-"+flavor)));
+const perlCells = perlAbis.flatMap(abi => ["prebuilt-only", "build-xs"].map(mode => abi+"/bin/perl/"+mode)).toSorted();
+
+/**
+ * Drop only the runner checkout prefix; preserve the ABI, installation mode and check count.
+ *
+ * @param row - One replayed route.
+ */
+export function perlCandidateChecks(row)
+{
+	const cells = Object.entries(row.checks).map(([key,count]) => {
+		const match = key.match(/(?:^|\/)\.toolchains\/perl\/([^/]+\/bin\/perl\/[^/]+)$/u);
+		assert.ok(match, "Expected a pinned Perl interpreter and install mode");
+		return [match[1],count];
+	});
+	assert.deepEqual(cells.map(([key]) => key).toSorted(), perlCells, row.route);
+	return Object.fromEntries(cells);
+}
 
 /**
  * Check the observed native relocation and exact Perl ABI/mode rows after receipt and source replay.
@@ -34,14 +51,6 @@ export function checkNativePerlCandidateReport(profile, report, rows)
 				}
 			}
 		}
-		else
-		{
-			const cells = Object.keys(row.checks).map(key => {
-				const match = key.match(/(?:^|\/)\.toolchains\/perl\/([^/]+\/bin\/perl\/[^/]+)$/u);
-				assert.ok(match, "Expected a pinned Perl interpreter and install mode");
-				return match[1];
-			});
-			assert.deepEqual(cells.toSorted(), perlCells, row.route);
-		}
+		else perlCandidateChecks(row);
 	}
 }

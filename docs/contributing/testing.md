@@ -359,6 +359,23 @@ Keep each acceptance receipt with its original ZIP and GitHub metadata, includin
 `attempt-jobs.json`. A failed sibling never earns credit from a passing job;
 one dispatch does not establish reproducibility across independent clean builds.
 
+For that comparison, dispatch the same workflow a second time on the same commit.
+Verify both new jobs as above. Use the acceptance hashes recorded for each
+successful job; do not substitute the SHA-256 of an Actions ZIP:
+
+```sh
+npm run compare:candidate:native -- "$CANDIDATE_SHA" \
+  "$FIRST_NATIVE_DIR" "$FIRST_NATIVE_SHA256" "$SECOND_NATIVE_DIR" "$SECOND_NATIVE_SHA256" "$NEW_NATIVE_REPORT"
+npm run compare:candidate:perl -- "$CANDIDATE_SHA" \
+  "$FIRST_PERL_DIR" "$FIRST_PERL_SHA256" "$SECOND_PERL_DIR" "$SECOND_PERL_SHA256" "$NEW_PERL_REPORT"
+```
+
+Each report compares four package handoffs between distinct runs and runners.
+The checker verifies the compiler logs, receipt bytes, every archive's size and
+digest, and the installed check counts. For Perl, it also checks that each route
+compiled XS for all four ABIs. A difference is recorded per route and returns
+a nonzero exit status. C/C++ and Perl receive separate results.
+
 ### Check one WIT/WASI candidate
 
 Dispatch `owned-checked-record-managed.yml` on the candidate ref with
