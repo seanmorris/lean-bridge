@@ -5,9 +5,13 @@ import { ownedCheckedRecordNpmWorkflow } from "../../tests/helpers/owned-checked
 
 const repository = "seanmorris/lean-bridge";
 export const languageCandidates = Object.freeze(["python","ruby","rust"]);
-const groups = [["native","perl"], languageCandidates];
-const groupFor = profile => groups.find(group => group.includes(profile));
-const archiveMiB = new Map([["javascript",128], ["php-wasm",128], ["wit",256], ["native",448], ["perl",224], ...languageCandidates.map(p => [p,224])]);
+export const managedCandidates = Object.freeze(["dotnet","jvm","php"]);
+const groups = [["native","perl"], languageCandidates, [...managedCandidates,"wit"]];
+const groupFor = profile => profile === "wit" ? undefined : groups.find(group => group.includes(profile));
+const archiveMiB = new Map([
+	["javascript",128], ["php-wasm",128], ["wit",256], ["native",448], ["perl",224]
+	, ...[...languageCandidates,...managedCandidates].map(p => [p,224])
+]);
 
 /**
  * Select the single lane job; a managed sweep is not a WIT-only dispatch.

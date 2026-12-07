@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob } from "../../scripts/lib/owned-candidate-origin.mjs";
-import { assertWitCandidateRoute, copyCandidateZip } from "../../scripts/lib/owned-candidate-replay.mjs";
+import { assertManagedCandidateRoute, copyCandidateZip } from "../../scripts/lib/owned-candidate-replay.mjs";
 import { Readable, Writable } from "node:stream";
 import { ownedCheckedRecordHostedLanes } from "./owned-checked-record-hosted-contracts.mjs";
 
@@ -76,10 +76,10 @@ test("WIT checks relocated stdout, result-only coverage and the reassembled pack
 	const repeated = {"wit-wasi": {checks: 14,stdout: "owned-checked-record-result-only-wit-wasi:14\n"}};
 	const entry = {route,repeated,reassembled: {packages: [{archive: "test.tar.gz",sha256: digest}]}};
 	const row = {route,checks: {"wit-wasi": 14}};
-	assertWitCandidateRoute(entry,row,receipt);
-	assert.throws(() => assertWitCandidateRoute({...entry,repeated: {}},row,receipt));
-	assert.throws(() => assertWitCandidateRoute(entry,{...row,checks: {"wit-wasi": 4}},receipt));
-	assert.throws(() => assertWitCandidateRoute({...entry,reassembled: {packages: []}},row,receipt));
+	assertManagedCandidateRoute("wit",entry,row,receipt);
+	assert.throws(() => assertManagedCandidateRoute("wit",{...entry,repeated: {}},row,receipt));
+	assert.throws(() => assertManagedCandidateRoute("wit",entry,{...row,checks: {"wit-wasi": 4}},receipt));
+	assert.throws(() => assertManagedCandidateRoute("wit",{...entry,reassembled: {packages: []}},row,receipt));
 });
 
 test("candidate ZIP download rejects truncated and oversized streams", async () => {

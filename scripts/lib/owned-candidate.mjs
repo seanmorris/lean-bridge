@@ -12,7 +12,7 @@ import {ownedCheckedRecordHostedLanes} from "../../tests/helpers/owned-checked-r
 import {assertOwnedCheckedRecordHostedSteps, ownedCheckedRecordHostedWorkflowContract} from "../../tests/helpers/owned-checked-record-hosted-evidence.mjs";
 import {replayOwnedCheckedRecordHostedOutput} from "../../tests/helpers/owned-checked-record-hosted-output.mjs";
 import {assertOwnedCandidateArtifact, assertOwnedCandidateRun, selectOwnedCandidateJob} from "./owned-candidate-origin.mjs";
-import { downloadOwnedCandidateZip, verifyWitCandidateRoutes } from "./owned-candidate-replay.mjs";
+import { downloadOwnedCandidateZip, verifyManagedCandidateRoutes } from "./owned-candidate-replay.mjs";
 import { checkNativePerlCandidateReport } from "./native-perl-candidate.mjs";
 import { checkLanguageCandidateReport } from "./language-candidate.mjs";
 
@@ -49,7 +49,7 @@ export async function checkOwnedCandidate(profile, args)
 	const destination = resolve(output); await mkdir(destination);
 	const root = await realpath(destination);
 	const nativePerl = profile === "native" || profile === "perl";
-	const multiJob = nativePerl || lane.kind === "language";
+	const multiJob = nativePerl || lane.kind === "language" || (lane.kind === "managed" && profile !== "wit");
 	if(multiJob) await writeFile(join(root,"attempt-jobs.json"),jobs,{flag: "wx"});
 	const selected = {};
 	for(const [name,bytes] of [["run",runBytes],["job",jobBytes],["artifact",artifactBytes]])
@@ -74,7 +74,7 @@ export async function checkOwnedCandidate(profile, args)
 			assert.equal(report.schemaVersion,2,"Require the two independent author builds");
 		}
 		const producer = await replayOwnedCheckedRecordHostedOutput(profile,extracted.root,commit);
-		if(profile === "wit") await verifyWitCandidateRoutes(packageRoot,lane.report,producer.routes);
+		if(lane.kind === "managed") await verifyManagedCandidateRoutes(profile,packageRoot,lane.report,producer.routes);
 		if(nativePerl) checkNativePerlCandidateReport(profile,JSON.parse(await readFile(join(packageRoot,lane.report))),producer.routes);
 		if(lane.kind === "language") checkLanguageCandidateReport(profile,JSON.parse(await readFile(join(packageRoot,lane.report))),producer.routes);
 		const scope = profile === "javascript" ? "npm" : profile;

@@ -7,10 +7,10 @@ import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { extractCallbackSubtypeHostedArtifact, inspectCallbackSubtypeHostedArtifact } from "../../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { ownedCheckedRecordHostedLanes, ownedCheckedRecordHostedRoutes } from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
-import { assertOwnedCandidateRun, assertOwnedCandidateArtifact, selectOwnedCandidateJob, languageCandidates } from "./owned-candidate-origin.mjs";
+import { assertOwnedCandidateRun, assertOwnedCandidateArtifact, selectOwnedCandidateJob, languageCandidates, managedCandidates } from "./owned-candidate-origin.mjs";
 import { perlAbis, perlCandidateChecks } from "./native-perl-candidate.mjs";
 
-const requireProfile = profile => assert.ok(["wit","native","perl",...languageCandidates].includes(profile), "Unsupported comparison profile");
+const requireProfile = profile => assert.ok(["wit","native","perl",...languageCandidates,...managedCandidates].includes(profile), "Unsupported comparison profile");
 
 /**
  * Require the hosted compiler diagnostic once for each route, not just an archive upload.
@@ -26,7 +26,8 @@ export function assertCompileSteps(profile, log, digest)
 	const lines = log.toString("utf8").split(/\r?\n/u);
 	for(const route of ownedCheckedRecordHostedRoutes)
 	{
-		const marker = "# " + (profile === "wit" ? "wit/" : "") + route + ": Compiling checked native Lean exports";
+		const prefix = ownedCheckedRecordHostedLanes[profile].kind === "managed" ? profile + "/" : "";
+		const marker = "# " + prefix + route + ": Compiling checked native Lean exports";
 		assert.equal(lines.filter(line => line === marker).length, 1, "Expected one compilation for " + route);
 		if(profile === "perl")
 		{

@@ -372,6 +372,39 @@ acceptance receipts, not the outer Actions ZIPs. A clean-build match requires
 identical handoff receipts, package archives and installed check counts for all
 four routes. A missing, failed or different result does not qualify that language.
 
+### Check the .NET, JVM and native PHP candidate archives
+
+Dispatch `owned-checked-record-managed.yml` on the candidate ref with
+`wit_only=false`. Once it finishes, replay each successful target in a new
+directory:
+
+```sh
+npm run check:candidate:dotnet     -- "$CANDIDATE_SHA" "$RUN_ID" "$DOTNET_DIR"
+npm run check:candidate:jvm        -- "$CANDIDATE_SHA" "$RUN_ID" "$JVM_DIR"
+npm run check:candidate:php-native -- "$CANDIDATE_SHA" "$RUN_ID" "$PHP_NATIVE_DIR"
+```
+
+.NET checks the installed NuGet package. JVM checks the Maven JAR and POM and
+requires both Java and Kotlin consumers. Native PHP checks the Composer archive
+and the native PHP consumer; it does not qualify PHP-Wasm. The workflow also
+schedules a WIT job, which does not count as a WIT-only qualification.
+
+Keep each original ZIP, its metadata, the attempt's job list and the SHA-256
+of its verified `acceptance.json`. After all three baselines pass, dispatch
+the workflow again on the **same commit** and verify into fresh directories.
+Compare each pair using its own two acceptance hashes:
+
+```sh
+npm run compare:candidate:jvm -- "$CANDIDATE_SHA" \
+  "$FIRST_JVM_DIR" "$FIRST_JVM_SHA256" \
+  "$SECOND_JVM_DIR" "$SECOND_JVM_SHA256" "$NEW_JVM_REPORT"
+```
+
+Use `compare:candidate:dotnet` and `compare:candidate:php-native` the same
+way. Each comparison checks four routes: ordinary and reviewed authors,
+each with the full API and with results only. A pass requires matching
+archive bytes, receipt hashes and installed check counts across two builds.
+
 ### Check the C/C++ and Perl candidate archives
 
 Dispatch `owned-checked-record-native-perl.yml` once on the candidate commit.
