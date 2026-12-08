@@ -16,6 +16,7 @@ import { addRustCells,rustPositionFacts } from "../../scripts/lib/candidate-rust
 import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs";
 import { requireProofPerlVariants } from "../../scripts/lib/candidate-perl-proof.mjs";
 import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.mjs";
+import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -83,6 +84,24 @@ test("C# proof positions require the installed NuGet package, unary signature an
 		, r=>{r.archiveSha256=r.assembly;},r=>{r.memberSet=r.innerReceipt;}
 	]){
 		const r=JSON.parse(receiptBytes(name)); change(r.routes[1].dotnet); assert.throws(()=>check(r,new Map()));
+	}
+});
+
+test("Python proof floors require two different interpreters, both relocations and arity recovery",()=>{
+	// Synthetic runs probe the receipt validator; they contribute no ledger rows.
+	const rows=["3.11.18","3.12.16"].map((version,i)=>{
+		const result={version,argument: "arg0",values: [0,2147483647,4294967295],diagnostic: "keep() takes 1 positional argument but 3 were given",recovered: 42};
+		const runs=[false,true].map(relocated=>({relocated,original: "direct-proof-python:1005\n",result}));
+		return {version,interpreter: String(i).repeat(64),baseline: "a".repeat(64),environment: "b".repeat(64),innerReceipt: "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",runs};
+	});
+	checkProofPythonFloors(rows,"ordinary"); assert.throws(()=>checkProofPythonFloors(rows,"reviewed"));
+	for(const change of [
+		r=>{r.pop();},r=>{r[1].interpreter=r[0].interpreter;}
+		, r=>{r[0].version="3.12.16";},r=>{r[1].runs.pop();}
+		, r=>{r[1].runs[1].result.diagnostic="";}
+		, r=>{r[1].runs[1].result.recovered=0;}
+	]){
+		const copy=structuredClone(rows); change(copy); assert.throws(()=>checkProofPythonFloors(copy,"ordinary"));
 	}
 });
 

@@ -12,11 +12,15 @@ import { openProofChecker,verifyProofRoute } from "./lib/candidate-proof-checker
 import { runStrictNpmCaller } from "./lib/candidate-ts-records.mjs";
 import { proofLanguageRecord } from "./lib/candidate-proof-languages.mjs";
 import { dotnetProofRecord } from "./lib/candidate-proof-dotnet.mjs";
+import { pythonProofFloors } from "./lib/candidate-proof-python.mjs";
 import { directProofErasureHostedLanes,directProofErasureHostedRefusal } from "../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
 import { callbackSubtypeHostedDigest,extractCallbackSubtypeHostedArtifact } from "../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { downloadOwnedCandidateZip } from "./lib/owned-candidate-replay.mjs";
 
-const [checkout,key,dest,retained,...rest]=process.argv.slice(2);
+const [checkout,key,dest,...args]=process.argv.slice(2);
+const floors=args[0]==="--python-floors" ? args.splice(0,3).slice(1) : null;
+if(floors) assert.ok(key==="language-python" && floors.length===2);
+const [retained,...rest]=args;
 assert.ok(dest && !rest.length); assert.ok(key==="refusal" || directProofErasureHostedLanes.some(l=>l.key===key));
 const cwd=await realpath(checkout), git=(...args)=>execFileSync("git",args,{cwd});
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate); assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
@@ -72,7 +76,8 @@ else
 			}
 			const language=["ruby","rust"].includes(lane.profile) ? proofLanguageRecord(lane.profile,report,log,records) : null;
 			const dotnet=key==="managed-dotnet" ? await dotnetProofRecord(report,records,log) : null;
-			routes.push({route,verified,report: sha256(raw),checker: sha256(git("show",corpusCandidate+":"+checker)),receipt: sha256(meta),build: report.builds[0],tap: sha256(tap),...typescript ? {typescript} : {},...language ? {language} : {},...dotnet ? {dotnet} : {}});
+			const python=floors ? await pythonProofFloors(report,records,floors) : null;
+			routes.push({route,verified,report: sha256(raw),checker: sha256(git("show",corpusCandidate+":"+checker)),receipt: sha256(meta),build: report.builds[0],tap: sha256(tap),...typescript ? {typescript} : {},...language ? {language} : {},...dotnet ? {dotnet} : {},...python ? {python} : {}});
 		}
 		Object.assign(receipt,{scope: "installed-direct-proof-parameter-and-signature",profiles: lane.profiles,artifact: {id: a.id,name: a.name,bytes: a.size_in_bytes,digest: a.digest},routes});
 	}

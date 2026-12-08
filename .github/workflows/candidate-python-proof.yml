@@ -1,0 +1,80 @@
+name: Recheck the installed proof wheels on both CPython floors
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wheels:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-python-proof/{0}', github.sha) }}
+    name: Install the original proof wheels on CPython 3.11 and 3.12
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            site
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable PR candidate separately
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            site
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - id: py311
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.18'
+      - id: py312
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Install locked checker dependencies
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+      - name: Replay the original upload and run both installed callers
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/replay-candidate-proof-erasure.mjs "$GITHUB_WORKSPACE/candidate" language-python "$GITHUB_WORKSPACE/replay" --python-floors "$PY311" "$PY312"
+          sha256sum "$GITHUB_WORKSPACE/replay/acceptance.json"
+      - name: Retain the two-floor receipt and original route reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-python-proof-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: replay/*.json
+          if-no-files-found: error
+          retention-days: 30
