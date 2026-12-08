@@ -9,15 +9,15 @@ permissions:
 
 jobs:
   candidate-npm-corpus:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'Installed Subtype and checked-record callbacks in five npm hosts' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       EMCC_CORES: "2"
       LEAN_NUM_THREADS: "1"
-      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
+      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'npm-checked' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
     defaults:
       run:
         working-directory: candidate
@@ -32,8 +32,8 @@ jobs:
           sparse-checkout: |
             scripts
             src
-            ${{ env.NPM_LANE == 'npm-contracts' && 'tests/helpers' || '' }}
-            ${{ env.NPM_LANE == 'npm-contracts' && 'tests/fixtures' || '' }}
+            ${{ (env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked') && 'tests/helpers' || '' }}
+            ${{ (env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked') && 'tests/fixtures' || '' }}
       - name: Check out the immutable PR candidate separately
         uses: actions/checkout@v6
         with:
@@ -62,7 +62,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
-          if [[ "$NPM_LANE" == npm-contracts ]]; then ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"; fi
+          if [[ "$NPM_LANE" == npm-contracts || "$NPM_LANE" == npm-checked ]]; then ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"; fi
           bash scripts/bootstrap-toolchains.sh
           bash scripts/install-playwright-browsers.sh chromium firefox webkit
       - name: Build the locked engine and shared Wasm runtime once
@@ -77,7 +77,7 @@ jobs:
           test -x build/locked-lake-engine/bin/lean-bridge-component-engine
           test -s build/lean-link-spike/lazy/main.wasm
       - name: Run the unmodified candidate consumers twice in fresh directories
-        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts'
+        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked'
         env:
           LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
           LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
@@ -86,7 +86,7 @@ jobs:
           source scripts/env.sh
           node ../verifier/scripts/run-candidate-npm-corpus.mjs "$PWD" "$GITHUB_WORKSPACE/npm-corpus" "$NPM_LANE"
       - name: Retain only original handoffs, TAP and installed reports
-        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts'
+        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-${{ env.NPM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -143,6 +143,53 @@ jobs:
         with:
           name: candidate-optional-parameter-${{ env.CANDIDATE }}-${{ github.sha }}
           path: contracts/optional-parameter/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Identify installed tooling for the checked npm suites
+        id: checked_tools
+        if: env.NPM_LANE == 'npm-checked'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          node --version
+          sha256sum "$(command -v node)" node_modules/typescript/lib/_tsc.js
+          ./node_modules/.bin/tsc --version
+      - name: Check callback-subtype in five installed npm hosts
+        if: ${{ !cancelled() && env.NPM_LANE == 'npm-checked' && steps.checked_tools.outcome == 'success' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 65
+        env:
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-checked.mjs "$PWD" "$GITHUB_WORKSPACE/checked/callback-subtype" callback-subtype
+      - name: Retain callback-subtype originals
+        if: always() && env.NPM_LANE == 'npm-checked'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-callback-subtype-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: checked/callback-subtype/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check callback-checked-record in five installed npm hosts
+        if: ${{ !cancelled() && env.NPM_LANE == 'npm-checked' && steps.checked_tools.outcome == 'success' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 65
+        env:
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-checked.mjs "$PWD" "$GITHUB_WORKSPACE/checked/callback-checked-record" callback-checked-record
+      - name: Retain callback-checked-record originals
+        if: always() && env.NPM_LANE == 'npm-checked'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-callback-checked-record-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: checked/callback-checked-record/
           if-no-files-found: error
           retention-days: 30
       - name: Retain nested packages, controls and installed reports

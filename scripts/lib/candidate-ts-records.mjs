@@ -59,7 +59,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
 	const isProof=pkg==="direct-proof-erasure";
-	const contract=["host-null-demo","optional-parameters"].includes(pkg);
+	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords"].includes(pkg);
 	assert.ok(nestedMode || isField || isProof || contract || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
@@ -89,7 +89,12 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		, files: ["caller.ts"]}));
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
-		if(nestedMode==="fin-field") assert.deepEqual(result,{accepted: 10,unchanged: 10,refused: ["-1","10"],recovered: "11",outputDigits: ["0","0"]});
+		if(pkg==="callbacksubtypes" || pkg==="callbackcheckedrecords")
+		{
+			const subtype=pkg==="callbacksubtypes";
+			assert.deepEqual(result,{argument: subtype ? "1" : "1,3",reply: subtype ? "2" : "4",recovered: subtype ? "3" : "4",badReply: true,badArgument: true});
+		}
+		else if(nestedMode==="fin-field") assert.deepEqual(result,{accepted: 10,unchanged: 10,refused: ["-1","10"],recovered: "11",outputDigits: ["0","0"]});
 		else if(nestedMode)
 		{
 			const expected={fields: ["digit","word"],digits: ["0","0"],words: ["5","6"]};

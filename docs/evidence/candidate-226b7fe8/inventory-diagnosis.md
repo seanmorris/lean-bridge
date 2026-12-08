@@ -24,6 +24,12 @@ The [source witness list](inventory-source-witnesses.json) identifies a commit a
 
 Of the 1,319 distinct cited revision/path pairs, 28 match at the stated revision. For 1,272 the matching versions found on this history are descendants of that revision. For the other 19 the witness history diverges. In particular, for 78 paths *every* citation has only a later first-parent witness. To repair an execution claim, link its original run, archive and inputs, or rerun the acceptance on the candidate. Do not repoint the citation to a later commit or credit an installed position from this list.
 
+### A dependent record is not a dependent function argument
+
+The inventory requires the public call `dependent(bound, value)` to reject `value >= bound`. The [browser workflow referenced by the aggregate](../../../.github/workflows/dependent-signature-complete.yml) runs the [dependent **record** suite](../../../scripts/run-dependent-checked-record-browser-ci.sh). Its client passes one record to `dependentTotal({bound, below})`. Even when both programs reject the same numbers, the record check does not exercise a function whose second parameter has type `Fin bound`.
+
+For candidate acceptance, build the [two-argument Lean fixture](../../../tests/fixtures/onboarding/dependent-signatures/DependentSignatures.lean) on each authoring route. Check the shipped second argument's `fin-parameter` reference to argument 0 and execute the [boundary and recovery cases](../../../tests/helpers/dependent-signature-fixture.mjs) through the installed API. Historical record runs earn no direct-signature credit.
+
 ### Reproduce
 
 From the verifier checkout with the cited Git revisions available:
