@@ -1,0 +1,110 @@
+name: Exact managed HostNull releases
+on: create
+permissions:
+  contents: read
+jobs:
+  packages:
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-host-null/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'Installed HostNull in Java and Kotlin' || 'Installed HostNull in .NET' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'jvm' || 'dotnet' }}
+      LEAN_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - if: env.SUITE == 'dotnet'
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.424'
+      - if: env.SUITE == 'jvm'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Install the candidate tools and check original inputs
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-managed-host-null.mjs "$SUITE" "$PWD" --preflight
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          if [[ "$SUITE" == jvm ]]; then
+            mkdir -p build
+            bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+            unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          fi
+      - name: Build both author routes twice and execute the relocated consumers
+        timeout-minutes: 65
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          if [[ "$SUITE" == jvm ]]; then
+            export LEAN_BRIDGE_JAVA="$JAVA_HOME/bin/java" LEAN_BRIDGE_JAVAC="$JAVA_HOME/bin/javac"
+            export LEAN_BRIDGE_KOTLINC="$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+            LEAN_BRIDGE_MAVEN=$(command -v mvn)
+            export LEAN_BRIDGE_MAVEN
+            "$LEAN_BRIDGE_JAVA" -version
+            "$LEAN_BRIDGE_KOTLINC" -version
+          else
+            LEAN_BRIDGE_DOTNET=$(command -v dotnet)
+            export LEAN_BRIDGE_DOTNET
+            "$LEAN_BRIDGE_DOTNET" --list-sdks
+          fi
+          node ../verifier/scripts/run-candidate-managed-host-null.mjs "$SUITE" "$PWD" "$GITHUB_WORKSPACE/managed-null"
+      - name: Retain the original ordinary packages and repeat observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ env.SUITE }}-host-null-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: managed-null/ordinary/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain the original reviewed packages and repeat observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ env.SUITE }}-host-null-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: managed-null/reviewed/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
