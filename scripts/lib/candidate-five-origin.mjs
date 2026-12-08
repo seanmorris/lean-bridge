@@ -1,0 +1,43 @@
+/** @file Authenticate the single terminal hosted npm package producer and its own logged upload. */
+import assert from "node:assert/strict";
+import {checkUploadEvent,singleAttemptJob} from "./candidate-actions-upload.mjs";
+import {corpusApi} from "./candidate-corpus-upload.mjs";
+import {checkInstalledSuiteOrigin} from "./candidate-installed-origin.mjs";
+
+export const fiveProducers={
+	"npm-tariff": {verifier: "a851a5f9e92220fbca9694c7d479bdc6cb63c397",run: 48107510719,job: 147623174135,title: "Installed borrowed and leased Tariff functions in five npm hosts",execution: "Build and execute installed Tariff functions on both routes",uploadStep: "Retain original Tariff handoffs and installed calls"}
+	, "npm-ticket": {verifier: "c2de1ca240cfd1d63094a1b85ae9fff874b80b27",run: 48111309744,job: 147636778355,title: "Installed Ticket and incoming functions in five npm hosts",execution: "Build and execute installed Ticket and incoming functions",uploadStep: "Retain original Ticket handoffs and both installed clients"}
+};
+
+/**
+ * Tie the original ZIP to its comparison step and final upload without accepting a sibling.
+ *
+ * @param suite - Exact selected package workflow.
+ * @param id - Explicit candidate producer run ID.
+ */
+export function fiveOriginal(suite,id)
+{
+	const producer=fiveProducers[suite];assert.ok(producer);assert.equal(Number(id),producer.run);
+	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+id);assert.equal(run.id,Number(id));
+	const job=singleAttemptJob(api,run),list=api("runs/"+id+"/artifacts?per_page=100");assert.equal(list.total_count,1);assert.equal(list.artifacts.length,1);
+	const a=api("artifacts/"+list.artifacts[0].id);assert.equal(a.id,list.artifacts[0].id);
+	const lane={
+		run: producer.run
+		, job: producer.job
+		, verifier: producer.verifier
+		, host: "npm"
+		, tag: suite
+		, only: suite
+		, workflow: "candidate-npm-corpus.yml"
+		, title: producer.title
+		, setup: ["Check out verifier without retained packages","Check out the immutable PR candidate separately","Install the candidate's pinned build and browser tools","Build the locked engine and shared Wasm runtime once"]
+		, execution: producer.execution
+		, uploadStep: producer.uploadStep
+		, requireSuccess: true
+		, maxMiB: 64
+	};
+	checkInstalledSuiteOrigin(lane,suite,run,job,a);
+	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
+	checkUploadEvent(events,a);
+	return {a,lane,run,job,log,events};
+}

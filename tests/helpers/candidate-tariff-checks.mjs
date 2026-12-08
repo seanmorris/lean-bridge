@@ -1,16 +1,40 @@
 /** @file Check borrowed versus leased placement, cleanup, caller identity and three-engine coverage. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkTariffReport,tariffContract,tariffFiles} from "../../scripts/lib/candidate-tariff.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 import {checkTariffEngines} from "../../scripts/lib/candidate-tariff-replay.mjs";
+import {addFiveIdentityCells} from "../../scripts/lib/candidate-five-identity-cells.mjs";
 
 const fixture=()=>leasedClosureFieldReviewedIr({staged: true});
 const blob=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
 const sources=Object.fromEntries(Object.entries(tariffFiles).map(([name,path])=>[name,sha256(blob("tests/fixtures/"+path))]));
+
+test("the authentic Tariff replay cannot qualify the Ticket job, a missing engine or a different function placement",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=k=>readFileSync(new URL(k+".json",dir));
+	const l=JSON.parse(read("ledger")),original=JSON.parse(read("npm-tariff")),exact=new Map();
+	assert.equal(addFiveIdentityCells(exact,l,read,"npm-tariff"),40);
+	assert.throws(()=>addFiveIdentityCells(exact,l,read,"npm-tariff"));assert.equal(exact.size,40);
+	assert.throws(()=>addFiveIdentityCells(new Map(),{...l,npmTicket: l.npmTariff},()=>read("npm-tariff"),"npm-ticket"));
+	const mutations=[
+		r=>{r.hosted.job=147636778355;}
+		, r=>{r.rows[0].contract.placements[0]="closure/callback-parameter";}
+		, r=>{r.rows[1].runtime=r.rows[1].component;}
+		, r=>{r.rows[1].replay.relocated=false;}
+		, r=>{r.rows[0].replay.typed.applicationField.recovered=0;}
+		, r=>{delete r.rows[0].engines.firefox;r.rows[0].browsers=sha256(canonicalJson(r.rows[0].engines));}
+	];
+	for(const edit of mutations)
+	{
+		const r=structuredClone(original);edit(r);const b=Buffer.from(canonicalJson(r)),map=new Map();
+		assert.throws(()=>addFiveIdentityCells(map,{...l,npmTariff: {...l.npmTariff,sha256: sha256(b)}},()=>b,"npm-tariff"));
+		assert.equal(map.size,0);
+	}
+});
 
 test("only four witnessed identity positions, not all directions of a function or a declared Ticket",()=>{
 	const ir=fixture(),facts=tariffContract(ir);

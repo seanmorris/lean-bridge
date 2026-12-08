@@ -4,6 +4,11 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [Tariff identity receipt](npm-tariff-identity.md) covers 40 installed
+positions for borrowed callbacks and leased Lean functions. Its companion
+[Ticket job](npm-ticket-identity.md) checks resources and functions passed
+into callbacks. Its cases count only after its own archive passes replay.
+
 The [four-ABI Perl run](https://github.com/seanmorris/lean-bridge/actions/runs/48101585950/job/147602034645)
 and its [replayed receipt](perl-structured-callables.json) add **52 collection
 positions**. Both author routes exercised arrays, lists, options, results, tuples,

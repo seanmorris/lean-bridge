@@ -19,3 +19,11 @@ in Chromium, Firefox and WebKit. Four resource positions and one closure
 position are under test: **50 possible host/route cases**, not 50 new receipts.
 The two clients, repeat builds and three browsers do not multiply the coverage.
 Only an authenticated independent replay of the candidate archives earns credit.
+
+The [hosted producer](https://github.com/seanmorris/lean-bridge/actions/runs/48111309744/job/147636778355)
+retains both clients in one upload. After it succeeds, run the verifier with a
+clean candidate checkout, its locked TypeScript dependency, and a fresh output path:
+
+```sh
+node scripts/replay-candidate-npm-ticket.mjs "$CANDIDATE_CHECKOUT" 48111309744 build/npm-ticket-replay.json
+```

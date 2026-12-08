@@ -24,17 +24,18 @@ TypeScript, and a bundled page, React button and dedicated worker in Chromium,
 Firefox and WebKit. The runtime observer must see a live function during the
 test and zero remaining at the end.
 
-These are **40 possible cases**, not 40 passes: four positions × five hosts ×
-two authoring routes. Browser engines and repeat builds do not multiply that
-number. The [older Tariff report](../npm-function-fields-20261126.md) is a
+The [candidate job](https://github.com/seanmorris/lean-bridge/actions/runs/48107510719/job/147623174135)
+and its [independently replayed receipt](npm-tariff.json) qualify **40 cases**:
+four positions × five hosts × two authoring routes. Browser engines and repeat builds
+do not multiply that number. The [older Tariff report](../npm-function-fields-20261126.md) is a
 control for the checker, not release evidence for this candidate. A different
 fixture is needed for a callback receiving a Lean closure, for example.
 
-After the original job succeeds, use a clean candidate checkout with the
+To reproduce the result, use a clean candidate checkout with the
 locked TypeScript dependency installed and a new output path:
 
 ```sh
-node scripts/replay-candidate-npm-tariff.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" build/npm-tariff-replay.json
+node scripts/replay-candidate-npm-tariff.mjs "$CANDIDATE_CHECKOUT" 48107510719 build/npm-tariff-replay.json
 ```
 
 The replay verifies the Actions upload, rebuilds each source configuration,
