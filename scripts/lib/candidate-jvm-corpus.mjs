@@ -11,6 +11,13 @@ export const jvmFixtures = {
 	, "structured-callables": ["STRUCTURED_CALLABLE","structured",50000,[13,15],"installed Java and Kotlin structured callables preserve typed values and ownership on both authoring paths"]
 	, compounds: ["COMPOUND","compounds",20000,[10,11],"installed Java and Kotlin compounds preserve copied values on both source paths"]
 };
+// Keep the original three-suite producer and its historical replay unchanged.
+export const jvmFieldFixtures={collections: ["COLLECTION","collections",100000,[8,8],"installed Java and Kotlin collections preserve copied values on both source paths"]};
+const fixtureSpec=key=>jvmFixtures[key]??jvmFieldFixtures[key];
+const collectionWitnesses={
+	java: ["7282bbd34a8d75dc0d456e17f4ed10431695cc948c797ac40efeff88d293b186","0f793a67aef08abffc1dc50b5d432948d4bca499ad86ae43ef0e33f6c853d1f7","9882af05df6f7633f545a7be607a0b83eacc0fb6c99dc06f5e0c42fef7b6f996"]
+	, kotlin: ["9e5366e788b2c1539018bb541c047a0c18d442793a43d5b124962e84b202a322","222205224424fe5b56819c0bea566de80f3a66b2fdb11b3f9c02f4e3cf5c430f","addd64aaf74ddd13b82f3116cb91e477f8f1c44b3a831f5e565658ccbacb88eb"]
+};
 
 /**
  * Validate one host's compiler and runtime-only observations against the archived package.
@@ -21,7 +28,7 @@ export const jvmFixtures = {
  */
 export function jvmCallerEvidence(row,pkg,fixture)
 {
-	const [,slug,minimum,rejections] = jvmFixtures[fixture], {jvm,profile} = row;
+	const [,slug,minimum,rejections] = fixtureSpec(fixture), {jvm,profile} = row;
 	assert.ok(["java","kotlin"].includes(profile));
 	assert.deepEqual(row.packages,[pkg]);
 	const archives = Object.fromEntries(pkg.artifacts.map(a=>[a.path,a]));
@@ -41,6 +48,17 @@ export function jvmCallerEvidence(row,pkg,fixture)
 	assert.equal(Number(cases.find(x=>x.id===slug+"/assertions" && x.status==="matched")?.observed.integer),row.checks);
 	assert.ok(Number.isSafeInteger(row.checks) && row.checks>minimum);
 	assert.equal(cases.filter(x=>x.status==="rejected-at-compile-time").length,rejections[profile==="java" ? 0 : 1]);
+	if(fixture==="collections")
+	{
+		assert.equal(jvm.handoffRemovedBeforeExecution,true);
+		const d=row.documentation,f=row.faults;
+		assert.deepEqual([jvm.consumerSourceSha256,jvm.signaturesSha256,d.sourceSha256],collectionWitnesses[profile]);
+		assert.ok([d.sourceFreeExecution,d.compilerFreeExecution,d.repeatExecution,f.allArenasClosed,f.outputsClearedExactlyOnce,f.normalExitCleanup,f.releaseJarUnchanged].every(v=>v===true));
+		assert.ok(f.checkpoints>250 && f.partialInputs===64 && f.malformed.rejected>500 && f.malformed.nativeCalls===0);
+		assert.equal(d.stdout,"[[], [3, 2, 1]]\n3\n42\n");assert.equal(cases.find(c=>c.id==="collections/documentation" && c.status==="matched")?.observed.string,d.stdout);
+		for(const k of ["calls","rejections"]) assert.equal(Number(cases.find(c=>c.id==="collections/"+k && c.status==="matched")?.observed.integer),k==="calls" ? row.calls : row.rejected);
+		assert.ok(row.calls>4000 && row.rejected>=30);
+	}
 	if(fixture==="structured-callables")
 	{
 		assert.equal(row.relocatedBeforeInstallation,true);
@@ -66,7 +84,7 @@ export function jvmCallerEvidence(row,pkg,fixture)
  */
 export async function checkJvmCorpusBuild(folder,fixture)
 {
-	const [,slug,,,name] = jvmFixtures[fixture], json = async f=>JSON.parse(await readFile(f));
+	const [,slug,,,name] = fixtureSpec(fixture), json = async f=>JSON.parse(await readFile(f));
 	checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),name);
 	const report = await json(join(folder,"report.json"));
 	assert.equal(report.schemaVersion,1); assert.equal(report.reports.length,4);

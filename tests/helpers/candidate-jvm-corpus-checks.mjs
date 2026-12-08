@@ -6,13 +6,34 @@ import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
-import { jvmCallerEvidence,jvmFixtures } from "../../scripts/lib/candidate-jvm-corpus.mjs";
+import { jvmCallerEvidence,jvmFieldFixtures,jvmFixtures } from "../../scripts/lib/candidate-jvm-corpus.mjs";
 import { observeJvmHandoff,stageObservedJvmTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { createPackageSetHandoff,retainPackageSetEvidence } from "./package-set.mjs";
 import { structuredExampleSource } from "../../scripts/lib/candidate-jvm-doc-example.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "../../scripts/lib/candidate-jvm-positions.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { jvmCollectionConsumer,jvmCollectionDocumentation,jvmCollectionPublicChecks } from "./jvm-collection-fixture.mjs";
+
+test("collections require the exact candidate caller, documentation, fault controls and relocated execution",async()=>{
+	// Historical controls exercise the validator only; neither is a candidate receipt.
+	const src=new URL("../../docs/evidence/kotlin-collections-20260922.json",import.meta.url);
+	const {executions}=JSON.parse(await readFile(src)), testRow=r=>jvmCallerEvidence(r,r.packages[0],"collections");
+	for(const h of ["java","kotlin"])
+	{
+		const r=structuredClone(executions.find(row=>row.profile===h));
+		assert.equal(r.documentation.sourceSha256,sha256(jvmCollectionDocumentation(h).source));
+		assert.equal(r.jvm.signaturesSha256,sha256(jvmCollectionPublicChecks(h)));
+		const expected=sha256(jvmCollectionConsumer(h));
+		if(h==="java")
+		{
+			assert.notEqual(r.jvm.consumerSourceSha256,expected);assert.throws(()=>testRow(r));
+		}
+		r.jvm.consumerSourceSha256=expected;assert.equal(testRow(r).profile,h);
+		for(const edit of [v=>{v.jvm.handoffRemovedBeforeExecution=false;},v=>{v.faults.malformed.nativeCalls=1;},v=>{v.documentation.stdout="42";},v=>{v.calls=0;},v=>{v.faults.checkpoints=0;},v=>{v.jvm.consumerSourceSha256="0".repeat(64);}])
+		{const damaged=structuredClone(r);edit(damaged);assert.throws(()=>testRow(damaged));}
+	}
+});
 
 test("structured JVM evidence adds 96 unique cells, preserving overlap and the compiled alias boundary",async()=>{
 	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url), raw=new Map();
@@ -45,8 +66,8 @@ test("the observer retains a closed receipt set without modifying or wiring the 
 	await assert.rejects(observeJvmHandoff(source,handoff,folder,retainPackageSetEvidence),{code: "ERR_ASSERTION"});
 });
 
-test("only the handoff test helper changes; all three original JVM suites still load byte-for-byte",async t=>{
-	for(const [fixture,[flag,,,,name]] of Object.entries(jvmFixtures))
+test("only the handoff test helper changes; all original JVM suites load byte-for-byte",async t=>{
+	for(const [fixture,[flag,,,,name]] of Object.entries({...jvmFixtures,...jvmFieldFixtures}))
 	{
 		const scratch = await mkdtemp(join(tmpdir(),"lb-jvm-observer-test-"));
 		t.after(()=>rm(scratch,{recursive: true,force: true}));

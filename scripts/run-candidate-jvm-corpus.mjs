@@ -7,7 +7,7 @@ import { join,resolve } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
-import { checkJvmCorpusBuild,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
+import { checkJvmCorpusBuild,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs";
 import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
 import { checkRubyBuild,rubyFixtures } from "./lib/candidate-ruby-corpus.mjs";
@@ -18,6 +18,7 @@ import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs
 const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
+	, "jvm-fields": ["jvm",jvmFieldFixtures,checkJvmCorpusBuild]
 	, "jvm-structured": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
 	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
@@ -88,5 +89,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 	}
 }
 clean();
-await writeFile(join(output,"comparison.json"),canonicalJson({candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,results,failures}),{flag: "wx"});
+const comparison=canonicalJson({candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,results,failures});
+await writeFile(join(output,"comparison.json"),comparison,{flag: "wx"});
 if(failures.length) throw Error(failures.join("\n"));
+if(lane==="jvm-fields") console.log("jvm-collections checked: "+sha256(comparison));
