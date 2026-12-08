@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 import {addNativeSignatureCells} from "./lib/candidate-native-signature-cells.mjs";
+import {addWorkshopObjectCells} from "./lib/candidate-workshop-cells.mjs";
 import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
 import { nativePulseCells } from "./lib/candidate-native-pulse-cells.mjs";
 import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
@@ -88,6 +89,7 @@ if(key==="226b7fe8")
 	addDependentSignatureCells(exact,ledger,read);
 	addDependentSignatureCells(exact,ledger,read,true);
 	addNativeSignatureCells(exact,ledger,read);
+	addWorkshopObjectCells(exact,ledger,read);
 	addJvmUnitCells(exact,ledger,read);
 	addDotnetUnitCells(exact,ledger,read);
 	addNativeUnitCells(exact,ledger,read);

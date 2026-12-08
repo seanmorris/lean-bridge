@@ -4,6 +4,10 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [Workshop host-object receipt](npm-workshop-objects.md) adds 40 positions
+across the five npm hosts. Both authoring routes preserve the identity of the
+object passed into an asynchronous callback and of the different object it returns.
+
 The [Tariff identity receipt](npm-tariff-identity.md) covers 40 installed
 positions for borrowed callbacks and leased Lean functions. Its companion
 [Ticket receipt](npm-ticket-identity.md) adds 50 distinct positions for

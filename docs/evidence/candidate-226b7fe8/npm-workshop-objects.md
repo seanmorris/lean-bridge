@@ -19,10 +19,10 @@ argument, and a callback result. Node.js and strict TypeScript exercise the
 installed archives directly. The page, mounted React component, and worker
 exercise those packages in isolated Chromium, Firefox, and WebKit pages. This
 does not test a host object inside a record field or an application-owned Lean
-resource. The 40 matrix positions require a successful hosted run and
-independent replay before they count. After the [hosted producer](https://github.com/seanmorris/lean-bridge/actions/runs/48122003415/job/147674824930)
-succeeds, use the clean candidate checkout and its locked TypeScript installation
-to [replay the original upload](../../../scripts/replay-candidate-workshop-objects.mjs):
+resource. The [hosted producer](https://github.com/seanmorris/lean-bridge/actions/runs/48122003415/job/147674824930)
+and the [independent replay](npm-workshop-objects.json) passed for all 40 matrix
+positions. To repeat the [archive check](../../../scripts/replay-candidate-workshop-objects.mjs),
+use the clean candidate checkout and its locked TypeScript installation:
 
 ```sh
 node scripts/replay-candidate-workshop-objects.mjs "$CANDIDATE_CHECKOUT" 48122003415 build/npm-workshop-objects.json
