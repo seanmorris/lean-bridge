@@ -272,3 +272,7 @@ The other suite names are `wit-structured-callables` and `wit-compounds`. A fina
 The [primitive callbacks](native-wit-callables.json) and [compound values](native-wit-compounds.json) completed both builds and passed independent replay, adding 88 primitive, 18 collection and four direct identity positions. The structured callback caller passed its first build, but the original verifier rejected its library records before the second build. That upload grants no positions.
 
 The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292/job/147421685567) checks both the recorded path and SHA-256. For `wit-structured-callables`, the replay command selects this job and requires the other two uploads to have been skipped.
+
+### PHP-Wasm handoff
+
+PHP-Wasm has three deliverables: a Composer API, an npm component, and a shared npm runtime. The [handoff check](../../../scripts/lib/candidate-php-wasm-handoff.mjs) cross-checks their names, dependencies and archive identities against the Wasm packager's receipt and selects its 32-bit model. No native PHP receipt applies here. This checks what will be installed; the candidate still needs installed Node and Chromium execution evidence before any positions count.

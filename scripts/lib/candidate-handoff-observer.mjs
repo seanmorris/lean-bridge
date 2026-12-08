@@ -4,6 +4,7 @@ import { constants } from "node:fs";
 import { copyFile,mkdir,readFile,readdir,symlink,writeFile } from "node:fs/promises";
 import { dirname,join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { checkPhpWasmHandoff } from "./candidate-php-wasm-handoff.mjs";
 
 /**
  * Called after the original copy and before the candidate test sees its return value.
@@ -13,10 +14,15 @@ import { pathToFileURL } from "node:url";
  * @param handoff - The real handoff that the original consumer installs.
  * @param folder - One clean build's fresh evidence directory.
  * @param retain - The pinned candidate's validating package-set copier.
+ * @param profile - Select the original 32-bit PHP model only for the PHP-Wasm corpus.
  */
-export async function observeJvmHandoff(source,handoff,folder,retain)
+export async function observeJvmHandoff(source,handoff,folder,retain,profile="native")
 {
-	const modelPath = join(source,"native/component/model.json"), model = JSON.parse(await readFile(modelPath));
+	assert.ok(["native","php-wasm"].includes(profile));
+	const modelPath = join(source,profile,"component/model.json"), model = JSON.parse(await readFile(modelPath));
+	const subreceipt=join(source,"packages/php-wasm/php-wasm-package-set.json");
+	if(profile==="php-wasm")
+		checkPhpWasmHandoff(model,JSON.parse(await readFile(subreceipt)),JSON.parse(await readFile(join(handoff,"package-set-receipt.json"))).packages);
 	const project = join(dirname(source),"project"), inputs = await readdir(project);
 	const reviewed = model.sourceIdentity.reviewedBindingIr;
 	const contracts = inputs.filter(p=>p.endsWith(".binding-ir.json"));
@@ -25,6 +31,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
 	await mkdir(dir);
 	await retain(handoff,join(dir,"handoff"));
 	await copyFile(modelPath,join(dir,"model.json"),constants.COPYFILE_EXCL);
+	if(profile==="php-wasm") await copyFile(subreceipt,join(dir,"php-wasm-package-set.json"),constants.COPYFILE_EXCL);
 	for(const path of ["lean-bridge.exports.json",...contracts])
 		await copyFile(join(project,path),join(dir,path),constants.COPYFILE_EXCL);
 }
@@ -39,10 +46,12 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
  * @param scratch - Private temporary directory.
  * @param folder - Retention root for one fixture and build.
  * @param namedExample - Repair only the documentation selector for the isolated structured retry.
+ * @param profile - Native or PHP-Wasm handoff layout; a test must belong to the selected host.
  */
-export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false)
+export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
-	assert.match(relative,/^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds)|(?:c|cpp)-(?:callables|structured-callables)|native-compounds)\.test\.mjs$/u);
+	assert.ok(["native","php-wasm"].includes(profile));
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds)|(?:c|cpp)-(?:callables|structured-callables)|native-compounds)\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -116,7 +125,7 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 		, "export * from "+helper+";"
 		, "export async function copyPackageSetHandoff(source,dest) {"
 		, "  const original = await copy(source,dest);"
-		, "  await observeJvmHandoff(source,dest,"+JSON.stringify(folder)+",retain);"
+		, "  await observeJvmHandoff(source,dest,"+JSON.stringify(folder)+",retain,"+JSON.stringify(profile)+");"
 		, "  return original;"
 		, "}",""
 	].join("\n"),{flag: "wx"});
