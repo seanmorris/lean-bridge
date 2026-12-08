@@ -54,7 +54,7 @@ export async function runProofPerlInstall(input)
 export async function runVerifiedPerlInstall(input,componentModule,execute)
 {
 	const {load,configuration,command,mode,handoff,packages,caller,output}=input;
-	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables","LeanBridge::Collections"].includes(componentModule));
+	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables","LeanBridge::Collections","LeanBridge::Structured"].includes(componentModule));
 	assert.ok(perlProofConfigs.includes(configuration) && perlProofModes.includes(mode));
 	const {installCpanArchive}=await load("src/release/cpan-install.mjs");
 	const {readVerifiedCpanPackage}=await load("src/release/cpan-package.mjs");

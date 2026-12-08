@@ -51,7 +51,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
 	assert.ok(["native","php-wasm"].includes(profile));
-	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|native-(?:compounds|collections)|perl-(?:callables|collections))\.test\.mjs$/u);
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|native-(?:compounds|collections)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -59,6 +59,28 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 	await copyFile(original,target,constants.COPYFILE_EXCL);
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
+	// This candidate delegates retention and installation to two helpers. Stage their exact
+	// bytes so we can observe the package-set copy and select the labeled documentation example.
+	if(relative==="perl-structured-callables.test.mjs")
+	{
+		for(const n of ["perl-structured-callable-acceptance.mjs","perl-structured-callable-install.mjs"])
+		{
+			assert.equal(imports.filter(p=>p===n).length,1);
+			await copyFile(join(candidate,"tests/helpers",n),join(helpers,n),constants.COPYFILE_EXCL);
+			imports.splice(imports.indexOf(n),1);
+			const body=await readFile(join(helpers,n),"utf8");imports.push(...[...body.matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
+		}
+		const fixture="perl-structured-callable-fixture.mjs";assert.equal(imports.filter(p=>p===fixture).length,2);
+		while(imports.includes(fixture)) imports.splice(imports.indexOf(fixture),1);
+		const uri=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",fixture)).href);
+		await writeFile(join(helpers,fixture),[
+			"export * from "+uri+";"
+			, "import {perlStructuredDocumentationExample as original} from "+uri+";"
+			, "import {namedPerlStructuredExample} from "+JSON.stringify(new URL("./candidate-perl-doc-example.mjs",import.meta.url).href)+";"
+			, "export const perlStructuredDocumentationExample=guide=>namedPerlStructuredExample(guide,original);"
+			, ""
+		].join("\n"),{flag: "wx"});
+	}
 	assert.equal(imports.filter(p=>p==="package-set.mjs").length,1);
 	const docsHelper = "jvm-structured-callable-fixture.mjs";
 	if(namedExample)

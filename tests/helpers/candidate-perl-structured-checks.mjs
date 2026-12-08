@@ -1,0 +1,58 @@
+/** @file Validate sparse staging, reusable four-ABI controls and strict separation of alias and payload. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {mkdtemp,readFile,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {test} from "node:test";
+import {stageObservedPackageTest} from "../../scripts/lib/candidate-handoff-observer.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
+import {perlProofConfigs} from "../../scripts/lib/candidate-perl-proof.mjs";
+import {perlStructuredTitle,perlStructuredPositions,structuredPerlCaller,verifyPerlStructuredInstall} from "../../scripts/lib/candidate-perl-structured.mjs";
+import {structuredCallableReviewedIr} from "./structured-callable-fixture.mjs";
+import {checkPerlStructuredAssertions,perlStructuredDocumentationExample} from "./perl-structured-callable-fixture.mjs";
+
+const original=p=>execFileSync("git",["show",corpusCandidate+":"+p],{maxBuffer: 8<<20});
+const name="perl-structured-callables.test.mjs",helper="perl-structured-callable-acceptance.mjs";
+test("the observer stages the original Perl test and its nested acceptance helper byte-for-byte",async t=>{
+	const dir=await mkdtemp(join(tmpdir(),"lb-perl-structured-stage-"));t.after(()=>rm(dir,{recursive: true}));
+	const f=await stageObservedPackageTest(resolve("."),name,dir,join(dir,"archive"));
+	assert.deepEqual(await readFile(f),original("tests/"+name));
+	assert.deepEqual(await readFile(join(dir,"tests/helpers",helper)),original("tests/helpers/"+helper));
+	const env={...process.env};delete env.LEAN_BRIDGE_PERL_STRUCTURED_CALLABLE_TEST;delete env.NODE_TEST_CONTEXT;
+	const tap=execFileSync(process.execPath,["--test","--test-reporter=tap",f],{env,encoding: "utf8"});
+	assert.ok(tap.includes("ok 1 - "+perlStructuredTitle+" # SKIP"));assert.match(tap,/# fail 0\n/u);
+	assert.deepEqual(await readFile(join(dir,"tests/helpers/perl-structured-callable-install.mjs")),original("tests/helpers/perl-structured-callable-install.mjs"));
+	const guide=original("docs/consume/perl.md").toString(),staged=await import(pathToFileURL(join(dir,"tests/helpers/perl-structured-callable-fixture.mjs")).href);
+	assert.throws(()=>perlStructuredDocumentationExample(guide));const example=staged.perlStructuredDocumentationExample(guide);
+	for(const bad of [guide.replace("save `structured-example.pl`:","a fragment:"),guide.replace("save `structured-example.pl`:","save `structured-example.pl`:\nsave `structured-example.pl`:"),guide.replace("use LeanBridge::Structured;\n\nmy $rows","use LeanBridge::Wrong;\n\nmy $rows")]) assert.throws(()=>staged.perlStructuredDocumentationExample(bad));
+	assert.equal(example.stdout,"copied\n2\n");await checkPerlStructuredAssertions("/usr/bin/perl");
+});
+test("the original Perl callable checks actual copied arguments and replies; aliases in the borrowed callback are records",()=>{
+	const {caller}=structuredPerlCaller(n=>original("tests/fixtures/structured-callable-consumers/"+n));
+	const ir=structuredCallableReviewedIr(),scope=perlStructuredPositions(ir,caller.toString());
+	assert.equal(scope.reduce((n,s)=>n+s.positions.length,0),30);
+	assert.deepEqual(scope.find(s=>s.shape==="alias").positions,["parameter","result"]);
+	for(const term of ["same($_[0], $value, 1);","return ++$step == 1 ? $other : $third;","invalid input rejected before callback"])
+		assert.throws(()=>perlStructuredPositions(ir,caller.toString().replaceAll(term,"unobserved")));
+});
+test("stored historical ABI controls validate both install modes, not candidate acceptance",()=>{
+	const old=JSON.parse(original("docs/evidence/perl-structured-callables-20260925.json")).reports;
+	const {sources}=structuredPerlCaller(n=>original("tests/fixtures/structured-callable-consumers/"+n));
+	for(const [i,ref] of old.entries())
+	{
+		assert.deepEqual(ref.consumerSourceHashes,sources);const configuration=perlProofConfigs[i%4];
+		const values=Object.fromEntries(["schemaVersion","checks","calls","rejected","shapes","hostVersion","wordBits","abi","abiKey"].map(k=>[k,ref[k]]));
+		const result={...values,api: ref.apiPath,nativeLibraries: {...ref.nativeLibraries}},files=Object.fromEntries(Object.entries(ref.installedFiles).map(([p,v])=>["lib/perl5/"+p,v]));
+		const row={configuration,mode: "prebuilt-only",result,semantic: sha256(canonicalJson(values)),relocated: true,interpreter: {executableSha256: ref.perlSha256}};
+		assert.equal(verifyPerlStructuredInstall(ref,row,files),row.semantic);
+		const xs=Object.keys(ref.nativeLibraries).find(p=>p.endsWith("/Structured.so")),fixtureHash=sha256("different XS");
+		result.nativeLibraries[xs]=fixtureHash;assert.throws(()=>verifyPerlStructuredInstall(ref,row,files));
+		row.mode="build-xs";assert.throws(()=>verifyPerlStructuredInstall(ref,row,files));
+		files["lib/perl5/"+xs]={...files["lib/perl5/"+xs],sha256: fixtureHash};assert.equal(verifyPerlStructuredInstall(ref,row,files),row.semantic);
+		for(const mutate of [r=>{r.relocated=false;},r=>{r.result.shapes.pop();},r=>{r.result.nativeLibraries[Object.keys(ref.nativeLibraries).find(p=>p.endsWith("/libleanshared.so"))]=fixtureHash;}])
+		{const bad=structuredClone(row);mutate(bad);assert.throws(()=>verifyPerlStructuredInstall(ref,bad,files));}
+	}
+});
