@@ -7,6 +7,7 @@ import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { openCorpusUpload } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { runStrictNestedCaller } from "./lib/candidate-ts-records.mjs";
+import { checkNestedBrowserSelection } from "./lib/candidate-nested-browser-cells.mjs";
 import { nestedCheckedRecordNpmRoutes } from "../tests/helpers/nested-checked-record-npm-fixture.mjs";
 
 const args=process.argv.slice(2),scoped=args[0]==="--verifier";
@@ -35,7 +36,8 @@ try
 		const typescript=await runStrictNestedCaller(join(dir,"handoff"),npm.apiMode);
 		const build=npm.builds[0]; assert.deepEqual([typescript.receiptSha256,typescript.component,typescript.runtime],
 			[build.receiptSha256,build.componentArchiveSha256,build.runtimeArchiveSha256]);
-		routes.push({route,accepted,build,typescript,positions: npm.positions,callers: npm.callers,original: sha256(verified)});
+		const row={route,accepted,build,typescript,positions: npm.positions,callers: npm.callers,original: sha256(verified)};
+		checkNestedBrowserSelection(row); routes.push(row);
 	}
 	assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 	const compact=canonicalJson({
