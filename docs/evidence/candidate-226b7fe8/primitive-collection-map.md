@@ -240,3 +240,9 @@ To replay from the three original ZIPs without starting CI, use a clean candidat
 node scripts/replay-candidate-payload-fields.mjs "$CANDIDATE_CHECKOUT" \
   build/structured-payload-fields.json "$MAVEN_ZIP" "$NUGET_ZIP" "$CARGO_ZIP"
 ```
+
+### Native PHP callable and compound packages
+
+The [native PHP workflow](../../../.github/workflows/candidate-php-corpus.yml) runs the candidate's primitive callbacks, compound values, and structured callbacks in sequence. Each suite builds both authoring routes twice and installs from its own Composer handoff. Both weak and strict callers run again after relocation without compilers. The structured and compound suites also repeat the public callers after separate fault probes.
+
+Each suite uploads its own handoffs, original reports, terminal TAP, and two-build comparison. The verifier checks the deployed PHP source, all four loaded native libraries, and the packaged binding model. A historical comparison or a successful upload alone grants no positions. The earlier PHP/WIT oracle already covers some direct positions; keep its credit where the new suites overlap. PHP-Wasm is a separate target.

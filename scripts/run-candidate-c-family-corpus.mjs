@@ -1,4 +1,4 @@
-/** @file Build both author paths twice for each of five original C-family suites in one serial hosted job. */
+/** @file Build native corpus suites serially, with a separate reproducibility comparison for each suite. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,unlink,writeFile } from "node:fs/promises";
@@ -9,12 +9,19 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length);
+const [candidate,dest,profile="c-family",...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","php-native"].includes(profile));
+let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
+if(profile==="php-native")
+{
+	const {phpSuites,checkPhpBuild}=await import("./lib/candidate-php-corpus.mjs");
+	suites=Object.fromEntries(Object.entries(phpSuites).map(([suite,[flag]])=>[suite,["php",suite.slice(4),flag]]));
+	checkBuild=checkPhpBuild;
+}
 const cwd=await realpath(candidate),root=resolve(dest);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate); clean(); await mkdir(root);
 const failures=[];
-for(const [suite,[target,fixture,flag]] of Object.entries(nativeCorpusSuites))
+for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 {
 	const dir=join(root,suite),input=git("show",corpusCandidate+":tests/"+suite+".test.mjs"); await mkdir(dir);
 	const first=join(dir,"first"); let baseline;
@@ -25,7 +32,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(nativeCorpusSuites))
 		{
 			const staged=await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder);
 			assert.deepEqual(await readFile(staged),input);
-			const original=join(cwd,"build",fixture,target+".json"); await assert.rejects(access(original),{code: "ENOENT"});
+			const original=join(cwd,"build",fixture,(target==="php" ? "php-native" : target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
 			try
 			{
@@ -38,14 +45,14 @@ for(const [suite,[target,fixture,flag]] of Object.entries(nativeCorpusSuites))
 			finally
 			{ await tap.close(); }
 			await rename(original,join(folder,"report.json"));
-			const rows=await checkCFamilyBuild(folder,suite);
+			const rows=await checkBuild(folder,suite);
 			if(pass==="first") baseline=rows;
 			else
 			{
 				assert.deepEqual(rows,baseline,"Independent builds or installed observations disagree: "+suite);
 				// Drop only this fresh second build's identical archive after both bytes and execution match.
 				for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
-				assert.deepEqual(await checkCFamilyBuild(folder,suite,first),baseline);
+				assert.deepEqual(await checkBuild(folder,suite,first),baseline);
 				clean(); const comparison=canonicalJson({
 					candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,suite
 					, test: sha256(input),rows
