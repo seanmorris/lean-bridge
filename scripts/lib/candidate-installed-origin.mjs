@@ -5,7 +5,8 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 export const phpOrigin={verifier: "85b12e9d9a68070ddf6fa33b10035d242ac7fd01",run: 48046144023,job: 147407711247};
 export const witOrigin={verifier: "31bb6605c2f8e20db4951368bc2340dd3603b5cf",run: 48047995329,job: 147414039821};
 export const installedSuiteLanes={
-	php: {host: "php",...phpOrigin,workflow: "candidate-php-corpus.yml",title: "Installed native PHP callbacks and compound values",setup: ["Check out the immutable candidate","Install pinned Lean and downstream PHP tools"],execution: "Build and execute the three original PHP suites twice",maxMiB: 180}
+	phpWasm: {host: "php-wasm",scope: "installed-php-wasm-corpus",verifier: "370f3a8608cc9f0ba04bb8b690061bc0b5815204",run: 48052404255,job: 147429202981,workflow: "candidate-php-wasm-corpus.yml",title: "Installed wasm32 PHP in Node and Chromium",setup: ["Check out the immutable candidate","Check out the exact Lean runtime sources","Install the pinned PHP-Wasm SDK and both downstream hosts","Build the pinned shared wasm32 runtime"],execution: "Run the original PHP-Wasm callers twice",maxMiB: 180}
+	, php: {host: "php",...phpOrigin,workflow: "candidate-php-corpus.yml",title: "Installed native PHP callbacks and compound values",setup: ["Check out the immutable candidate","Install pinned Lean and downstream PHP tools"],execution: "Build and execute the three original PHP suites twice",maxMiB: 180}
 	, wit: {host: "wit",...witOrigin,workflow: "candidate-component-oracle.yml",title: "Installed Wasmtime callbacks and compound values",setup: ["Check out the immutable PR candidate separately","Install Lean, Composer and the pinned Wasmtime tools"],execution: "Run the original native WIT consumers twice",maxMiB: 200}
 };
 

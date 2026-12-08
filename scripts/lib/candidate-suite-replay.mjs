@@ -43,10 +43,10 @@ export async function replayInstalledSuite(lane,args,checkBuild,inspect)
 			const dir=join(root,pass);assert.deepEqual(await checkBuild(dir,suite,pass==="second" ? first : null),c.rows);
 			originals[pass]={report: sha256(await readFile(join(dir,"report.json"))),tap: sha256(await readFile(join(dir,"run.tap")))};
 		}
-		const selection=await inspect({cwd,git,suite,first,rows: c.rows,events});
+		const selection=await inspect({cwd,git,suite,first,second: join(root,"second"),rows: c.rows,events});
 		clean(); const compact=canonicalJson({
 			schemaVersion: 1
-			, scope: "installed-native-"+lane.host+"-corpus"
+			, scope: lane.scope??"installed-native-"+lane.host+"-corpus"
 			, candidate: corpusCandidate
 			, verifier: lane.verifier
 			, run: lane.run

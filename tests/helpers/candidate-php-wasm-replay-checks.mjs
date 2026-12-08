@@ -1,0 +1,86 @@
+/** @file Historical controls and synthetic ledger joins never qualify a new candidate. */
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
+import { wasmInstallObservations } from "../../scripts/lib/candidate-php-wasm-installed.mjs";
+import { phpPositionFacts } from "../../scripts/lib/candidate-php-positions.mjs";
+import { installedSuiteLanes } from "../../scripts/lib/candidate-installed-origin.mjs";
+import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { addPhpWasmCells } from "../../scripts/lib/candidate-php-wasm-cells.mjs";
+import { callableReviewedIr } from "./callable-fixture.mjs";
+import { phpCallableSignatures } from "./php-callable-fixture.mjs";
+import { compoundReviewedIr } from "./compound-source-fixture.mjs";
+import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
+import { phpWasmStructuredCallableConsumer } from "./php-wasm-structured-callable-fixture.mjs";
+
+const read=f=>readFile(new URL("../../"+f,import.meta.url),"utf8");
+const legacy=async name=>JSON.parse(await read("docs/evidence/php-wasm-"+name+".json"));
+const bySuite=async()=>[
+	["callables",(await legacy("callables-20260919")).executions,callableReviewedIr(phpCallableSignatures),await read("tests/fixtures/callable-consumers/php-wasm.php")]
+	, ["compounds",(await legacy("compounds-20260920")).executions,compoundReviewedIr(),await read("tests/fixtures/compound-consumers/php-wasm.php")]
+	, ["structured-callables",(await legacy("structured-callables-20260925")).report.reports,structuredCallableReviewedIr(),await phpWasmStructuredCallableConsumer("ordinary-source")]
+];
+test("wasm32 claims need the installed caller, 32-bit bounds and the actual Lean binding",async()=>{
+	for(const [fixture,,ir,source] of await bySuite())
+	{
+		const suite="php-wasm-"+fixture,scope=phpPositionFacts(suite,ir,source);
+		const [n,comparison]=fixture==="compounds" ? [4,"same($tuple([$a, $b])"] : fixture==="callables" ? [19,"same($argument, $expected);"] : [8,"independent($result, $other)"];
+		assert.equal(scope.scope.length,n);assert.throws(()=>phpPositionFacts(suite,ir,source.replaceAll(comparison,"ignored")));
+		assert.throws(()=>phpPositionFacts(suite,ir,source.replaceAll("PHP_INT_SIZE === 4","PHP_INT_SIZE === 8")));
+		assert.throws(()=>phpPositionFacts(suite,{...ir,declarations: []},source));
+		if(fixture==="callables") assert.throws(()=>phpPositionFacts(suite,ir,source.replace("$cases['usize'] = $cases['uint32']","$cases['usize'] = $cases['uint64']")));
+	}
+});
+
+test("the original wasm32 compound report requires all twelve installs, lazy boundaries and actual bundled library bytes",async()=>{
+	const {executions}=await legacy("compounds-20260920");
+	for(const row of executions)
+	{
+		const set=row.phpWasm.packageSet,libs=Object.fromEntries(Object.entries(set.files).filter(([p])=>p.endsWith(".so")).map(([p,v])=>[p.split("/").at(-1),v]));
+		const check=r=>wasmInstallObservations("php-wasm-compounds",r,set,libs);
+		assert.ok(check(row).checks>40000);
+		for(const edit of [
+			e=>e.executions.pop()
+			, e=>{e.executions[0].realm="chromium";}
+			, e=>{e.executions.find(x=>x.loading==="lazy").phases[0].libraries=Object.keys(libs);}
+			, e=>{e.executions[0].observation.word_bits=64;}
+			, e=>{e.executions[0].observation.api="/elsewhere/Api.php";}
+			, e=>{delete e.deployment[Object.keys(e.deployment).find(p=>p.startsWith("bundled/assets/") && p.endsWith(".so"))];}
+			, e=>{e.offlineInstall=false;}
+			, e=>{e.executions[0].phases.at(-1).libraries.pop();}
+		]){
+			const copy=structuredClone(row);edit(copy.phpWasm);assert.throws(()=>check(copy));
+		}
+	}
+});
+
+test("each PHP-Wasm suite earns only its own public cells without multiplying realms or counting erased aliases",async()=>{
+	const lane=installedSuiteLanes.phpWasm,pins={},receipts={},h=sha256("control"),pass={tap: h,report: h};
+	for(const [i,[fixture,reports,ir,src]] of (await bySuite()).entries())
+	{
+		const suite="php-wasm-"+fixture,compound=fixture==="compounds",routes={};
+		const rows=reports.map(r=>{
+			const e=r.phpWasm??r,checks=e.executions[0].observation?.checks??e.checks;
+			const libraries={"php8.4-lb_stub.so": {bytes: 4,sha256: h},"liblean_bridge_php_wasm_copied_stub.so": {bytes: 4,sha256: h}};
+			const programs=Object.fromEntries((compound ? ["browser.mjs","driver.mjs","node.mjs"] : ["browser.mjs","driver.mjs","entry.mjs","index.html","node.mjs"]).map(x=>[x,h]));
+			routes[r.path]={checks,observations: h,component: h,loader: h,browserVersion: e.browserVersion,libraries,programs,sources: {strict: h,weak: sha256("weak")},tools: {node: h,browser: h,host: {"PhpNode.mjs": h,"PhpWeb.mjs": h,"package.json": h}}};
+			const calls=e.executions.map(x=>[x.realm,x.arrangement,x.loading,x.mode,checks]);
+			return {path: r.path,packages: r.packages,receipt: r.receiptSha256,model: r.modelSha256,binding: r.bindingIrSha256,sourceTree: r.sourceTreeSha256,set: h,runtime: r.packages[0].runtimeIdentity,calls};
+		});
+		const hosted={upload: i+1,digest: "sha256:"+h,bytes: 100,attempt: 1,conclusion: "failure"};
+		const testHash=sha256(await read("tests/"+suite+".test.mjs"));
+		const data={schemaVersion: 1,scope: lane.scope,candidate: corpusCandidate,suite,run: lane.run,job: lane.job,verifier: lane.verifier,test: testHash,log: h,comparison: h,hosted,originals: {first: pass,second: pass},positions: phpPositionFacts(suite,ir,src),routes,rows};
+		receipts[suite]=canonicalJson(data);pins[suite]={upload: hosted.upload,digest: hosted.digest,voComment: 1,sha256: sha256(receipts[suite])};
+	}
+	const collect=(m,p,bytes=receipts)=>addPhpWasmCells(m,{candidate: corpusCandidate,phpWasmCorpus: p},k=>bytes[k]);
+	const all=new Map();assert.equal(collect(all,{}),0);assert.equal(collect(all,pins),228);assert.ok([...all.keys()].every(k=>k.startsWith("php-wasm/")));
+	assert.ok(all.has("php-wasm/closure/reviewed-ir/result") && !all.has("php-wasm/alias/reviewed-ir/callback-result"));
+	const partial=new Map();assert.equal(collect(partial,{"php-wasm-callables": pins["php-wasm-callables"]}),156);assert.ok(!partial.has("php-wasm/list/reviewed-ir/callback-result"));
+	const suite="php-wasm-structured-callables";
+	for(const edit of [r=>r.rows[1].calls.pop(),r=>{r.rows[0].packages[0].target="php-native";},r=>{r.suite="php-wasm-callables";},r=>{r.routes["ordinary-source"].tools.browser="";}])
+	{
+		const r=JSON.parse(receipts[suite]);edit(r);const raw=canonicalJson(r),m=new Map();
+		assert.throws(()=>collect(m,{...pins,[suite]: {...pins[suite],sha256: sha256(raw)}},{...receipts,[suite]: raw}));assert.equal(m.size,0);
+	}
+});

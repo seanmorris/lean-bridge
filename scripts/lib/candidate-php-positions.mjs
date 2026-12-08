@@ -15,26 +15,29 @@ import { checkPayloadFieldTypes } from "./candidate-structured-payload-fields.mj
  */
 export function phpPositionFacts(suite,ir,source)
 {
+	const wasm=suite.startsWith("php-wasm-");
+	if(wasm) suite=suite.replace("php-wasm-","php-");
 	const need=s=>assert.ok(source.includes(s),"Missing PHP witness: "+s);
+	if(wasm) need("PHP_INT_SIZE === 4");
 	const loop=(kind)=>need("foreach ($cases as $"+kind+" => $values)");
 	if(suite==="php-compounds")
 	{
 		loop("kind");
-		for(const s of ["'uint32' => [","same($option(new Some($a)), new Some($normalize($a)))","same($result(new Ok($a)), new Err($normalize($a)))","same($tuple([$a, $b]), [$normalize($b), $normalize($a)])","$output = LeanCompounds\\transform($input)","same($output, new Packet($expected,","array_reverse($rows), $inside))","foreach (get_object_vars($expected) as $key => $value) same($actual->$key, $value)"]) need(s);
+		for(const s of [wasm ? "'uint32' => array_map($big, ['0', '1', '2147483648', '4294967295'])" : "'uint32' => [","same($option(new Some($a)), new Some($normalize($a)))","same($result(new Ok($a)), new Err($normalize($a)))","same($tuple([$a, $b]), [$normalize($b), $normalize($a)])","$output = LeanCompounds\\transform($input)","same($output, new Packet($expected,","array_reverse($rows), $inside))","foreach (get_object_vars($expected) as $key => $value) same($actual->$key, $value)"]) need(s);
 		return {scope: compoundCorpusPositions(ir)};
 	}
 	const primitive=suite==="php-callables"; assert.ok(primitive || suite==="php-structured-callables");
 	loop(primitive ? "kind" : "shape");
 	const positions=callableCorpusPositions(ir,primitive,shape=>{
 		const php=shape==="float64" ? "float" : shape;
-		if(php==="usize" || php==="isize") need("$cases['"+php+"'] = $cases['"+(php==="usize" ? "uint64" : "int64")+"']");
+		if(php==="usize" || php==="isize") need("$cases['"+php+"'] = $cases['"+(php==="usize" ? "uint" : "int")+(wasm ? 32 : 64)+"']");
 		else need("'"+php+"' => ");
 	});
 	if(primitive)
 	{
 		const cases=source.slice(source.indexOf("$cases = ["),source.indexOf("check(count($cases) === 19"));
 		for(const {shape} of positions) assert.ok(cases.includes("'"+(shape==="float64" ? "float" : shape)+"'"));
-		for(const s of ["same($call($value, function ($argument)","same($argument, $expected); $seen[] = $argument; return $other; }), $replacement)","check(count($seen) === 1)","same($twice($value, function ($argument)","$closure = $make($value)","same($closure(true, $other), $expected)","$closure->close(); $closure->close(); check($closure->isClosed())","rejects(LogicException::class, fn() => $closure(true, $other))","$expired = LeanCallables\\retain_callback","rejects(LeanBridgeError::class, fn() => $expired(1))"]) need(s);
+		for(const s of ["same($call($value, function ($argument)","same($argument, $expected); $seen[] = $argument; return $other; }), $replacement)","check(count($seen) === 1)","same($twice($value, function ($argument)","$closure = $make($value)","same($closure(true, $other), $expected)","$closure->close(); $closure->close(); check($closure->isClosed())","rejects(LogicException::class, fn() => $closure(true, $other))","$expired = LeanCallables\\retain_callback","rejects(LeanBridgeError::class, fn() => $expired("+(wasm ? "w(1)" : "1")+"))"]) need(s);
 		const identity=directIdentityContract(ir); assert.deepEqual(identity,directIdentityPositions); return {scope: positions,identity};
 	}
 	for(const shape of corpusShapes) need("'"+shape+"' => [");

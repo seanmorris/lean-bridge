@@ -276,3 +276,14 @@ The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/ru
 ### PHP-Wasm handoff
 
 PHP-Wasm has three deliverables: a Composer API, an npm component, and a shared npm runtime. The [handoff check](../../../scripts/lib/candidate-php-wasm-handoff.mjs) cross-checks their names, dependencies and archive identities against the Wasm packager's receipt and selects its 32-bit model. No native PHP receipt applies here. This checks what will be installed; the candidate still needs installed Node and Chromium execution evidence before any positions count.
+
+The [PHP-Wasm producer](https://github.com/seanmorris/lean-bridge/actions/runs/48052404255/job/147429202981) retains both independent builds. Its Node callers use the embedded npm and Composer arrangements; its Chromium callers load a browser bundle. Each runs in strict and weak mode, with startup and lazy loading. A blocked or partial upload does not establish another suite's behavior.
+
+After the job finishes, replay one original upload with a clean candidate checkout and a fresh output filename:
+
+```sh
+node scripts/replay-candidate-php-wasm-corpus.mjs "$CANDIDATE_CHECKOUT" \
+  php-wasm-callables build/php-wasm-callables.json
+```
+
+Repeat for `php-wasm-compounds` and `php-wasm-structured-callables`. The optional last argument is an existing original ZIP. The [replay](../../../scripts/lib/candidate-php-wasm-installed.mjs) checks the actual three archives, the deployed package files, both Wasm libraries in the bundle, the public callers and all twelve execution arrangements. Repeated builds, browsers and loading modes do not multiply positions.
