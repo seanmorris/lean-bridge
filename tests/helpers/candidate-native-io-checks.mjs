@@ -9,7 +9,7 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { pinnedCompiledLean } from "../../src/build/elaborated-component.mjs";
 import { addNativeIoCells } from "../../scripts/lib/candidate-native-io-cells.mjs";
 import { checkJournalObservation,checkJournalWheel,checkNativeIoPass,checkWorkshopPolicy,nativeIoSuites,workshopTitle } from "../../scripts/lib/candidate-native-io.mjs";
-import { assertNativeIoOrigin,nativeIoOrigin } from "../../scripts/lib/candidate-native-io-origin.mjs";
+import { assertNativeIoOrigin,ioProducer,nativeIoOrigin } from "../../scripts/lib/candidate-native-io-origin.mjs";
 import { inspectNativeIoPackage,workshopObject } from "../../scripts/lib/candidate-native-io-package.mjs";
 import { checkIoTools,nativeIoCallers } from "../../scripts/lib/candidate-native-io-replay.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
@@ -26,6 +26,14 @@ test("selected native IO step must be green even if its partial archive uploaded
 	for(const edit of [j=>{j.steps[4].conclusion="failure";},j=>{j.steps[3].name="Select CPython 3.12.16";},j=>j.steps.push(j.steps[5]),j=>{j.run_attempt=2;},j=>{j.head_sha=corpusCandidate;}])
 	{const j=structuredClone(job);edit(j);assert.throws(()=>assertNativeIoOrigin(suite,run,j,a));}
 	assert.throws(()=>assertNativeIoOrigin(suite,run,job,{...a,expired: true}));assert.throws(()=>assertNativeIoOrigin(suite,run,job,{...a,created_at: "2026-12-07T12:00:00Z"}));
+	const rust="journal-rust",lane=ioProducer(rust);assert.throws(()=>assertNativeIoOrigin(rust,run,job,a));
+	const retry={...run,id: lane.run,head_sha: lane.verifier,path: ".github/workflows/candidate-journal-rust.yml",head_branch: "ci/vo1224-journal-rust/"+lane.verifier,conclusion: "success"};
+	const rustSteps=[...steps.slice(0,3),...["Install pinned Rust 1.90.0","Prepare the locked offline Cargo registry","Verify journal-rust packages","Retain journal-rust originals"].map(name=>({name,status: "completed",conclusion: "success"}))];
+	const rjob={...job,run_id: lane.run,id: lane.job,head_sha: lane.verifier,name: "Installed Rust Journal with locked offline dependencies",steps: rustSteps,conclusion: "success"};
+	const zip={...a,name: "candidate-"+rust+"-"+corpusCandidate+"-"+lane.verifier,workflow_run: {id: lane.run,head_sha: lane.verifier}};
+	assertNativeIoOrigin(rust,retry,rjob,zip);
+	assert.throws(()=>assertNativeIoOrigin(rust,retry,{...rjob,steps: rustSteps.filter(s=>!s.name.startsWith("Prepare"))},zip));
+	assert.throws(()=>assertNativeIoOrigin(rust,{...retry,conclusion: "failure"},{...rjob,conclusion: "failure"},zip));
 });
 test("tool versions cannot be substituted between Python floor, Rust or C suites",()=>{
 	const t={node: "v22.1.2",lean: "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit "+pinnedCompiledLean+", Release)",cc: "cc (Ubuntu 13)",cxx: "c++ (Ubuntu 13)",cmake: "cmake version 3.28",glibc: "glibc 2.39"};

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { checkJournalWheel,ioRoutes,nativeIoSuites } from "./candidate-native-io.mjs";
-import { nativeIoOrigin } from "./candidate-native-io-origin.mjs";
+import { ioProducer } from "./candidate-native-io-origin.mjs";
 import { checkIoTools,nativeIoCallers } from "./candidate-native-io-replay.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
@@ -20,8 +20,9 @@ function checkedReceipt(suite,pin,raw)
 	assert.ok(Object.hasOwn(nativeIoSuites,suite));assert.equal(sha256(raw),pin.sha256);assert.ok(positive(pin.voComment));
 	const r=JSON.parse(raw),h=r.hosted,target=nativeIoSuites[suite],workshop=suite.startsWith("workshop-");
 	assert.equal(raw.toString(),canonicalJson(r));
-	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.suite,r.target,r.source],[1,"installed-native-io",corpusCandidate,nativeIoOrigin.verifier,suite,target,nativeIoCallers[suite]]);
-	assert.deepEqual([h.run,h.job,h.attempt,h.upload,h.digest],[nativeIoOrigin.run,nativeIoOrigin.job,1,pin.upload,pin.digest]);
+	const lane=ioProducer(suite);assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.suite,r.target,r.source],[1,"installed-native-io",corpusCandidate,lane.verifier,suite,target,nativeIoCallers[suite]]);
+	assert.deepEqual([h.run,h.job,h.attempt,h.upload,h.digest],[lane.run,lane.job,1,pin.upload,pin.digest]);
+	if(target==="cargo") assert.equal(h.conclusion,"success");
 	assert.ok(positive(h.upload) && positive(h.bytes) && h.bytes<=256*1024**2 && ["success","failure"].includes(h.conclusion));assert.match(h.digest,/^sha256:[0-9a-f]{64}$/u);
 	hash(r.log);hash(r.comparison);hash(r.observations);checkIoTools(suite,r.versions);assert.equal(sha256(canonicalJson(r.versions)),r.toolchain);
 	assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);
@@ -65,6 +66,15 @@ export function addNativeIoCells(exact,ledger,read)
 	{
 		assert.equal(ledger.candidate,corpusCandidate);const r=checkedReceipt(suite,pin,read(suite));assert.ok(!uploads.has(r.hosted.upload));uploads.add(r.hosted.upload);records.set(suite,r);
 	}
+	// Journal is projected from one source, one binding model and one runtime.
+	// Platform-specific binaries and caller hashes legitimately differ.
+	let journal;
+	for(const [suite,r] of records) if(suite.startsWith("journal-"))
+	{
+		const graph=r.routes.map((v,i)=>[v.route,v.sourceTree,v.binding,v.runtime,r.packages[i].model]);
+		if(journal) assert.deepEqual(graph,journal,"Installed Journal profiles disagree on the shared graph");
+		else journal=graph;
+	}
 	for(const [suite,pin] of entries)
 	{
 		const r=records.get(suite),host=hostNames[r.target];
@@ -73,8 +83,7 @@ export function addNativeIoCells(exact,ledger,read)
 			if(suite!=="journal-python312" || !records.has("journal-python311")) continue;
 			const other=records.get("journal-python311");for(const [i,p] of r.packages.entries())
 			{
-				assert.notEqual(p.archive,other.packages[i].archive);assert.equal(r.routes[i].binding,other.routes[i].binding);
-				assert.equal(r.routes[i].sourceTree,other.routes[i].sourceTree);assert.equal(r.routes[i].runtime,other.routes[i].runtime);
+				assert.notEqual(p.archive,other.packages[i].archive);
 			}
 		}
 		const claims=suite.startsWith("workshop-") ? [["eio","signature"],["declared-error","signature"],["host-object","parameter"],["host-object","result"]] : [["io","signature"]];

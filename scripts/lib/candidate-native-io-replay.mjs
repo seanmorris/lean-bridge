@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { pinnedCompiledLean } from "../../src/build/elaborated-component.mjs";
 import { checkNativeIoPass,nativeIoSuites } from "./candidate-native-io.mjs";
-import { nativeIoOrigin } from "./candidate-native-io-origin.mjs";
+import { ioProducer } from "./candidate-native-io-origin.mjs";
 import { inspectNativeIoPackage } from "./candidate-native-io-package.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
@@ -50,7 +50,12 @@ export async function replayNativeIo(root,suite,events,original)
 	const tools=await file("toolchain.json"),versions=JSON.parse(tools);checkIoTools(suite,versions);assert.equal(tools.toString(),canonicalJson(versions));
 	const facts=await checkNativeIoPass(first,suite,original);assert.equal(facts.source,nativeIoCallers[suite]);
 	assert.deepEqual(await checkNativeIoPass(second,suite,original,first),facts);
-	const comparison=await file("comparison.json");assert.equal(comparison.toString(),canonicalJson({candidate: corpusCandidate,verifier: nativeIoOrigin.verifier,toolchain: sha256(tools),...facts}));
+	if(suite==="journal-rust")
+	{
+		const lock=sha256(original("src/backends/rust/sync-component.lock"));
+		assert.deepEqual(events.filter(e=>e.startsWith("Offline registry ready: ")),["Offline registry ready: 14 third-party crates; candidate lock "+lock]);
+	}
+	const comparison=await file("comparison.json");assert.equal(comparison.toString(),canonicalJson({candidate: corpusCandidate,verifier: ioProducer(suite).verifier,toolchain: sha256(tools),...facts}));
 	assert.deepEqual(events.filter(e=>e.startsWith(suite+" checked: ")),[suite+" checked: "+sha256(comparison)]);
 	const originals={},packages=[];
 	for(const pass of ["first","second"])
