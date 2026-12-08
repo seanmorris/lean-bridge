@@ -1,6 +1,40 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "componentOracle": {
+    "shop-ordinary-source": {
+      "sha256": "a1655d0b07ba75d6077ace3c06c3abc35d4ed6a067171d4e7b14d6650f1d414e",
+      "run": 48042727396,
+      "job": 147395934157,
+      "upload": 16158994801,
+      "digest": "sha256:6c18384157ac64ce0ba81689585503de741873f5cb28eca89a125da4535b3793",
+      "voComment": 5980
+    },
+    "shop-reviewed-ir": {
+      "sha256": "511f47d5e91a9c70620d1853a8d9d5692a895e36f4ea95e0c8456dbbe762cd30",
+      "run": 48042727396,
+      "job": 147395934157,
+      "upload": 16160846716,
+      "digest": "sha256:f3ab1577628d07c8a127d9f3b232fda7a9374757fcaf3b9e4c83ce5cc69bdee6",
+      "voComment": 5980
+    },
+    "telemetry-ordinary-source": {
+      "sha256": "52ebdb2b09a9c365001e712e52836bd3201c731769319c20effc4dd6b8b83aa8",
+      "run": 48042727396,
+      "job": 147395934157,
+      "upload": 16160002859,
+      "digest": "sha256:aa4ccf61158934be355e83f7b1f1ce776e2c9206a22667b82c5f2f8e7861e58e",
+      "voComment": 5980
+    },
+    "telemetry-reviewed-ir": {
+      "sha256": "3005a1222d4627396d3b0158a73e77b0c8a421d21374d0da90ad98cfe6fb63e6",
+      "run": 48042727396,
+      "job": 147395934157,
+      "upload": 16160587897,
+      "digest": "sha256:2eda3c4780feceabbbc50eae8f6d3c711a0d207a079651591ed864a243eba05a",
+      "voComment": 5980
+    }
+  },
   "nestedBrowser": {
     "sha256": "ae5b955cbb3231ce4412efd79f8e7edfb73ed160e1edcb4e87d6d2bd79a73535",
     "verifier": "0cfd303a8239a9b723e986052be21ccd69437be6",

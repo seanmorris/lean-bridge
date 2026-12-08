@@ -186,6 +186,8 @@ node scripts/replay-candidate-component-oracle.mjs "$RUN_ID" shop ordinary-sourc
 
 Repeat for `shop` and `telemetry` on `ordinary-source` and `reviewed-ir`. The replay authenticates the selected upload, verifies both package-set receipts, checks the files inside the Composer ZIP and Wasmtime tarball, and compares the observations to the reference answers. It excludes unsupported and compile-only cases from runtime coverage. An optional final argument selects a retained original ZIP instead of downloading it; the replay does not delete that copy.
 
+All four uploads from [run 48042727396](https://github.com/seanmorris/lean-bridge/actions/runs/48042727396/job/147395934157) passed replay: shop [ordinary](component-oracle-shop-ordinary-source.json) and [reviewed](component-oracle-shop-reviewed-ir.json), telemetry [ordinary](component-oracle-telemetry-ordinary-source.json) and [reviewed](component-oracle-telemetry-reviewed-ir.json). Each selection recorded 84 matches and 28 expected rejections across PHP and WIT. The ledger counts only positions with positive observations in **both** libraries on the same host and route: 144 primitive and 20 collection positions.
+
 ### Python wheels on two interpreters
 
 The `python-corpus` job builds the ordinary and reviewed versions of each of three wheels twice. It installs each wheel offline on CPython 3.11.18 and 3.12.16. For primitive callbacks and compound values, it runs the candidate’s caller before and after moving the installation. The structured callback suite already moves both installations, runs the guide example, checks 13 invalid calls with mypy, and injects failures. The type checker is separate from the installed package.
