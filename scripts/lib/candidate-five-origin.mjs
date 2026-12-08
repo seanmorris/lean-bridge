@@ -9,6 +9,7 @@ export const fiveProducers={
 	, "npm-ticket": {verifier: "c2de1ca240cfd1d63094a1b85ae9fff874b80b27",run: 48111309744,job: 147636778355,title: "Installed Ticket and incoming functions in five npm hosts",execution: "Build and execute installed Ticket and incoming functions",uploadStep: "Retain original Ticket handoffs and both installed clients"}
 	, "npm-specializations": {verifier: "834a27bfe149091732586e953699f617fc7208e8",run: 48114118021,job: 147646758912,title: "Installed finite Lean specializations in five npm hosts",execution: "Build and execute the finite specialization signatures",uploadStep: "Retain original specialization packages and installed calls"}
 	, "npm-application-callbacks": {verifier: "a3b1a15dd39c5f17737a9ebdb9e280900b82e70e",run: 48116335929,job: 147654636149,title: "Installed host callback forwarding in five npm hosts",execution: "Build and execute installed Tariff functions on both routes",uploadStep: "Retain original Tariff handoffs and installed calls"}
+	, "npm-workshop-objects": {verifier: "4b3315331df47f1d045805d1b807b3bc80279035",run: 48122003415,job: 147674824930,title: "Installed application objects in five npm hosts",workflow: "candidate-npm-workshop-objects.yml",setup: ["Check out the verifier and fixed author review","Check out the immutable candidate","Verify author inputs and install the pinned browser and build tools","Prepare the pthread runtime and its closed Init inputs"],execution: "Build both routes twice and run five source-free Workshop clients",uploadStep: "Retain authenticated npm handoffs and object identity observations"}
 };
 
 /**
@@ -30,9 +31,9 @@ export function fiveOriginal(suite,id)
 		, host: "npm"
 		, tag: suite
 		, only: suite
-		, workflow: "candidate-npm-corpus.yml"
+		, workflow: producer.workflow??"candidate-npm-corpus.yml"
 		, title: producer.title
-		, setup: ["Check out verifier without retained packages","Check out the immutable PR candidate separately","Install the candidate's pinned build and browser tools","Build the locked engine and shared Wasm runtime once"]
+		, setup: producer.setup??["Check out verifier without retained packages","Check out the immutable PR candidate separately","Install the candidate's pinned build and browser tools","Build the locked engine and shared Wasm runtime once"]
 		, execution: producer.execution
 		, uploadStep: producer.uploadStep
 		, requireSuccess: true

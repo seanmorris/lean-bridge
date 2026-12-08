@@ -3,13 +3,25 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {verifyWorkshopRuntime} from "../../scripts/lib/candidate-workshop-handoff.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkWorkshopObjectsBrowser,workshopObjectContract,workshopReview} from "../../scripts/lib/candidate-workshop-objects.mjs";
 
 const blob=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
 const source=readFileSync(new URL("../fixtures/candidate-npm-consumers/workshop-callbacks.binding-ir.json",import.meta.url));
 const report=r=>JSON.parse(blob("docs/evidence/javascript-host-object-positions-20261126/"+r+".json"));
+test("a changed helper or extra runtime member invalidates a threaded release",()=>{
+	const metadata={name: "@lean-bridge/runtime",leanBridge: {profile: "javascript-wasm-threaded-task-v1",sharedRuntime: true}};
+	const body=Buffer.from("runtime member"),identity=Buffer.from(canonicalJson({schemaVersion: 1,metadata,files: [{path: "helper.mjs",sha256: sha256(body)}]}));
+	const id=sha256(identity),rt={version: "0.0.0-task1.r"+id};
+	const pkg=Buffer.from(canonicalJson({...metadata,...rt,leanBridge: {...metadata.leanBridge,runtimeIdentity: id}}));
+	const original=new Map([["helper.mjs",body],["runtime-identity.json",identity],["package.json",pkg]]);
+	assert.equal(verifyWorkshopRuntime(original,rt),id);
+	for(const edit of [m=>m.set("helper.mjs",Buffer.from("different")),m=>m.set("extra.mjs",body),m=>m.delete("helper.mjs"),m=>m.set("package.json",body)])
+	{const bad=new Map(original);edit(bad);assert.throws(()=>verifyWorkshopRuntime(bad,rt));}
+	assert.throws(()=>verifyWorkshopRuntime(original,{version: "1.0.0"}));
+});
 test("the Workshop author review is fixed before a candidate build and agrees with the recorded original",()=>{
 	const retained=JSON.parse(blob("docs/evidence/javascript-threaded-host-callbacks-20261124.json"));
 	assert.equal(sha256(source),workshopReview);assert.equal(report("reviewed").reviewed,workshopReview);
