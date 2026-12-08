@@ -1,9 +1,14 @@
 /** @file Distinguish which party supplies a checked callback value and which type carries the field bound. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {mkdtemp,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {test} from "node:test";
 import {sha256,canonicalJson} from "../../src/capsule/node.mjs";
-import {languageFinContract,finLanguageTrees} from "../../scripts/lib/candidate-language-fin.mjs";
+import {languageFinContract,finLanguageTrees,finBoundaryOutput} from "../../scripts/lib/candidate-language-fin.mjs";
+import {checkLanguageFinTrace} from "../../scripts/lib/candidate-language-fin-replay.mjs";
+import {checkFinVendor} from "../../scripts/lib/candidate-language-fin-archives.mjs";
 import {callbackFinReviewedIr} from "./callback-fin-fixture.mjs";
 import {reviewedCallbackFinReview} from "./reviewed-callback-fin-fixture.mjs";
 
@@ -28,4 +33,38 @@ test("the ordinary and reviewed author tree pins come from the original package 
 		const receipt=JSON.parse(execFileSync("git",["show","226b7fe8:"+base+route+"/handoff/package-set-receipt.json"]));
 		assert.equal(receipt.source.treeSha256,pin);assert.deepEqual(receipt.packages.map(p=>p.target),["cargo","pypi","rubygems"]);
 	}
+});
+test("the public output must cover the original host and all boundaries twice on the specified floor",()=>{
+	const id=s=>sha256(s),expected={archive: id("wheel"),source: id("original"),bounds: id("boundaries"),inner: id("embedded"),version: "3.11.18"};
+	const trace={...expected,interpreter: id("binary"),baseline: id("venv"),observations: [false,true].map(relocated=>({relocated,outputs: ["callback-fin-language-ok:19\n",finBoundaryOutput]}))};
+	checkLanguageFinTrace("python",trace,expected);
+	for(const alter of [
+		r=>{r.observations.pop();}
+		, r=>{r.observations[1].relocated=false;}
+		, r=>{r.observations[0].outputs.pop();}
+		, r=>{r.archive=id("other");}
+		, r=>{r.version="3.12.16";}
+		, r=>{r.inner=id("wrong receipt");}
+		, r=>{r.observations[1].outputs[1]=finBoundaryOutput.replace("10:2:2","10:2:0");}
+	]){const v=structuredClone(trace);alter(v);assert.throws(()=>checkLanguageFinTrace("python",v,expected));}
+});
+test("source-free Rust must preserve both application binaries and its exact offline registry",()=>{
+	const id=s=>sha256(s),expected={archive: id("crate"),source: id("client"),bounds: id("bounds"),registry: id("registry")};
+	const trace={...expected,sourceRemoved: true,lock: id("app-lock"),executables: {consumer: id("first"),bounds: id("second")},observations: [false,true].map(relocated=>({relocated,outputs: ["callback-fin-language-ok:15\n",finBoundaryOutput]}))};
+	checkLanguageFinTrace("rust",trace,expected);
+	for(const alter of [v=>{v.sourceRemoved=false;},v=>{v.registry=id("other");},v=>{delete v.executables.bounds;},v=>{v.executables.bounds=v.executables.consumer;}])
+	{const v=structuredClone(trace);alter(v);assert.throws(()=>checkLanguageFinTrace("rust",v,expected));}
+});
+test("the offline Cargo verifier opens the retained registry and checks its locked crate contents",async()=>{
+	const ref="226b7fe8:docs/evidence/generic-subtype-rust-hosted-20261023/hosted/output/generic-subtype-rust-ci/ordinary/records/ordinary/full/";
+	const blob=p=>execFileSync("git",["show",ref+p],{maxBuffer: 3<<20}),dir=await mkdtemp(join(tmpdir(),"lb-fin-registry-test-"));
+	try
+	{
+		const lock=blob("package/Cargo.lock"),desc=blob("dependencies.json"),archive=blob("dependency-handoff/rust-dependencies.tar.gz");
+		await writeFile(join(dir,"dependencies.json"),desc);await writeFile(join(dir,"rust-dependencies.tar.gz"),archive);
+		const result=await checkFinVendor(dir,lock);assert.equal(result.lock,sha256(lock));assert.equal(result.archive,sha256(archive));assert.ok(result.files>result.packages);
+		await assert.rejects(checkFinVendor(dir,Buffer.concat([lock,Buffer.from(" ")])));
+	}
+	finally
+{await rm(dir,{recursive: true});}
 });
