@@ -111,3 +111,5 @@ The JVM retry's [position review](jvm-structured-positions.json) identifies 120 
 The `oracle-native` lane runs the candidate’s shop and telemetry projects through both author routes. For each project and route it builds twice, then runs the C, C++, Python and Ruby clients against the installed packages. Each client compares its results with the Lean oracle for that project. A second Python interpreter installs the same wheel in a fresh environment.
 
 Each build has its own verified receipt. Identical archives share a single `blobs/<sha256>` entry in the upload. The lane retains individual observations; running it does not by itself add coverage to this ledger.
+
+The [first attempt](https://github.com/seanmorris/lean-bridge/actions/runs/48006603955) stopped before the first build: the candidate inventory lists five IR host targets while its schema lists eleven. It produced no package evidence. Collection now starts from the pinned executable corpus, not the global inventory validator. The discrepancy remains open; collecting observations neither fixes it nor waives it for release.

@@ -11,17 +11,31 @@ import { observeOracleBuilds,oracleLibraries,oracleProfiles,oracleRoutes,retainO
 
 const [checkout,destination,...extra] = process.argv.slice(2);
 assert.ok(checkout && destination && !extra.length);
-const candidate=await realpath(checkout), output=resolve(destination); assert.equal(process.cwd(),candidate);
+const candidate=await realpath(checkout); assert.equal(process.cwd(),candidate);
 const git=(...args)=>execFileSync("git",args,{cwd: candidate,encoding: "utf8"}).trim();
 assert.equal(git("rev-parse","HEAD"),corpusCandidate); assert.equal(git("status","--porcelain","--untracked-files=no"),"");
-const verifier=process.env.GITHUB_SHA; assert.match(verifier,/^[0-9a-f]{40}$/u);
-await mkdir(output);
 const fromCandidate=path=>import(pathToFileURL(join(candidate,path)).href);
-const {readTypeSurfaceContract}=await fromCandidate("src/adoption/type-surface.mjs");
-const inventory=await readTypeSurfaceContract({repository: candidate});
-const {corpusCatalog,corpusCoverage,corpusProfiles,validateCorpusObservation}=await fromCandidate("tests/helpers/type-corpus.mjs");
-const {corpusCases,corpusHostCase,corpusSignatures}=await fromCandidate("tests/fixtures/type-corpus/cases.mjs");
-const catalog=corpusCatalog(inventory.document); assert.deepEqual(catalog.libraries.map(l=>l.id).sort(),oracleLibraries);
+// Collect executions, not inventory credit. The candidate's global hostTarget snapshot
+// is stale. The independent join must still validate the cases and required positions.
+const inventoryBlob=git("rev-parse","HEAD:docs/type-surface.v1.json");
+assert.equal(inventoryBlob,"9d53f1ca9575d4c2b518f2d8ed9e8762df976538");
+const {corpusProfiles,validateCorpusObservation}=await fromCandidate("tests/helpers/type-corpus.mjs");
+const {corpusLibraries,corpusCases,corpusHostCase,corpusSignatures}=await fromCandidate("tests/fixtures/type-corpus/cases.mjs");
+assert.deepEqual(corpusLibraries.map(l=>l.id),oracleLibraries);
+const helper="tests/helpers/type-corpus-native.mjs";
+for(const l of corpusLibraries)
+{
+	assert.equal(corpusSignatures(l).length,l.operations.length);
+	for(const p of oracleProfiles) assert.ok(corpusCases(l).every(c=>corpusHostCase(c,p).id===c.id));
+}
+if(destination==="--preflight")
+{
+	assert.equal(typeof (await fromCandidate(helper)).runNativeCorpusLibrary,"function");
+	console.log("Verified candidate checkout, inventory identity and executable corpus inputs; no build or cell credit.");
+	process.exit(0);
+}
+const verifier=process.env.GITHUB_SHA; assert.match(verifier,/^[0-9a-f]{40}$/u);
+const output=resolve(destination); await mkdir(output);
 const json=(file,value)=>writeFile(file,canonicalJson(value),{flag: "wx"});
 let active;
 const stop=observeOracleBuilds(candidate,async(built,opts)=>{
@@ -29,12 +43,11 @@ const stop=observeOracleBuilds(candidate,async(built,opts)=>{
 	assert.equal(pass,"release-"+active.copies.length); // negative probes must throw, not become positive builds
 	active.copies.push(await retainOracleBuild(built,opts.projectRoot,output,active.library,active.route));
 });
-const helper="tests/helpers/type-corpus-native.mjs";
 const results=[],failures=[];
 try
 {
 	const {runNativeCorpusLibrary}=await fromCandidate(helper);
-	for(const l of catalog.libraries) for(const route of oracleRoutes)
+	for(const l of corpusLibraries) for(const route of oracleRoutes)
 	{
 		active={library: l.id,route,copies: []}; const cleanups=[], dir=join(output,l.id,route);
 		try
@@ -77,9 +90,8 @@ try
 			assert.match(secondary.hostVersion,/^3\.12\./u); validateCorpusObservation(l,cases,oracle,secondary);
 			assert.deepEqual(secondary.results,primary.observation.results);
 			await json(join(dir,"python312.json"),{source: sha256(source),request: sha256(canonicalJson(request)),archive: primary.archiveSha256,observation: secondary});
-			const cells=corpusCoverage(inventory,catalog,runs).filter(c=>c.status==="observed");
-			assert.ok(cells.length && cells.every(c=>c.path===route && oracleProfiles.includes(c.profile)));
-			results.push({library: l.id,route,copies: active.copies,runs: sha256(canonicalJson(runs)),cells}); console.log(l.id,route,"verified",cells.length,"positions");
+			results.push({library: l.id,route,copies: active.copies,runs: sha256(canonicalJson(runs))});
+			console.log(l.id,route,"completed all four installed callers and both Python versions");
 		}
 		catch(error)
 		{
@@ -92,5 +104,5 @@ try
 finally
 { stop(); }
 assert.equal(git("status","--porcelain","--untracked-files=no"),"");
-await json(join(output,"comparison.json"),{schemaVersion: 1,candidate: corpusCandidate,verifier,helper: sha256(await readFile(join(candidate,helper))),results,failures});
+await json(join(output,"comparison.json"),{schemaVersion: 1,candidate: corpusCandidate,verifier,inventoryBlob,helper: sha256(await readFile(join(candidate,helper))),results,failures});
 if(failures.length) throw Error(JSON.stringify(failures));
