@@ -597,14 +597,14 @@ test("Python credit requires the exact four wheel selections on both interpreter
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
-	assert.equal(families["checked-value"].withCandidateSlice,280);
+	assert.equal(families["checked-value"].withCandidateSlice,310);
 	assert.equal(families.generic.withCandidateSlice,62);
 	assert.equal(families.primitive.withCandidateSlice,3230);
 	assert.equal(families.collection.withCandidateSlice,1284);
 	assert.equal(families.proof.withCandidateSlice,106);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),5276);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),1456);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),5306);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),1426);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,236],[0,102,46],[0,136,32]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

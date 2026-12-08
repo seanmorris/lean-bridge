@@ -50,6 +50,7 @@ import {addNativeUnitCells} from "./lib/candidate-c-family-unit.mjs";
 import {addDependentSignatureCells} from "./lib/candidate-dependent-cells.mjs";
 import {addNpmBoundsEffects} from "./lib/candidate-npm-bounds-effects-cells.mjs";
 import {addLedgerFaultCells} from "./lib/candidate-ledger-fault-cells.mjs";
+import {addManagedNullCells} from "./lib/candidate-managed-null-cells.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -95,6 +96,7 @@ if(key==="226b7fe8")
 	addDependentSignatureCells(exact,ledger,read,true);
 	for(const suite of ["npm-fin-callbacks","npm-ledger"]) addNpmBoundsEffects(exact,ledger,read,suite);
 	addLedgerFaultCells(exact,ledger,read);
+	addManagedNullCells(exact,ledger,read);
 	addNativeSignatureCells(exact,ledger,read);
 	addWorkshopObjectCells(exact,ledger,read);
 	addWorkshopDeliveryCells(exact,ledger,read);

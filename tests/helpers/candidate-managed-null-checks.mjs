@@ -1,10 +1,41 @@
 /** @file Changing a nullable position or substituting a test run cannot qualify a managed release. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {addManagedNullCells} from "../../scripts/lib/candidate-managed-null-cells.mjs";
 import {checkManagedNullObservation} from "../../scripts/lib/candidate-managed-null-route.mjs";
 import {managedPositions} from "../../scripts/lib/candidate-managed-null-origin.mjs";
 import {installedNullPositions} from "../../scripts/lib/candidate-npm-contracts.mjs";
 import {hostNullReviewedIr} from "./host-null-fixture.mjs";
+
+test("managed HostNull credits only both replayed routes in each language, all or nothing",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir));
+	const ledger=JSON.parse(read("ledger")),name="managed-host-null",raw=read(name),exact=new Map();
+	assert.equal(addManagedNullCells(exact,{},()=>assert.fail("unqualified read")),0);
+	assert.equal(addManagedNullCells(exact,ledger,read),30);
+	for(const p of ["java","kotlin","dotnet"]) for(const route of ["ordinary-source","reviewed-ir"]) for(const position of managedPositions)
+		assert.equal(exact.get([p,"host-null",route,position].join("/")).evidence,name);
+	const last="dotnet/host-null/reviewed-ir/callback-result",collision=new Map([[last,"existing"]]);
+	assert.throws(()=>addManagedNullCells(collision,ledger,read));assert.deepEqual([...collision],[[last,"existing"]]);
+	for(const alter of [
+		r=>{r.groups.dotnet.rows[1].local.dotnet.relocated="";}
+		, r=>{r.groups.jvm.rows[0].local.java.archive=r.groups.jvm.rows[1].archive;}
+		, r=>r.groups.jvm.rows[0].observations[0][0].positions.pop()
+		, r=>{r.groups.jvm.rows[0].observations[1][1].nestedOptionDistinct=false;}
+		, r=>{r.groups.jvm.rows[0].local.kotlin.classpathFilesSha256="0".repeat(64);}
+		, r=>delete r.groups.dotnet.rows[1].local.dotnet.deployedFilesSha256
+		, r=>{r.groups.dotnet.hosted.uploads.reviewed=r.groups.jvm.hosted.uploads.reviewed;}
+		, r=>r.groups.dotnet.rows.reverse()
+		, r=>{r.groups.dotnet.rows[0].builds[0].tap=r.groups.jvm.rows[0].builds[0].tap;}
+		, r=>{r.hosted.job++;}
+	]) {
+		const r=JSON.parse(raw);alter(r);const b=Buffer.from(canonicalJson(r)),empty=new Map();
+		const reports=Object.fromEntries(Object.entries(r.groups).map(([g,v])=>[g,sha256(canonicalJson(v))]));
+		const pin={...ledger.managedHostNull,sha256: sha256(b),reports};
+		assert.throws(()=>addManagedNullCells(empty,{...ledger,managedHostNull: pin},()=>b),String(alter));assert.equal(empty.size,0);
+	}
+});
 
 test("HostNull must be explicit at the public boundary, not just somewhere in the IR",()=>{
 	const ir=hostNullReviewedIr();assert.deepEqual(installedNullPositions(ir),managedPositions);
