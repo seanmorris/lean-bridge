@@ -30,9 +30,8 @@ export const optionalTitle=r=>"installed optional-parameter npm packages reprodu
  * the IR as a whole would also match unrelated or unused types.
  *
  * @param ir - Shipped component interface.
- * @param source - Original public JS caller.
  */
-export function checkInstalledNullPositions(ir,source)
+export function installedNullPositions(ir)
 {
 	const one=(xs,key)=>{const found=xs.filter(x=>x.id===key);assert.equal(found.length,1,key);return found[0];};
 	const decl=k=>one(ir.declarations,"lean:HostNullDemo."+k),named=id=>({kind: "named",id});
@@ -44,9 +43,20 @@ export function checkInstalledNullPositions(ir,source)
 	const d=decl("callHost"),fn=d.parameters[1];assert.equal(d.parameters.length,2);assert.deepEqual(d.parameters[0].type,n);assert.deepEqual(d.result.type,outer);assert.equal(fn.ownership,"borrow");
 	const cb=one(ir.types,fn.type.id);assert.equal(cb.kind,"callback");assert.deepEqual(cb.callable.parameters.map(p=>p.type),[n]);assert.deepEqual(cb.callable.result.type,outer);
 	const make=decl("makeClosure");assert.deepEqual(make.parameters.map(v=>v.type),[outer]);assert.deepEqual(make.result.type,fn.type);assert.equal(make.result.ownership,"lease");
+	return ["parameter","result","field","callback-parameter","callback-result"];
+}
+/**
+ * Bind the npm-specific frontend to the same language-independent nullable positions.
+ *
+ * @param ir - Installed public interface.
+ * @param source - Original public JavaScript caller.
+ */
+export function checkInstalledNullPositions(ir,source)
+{
+	const positions=installedNullPositions(ir);
 	for(const expr of ["api.echo(null) === null","api.echo(0xffffffff) === 0xffffffff","equal(api.echoPacket(packet), packet","check(value === null,","check(value === 42,","return null; }) === null","rejects(() => api.callHost(null, () => undefined))","rejects(() => api.optionalNullable(value))","check(reads === 0,","rejects(() => closure(null))"])
 		assert.ok(source.includes(expr),"Missing executed HostNull witness: "+expr);
-	return ["parameter","result","field","callback-parameter","callback-result"];
+	return positions;
 }
 
 /**
