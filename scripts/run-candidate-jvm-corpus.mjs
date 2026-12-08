@@ -1,23 +1,25 @@
-/** @file Build and exercise the original candidate JVM tests, retaining both copies of each exact Maven handoff. */
+/** @file Build and exercise original candidate managed-language tests twice, retaining their exact handoffs. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,writeFile } from "node:fs/promises";
+import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,unlink,writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
-import { stageObservedJvmTest } from "./lib/candidate-handoff-observer.mjs";
+import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
+import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length && ["jvm-corpus","jvm-structured"].includes(lane));
+assert.ok(candidateDir && dest && !extra.length && ["jvm-corpus","jvm-structured","dotnet-corpus"].includes(lane));
+const nuget=lane==="dotnet-corpus", target=nuget ? "dotnet" : "jvm";
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd});
 const clean = ()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate); clean();
 await mkdir(output);
 const results = {}, failures = [];
-for(const [fixture,[flag]] of Object.entries(jvmFixtures))
+for(const [fixture,[flag]] of Object.entries(nuget ? nugetFixtures : jvmFixtures))
 {
 	if(lane==="jvm-structured" && fixture!=="structured-callables") continue;
 	for(const pass of ["first","second"])
@@ -26,11 +28,11 @@ for(const [fixture,[flag]] of Object.entries(jvmFixtures))
 		try
 		{
 			await mkdir(folder,{recursive: true});
-			const relative = "jvm-"+fixture+".test.mjs", test = await stageObservedJvmTest(cwd,relative,tmp,folder,lane==="jvm-structured");
+			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,lane==="jvm-structured");
 			const input = git("show",corpusCandidate+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});
-			const originalReport = join(cwd,"build",fixture,"jvm.json");
+			const originalReport = join(cwd,"build",fixture,target+".json");
 			await assert.rejects(access(originalReport),{code: "ENOENT"});
 			const fd = await open(join(folder,"run.tap"),"wx");
 			try
@@ -38,7 +40,7 @@ for(const [fixture,[flag]] of Object.entries(jvmFixtures))
 				console.log(fixture,pass,"started");
 				execFileSync(process.execPath,["--test","--test-reporter=tap","--test-concurrency=1",test],{
 					cwd
-					, env: {...process.env,TMPDIR: tmp,["LEAN_BRIDGE_JVM_"+flag+"_TEST"]: "1"}
+					, env: {...process.env,TMPDIR: tmp,["LEAN_BRIDGE_"+target.toUpperCase()+"_"+flag+"_TEST"]: "1"}
 					, stdio: ["ignore",fd.fd,fd.fd]
 				});
 			}
@@ -47,9 +49,15 @@ for(const [fixture,[flag]] of Object.entries(jvmFixtures))
 				await fd.close();
 			}
 			await rename(originalReport,join(folder,"report.json"));
-			const rows = await checkJvmCorpusBuild(folder,fixture);
+			const rows = await (nuget ? checkNugetBuild : checkJvmCorpusBuild)(folder,fixture);
 			if(pass==="first") results[fixture] = rows;
-			else assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
+			else
+			{
+				assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
+				// Keep both receipts and reports. Only collapse already verified, identical
+				// NuGet archives in this job's own second evidence directory.
+				if(nuget) for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
+			}
 		}
 		catch(error)
 		{

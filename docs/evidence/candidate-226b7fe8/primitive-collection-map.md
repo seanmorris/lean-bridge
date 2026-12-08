@@ -122,3 +122,9 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
 ```
 
 The replay links the original blobs under their package filenames and runs the public receipt verifier. It checks caller observations, oracle source, compiled declarations, both Python versions and repeated C/C++ executions. Its output names the cases observed at each position. The release ledger counts distinct positions only after review.
+
+### NuGet batch
+
+The `dotnet-corpus` lane runs the candidate’s three installed C# suites: primitive callbacks, structured callbacks, and compound values. Each builds the ordinary and reviewed packages, installs from a local NuGet feed, checks rejected calls, and runs the consumer twice without the SDK. The structured suite also compiles and runs the example from the candidate’s C# guide.
+
+The verifier repeats all three suites in new directories. It checks the assembly and model inside each `.nupkg` against the public caller’s report. Both build receipts remain in the upload. A second archive copy is omitted only after both original files pass verification and match. A green batch is not, on its own, a count of observed positions.

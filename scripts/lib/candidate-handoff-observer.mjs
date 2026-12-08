@@ -40,9 +40,9 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
  * @param folder - Retention root for one fixture and build.
  * @param namedExample - Repair only the documentation selector for the isolated structured retry.
  */
-export async function stageObservedJvmTest(candidate,relative,scratch,folder,namedExample = false)
+export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false)
 {
-	assert.match(relative,/^jvm-[a-z-]+\.test\.mjs$/u);
+	assert.match(relative,/^(?:jvm-[a-z-]+|dotnet-(?:callables|structured-callables|compounds))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -85,3 +85,5 @@ export async function stageObservedJvmTest(candidate,relative,scratch,folder,nam
 	].join("\n"),{flag: "wx"});
 	return target;
 }
+
+export {stageObservedPackageTest as stageObservedJvmTest};

@@ -9,8 +9,8 @@ permissions:
 
 jobs:
   native-delivery:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || 'Installed C and C++ tasks, cancellation and streams' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'Installed NuGet primitive callbacks, structured callbacks and compounds' || 'Installed C and C++ tasks, cancellation and streams' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -19,7 +19,7 @@ jobs:
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       MAKEFLAGS: -j1
-      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || 'native-delivery' }}
+      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'dotnet-corpus' || 'native-delivery' }}
     defaults:
       run:
         working-directory: candidate
@@ -49,6 +49,13 @@ jobs:
           cache: npm
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
+      - name: Select the pinned .NET 8 SDK
+        if: env.NATIVE_LANE == 'dotnet-corpus'
+        uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/candidate-corpus-dotnet
+        with:
+          dotnet-version: '8.0.424'
       - name: Select CPython 3.11
         if: env.NATIVE_LANE == 'oracle-native'
         id: py311
@@ -98,6 +105,11 @@ jobs:
             "$LEAN_BRIDGE_PYTHON" --version
             "$LEAN_BRIDGE_CORPUS_SECOND_PYTHON" --version
             node ../verifier/scripts/run-candidate-oracle-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery"
+          elif [[ "$NATIVE_LANE" == dotnet-corpus ]]; then
+            export LEAN_BRIDGE_DOTNET="$RUNNER_TEMP/candidate-corpus-dotnet/dotnet"
+            export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+            "$LEAN_BRIDGE_DOTNET" --info
+            node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" dotnet-corpus
           else
             node ../verifier/scripts/run-candidate-native-delivery.mjs collect . "$GITHUB_WORKSPACE/native-delivery"
           fi
