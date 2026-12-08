@@ -6,7 +6,7 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
-3,346 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+3,306 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |
@@ -50,7 +50,7 @@ The [Python wheel receipt](pypi-corpus.json) adds 146 positions: 88 primitive an
 
 The [Python identity supplement](direct-callable-identity-python.json) adds four more positions from those same wheels: a borrowed callback parameter and a returned Lean closure on each route. The original Python caller exercised both on CPython 3.11 and 3.12, before and after relocation. To check this supplement against the original upload, run `node scripts/replay-candidate-python-identity.mjs artifact.zip python-identity.json` with the ZIP from [the wheel producer](https://github.com/seanmorris/lean-bridge/actions/runs/48027899165).
 
-**3,386 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
+**3,426 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
 
 The [structured record field replay](structured-payload-fields.json) adds 16 primitive fields: Java, Kotlin, C#, and Rust callers each compare a Unicode string and a large natural number inside the installed record, on both authoring routes.
 
@@ -62,14 +62,14 @@ The [C# receipt](direct-proof-managed-dotnet.json) adds four: parameter and sign
 
 The [Java/Kotlin](direct-proof-managed-jvm.json), [WIT/WASI](direct-proof-wit.json) and [native PHP/PHP-Wasm](direct-proof-php.json) receipts add 20 positions. The [archive replay](https://github.com/seanmorris/lean-bridge/actions/runs/48031484750/job/147357322350) matched installed consumer reports to the public signatures in the original JAR, WIT package and Composer packages. Both routes rejected a supplied proof argument.
 
-All **68 direct proof positions** now have installed evidence: 17 hosts × two authoring routes × parameter and signature. The other 136 proof positions are distinct: 102 require a record field or callback witness, and 34 concern proof-valued results that the compiler explicitly refuses. Neither group is counted as an installed unary call. To repeat the three-archive verification without rebuilding the candidate:
+All **68 direct proof positions** now have installed evidence: 17 hosts × two authoring routes × parameter and signature. Ten of the 102 record-field or callback positions also have installed witnesses from the nested npm packages. The 34 proof-valued result positions concern functions the compiler refuses to export; they are not counted as installed calls. To repeat the three-archive verification without rebuilding the candidate:
 
 ```sh
 node scripts/replay-candidate-proof-archives.mjs \
   5060522d8670d6a2274dd15cdfe784982de11f83 48031484750 build/proof-archives-replay
 ```
 
-The [first nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/48033211866/job/147363275646) stopped in Nix: the runner could no longer write the pinned Lean source archive after checking out the repository's full evidence history. No package or consumer ran. The [replacement job](https://github.com/seanmorris/lean-bridge/actions/runs/48037159276/job/147376759608) uses the sparse npm workflow with the same candidate and the original four selections: full and result-only packages on both routes, built twice each. The original TypeScript example is compile-only. After a successful run, the replay checks the package reports and executes emitted TypeScript against all four handoffs. No field position counts until the receipts are accepted.
+The [first nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/48033211866/job/147363275646) ran out of disk before any consumer ran. The [sparse replacement](https://github.com/seanmorris/lean-bridge/actions/runs/48037159276/job/147376759608) built the full and result-only packages twice on each route. Independent replay reproduced all four original verifications and ran strict TypeScript against the offline handoffs. The [receipt](nested-record-npm.json) adds 40 distinct positions: 10 erased proof fields and 30 checked-record arguments, results, and fields. Both full packages rejected a forged proof and three invalid values, then accepted valid input. Neither result-only package exposed an input operation.
 
 ```sh
 node scripts/replay-candidate-nested-browser.mjs --verifier 0cfd303a8239a9b723e986052be21ccd69437be6 \
