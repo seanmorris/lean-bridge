@@ -1,0 +1,261 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "c2056a2a1437597d19cd04fbe94d52766e9fb663bff35e56c83c976bdc7ca5ba",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 215452598,
+    "conclusion": "success",
+    "digest": "sha256:f118c4a6482e1c4c321a6c0982a79641c3b44011dfba7b3e98a977ce3505559e",
+    "expires": "2027-01-07T10:40:16Z",
+    "job": 147372457548,
+    "run": 48035895691,
+    "upload": 16159860426
+  },
+  "identity": {},
+  "log": "9565d3fb0ee5e7c41816a612971099fb2ea344c412254b0675bcc2b1d412ea58",
+  "originals": {
+    "first": {
+      "relocations": {
+        "c/ordinary-source": "a2f7a2f80a06d248624e234384121055abfd1f4887835c28c076024d14718c0b",
+        "c/reviewed-ir": "51afe21f1ac97c5b63d75309b0729b2d9e84e9830443ab33e044e4bfd9eb90da",
+        "cpp/ordinary-source": "105d214194257d2b0df9c170e239757ae40866cc97a9ecfc2953720a87893f4c",
+        "cpp/reviewed-ir": "d5f43518db0cb5ed5e850388b4004f07ff19ea4e800b4e124e30b22f2c61c2e6"
+      },
+      "report": "8cbe980bb8db96c7d266d1bbb56ddee195b7cbbf13c85a3f9ec288b92bc8daea",
+      "tap": "5bcc8b17145b2d64494495f90a7c3c6a1d56909b85524f30cb63f87e7ff4db37"
+    },
+    "second": {
+      "relocations": {
+        "c/ordinary-source": "a2f7a2f80a06d248624e234384121055abfd1f4887835c28c076024d14718c0b",
+        "c/reviewed-ir": "51afe21f1ac97c5b63d75309b0729b2d9e84e9830443ab33e044e4bfd9eb90da",
+        "cpp/ordinary-source": "08ec00d490b46d6aa23356e6b2d9370e8e15a65713143e06be15292e9de6a6e5",
+        "cpp/reviewed-ir": "9b3b5db27be1927ff7ea0cab2b62d9b826bc8b186499098696822bfc75bd01f5"
+      },
+      "report": "fbbe2d9150e904a818866ceab39681ab776365179ee7280246e5695770378396",
+      "tap": "71bef744b252d6b420895358e6a72f8db84187a71701ba8f1b03cf4de1f39837"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 54046705,
+        "path": "archives/compounds-1.0.0-c.tar.gz",
+        "sha256": "10f320b28f6bad6ac9d5a639f1d4979b82ffaa48b9e994f55be1e63a682d5c7b"
+      },
+      "binding": "728a971dc0007ba487e701e6bdc3545aea51c83b03069361f27735b96be39efd",
+      "caller": "e42de799ab1e93c7105f6e122dc99887baa4000e7064f6cc837609178dfd763d",
+      "checks": 1549,
+      "compiler": {
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "13.3.0"
+      },
+      "files": "28e6b7c57c96af9ced336d15850e372c03387ff2e3b19605cea0bf82835b3e57",
+      "header": "566a19a920eacac2b471e16d66417a3ef6ca45e7ad0bfcb94c6e61e1879c6f19",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "libcompounds_gmp.so",
+        "libgmp.so.10",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "5c32d75658a00b5478486c89cb0bd98eb45915439b1afe2eedbd4c5f23ca8e4a",
+      "model": "9f96ee1e2a1eea43fbf19c1fa6c11b4a876dcdb1b3f78d14a572cf7b4d2501a6",
+      "path": "ordinary-source",
+      "profile": "c",
+      "receipt": "ce59299fcda59f86a5fa1b2bcfd703604c246d64237a07728b2cc62df4a52624",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "dcf15c2d874d35e3207d358df0424cce62afe25504e9ce95824832b048a02432",
+      "stdout": "b2d2de7dd889b1d025b246644643d2347349b32b9bf623b1584f540603c69900"
+    },
+    {
+      "archive": {
+        "bytes": 51947285,
+        "path": "archives/compounds-1.0.0-cpp.tar.gz",
+        "sha256": "f781076f8b35096302a2eeb183bb0e892823711db1a17781210aedf574acc082"
+      },
+      "binding": "728a971dc0007ba487e701e6bdc3545aea51c83b03069361f27735b96be39efd",
+      "caller": "9d451b6b58729faba1272112245c76f2bd10beaae8f8e254e58dbf9cd1ed8103",
+      "checks": 1008,
+      "compiler": {
+        "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+        "version": "13.3.0"
+      },
+      "files": "8021f09cbeb4ecf58748e927f3157cb92a534715b5526202ec01756c368902c5",
+      "header": "afb1d87ab8b3c7cddfc38e7d5987e60278b69e572c0d2535c7f78ee0ae6c695d",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "8102a8279044bc404e184fdd7c6e1aeae9cded012f155bad8d66531f12a82ef0",
+      "model": "9f96ee1e2a1eea43fbf19c1fa6c11b4a876dcdb1b3f78d14a572cf7b4d2501a6",
+      "path": "ordinary-source",
+      "profile": "cpp",
+      "receipt": "ce59299fcda59f86a5fa1b2bcfd703604c246d64237a07728b2cc62df4a52624",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "dcf15c2d874d35e3207d358df0424cce62afe25504e9ce95824832b048a02432",
+      "stdout": "d10cbff3cdb60829f0910aab4a3a5f9f5d61c2c12a59255b3f0dc5cb6420507c"
+    },
+    {
+      "archive": {
+        "bytes": 54052806,
+        "path": "archives/compounds-1.0.0-c.tar.gz",
+        "sha256": "e28243b508d9e846364353c815f9bd35bb3f0ad25a561f20571aaef5760086b9"
+      },
+      "binding": "9636da88b0cff042eedf7804d4dee087d8822c0b4b22cc6ff79817aaa43e8770",
+      "caller": "e42de799ab1e93c7105f6e122dc99887baa4000e7064f6cc837609178dfd763d",
+      "checks": 1549,
+      "compiler": {
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "13.3.0"
+      },
+      "files": "b540ff99e57cc8745ce8e2275ceede2e8a5c03564d229161b6bca8812f2496d1",
+      "header": "566a19a920eacac2b471e16d66417a3ef6ca45e7ad0bfcb94c6e61e1879c6f19",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "libcompounds_gmp.so",
+        "libgmp.so.10",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "6a7fb55c7f0bb0f5e158a25f3d849e72111e605872d2792a605da855cb82efc4",
+      "model": "d5c3446f93e7c632873b3975411f09e31dae5126e8c298b9df573d3536814710",
+      "path": "reviewed-ir",
+      "profile": "c",
+      "receipt": "f35eb73a098fba70c0eacdc6b75598a2d3e03d5b3fb74587ebf74b3a77c4f82c",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "01e2fcfe43430ac7451508e746da596f5a66e7b22a01fd589d304fdb5015e8ef",
+      "stdout": "b2d2de7dd889b1d025b246644643d2347349b32b9bf623b1584f540603c69900"
+    },
+    {
+      "archive": {
+        "bytes": 51954211,
+        "path": "archives/compounds-1.0.0-cpp.tar.gz",
+        "sha256": "33467f51af1a8c44eb62b84b8e1ad1011d7457bbc01f24b727105487387155e3"
+      },
+      "binding": "9636da88b0cff042eedf7804d4dee087d8822c0b4b22cc6ff79817aaa43e8770",
+      "caller": "9d451b6b58729faba1272112245c76f2bd10beaae8f8e254e58dbf9cd1ed8103",
+      "checks": 1008,
+      "compiler": {
+        "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+        "version": "13.3.0"
+      },
+      "files": "21c198b977e982e7bcb4be3935f0ed424078d633215fa1e7a835b8d8b7f285b4",
+      "header": "5d8df0c88e1993ec051fda90a68c4bbaf4d7fb3d61bcdf9b7187546bae055ba6",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "1c09c917e27c41a31ba24c81fa231d56cf84292870d284ee71528e68f33e1cfa",
+      "model": "d5c3446f93e7c632873b3975411f09e31dae5126e8c298b9df573d3536814710",
+      "path": "reviewed-ir",
+      "profile": "cpp",
+      "receipt": "f35eb73a098fba70c0eacdc6b75598a2d3e03d5b3fb74587ebf74b3a77c4f82c",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "01e2fcfe43430ac7451508e746da596f5a66e7b22a01fd589d304fdb5015e8ef",
+      "stdout": "d10cbff3cdb60829f0910aab4a3a5f9f5d61c2c12a59255b3f0dc5cb6420507c"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-corpus-archive",
+  "scopes": {
+    "c": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ],
+    "cpp": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ]
+  },
+  "sources": {
+    "c": "e42de799ab1e93c7105f6e122dc99887baa4000e7064f6cc837609178dfd763d",
+    "cpp": "9d451b6b58729faba1272112245c76f2bd10beaae8f8e254e58dbf9cd1ed8103"
+  },
+  "suite": "native-compounds",
+  "test": "b131201cce24c15c77c960d03f4adb1ba90495d699760160d89b40064c8dfc80",
+  "verifier": "8e267953ec7246f836a462921b2123f1d51b0209"
+}

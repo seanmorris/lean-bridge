@@ -227,3 +227,5 @@ node scripts/replay-candidate-c-family-corpus.mjs "$CANDIDATE_CHECKOUT" \
 ```
 
 The five suite names are `c-callables`, `cpp-callables`, `c-structured-callables`, `cpp-structured-callables`, and `native-compounds`. Each needs its own receipt. The position review excludes callback inputs the callers ignore and aliases lost in the compiled callback signature.
+
+All five original uploads passed replay: [C primitives](c-family-c-callables.json), [C++ primitives](c-family-cpp-callables.json), [C structured callbacks](c-family-c-structured-callables.json), [C++ structured callbacks](c-family-cpp-structured-callables.json), and [compound values in both languages](c-family-native-compounds.json). Together they add **296 distinct positions**: 172 primitive, 116 collection, and eight direct callable-identity positions. The ledger preserves the earlier native oracle wherever both suites observed the same position.

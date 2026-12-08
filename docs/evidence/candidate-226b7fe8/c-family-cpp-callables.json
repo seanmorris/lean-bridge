@@ -1,0 +1,341 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "88f681f05b315d352938dc3508293d3eee986e1e07f867f3ce3f386c4ccb67d4",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106088835,
+    "conclusion": "success",
+    "digest": "sha256:b389b2508a96c1aa07ea21725361982c0676ed69121685be03ab7a98510c5986",
+    "expires": "2027-01-07T10:40:05Z",
+    "job": 147372457548,
+    "run": 48035895691,
+    "upload": 16158659511
+  },
+  "identity": {
+    "cpp/ordinary-source": {
+      "callback": {
+        "export": "lean:Callables.callUInt32",
+        "position": "parameter",
+        "type": "bridge:Callbackc76efe1884eeff08ff2b"
+      },
+      "closure": {
+        "export": "lean:Callables.makeUInt32",
+        "position": "result",
+        "type": "bridge:Callbackea2c714cebe6af1d7b38"
+      }
+    },
+    "cpp/reviewed-ir": {
+      "callback": {
+        "export": "lean:Callables.callUInt32",
+        "position": "parameter",
+        "type": "bridge:Callbackc76efe1884eeff08ff2b"
+      },
+      "closure": {
+        "export": "lean:Callables.makeUInt32",
+        "position": "result",
+        "type": "bridge:Callbackea2c714cebe6af1d7b38"
+      }
+    }
+  },
+  "log": "9565d3fb0ee5e7c41816a612971099fb2ea344c412254b0675bcc2b1d412ea58",
+  "originals": {
+    "first": {
+      "relocations": {
+        "cpp/ordinary-source": "6ff1349526ce400f0983cffc4142f650c2927d7d4f3645de513bfa8c62fc30da",
+        "cpp/reviewed-ir": "aa47dfded0a929e044b1cfd20696b2469dac8e582cc47e8c82a57177c7c82228"
+      },
+      "report": "c2f12b711ca05373b2b9796f27886c7974685d1f74d2868581f937c4961487dd",
+      "tap": "fc70d67429d7fb066ca775c4543c28f648d1a4d22d0f2116cb03ce7df2ac54b2"
+    },
+    "second": {
+      "relocations": {
+        "cpp/ordinary-source": "18d67b395ffb656d2b365ce17241aeff3210d5fbbca3a6fac9b83fcb7e9bb116",
+        "cpp/reviewed-ir": "82a5a61cd310694a42f48809b62395b6a91a0241b417807880b738cfef16dbc5"
+      },
+      "report": "e97e341ad5d345cc5e556c77620ac7b94a152f9e374ee0699deff9e10c6486f2",
+      "tap": "3a1134461dd358f685aaac4ecda21a476fcff27b78282a4861d257298c0e6aa6"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51902411,
+        "path": "archives/callables-api-1.0.0-cpp.tar.gz",
+        "sha256": "e82f301700691c8258731faff0e54a0757e3cb42eaa3b23f031fac8a094933f8"
+      },
+      "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+      "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+      "checks": 23896,
+      "compiler": {
+        "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+        "version": "13.3.0"
+      },
+      "files": "6d26f4d7f71e07724707577979da39a5f2db9000ef04322c5e6afca7efd592e4",
+      "header": "6b2bd52e6254fce008002e6a2f32c37743fc7aa4ec0229e26a0fb2cebe005252",
+      "libraries": [
+        "libcallables.so",
+        "libcomponent_70529187269721ee540b.so",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "2da418d136578ced04db7439025daf1abd90ce478f73d9a0a400d6d60396bc9c",
+      "model": "12cdffe9e140835199cbbc34139de92091f0a0826c4242ff6830389e70ec948e",
+      "path": "ordinary-source",
+      "profile": "cpp",
+      "receipt": "012766b3b434f734d7d6ce39df40db0ca554885dcfd39b22ca9b14f482695f06",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "2d4a5546e481a87ea0018838d3d5e862f882ff0ad04deb2f92fa3ce329e4778a",
+      "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+    },
+    {
+      "archive": {
+        "bytes": 51910094,
+        "path": "archives/callables-api-1.0.0-cpp.tar.gz",
+        "sha256": "b7188b4b9a774dab215fc7d0459f51dec763dd8979fa0fdee1dd943572a57e4d"
+      },
+      "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+      "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+      "checks": 23896,
+      "compiler": {
+        "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+        "version": "13.3.0"
+      },
+      "files": "ab06d37a917468676172bbb20f0bf62c9cf5bcd7d8c8a48526d8ad59fa4aa9ea",
+      "header": "b05b8f64f27d4f149ce732f55ae93c58e02921960dbde59c0be6933364d15781",
+      "libraries": [
+        "libcallables.so",
+        "libcomponent_70529187269721ee540b.so",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "295c379a755b29c38243e9aff49f370adabcf8a9ef73042d61722c5748f5f774",
+      "model": "d6ec9f53da0ee1b1bdc813d4fceb7cbf01559059da5eb285aa16d2b88dbd73ee",
+      "path": "reviewed-ir",
+      "profile": "cpp",
+      "receipt": "10e2d9ef7ecb30a7b0413947fd58abc202036623b9c87f2df53e3bf8b749afea",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "2d5363bc287e78ff312984a8f1210e6eaddf0d54bb72e5570a80177d36acf165",
+      "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-corpus-archive",
+  "scopes": {
+    "cpp": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ]
+  },
+  "sources": {
+    "cpp": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b"
+  },
+  "suite": "cpp-callables",
+  "test": "9331698b915fb0814bbc2becdd1ff9ad8b0c38d91cb98ab4503e7e4fa33dce03",
+  "verifier": "8e267953ec7246f836a462921b2123f1d51b0209"
+}
