@@ -15,15 +15,12 @@ const hash=x=>assert.match(x,/^[0-9a-f]{64}$/u);
 
 /**
  * Check named fields in the exact record passed to recordInspect and recordShuffle.
- * The eighteen mutable payloads each change the predicate; Unit has its own witness.
  *
  * @param ir - Binding IR from the built component.
- * @param host - C or C++.
- * @param caller - Complete public program compiled for this host.
  */
-export function nativeCollectionFields(ir,host,caller)
+export function copiedRecordShapes(ir)
 {
-	assert.ok(hosts.includes(host));const c=host==="c",named=n=>({kind: "named",id: "lean:Records."+n});
+	const named=n=>({kind: "named",id: "lean:Records."+n});
 	const record=n=>{const xs=ir.types.filter(t=>t.id===named(n).id && t.kind==="record");assert.equal(xs.length,1);return xs[0];};
 	const decl=n=>{const xs=ir.declarations.filter(t=>t.id==="lean:Collections."+n);assert.equal(xs.length,1);return xs[0];};
 	const primitive=record("Primitives"),inspect=decl("recordInspect"),shuffle=decl("recordShuffle"),packet=record("Packet");
@@ -33,6 +30,19 @@ export function nativeCollectionFields(ir,host,caller)
 	const array=t=>({kind: "apply",constructor: "array",arguments: [t]});
 	assert.deepEqual(packet.fields.find(f=>f.name==="values").type,array(array(named("Primitives"))));
 	assert.deepEqual(packet.fields.find(f=>f.name==="single").type,named("Single"));
+	return [...Object.values(primitiveFields),"array","record"];
+}
+
+/**
+ * Verify concrete field mutations in the public native program.
+ *
+ * @param ir - Shipped contract.
+ * @param host - C or C++.
+ * @param caller - Compiled consumer source.
+ */
+export function nativeCollectionFields(ir,host,caller)
+{
+	const shapes=copiedRecordShapes(ir);assert.ok(hosts.includes(host));const c=host==="c";
 	const consume=term=>assert.ok(caller.includes(term),"Missing "+host+" field witness: "+term);
 	consume("arrays(); records(); deep(); ownership();");consume("for (unsigned field=0;field<18;++field)");consume("switch (field)");
 	for(const [i,k] of Object.keys(primitiveFields).slice(1).entries())
@@ -44,7 +54,7 @@ export function nativeCollectionFields(ir,host,caller)
 	const terms=c ? ["p.unit=1; INVALID(collections_record_inspect(&p,&accepted,&error)); p.unit=0;","CHECK(!accepted);","same_primitives(&p,&out.values.data[row].data[i])","CHECK(out.single.value==0","CHECK(out.values.length==3"]
 		: ["std::vector<std::monostate> check0{p.unit};","CHECK(!call([&] { return api::record_inspect(wrong); }))","api::record_shuffle(original); }); CHECK(output==expected)","auto empty=original; empty.values.clear()"];
 	for(const t of terms) consume(t);
-	return [...Object.values(primitiveFields),"array","record"];
+	return shapes;
 }
 
 /**

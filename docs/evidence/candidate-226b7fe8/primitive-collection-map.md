@@ -352,3 +352,12 @@ The replay authenticates the selected upload, runs the strict client against bot
 The [Java and Kotlin workflow](../../../.github/workflows/candidate-jvm-fields.yml) shares one JDK 22.0.2, Kotlin 2.2.0 and Lean installation. Its first step builds the ordinary-source and reviewed-IR collection packages twice. Both languages install the Maven handoff offline and run the documentation example and the public record callers after removing the handoff. The verifier checks the source of the compiled program, its output, compile-time rejections and conversion failures with no native call. A passing historical Java test uses a different caller and cannot stand in for this build.
 
 The other four selections build and check nested records on both routes, with a full API and a result-only API. Each has its own TAP, verified package report and upload. This workflow produces evidence; it does not add positions to the release ledger until the corresponding candidate archive has been independently replayed.
+
+After the [Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/48065594161/job/147474663349) finishes, replay one upload at a time with Node 22 and `javap` on the path:
+
+```sh
+node scripts/replay-candidate-record-field.mjs "$CANDIDATE_CHECKOUT" jvm-collections build/jvm-collections.json
+node scripts/replay-candidate-record-field.mjs "$CANDIDATE_CHECKOUT" jvm-nested-ordinary-full build/jvm-nested-ordinary-full.json
+```
+
+The other nested selections are `jvm-nested-ordinary-result-only`, `jvm-nested-reviewed-full` and `jvm-nested-reviewed-result-only`. Use a new output filename for each. A nested route qualifies only when both its full and result-only packages pass. A second witness for a field already accepted from another package does not increase coverage.
