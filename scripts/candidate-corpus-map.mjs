@@ -26,6 +26,9 @@ import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
+import {addNativeUnitCells} from "./lib/candidate-c-family-unit.mjs";
+import {addDotnetUnitCells} from "./lib/candidate-dotnet-unit.mjs";
+import {addJvmUnitCells} from "./lib/candidate-jvm-unit.mjs";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
 const dir = new URL("../docs/evidence/candidate-226b7fe8/",import.meta.url);
@@ -55,6 +58,8 @@ addPhpWasmFieldCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
 addPerlRecordCells(exact,ledger,read);
 addWitCorpusCells(exact,ledger,read);
+addNativeUnitCells(exact,ledger,read);addDotnetUnitCells(exact,ledger,read);addJvmUnitCells(exact,ledger,read);
+const unitCallbackSupplements={};
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
@@ -126,7 +131,11 @@ for(const row of candidateGapRows(doc,slices,exact))
 			: evidence==="perl-collections" ? perlFields : evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
 				: evidence==="jvm-collections" ? jvmFieldAccepted : evidence==="native-collections" ? nativeFieldAccepted : ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 					: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
-		assert.ok(group,evidence); group[row.family]++;
+		if(["jvm","dotnet","c","cpp"].some(p=>evidence===p+"-unit-callback"))
+		{
+			assert.equal(row.family,"primitive");unitCallbackSupplements[row.profile]=(unitCallbackSupplements[row.profile]??0)+1;
+		}
+		else {assert.ok(group,evidence); group[row.family]++;}
 	}
 	family[row.family] = (family[row.family]??0)+1;
 	counts[row.profile] = (counts[row.profile]??0)+1;
@@ -168,6 +177,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, completedJvmSuites: jvmAccepted
 	, nativeOracle: oracleAccepted
 	, cFamilyCorpus: cFamilyAccepted
+	, unitCallbackSupplements
 	, phpCorpus: phpAccepted
 	, phpWasmCorpus: phpWasmAccepted
 	, perlPrimitiveCorpus: perlAccepted
