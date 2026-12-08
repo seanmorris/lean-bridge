@@ -14,6 +14,7 @@ import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-arc
 import { checkRustVendor } from "../../scripts/lib/candidate-rust-corpus.mjs";
 import { addRustCells,rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
 import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs";
+import { requireProofPerlVariants } from "../../scripts/lib/candidate-perl-proof.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -53,6 +54,12 @@ test("native proof positions require both archives, relocated executions and neg
 });
 
 test("a one-interpreter Perl producer does not count as the four-ABI installer matrix",()=>{
+	const prebuilt=["36","38"].flatMap(api_version=>["","define"].map(useithreads=>({abi: {api_version,useithreads},path: api_version+"-"+useithreads})));
+	const files=Object.fromEntries(prebuilt.map(p=>[p.path,"a".repeat(64)]));
+	requireProofPerlVariants({prebuilt,files});
+	for(const subset of [[prebuilt[3]],prebuilt.slice(0,3),[...prebuilt.slice(0,3),prebuilt[1]]])
+		assert.throws(()=>requireProofPerlVariants({prebuilt: subset,files}));
+	assert.throws(()=>requireProofPerlVariants({prebuilt,files: {}}));
 	const l=JSON.parse(receiptBytes("ledger")), bytes=receiptBytes("direct-proof-perl-partial"), r=JSON.parse(bytes);
 	assert.equal(sha256(bytes),"f25d79f4018d5820a7a4dab8f92c07a59a9093e84944cf0533a796a079eb6604");
 	assert.equal(r.key,"language-perl"); assert.equal(r.hosted.job,147299313013); assert.equal(r.candidate,l.candidate);
