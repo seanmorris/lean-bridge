@@ -20,15 +20,19 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.firstNpmBatch.potentialCells,{primitive: 890,collection: 240});
 	assert.deepEqual(s.firstNpmBatch.acceptedCells,{primitive: 890,collection: 240});
 	assert.deepEqual(s.supplementalNpmExports,{primitive: 60,collection: 140});
-	assert.deepEqual(s.completedJvmSuites,{primitive: 300,collection: 36});
+	assert.deepEqual(s.completedJvmSuites,{primitive: 300,collection: 132});
+	assert.deepEqual(s.supplementalNpmFields,{primitive: 0,collection: 70});
+	assert.deepEqual(s.phpCorpus,{primitive: 88,collection: 58});
+	assert.deepEqual(s.witCorpus,{primitive: 88,collection: 18});
 });
 
 test("map links type, author route and position to the original consumer commands and archives", () => {
 	const rows = run("--rows","node-typescript").trimEnd().split("\n").map(s=>JSON.parse(s));
 	assert.equal(new Set(rows.map(r=>r.cell)).size,280);
-	assert.equal(rows.filter(r=>r.candidateSlices.length).length,266);
+	assert.equal(rows.filter(r=>r.candidateSlices.length).length,280);
 	assert.deepEqual(rows.find(r=>r.cell==="node-typescript/char/ordinary-source/parameter").candidateSlices.map(s=>s.evidence),["npm-export-positions"]);
-	assert.ok(rows.filter(r=>!r.candidateSlices.length).every(r=>r.cell.endsWith("/field")));
+	const fields=rows.filter(r=>r.candidateSlices.some(s=>/^npm-installed-.*-fields$/u.test(s.evidence)));
+	assert.equal(fields.length,14); assert.ok(fields.every(r=>r.cell.endsWith("/field")));
 	const callbacks = rows.filter(r=>r.cell.endsWith("/callback-result") && r.references.includes("npm-callables-installed"));
 	assert.equal(callbacks.length,38);
 	assert.ok(callbacks.every(r=>r.firstNpmBatch));

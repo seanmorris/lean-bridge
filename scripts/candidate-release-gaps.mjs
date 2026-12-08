@@ -13,6 +13,7 @@ import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-po
 import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
 import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addPhpCorpusCells } from "./lib/candidate-php-cells.mjs";
+import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
 import { addNestedBrowserCells } from "./lib/candidate-nested-browser-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
@@ -56,6 +57,7 @@ if(key==="226b7fe8")
 	addNestedBrowserCells(exact,ledger,read);
 	addPayloadFieldCells(exact,ledger,read);
 	addPhpCorpusCells(exact,ledger,read);
+	addWitCorpusCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);

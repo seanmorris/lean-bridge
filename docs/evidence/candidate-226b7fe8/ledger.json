@@ -1,6 +1,40 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "witCorpus": {
+    "wit-callables": {
+      "sha256": "e478c3a1fece1a589f961c12f59a19f77cc8e7e6e3b8986196f1e4d2efd9ea78",
+      "upload": 16161414484,
+      "digest": "sha256:2cadce6d4ba49c8d04d330d4b474ace56e91bfdbc1b6662639e7cfd6d38fc5ae",
+      "voComment": 5984
+    },
+    "wit-compounds": {
+      "sha256": "3f777a642bd191769db19654ea37a97aabc1b2f1dbaad96f23b722dbc85fe7e5",
+      "upload": 16161932716,
+      "digest": "sha256:9618e3a84c2e2b6d2dc1eb41b6c451c646aaf4d902dfca5322de2d0b9a043992",
+      "voComment": 5984
+    }
+  },
+  "phpCorpus": {
+    "php-callables": {
+      "sha256": "1aa6c162549c1b197e94ac7b125116afbedd18336d6aea31527e107443f19026",
+      "upload": 16162476109,
+      "digest": "sha256:15cb5bde13e1e373ac82d4b48a3de5e5fbbad8f73d4992be183a7a075748b2d2",
+      "voComment": 5983
+    },
+    "php-compounds": {
+      "sha256": "100aea2844ed6d93ae210aacc2f4e7b9059b4eb3df97b145ff35eed78e85245f",
+      "upload": 16161537518,
+      "digest": "sha256:d1cb5b87c84f583fc53241af96deff600c11a8102278e2d0177d905397d4bc17",
+      "voComment": 5983
+    },
+    "php-structured-callables": {
+      "sha256": "61bcc057ebf676bcc3dc6c4cf466ff6a3ccb412507a14a1e2ec7b9b983832290",
+      "upload": 16162890414,
+      "digest": "sha256:ad02fc7407e2889a00bea1f83be53e5e4f22bf9365749322a2ee418992025c44",
+      "voComment": 5983
+    }
+  },
   "componentOracle": {
     "shop-ordinary-source": {
       "sha256": "a1655d0b07ba75d6077ace3c06c3abc35d4ed6a067171d4e7b14d6650f1d414e",

@@ -1,0 +1,315 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "7af4565808d2f2c32c306015dccf3a4949bd5f595883d78a255d3ac7ce107e72",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106280710,
+    "conclusion": "success",
+    "digest": "sha256:15cb5bde13e1e373ac82d4b48a3de5e5fbbad8f73d4992be183a7a075748b2d2",
+    "upload": 16162476109
+  },
+  "job": 147407711247,
+  "log": "1372fc21b25a8dfa2a14451ac9eb9c1d819d01a451ab0ea96f94e56e9926fcaa",
+  "originals": {
+    "first": {
+      "report": "5f42c1d56dd0ab290da79fc422d74993750fbfa1cff790b71302a8a44edda4f0",
+      "tap": "8f1f5d926b10460b50af40556833cce32f9bb20ba0d1a5a5bada96dbd175dd1f"
+    },
+    "second": {
+      "report": "138b48e837ed5fc5336c2cdbe1e04902c3c65e7fc200aacf7a0bd17512583a6f",
+      "tap": "6badf1c4832bb526fd04b1e87bd17f5668b5868af75e41afdd44026519ca8695"
+    }
+  },
+  "positions": {
+    "identity": {
+      "callback": {
+        "export": "lean:Callables.callUInt32",
+        "position": "parameter",
+        "type": "bridge:Callbackc76efe1884eeff08ff2b"
+      },
+      "closure": {
+        "export": "lean:Callables.makeUInt32",
+        "position": "result",
+        "type": "bridge:Callbackea2c714cebe6af1d7b38"
+      }
+    },
+    "scope": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51508618,
+        "path": "archives/lean-bridge-callables-api-1.0.0-linux-x86_64.zip",
+        "sha256": "963624a6391089e03efc43a87f660f814fb5f668929dbd394f19f3ce8670d241"
+      },
+      "bindingIr": "021852ebcc260005a99e461de5aa082ffd998afcfc19f50b140667923cb5fac7",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 51686,
+          "weak": 51686
+        },
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "1cacd0eb83a3cc3886fe2a048bec6e271907745fee7f3c084a567f4ab40df833",
+        "php": "8.3.6",
+        "request": "248acd54f3a0d6b32e3a96741b9347155bb2cd49536583a5b3739dabcf18cddc",
+        "sources": {
+          "strict": "6c9634db09dcc20ca582312e26a58dc66218a5495f14b801a1bdb88be79aad9a",
+          "weak": "4d699d320bd3129a7cc52582562ce34707acc01bdf48251daac7d5793119de39"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "d2bd463d032ec835b37d38a12d116517d26ea3a551dbc6afa8f3dd769bae9115",
+      "path": "ordinary-source",
+      "receipt": "02cc3688b5426f77202a487f929e83f2a1d3b5e1371281b0ae39611f309ed587",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "6e7edd4f922bce9a46fc1f9ca071d5b5f6d0bf33594fe2e403026649ee9fd894"
+    },
+    {
+      "archive": {
+        "bytes": 51523253,
+        "path": "archives/lean-bridge-callables-api-1.0.0-linux-x86_64.zip",
+        "sha256": "1a938c419dca74864ee1e42050afa7434551affcf107db1941213a38b3b1a447"
+      },
+      "bindingIr": "fe07df65c3de504cb9fd4f2d65c3b8799c5feb2e1582240fa914246b89d215ba",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 51686,
+          "weak": 51686
+        },
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "92b704719ecdf913eb4b75cd809fdbb5b0fcd79ad5d76905df6c926d04001fe8",
+        "php": "8.3.6",
+        "request": "7797eeeaa42cc68c20bf9304a91930635569be16e34608c83fc009f42f5593bc",
+        "sources": {
+          "strict": "77212dcfe4495e2876fc072f9fda36e72e08939a4fda46178bbaf5143cf707a7",
+          "weak": "1a1cd1ac63fc8eea51aeaf47492b89cb66c367c645da3374f911731cc5475c2d"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "9dcb97ee7c0d274c153934bb3914f868c21a6095571d399f23d0c014fc8b39ae",
+      "path": "reviewed-ir",
+      "receipt": "b3b8619f2dc74a15d6ce1eebff05276ca8f82f6f862d07ca658ce586a220ca11",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "3acbbec96480b020020fa991e4f71d990a06f0f0609ba3d6a80025e0e20f77d3"
+    }
+  ],
+  "run": 48046144023,
+  "schemaVersion": 1,
+  "scope": "installed-native-php-corpus",
+  "source": "4d699d320bd3129a7cc52582562ce34707acc01bdf48251daac7d5793119de39",
+  "suite": "php-callables",
+  "test": "824a8fb875ac3e878e55d41d958e14c301b77f3307fc5e01ee1dc097766bc613",
+  "verifier": "85b12e9d9a68070ddf6fa33b10035d242ac7fd01"
+}

@@ -1,0 +1,196 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "3d6b6a12e18bab88106d503a7d2edb636c691b4cb7ed6d8bf26a24f5ad6690ca",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106587887,
+    "conclusion": "success",
+    "digest": "sha256:ad02fc7407e2889a00bea1f83be53e5e4f22bf9365749322a2ee418992025c44",
+    "upload": 16162890414
+  },
+  "job": 147407711247,
+  "log": "1372fc21b25a8dfa2a14451ac9eb9c1d819d01a451ab0ea96f94e56e9926fcaa",
+  "originals": {
+    "first": {
+      "report": "7511ddd910541bcecc8d708ce4ee36ab4f32fdbb28829d1013472a4bd60c654a",
+      "tap": "478a3a71e342bb31ec3b170d047e643b24ded1e3d17f21d6b18b9e93620159b4"
+    },
+    "second": {
+      "report": "3524b130624d07aeeb3b14e4bf00569f250172c5efa8279f7a35ebe6fb385cd4",
+      "tap": "9086613d815b5c9fa914c991a8fef78422cf6e75b747c91622568aa6bfc1163f"
+    }
+  },
+  "positions": {
+    "fields": {
+      "export": "lean:Structured.callRecord",
+      "fields": [
+        {
+          "name": "text",
+          "shape": "string"
+        },
+        {
+          "name": "count",
+          "shape": "nat"
+        }
+      ],
+      "record": "lean:Structured.Payload"
+    },
+    "scope": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51469082,
+        "path": "archives/lean-bridge-structured-api-1.0.0-linux-x86_64.zip",
+        "sha256": "8e40dc1b0c24f51452e3b4ec96445a31556666be89a05cae13b58fb47470494b"
+      },
+      "bindingIr": "3d101ba2eb3b1249d733e79827ae79ede29e5b5ae1da0b96f13d2c2671670d32",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 104399,
+          "weak": 104399
+        },
+        "faults": "8e7e2bd36994c306cc6ea40b6561523ab72eb6a795427aa04f1a9e914d6ad4c2",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "9f615d849dc381dd78df54a42272437696c4e4addf2678bff006836aee66f23d",
+        "php": "8.3.6",
+        "request": "b128b66151253f2632e0a7fb7480ac2e302944504eb2a426ecac87d65e2e0f08",
+        "sources": {
+          "strict": "5197816f489f4270f736fcb8954dd96a49a15be1aeeb35648083059c0e623130",
+          "weak": "7831ed9ca811764d147b96b36daa3e6309c3b5e82dbbad995efab91c6eb91e0a"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "39bead445dc9a215f02b482eae3f271423b28c3a6c0bf002003f9985d34e81b6",
+      "path": "ordinary-source",
+      "receipt": "338606b348e0c32fa80e7277dfe2a3f6005014ce5bf04415f68ec3248b0337d6",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "873a2a7c0b7126b055be0423968bbd51382d393695e817673fc11ed04d8f4ecf"
+    },
+    {
+      "archive": {
+        "bytes": 51479895,
+        "path": "archives/lean-bridge-structured-api-1.0.0-linux-x86_64.zip",
+        "sha256": "cfa9e3c951491fb51bbf64f6cdc9d43e74cc5c147f38a13afd206e6f408fb308"
+      },
+      "bindingIr": "af390270aafc122b832a99d90ccaec5a79b608fbfcbe5ce4204fc4467a7cc064",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 104399,
+          "weak": 104399
+        },
+        "faults": "8e7e2bd36994c306cc6ea40b6561523ab72eb6a795427aa04f1a9e914d6ad4c2",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "5a4f6321d2c8f8bd3138b0dc7cd630e787896d6828bd8f8d0900c8d28cf03444",
+        "php": "8.3.6",
+        "request": "c6491facc2a13bc7cf495201e36172537dc132e53606195b6697675e194d5102",
+        "sources": {
+          "strict": "a90d688fc735627963688e9cbd542acf61cb7ff72a65fc5cbdba24223286b00e",
+          "weak": "a5e19e1ad42f48f513b50795d1780a4b05f77a8e34e453b194f41448f13325e3"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "4c4aae0676751e7875c94336675264ac383cf14ea8828df1aca7d2ad70f8e240",
+      "path": "reviewed-ir",
+      "receipt": "ae49856f036c7e160bf844db1b9819f87e5486ee4ca3215bb564c6ae02804cb2",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "fecb16b2655caf4f737500ebcfb2a32f3433d3a460ef03f2213a01fe30b7a204"
+    }
+  ],
+  "run": 48046144023,
+  "schemaVersion": 1,
+  "scope": "installed-native-php-corpus",
+  "source": "7831ed9ca811764d147b96b36daa3e6309c3b5e82dbbad995efab91c6eb91e0a",
+  "suite": "php-structured-callables",
+  "test": "6313fe13b83310deb274a772c9d408219ed1be338142649bc7973162fc8ed4a5",
+  "verifier": "85b12e9d9a68070ddf6fa33b10035d242ac7fd01"
+}

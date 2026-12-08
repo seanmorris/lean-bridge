@@ -9,7 +9,8 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,profile="c-family",...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","php-native","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","php-native","wit-wasi"].includes(profile));
+assert.ok(only===undefined || (profile==="wit-wasi" && only==="wit-structured-callables"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 if(profile==="php-native")
 {
@@ -20,7 +21,7 @@ if(profile==="php-native")
 if(profile==="wit-wasi")
 {
 	const {witSuites,checkWitBuild}=await import("./lib/candidate-wit-corpus.mjs");
-	suites=witSuites; checkBuild=checkWitBuild;
+	suites=only ? {[only]: witSuites[only]} : witSuites; checkBuild=checkWitBuild;
 }
 const cwd=await realpath(candidate),root=resolve(dest);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");

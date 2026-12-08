@@ -8,12 +8,13 @@ permissions:
 
 jobs:
   component-oracle:
-    if: ${{ github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-component-oracle/{0}', github.sha) || github.event.ref == format('ci/vo1224-wit-corpus/{0}', github.sha)) }}
-    name: ${{ github.event.ref == format('ci/vo1224-wit-corpus/{0}', github.sha) && 'Installed Wasmtime callbacks and compound values' || 'Installed Composer and WIT packages against the common Lean oracle' }}
+    if: ${{ github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-component-oracle/{0}', github.sha) || github.event.ref == format('ci/vo1224-wit-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-wit-structured/{0}', github.sha)) }}
+    name: ${{ github.event.ref == format('ci/vo1224-component-oracle/{0}', github.sha) && 'Installed Composer and WIT packages against the common Lean oracle' || 'Installed Wasmtime callbacks and compound values' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
-      WIT_CORPUS: ${{ github.event.ref == format('ci/vo1224-wit-corpus/{0}', github.sha) && 'yes' || 'no' }}
+      WIT_CORPUS: ${{ github.event.ref == format('ci/vo1224-component-oracle/{0}', github.sha) && 'no' || 'yes' }}
+      WIT_STRUCTURED_ONLY: ${{ github.event.ref == format('ci/vo1224-wit-structured/{0}', github.sha) && 'yes' || 'no' }}
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
@@ -143,9 +144,11 @@ jobs:
           lean --version
           "$LEAN_BRIDGE_WASM_TOOLS" --version
           sha256sum "$LEAN_BRIDGE_WASM_TOOLS" /usr/bin/cc
-          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/wit-corpus" wit-wasi
+          selection=()
+          if [[ "$WIT_STRUCTURED_ONLY" == yes ]]; then selection=(wit-structured-callables); fi
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/wit-corpus" wit-wasi "${selection[@]}"
       - name: Retain wit-callables originals
-        if: always() && env.WIT_CORPUS == 'yes'
+        if: always() && env.WIT_CORPUS == 'yes' && env.WIT_STRUCTURED_ONLY != 'yes'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-wit-callables-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -163,7 +166,7 @@ jobs:
           compression-level: 0
           retention-days: 30
       - name: Retain wit-compounds originals
-        if: always() && env.WIT_CORPUS == 'yes'
+        if: always() && env.WIT_CORPUS == 'yes' && env.WIT_STRUCTURED_ONLY != 'yes'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-wit-compounds-${{ env.CANDIDATE }}-${{ github.sha }}

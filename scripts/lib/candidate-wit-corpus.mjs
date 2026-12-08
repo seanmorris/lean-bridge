@@ -20,6 +20,26 @@ export const witSuites={
 const digest=h=>assert.match(h,/^[0-9a-f]{64}$/u);
 
 /**
+ * Cross-check the structured caller's original paths and post-handoff run
+ * against both its relocated execution and the shipped library identities.
+ *
+ * @param row - Original installed report for one authoring route.
+ * @param libraries - Package-relative paths and hashes verified against the archive.
+ * @param result - Output of the same binary after physical relocation (paths removed).
+ */
+export function checkWitStructuredLibraries(row,libraries,result)
+{
+	const {libraries: loaded,...rest}=row.result; assert.deepEqual(result,rest);
+	assert.deepEqual(row.repeatedExecution,row.result); assert.ok(row.handoffRemovedBeforeRepeatedExecution && row.installedFilesUnchanged);
+	assert.equal(Object.keys(row.libraries).length,6); assert.equal(Object.keys(libraries).length,6);
+	for(const [path,hash] of Object.entries(libraries))
+	{
+		assert.deepEqual(row.libraries[path.slice(4)],{path,sha256: hash}); assert.equal(row.installedFiles[path].sha256,hash);
+		assert.ok(loaded.some(p=>p.endsWith("/"+path)));
+	}
+}
+
+/**
  * Match both independent authoring routes without inferring Wasmtime execution
  * from WIT text or successful C compilation alone.
  *
@@ -83,9 +103,7 @@ export async function checkWitBuild(folder,suite,shared)
 			const {result: r}=trace.runs[0];assert.equal(r.checks,row.checks);assert.ok(r.checks>=100);
 			if(structured)
 			{
-				const {libraries: loaded,...rest}=row.result;assert.deepEqual(r,rest);assert.equal(r.shapes,8);assert.ok(r.rejected>30 && r.callbacks>2000 && r.checks>10000);
-				for(const [p,hash] of Object.entries(libraries)) assert.equal(row.libraries[p.slice(4)],hash);
-				assert.ok(loaded.length>=6 && row.handoffRemovedBeforeRepeatedExecution && row.installedFilesUnchanged && row.repeatedExecution);
+				checkWitStructuredLibraries(row,libraries,r);assert.equal(r.shapes,8);assert.ok(r.rejected>30 && r.callbacks>2000 && r.checks>10000);
 			}
 			facts={caller: trace.source,binary: trace.binary,compiler: trace.compiler,libraries,checks: r.checks,result: r};
 		}

@@ -247,7 +247,7 @@ The [native PHP workflow](../../../.github/workflows/candidate-php-corpus.yml) r
 
 Each suite uploads its own handoffs, original reports, terminal TAP, and two-build comparison. The verifier checks the deployed PHP source, all four loaded native libraries, and the packaged binding model. A historical comparison or a successful upload alone grants no positions. The earlier PHP/WIT oracle already covers some direct positions; keep its credit where the new suites overlap. PHP-Wasm is a separate target.
 
-After the [native PHP run](https://github.com/seanmorris/lean-bridge/actions/runs/48046144023/job/147407711247) finishes, replay each suite with a new output filename:
+The [native PHP run](https://github.com/seanmorris/lean-bridge/actions/runs/48046144023/job/147407711247) passed. Its [primitive callbacks](native-php-callables.json), [compound values](native-php-compounds.json), and [structured callbacks](native-php-structured-callables.json) add **150 distinct positions**: 88 primitive, 58 collection and four direct callable identities. Replay each suite with a new output filename:
 
 ```sh
 node scripts/replay-candidate-php-corpus.mjs "$CANDIDATE_CHECKOUT" \
@@ -259,3 +259,14 @@ Repeat for `php-compounds` and `php-structured-callables`. An optional final arg
 ### WIT callbacks and compound values
 
 The Wasmtime corpus uses three separate uploads: primitive callbacks, structured callbacks, and compounds. The original compound caller already runs twice from its relocated installation; the callback suites also run their original linked executables before and after moving the installed package. The [relocation check](../../../scripts/lib/candidate-wit-relocation.mjs) compares the six libraries actually loaded to their paths and hashes in the delivered manifest. A Wasm validation or a successful C compilation is not a runtime observation.
+
+To replay a suite from the [native WIT job](https://github.com/seanmorris/lean-bridge/actions/runs/48047995329/job/147414039821), pass a clean candidate checkout and a fresh output filename. The verifier requires both original runs and their comparison. A failed or missing suite does not qualify its positions.
+
+```sh
+node scripts/replay-candidate-wit-corpus.mjs "$CANDIDATE_CHECKOUT" \
+  wit-callables build/wit-callables.json
+```
+
+The other suite names are `wit-structured-callables` and `wit-compounds`. A final optional argument selects an existing original ZIP. No WIT positions are inferred from the PHP run.
+
+The [primitive callbacks](native-wit-callables.json) and [compound values](native-wit-compounds.json) completed both builds and passed independent replay, adding 88 primitive, 18 collection and four direct identity positions. The structured callback caller passed its first build, but the original verifier rejected its library records before the second build. That upload grants no positions.

@@ -11,6 +11,7 @@ import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-po
 import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
 import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addPhpCorpusCells } from "./lib/candidate-php-cells.mjs";
+import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
@@ -36,6 +37,7 @@ addNugetCells(exact,ledger,read);
 addRustCells(exact,ledger,read);
 addPayloadFieldCells(exact,ledger,read);
 addPhpCorpusCells(exact,ledger,read);
+addWitCorpusCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
@@ -72,6 +74,7 @@ const pythonAccepted = {primitive: 0,collection: 0};
 const rubyAccepted = {primitive: 0,collection: 0};
 const cFamilyAccepted = {primitive: 0,collection: 0};
 const phpAccepted = {primitive: 0,collection: 0};
+const witAccepted = {primitive: 0,collection: 0};
 const payloadFieldAccepted = {primitive: 0,collection: 0};
 const componentOracleAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
@@ -96,7 +99,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	if(exact.has(row.id))
 	{
 		const evidence=exact.get(row.id).evidence;
-		const group=evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
+		const group=evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
 			: evidence==="structured-payload-fields" ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
@@ -142,6 +145,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, nativeOracle: oracleAccepted
 	, cFamilyCorpus: cFamilyAccepted
 	, phpCorpus: phpAccepted
+	, witCorpus: witAccepted
 	, structuredPayloadFields: payloadFieldAccepted
 	, componentOracle: componentOracleAccepted
 	, nugetCorpus: nugetAccepted
