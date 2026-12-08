@@ -9,6 +9,10 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {observeCFamilyConsumer} from "./lib/candidate-c-family-relocation.mjs";
 import {nativeSpecializationProbes} from "./lib/candidate-native-specialization-probes.mjs";
+import {checkInstalledRustSpecializations,portableSignatureCounts,portableSignatureOutput,portableSignatureTrees,portableSignatureSourceSet} from "./lib/candidate-specialization-portable.mjs";
+import {specializedApplications} from "./lib/candidate-specialization.mjs";
+import {finLanguages} from "./lib/candidate-language-fin.mjs";
+import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 
 const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length);
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.equal(await realpath(process.cwd()),cwd);assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -19,15 +23,23 @@ const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{retainPac
 const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 const {reviewedNativeSpecializationIr}=await load("tests/helpers/reviewed-native-specialization-fixture.mjs");
 const {installSpecializationConsumer,nativeSpecializationEnvironment,nativeSpecializationTargets,nativeSpecializationSignatures,nativeSpecializations}=await load("tests/helpers/native-specialization-install.mjs");
-const hosts=["c","cpp"],counts={c: 2016,cpp: 2011},targets=Object.fromEntries(hosts.map(p=>nativeSpecializationTargets[p]));
+const cohort=process.env.LEAN_BRIDGE_SPECIALIZATION_COHORT??"c-family";assert.ok(["c-family","portable"].includes(cohort));const portable=cohort==="portable";
+const hosts=portable?Object.keys(finLanguages):["c","cpp"],counts=portable?portableSignatureCounts:{c: 2016,cpp: 2011},targets=Object.fromEntries(hosts.map(p=>nativeSpecializationTargets[p]));
 const fixture="tests/fixtures/onboarding/native-specializations",expected=reviewedNativeSpecializationIr();
 const sources={},files=git("ls-tree","-r","--name-only",corpusCandidate,"--",fixture).toString().trim().split("\n");
 assert.ok(files.includes(fixture+"/Specialized.lean"));
-for(const p of [...files,...hosts.map(h=>"tests/fixtures/specialization-consumers/"+h+"."+h)])
+const client=h=>"tests/fixtures/specialization-consumers/"+h+"."+(portable?finLanguages[h].ext:h);
+const boundary=h=>"scripts/fixtures/candidate-specializations/portable."+finLanguages[h].ext;
+for(const p of [...files,...hosts.map(client)])
 {
 	const b=git("show",corpusCandidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);
 }
+const extras={};if(portable)for(const h of hosts)
+{
+	const p=boundary(h);extras[h]=await readFile(new URL("../"+p,import.meta.url));sources[p]=sha256(extras[h]);
+}
 const save=(dir,file,item)=>writeFile(join(dir,file),canonicalJson(item),{flag: "wx"});
+if(portable)assert.equal(sha256(canonicalJson(sources)),portableSignatureSourceSet);
 const configure=async(project,reviewed)=>{
 	await mkdir(project);for(const p of files) await cp(join(cwd,p),join(project,p.slice(fixture.length+1)));
 	const cfg={schemaVersion: 1,modules: ["Specialized"],...reviewed?{}:{exports: Object.keys(nativeSpecializationSignatures),specializations: nativeSpecializations},targets};
@@ -43,16 +55,24 @@ if(dest==="--preflight")
 		const trees=[];
 		for(const route of routes)
 		{const p=join(t,route);await configure(p,route==="reviewed-ir");trees.push((await inspectLeanProject(p)).sourceTreeSha256);}
-		assert.notEqual(trees[0],trees[1]);console.log("Verified native specialization inputs, route separation and executable caller sources");
+		if(portable)assert.deepEqual(trees,routes.map(r=>portableSignatureTrees[r]));
+		assert.notEqual(trees[0],trees[1]);console.log("Verified native specialization inputs, route separation and executable caller sources",cohort,trees,sha256(canonicalJson(sources)));
 	}
 	finally
 	{await rm(t,{recursive: true});}
 	process.exit(0);
 }
-const output=resolve(dest);await mkdir(output);const all=[];
-for(const route of routes)
+const selected=process.env.LEAN_BRIDGE_SPECIALIZATION_ROUTE;if(selected)assert.ok(portable && routes.includes(selected));
+const output=resolve(dest);await mkdir(output,{recursive: Boolean(selected)});const all=[];
+const tools=portable?Object.fromEntries(Object.entries({ruby: environment.LEAN_BRIDGE_RUBY,rustc: environment.LEAN_BRIDGE_RUSTC,cargo: environment.LEAN_BRIDGE_CARGO}).map(([k,bin])=>[k,execFileSync(bin,["--version"],{encoding: "utf8"}).trim()])):null;
+if(portable)
+{
+	assert.match(tools.ruby,/^ruby 3\.3\.12 /u);assert.match(tools.rustc,/^rustc 1\.90\.0 /u);assert.match(tools.cargo,/^cargo 1\.90\.0 /u);
+}
+for(const route of selected?[selected]:routes)
 {
 	const dir=join(output,route);await mkdir(dir);const reviewed=route==="reviewed-ir",handoff=join(dir,"handoff"),builds=[];
+	let deps;
 	for(const pass of ["first","second"])
 	{
 		const author=await mkdtemp(join(tmpdir(),"lb-specialized-native-")),project=join(author,"project"),release=join(author,"release");
@@ -60,18 +80,25 @@ for(const route of routes)
 		{
 			console.log(route,pass,"building native packages");const cfg=await configure(project,reviewed);
 			const {sourceTreeSha256}=await inspectLeanProject(project);
+			if(portable)assert.equal(sourceTreeSha256,portableSignatureTrees[route]);
 			const built=await buildCanonicalProject({projectRoot: project,outputRoot: release,targets: Object.keys(targets),environment,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 			const bytes=await readFile(join(release,"native/component/model.json")),model=JSON.parse(bytes);
 			assert.equal(model.sourceIdentity.sourceTreeSha256,sourceTreeSha256);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
 			assert.equal(reviewedContractDifference(expected,model.bindingIr),null);assert.equal(model.bindingIrSha256,built.bindingIrSha256);
 			const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(release,"package-set-receipt.json")});
-			assert.deepEqual(receipt.packages.map(p=>p.target).sort(),hosts);assert.ok(receipt.packages.every(p=>p.role==="component" && p.artifacts.length===1));
+			assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(targets).sort());assert.ok(receipt.packages.every(p=>p.role==="component" && p.artifacts.length===1));
 			assert.equal(receipt.source.treeSha256,sourceTreeSha256);
 			const identity={receipt: result.receiptSha256,sourceTree: sourceTreeSha256,binding: built.bindingIrSha256,model: sha256(bytes),archives: receipt.packages.map(p=>p.artifacts[0])};
 			if(!builds.length)
 			{
 				const retained=await retainPackageSetEvidence(release,handoff);assert.equal(retained.receiptSha256,identity.receipt);
 				await writeFile(join(dir,"model.json"),bytes,{flag: "wx"});await save(dir,"lean-bridge.exports.json",cfg);if(reviewed) await save(dir,"api.binding-ir.json",expected);
+				if(portable)
+				{
+					const {prepareRustCorpusDependencies}=await load("tests/helpers/type-corpus-rust.mjs"),vendor=join(dir,"vendor");
+					const record=await prepareRustCorpusDependencies({rustRoot: join(release,"native/rust"),directory: author,handoff: vendor,environment});
+					deps={record,path: join(vendor,record.archive)};await save(vendor,"dependencies.json",record);
+				}
 			} else assert.deepEqual(identity,builds[0],"Independent native builds must match before one archive copy can stand for both");
 			builds.push(identity);console.log(route,pass,"verified native handoff",identity.receipt);
 		}
@@ -79,9 +106,35 @@ for(const route of routes)
 		{await rm(author,{recursive: true});}
 		await assert.rejects(stat(author),{code: "ENOENT"});
 	}
-	const {receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")}),runs={};
+	const {receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")}),runs={},unavailable=[];
 	for(const profile of hosts)
 	{
+		if(portable)
+		{
+			const source=await readFile(join(cwd,client(profile))),pkg=receipt.packages.find(p=>p.target===finLanguages[profile].target);
+			const policy={module: "lean_specialized",success: "specialization-ok",checks: counts[profile],boundary: portableSignatureOutput,resolvePython: true,checkInstalledRust: checkInstalledRustSpecializations};
+			const invoke=python=>runLanguageFinClient({profile,load,handoff,pkg,source,bounds: extras[profile],env: environment,python,deps,policy});
+			try
+			{
+				if(profile==="python")
+				{
+					const floors=JSON.parse(process.env.LEAN_BRIDGE_COLLECTION_PYTHONS);assert.equal(floors.length,2);const rows=[];
+					for(const python of floors)rows.push(await invoke(python));
+					assert.deepEqual(rows.map(x=>x.version),["3.11.18","3.12.16"]);assert.deepEqual(rows[0].requires,rows[1].requires);assert.equal(rows[1].dependency,null);
+					if(rows[0].dependency)
+					{
+						const d=rows[0].dependency,b=await readFile(join(process.env.LEAN_BRIDGE_PYTHON_TYPING_WHEELS,d.version,d.archive));
+						assert.equal(sha256(b),d.sha256);assert.equal(b.length,d.bytes);await writeFile(join(dir,d.archive),b,{flag: "wx"});
+					}
+					runs.python=rows;
+				}
+				else runs[profile]=await invoke();
+				console.log(route,profile,"portable specialization clients",sha256(canonicalJson(runs[profile])));
+			}
+			catch(error)
+			{unavailable.push(profile);delete runs[profile];console.error(route,profile,error);}
+			continue;
+		}
 		const consumer=await mkdtemp(join(tmpdir(),"lb-specialized-installed-"));
 		try
 		{
@@ -96,7 +149,9 @@ for(const route of routes)
 		finally
 		{await rm(consumer,{recursive: true});}
 	}
-	const comparison={candidate: corpusCandidate,verifier,route,sources,builds,runs};
+	const comparison={candidate: corpusCandidate,verifier,route,sources,builds,runs,...portable?{tools,unavailable,cohort,contract: specializedApplications(JSON.parse(await readFile(join(dir,"model.json"))).bindingIr)}:{}};
 	await save(dir,"comparison.json",comparison);console.log(route,"candidate native specialization receipt",sha256(canonicalJson(comparison)));all.push(builds[0]);
+	if(unavailable.length)process.exitCode=1;
 }
-assert.notEqual(all[0].sourceTree,all[1].sourceTree);assert.notEqual(all[0].receipt,all[1].receipt);clean();
+if(!selected)
+{assert.notEqual(all[0].sourceTree,all[1].sourceTree);assert.notEqual(all[0].receipt,all[1].receipt);}clean();

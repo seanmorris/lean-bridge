@@ -9,6 +9,7 @@ import test from "node:test";
 import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
+import {checkInstalledRustSpecializations} from "../../scripts/lib/candidate-specialization-portable.mjs";
 import {checkNativeSignatureTrace} from "../../scripts/lib/candidate-native-specialization-replay.mjs";
 import {readFileSync} from "node:fs";
 import {addNativeSignatureCells} from "../../scripts/lib/candidate-native-signature-cells.mjs";
@@ -57,6 +58,20 @@ test("native header controls distinguish an open generic from a missing or broke
 		await writeFile(header,stub([...closed,"choose"]));await assert.rejects(nativeSpecializationProbes(host,root));
 		await writeFile(header,stub(closed.slice(1)));await assert.rejects(nativeSpecializationProbes(host,root));
 	}
+});
+
+test("the installed Rust probe distinguishes an exported generic from a missing concrete API",{
+	skip: !process.env.LEAN_BRIDGE_CARGO || !process.env.LEAN_BRIDGE_RUSTC
+},async t=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-specialization-rust-control-"));t.after(()=>rm(root,{recursive: true}));
+	await mkdir(join(root,"src/bin"),{recursive: true});await writeFile(join(root,"Cargo.toml"),'[package]\nname="specialized"\nversion="1.0.0"\nedition="2021"\n');
+	const lib=join(root,"src/lib.rs"),stub=xs=>xs.map(x=>"pub fn "+x+"() {}").join("\n"),closed=["echo_word","choose_word","first_text_word","double_word"];
+	await writeFile(lib,stub(closed));const tools=process.env;
+	execFileSync(tools.LEAN_BRIDGE_CARGO,["generate-lockfile","--offline"],{cwd: root,env: {PATH: "/usr/bin:/bin",RUSTC: tools.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(root,"cargo-home")}});
+	const verify=()=>checkInstalledRustSpecializations(root,tools,{}),facts=await verify();
+	assert.deepEqual(Object.keys(facts.refused),["echo","choose","first","duplicate"]);assert.equal(facts.recovery,true);
+	await writeFile(lib,stub([...closed,"choose"]));await assert.rejects(verify());
+	await writeFile(lib,stub(closed.slice(1)));await assert.rejects(verify());
 });
 
 test("the generated closed declarations compile the strict downstream client and expose no open implementation",async t=>{

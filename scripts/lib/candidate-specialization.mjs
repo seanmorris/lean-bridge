@@ -27,17 +27,29 @@ export function specializationSelection(route)
  */
 export function specializedContract(ir,declarations)
 {
+	const contract=specializedApplications(ir);
+	for(const name of contract.closedExports)assert.match(declarations,new RegExp("export declare function "+name+"\\(","u"));
+	for(const name of ["echo","choose","first","duplicate"]) assert.doesNotMatch(declarations,new RegExp("function "+name+"\\(","u"));
+	return contract;
+}
+
+/**
+ * Read the chosen Lean applications without assuming any particular consumer language.
+ *
+ * @param ir - Actual binding from the delivered component.
+ */
+export function specializedApplications(ir)
+{
 	validateBindingIr(ir);assert.equal(reviewedContractDifference(reviewedNativeSpecializationIr(),ir),null);
 	const choices={};
 	for(const d of ir.declarations)
 	{
 		assert.deepEqual(d.typeParameters,[]);assert.deepEqual(d.assurance,[]);
-		assert.match(declarations,new RegExp("export declare function "+d.name+"\\(","u"));
 		const s=d.source.extensions?.["lean-lang.org/specialization"];
 		if(s) choices[d.name]=s.application;
 	}
 	assert.equal(Object.keys(choices).length,10);
-	for(const name of ["echo","choose","first","duplicate"]) assert.doesNotMatch(declarations,new RegExp("function "+name+"\\(","u"));
+	for(const name of ["echo","choose","first","duplicate"])assert.ok(!ir.declarations.some(d=>d.name===name));
 	assert.match(choices.chooseWord,/Specialized\.instInhabitedUInt32_specialized/u);
 	return {shapes: [...specializationShapes],applications: choices,closedExports: ir.declarations.map(d=>d.name).sort()};
 }

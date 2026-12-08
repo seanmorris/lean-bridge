@@ -32,6 +32,7 @@ export async function runLanguageFinClient(options)
 			const app=join(original,"rust");await mkdir(join(app,"src/bin"),{recursive: true});await writeFile(join(app,"src/bin/bounds.rs"),bounds,{flag: "wx"});
 			const lock=sha256(await readFile(join(app,"Cargo.lock")));
 			await runCopied(env.LEAN_BRIDGE_CARGO,["build","--offline","--locked","--bin","bounds"],app,{...copiedCleanEnvironment,PATH: "/usr/bin:/bin",RUSTC: env.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(app,"cargo-home"),CARGO_NET_OFFLINE: "true",CARGO_BUILD_JOBS: "1"});
+			if(policy.checkInstalledRust)extra.probes=await policy.checkInstalledRust(app,env,copiedCleanEnvironment);
 			assert.equal(sha256(await readFile(join(app,"Cargo.lock"))),lock);
 			const bin=join(root,"bin");await mkdir(bin);const digest={};
 			for(const n of ["consumer","bounds"])
