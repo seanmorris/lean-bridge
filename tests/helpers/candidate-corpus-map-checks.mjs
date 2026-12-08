@@ -20,6 +20,7 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.firstNpmBatch.potentialCells,{primitive: 890,collection: 240});
 	assert.deepEqual(s.firstNpmBatch.acceptedCells,{primitive: 890,collection: 240});
 	assert.deepEqual(s.supplementalNpmExports,{primitive: 60,collection: 140});
+	assert.deepEqual(s.completedJvmSuites,{primitive: 300,collection: 36});
 });
 
 test("map links type, author route and position to the original consumer commands and archives", () => {

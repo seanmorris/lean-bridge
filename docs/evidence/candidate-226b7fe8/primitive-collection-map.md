@@ -87,12 +87,17 @@ A successful batch authenticates the packages and installed tests. Award field p
 
 ### JVM batch
 
-The [JVM batch](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237) runs original Java and Kotlin public callers for primitive callbacks, structured callbacks and compounds. One test helper copies the already-created package-set handoff before its consumer removes it. The candidate producer, test bodies and downstream callers remain unchanged. The hosted job and its independent archive replay must pass before it can add cells.
+The [JVM batch](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237) finished **red**. The primitive and compound suites completed twice. The structured suite tried to compile an inline tariff fragment: the harness selected the first Java fence in the section instead of the full file labeled `StructuredExample.java`. Kotlin had the same selector. The [targeted retry](https://github.com/seanmorris/lean-bridge/actions/runs/48004411333) compiles the named Java and Kotlin files verbatim from the candidate guide. It does not change the candidate producer, edit the examples or add compiler preview flags.
 
-To independently check a successful JVM upload, point the verifier at a clean checkout of the candidate. It reconstructs each caller from the original test sources and checks the JAR/POM, compiled declarations, runtime-only deployment, tools and observations from both relocated builds:
+The [partial receipt](jvm-partial-corpus.json) records the failed test and both successful suites. Each successful Java and Kotlin caller compiled against the original JAR/POM, ran on a runtime-only JVM and rejected bad calls. The [position review](jvm-partial-positions.json) verifies argument/result and callback types against the compiler model and the executed client. It also checks the three compound fields on `Packet`. Java and Kotlin did not inspect the value of a `Unit` callback argument; those four cells remain open.
+
+To reproduce, point the verifier at a clean candidate checkout. The first command retrieves the original ZIP from GitHub unless you append its existing local path. Only this identified failed run can use partial mode:
 
 ```sh
 TMPDIR="$PWD/build" node scripts/replay-candidate-jvm-corpus.mjs \
   51db65b21469e44bde5e583cd50fbfbfb60e521f 48000637237 \
-  /path/to/checkout-at-226b7fe8 build/jvm-corpus-48000637237
+  /path/to/checkout-at-226b7fe8 build/jvm-partial jvm-partial-48000637237
+node scripts/replay-candidate-jvm-positions.mjs \
+  build/jvm-partial/acceptance.json build/jvm-partial/artifact.zip \
+  /path/to/checkout-at-226b7fe8 build/jvm-partial/positions.json
 ```

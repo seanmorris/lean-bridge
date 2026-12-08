@@ -10,6 +10,7 @@ import { jvmCallerEvidence,jvmFixtures } from "../../scripts/lib/candidate-jvm-c
 import { observeJvmHandoff,stageObservedJvmTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { createPackageSetHandoff,retainPackageSetEvidence } from "./package-set.mjs";
 import { structuredExampleSource } from "../../scripts/lib/candidate-jvm-doc-example.mjs";
+import { addPartialJvmCells } from "../../scripts/lib/candidate-jvm-positions.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 
@@ -79,5 +80,19 @@ test("installed JVM evidence matches the JAR and POM, public execution and negat
 	]) {
 		const row = structuredClone(reports.find(r=>r.profile==="kotlin")); edit(row);
 		assert.throws(()=>jvmCallerEvidence(row,row.packages[0],"structured-callables"));
+	}
+});
+
+test("partial Maven acceptance excludes structured callbacks and the unread Unit callback argument",async()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url), raw=new Map();
+	for(const k of ["ledger","jvm-partial-corpus","jvm-partial-positions"]) raw.set(k,await readFile(new URL(k+".json",dir)));
+	const read=k=>raw.get(k), ledger=JSON.parse(read("ledger")), exact=new Map();
+	addPartialJvmCells(exact,ledger,read); assert.equal(exact.size,336);
+	assert.ok(exact.has("java/char/reviewed-ir/callback-parameter")); assert.ok(exact.has("kotlin/tuple/ordinary-source/field"));
+	assert.ok(!exact.has("java/unit/ordinary-source/callback-parameter")); assert.ok(!exact.has("kotlin/option/reviewed-ir/callback-result"));
+	for(const edit of [p=>p.results.compounds.routes.pop(),p=>p.results.callables.facts[0].positions.push("callback-parameter"),p=>{p.results.compounds.routes[0].callers.reverse();}])
+	{
+		const key="jvm-partial-positions", pos=JSON.parse(read(key)); edit(pos); const bytes=Buffer.from(JSON.stringify(pos));
+		assert.throws(()=>addPartialJvmCells(new Map(),{...ledger,jvmPartial: {...ledger.jvmPartial,[key]: sha256(bytes)}},k=>k===key ? bytes : read(k)));
 	}
 });

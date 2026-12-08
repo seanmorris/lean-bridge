@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { candidateGapRows,nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
+import { addPartialJvmCells } from "./lib/candidate-jvm-positions.mjs";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
 const dir = new URL("../docs/evidence/candidate-226b7fe8/",import.meta.url);
@@ -13,6 +14,7 @@ const read = lane=>readFileSync(new URL(lane+".json",dir));
 const ledger = JSON.parse(read("ledger")), slices = nominalCandidateSlices(ledger,read);
 addDirectNpmSlices(slices,ledger,read);
 const exact = new Map(); addNpmExportCells(exact,ledger,read);
+addPartialJvmCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
@@ -40,6 +42,7 @@ const batches = {npm: ["npm-callables-installed","npm-structured-callables-insta
 const sharedMatches = [], batch = {primitive: 0,collection: 0}, family = {};
 const accepted = {primitive: 0,collection: 0};
 const directExports = {primitive: 0,collection: 0};
+const jvmAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
 for(const row of candidateGapRows(doc,slices,exact))
@@ -59,7 +62,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	const first = npm && references.some(id=>batches.npm.includes(id));
 	if(first) batch[row.family]++;
 	if(first && row.candidateSlices.length) accepted[row.family]++;
-	if(exact.has(row.id)) directExports[row.family]++;
+	if(exact.has(row.id)) (npm ? directExports : jvmAccepted)[row.family]++;
 	family[row.family] = (family[row.family]??0)+1;
 	counts[row.profile] = (counts[row.profile]??0)+1;
 	if(mode==="--rows" && (!filter || filter===row.profile))
@@ -96,4 +99,5 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, artifactComparisonScope: "nominal-subtype-only"
 	, firstNpmBatch: {references: batches.npm,potentialCells: batch,acceptedCells: accepted}
 	, supplementalNpmExports: directExports
+	, completedJvmSuites: jvmAccepted
 },null,2));
