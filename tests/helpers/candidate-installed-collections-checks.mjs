@@ -6,6 +6,8 @@ import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import test from "node:test";
 import { collectionHosts,installedCollectionCalls } from "../../scripts/lib/candidate-installed-collections.mjs";
+import { installedFieldWitness } from "../../scripts/lib/candidate-installed-fields-replay.mjs";
+import { checkInstalledFieldsOrigin,installedFieldsOrigin as lane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 
@@ -29,6 +31,8 @@ test("the hosted sparse verifier contains every tracked static import of the ins
 	await walk("scripts/run-candidate-c-family-corpus.mjs");assert.ok(seen.has("tests/fixtures/type-corpus/cases.mjs"));
 });
 for(const host of Object.keys(collectionHosts)) test(host+" requires the original public record caller and the relocated release",()=>{
+	const client=original("tests/fixtures/collection-consumers/"+({python: "python.py",ruby: "ruby.rb",dotnet: "dotnet.cs",rust: "rust.rs"})[host]);
+	assert.equal(installedFieldWitness(host,client),collectionHosts[host][3]);assert.throws(()=>installedFieldWitness(host,client.subarray(0,120)));
 	const {executions}=JSON.parse(original("docs/evidence/"+host+"-collections-20260922.json"));assert.equal(executions.length,2);
 	for(const row of executions)
 	{
@@ -44,6 +48,18 @@ for(const host of Object.keys(collectionHosts)) test(host+" requires the origina
 		if(host==="python")
 		{const wrong=structuredClone(row);wrong.installations[2]=wrong.installations[1];assert.throws(()=>installedCollectionCalls(wrong,host));}
 	}
+});
+test("a successful matrix sibling, setup-only run, rerun or expired archive cannot qualify Ruby",()=>{
+	const host="ruby",v=lane.verifier,id=lane.run,repo={full_name: "seanmorris/lean-bridge"};
+	const run={id,run_attempt: 1,repository: repo,head_repository: repo,event: "create",path: ".github/workflows/candidate-installed-fields.yml",status: "in_progress",head_branch: "ci/vo1224-installed-fields/"+v,head_sha: v};
+	const steps=["Check out the verifier","Check out the immutable candidate","Install pinned Lean and native tooling","Select MRI Ruby 3.3.12","Build twice and run installed record callers","Retain installed record archives and observations"].map(name=>({name,status: "completed",conclusion: "success"}));
+	const job={id: lane.jobs.ruby,run_id: id,run_attempt: 1,head_sha: v,name: "Installed ruby record fields",status: "completed",conclusion: "success",labels: ["ubuntu-24.04"],started_at: "2026-12-08T12:00:00Z",completed_at: "2026-12-08T14:30:00Z",steps};
+	const a={id: 10,digest: "sha256:"+"a".repeat(64),size_in_bytes: 700,created_at: "2026-12-08T14:20:00Z",expired: false,name: "candidate-ruby-collections-"+corpusCandidate+"-"+v,workflow_run: {id,head_sha: v}};
+	checkInstalledFieldsOrigin(host,run,job,a);checkInstalledFieldsOrigin(host,{...run,status: "completed",conclusion: "failure"},job,a);
+	for(const j of [{...job,id: lane.jobs.rust},{...job,run_attempt: 2},{...job,steps: steps.filter(s=>!s.name.startsWith("Build twice"))},{...job,conclusion: "failure"}])
+		assert.throws(()=>checkInstalledFieldsOrigin(host,run,j,a));
+	for(const bad of [{...a,expired: true},{...a,created_at: "2026-12-08T14:31:00Z"},{...a,workflow_run: {id,head_sha: corpusCandidate}}])
+		assert.throws(()=>checkInstalledFieldsOrigin(host,run,job,bad));
 });
 test("staging observes exactly four reviewed copied-record tests without altering the candidate programs",async t=>{
 	for(const host of Object.keys(collectionHosts))
