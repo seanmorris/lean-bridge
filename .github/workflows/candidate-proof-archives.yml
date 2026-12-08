@@ -1,0 +1,81 @@
+name: Recheck the five remaining installed proof-erasure profiles
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-proof-archives/{0}', github.sha) }}
+    name: Verify original Maven, WIT and PHP proof archives
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+            schema
+            config
+            site
+      - name: Check out the immutable PR candidate separately
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+            schema
+            config
+            site
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install locked checker dependencies
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          mkdir "$GITHUB_WORKSPACE/proof-replays"
+          javap -version
+      - name: Replay the three original uploads serially
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          for lane in managed-jvm wit php; do
+            if node scripts/replay-candidate-proof-erasure.mjs "$GITHUB_WORKSPACE/candidate" "$lane" "$GITHUB_WORKSPACE/proof-replays/$lane"; then
+              sha256sum "$GITHUB_WORKSPACE/proof-replays/$lane/acceptance.json"
+            else
+              echo "::error::Original proof upload did not qualify: $lane"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Retain compact replays and original route records
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-proof-archives-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: proof-replays/*/*.json
+          if-no-files-found: error
+          retention-days: 30
