@@ -11,6 +11,7 @@ import {checkNominalPrimitiveSubtypeRubyArchive as openGem} from "../../tests/he
 import {inspectCorpusWheel} from "./candidate-python-corpus.mjs";
 import {checkRustVendor} from "./candidate-rust-corpus.mjs";
 import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
+import {checkedReplayLane} from "./candidate-checked-replay-lanes.mjs";
 
 const suffix={pypi: "-py3-none-manylinux_2_38_x86_64.whl",rubygems: "-x86_64-linux.gem",cargo: ".crate"};
 /**
@@ -61,15 +62,17 @@ export async function openPortableRelease(dir,pkg,name,module,wheelKind)
  * @param pkg - Selected target entry.
  * @param route - Ordinary Lean configuration or independently reviewed source.
  * @param suite - Immutable job lane selected by the verifier.
+ * @param submitted - Separately restored checked-callback author file, when applicable.
  */
-export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fin")
+export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fin",submitted)
 {
-	const lane=finReplayLane(suite),name=lane.packageName,review=lane.review(),target=pkg.target,[file]=pkg.artifacts;
-	const {members,base,embedded,inner,lock,distribution}=await openPortableRelease(dir,pkg,name,"lean_"+name,"lean-bridge-ordinary-python-package");
+	const lane=submitted?checkedReplayLane(suite,submitted):finReplayLane(suite),name=lane.packageName,review=lane.review(),target=pkg.target,[file]=pkg.artifacts;
+	const {members,base,embedded,inner,lock,distribution}=await openPortableRelease(dir,pkg,name,lane.pythonModule??"lean_"+name,"lean-bridge-ordinary-python-package");let requires;
 	if(target==="pypi")
 	{
 		const meta=members.get(distribution+".dist-info/METADATA").toString().split("\n\n",1)[0];
-		assert.match(meta,/^Requires-Python: >=3\.11$/mu);assert.doesNotMatch(meta,/^Requires-Dist:/mu);
+		assert.match(meta,/^Requires-Python: >=3\.11$/mu);requires=meta.split("\n").filter(line=>line.startsWith("Requires-Dist: ")).map(line=>line.slice(15));
+		if(submitted && requires.length)assert.deepEqual(requires,['typing_extensions (<5,>=4.6); python_version < "3.12"']);else assert.deepEqual(requires,[]);
 	}
 	const raw=members.get(base+"component/model.json"),model=JSON.parse(raw),ir=model.bindingIr,binding=hashBindingIr(ir);
 	assert.deepEqual(JSON.parse(members.get(base+"component/binding-ir.json")),ir);assert.equal(reviewedContractDifference(review,ir),null);
@@ -78,7 +81,7 @@ export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fi
 	if(route==="reviewed") assert.equal(model.sourceIdentity.reviewedBindingIr.sourceSha256,sha256(canonicalJson(review)));
 	assert.deepEqual([embedded.name,embedded.version,embedded.bindingIrSha256,model.bindingIrSha256,embedded.runtimeIdentity],[pkg.name,pkg.version,binding,binding,pkg.runtimeIdentity]);
 	assert.equal(sha256(members.get(base+"runtime.json")),pkg.runtimeIdentity);
-	return {facts: {target,archive: file.sha256,inner,files: sha256(canonicalJson(embedded.files)),model: sha256(raw),binding,sourceTree: model.sourceIdentity.sourceTreeSha256,runtime: pkg.runtimeIdentity,contract},lock};
+	return {facts: {target,archive: file.sha256,inner,files: sha256(canonicalJson(embedded.files)),model: sha256(raw),binding,sourceTree: model.sourceIdentity.sourceTreeSha256,runtime: pkg.runtimeIdentity,contract,...submitted && target==="pypi"?{requires}:{}},lock};
 }
 
 /**

@@ -11,6 +11,9 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {finLanguages,finLanguageRoutes} from "./candidate-language-fin.mjs";
 import {inspectLanguageFinPackage,checkFinVendor} from "./candidate-language-fin-archives.mjs";
 import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
+import {checkedReplayLane} from "./candidate-checked-replay-lanes.mjs";
+import {portableChecked,checkPortableCheckedObservations} from "./candidate-portable-checked.mjs";
+import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 export {finOrigin} from "./candidate-fin-replay-lanes.mjs";
 
 const keys=(o,xs)=>assert.deepEqual(Object.keys(o).sort(),[...xs].sort());
@@ -27,12 +30,17 @@ const once=(events,line)=>assert.equal(events.filter(s=>s===line).length,1,line)
  */
 export function checkLanguageFinTrace(host,trace,expected,suite="language-fin")
 {
-	const common=["archive","source","bounds","observations"],extra={python: ["version","interpreter","inner","baseline"],ruby: ["interpreter"],rust: ["lock","executables","registry","sourceRemoved"]};
+	const checked=Object.hasOwn(portableChecked,suite),common=["archive","source","bounds","observations"],extra={python: ["version","interpreter","inner",...checked?["dependency","requires","resolvedOffline"]:["baseline"]],ruby: ["interpreter"],rust: ["lock","executables","registry","sourceRemoved"]};
 	keys(trace,[...common,...extra[host]]);for(const k of common.slice(0,3)) assert.equal(trace[k],expected[k],k);
-	const outputs=finReplayLane(suite).expected(host);
-	assert.deepEqual(trace.observations,[false,true].map(relocated=>({relocated,outputs})));
+	if(checked)checkPortableCheckedObservations(suite,host,trace);
+	else
+	{const outputs=finReplayLane(suite).expected(host);assert.deepEqual(trace.observations,[false,true].map(relocated=>({relocated,outputs})));}
 	if(host==="python")
-	{assert.equal(trace.version,expected.version);assert.equal(trace.inner,expected.inner);digest(trace.baseline);}
+	{
+		assert.equal(trace.version,expected.version);assert.equal(trace.inner,expected.inner);
+		if(checked)
+		{assert.equal(trace.resolvedOffline,true);assert.deepEqual(trace.requires,expected.requires);assert.deepEqual(trace.dependency,expected.dependency);}else digest(trace.baseline);
+	}
 	if(host!=="rust") digest(trace.interpreter);
 	else
 	{
@@ -50,18 +58,19 @@ export function checkLanguageFinTrace(host,trace,expected,suite="language-fin")
  * @param blob - Immutable Git blob reader taking commit and path.
  * @param events - Original first-attempt log lines without timestamps.
  * @param suite - The named first-attempt job, selected independently of the ZIP.
+ * @param submitted - Canonical checked-callback author contract from a separately authenticated release.
  */
-export async function replayLanguageFinRoute(root,route,blob,events,suite="language-fin")
+export async function replayLanguageFinRoute(root,route,blob,events,suite="language-fin",submitted)
 {
 	assert.ok(finLanguageRoutes.includes(route));const reviewed=route==="reviewed";
-	const lane=finReplayLane(suite),{sourceSet,reviewSha}=lane,optional=suite==="option-fin";
+	const lane=submitted?checkedReplayLane(suite,submitted):finReplayLane(suite),{sourceSet,reviewSha}=lane,optional=suite==="option-fin",checked=Boolean(submitted);
 	const configFile="lean-bridge.exports.json",reviewFile="api.binding-ir.json";
 	const names=["handoff","vendor","model.json","comparison.json",configFile,...reviewed?[reviewFile]:[]];
-	assert.deepEqual((await readdir(root)).sort(),names.sort());
 	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(c));
-	keys(c,["schemaVersion","candidate","verifier","route","sources","contract","tools","builds","runs",...optional?["suite"]:[]]);
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route],[1,corpusCandidate,lane.verifier,route]);if(optional) assert.equal(c.suite,suite);
-	once(events,route+" candidate language Fin receipt "+sha256(raw));
+	keys(c,["schemaVersion","candidate","verifier","route","sources","contract","tools","builds","runs",...optional||checked?["suite"]:[],...checked?["unavailable","reviewSha256"]:[]]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route],[1,corpusCandidate,lane.verifier,route]);if(optional||checked) assert.equal(c.suite,suite);
+	if(checked)assert.equal(c.reviewSha256,reviewSha);
+	once(events,route+" "+(checked?suite+" installed receipt":"candidate language Fin receipt")+" "+sha256(raw));
 	const source={},review=lane.review();assert.equal(sha256(canonicalJson(review)),reviewSha);
 	const profiles=Object.entries(finLanguages),targets=Object.fromEntries(profiles.map(([,v])=>[v.target,{name: lane.packageName,version: "1.0.0"}]));
 	const config={...lane.configure(route),targets};const project=await mkdtemp(join(tmpdir(),"lb-verify-fin-author-"));let sourceTree;
@@ -88,28 +97,41 @@ export async function replayLanguageFinRoute(root,route,blob,events,suite="langu
 	assert.deepEqual(r.profiles,[{id: "native-library-v1",bindingIrSha256: binding,runtimeIdentity: runtime}]);
 	const archives=r.packages.map(p=>p.artifacts[0]);assert.deepEqual(c.builds,[0,1].map(()=>({sourceTree,receipt,model,binding,archives})));
 	for(const pass of ["first","second"]) once(events,route+" "+pass+" verified canonical Fin packages "+receipt);
-	keys(c.runs,profiles.map(([h])=>h));keys(c.tools,["python","ruby","cargo","rustc"]);
+	const hosts=profiles.map(([h])=>h);keys(c.runs,hosts.filter(h=>!checked || !c.unavailable.includes(h)));
+	if(checked)assert.deepEqual(c.unavailable,hosts.filter(h=>!Object.hasOwn(c.runs,h)));keys(c.tools,["python","ruby","cargo","rustc"]);
 	assert.deepEqual(c.tools.python,["Python 3.11.18","Python 3.12.16"]);assert.match(c.tools.ruby,/^ruby 3\.3\.12 /u);
 	assert.match(c.tools.cargo,/^cargo 1\.90\.0 /u);assert.match(c.tools.rustc,/^rustc 1\.90\.0 /u);
 	const packages={},runs=c.runs;let vendor;
 	for(const [host,{ext,target}] of profiles)
 	{
-		const pkg=r.packages.find(p=>p.target===target),{facts,lock}=await inspectLanguageFinPackage(handoff,pkg,route,suite);
+		const pkg=r.packages.find(p=>p.target===target),{facts,lock}=await inspectLanguageFinPackage(handoff,pkg,route,suite,submitted);
 		packages[host]=facts;assert.deepEqual([facts.contract,facts.model,facts.binding,facts.sourceTree,facts.runtime],[contract,model,binding,sourceTree,runtime]);
 		const expected={archive: facts.archive,source: source[lane.source(host,ext)],bounds: source[lane.bounds(ext)],inner: facts.inner};
-		once(events,route+" "+host+" installed and relocated Fin callers "+sha256(canonicalJson(runs[host])));
+		if(host==="rust")
+		{vendor=await checkFinVendor(join(root,"vendor"),lock);expected.registry=vendor.archive;}
+		if(checked && c.unavailable.includes(host))continue;
+		once(events,route+" "+host+" installed and relocated "+(checked?suite:"Fin")+" callers "+sha256(canonicalJson(runs[host])));
 		if(host==="python")
 		{
 			assert.equal(runs.python.length,2);
-			for(const [i,v] of ["3.11.18","3.12.16"].entries()) checkLanguageFinTrace(host,runs.python[i],{...expected,version: v},suite);
+			for(const [i,v] of ["3.11.18","3.12.16"].entries())
+			{
+				let dependency=null;
+				if(checked && !i && facts.requires.length)
+				{
+					const version="4.16.0",archive="typing_extensions-"+version+"-py3-none-any.whl",file=await readFile(join(root,archive));
+					assert.equal(sha256(file),pythonTypingWheels[version]);names.push(archive);
+					dependency={name: "typing_extensions",version,archive,bytes: file.length,sha256: sha256(file)};
+				}
+				checkLanguageFinTrace(host,runs.python[i],{...expected,version: v,requires: facts.requires,dependency},suite);
+			}
 			assert.notEqual(runs.python[0].interpreter,runs.python[1].interpreter);
 		}
 		else
 		{
-			if(host==="rust")
-			{vendor=await checkFinVendor(join(root,"vendor"),lock);expected.registry=vendor.archive;}
 			checkLanguageFinTrace(host,runs[host],expected,suite);
 		}
 	}
-	return {route,comparison: sha256(raw),sourceSet,sourceTree,receipt,model,binding,runtime,contract,packages,vendor,runs,tools: c.tools};
+	assert.deepEqual((await readdir(root)).sort(),names.sort());
+	return {route,comparison: sha256(raw),sourceSet,sourceTree,receipt,model,binding,runtime,contract,packages,vendor,runs,tools: c.tools,...checked?{unavailable: c.unavailable}:{}};
 }
