@@ -1,0 +1,166 @@
+name: Exact managed Ticket exchanges
+on: create
+permissions:
+  contents: read
+jobs:
+  packages:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-exchange/{0}', github.sha) }}
+    name: Installed Ticket exchanges in Java, Kotlin, C# and PHP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_PROCESSOR_COUNT: "1"
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.424'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Install producer and offline consumer prerequisites
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven php-cli php-common php-mbstring php-zip composer pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" --preflight
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          seed="$RUNNER_TEMP/ticket-maven-prerequisites"
+          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
+            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          source scripts/env.sh
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_JAVA=$JAVA_HOME/bin/java"
+            echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+            echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$seed"
+            echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+            echo "LEAN_BRIDGE_DOTNET=$(command -v dotnet)"
+            echo "LEAN_BRIDGE_PHP=/usr/bin/php"
+            echo "LEAN_BRIDGE_COMPOSER=/usr/bin/composer"
+          } >> "$GITHUB_ENV"
+      - name: Build both exact author routes twice
+        timeout-minutes: 55
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" build "$GITHUB_WORKSPACE/exchange"
+      - name: Retain original ordinary Maven NuGet and Composer archives
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-exchange-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: exchange/packages/ordinary/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain original reviewed Maven NuGet and Composer archives
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-exchange-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: exchange/packages/reviewed/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain independent package comparisons and source identities
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-exchange-author-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: exchange/metadata/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Run original installed dotnet exchange clients
+        id: dotnet
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" dotnet "$GITHUB_WORKSPACE/exchange"
+      - name: Retain dotnet exchange observations and terminal TAP
+        if: steps.dotnet.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-exchange-dotnet-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: exchange/dotnet/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Run original installed php exchange clients
+        id: php
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" php "$GITHUB_WORKSPACE/exchange"
+      - name: Retain php exchange observations and terminal TAP
+        if: steps.php.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-exchange-php-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: exchange/php/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Run original installed jvm exchange clients
+        id: jvm
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" jvm "$GITHUB_WORKSPACE/exchange"
+      - name: Retain jvm exchange observations and terminal TAP
+        if: steps.jvm.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-exchange-jvm-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: exchange/jvm/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Require all four installed language clients
+        if: ${{ !cancelled() }}
+        run: |
+          test "${{ steps.dotnet.outcome }}" = success
+          test "${{ steps.php.outcome }}" = success
+          test "${{ steps.jvm.outcome }}" = success
