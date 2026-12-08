@@ -1,13 +1,36 @@
 /** @file Verify candidate Ticket and incoming function testers against the retained original public callers. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {addFiveIdentityCells} from "../../scripts/lib/candidate-five-identity-cells.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkTicketReport,ticketContract,ticketFiles,ticketSuites} from "../../scripts/lib/candidate-ticket.mjs";
 import {ownedDotnetCallbacksReviewedIr} from "./owned-dotnet-callback-fixture.mjs";
 
 const blob=path=>execFileSync("git",["show",corpusCandidate+":"+path]);
+test("only the pinned Ticket packages qualify both routes and all five host profiles",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=k=>readFileSync(new URL(k+".json",dir));
+	const ledger=JSON.parse(read("ledger")),original=JSON.parse(read("npm-ticket")),map=new Map();
+	assert.equal(addFiveIdentityCells(map,{...ledger,npmTicket: null},()=>assert.fail("unpinned receipt was read"),"npm-ticket"),0);
+	assert.equal(addFiveIdentityCells(map,ledger,read,"npm-ticket"),50);
+	assert.throws(()=>addFiveIdentityCells(map,ledger,read,"npm-ticket"));assert.equal(map.size,50);
+	assert.ok(![...map.keys()].some(k=>k.endsWith("/field")));
+	for(const change of [
+		r=>{r.hosted.job--;}
+		, r=>{r.pair.reviewedReceiptSha256=r.pair.ordinaryReceiptSha256;}
+		, r=>{r.rows[0].contract.placements[0]="resource/field";}
+		, r=>{r.rows[1].consumers.incoming.replay.relocated=false;}
+		, r=>{r.rows[0].consumers.ticket.replay.typed.reply=800;}
+		, r=>{const x=r.rows[1].consumers.incoming;delete x.engines.webkit;x.browsers=sha256(canonicalJson(x.engines));}
+		, r=>{const x=r.rows[0].consumers.ticket;x.engines.firefox.observations.worker.failed=false;x.browsers=sha256(canonicalJson(x.engines));}
+	]){
+		const r=structuredClone(original),out=new Map();change(r);const b=Buffer.from(canonicalJson(r));
+		assert.throws(()=>addFiveIdentityCells(out,{...ledger,npmTicket: {...ledger.npmTicket,sha256: sha256(b)}},()=>b,"npm-ticket"));
+		assert.equal(out.size,0);
+	}
+});
 test("Ticket and incoming function positions require the correct ownership, direction and underlying type",()=>{
 	const fixture=()=>ownedDotnetCallbacksReviewedIr(),c=ticketContract(fixture());
 	assert.deepEqual(c.placements,["resource/parameter","resource/result","resource/callback-parameter","resource/callback-result","closure/callback-parameter"]);

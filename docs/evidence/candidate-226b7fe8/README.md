@@ -6,8 +6,9 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 The [Tariff identity receipt](npm-tariff-identity.md) covers 40 installed
 positions for borrowed callbacks and leased Lean functions. Its companion
-[Ticket job](npm-ticket-identity.md) checks resources and functions passed
-into callbacks. Its cases count only after its own archive passes replay.
+[Ticket receipt](npm-ticket-identity.md) adds 50 distinct positions for
+resources and functions passed into callbacks. Both receipts passed independent
+replay from the original uploaded packages.
 
 The [finite specialization job](npm-specializations.md) checks polymorphic
 exports, implicit arguments and typeclass instances against the same installed
