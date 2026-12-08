@@ -4,6 +4,7 @@ import { sha256 } from "../../src/capsule/node.mjs";
 import { directProofErasureHostedLanes } from "../../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
 import { candidateProofId } from "./candidate-proof-jobs.mjs";
 import { checkProofLanguage } from "./candidate-proof-languages.mjs";
+import { checkDotnetProof } from "./candidate-proof-dotnet.mjs";
 
 /**
  * The compiler refusal control is a prerequisite, never an installed position.
@@ -21,7 +22,7 @@ export function addDirectProofCells(exact,ledger,read)
 	assert.equal(control.hosted.run,candidateProofId);
 	for(const pin of ledger.directProof)
 	{
-		assert.ok(["npm","native","language-ruby","language-rust"].includes(pin.key),"New host profiles require review of their installed callers and toolchains");
+		assert.ok(["npm","native","language-ruby","language-rust","managed-dotnet"].includes(pin.key),"New host profiles require review of their installed callers and toolchains");
 		const lane=directProofErasureHostedLanes.find(l=>l.key===pin.key), raw=read("direct-proof-"+pin.key);
 		assert.equal(sha256(raw),pin.sha256);
 		const r=JSON.parse(raw); assert.equal(r.candidate,ledger.candidate); assert.equal(r.key,pin.key);
@@ -40,6 +41,11 @@ export function addDirectProofCells(exact,ledger,read)
 				assert.equal(row.receipt,row.build.packageSetReceiptSha256);
 				assert.deepEqual(Object.keys(row.build.archives),r.profiles.map(p=>"archives/directprooferasure-1.0.0-"+p+".tar.gz"));
 				for(const hash of Object.values(row.build.archives)) assert.match(hash,/^[a-f0-9]{64}$/u);
+			}
+			else if(pin.key==="managed-dotnet")
+			{
+				assert.deepEqual(row.verified,{...identity,group: "dotnet",checks: 1005,executions: 2,rejectedProofArguments: 1});
+				assert.equal(row.receipt,row.build.packageSetReceiptSha256); checkDotnetProof(row.dotnet,row.build,row.route);
 			}
 			else if(pin.key.startsWith("language-"))
 			{

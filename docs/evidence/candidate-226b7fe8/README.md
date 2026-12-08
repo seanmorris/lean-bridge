@@ -6,7 +6,7 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
-4,022 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+4,018 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |
@@ -42,11 +42,13 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-native-delivery.mjs \
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**2,710 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
+**2,714 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
 
 The [installed npm proof-erasure receipt](direct-proof-npm.json) covers **20 proof positions**. The two erased Lean binders are absent from both the public parameter list and the signature on each authoring route. Node JavaScript, emitted strict TypeScript, browser JavaScript, React and workers called the installed unary function. This does not qualify proof-valued results, fields or callbacks.
 
 The [C/C++ proof-erasure receipt](direct-proof-native.json) adds eight: both hosts, both authoring routes, parameter and signature. Each installed caller passed 1,005 checks before and after relocation. Both compilers rejected an extra proof argument using the installed headers.
+
+The [C# receipt](direct-proof-managed-dotnet.json) adds four: parameter and signature on each route. The SDK 8.0.424 package ships a unary `Keep`. The installed caller passed 1,005 checks before and after relocation, and the compiler rejected an erased named argument (CS1739). The replay matched the installed receipt and file list to the original NuGet package.
 
 The [Ruby](direct-proof-language-ruby.json) and [Rust](direct-proof-language-rust.json) callers establish another eight proof positions on those same two routes. Ruby 3.3.12 rejected the extra argument at runtime; Rust 1.90 rejected it at compilation. Both installed callers ran after relocation. The Rust replay also matched each locked registry dependency to its vendored checksum.
 

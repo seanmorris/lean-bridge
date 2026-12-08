@@ -70,6 +70,22 @@ test("installed Ruby and Rust proof callers require relocation, tool identity an
 	}
 });
 
+test("C# proof positions require the installed NuGet package, unary signature and compiler rejection",()=>{
+	const l=JSON.parse(receiptBytes("ledger")), name="direct-proof-managed-dotnet", pin=l.directProof.find(p=>p.key==="managed-dotnet");
+	const check=(r,map)=>{const raw=Buffer.from(JSON.stringify(r));
+		addDirectProofCells(map,{...l,directProof: [{...pin,sha256: sha256(raw)}]},k=>k===name ? raw : receiptBytes(k));
+	};
+	const map=new Map(); check(JSON.parse(receiptBytes(name)),map); assert.equal(map.size,4);
+	for(const change of [
+		r=>{r.innerReceipt=r.assembly;},r=>{r.parameter="proof";}
+		, r=>{r.observation.negativeProofArgument.diagnostic="CS0000";}
+		, r=>{r.observation.executions.pop();},r=>{r.sdk="latest";}
+		, r=>{r.archiveSha256=r.assembly;},r=>{r.memberSet=r.innerReceipt;}
+	]){
+		const r=JSON.parse(receiptBytes(name)); change(r.routes[1].dotnet); assert.throws(()=>check(r,new Map()));
+	}
+});
+
 test("a one-interpreter Perl producer does not count as the four-ABI installer matrix",()=>{
 	const prebuilt=["36","38"].flatMap(api_version=>["","define"].map(useithreads=>({abi: {api_version,useithreads},path: api_version+"-"+useithreads})));
 	const files=Object.fromEntries(prebuilt.map(p=>[p.path,"a".repeat(64)]));
@@ -334,9 +350,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families["checked-value"].withCandidateSlice,60);
 	assert.equal(families.primitive.withCandidateSlice,1840);
 	assert.equal(families.collection.withCandidateSlice,758);
-	assert.equal(families.proof.withCandidateSlice,40);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2710);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4022);
+	assert.equal(families.proof.withCandidateSlice,44);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2714);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4018);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
