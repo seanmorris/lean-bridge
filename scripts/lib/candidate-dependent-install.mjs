@@ -8,6 +8,7 @@ import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs
 import {dependentBrowsers,dependentPackage,dependentOutcome,checkDependentBrowserResult,checkDependentBrowserRun} from "./candidate-dependent-contract.mjs";
 import {runStrictNpmCaller} from "./candidate-ts-records.mjs";
 import {checkSpecializedBrowserResult,specializedNode,specializedPackage} from "./candidate-specialization.mjs";
+import {checkFinBrowserResult,finOutcome,finPackage} from "./candidate-npm-fin-callbacks.mjs";
 
 const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs",import.meta.url);
 /**
@@ -21,15 +22,17 @@ const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-depend
  * @param options.facts - Verified archive identities.
  * @param options.nodeOnly - Reinstall Node and TypeScript during offline replay; don't relaunch browsers.
  * @param options.specialized - Select the finite-specialization package and its distinct callers.
+ * @param options.fin - Select the package that checks bounded arguments and callback replies.
  */
-export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false,specialized=false})
+export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false,specialized=false,fin=false})
 {
-	const pkg=specialized?specializedPackage:dependentPackage,publicRoute=specialized?(route==="ordinary-source"?"ordinary":"reviewed"):route;
-	const check=specialized?(o,p)=>checkSpecializedBrowserResult(o,p,publicRoute):checkDependentBrowserResult;
+	assert.ok(!(fin && specialized));
+	const pkg=fin?finPackage:specialized?specializedPackage:dependentPackage,publicRoute=specialized?(route==="ordinary-source"?"ordinary":"reviewed"):route;
+	const check=fin?checkFinBrowserResult:specialized?(o,p)=>checkSpecializedBrowserResult(o,p,publicRoute):checkDependentBrowserResult;
 	const browsers=nodeOnly ? null : await load("tests/helpers/type-corpus-browser.mjs");
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
 	const receipt=JSON.parse(await readFile(join(handoff,"component-package-receipt.json")));
-	const source=await readFile(specialized?new URL("../../tests/fixtures/specialization-consumers/javascript.mjs",import.meta.url):caller);
+	const source=await readFile(fin?new URL("../../tests/fixtures/candidate-npm-consumers/fin-callbacks.mjs",import.meta.url):specialized?new URL("../../tests/fixtures/specialization-consumers/javascript.mjs",import.meta.url):caller);
 	const nodeSource=specialized?await readFile(new URL("../../tests/fixtures/candidate-npm-consumers/specialized-node.mjs",import.meta.url)):source;
 	const trees={};
 	for(const [name,item] of [[pkg,receipt.package],["@lean-bridge/runtime",receipt.runtime]])
@@ -59,7 +62,7 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 		if(profile==="node-javascript")
 		{
 			const runner='import * as api from '+JSON.stringify(pkg)+';import {executeCorpus} from "./javascript.mjs";console.log(JSON.stringify(executeCorpus('+JSON.stringify(request)+',api)));\n';
-			await writeFile(join(root,"index.mjs"),runner);const observation=JSON.parse(run(root,["index.mjs"]));assert.deepEqual(observation,specialized?specializedNode:dependentOutcome);
+			await writeFile(join(root,"index.mjs"),runner);const observation=JSON.parse(run(root,["index.mjs"]));assert.deepEqual(observation,fin?finOutcome:specialized?specializedNode:dependentOutcome);
 			const moved=join(scratch,"relocated");await rename(root,moved);await verifyTree(moved);assert.deepEqual(JSON.parse(run(moved,["index.mjs"])),observation);
 			profiles[profile]={node: process.version,observation,relocated: true,runner: sha256(runner)};continue;
 		}

@@ -12,15 +12,17 @@ import {dependentPaths,engines} from "./lib/candidate-dependent-contract.mjs";
 import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {npmContractArchive} from "./lib/candidate-npm-contracts.mjs";
 import {specializationFixture,specializationSelection} from "./lib/candidate-specialization.mjs";
+import {finContract,finFixture,finSelection} from "./lib/candidate-npm-fin-callbacks.mjs";
+import {elaborateFinAuthors} from "./lib/candidate-fin-author-preflight.mjs";
 
-const [checkout,dest,mode,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length && (mode===undefined || mode==="specializations"));
-const specialized=mode==="specializations",suite=mode??"direct-dependent",leanFile=specialized?"Specialized.lean":"DependentSignatures.lean";
+const [checkout,dest,mode,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length && [undefined,"specializations","fin-callbacks"].includes(mode));
+const fin=mode==="fin-callbacks",specialized=mode==="specializations",suite=mode??"direct-dependent",leanFile=fin?"ReviewedCallbacks.lean":specialized?"Specialized.lean":"DependentSignatures.lean";
 const cwd=await realpath(checkout),out=resolve(dest),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 assert.equal(await realpath(process.cwd()),cwd);assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,engines.join(","));
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href);
 const {dependentSignatureFixture,dependentSignatureSelection}=await load("tests/helpers/dependent-signature-fixture.mjs");
-const fixture=specialized?specializationFixture:dependentSignatureFixture,select=specialized?specializationSelection:dependentSignatureSelection;
+const fixture=fin?finFixture:specialized?specializationFixture:dependentSignatureFixture,select=fin?finSelection:specialized?specializationSelection:dependentSignatureSelection;
 const {lakeInputState,saveLakeFile: save}=await load("tests/helpers/lake-workspace.mjs");
 const {buildCanonicalProject}=await load("src/build/canonical-build.mjs");
 const {reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs");
@@ -41,8 +43,22 @@ if(specialized)
 	const {assertSignatureSpecializationIr}=await load("tests/helpers/signature-specialization-browser.mjs");
 	for(const route of dependentPaths) assertSignatureSpecializationIr(select(route).expected);
 }
+if(fin)
+{
+	const {generateJavaScriptPackage}=await load("src/backends/javascript/generate.mjs");
+	const {reviewedCallbackFinReview}=await load("tests/helpers/reviewed-callback-fin-fixture.mjs");
+	for(const route of dependentPaths)
+	{
+		const {expected}=select(route);assert.deepEqual(expected,reviewedCallbackFinReview({hostReply: true}));
+		finContract(expected,generateJavaScriptPackage(expected)["index.d.ts"]);
+	}
+}
 if(dest==="--preflight")
-{assert.ok(specialized);console.log("Verified candidate finite-specialization source, original browser client, author routes and helper imports");process.exit(0);}
+{
+	assert.ok(specialized || fin);
+	if(fin && process.env.LEAN_BRIDGE_LEAN_PREFIX) await elaborateFinAuthors(cwd,load,process.env.LEAN_BRIDGE_LEAN_PREFIX);
+	console.log("Verified "+suite+" candidate source, both author route selections and helper imports");process.exit(0);
+}
 const externalEngine=await realpath(resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE));await access(externalEngine,constants.X_OK);
 await mkdir(out);const routes={};
 for(const route of dependentPaths)
@@ -56,7 +72,7 @@ for(const route of dependentPaths)
 		const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-author-")),projectRoot=join(scratch,"project"),outputRoot=join(scratch,"release"),record=join(dir,pass);
 		try
 		{
-			console.log(route+" "+pass+": building "+(specialized?"closed Lean specializations":"dependent(bound, value)"));await mkdir(projectRoot);
+			console.log(route+" "+pass+": building "+(fin?"bounded Lean and host callback replies":specialized?"closed Lean specializations":"dependent(bound, value)"));await mkdir(projectRoot);
 			for(const path of Object.keys(sources)) await cp(join(cwd,fixture,path),join(projectRoot,path));
 			await cp(join(dir,"lean-bridge.exports.json"),join(projectRoot,"lean-bridge.exports.json"));
 			if(selected.reviewed) await cp(join(dir,"api.binding-ir.json"),join(projectRoot,"api.binding-ir.json"));
@@ -78,7 +94,7 @@ for(const route of dependentPaths)
 	const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-install-"));
 	try
 	{
-		const consumers=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts: builds[0],specialized});
+		const consumers=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts: builds[0],specialized,fin});
 		routes[route]={builds,consumers};await save(dir,"consumers.json",canonicalJson(consumers));
 	}
 	finally

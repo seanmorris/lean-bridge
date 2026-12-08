@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { mkdir,mkdtemp,readFile,realpath,rm,symlink,writeFile } from "node:fs/promises";
+import { mkdir,mkdtemp,readFile,realpath,rename,rm,symlink,unlink,writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname,join } from "node:path";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
@@ -11,6 +11,7 @@ import { fieldPackages } from "./candidate-npm-corpus.mjs";
 import { checkFieldCalls } from "./candidate-npm-field-positions.mjs";
 import { dependentPackage,dependentOutcome } from "./candidate-dependent-contract.mjs";
 import {specializedPackage,specializedNode} from "./candidate-specialization.mjs";
+import {finPackage,finOutcome} from "./candidate-npm-fin-callbacks.mjs";
 
 /**
  * Only Node is on PATH; npm receives explicit offline archives and a new empty cache.
@@ -72,7 +73,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
 	const isProof=pkg==="direct-proof-erasure";
-	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage].includes(pkg);
+	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg);
 	assert.ok(nestedMode || isField || isProof || contract || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
@@ -88,7 +89,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	{
 		const bin = join(root,"bin"); await mkdir(bin); await symlink(process.execPath,join(bin,"node"));
 		const env = {PATH: bin,HOME: root,LC_ALL: "C",npm_config_userconfig: "/dev/null",npm_config_update_notifier: "false",npm_config_offline: "true"};
-		const run = args=>execFileSync(process.execPath,args,{cwd: root,env,encoding: "utf8",timeout: 90000}).trim();
+		const run = (args,cwd=root)=>execFileSync(process.execPath,args,{cwd,env,encoding: "utf8",timeout: 90000}).trim();
 		await writeFile(join(root,"package.json"),canonicalJson({private: true,type: "module"}));
 		await writeFile(join(root,"caller.ts"),caller);
 		if(helper) await writeFile(join(root,helperName+".ts"),helper);
@@ -103,6 +104,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
 		if(pkg===dependentPackage) assert.deepEqual(result,dependentOutcome);
+		else if(pkg===finPackage) assert.deepEqual(result,finOutcome);
 		else if(pkg===specializedPackage) assert.deepEqual(result,specializedNode);
 		else if(nestedMode==="callback-proof")
 			assert.deepEqual(result,{argument: ["hi","lo"],result: ["hi","lo"],entries: 1,replyWidth: "7",rejected: true,recovery: "0"});
@@ -138,11 +140,21 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 			}
 		}
 		const declaration = await readFile(join(root,"node_modules",pkg,"index.d.ts"));
+		const emitted=sha256(await readFile(join(root,"caller.js")));
+		if(pkg===finPackage)
+		{
+			const moved=join(root,"relocated");await mkdir(moved);
+			for(const file of ["node_modules","package.json","caller.js"]) await rename(join(root,file),join(moved,file));
+			await unlink(join(root,"caller.ts"));
+			assert.equal(sha256(await readFile(join(moved,"caller.js"))),emitted);
+			assert.deepEqual(JSON.parse(run(["caller.js"],moved)),result);
+		}
 		return {
 			receiptSha256: checked.receiptSha256
 			, component: receipt.package.sha256,runtime: receipt.runtime.sha256
 			, sourceSha256: sha256(caller),declarationsSha256: sha256(declaration)
-			, emittedSha256: sha256(await readFile(join(root,"caller.js")))
+			, emittedSha256: emitted
+			, ...pkg===finPackage ? {relocated: true} : {}
 			, ...helper ? {helper: sha256(helper),emittedHelper: sha256(await readFile(join(root,helperName+".js")))} : {}
 			, compilerSha256: sha256(await readFile(join(dirname(tsc),"_tsc.js")))
 			, node: process.version,tsc: run([tsc,"--version"]),result
