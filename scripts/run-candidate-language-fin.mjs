@@ -10,29 +10,36 @@ import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {finLanguages,finLanguageRoutes,finLanguageTrees,languageFinContract} from "./lib/candidate-language-fin.mjs";
 import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {optionRepliesFixture,optionRepliesReview,optionRepliesConfig,optionReplyContract,optionReplyTrees,optionReplyClient} from "./lib/candidate-fin-option-replies.mjs";
+import {portableChecked,portableCheckedClient,portableCheckedContract,readPortableCheckedReview} from "./lib/candidate-portable-checked.mjs";
+import {checkedCallbackCases} from "./lib/candidate-npm-checked-positions.mjs";
 
 const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length);
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);assert.equal(await realpath(process.cwd()),cwd);
 const load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
-const suite=process.env.LEAN_BRIDGE_FIN_SUITE??"language-fin";assert.ok(["language-fin","option-fin"].includes(suite));
-const optional=suite==="option-fin",packageName=optional?"finreplies":"reviewedcallbacks";
+const suite=process.env.LEAN_BRIDGE_FIN_SUITE??"language-fin",checked=Object.hasOwn(portableChecked,suite)?portableChecked[suite]:null;
+assert.ok(checked || ["language-fin","option-fin"].includes(suite));const optional=suite==="option-fin",packageName=checked?.name??(optional?"finreplies":"reviewedcallbacks");
 const {callbackFinConfiguration,callbackFinFixture,callbackFinReviewedIr}=await load("tests/helpers/callback-fin-fixture.mjs");
-const fixture=optional?optionRepliesFixture:callbackFinFixture,treesByRoute=optional?optionReplyTrees:finLanguageTrees;
-const expectedContract=optional?optionReplyContract:languageFinContract,configuration=optional?optionRepliesConfig:callbackFinConfiguration;
+const helper=checked?await load("tests/helpers/"+suite+"-fixture.mjs"):null;
+const fixture=checked?helper[checked.helper+"Fixture"]:optional?optionRepliesFixture:callbackFinFixture,treesByRoute=checked?.trees??(optional?optionReplyTrees:finLanguageTrees);
+const expectedContract=checked?ir=>portableCheckedContract(suite,ir):optional?optionReplyContract:languageFinContract,configuration=checked?helper[checked.helper+"Configuration"]:optional?optionRepliesConfig:callbackFinConfiguration;
 const {buildCanonicalProject}=await load("src/build/canonical-build.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 const {reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs"),{readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 const {retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs"),{prepareRustCorpusDependencies}=await load("tests/helpers/type-corpus-rust.mjs");
 const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
-const review=optional?optionRepliesReview():callbackFinReviewedIr(),contract=expectedContract(review),sources={},clients={};
+const review=checked?await readPortableCheckedReview(suite,process.env.LEAN_BRIDGE_CALLBACK_REVIEW):optional?optionRepliesReview():callbackFinReviewedIr(),contract=expectedContract(review),sources={},clients={};
 const files=git("ls-tree","-r","--name-only",candidate,"--",fixture).toString().trim().split("\n");
-assert.deepEqual(files.map(p=>basename(p)).sort(),["LICENSE",optional?"FinReplies.lean":"ReviewedCallbacks.lean","lakefile.toml","lean-toolchain","package.json"].sort());
+assert.deepEqual(files.map(p=>basename(p)).sort(),["LICENSE",checked?checkedCallbackCases[suite].module+".lean":optional?"FinReplies.lean":"ReviewedCallbacks.lean","lakefile.toml","lean-toolchain","package.json"].sort());
 const blob=async p=>{const b=git("show",candidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
 for(const p of files) await blob(p);
 const profiles=Object.keys(finLanguages),targets=Object.fromEntries(profiles.map(p=>[finLanguages[p].target,{name: packageName,version: "1.0.0"}]));
 const clientBlob=async p=>{const b=await readFile(fileURLToPath(new URL("../"+p,import.meta.url)));sources[p]=sha256(b);return b;};
 for(const [profile,{ext}] of Object.entries(finLanguages))
 {
+	if(checked)
+	{
+		clients[profile]={source: await blob("tests/fixtures/"+suite+"-consumers/"+profile+"."+ext),bounds: await clientBlob("scripts/fixtures/candidate-checked-callbacks/"+checked.file+"."+ext)};continue;
+	}
 	const base=optional?"tests/fixtures/candidate-option-fin-consumers/":"tests/fixtures/candidate-fin-consumers/";
 	const source=optional?await clientBlob(base+"valid."+ext):await blob("tests/fixtures/callback-fin-consumers/"+profile+"."+ext);
 	clients[profile]={source,bounds: await clientBlob(base+"bounds."+ext)};
@@ -66,8 +73,9 @@ const version=(command,args)=>execFileSync(command,args,{encoding: "utf8",env}).
 };
 assert.deepEqual(tools.python,["Python 3.11.18","Python 3.12.16"]);assert.match(tools.ruby,/^ruby 3\.3\.12 /u);
 assert.match(tools.cargo,/^cargo 1\.90\.0 /u);assert.match(tools.rustc,/^rustc 1\.90\.0 /u);
-const output=resolve(dest);await mkdir(output);const all=[];
-for(const route of finLanguageRoutes)
+const selected=process.env.LEAN_BRIDGE_CALLBACK_ROUTE;if(selected)assert.ok(checked && finLanguageRoutes.includes(selected));
+const output=resolve(dest);await mkdir(output,{recursive: Boolean(selected)});const all=[];
+for(const route of selected?[selected]:finLanguageRoutes)
 {
 	const dir=join(output,route);await mkdir(dir);const builds=[],handoff=join(dir,"handoff");
 	let deps,receipt;
@@ -103,16 +111,32 @@ for(const route of finLanguageRoutes)
 		{await rm(author,{recursive: true});}
 		await assert.rejects(stat(author),{code: "ENOENT"});
 	}
-	const runs={};for(const profile of profiles)
+	const runs={},unavailable=[];for(const profile of profiles)
 	{
 		const pkg=receipt.packages.find(p=>p.target===finLanguages[profile].target);
-		const run=python=>runLanguageFinClient({profile,load,handoff,pkg,...clients[profile],env,python,deps,policy: optional?optionReplyClient:undefined});
-		if(profile==="python")
-		{runs.python=[];for(const bin of floors) runs.python.push(await run(bin));}
-		else runs[profile]=await run();
-		console.log(route,profile,"installed and relocated Fin callers",sha256(canonicalJson(runs[profile])));
+		const run=python=>runLanguageFinClient({profile,load,handoff,pkg,...clients[profile],env,python,deps,policy: checked?portableCheckedClient(suite,profile):optional?optionReplyClient:undefined});
+		try
+		{
+			if(profile==="python")
+			{
+				const observations=[];for(const bin of floors)observations.push(await run(bin));runs.python=observations;
+				if(checked && observations[0].dependency)
+				{
+					const d=observations[0].dependency,b=await readFile(join(process.env.LEAN_BRIDGE_PYTHON_TYPING_WHEELS,d.version,d.archive));
+					assert.equal(sha256(b),d.sha256);assert.equal(b.length,d.bytes);await writeFile(join(dir,d.archive),b,{flag: "wx"});
+				}
+			}
+			else runs[profile]=await run();
+			console.log(route,profile,checked?"installed and relocated "+suite+" callers":"installed and relocated Fin callers",sha256(canonicalJson(runs[profile])));
+		}
+		catch(error)
+		{
+			if(!checked)throw error;delete runs[profile];unavailable.push(profile);console.error(route+" "+profile+" "+suite,error);
+		}
 	}
-	const comparison={schemaVersion: 1,candidate,verifier,route,sources,contract,tools,builds,runs,...optional?{suite}:{}};
-	await save(dir,"comparison.json",comparison);console.log(route,"candidate language Fin receipt",sha256(canonicalJson(comparison)));all.push(builds[0]);
+	const comparison={schemaVersion: 1,candidate,verifier,route,sources,contract,tools,builds,runs,...optional||checked?{suite}:{},...checked?{reviewSha256: checked.review,unavailable}:{}};
+	await save(dir,"comparison.json",comparison);console.log(route,checked?suite+" installed receipt":"candidate language Fin receipt",sha256(canonicalJson(comparison)));all.push(builds[0]);
+	if(unavailable.length)process.exitCode=1;
 }
-assert.notEqual(all[0].sourceTree,all[1].sourceTree);assert.notEqual(all[0].receipt,all[1].receipt);clean();
+if(!selected)
+{assert.notEqual(all[0].sourceTree,all[1].sourceTree);assert.notEqual(all[0].receipt,all[1].receipt);}clean();

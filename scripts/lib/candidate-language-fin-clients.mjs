@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {chmod,copyFile,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {basename,join} from "node:path";
+import {basename,dirname,join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {finBoundaryOutput,finLanguages} from "./candidate-language-fin.mjs";
 
@@ -52,10 +52,23 @@ export async function runLanguageFinClient(options)
 			let execute;
 			if(profile==="python")
 			{
-				const {installFinContainerEdgePython,runFinContainerEdgePython}=await load("tests/helpers/fin-container-edge-python-closure.mjs");
-				const {context}=await installFinContainerEdgePython({baseCommand: await realpath(python),root: original,archive,archiveSha256: file.sha256,receiptPath: policy.module+"/lean_bridge/package-receipt.json"});
-				execute=(loc,n)=>runFinContainerEdgePython({...context,venv: join(loc,"venv")},[n+".py"],loc);
-				Object.assign(extra,{version: context.python,interpreter: context.interpreter.sha256,inner: context.receiptSha256,baseline: context.baselineSha256});
+				if(policy.resolvePython)
+				{
+					const {installPythonWheel}=await load("tests/helpers/python-wheel-install.mjs"),{verifyNativeFiles}=await load("src/build/native-artifacts.mjs"),{copiedCleanEnvironment,runCopied}=await load("tests/helpers/copied-fixture-install.mjs");
+					const resolved=await installPythonWheel({root: original,archive,python});assert.equal(resolved.resolvedOffline,true);
+					const moduleFile=(await runCopied(resolved.command,["-I","-B","-c","import "+policy.module+" as m; print(m.__file__)"],original,copiedCleanEnvironment)).stdout.trim();
+					assert.ok(moduleFile.startsWith(join(original,"venv/lib/")));const site=dirname(dirname(moduleFile)),raw=await readFile(join(site,policy.module,"lean_bridge/package-receipt.json"));
+					await verifyNativeFiles(site,JSON.parse(raw).files);assert.equal(sha256(await readFile(archive)),file.sha256);
+					Object.assign(extra,{interpreter: sha256(await readFile(python)),version: resolved.python,inner: sha256(raw),dependency: resolved.dependency,requires: resolved.requires,resolvedOffline: true});
+					execute=(loc,n)=>runCopied(join(loc,"venv/bin/python"),["-I","-B",n+".py"],loc,copiedCleanEnvironment);
+				}
+				else
+				{
+					const {installFinContainerEdgePython,runFinContainerEdgePython}=await load("tests/helpers/fin-container-edge-python-closure.mjs");
+					const {context}=await installFinContainerEdgePython({baseCommand: await realpath(python),root: original,archive,archiveSha256: file.sha256,receiptPath: policy.module+"/lean_bridge/package-receipt.json"});
+					execute=(loc,n)=>runFinContainerEdgePython({...context,venv: join(loc,"venv")},[n+".py"],loc);
+					Object.assign(extra,{version: context.python,interpreter: context.interpreter.sha256,inner: context.receiptSha256,baseline: context.baselineSha256});
+				}
 			}
 			else
 			{

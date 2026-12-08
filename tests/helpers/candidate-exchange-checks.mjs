@@ -17,9 +17,21 @@ import {addManagedFieldCells} from "../../scripts/lib/candidate-managed-field-ce
 import {checkPortableFieldReport,portableFieldFiles,portableFieldSites} from "../../scripts/lib/candidate-portable-fields.mjs";
 import {addPortableFieldCells} from "../../scripts/lib/candidate-portable-field-cells.mjs";
 import {checkZendPrices} from "../../scripts/lib/candidate-zend-fields.mjs";
+import {checkPortableCheckedObservations,portableCheckedClient} from "../../scripts/lib/candidate-portable-checked.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("checked callback receipts distinguish refusal, exact wide return and post-refusal recovery after relocation",()=>{
+	for(const [suite,payload] of [["callback-checked-record","record,1,3,1361129467683753853853498429727072845831,1,0,3\n"],["callback-subtype","subtype,1,1361129467683753853853498429727072845831,2,1,3\n"]])
+	for(const profile of ["python","ruby","rust"])
+	{
+		const policy=portableCheckedClient(suite,profile),outputs=[policy.success+":"+policy.checks+"\n",payload];
+		const validate=r=>checkPortableCheckedObservations(suite,profile,r),observations=[false,true].map(relocated=>({relocated,outputs: [...outputs]}));
+		validate({observations});assert.throws(()=>validate({observations: [observations[0],observations[0]]}));
+		for(const wrong of [payload.replace(/136\d+/u,"7"),payload.replace(/,3\n$/u,",2\n"),payload.replace(/,[01],3\n$/u,",9,3\n")])
+		{const o=structuredClone(observations);o[1].outputs[1]=wrong;assert.throws(()=>validate({observations: o}));}
+	}
+});
 test("wasm32 callable results must match in both VMs and both loaders at both loading times",()=>{
 	const managed=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/managed-fields.json",import.meta.url))),runs=managed.groups.jvm.rows.ordinary.facts.java.runs;
 	const rows=runs[0].trimEnd().split("\n").map(s=>s.split(","));
