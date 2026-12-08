@@ -113,3 +113,12 @@ The `oracle-native` lane runs the candidate’s shop and telemetry projects thro
 Each build has its own verified receipt. Identical archives share a single `blobs/<sha256>` entry in the upload. The lane retains individual observations; running it does not by itself add coverage to this ledger.
 
 The [first attempt](https://github.com/seanmorris/lean-bridge/actions/runs/48006603955) stopped before the first build: the candidate inventory lists five IR host targets while its schema lists eleven. It produced no package evidence. Collection now starts from the pinned executable corpus, not the global inventory validator. The discrepancy remains open; collecting observations neither fixes it nor waives it for release.
+
+After a successful [four-language retry](https://github.com/seanmorris/lean-bridge/actions/runs/48007325332), authenticate the original upload and reconstruct each receipt in a fresh directory:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
+  9fd25c0e177a9419f8e14055729727ae9b9caf72 48007325332 build/oracle-native-48007325332
+```
+
+The replay links the original blobs under their package filenames and runs the public receipt verifier. It checks caller observations, oracle source, compiled declarations, both Python versions and repeated C/C++ executions. Its output names the cases observed at each position. The release ledger counts distinct positions only after review.

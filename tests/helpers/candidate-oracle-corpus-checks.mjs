@@ -7,7 +7,7 @@ import { dirname,join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { writePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
-import { observeOracleBuilds,oracleTargets,retainOracleBuild } from "../../scripts/lib/candidate-oracle-handoff.mjs";
+import { observeOracleBuilds,oracleTargets,replayOraclePackageSet,retainOracleBuild } from "../../scripts/lib/candidate-oracle-handoff.mjs";
 import { createPackageSetHandoff } from "./package-set.mjs";
 
 test("both relocated receipts verify independently; identical archives occupy one blob per digest",async t=>{
@@ -29,9 +29,17 @@ test("both relocated receipts verify independently; identical archives occupy on
 		copies.push(await retainOracleBuild({output: root,bindingIrSha256},project,output,"shop","ordinary-source"));
 	}
 	assert.deepEqual(copies[0],copies[1]); assert.equal((await readdir(join(output,"blobs"))).length,4);
+	for(const n of [0,1])
+	{
+		const {result}=await replayOraclePackageSet(output,join(output,"shop/ordinary-source/release-"+n));
+		assert.equal(result.receiptSha256,copies[n].receipt);
+	}
 	const first=packages[0].artifacts[0]; await writeFile(join(scratch,"release-1",first.path),"tampered");
 	await assert.rejects(retainOracleBuild({output: join(scratch,"release-1"),bindingIrSha256},project,output,"telemetry","ordinary-source"));
 	assert.equal(sha256(await readFile(join(output,"blobs",first.sha256))),first.sha256);
+	await writeFile(join(output,"blobs",first.sha256),"substituted after collection");
+	await assert.rejects(replayOraclePackageSet(output,join(output,"shop/ordinary-source/release-0")),/Archive differs/u);
+	assert.ok(!(await readdir(output)).some(p=>p.startsWith(".restore-")));
 });
 
 test("only successful builds imported by the exact oracle helper are observed, without changing return values",async t=>{

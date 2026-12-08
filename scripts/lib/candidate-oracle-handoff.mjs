@@ -1,13 +1,13 @@
 /** @file Observe successful canonical builds before the original oracle harness removes its second copy. */
 import assert from "node:assert/strict";
 import { constants,createReadStream } from "node:fs";
-import { copyFile,mkdir,readFile,stat,writeFile } from "node:fs/promises";
+import { copyFile,link,mkdir,mkdtemp,readFile,rm,stat,writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { registerHooks } from "node:module";
-import { basename,join,resolve } from "node:path";
+import { basename,dirname,join,resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
+import { readVerifiedPackageSetReceipt,validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 
 export const oracleProfiles = ["c","cpp","python","ruby"];
 export const oracleTargets = ["c","cpp","pypi","rubygems"];
@@ -23,6 +23,35 @@ export async function archiveDigest(file)
 {
 	const hash = createHash("sha256"); for await(const block of createReadStream(file)) hash.update(block);
 	return hash.digest("hex");
+}
+
+/**
+ * Reconstruct a handoff using the signed-off original receipt's filenames.
+ * Validate every relative path before linking. Hash the real bytes with the public
+ * consumer verifier, not the collector’s comparison record.
+ *
+ * @param extracted - Authenticated archive root on one filesystem.
+ * @param pass - Retained original receipt directory.
+ */
+export async function replayOraclePackageSet(extracted,pass)
+{
+	const receiptPath=join(pass,"package-set-receipt.json"), doc=JSON.parse(await readFile(receiptPath));
+	validatePackageSetReceipt(doc); assert.deepEqual(doc.packages.map(p=>p.target).sort(),oracleTargets);
+	assert.equal(doc.profiles.length,1);
+	const artifactRoot=await mkdtemp(join(extracted,".restore-"));
+	try
+	{
+		for(const p of doc.packages)
+		{
+			assert.equal(p.role,"component"); assert.equal(p.artifacts.length,1);
+			assert.equal(p.profile,doc.profiles[0].id); assert.equal(p.runtimeIdentity,doc.profiles[0].runtimeIdentity);
+			const [a]=p.artifacts, target=join(artifactRoot,a.path);
+			await mkdir(dirname(target),{recursive: true}); await link(join(extracted,"blobs",a.sha256),target);
+		}
+		return await readVerifiedPackageSetReceipt({receiptPath,artifactRoot});
+	}
+	finally
+	{ await rm(artifactRoot,{recursive: true,force: true}); }
 }
 
 /**
