@@ -30,6 +30,7 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.nativeRecordFields,{primitive: 60,collection: 4});
 	assert.deepEqual(s.jvmRecordFields,{primitive: 68,collection: 4});
 	assert.deepEqual(s.downstreamRecordFields,{primitive: 128,collection: 8});
+	assert.deepEqual(s.componentRecordFields,{primitive: 30,collection: 2});
 });
 
 test("map links type, author route and position to the original consumer commands and archives", () => {

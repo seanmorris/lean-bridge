@@ -1,0 +1,142 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "e7f55185c6dbb86a41d5fb7e163f8d28ba3d970c705d35c4bf35a01c302e9651",
+  "host": "php-native",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106296956,
+    "conclusion": "success",
+    "digest": "sha256:7bf3e9033f7ba767bb64114b48d1b2616556dfca5eff34f5a2ae5f69eb27b3e7",
+    "job": 147527114895,
+    "run": 48080552279,
+    "upload": 16178995831
+  },
+  "log": "1b2712e9ff1d46ff78d2848d976497a8023263b6c760d4e103c77ed59e3be2a6",
+  "originals": {
+    "first": {
+      "report": "3deeca4a06fe2a34b540558e2433d970e5293d60f241a30d3a0175602a867c2e",
+      "tap": "d4b0a1ef320a63e5cc6db2142d397d53a7264af01bffd0e3cccc7a97584b599e"
+    },
+    "second": {
+      "report": "a1accd2f0ebf2bb1d866d52b1ef80d7ddcda8c1818bdd09da8bc7328205370d9",
+      "tap": "5b443e276b81a4c3efe328c474c6e452f66364462f1c393adfbaeef4c949ea67"
+    }
+  },
+  "routes": [
+    {
+      "archive": {
+        "bytes": 51490442,
+        "path": "archives/lean-bridge-collections-api-1.0.0-linux-x86_64.zip",
+        "sha256": "1dc1c6cfd073b2ae445db3b650b7f4ac20e3a0ab3b9931b955a20a215ef62afc"
+      },
+      "bindingIr": "aed600de5e53c6b21128f4cc48cc3907459c7887deee9eccff3a58f057f51b39",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 191516,
+          "weak": 191516
+        },
+        "faults": "262fc7d10329821045875e9875d21b1e9b92510f7d711cb897c65975c00a86bd",
+        "fields": [
+          "unit",
+          "bool",
+          "uint8",
+          "uint16",
+          "uint32",
+          "uint64",
+          "int8",
+          "int16",
+          "int32",
+          "int64",
+          "nat",
+          "int",
+          "float32",
+          "float64",
+          "string",
+          "bytes",
+          "char",
+          "usize",
+          "isize",
+          "array",
+          "record"
+        ],
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "eb39e142d0c1c0aa71a16367b92e50cf38d61bc028d34f2bad6ba39ea90de9a7",
+        "php": "8.3.6",
+        "request": "4da64ec1e49992e6449d7da14175570525d69a5d89f764330670a837115e212b",
+        "sources": {
+          "strict": "1cc2c8ee22e06aaf612ce358a01807fc1389421df7b6d1f5e8d28d1505c6079b",
+          "weak": "4160013575e317e91b8407a0671fa398a2008c5b447119f01ec53d5ef3a3a223"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "b298897440c34f2327d493b4ff35cab0764ab27700b398086e9d610e37ee9568",
+      "path": "ordinary-source",
+      "receipt": "1a52d3b11c0d81be3c40af80385ff54dd5120f5cce8327681366be1b0be4ec81",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "cbb7d2ad038ebf61198e6e723a248f436ba13227a95b226e3235776333002ef3"
+    },
+    {
+      "archive": {
+        "bytes": 51500518,
+        "path": "archives/lean-bridge-collections-api-1.0.0-linux-x86_64.zip",
+        "sha256": "1e4c4a5e56cccf27474ec79d8a4c14974fbdd8d04b3cfa897eb246044d0d8bcc"
+      },
+      "bindingIr": "c4adff39418bc27aa084a45d2d49188a81e43f906f311e5a657e40f7e72b27b7",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 191516,
+          "weak": 191516
+        },
+        "faults": "262fc7d10329821045875e9875d21b1e9b92510f7d711cb897c65975c00a86bd",
+        "fields": [
+          "unit",
+          "bool",
+          "uint8",
+          "uint16",
+          "uint32",
+          "uint64",
+          "int8",
+          "int16",
+          "int32",
+          "int64",
+          "nat",
+          "int",
+          "float32",
+          "float64",
+          "string",
+          "bytes",
+          "char",
+          "usize",
+          "isize",
+          "array",
+          "record"
+        ],
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "7957c7c9895e692697db79f2959b5669773595587e5c24f7a9727da3ffa9cccb",
+        "php": "8.3.6",
+        "request": "b676f6cddd3ddd88c32270d00f2cd7e751b39cd2614f94f389cb02b574558985",
+        "sources": {
+          "strict": "7ed87321060561723ea4190808dc64e17517b02575f2fbd4486264a2a783e17d",
+          "weak": "9b84dd9d04f27eadcb2b0429376d4155dc7f3e0f99ca644218dce1b32862109e"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "701f60237806a57bf22357373c161fd2ea1635e026d0e88aeda44e8f2a52f493",
+      "path": "reviewed-ir",
+      "receipt": "d2ffe83505b53afb6e7b2022b8a71aca066d64813539e13010f6693a3b3a3ad4",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "ac0338970d8443f3bf8ca6da4a1324c97fc8db754ad98de4c485e640e309b52d"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-component-record-fields",
+  "sourceInputs": {
+    "docs/php.md": "728d8cd7901ff44359e84480e1ca6e5323f86ea0db9b8a8a815e9675350d1d0d",
+    "tests/fixtures/collection-consumers/php.php": "fe830b57a05c2ed99d8d629abb0a2841949dc220032944d073d65cb2839b6b48",
+    "tests/helpers/php-collection-fixture.mjs": "e9b1b94d7e7230f25fcfe047dd97c1c4fd7ad1b8f6b94027ee8a0fbd248d18c4"
+  },
+  "test": "a8fe84c51b1a31221ddf83ea21d99bf0f5c6754aa6221264305e91125d03bb44",
+  "verifier": "9183fedd8fae591272974d8ae2c47db94403724c"
+}
