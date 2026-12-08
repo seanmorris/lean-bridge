@@ -25,7 +25,9 @@ Run the [gap report](../../../scripts/candidate-release-gaps.mjs) from the verif
 node scripts/candidate-release-gaps.mjs --summary
 ```
 
-For each family, `withCandidateSlice` counts verified cases and `withoutCandidateReceipt` counts the remainder. A missing receipt means an installed package still needs to be verified; it does not mean the behavior is unimplemented. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+For each family, `withCandidateSlice` counts cases verified through an installed package and `withoutCandidateReceipt` counts the remainder. The proof family has one exception to the host testing queue: its `expectedCompilerRefusals` are 34 proof-valued results (17 profiles × two authoring routes). Lean refuses to export these, so there is no installed function to call. The report keeps the rows in the raw remainder and links each to the **same** [verified compiler control](proof-refusal-control.json); it does not count 34 host executions. Subtract these 34 from the raw remainder when planning installed package tests.
+
+The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |

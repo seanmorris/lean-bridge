@@ -14,6 +14,7 @@ import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-arc
 import { checkRustVendor } from "../../scripts/lib/candidate-rust-corpus.mjs";
 import { addRustCells,rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
 import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs";
+import {candidateProofRefusals,proofAuditPath} from "../../scripts/lib/candidate-proof-refusals.mjs";
 import { requireProofPerlVariants } from "../../scripts/lib/candidate-perl-proof.mjs";
 import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.mjs";
 import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python.mjs";
@@ -601,10 +602,26 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.primitive.withCandidateSlice,3230);
 	assert.equal(families.collection.withCandidateSlice,1284);
 	assert.equal(families.proof.withCandidateSlice,106);
+	assert.equal(families.proof.expectedCompilerRefusals,34);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),4966);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),1766);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,76],[0,102,16],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
+});
+
+test("expected proof refusals reference one compiler check, not 34 installed calls",()=>{
+	const candidate=JSON.parse(receiptBytes("ledger")).candidate,control=receiptBytes("proof-refusal-control");
+	const tap=readFileSync(new URL("proof-refusal-control.tap",current)),audit=execFileSync("git",["show",candidate+":"+proofAuditPath]);
+	const map=candidateProofRefusals(candidate,audit,control,tap);
+	assert.equal(map.size,34);assert.ok([...map.keys()].every(k=>k.endsWith("/result")));
+	assert.equal(new Set([...map.values()].map(r=>r.job)).size,1);
+	for(const bad of [[candidate,audit,control,Buffer.concat([tap,tap])],[candidate,tap,control,tap],["other",audit,control,tap]])
+		assert.throws(()=>candidateProofRefusals(...bad));
+	const rows=execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--gaps","perl"]).toString().trim().split("\n").map(line=>JSON.parse(line));
+	assert.deepEqual(rows.filter(r=>r.compilerRefusal).map(r=>[r.path,r.position,r.candidateSlices,r.compilerRefusal.job]).sort(),[
+		["ordinary-source","result",[],147286094177]
+		, ["reviewed-ir","result",[],147286094177]
+	]);
 });
 
 test("native ledger rejects single-host, incomplete, or substituted C/C++ package evidence", () => {

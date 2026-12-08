@@ -31,6 +31,7 @@ import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.
 import { addCallableIdentityCells } from "./lib/candidate-callable-identity.mjs";
 import { addPythonIdentityCells } from "./lib/candidate-python-identity.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
+import {candidateProofRefusals,proofAuditPath} from "./lib/candidate-proof-refusals.mjs";
 import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
 import { addPerlCallableCells,addPerlRecordCells,addPerlStructuredCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addPerlIdentityCells } from "./lib/candidate-perl-identity.mjs";
@@ -102,11 +103,18 @@ if(key==="226b7fe8")
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
+const refusals=key==="226b7fe8" ? candidateProofRefusals(ledger.candidate,git("show",ledger.candidate+":"+proofAuditPath),read("proof-refusal-control"),readFileSync(new URL("proof-refusal-control.tap",dir))) : new Map();
 const prior = key==="226b7fe8" ? priorQualifications(doc,path=>git("rev-parse",ledger.candidate+":"+path).toString().trim()) : new Map();
 assert.ok(!filter || doc.profiles.some(p=>p.id===filter),"Unknown profile: "+filter);
 const families = {};
 for(const row of candidateGapRows(doc,slices,exact))
 {
+	const refusal=refusals.get(row.id);
+	if(refusal)
+	{
+		assert.deepEqual([row.family,row.position,row.requirement,row.candidateSlices.length],["proof","result","required-erasure",0]);
+		row.compilerRefusal=refusal;refusals.delete(row.id);
+	}
 	if(filter && row.profile!==filter) continue;
 	const f = families[row.family] ??= {required: 0,excluded: 0,historicalInstalledPassed: 0,additionalPreviouslyQualified: 0,withoutHistoricalWitness: 0,withCandidateSlice: 0,withoutCandidateReceipt: 0};
 	if(row.requirement==="reviewed-exclusion") f.excluded++;
@@ -118,7 +126,9 @@ for(const row of candidateGapRows(doc,slices,exact))
 		else f.withoutHistoricalWitness++;
 		if(prior.has(row.family)) row.priorQualification = prior.get(row.family);
 		if(row.candidateSlices.length) f.withCandidateSlice++; else f.withoutCandidateReceipt++;
+		if(refusal) f.expectedCompilerRefusals=(f.expectedCompilerRefusals??0)+1;
 	}
 	if(mode==="--rows" || (mode==="--gaps" && !row.candidateSlices.length && row.requirement!=="reviewed-exclusion")) console.log(JSON.stringify(row));
 }
+assert.equal(refusals.size,0,"Compiler refusal names a position outside the pinned inventory");
 if(mode==="--summary") console.log(JSON.stringify({candidate: ledger.candidate,inventoryBlob: ledger.inventoryBlob,priorQualifications: Object.fromEntries(prior),families},null,2));

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { directProofErasureHostedLanes } from "../../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
-import { candidateProofId } from "./candidate-proof-jobs.mjs";
+import { readProofControl } from "./candidate-proof-refusals.mjs";
 import { checkProofLanguage } from "./candidate-proof-languages.mjs";
 import { checkDotnetProof } from "./candidate-proof-dotnet.mjs";
 import { checkProofPythonRoute } from "./candidate-proof-python.mjs";
@@ -18,10 +18,7 @@ import { checkProofArchiveCells } from "./candidate-proof-archive-cells.mjs";
  */
 export function addDirectProofCells(exact,ledger,read)
 {
-	const bytes=read("proof-refusal-control"); assert.equal(sha256(bytes),"b6317f6e59b1e1ac7ace96b74c526c95c631337805b83e858887992cd6a04868");
-	const control=JSON.parse(bytes);
-	assert.equal(control.candidate,ledger.candidate); assert.equal(control.scope,"compiler-control-no-host-cells");
-	assert.equal(control.hosted.run,candidateProofId);
+	const control=readProofControl(ledger.candidate,read("proof-refusal-control"));
 	for(const pin of ledger.directProof)
 	{
 		const archiveReplay=["managed-jvm","wit","php"].includes(pin.key);
