@@ -14,6 +14,7 @@ import {fiveProducers} from "./candidate-five-origin.mjs";
 import {checkSpecializedBrowserResult,specializationFixture,specializationSelection,specializedContract} from "./candidate-specialization.mjs";
 import {npmContractArchive} from "./candidate-npm-contracts.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {checkFinBrowserResult,finContract,finFixture,finPackage,finSelection} from "./candidate-npm-fin-callbacks.mjs";
 
 const original=async(root,p)=>{const b=await readFile(join(root,p)),data=JSON.parse(b);assert.equal(b.toString(),canonicalJson(data));return data;};
 /**
@@ -37,19 +38,21 @@ export function checkDependentSourcePlan(source,inputs,receiptTree)
  * @param cwd - Source checkout at the exact release candidate.
  * @param comparison - Hosted comparison parsed from canonical bytes.
  * @param specialized - Select the finite generic fixture, never a dependent Fin parameter.
+ * @param fin - Select the bounded callback fixture only for its authenticated producer.
  */
-export async function replayDependentPackages(root,cwd,comparison,specialized=false)
+export async function replayDependentPackages(root,cwd,comparison,specialized=false,fin=false)
 {
+	assert.ok(!(fin && specialized));
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 	const {dependentSignatureFixture,dependentSignatureSelection}=await load("tests/helpers/dependent-signature-fixture.mjs");
-	const fixture=specialized?specializationFixture:dependentSignatureFixture,select=specialized?specializationSelection:dependentSignatureSelection;
-	const verifier=specialized?fiveProducers["npm-specializations"].verifier:dependentVerifier,suite=specialized?"specializations":"direct-dependent";
+	const fixture=fin?finFixture:specialized?specializationFixture:dependentSignatureFixture,select=fin?finSelection:specialized?specializationSelection:dependentSignatureSelection;
+	const suite=fin?"fin-callbacks":specialized?"specializations":"direct-dependent",verifier=fin||specialized?fiveProducers["npm-"+suite].verifier:dependentVerifier;
 	assert.deepEqual([comparison.candidate,comparison.verifier],[corpusCandidate,verifier]);
 	assert.deepEqual(Object.keys(comparison.routes).sort(),[...dependentPaths].sort());
 	const paths=git("ls-tree","-r","--name-only",corpusCandidate,"--",fixture).toString().trim().split("\n");
 	const sources=Object.fromEntries(paths.map(p=>[p.slice(fixture.length+1),sha256(git("show",corpusCandidate+":"+p))]));assert.deepEqual(sources,comparison.sources);
-	const clientDir="tests/fixtures/candidate-npm-consumers/",callerFile=specialized?"tests/fixtures/specialization-consumers/javascript.mjs":clientDir+"direct-dependent.mjs";
-	const verifierFile=p=>execFileSync("git",["show",verifier+":"+p]),caller=sha256(verifierFile(callerFile)),typedCaller=sha256(verifierFile(clientDir+(specialized?"specialized":"dependentsignatures")+".ts"));
+	const clientDir="tests/fixtures/candidate-npm-consumers/",callerFile=specialized?"tests/fixtures/specialization-consumers/javascript.mjs":clientDir+suite+".mjs";
+	const verifierFile=p=>execFileSync("git",["show",verifier+":"+p]),caller=sha256(verifierFile(callerFile)),typedCaller=sha256(verifierFile(clientDir+(fin?finPackage:specialized?"specialized":"dependentsignatures")+".ts"));
 	const nodeSource=specialized?sha256(verifierFile(clientDir+"specialized-node.mjs")):undefined;
 	if(specialized) assert.equal(caller,sha256(git("show",corpusCandidate+":"+callerFile)));
 	const rows=[];
@@ -67,12 +70,12 @@ export async function replayDependentPackages(root,cwd,comparison,specialized=fa
 			const facts=await npmContractArchive(handoff,suite,null,route);builds.push(facts);
 			const rc=await original(handoff,"component-package-receipt.json"),app=readClosedPackageTarGz(await readFile(join(handoff,rc.package.archive)),{root: "package",maxInput: 16<<20,maxBytes: 64<<20});
 			const ir=JSON.parse(app.get("metadata/binding-ir.json")),dts=app.get("index.d.ts").toString();
-			contracts.push(specialized?specializedContract(ir,dts):directDependentContract(ir,app.get("index.mjs").toString(),dts));
+			contracts.push(fin?finContract(ir,dts):specialized?specializedContract(ir,dts):directDependentContract(ir,app.get("index.mjs").toString(),dts));
 			const mb=app.get("metadata/component-release-bundle.json");assert.equal(sha256(mb),rc.componentBundleSha256);
 			const manifest=JSON.parse(mb),items=new Map(manifest.files.map(x=>[x.path,x]));assert.equal(sha256(canonicalJson(manifest.files)),rc.componentIdentitySha256);
 			for(const file of ["binding/binding-ir.json","locks/compiler-adapters.json","locks/component-build-plan.json","metadata/provenance.json"])
 				assert.equal(sha256(await readFile(join(record,file))),items.get(file).sha256,file);
-			for(const file of [specialized?"Specialized.lean":"DependentSignatures.lean","lean-bridge.exports.json",...config.reviewed ? ["api.binding-ir.json"] : []])
+			for(const file of [fin?"ReviewedCallbacks.lean":specialized?"Specialized.lean":"DependentSignatures.lean","lean-bridge.exports.json",...config.reviewed ? ["api.binding-ir.json"] : []])
 				assert.equal(items.get("source/"+file)?.sha256,inputs[file],file);
 			const plan=await original(record,"locks/component-build-plan.json");checkDependentSourcePlan(plan.source,inputs,rc.source.treeSha256);
 		}
@@ -83,7 +86,7 @@ export async function replayDependentPackages(root,cwd,comparison,specialized=fa
 		const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-replay-"));const facts=builds[0];
 		try
 		{
-			const local=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts,nodeOnly: true,specialized});assert.equal(local.source,caller);
+			const local=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts,nodeOnly: true,specialized,fin});assert.equal(local.source,caller);
 			if(specialized) assert.equal(local.nodeSource,nodeSource);
 			for(const [profile,x] of Object.entries(local.profiles))
 			{
@@ -97,7 +100,7 @@ export async function replayDependentPackages(root,cwd,comparison,specialized=fa
 		const browsers={};
 		for(const profile of dependentBrowsers)
 		{
-			const host=c.profiles[profile];checkDependentBrowserRun(profile,host,facts,specialized?(o,p)=>checkSpecializedBrowserResult(o,p,config.reviewed?"reviewed":"ordinary"):undefined);
+			const host=c.profiles[profile];checkDependentBrowserRun(profile,host,facts,fin?checkFinBrowserResult:specialized?(o,p)=>checkSpecializedBrowserResult(o,p,config.reviewed?"reviewed":"ordinary"):undefined);
 			browsers[profile]={digest: sha256(canonicalJson(host)),phases: host.phases.length,engines: Object.fromEntries(host.browser.executions.map(e=>[e.engine,e.observation.hostVersion]))};
 		}
 		rows.push({route,...facts,contract: contracts[0],source: caller,...specialized?{nodeSource}:{},typed,node: c.profiles["node-javascript"],browsers});
