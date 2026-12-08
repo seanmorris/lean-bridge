@@ -103,3 +103,9 @@ node scripts/replay-candidate-jvm-positions.mjs \
   build/jvm-partial/acceptance.json build/jvm-partial/artifact.zip \
   /path/to/checkout-at-226b7fe8 build/jvm-partial/positions.json
 ```
+
+### One Lean oracle, four downstream packages
+
+The `oracle-native` lane runs the candidate’s shop and telemetry projects through both author routes. For each project and route it builds twice, then runs the C, C++, Python and Ruby clients against the installed packages. Each client compares its results with the Lean oracle for that project. A second Python interpreter installs the same wheel in a fresh environment.
+
+Each build has its own verified receipt. Identical archives share a single `blobs/<sha256>` entry in the upload. The lane retains individual observations; running it does not by itself add coverage to this ledger.
