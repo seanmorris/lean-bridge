@@ -4,6 +4,10 @@ All 4,760 required cells in these two families have historical installed passes:
 
 The map reads the inventory blob from the candidate commit. For each cell it intersects the packaging and installed-execution references, then resolves those IDs to the original command, revision, scope and artifact paths with SHA-256 digests. A multi-target evidence record lists its complete historical artifact set; consumers must still select the package and caller for their own host and author route.
 
+### Observing Unit in Java and Kotlin callbacks
+
+The original Maven callers invoked Unit callbacks but ignored the argument. The [new callers](../../../tests/fixtures/candidate-unit-consumers) compare the argument with the public `Unit.INSTANCE` singleton, including on a repeated invocation and after an exception. The [replay](../../../scripts/replay-candidate-jvm-unit.mjs) compiles them against the exact JARs from [the original upload](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237), then runs both languages before and after moving each installation. The consumer runs without a network or compiler on glibc 2.43, above the package's 2.38 minimum. The [receipt](jvm-unit-callback.json) proves four Unit callback-parameter cases: Java and Kotlin, each on both authoring routes.
+
 ### Native oracle
 
 The [original run](https://github.com/seanmorris/lean-bridge/actions/runs/48007325332) compared the installed Shop and Telemetry libraries in C11, C++20, Python and Ruby against Lean. Both independent builds reproduced the archives on each authoring route. Each profile exercised 16 primitive and two collection types as arguments and results; records also exercised Bool, Int, Nat, String and Array fields. That gives 41 positions per profile and route, or 328 in all. No callbacks, compile-only rejections or historical inventory passes are counted. C and C++ represent Unit results by successful calls without a payload, not by returning a host object.
