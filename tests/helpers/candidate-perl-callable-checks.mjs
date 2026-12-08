@@ -8,6 +8,11 @@ import { fileURLToPath,pathToFileURL } from "node:url";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { checkPerlCallableTap,checkPerlPrimitiveResult,perlPrimitivePositions } from "../../scripts/lib/candidate-perl-callables.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
+import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
+import { addPerlCallableCells } from "../../scripts/lib/candidate-perl-callable-cells.mjs";
+import { installedSuiteLanes } from "../../scripts/lib/candidate-installed-origin.mjs";
+import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { perlProofConfigs,perlProofModes } from "../../scripts/lib/candidate-perl-proof.mjs";
 
 const root=fileURLToPath(new URL("../../",import.meta.url)),read=p=>readFile(join(root,p),"utf8");
 test("Perl scope requires the actual public comparison, failure and recovery for each primitive",async()=>{
@@ -39,6 +44,31 @@ test("both original Perl tests must finish, including the negative compiler cont
 	const src=await read("tests/perl-callables.test.mjs"),titles=[...src.matchAll(/^test\("([^"]+)"/gmu)].map(m=>m[1]);assert.equal(titles.length,2);
 	const tap="TAP version 13\n"+titles.map((t,i)=>"# Subtest: "+t+"\nok "+(i+1)+" - "+t+"\n").join("")+"1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1.5\n";
 	checkPerlCallableTap(tap);for(const t of [tap.replace("ok 2","not ok 2"),tap.replace("1..2","1..1"),tap.replace(titles[1],titles[0]),tap+"# SKIP\n"]) assert.throws(()=>checkPerlCallableTap(t));
+});
+
+test("CPAN primitive credit is atomic and never multiplies routes, ABIs, modes or repeated builds",async()=>{
+	const old=JSON.parse(await read("docs/evidence/perl-callables-20260918.json")).executions,source=await read("tests/fixtures/callable-consumers/perl.pl");
+	const l=installedSuiteLanes.perl,h=sha256("control"),routes=["ordinary-source","reviewed-ir"],positions=perlPrimitivePositions(callableReviewedIr(),source);
+	const rows=routes.map(path=>{
+		const r=old.find(x=>x.path===path),installs=perlProofConfigs.flatMap(configuration=>perlProofModes.map(mode=>{
+			const e=old.find(v=>v.path===path && v.configuration===configuration),op=mode==="prebuilt-only" ? "prebuilt-xs" : "generated-xs-only";
+			return {configuration,mode,abi: e.result.abiKey,interpreter: sha256(configuration),stdout: sha256(canonicalJson(e.result)),operations: [op,op]};
+		}));return {path,packages: r.packages,receipt: r.receiptSha256,model: r.modelSha256,binding: r.bindingIrSha256,sourceTree: r.sourceTreeSha256,positions,installs};
+	});
+	const evidence=Object.fromEntries(["first","second"].map(p=>[p,Object.fromEntries(routes.map(r=>[r,Array.from({length: 8},(_,i)=>sha256(r+p+i))]))]));
+	const pass={report: h,tap: h},hosted={run: l.run,job: l.job,attempt: 1,upload: 7,digest: "sha256:"+h,bytes: 100};
+	const test=sha256(await read("tests/perl-callables.test.mjs")),caller=sha256(source);
+	const r={schemaVersion: 1,scope: "installed-four-abi-perl-primitive-callables",candidate: corpusCandidate,verifier: l.verifier,log: h,comparison: h,test,caller,rows,hosted,evidence,originals: {first: pass,second: pass}};
+	const joinRows=(map,v)=>{
+		const raw=canonicalJson(v),pin={sha256: sha256(raw),voComment: 1,upload: 7,digest: hosted.digest};
+		return addPerlCallableCells(map,{candidate: corpusCandidate,perlCallables: pin},()=>raw);
+	};
+	const map=new Map();assert.equal(addPerlCallableCells(map,{candidate: corpusCandidate},()=>assert.fail()),0);assert.equal(joinRows(map,r),152);
+	assert.ok(map.has("perl/unit/ordinary-source/callback-parameter"));assert.ok(!map.has("perl/callback/reviewed-ir/parameter"));
+	for(const edit of [v=>v.rows[1].installs.pop(),v=>v.evidence.second["reviewed-ir"].pop(),v=>{v.rows[0].installs[1].operations=["prebuilt-xs","prebuilt-xs"];},v=>{v.rows[1].positions[0].positions.pop();},v=>{v.hosted.job=1;}])
+	{
+		const m=new Map(),copy=structuredClone(r);edit(copy);assert.throws(()=>joinRows(m,copy));assert.equal(m.size,0);
+	}
 });
 
 test("stage the exact original Perl test and preserve its caller while selecting all four producer ABIs",async t=>{

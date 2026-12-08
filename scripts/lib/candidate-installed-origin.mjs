@@ -5,7 +5,8 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 export const phpOrigin={verifier: "85b12e9d9a68070ddf6fa33b10035d242ac7fd01",run: 48046144023,job: 147407711247};
 export const witOrigin={verifier: "31bb6605c2f8e20db4951368bc2340dd3603b5cf",run: 48047995329,job: 147414039821};
 export const installedSuiteLanes={
-	phpWasm: {host: "php-wasm",scope: "installed-php-wasm-corpus",verifier: "370f3a8608cc9f0ba04bb8b690061bc0b5815204",run: 48052404255,job: 147429202981,workflow: "candidate-php-wasm-corpus.yml",title: "Installed wasm32 PHP in Node and Chromium",setup: ["Check out the immutable candidate","Check out the exact Lean runtime sources","Install the pinned PHP-Wasm SDK and both downstream hosts","Build the pinned shared wasm32 runtime"],execution: "Run the original PHP-Wasm callers twice",maxMiB: 180}
+	perl: {host: "perl",only: "perl-callables",tag: "perl-callables",verifier: "8523e42d9649c9a756928b61635733992648cf54",run: 48055812970,job: 147440900603,workflow: "candidate-native-delivery.yml",title: "Installed CPAN primitive callbacks across four ABIs and two install modes",setup: ["Check out the immutable PR candidate separately","Install the pinned producer toolchain","Verify or build the four Perl toolchains"],execution: "Build twice and replay with downstream tools only",uploadStep: "Retain original archives and installed caller evidence",maxMiB: 280}
+	, phpWasm: {host: "php-wasm",scope: "installed-php-wasm-corpus",verifier: "370f3a8608cc9f0ba04bb8b690061bc0b5815204",run: 48052404255,job: 147429202981,workflow: "candidate-php-wasm-corpus.yml",title: "Installed wasm32 PHP in Node and Chromium",setup: ["Check out the immutable candidate","Check out the exact Lean runtime sources","Install the pinned PHP-Wasm SDK and both downstream hosts","Build the pinned shared wasm32 runtime"],execution: "Run the original PHP-Wasm callers twice",maxMiB: 180}
 	, php: {host: "php",...phpOrigin,workflow: "candidate-php-corpus.yml",title: "Installed native PHP callbacks and compound values",setup: ["Check out the immutable candidate","Install pinned Lean and downstream PHP tools"],execution: "Build and execute the three original PHP suites twice",maxMiB: 180}
 	, wit: {host: "wit",...witOrigin,workflow: "candidate-component-oracle.yml",title: "Installed Wasmtime callbacks and compound values",setup: ["Check out the immutable PR candidate separately","Install Lean, Composer and the pinned Wasmtime tools"],execution: "Run the original native WIT consumers twice",maxMiB: 200}
 };
@@ -17,6 +18,7 @@ const witStructuredRetry={
 	, job: 147421685567
 	, tag: "wit-structured"
 	, only: "wit-structured-callables"
+	, skippedUploads: ["wit-callables","wit-compounds"]
 };
 
 /**
@@ -51,8 +53,8 @@ export function checkInstalledSuiteOrigin(lane,suite,run,job,a)
 	assert.ok(job.labels.includes("ubuntu-24.04")); assert.deepEqual([run.status,job.status],["completed","completed"]);
 	assert.ok(["success","failure"].includes(run.conclusion)); assert.equal(job.conclusion,run.conclusion);
 	const step=name=>job.steps.filter(s=>s.name===name).map(s=>s.conclusion);
-	for(const name of [...lane.setup,"Retain "+suite+" originals"]) assert.deepEqual(step(name),["success"]);
-	if(lane.only) for(const other of ["wit-callables","wit-compounds"]) assert.deepEqual(step("Retain "+other+" originals"),["skipped"]);
+	for(const name of [...lane.setup,lane.uploadStep??"Retain "+suite+" originals"]) assert.deepEqual(step(name),["success"]);
+	for(const other of lane.skippedUploads??[]) assert.deepEqual(step("Retain "+other+" originals"),["skipped"]);
 	assert.deepEqual(step(lane.execution),[run.conclusion]);
 	assert.equal(a.name,"candidate-"+suite+"-"+corpusCandidate+"-"+verifier);
 	assert.deepEqual([a.workflow_run.id,a.workflow_run.head_sha,a.expired],[run.id,verifier,false]); assert.match(a.digest,/^sha256:[0-9a-f]{64}$/u);

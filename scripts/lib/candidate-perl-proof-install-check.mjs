@@ -13,8 +13,9 @@ import { perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-pe
  * @param records - Original route's records.
  * @param pkg - One verified package-set entry.
  * @param build - Equal first and second build facts.
+ * @param componentModule - Expected installed component namespace.
  */
-export async function perlProofArchive(records,pkg,build)
+export async function perlProofArchive(records,pkg,build,componentModule="LeanBridge::DirectProofErasure")
 {
 	assert.equal(pkg.artifacts.length,1); const [a]=pkg.artifacts, root=pkg.name+"-"+pkg.version;
 	assert.equal(a.path,"archives/"+root+".tar.gz"); assert.equal(a.sha256,build.archives[a.path]);
@@ -23,7 +24,8 @@ export async function perlProofArchive(records,pkg,build)
 	files.delete("lean-bridge-package.json"); assert.deepEqual([...files.keys()].sort(),Object.keys(manifest.files).sort());
 	for(const [p,data] of files) assert.equal(sha256(data),manifest.files[p],p);
 	assert.deepEqual([manifest.backend,manifest.ecosystem,manifest.distribution,manifest.version,manifest.nativeRuntimeIdentity],["perl","cpan",pkg.name,pkg.version,pkg.runtimeIdentity]);
-	assert.equal(manifest.module,pkg.role==="component" ? "LeanBridge::DirectProofErasure" : "LeanBridge::Runtime");
+	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables"].includes(componentModule));
+	assert.equal(manifest.module,pkg.role==="component" ? componentModule : "LeanBridge::Runtime");
 	requireProofPerlVariants(manifest);
 	if(pkg.role==="component")
 		assert.deepEqual([manifest.files["model.json"],manifest.files["binding-ir.json"]],[build.modelSha256,build.bindingIrFileSha256]);
@@ -73,19 +75,31 @@ export function checkProofPerlTrace(input)
  */
 export async function qualifyProofPerlInstall(input)
 {
+	const {row}=await qualifyPerlTracePair(input);assert.equal(row.probe,perlProofBoundarySha256);
+	assert.deepEqual([row.first,row.relocated,row.extra],["direct-proof-perl:1005\n",true,"bounds:3,arity:1,recovery:42\n"]);
+	return row;
+}
+
+/**
+ * Recompute the installed file digests and receipt/trace chains for both distributions on one Perl.
+ *
+ * @param input - Expected caller, original archives, mode, interpreter and record directory.
+ */
+export async function qualifyPerlTracePair(input)
+{
 	const {dir,configuration,mode,caller,packages}=input;
 	const json=async name=>{const bytes=await readFile(join(dir,name+".json")),v=JSON.parse(bytes);
 		assert.equal(bytes.toString(),canonicalJson(v)); return v;};
 	const row=await json("report"), files=await json("installed-files");
-	assert.deepEqual([row.configuration,row.mode,row.caller,row.probe,row.files],[configuration,mode,caller,perlProofBoundarySha256,sha256(canonicalJson(files))]);
-	assert.deepEqual([row.first,row.relocated,row.extra],["direct-proof-perl:1005\n",true,"bounds:3,arity:1,recovery:42\n"]);
+	assert.deepEqual([row.configuration,row.mode,row.caller,row.files],[configuration,mode,caller,sha256(canonicalJson(files))]);
 	assert.equal(row.interpreter.configuration,configuration); assertCheckedRecordPerlIdentity(configuration,row.interpreter.identity);
 	assert.match(row.interpreter.executableSha256,/^[a-f0-9]{64}$/u);
-	for(const role of ["runtime","component"])
+	const abis=[];for(const role of ["runtime","component"])
 	{
 		const {manifest,archive}=packages[role], trace=await json(role+"-trace"), installation=await json(role+"-install");
 		checkProofPerlTrace({manifest,installation,trace,files,identity: row.interpreter.identity,mode});
+		abis.push(installation.abi);
 		assert.deepEqual(row.traces[role],{archive,receipt: sha256(canonicalJson(installation)),trace: sha256(canonicalJson(trace)),operation: installation.operation});
 	}
-	return row;
+	return {row,abis};
 }

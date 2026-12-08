@@ -24,6 +24,7 @@ import { addCallableIdentityCells } from "./lib/candidate-callable-identity.mjs"
 import { addPythonIdentityCells } from "./lib/candidate-python-identity.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
 import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
+import { addPerlCallableCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
@@ -55,6 +56,7 @@ if(key==="226b7fe8")
 	addPythonIdentityCells(exact,ledger,read);
 	addDirectProofCells(exact,ledger,read);
 	addPerlProofCells(exact,ledger,read);
+	addPerlCallableCells(exact,ledger,read);
 	addNestedBrowserCells(exact,ledger,read);
 	addPayloadFieldCells(exact,ledger,read);
 	addPhpCorpusCells(exact,ledger,read);
