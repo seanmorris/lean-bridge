@@ -1,0 +1,67 @@
+/** @file Give an unchanged candidate test a tap on the package handoff without changing the producer or consumer. */
+import assert from "node:assert/strict";
+import { constants } from "node:fs";
+import { copyFile,mkdir,readFile,readdir,symlink,writeFile } from "node:fs/promises";
+import { dirname,join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+/**
+ * Called after the original copy and before the candidate test sees its return value.
+ * Retain only the package set and selected provenance from this same build.
+ *
+ * @param source - Original release root.
+ * @param handoff - The real handoff that the original consumer installs.
+ * @param folder - One clean build's fresh evidence directory.
+ * @param retain - The pinned candidate's validating package-set copier.
+ */
+export async function observeJvmHandoff(source,handoff,folder,retain)
+{
+	const modelPath = join(source,"native/component/model.json"), model = JSON.parse(await readFile(modelPath));
+	const project = join(dirname(source),"project"), inputs = await readdir(project);
+	const reviewed = model.sourceIdentity.reviewedBindingIr;
+	const contracts = inputs.filter(p=>p.endsWith(".binding-ir.json"));
+	assert.deepEqual(contracts,reviewed ? [reviewed.path] : []);
+	const route = reviewed ? "reviewed-ir" : "ordinary-source", dir = join(folder,route);
+	await mkdir(dir);
+	await retain(handoff,join(dir,"handoff"));
+	await copyFile(modelPath,join(dir,"model.json"),constants.COPYFILE_EXCL);
+	for(const path of ["lean-bridge.exports.json",...contracts])
+		await copyFile(join(project,path),join(dir,path),constants.COPYFILE_EXCL);
+}
+
+/**
+ * Copy the test file byte-for-byte into scratch. All relative imports still resolve
+ * to candidate files except the one test helper which also retains the handoff.
+ * The candidate checkout is never written by the observer.
+ *
+ * @param candidate - Immutable source checkout.
+ * @param relative - Reviewed test filename within tests/.
+ * @param scratch - Private temporary directory.
+ * @param folder - Retention root for one fixture and build.
+ */
+export async function stageObservedJvmTest(candidate,relative,scratch,folder)
+{
+	assert.match(relative,/^jvm-[a-z-]+\.test\.mjs$/u);
+	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
+	await mkdir(helpers,{recursive: true});
+	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
+	const target = join(tests,relative), original = join(candidate,"tests",relative);
+	await copyFile(original,target,constants.COPYFILE_EXCL);
+	const src = await readFile(target,"utf8");
+	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
+	assert.equal(imports.filter(p=>p==="package-set.mjs").length,1);
+	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs")))
+		await symlink(join(candidate,"tests/helpers",name),join(helpers,name));
+	const helper = JSON.stringify(pathToFileURL(join(candidate,"tests/helpers/package-set.mjs")).href);
+	await writeFile(join(helpers,"package-set.mjs"),[
+		"import { copyPackageSetHandoff as copy, retainPackageSetEvidence as retain } from "+helper+";"
+		, "import { observeJvmHandoff } from "+JSON.stringify(import.meta.url)+";"
+		, "export * from "+helper+";"
+		, "export async function copyPackageSetHandoff(source,dest) {"
+		, "  const original = await copy(source,dest);"
+		, "  await observeJvmHandoff(source,dest,"+JSON.stringify(folder)+",retain);"
+		, "  return original;"
+		, "}",""
+	].join("\n"),{flag: "wx"});
+	return target;
+}
