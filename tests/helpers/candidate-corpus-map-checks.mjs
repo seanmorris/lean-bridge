@@ -24,6 +24,8 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.supplementalNpmFields,{primitive: 0,collection: 70});
 	assert.deepEqual(s.phpCorpus,{primitive: 88,collection: 58});
 	assert.deepEqual(s.witCorpus,{primitive: 88,collection: 58});
+	assert.deepEqual(s.phpWasmCorpus,{primitive: 156,collection: 68});
+	assert.deepEqual(s.perlPrimitiveCorpus,{primitive: 152,collection: 0});
 });
 
 test("map links type, author route and position to the original consumer commands and archives", () => {

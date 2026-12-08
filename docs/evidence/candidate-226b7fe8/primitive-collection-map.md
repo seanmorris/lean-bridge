@@ -275,11 +275,11 @@ The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/ru
 
 ### PHP-Wasm handoff
 
-PHP-Wasm has three deliverables: a Composer API, an npm component, and a shared npm runtime. The [handoff check](../../../scripts/lib/candidate-php-wasm-handoff.mjs) cross-checks their names, dependencies and archive identities against the Wasm packager's receipt and selects its 32-bit model. No native PHP receipt applies here. This checks what will be installed; the candidate still needs installed Node and Chromium execution evidence before any positions count.
+PHP-Wasm has three deliverables: a Composer API, an npm component, and a shared npm runtime. The [handoff check](../../../scripts/lib/candidate-php-wasm-handoff.mjs) cross-checks their names, dependencies and archive identities against the Wasm packager's receipt and selects its 32-bit model. No native PHP receipt applies here. The installed [primitive](php-wasm-callables.json), [compound](php-wasm-compounds.json) and [structured](php-wasm-structured-callables.json) callers passed in Node and Chromium, adding 228 distinct positions.
 
 The [PHP-Wasm producer](https://github.com/seanmorris/lean-bridge/actions/runs/48052404255/job/147429202981) retains both independent builds. Its Node callers use the embedded npm and Composer arrangements; its Chromium callers load a browser bundle. Each runs in strict and weak mode, with startup and lazy loading. A blocked or partial upload does not establish another suite's behavior.
 
-After the job finishes, replay one original upload with a clean candidate checkout and a fresh output filename:
+Replay one original upload with a clean candidate checkout and a fresh output filename:
 
 ```sh
 node scripts/replay-candidate-php-wasm-corpus.mjs "$CANDIDATE_CHECKOUT" \
@@ -296,9 +296,9 @@ The [historical Perl runs](../perl-callables-20260918.json) exercised four inter
 - Prebuilt-only installation and the downstream XS-only fallback on each interpreter.
 - The same caller before and after moving the installed directory, with no Lean compiler or runtime path.
 
-The [caller check](../../../scripts/lib/candidate-perl-callables.mjs) matches all nineteen primitive results to the interpreter probe and to the ABI receipts from both distributions. The original negative test must also reject altered reviewed signatures before linking. No rows count until an original hosted artifact replays. This suite does not qualify structured callbacks, escaped callbacks or fields.
+The [caller check](../../../scripts/lib/candidate-perl-callables.mjs) matches all nineteen primitive results to the interpreter probe and to the ABI receipts from both distributions. The original negative test must also reject altered reviewed signatures before linking. This suite does not qualify structured callbacks, escaped callbacks or fields.
 
-For the [four-ABI candidate run](https://github.com/seanmorris/lean-bridge/actions/runs/48055812970/job/147440900603), replay the terminal upload with `node scripts/replay-candidate-perl-callables.mjs "$CANDIDATE_CHECKOUT" build/perl-callables.json`. Both original CPAN archives and their installed file traces are checked for each route. The replay writes nothing on failure. A completed replay can support up to 152 distinct positions, not 152 per interpreter.
+For the [four-ABI candidate run](https://github.com/seanmorris/lean-bridge/actions/runs/48055812970/job/147440900603), replay the terminal upload with `node scripts/replay-candidate-perl-callables.mjs "$CANDIDATE_CHECKOUT" build/perl-callables.json`. Both original CPAN archives and their installed file traces are checked for each route. The replay writes nothing on failure. The [replayed receipt](perl-callables.json) qualifies 152 distinct positions across the two routes, not 152 per interpreter.
 
 ### Nullable values and omitted arguments in npm
 
