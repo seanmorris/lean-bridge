@@ -246,3 +246,12 @@ node scripts/replay-candidate-payload-fields.mjs "$CANDIDATE_CHECKOUT" \
 The [native PHP workflow](../../../.github/workflows/candidate-php-corpus.yml) runs the candidate's primitive callbacks, compound values, and structured callbacks in sequence. Each suite builds both authoring routes twice and installs from its own Composer handoff. Both weak and strict callers run again after relocation without compilers. The structured and compound suites also repeat the public callers after separate fault probes.
 
 Each suite uploads its own handoffs, original reports, terminal TAP, and two-build comparison. The verifier checks the deployed PHP source, all four loaded native libraries, and the packaged binding model. A historical comparison or a successful upload alone grants no positions. The earlier PHP/WIT oracle already covers some direct positions; keep its credit where the new suites overlap. PHP-Wasm is a separate target.
+
+After the [native PHP run](https://github.com/seanmorris/lean-bridge/actions/runs/48046144023/job/147407711247) finishes, replay each suite with a new output filename:
+
+```sh
+node scripts/replay-candidate-php-corpus.mjs "$CANDIDATE_CHECKOUT" \
+  php-callables build/php-callables.json
+```
+
+Repeat for `php-compounds` and `php-structured-callables`. An optional final argument reuses an original ZIP and leaves it intact. The three callers can witness 228 distinct positions; 78 already have receipts from the two-library oracle. No position is added for running a second lexical mode or build.
