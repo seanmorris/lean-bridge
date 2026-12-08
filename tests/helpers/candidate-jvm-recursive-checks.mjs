@@ -6,11 +6,31 @@ import {jvmRecursivePositions} from "../../scripts/lib/candidate-jvm-recursive.m
 import {addJvmNestedAliasCells,addJvmRecursiveCells} from "../../scripts/lib/candidate-jvm-recursive-cells.mjs";
 import {nestedAliasCallbacks} from "../../scripts/lib/candidate-nested-alias.mjs";
 import {checkPortableRecursiveResult,portableRecursiveContract,recursiveBoundary} from "../../scripts/lib/candidate-portable-recursive.mjs";
+import {checkRecursiveTrace,qualifyPortableRecursive} from "../../scripts/lib/candidate-portable-recursive-replay.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fixture.mjs";
 
 const source=p=>readFileSync(new URL("../fixtures/structured-callable-consumers/"+p+"-recursive."+(p==="java"?"java":"kt"),import.meta.url),"utf8");
 const review=nativeRecursiveCallableReviewedIr(),positions=["parameter","result","callback-parameter","callback-result"];
+test("recursive replay does not substitute a successful library build or a different placed caller",()=>{
+	const facts={archive: "pkg",source: "original",bounds: "bounds",support: {"ruby-values.rb": "support"}};
+	const obs=[false,true].map(relocated=>({relocated,outputs: ['{"checks":379}',recursiveBoundary]})),t={...facts,interpreter: "b".repeat(64),observations: obs};
+	checkRecursiveTrace("ruby",t,facts);for(const mutate of [x=>{x.observations.shift();},x=>{x.observations[1].outputs[1]="0\n";},x=>{delete x.support;},x=>{x.archive="different";}])
+	{const bad=structuredClone(t);mutate(bad);assert.throws(()=>checkRecursiveTrace("ruby",bad,facts));}
+	const hosts=["python","ruby","rust"],routes=["ordinary","reviewed"].map(route=>({
+		route
+		, tree: route
+		, receipt: route
+		, model: route
+		, comparison: route
+		, unavailable: []
+		, rows: Object.fromEntries(hosts.map(h=>[h,{runs: [route+h]}]))
+		, archives: hosts.map(h=>[{sha256: route+h}])
+	}));
+	assert.deepEqual(qualifyPortableRecursive(routes,"success"),hosts);
+	delete routes[1].rows.rust.runs;routes[1].unavailable=["rust"];assert.deepEqual(qualifyPortableRecursive(routes,"failure"),["python","ruby"]);
+	assert.throws(()=>qualifyPortableRecursive(routes,"success"));routes[1].archives=routes[0].archives;assert.throws(()=>qualifyPortableRecursive(routes,"failure"));
+});
 test("portable recursive coverage follows both callback edges and the observed host-specific original outputs",()=>{
 	const c=portableRecursiveContract(review);assert.deepEqual(c.recursive,positions);assert.deepEqual(c.aliases,nestedAliasCallbacks(review));
 	const tree=structuredClone(review);tree.types.find(t=>t.id===c.tree).cases[1].fields[0].type.arguments[0]={kind: "primitive",name: "nat"};assert.throws(()=>portableRecursiveContract(tree));
