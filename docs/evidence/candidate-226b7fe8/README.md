@@ -4,6 +4,10 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [Workshop delivery receipt](workshop-task-delivery.md) adds 20 task and
+cancellation signatures across the five npm hosts. The downstream job reused
+the already verified component and runtime archives on both authoring routes.
+
 The [installed Fin clients](language-fin.md) qualify 18 cases in Python, Ruby
 and Rust. The first receipt covers 12 callback-argument and record-field
 cases. A second receipt supplies the application side for six callback-result

@@ -6,6 +6,8 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {verifyWorkshopRuntime} from "../../scripts/lib/candidate-workshop-handoff.mjs";
 import {addWorkshopObjectCells} from "../../scripts/lib/candidate-workshop-cells.mjs";
+import {addWorkshopDeliveryCells} from "../../scripts/lib/candidate-workshop-delivery-cells.mjs";
+import {checkWorkshopDelivery} from "../../scripts/lib/candidate-workshop-delivery-receipt.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkWorkshopObjectsBrowser,workshopObjectContract,workshopReview} from "../../scripts/lib/candidate-workshop-objects.mjs";
 
@@ -67,5 +69,27 @@ test("a worker that lost the original reply or failed to drain is not evidence",
 		const b=report(r).browser;checkWorkshopObjectsBrowser(b);
 		for(const edit of [x=>{x.worker.levels=[9,7];},x=>{x.react.visits=1;},x=>{x.page.drained=false;},x=>{delete x.worker;}])
 		{const bad=structuredClone(b);edit(bad);assert.throws(()=>checkWorkshopObjectsBrowser(bad));}
+	}
+});
+test("a downstream-only run earns 20 signatures only with both builds, relocation, real cancellation and five hosts",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir));
+	const r=JSON.parse(read("workshop-delivery")),parent=JSON.parse(read("npm-workshop-objects")),ledger=JSON.parse(read("ledger"));
+	checkWorkshopDelivery(r.report,parent,r.local);const rows=new Map();assert.equal(addWorkshopDeliveryCells(rows,ledger,read),20);
+	assert.ok([...rows.keys()].every(k=>/\/(task|cancellation)\/(ordinary-source|reviewed-ir)\/signature$/u.test(k)));
+	assert.throws(()=>addWorkshopDeliveryCells(new Map(),{...ledger,npmWorkshopObjects: null},read));
+	const collision=new Map([[Array.from(rows.keys()).at(-1),1]]);assert.throws(()=>addWorkshopDeliveryCells(collision,ledger,read));assert.equal(collision.size,1);
+	for(const change of [
+		v=>{v.report.rows[1].engines.firefox.observations.unmount.updates=1;}
+		, v=>{v.report.rows[0].engines.chromium.observations.worker.cancelledSettlements=2;}
+		, v=>{v.report.rows[0].engines.webkit.observations.react.lateInspections=1;}
+		, v=>{v.report.rows[0].engines.firefox.observations.page.turnWhilePending=false;}
+		, v=>{v.local.rows[1].runs[1].typescript.completedCancel=true;}
+		, v=>{v.report.rows[0].runs.pop();},v=>{v.report.rows[0].deployed.pop();}
+		, v=>{v.report.rows[1].component=v.report.rows[0].component;}
+		, v=>{v.local.rows[1].emitted="1".repeat(64);}
+	]){
+		const bad=structuredClone(r);change(bad);assert.throws(()=>checkWorkshopDelivery(bad.report,parent,bad.local));
+		const raw=Buffer.from(canonicalJson(bad)),pin={...ledger.workshopDelivery,sha256: sha256(raw)},map=new Map();
+		assert.throws(()=>addWorkshopDeliveryCells(map,{...ledger,workshopDelivery: pin},n=>n==="workshop-delivery"?raw:read(n)));assert.equal(map.size,0);
 	}
 });

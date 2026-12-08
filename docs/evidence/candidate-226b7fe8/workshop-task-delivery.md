@@ -25,3 +25,14 @@ node scripts/run-candidate-workshop-delivery.mjs "$CANDIDATE_CHECKOUT" build/wor
 ```
 
 A Node-only report is not evidence for any browser host.
+
+The [five-host job](https://github.com/seanmorris/lean-bridge/actions/runs/48133025900/job/147713990886)
+and [independent replay](workshop-delivery.json) both passed.
+Each of Chromium, Firefox and WebKit observed zero late React updates after
+unmount. The ledger counts 20 signatures: two operations, two authoring
+routes, and five downstream hosts. It does not multiply that count by the
+number of browsers or installations.
+
+```sh
+node scripts/replay-candidate-workshop-delivery.mjs "$CANDIDATE_CHECKOUT" build/workshop-replay.json
+```

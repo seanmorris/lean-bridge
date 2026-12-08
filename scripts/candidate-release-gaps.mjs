@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 import {addNativeSignatureCells} from "./lib/candidate-native-signature-cells.mjs";
 import {addWorkshopObjectCells} from "./lib/candidate-workshop-cells.mjs";
+import {addWorkshopDeliveryCells} from "./lib/candidate-workshop-delivery-cells.mjs";
 import {addLanguageFinCells} from "./lib/candidate-language-fin-cells.mjs";
 import {addOptionFinCells} from "./lib/candidate-option-fin-cells.mjs";
 import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
@@ -92,6 +93,7 @@ if(key==="226b7fe8")
 	addDependentSignatureCells(exact,ledger,read,true);
 	addNativeSignatureCells(exact,ledger,read);
 	addWorkshopObjectCells(exact,ledger,read);
+	addWorkshopDeliveryCells(exact,ledger,read);
 	addLanguageFinCells(exact,ledger,read);
 	addOptionFinCells(exact,ledger,read);
 	addJvmUnitCells(exact,ledger,read);
