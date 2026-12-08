@@ -42,7 +42,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
  */
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false)
 {
-	assert.match(relative,/^(?:jvm-[a-z-]+|dotnet-(?:callables|structured-callables|compounds))\.test\.mjs$/u);
+	assert.match(relative,/^(?:jvm-[a-z-]+|(?:dotnet|rust)-(?:callables|structured-callables|compounds))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -70,7 +70,29 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			, "}",""
 		].join("\n"),{flag: "wx"});
 	}
-	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper))))
+	const vendorHelper="type-corpus-rust.mjs", rust=relative.startsWith("rust-");
+	if(rust)
+	{
+		assert.ok(imports.includes(vendorHelper));
+		// Observe the actual locked vendor closure returned to the offline consumer, not a new fetch.
+		const vendor=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",vendorHelper)).href);
+		await writeFile(join(helpers,vendorHelper),[
+			"import { prepareRustCorpusDependencies as original } from "+vendor+";"
+			, "import { copyFile,readFile,writeFile } from 'node:fs/promises';"
+			, "import { constants } from 'node:fs';"
+			, "import { join } from 'node:path';"
+			, "export async function prepareRustCorpusDependencies(input) {"
+			, "  const result=await original(input);"
+			, "  const model=JSON.parse(await readFile(join(input.directory,'release/native/component/model.json')));"
+			, "  const dest=join("+JSON.stringify(folder)+",model.sourceIdentity.reviewedBindingIr?'reviewed-ir':'ordinary-source');"
+			, "  if(result.archive!=='rust-dependencies.tar.gz') throw Error('Unexpected Cargo vendor entry');"
+			, "  await copyFile(join(input.handoff,result.archive),join(dest,result.archive),constants.COPYFILE_EXCL);"
+			, "  await writeFile(join(dest,'vendor.json'),JSON.stringify(result),{flag:'wx'});"
+			, "  return result;"
+			, "}",""
+		].join("\n"),{flag: "wx"});
+	}
+	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper) && !(rust && p===vendorHelper))))
 		await symlink(join(candidate,"tests/helpers",name),join(helpers,name));
 	const helper = JSON.stringify(pathToFileURL(join(candidate,"tests/helpers/package-set.mjs")).href);
 	await writeFile(join(helpers,"package-set.mjs"),[

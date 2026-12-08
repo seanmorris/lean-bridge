@@ -1,4 +1,4 @@
-/** @file Build and exercise original candidate managed-language tests twice, retaining their exact handoffs. */
+/** @file Run the candidate's named JVM, NuGet or Cargo package tests twice and retain the handoffs. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,unlink,writeFile } from "node:fs/promises";
@@ -9,17 +9,24 @@ import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs";
+import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length && ["jvm-corpus","jvm-structured","dotnet-corpus"].includes(lane));
-const nuget=lane==="dotnet-corpus", target=nuget ? "dotnet" : "jvm";
+const suites={
+	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
+	, "jvm-structured": ["jvm",jvmFixtures,checkJvmCorpusBuild]
+	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
+	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
+};
+assert.ok(candidateDir && dest && !extra.length && Object.hasOwn(suites,lane));
+const [target,fixtures,checkBuild]=suites[lane];
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd});
 const clean = ()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate); clean();
 await mkdir(output);
 const results = {}, failures = [];
-for(const [fixture,[flag]] of Object.entries(nuget ? nugetFixtures : jvmFixtures))
+for(const [fixture,[flag]] of Object.entries(fixtures))
 {
 	if(lane==="jvm-structured" && fixture!=="structured-callables") continue;
 	for(const pass of ["first","second"])
@@ -49,14 +56,14 @@ for(const [fixture,[flag]] of Object.entries(nuget ? nugetFixtures : jvmFixtures
 				await fd.close();
 			}
 			await rename(originalReport,join(folder,"report.json"));
-			const rows = await (nuget ? checkNugetBuild : checkJvmCorpusBuild)(folder,fixture);
+			const rows = await checkBuild(folder,fixture);
 			if(pass==="first") results[fixture] = rows;
 			else
 			{
 				assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
 				// Keep both receipts and reports. Only collapse already verified, identical
-				// NuGet archives in this job's own second evidence directory.
-				if(nuget) for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
+				// NuGet and Cargo archives in this job's own second evidence directory.
+				if(target!=="jvm") for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
 			}
 		}
 		catch(error)
