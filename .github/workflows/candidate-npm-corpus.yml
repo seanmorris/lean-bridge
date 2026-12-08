@@ -9,15 +9,15 @@ permissions:
 
 jobs:
   candidate-npm-corpus:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha))) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) && 'Installed bounded values and callback replies in five npm hosts' || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) && 'Installed host callback forwarding in five npm hosts' || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) && 'Installed finite Lean specializations in five npm hosts' || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) && 'Installed Ticket and incoming functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'Installed borrowed and leased Tariff functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'Installed dependent two-argument signature in five npm hosts' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'Installed Subtype and checked-record callbacks in five npm hosts' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-ledger/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha))) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-npm-ledger/{0}', github.sha) && 'Installed synchronous Ledger IO and errors in five npm hosts' || github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) && 'Installed bounded values and callback replies in five npm hosts' || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) && 'Installed host callback forwarding in five npm hosts' || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) && 'Installed finite Lean specializations in five npm hosts' || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) && 'Installed Ticket and incoming functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'Installed borrowed and leased Tariff functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'Installed dependent two-argument signature in five npm hosts' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'Installed Subtype and checked-record callbacks in five npm hosts' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       EMCC_CORES: "2"
       LEAN_NUM_THREADS: "1"
-      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) && 'npm-fin-callbacks' || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) && 'npm-application-callbacks' || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) && 'npm-specializations' || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) && 'npm-ticket' || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'npm-tariff' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'npm-direct-dependent' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'npm-checked' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
+      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-ledger/{0}', github.sha) && 'npm-ledger' || github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) && 'npm-fin-callbacks' || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) && 'npm-application-callbacks' || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) && 'npm-specializations' || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) && 'npm-ticket' || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'npm-tariff' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'npm-direct-dependent' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'npm-checked' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
     defaults:
       run:
         working-directory: candidate
@@ -32,8 +32,8 @@ jobs:
           sparse-checkout: |
             scripts
             src
-            ${{ (env.NPM_LANE == 'npm-fin-callbacks' || env.NPM_LANE == 'npm-specializations' || env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked' || env.NPM_LANE == 'npm-direct-dependent') && 'tests/helpers' || '' }}
-            ${{ (env.NPM_LANE == 'npm-fin-callbacks' || env.NPM_LANE == 'npm-specializations' || env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked' || env.NPM_LANE == 'npm-direct-dependent') && 'tests/fixtures' || '' }}
+            ${{ (env.NPM_LANE == 'npm-ledger' || env.NPM_LANE == 'npm-fin-callbacks' || env.NPM_LANE == 'npm-specializations' || env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked' || env.NPM_LANE == 'npm-direct-dependent') && 'tests/helpers' || '' }}
+            ${{ (env.NPM_LANE == 'npm-ledger' || env.NPM_LANE == 'npm-fin-callbacks' || env.NPM_LANE == 'npm-specializations' || env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked' || env.NPM_LANE == 'npm-direct-dependent') && 'tests/fixtures' || '' }}
       - name: Check out the immutable PR candidate separately
         uses: actions/checkout@v6
         with:
@@ -74,7 +74,10 @@ jobs:
           if [[ "$NPM_LANE" == npm-checked ]]; then
             node ../verifier/scripts/preflight-candidate-checked-registration.mjs --prepare "$PWD"
           fi
-          if [[ "$NPM_LANE" == npm-fin-callbacks || "$NPM_LANE" == npm-specializations || "$NPM_LANE" == npm-contracts || "$NPM_LANE" == npm-checked || "$NPM_LANE" == npm-direct-dependent ]]; then ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"; fi
+          if [[ "$NPM_LANE" == npm-ledger || "$NPM_LANE" == npm-fin-callbacks || "$NPM_LANE" == npm-specializations || "$NPM_LANE" == npm-contracts || "$NPM_LANE" == npm-checked || "$NPM_LANE" == npm-direct-dependent ]]; then ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"; fi
+          if [[ "$NPM_LANE" == npm-ledger ]]; then
+            node ../verifier/scripts/run-candidate-npm-ledger.mjs "$PWD" --preflight
+          fi
           if [[ "$NPM_LANE" == npm-fin-callbacks ]]; then
             LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit node ../verifier/scripts/run-candidate-direct-signature.mjs "$PWD" --preflight fin-callbacks
           fi
@@ -90,12 +93,35 @@ jobs:
           set -euo pipefail
           mkdir -p build
           df -h "$PWD" /nix
-          if [[ "$NPM_LANE" != npm-application-callbacks && "$NPM_LANE" != npm-tariff && "$NPM_LANE" != npm-ticket ]]; then
+          if [[ "$NPM_LANE" != npm-ledger && "$NPM_LANE" != npm-application-callbacks && "$NPM_LANE" != npm-tariff && "$NPM_LANE" != npm-ticket ]]; then
             nix build .#component-build-engine --out-link build/locked-lake-engine
             test -x build/locked-lake-engine/bin/lean-bridge-component-engine
           fi
           bash scripts/build-lean-link-spike.sh
           test -s build/lean-link-spike/lazy/main.wasm
+      - name: Build and execute both Ledger authors and five downstream clients
+        if: env.NPM_LANE == 'npm-ledger'
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          source scripts/lean-runtime-config.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_JS_TARGET_RUNTIME="$PWD/build/lean-runtime/$LEAN_WASM_RUNTIME_BUILD_ID"
+          export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
+          node ../verifier/scripts/run-candidate-npm-ledger.mjs "$PWD" "$GITHUB_WORKSPACE/ledger"
+      - name: Retain original Ledger archives and downstream results
+        if: always() && env.NPM_LANE == 'npm-ledger'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-ledger-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ledger/
+          if-no-files-found: error
+          retention-days: 30
       - name: Build and execute installed Ticket and incoming functions
         if: env.NPM_LANE == 'npm-ticket'
         timeout-minutes: 85
@@ -139,7 +165,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Run the unmodified candidate consumers twice in fresh directories
-        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-application-callbacks' && env.NPM_LANE != 'npm-tariff' && env.NPM_LANE != 'npm-ticket' && env.NPM_LANE != 'npm-specializations' && env.NPM_LANE != 'npm-fin-callbacks'
+        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-application-callbacks' && env.NPM_LANE != 'npm-tariff' && env.NPM_LANE != 'npm-ticket' && env.NPM_LANE != 'npm-specializations' && env.NPM_LANE != 'npm-fin-callbacks' && env.NPM_LANE != 'npm-ledger'
         env:
           LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
           LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
@@ -148,7 +174,7 @@ jobs:
           source scripts/env.sh
           node ../verifier/scripts/run-candidate-npm-corpus.mjs "$PWD" "$GITHUB_WORKSPACE/npm-corpus" "$NPM_LANE"
       - name: Retain only original handoffs, TAP and installed reports
-        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-application-callbacks' && env.NPM_LANE != 'npm-tariff' && env.NPM_LANE != 'npm-ticket' && env.NPM_LANE != 'npm-specializations' && env.NPM_LANE != 'npm-fin-callbacks'
+        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-application-callbacks' && env.NPM_LANE != 'npm-tariff' && env.NPM_LANE != 'npm-ticket' && env.NPM_LANE != 'npm-specializations' && env.NPM_LANE != 'npm-fin-callbacks' && env.NPM_LANE != 'npm-ledger'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-${{ env.NPM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
