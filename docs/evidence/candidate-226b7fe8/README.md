@@ -4,6 +4,17 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [nested alias callback receipt](portable-alias.json) adds **12 positions**:
+callback arguments and results in Python, Ruby and Rust, on both author routes.
+The [downstream job](https://github.com/seanmorris/lean-bridge/actions/runs/48185556619/job/147899528085)
+reinstalled the original wheels, gems and crates offline without rebuilding Lean.
+Python and Ruby rejected a bare record where an optional record was required.
+Rust rejected both incorrect callers and compiled the corrected caller. The
+installed applications passed before and after relocation. To recheck the two
+supplemental uploads against the [original package evidence](portable-recursive.json), run
+`node scripts/replay-candidate-portable-alias.mjs "$CANDIDATE_CHECKOUT" build/portable-alias-replay.json`
+from the verifier checkout, using a new output filename.
+
 The [portable recursive receipt](portable-recursive.json) covers **24 positions**:
 a recursive tree as an argument, result, callback argument and callback result
 in Python, Ruby and Rust, on both author routes. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48183459269/job/147892225748)

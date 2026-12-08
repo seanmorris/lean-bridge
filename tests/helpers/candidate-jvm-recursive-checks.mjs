@@ -8,11 +8,24 @@ import {nestedAliasCallbacks} from "../../scripts/lib/candidate-nested-alias.mjs
 import {checkPortableRecursiveResult,portableRecursiveContract,recursiveBoundary} from "../../scripts/lib/candidate-portable-recursive.mjs";
 import {checkRecursiveTrace,qualifyPortableRecursive} from "../../scripts/lib/candidate-portable-recursive-replay.mjs";
 import {addPortableRecursiveCells} from "../../scripts/lib/candidate-portable-recursive-cells.mjs";
+import {addPortableAliasCells} from "../../scripts/lib/candidate-portable-alias-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fixture.mjs";
 
 const source=p=>readFileSync(new URL("../fixtures/structured-callable-consumers/"+p+"-recursive."+(p==="java"?"java":"kt"),import.meta.url),"utf8");
 const review=nativeRecursiveCallableReviewedIr(),positions=["parameter","result","callback-parameter","callback-result"];
+test("portable alias credit requires both original packages, both Python floors, relocated controls and the Rust refusals",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger")),name="portable-alias",m=new Map();
+	assert.equal(addPortableAliasCells(m,ledger,read),12);assert.ok([...m.keys()].every(k=>/\/alias\/(ordinary-source|reviewed-ir)\/callback-(parameter|result)$/u.test(k)));assert.throws(()=>addPortableAliasCells(m,ledger,read));
+	const parent=JSON.parse(read("portable-recursive"));
+	for(const change of [b=>{b.runs.python.pop();},b=>{b.runs.python[0].resolvedOffline=false;},b=>{b.runs.ruby.observations.pop();},b=>{for(const o of b.runs.ruby.observations)o.outputs[1]="0\n";},b=>{b.runs.rust.probes.result.diagnostic=null;},b=>{b.archiveSet=parent.routes[1].receipt;},b=>{b.originalUpload=parent.hosted.uploads.reviewed;}])
+	{
+		const r=JSON.parse(read(name)),b=r.routes[0],from=parent.routes[0];change(b);
+		const {route,originalUpload,archiveSet,runs,unavailable}=b;
+		b.comparison=sha256(canonicalJson({schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,parent: r.parent,originalUpload,archiveSet,contract: from.contract,tools: from.tools,runs,unavailable}));
+		const raw=canonicalJson(r),pin={...ledger.portableAlias,sha256: sha256(raw)},out=new Map();assert.throws(()=>addPortableAliasCells(out,{...ledger,portableAlias: pin},n=>n===name?raw:read(n)));assert.equal(out.size,0);
+	}
+});
 test("portable recursive receipt adds only its installed tree positions, never its alias controls or a standalone field",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),l=JSON.parse(read("ledger")),name="portable-recursive",m=new Map();
 	assert.equal(addPortableRecursiveCells(m,l,read),24);assert.ok([...m.keys()].every(k=>k.split("/")[1]==="recursive" && !k.endsWith("/field")));assert.throws(()=>addPortableRecursiveCells(m,l,read));
