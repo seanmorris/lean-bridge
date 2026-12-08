@@ -1,4 +1,4 @@
-/** @file Build exact Ticket-exchange handoffs for four downstream languages and exercise the pinned clients. */
+/** @file Build exact Ticket exchange handoffs; downstream clients consume only the retained package set. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {copyFile,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
@@ -13,24 +13,26 @@ const [checkout,stage,dest,...other]=process.argv.slice(2),clients={
 	, dotnet: ["dotnet-application-installed","both NuGet author routes forward application delegates and exchange distinct Tickets","DOTNET"]
 	, php: ["php-application-installed","ordinary and reviewed Composer consumers forward application functions and exchange Tickets","PHP"]
 };
-assert.ok(checkout && !other.length && (stage==="--preflight"?!dest:dest && ["build",...Object.keys(clients)].includes(stage)));
+const portable=["portable-build","--portable-preflight"].includes(stage),preflight=["--preflight","--portable-preflight"].includes(stage);
+assert.ok(checkout && !other.length && (preflight?!dest:dest && ["build","portable-build",...Object.keys(clients)].includes(stage)));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),helper=s=>load("tests/helpers/"+s+".mjs");
 const {prepareStagedQuoteProject,checkApplicationFunctionPositions,checkTicketExchangePositions}=await helper("staged-quote-project");
 const {retainPackageSetEvidence}=await helper("package-set"),{buildCanonicalProject}=await load("src/build/canonical-build.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs"),json=async p=>JSON.parse(await readFile(p));
-const names=["maven","nuget","php-native"],routes=["ordinary","reviewed"],fixture={hostFunctions: true,ticketExchange: true};
-const sources=["jvm-tasks/Observe.java",...["JavaApplication.java","KotlinApplication.kt","Ownership.java"].map(s=>"jvm-tariff/"+s),...["tariff-application.cs","tariff-incoming-observer.cs","tariff-application.php","tariff-application-observer.php","pass-application-quote.lean","exchange-ticket.lean"].map(s=>"structured-types/"+s)];
-const inputs={};for(const f of [...sources.map(s=>"tests/fixtures/"+s),...Object.values(clients).map(([s])=>"tests/helpers/"+s+".mjs"),"tests/helpers/staged-quote-project.mjs","tests/helpers/managed-application-packages.mjs"])
+const names=portable?["cargo","pypi","rubygems"]:["maven","nuget","php-native"],routes=["ordinary","reviewed"],fixture={hostFunctions: true,ticketExchange: true};
+const sources=portable?["pass-application-quote.lean","exchange-ticket.lean",...["py","rb","rs"].flatMap(ext=>["tariff-application-function."+ext,"tariff-incoming-observer."+ext]),"tariff-ticket-application.py","tariff-ticket-application.rb"].map(s=>"structured-types/"+s):["jvm-tasks/Observe.java",...["JavaApplication.java","KotlinApplication.kt","Ownership.java"].map(s=>"jvm-tariff/"+s),...["tariff-application.cs","tariff-incoming-observer.cs","tariff-application.php","tariff-application-observer.php","pass-application-quote.lean","exchange-ticket.lean"].map(s=>"structured-types/"+s)];
+const helpers=portable?["native-incoming-consumers","type-corpus-rust","python-wheel-install"]:Object.values(clients).map(([s])=>s).concat("managed-application-packages");
+const inputs={};for(const f of [...sources.map(s=>"tests/fixtures/"+s),...helpers.map(s=>"tests/helpers/"+s+".mjs"),"tests/helpers/staged-quote-project.mjs"])
 {const b=git("show",candidate+":"+f);assert.deepEqual(await readFile(join(cwd,f)),b);inputs[f]=sha256(b);}
 const hash=o=>sha256(canonicalJson(o)),save=(p,o)=>writeFile(p,canonicalJson(o),{flag: "wx"}),out=dest&&resolve(dest),verifier=process.env.GITHUB_SHA;
 if(dest) assert.match(verifier,/^[0-9a-f]{40}$/u);
-if(stage==="build" || stage==="--preflight")
+if(stage==="build" || portable || preflight)
 {
-	const pre=stage==="--preflight",observed={};
+	const pre=preflight,observed={};
 	if(!pre)
-	{await mkdir(out);await mkdir(join(out,"packages"));await mkdir(join(out,"metadata"));}
+	{await mkdir(out);await mkdir(join(out,"packages"));await mkdir(join(out,"metadata"));if(portable) await mkdir(join(out,"vendor"));}
 	for(const route of routes)
 	{
 		const checks=[];
@@ -56,6 +58,13 @@ if(stage==="build" || stage==="--preflight")
 				assert.deepEqual(receipt.packages.map(p=>p.target).sort(),names);const runtime=receipt.packages[0].runtimeIdentity;
 				assert.ok(receipt.packages.every(p=>p.role==="component" && p.runtimeIdentity===runtime));
 				const facts={tree,src,model: hash(model),binding: model.bindingIrSha256,runtime,receiptSha256,packages: receipt.packages};
+				if(portable)
+				{
+					const {prepareRustCorpusDependencies}=await helper("type-corpus-rust");
+					const vendor=keep?join(out,"vendor",route):join(scratch,"verification-vendor");await mkdir(vendor);
+					const deps=await prepareRustCorpusDependencies({rustRoot: join(outputRoot,"native/rust"),directory: scratch,handoff: vendor,environment: process.env});
+					await save(join(vendor,"dependencies.json"),deps);facts.vendor={lock: deps.lockSha256,archive: deps.sha256,metadata: hash(deps)};
+				}
 				if(keep)
 				{
 					const dir=join(out,"metadata",route);await mkdir(dir);await copyFile(modelPath,join(dir,"model.json"));
