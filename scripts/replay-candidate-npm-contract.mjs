@@ -11,18 +11,19 @@ import { inspectNpmChecked } from "./lib/candidate-npm-checked.mjs";
 import { checkedCallbackArchive } from "./lib/candidate-npm-checked-positions.mjs";
 import { withBoundedCandidateArchive } from "./lib/candidate-bounded-archive.mjs";
 import { corpusApi } from "./lib/candidate-corpus-upload.mjs";
+import { singleAttemptJob,checkUploadEvent } from "./lib/candidate-actions-upload.mjs";
 
 const [checkout,id,suite,dest,zip,...extra]=process.argv.slice(2),checked=Object.hasOwn(checkedSteps,suite),verifier=checked ? npmCheckedVerifier : npmContractVerifier;
 assert.ok(dest && !extra.length && /^[1-9]\d*$/u.test(id) && (checked || Object.hasOwn(contractSteps,suite)));
 const cwd=await realpath(checkout),output=resolve(dest),git=(...xs)=>execFileSync("git",xs,{cwd}).toString().trim();
 const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no"),"");assert.equal(git("rev-parse","HEAD"),candidate);clean();
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+id);assert.equal(run.id,Number(id));assert.equal(run.status,"completed","Wait for the terminal npm job");
-const jobs=api("runs/"+id+"/attempts/1/jobs?per_page=100");assert.equal(jobs.total_count,1);assert.equal(jobs.jobs.length,1);
-const job=api("jobs/"+jobs.jobs[0].id);assert.equal(job.id,jobs.jobs[0].id);
+const job=singleAttemptJob(api,run);
 const list=api("runs/"+id+"/artifacts?per_page=100");assert.equal(list.total_count,list.artifacts.length);assert.ok(list.total_count<=2);
 const matches=list.artifacts.filter(a=>a.name==="candidate-"+(checked ? "npm-" : "")+suite+"-"+candidate+"-"+verifier);assert.equal(matches.length,1);
 const a=api("artifacts/"+matches[0].id);assert.equal(a.id,matches[0].id);checkNpmContractOrigin(suite,run,job,a);
 const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
+checkUploadEvent(events,a);
 await withBoundedCandidateArchive(a,zip,100,async root=>{
 	const raw=await readFile(join(root,"comparison.json")),original=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(original));
 	assert.deepEqual(events.filter(e=>e.startsWith(suite+" checked: ")),[suite+" checked: "+sha256(raw)]);
