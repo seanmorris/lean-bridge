@@ -1,0 +1,1005 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 5912,
+    "conclusion": "failure",
+    "digest": "sha256:2b54ca106d6f6828c1eb2ccc8d376b96a73c7f5e5ddba66239f1d89cf8e2b7c3",
+    "job": 147776236101,
+    "run": 48150560129,
+    "upload": 16209508115
+  },
+  "log": "9e698c62dbb983f0a16c3ac2a6ad251469757d4e3e7b194406f542a207b8f339",
+  "report": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "hosted": {
+      "attempt": 1,
+      "conclusion": "success",
+      "job": 147767561612,
+      "run": 48148123214,
+      "uploads": {
+        "ordinary": {
+          "bytes": 214732308,
+          "digest": "sha256:7dd239d74029964f3e7d8de324961507ce497e53435313005fb11e1e17fbe74f",
+          "id": 16210521459
+        },
+        "reviewed": {
+          "bytes": 214740171,
+          "digest": "sha256:39b60a347aff809484ae346750c296dc51ffb51c0772a84a1ddf80c8c8540efe",
+          "id": 16209971963
+        }
+      }
+    },
+    "log": "e09b9ef87b14779e4b670d552675c3c00984e1759ca4bb7228aa395a5afb4536",
+    "rows": [
+      {
+        "builds": [
+          {
+            "originalCheck": "0141c50d1142b4a6643caadb946f2c645ab4d13c546a44a9755fc188b342e075",
+            "pass": "first",
+            "report": "9eda2b14a30abd20e77312e625959c376ae6969dcdaf1d7521de30db78d3f701",
+            "summary": "5f1bb8e1b897028d2a8a2962a09ee20e3683dd9322a700c52f5e14a1f91406fe",
+            "tap": "4aff8afedc8684a9843c48f17b5d58f498e595aca4a53feb85003808057e0190"
+          },
+          {
+            "originalCheck": "0141c50d1142b4a6643caadb946f2c645ab4d13c546a44a9755fc188b342e075",
+            "pass": "second",
+            "report": "9eda2b14a30abd20e77312e625959c376ae6969dcdaf1d7521de30db78d3f701",
+            "summary": "5f1bb8e1b897028d2a8a2962a09ee20e3683dd9322a700c52f5e14a1f91406fe",
+            "tap": "944519d20e0ae3a1ee3431f3ac8bdaa0318d3228f9fa5ebfa062f7c3a7e68d7e"
+          }
+        ],
+        "comparison": "2172a61bc783f0d5dc11a2cdda18158c0a5a989856ef8dbc461781c078e1edab",
+        "facts": {
+          "artifacts": {
+            "dependency-handoff/rust-dependencies.tar.gz": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "handoff/archives/host-null-demo-1.0.0-c.tar.gz": "ddaf31de132e047c3cb109e1f31436d89df764fb94e864b09b6df8eb92108fa1",
+            "handoff/archives/host-null-demo-1.0.0-cpp.tar.gz": "626fa41151d2b39b74ad54a261294665b136125003b567d69cae2f3810dc117a",
+            "handoff/archives/host-null-demo-1.0.0-wit-wasi.tar.gz": "f5234d98a06857781514e64dacb12f5cddd6f0c928170b213d2854b37a465126",
+            "handoff/archives/host-null-demo-1.0.0.crate": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+            "handoff/package-set-receipt.json": "03057bb4085502fa7a5df0e333d1d70e762996307f0cf7f9d9217c2d6beae230",
+            "handoff/package-set-receipt.json.sha256": "b6f8b541908e0342f0dce5787a7c2e596ad634a98a709bf5b61ab048c4176703"
+          },
+          "binding": "e03e2c2babb75ec6a3c1225e2784f4d1edf101152be94019b0eff611f6630fa4",
+          "model": "753286a6e5ca152122738310adda7ede857e46d6ae509eaa125b0925611a1e2a",
+          "receipt": "03057bb4085502fa7a5df0e333d1d70e762996307f0cf7f9d9217c2d6beae230",
+          "semantic": "ea3c9a16213e2637a9aef2daebff213123e59438bd5de66c6baf129697f49e58",
+          "tree": "50708b5f852847f4c217833e69da2aeaa2c80dfd786325aa6363fba72cf49365"
+        },
+        "local": {
+          "c": {
+            "archive": "ddaf31de132e047c3cb109e1f31436d89df764fb94e864b09b6df8eb92108fa1",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-c:38\n"
+            },
+            "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+            "executable": "ed5170ad76884f328b0a09ea62e93ffe706b8546b30506c6045ee8771a73becf",
+            "first": 38,
+            "packageFileSetSha256": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+            "program": "consumer",
+            "receiptSha256": "78af317087ddcd837b13783240b13550c5bae1f5d645e52466b81ad12367c9ef",
+            "unaided": {
+              "code": 127,
+              "stderr": "<application>/deployed/consumer: error while loading shared libraries: libhost_null_demo.so: cannot open shared object file: No such file or directory\n",
+              "stdout": ""
+            }
+          },
+          "cpp": {
+            "archive": "626fa41151d2b39b74ad54a261294665b136125003b567d69cae2f3810dc117a",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-cpp:19\n"
+            },
+            "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+            "executable": "389130505727dad8fc540dd7a629817444cd197099f17cfcb099d252e44f3bb1",
+            "first": 19,
+            "packageFileSetSha256": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+            "program": "consumer",
+            "receiptSha256": "06822aea8a229ba8cd90f2a35b72d997afed706f5c0b78144ac180806338f746",
+            "unaided": {
+              "code": 127,
+              "stderr": "<application>/deployed/consumer: error while loading shared libraries: libhost_null_demo.so: cannot open shared object file: No such file or directory\n",
+              "stdout": ""
+            }
+          },
+          "rust": {
+            "archive": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            },
+            "caller": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+            "executable": "49e2590ab52833341a1d75318c40b44bb20dbecaba22c336ef6c3555b532855e",
+            "first": 17,
+            "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+            "program": "consumer",
+            "receiptSha256": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            }
+          },
+          "wit-wasi": {
+            "archive": "f5234d98a06857781514e64dacb12f5cddd6f0c928170b213d2854b37a465126",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            },
+            "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+            "executable": "ca55e99b030887335cd6be97da9bbc13b638b07ef1469e264d67f1179395fffa",
+            "first": 51,
+            "packageFileSetSha256": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+            "program": "consumer",
+            "receiptSha256": "046603abe42773ca5313e44d51f860f5d9a6bb10b3e3da79aa015f0834006606",
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            }
+          }
+        },
+        "observations": [
+          [
+            {
+              "checks": 38,
+              "compilerFreePath": true,
+              "consumerSha256": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "executions": [
+                {
+                  "checks": 38,
+                  "relocated": false
+                },
+                {
+                  "checks": 38,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "c",
+              "receiptSha256": "78af317087ddcd837b13783240b13550c5bae1f5d645e52466b81ad12367c9ef",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 19,
+              "compilerFreePath": true,
+              "consumerSha256": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "executions": [
+                {
+                  "checks": 19,
+                  "relocated": false
+                },
+                {
+                  "checks": 19,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "cpp",
+              "receiptSha256": "06822aea8a229ba8cd90f2a35b72d997afed706f5c0b78144ac180806338f746",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 17,
+              "compilerFreePath": true,
+              "consumerSha256": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+              "executions": [
+                {
+                  "checks": 17,
+                  "relocated": false
+                },
+                {
+                  "checks": 17,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "rust",
+              "receiptSha256": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 51,
+              "compilerFreePath": true,
+              "consumerSha256": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+              "executions": [
+                {
+                  "checks": 51,
+                  "relocated": false
+                },
+                {
+                  "checks": 51,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "wit-wasi",
+              "receiptSha256": "046603abe42773ca5313e44d51f860f5d9a6bb10b3e3da79aa015f0834006606",
+              "sourceFreeRelocatedExecution": true
+            }
+          ],
+          [
+            {
+              "checks": 38,
+              "compilerFreePath": true,
+              "consumerSha256": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "executions": [
+                {
+                  "checks": 38,
+                  "relocated": false
+                },
+                {
+                  "checks": 38,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "c",
+              "receiptSha256": "78af317087ddcd837b13783240b13550c5bae1f5d645e52466b81ad12367c9ef",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 19,
+              "compilerFreePath": true,
+              "consumerSha256": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "executions": [
+                {
+                  "checks": 19,
+                  "relocated": false
+                },
+                {
+                  "checks": 19,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "cpp",
+              "receiptSha256": "06822aea8a229ba8cd90f2a35b72d997afed706f5c0b78144ac180806338f746",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 17,
+              "compilerFreePath": true,
+              "consumerSha256": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+              "executions": [
+                {
+                  "checks": 17,
+                  "relocated": false
+                },
+                {
+                  "checks": 17,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "rust",
+              "receiptSha256": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 51,
+              "compilerFreePath": true,
+              "consumerSha256": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+              "executions": [
+                {
+                  "checks": 51,
+                  "relocated": false
+                },
+                {
+                  "checks": 51,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "wit-wasi",
+              "receiptSha256": "046603abe42773ca5313e44d51f860f5d9a6bb10b3e3da79aa015f0834006606",
+              "sourceFreeRelocatedExecution": true
+            }
+          ]
+        ],
+        "packages": {
+          "c": {
+            "api": "d3837118fcadb7845219a2742f33476085660fe324258f6f9ae51c0d66eadff9",
+            "archive": "ddaf31de132e047c3cb109e1f31436d89df764fb94e864b09b6df8eb92108fa1",
+            "fileSet": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+            "inner": "78af317087ddcd837b13783240b13550c5bae1f5d645e52466b81ad12367c9ef",
+            "libraries": {
+              "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "cpp": {
+            "api": "af82328f2750e418071c17da6c4db433215e3dab5a3136904f106f129aa65814",
+            "archive": "626fa41151d2b39b74ad54a261294665b136125003b567d69cae2f3810dc117a",
+            "fileSet": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+            "inner": "06822aea8a229ba8cd90f2a35b72d997afed706f5c0b78144ac180806338f746",
+            "libraries": {
+              "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "api": "34c1a91f3af637065229e522a24521da88d043d4c4bb08b877564cb8bb36c2a5",
+            "archive": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+            "fileSet": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+            "inner": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+            "libraries": {
+              "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "wit-wasi": {
+            "api": "cf6cd5c1322f316bf27c2a236a464e360edda8717ca30ef335ba5112bdb2693f",
+            "archive": "f5234d98a06857781514e64dacb12f5cddd6f0c928170b213d2854b37a465126",
+            "fileSet": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+            "inner": "046603abe42773ca5313e44d51f860f5d9a6bb10b3e3da79aa015f0834006606",
+            "libraries": {
+              "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "wit": {
+              "component": "e8bc2036d05800237a06d5a3107a45d383b24334399c664fbf154e1a8246f7bf",
+              "interface": "d3e815c3592a51268731d0eebd07751267c220e15744b5c4f5bf1ebde6de7522",
+              "wasmtime": "42.0.1"
+            }
+          }
+        },
+        "registry": {
+          "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "files": 685,
+          "lock": "3597cb8ee658fca5a397a72b73d7016eb359ff0012fa29b3547ef35d5961f979",
+          "packages": 14
+        },
+        "route": "ordinary",
+        "sources": {
+          "scripts/check-host-null-systems-ci.mjs": "efda7914b5fba77cdc68d5883df5478ceda7775e6721587354903ba0cc6324b1",
+          "scripts/run-host-null-systems-ci.sh": "8b6fc96c5c8df035c9adfd70c61aae952ac0c01624fca5a2d57200b9c4be9972",
+          "tests/fixtures/host-null-consumers/c.c": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+          "tests/fixtures/host-null-consumers/cpp.cpp": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+          "tests/fixtures/host-null-consumers/rust.rs": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+          "tests/fixtures/host-null-consumers/wit-wasi.c": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+          "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+          "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+          "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+          "tests/helpers/host-null-systems-installed.mjs": "920f91172a09275eff81785d6ef90ea714118477c4c2099a504fd05175996d22",
+          "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+          "tests/systems-host-null.test.mjs": "1bc12d1418be1c622436f39a5ae40e08a7a1e06fae2748440d4f09dbd9cb3289"
+        }
+      },
+      {
+        "builds": [
+          {
+            "originalCheck": "0141c50d1142b4a6643caadb946f2c645ab4d13c546a44a9755fc188b342e075",
+            "pass": "first",
+            "report": "bcbbfef9a8f62402177011c58ed7a04cb5071f18d44ba3a088248621d0dc1457",
+            "summary": "5f1bb8e1b897028d2a8a2962a09ee20e3683dd9322a700c52f5e14a1f91406fe",
+            "tap": "4aff8afedc8684a9843c48f17b5d58f498e595aca4a53feb85003808057e0190"
+          },
+          {
+            "originalCheck": "0141c50d1142b4a6643caadb946f2c645ab4d13c546a44a9755fc188b342e075",
+            "pass": "second",
+            "report": "bcbbfef9a8f62402177011c58ed7a04cb5071f18d44ba3a088248621d0dc1457",
+            "summary": "5f1bb8e1b897028d2a8a2962a09ee20e3683dd9322a700c52f5e14a1f91406fe",
+            "tap": "944519d20e0ae3a1ee3431f3ac8bdaa0318d3228f9fa5ebfa062f7c3a7e68d7e"
+          }
+        ],
+        "comparison": "caddc730acb63a5edc5bfa11616bd1f445bf69a84b4cb06be996eb7776a4915c",
+        "facts": {
+          "artifacts": {
+            "dependency-handoff/rust-dependencies.tar.gz": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "handoff/archives/host-null-demo-1.0.0-c.tar.gz": "569b00e5f5a3d292fd25f65b6059b879d9dfb796c88eb2e23d78a3abea0c33c9",
+            "handoff/archives/host-null-demo-1.0.0-cpp.tar.gz": "fe97bdd1df9733953a89fb4064b720db71342b9c6591437ee918c5d921ba904a",
+            "handoff/archives/host-null-demo-1.0.0-wit-wasi.tar.gz": "56bfc1175f2ae36d884fe33125ef257deb9871dcff5e5fcfb631a225b34d566b",
+            "handoff/archives/host-null-demo-1.0.0.crate": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+            "handoff/package-set-receipt.json": "8b117817729e85dceb2b6e67d303efda0939d13f7df6fbbc8d4dbca6d86ca12a",
+            "handoff/package-set-receipt.json.sha256": "a110a8d26838a0ad2b3adac3be6f718ac92a1059cd9faa70a2739efa168ac878"
+          },
+          "binding": "30a292460d5c4381dd3f522bcca2b909a1d3fa11476a40c6cf85d0a5a62494bb",
+          "model": "50f4b5662bead6afcaeb45487c0d6a8a388d656448eff0808da5690a46a84235",
+          "receipt": "8b117817729e85dceb2b6e67d303efda0939d13f7df6fbbc8d4dbca6d86ca12a",
+          "semantic": "ea3c9a16213e2637a9aef2daebff213123e59438bd5de66c6baf129697f49e58",
+          "tree": "0be50ee17ed2c25469daf029b814453c0e9a20a7e4e563757db27f7cbaa73c1b"
+        },
+        "local": {
+          "c": {
+            "archive": "569b00e5f5a3d292fd25f65b6059b879d9dfb796c88eb2e23d78a3abea0c33c9",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-c:38\n"
+            },
+            "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+            "executable": "5243de2d2abc8b2101fb9cf921fa32e2ef8a39e7b1011a364f3679b83c2f9598",
+            "first": 38,
+            "packageFileSetSha256": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+            "program": "consumer",
+            "receiptSha256": "ec1c21014d2eba992226b8dd0d71b7e3e11281cd43e9d38a53c25ecf7c7d4978",
+            "unaided": {
+              "code": 127,
+              "stderr": "<application>/deployed/consumer: error while loading shared libraries: libhost_null_demo.so: cannot open shared object file: No such file or directory\n",
+              "stdout": ""
+            }
+          },
+          "cpp": {
+            "archive": "fe97bdd1df9733953a89fb4064b720db71342b9c6591437ee918c5d921ba904a",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-cpp:19\n"
+            },
+            "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+            "executable": "f1811449b2b906d30c59a551924435f9ed1d48e8478167168513fdd18b07d30a",
+            "first": 19,
+            "packageFileSetSha256": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+            "program": "consumer",
+            "receiptSha256": "ab40b7a611b2db5670216e140272a49bcad46f786126aecf8aeab779d28cffc4",
+            "unaided": {
+              "code": 127,
+              "stderr": "<application>/deployed/consumer: error while loading shared libraries: libhost_null_demo.so: cannot open shared object file: No such file or directory\n",
+              "stdout": ""
+            }
+          },
+          "rust": {
+            "archive": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            },
+            "caller": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+            "executable": "b04ecefaf997fe92d5b721ba5645555c9777da11f7a70bcb42d2137be8e489f2",
+            "first": 17,
+            "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+            "program": "consumer",
+            "receiptSha256": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            }
+          },
+          "wit-wasi": {
+            "archive": "56bfc1175f2ae36d884fe33125ef257deb9871dcff5e5fcfb631a225b34d566b",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            },
+            "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+            "executable": "ca55e99b030887335cd6be97da9bbc13b638b07ef1469e264d67f1179395fffa",
+            "first": 51,
+            "packageFileSetSha256": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+            "program": "consumer",
+            "receiptSha256": "3c1fd4c3407e67f47ea73b2f1b9923ff72bb364496e27e8e96fd5e6e1326a7f8",
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            }
+          }
+        },
+        "observations": [
+          [
+            {
+              "checks": 38,
+              "compilerFreePath": true,
+              "consumerSha256": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "executions": [
+                {
+                  "checks": 38,
+                  "relocated": false
+                },
+                {
+                  "checks": 38,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "c",
+              "receiptSha256": "ec1c21014d2eba992226b8dd0d71b7e3e11281cd43e9d38a53c25ecf7c7d4978",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 19,
+              "compilerFreePath": true,
+              "consumerSha256": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "executions": [
+                {
+                  "checks": 19,
+                  "relocated": false
+                },
+                {
+                  "checks": 19,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "cpp",
+              "receiptSha256": "ab40b7a611b2db5670216e140272a49bcad46f786126aecf8aeab779d28cffc4",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 17,
+              "compilerFreePath": true,
+              "consumerSha256": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+              "executions": [
+                {
+                  "checks": 17,
+                  "relocated": false
+                },
+                {
+                  "checks": 17,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "rust",
+              "receiptSha256": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 51,
+              "compilerFreePath": true,
+              "consumerSha256": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+              "executions": [
+                {
+                  "checks": 51,
+                  "relocated": false
+                },
+                {
+                  "checks": 51,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "wit-wasi",
+              "receiptSha256": "3c1fd4c3407e67f47ea73b2f1b9923ff72bb364496e27e8e96fd5e6e1326a7f8",
+              "sourceFreeRelocatedExecution": true
+            }
+          ],
+          [
+            {
+              "checks": 38,
+              "compilerFreePath": true,
+              "consumerSha256": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "executions": [
+                {
+                  "checks": 38,
+                  "relocated": false
+                },
+                {
+                  "checks": 38,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "c",
+              "receiptSha256": "ec1c21014d2eba992226b8dd0d71b7e3e11281cd43e9d38a53c25ecf7c7d4978",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 19,
+              "compilerFreePath": true,
+              "consumerSha256": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "executions": [
+                {
+                  "checks": 19,
+                  "relocated": false
+                },
+                {
+                  "checks": 19,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "cpp",
+              "receiptSha256": "ab40b7a611b2db5670216e140272a49bcad46f786126aecf8aeab779d28cffc4",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 17,
+              "compilerFreePath": true,
+              "consumerSha256": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+              "executions": [
+                {
+                  "checks": 17,
+                  "relocated": false
+                },
+                {
+                  "checks": 17,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "typed-public-carrier",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "rust",
+              "receiptSha256": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+              "sourceFreeRelocatedExecution": true
+            },
+            {
+              "checks": 51,
+              "compilerFreePath": true,
+              "consumerSha256": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+              "executions": [
+                {
+                  "checks": 51,
+                  "relocated": false
+                },
+                {
+                  "checks": 51,
+                  "relocated": true
+                }
+              ],
+              "invalidRepresentationEnforcement": "runtime-validation",
+              "invalidRepresentationRejected": true,
+              "nestedOptionDistinct": true,
+              "offlineInstall": true,
+              "ownershipCleanup": true,
+              "packageFileSetSha256": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+              "positions": [
+                "parameter",
+                "result",
+                "field",
+                "callback-parameter",
+                "callback-result"
+              ],
+              "profile": "wit-wasi",
+              "receiptSha256": "3c1fd4c3407e67f47ea73b2f1b9923ff72bb364496e27e8e96fd5e6e1326a7f8",
+              "sourceFreeRelocatedExecution": true
+            }
+          ]
+        ],
+        "packages": {
+          "c": {
+            "api": "4a2dc4bbf097afecc82f032ba4251b85889812b3fe403d7615eb76fd6b352b31",
+            "archive": "569b00e5f5a3d292fd25f65b6059b879d9dfb796c88eb2e23d78a3abea0c33c9",
+            "fileSet": "42c3a6c1f501117972045e82e07c256a9d600810b7f52087b1e07cb9ce2e1047",
+            "inner": "ec1c21014d2eba992226b8dd0d71b7e3e11281cd43e9d38a53c25ecf7c7d4978",
+            "libraries": {
+              "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "cpp": {
+            "api": "8fe781ed00cada7a81b066bb2758d5fd0a67abd90afdccdb87ebd7d9da1611d0",
+            "archive": "fe97bdd1df9733953a89fb4064b720db71342b9c6591437ee918c5d921ba904a",
+            "fileSet": "dfe50485b70311a6aa9acf66af760125e37c446fb44f648234d984fde7b4f924",
+            "inner": "ab40b7a611b2db5670216e140272a49bcad46f786126aecf8aeab779d28cffc4",
+            "libraries": {
+              "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "api": "404f302b1145ac045b44b360bd68e06becd9928ff90074fc061e66f644ec32db",
+            "archive": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+            "fileSet": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+            "inner": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+            "libraries": {
+              "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "wit-wasi": {
+            "api": "cf6cd5c1322f316bf27c2a236a464e360edda8717ca30ef335ba5112bdb2693f",
+            "archive": "56bfc1175f2ae36d884fe33125ef257deb9871dcff5e5fcfb631a225b34d566b",
+            "fileSet": "c52559acbc8e0a2dfa5904d1c729da139f46a44d0cbb76ff9d11c9efaf46420b",
+            "inner": "3c1fd4c3407e67f47ea73b2f1b9923ff72bb364496e27e8e96fd5e6e1326a7f8",
+            "libraries": {
+              "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "wit": {
+              "component": "ca95265fcb7d0a748f73ede8897cd1258b9f409db12cfeeb12ac1b29c9ebac51",
+              "interface": "e5af1d76848873cd118b4295876c7bf0a9dd63276d6d52ee22758349179a1fbf",
+              "wasmtime": "42.0.1"
+            }
+          }
+        },
+        "registry": {
+          "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "files": 685,
+          "lock": "3597cb8ee658fca5a397a72b73d7016eb359ff0012fa29b3547ef35d5961f979",
+          "packages": 14
+        },
+        "route": "reviewed",
+        "sources": {
+          "scripts/check-host-null-systems-ci.mjs": "efda7914b5fba77cdc68d5883df5478ceda7775e6721587354903ba0cc6324b1",
+          "scripts/run-host-null-systems-ci.sh": "8b6fc96c5c8df035c9adfd70c61aae952ac0c01624fca5a2d57200b9c4be9972",
+          "tests/fixtures/host-null-consumers/c.c": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+          "tests/fixtures/host-null-consumers/cpp.cpp": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+          "tests/fixtures/host-null-consumers/rust.rs": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+          "tests/fixtures/host-null-consumers/wit-wasi.c": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+          "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+          "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+          "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+          "tests/helpers/host-null-systems-installed.mjs": "920f91172a09275eff81785d6ef90ea714118477c4c2099a504fd05175996d22",
+          "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+          "tests/systems-host-null.test.mjs": "1bc12d1418be1c622436f39a5ae40e08a7a1e06fae2748440d4f09dbd9cb3289"
+        }
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "systems-host-null-execute",
+    "verifier": "373e964832177039d6a157ed4665837f9f0bf565"
+  },
+  "schemaVersion": 1,
+  "scope": "replayed-systems-host-null",
+  "verifier": "3b2d0b110894362e2186cc644ae8b2e473e64e4b"
+}

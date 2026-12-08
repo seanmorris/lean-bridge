@@ -8,11 +8,10 @@ The [Java, Kotlin and C# nullable-value receipt](managed-host-null.md) adds
 30 positions. Each language ran the same checks from both kinds of release
 package, before and after moving the installation.
 
-The [systems nullable-value producer](https://github.com/seanmorris/lean-bridge/actions/runs/48148123214/job/147767561612)
-is a separate gate for C, C++, Rust and WIT/WASI. Its original relocation
-fixture sets a library search path. The downstream replay records whether
-the moved application also starts with no loader override. Neither the
-managed-language receipt nor the producer's aggregate count credits these cases.
+The [systems nullable-value receipt](systems-host-null.md) credits **10 Rust
+positions**. The moved C and C++ applications could not locate their packaged
+library without an override. The WIT/WASI application passed with linker flags
+adjusted by the fixture. Neither observation earns default-relocation credit.
 
 The [Ledger IO and fault receipts](npm-ledger-preflight.md) add 10 immediate
 IO cases and 20 typed-error cases. The second run checked the difference

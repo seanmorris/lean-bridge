@@ -1,7 +1,30 @@
 /** @file Both installed executions, exact representations and per-language rejection semantics are required. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {addSystemsNullCells} from "../../scripts/lib/candidate-systems-null-cells.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("the mixed systems verdict adds only Rust and cannot substitute assisted relocation or erase failures",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir));
+	const ledger=JSON.parse(read("ledger")),raw=read("systems-host-null"),exact=new Map();
+	assert.equal(addSystemsNullCells(exact,{},()=>assert.fail("unqualified read")),0);assert.equal(addSystemsNullCells(exact,ledger,read),10);
+	assert.deepEqual([...exact.keys()].sort(),["ordinary-source","reviewed-ir"].flatMap(r=>systemsPositions.map(p=>"rust/host-null/"+r+"/"+p)).sort());
+	const collision=new Map([["rust/host-null/reviewed-ir/callback-result","prior"]]);assert.throws(()=>addSystemsNullCells(collision,ledger,read));assert.equal(collision.size,1);
+	for(const alter of [
+		r=>{r.hosted.conclusion="success";}
+		, r=>{r.report.rows[1].local.c.unaided=r.report.rows[1].local.c.assisted;}
+		, r=>{r.report.rows[0].local.rust.unaided=r.report.rows[0].local.cpp.unaided;}
+		, r=>delete r.report.rows[1].local["wit-wasi"]
+		, r=>{r.report.rows[0].packages.rust.runtime="f".repeat(64);}
+		, r=>{r.report.rows[1].local.rust.receiptSha256=r.report.rows[0].local.rust.receiptSha256;}
+	]) {
+		const r=JSON.parse(raw);alter(r);const b=Buffer.from(canonicalJson(r)),empty=new Map();
+		const pin={...ledger.systemsHostNull,sha256: sha256(b),report: sha256(canonicalJson(r.report))};
+		assert.throws(()=>addSystemsNullCells(empty,{...ledger,systemsHostNull: pin},()=>b),String(alter));assert.equal(empty.size,0);
+	}
+});
 
 test("Cargo embeds exactly the same authenticated libraries under its own loader layout",()=>{
 	const entry={sha256: "1".repeat(64),bytes: 100},component={library: "libcomponent_ab12.so",nativeLibrary: entry},adapter={library: "libhost_null_demo.so"};
