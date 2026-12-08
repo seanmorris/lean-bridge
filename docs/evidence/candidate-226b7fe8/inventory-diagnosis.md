@@ -18,6 +18,12 @@ The audit checked every cited live path and also checked distinct Git blobs shar
 
 For example, the checked-in `src/backends/perl/Runtime.xs` has changed; the [retained producer source](../callback-subtype-perl-20261022/sources/producer/src/backends/perl/Runtime.xs) matches the cited bytes. Byte equality alone does not establish that this archive proves a different observation.
 
+### What did the history search establish?
+
+The [source witness list](inventory-source-witnesses.json) identifies a commit and blob with the expected SHA-256 at the original path for **all 99 files**. The search hashed 2,943 distinct versions of those paths (235,012,364 bytes) on the candidate’s first-parent history, and resolved each proposed commit/path again against its tree. This recovers the files; it does not establish when a hosted job used them.
+
+Of the 1,319 distinct cited revision/path pairs, 28 match at the stated revision. For 1,272 the matching versions found on this history are descendants of that revision. For the other 19 the witness history diverges. In particular, for 78 paths *every* citation has only a later first-parent witness. To repair an execution claim, link its original run, archive and inputs, or rerun the acceptance on the candidate. Do not repoint the citation to a later commit or credit an installed position from this list.
+
 ### Reproduce
 
 From the verifier checkout with the cited Git revisions available:
@@ -25,6 +31,7 @@ From the verifier checkout with the cited Git revisions available:
 ```sh
 node scripts/audit-candidate-inventory.mjs --size
 node scripts/audit-candidate-inventory.mjs --live live-drift.json
+node scripts/locate-candidate-inventory-sources.mjs source-witnesses.json
 ```
 
 `--live` exits 1 after writing all found discrepancies. It hashes 2,658 selected candidate blobs (26,756,500 bytes), then checks relevant historical files. It is **not** a verification of all 123,815 cited paths. The complete pass (`--verify`) streams 21,001 unique candidate blobs totaling 27,251,324,408 bytes without writing an evidence checkout. Reserve that pass for the release evidence check. No mode modifies the candidate, accepts a matrix position, or changes a recorded digest.
