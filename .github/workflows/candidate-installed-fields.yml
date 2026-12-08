@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   fields:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-installed-fields/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-installed-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-installed-python-fields/{0}', github.sha)) }}
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        host: [dotnet, rust, ruby, python]
+        host: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-installed-python-fields/') && '["python"]' || '["dotnet","rust","ruby","python"]') }}
     name: Installed ${{ matrix.host }} record fields
     runs-on: ubuntu-24.04
     timeout-minutes: 95
@@ -102,6 +102,23 @@ jobs:
           set -euo pipefail
           "$PY312" -m venv build/python-collection-typecheck
           build/python-collection-typecheck/bin/python -m pip install --no-cache-dir --only-binary=:all: mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2
+      - name: Stage and verify the two offline Python backport wheels
+        if: matrix.host == 'python'
+        env:
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          for version in 4.6.0 4.16.0; do
+            "$PY312" -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest "build/python-typing-wheels/$version" "typing_extensions==$version"
+          done
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { sha256 } from './src/capsule/node.mjs';
+          import { pythonTypingWheels } from './tests/helpers/python-wheel-install.mjs';
+          for (const [version, digest] of Object.entries(pythonTypingWheels))
+            assert.equal(sha256(readFileSync(`build/python-typing-wheels/${version}/typing_extensions-${version}-py3-none-any.whl`)), digest, version);
+          NODE
       - name: Build twice and run installed record callers
         timeout-minutes: 45
         env:

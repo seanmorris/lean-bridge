@@ -6,12 +6,26 @@ import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import test from "node:test";
 import { collectionHosts,installedCollectionCalls } from "../../scripts/lib/candidate-installed-collections.mjs";
+import { addInstalledFieldCells } from "../../scripts/lib/candidate-installed-fields-cells.mjs";
+import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
+import { primitiveFields } from "./record-fixture.mjs";
 import { installedFieldWitness } from "../../scripts/lib/candidate-installed-fields-replay.mjs";
 import { checkInstalledFieldsOrigin,installedFieldsOrigin as lane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 
 const original=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
+test("the Python recovery selects one host and stages both candidate-pinned offline wheels before building",async()=>{
+	const workflow=await readFile(".github/workflows/candidate-installed-fields.yml","utf8");
+	assert.ok(workflow.includes("github.event.ref == format('ci/vo1224-installed-python-fields/{0}', github.sha)"));
+	assert.ok(workflow.includes("startsWith(github.event.ref, 'ci/vo1224-installed-python-fields/') && '[\"python\"]'"));
+	const setup=workflow.split("      - name: Stage and verify the two offline Python backport wheels\n")[1]?.split("      - name: Build twice and run installed record callers\n");
+	assert.equal(setup?.length,2);const [body]=setup;assert.match(body,/if: matrix\.host == 'python'/u);
+	const {pythonTypingWheels}=await import("./python-wheel-install.mjs");
+	assert.deepEqual(body.match(/for version in (.*?)\s*; do/u)[1].split(" "),Object.keys(pythonTypingWheels));
+	assert.ok(body.includes('--no-deps --dest "build/python-typing-wheels/$version" "typing_extensions==$version"'));
+	assert.ok(body.includes("Object.entries(pythonTypingWheels)") && body.includes("assert.equal(sha256(readFileSync("));
+});
 test("the hosted sparse verifier contains every tracked static import of the installed-field producer",async()=>{
 	const workflow=await readFile(".github/workflows/candidate-installed-fields.yml","utf8");
 	const roots=workflow.match(/path: verifier[\s\S]*?sparse-checkout: \|\n((?: {12}[^\n]+\n)+)/u)[1].trim().split(/\s+/u);
@@ -60,6 +74,22 @@ test("a successful matrix sibling, setup-only run, rerun or expired archive cann
 		assert.throws(()=>checkInstalledFieldsOrigin(host,run,j,a));
 	for(const bad of [{...a,expired: true},{...a,created_at: "2026-12-08T14:31:00Z"},{...a,workflow_run: {id,head_sha: corpusCandidate}}])
 		assert.throws(()=>checkInstalledFieldsOrigin(host,run,job,bad));
+});
+test("field projection counts routes once, preserves pre-qualified fields and rejects a tampered or incomplete receipt",()=>{
+	const host="rust",suite="rust-collections",digest=sha256("test control"),caller=collectionHosts.rust[3];
+	const hosted={run: lane.run,job: lane.jobs.rust,attempt: 1,conclusion: "success",upload: 123,digest: "sha256:"+digest,bytes: 900};
+	const routes=["ordinary-source","reviewed-ir"].map(path=>({host,path,model: digest,binding: digest,sourceTree: digest,receipt: sha256(path),runtime: digest,inner: digest,facade: digest,fileSet: digest,archive: {path: "archives/collections-api-1.0.0.crate",bytes: 10,sha256: digest},fields: [...Object.values(primitiveFields),"array","record"],calls: [{source: caller,checks: 150000,calls: 3100,rejected: 12,installedReceipt: digest,version: "rustc 1.90.0 (test control)"}]}));
+	const r={schemaVersion: 1,scope: "installed-downstream-record-fields",candidate: corpusCandidate,verifier: lane.verifier,host,hosted,test: sha256(original("tests/"+suite+".test.mjs")),caller,routes,log: digest,comparison: digest,originals: {first: {tap: digest,report: digest},second: {tap: digest,report: digest}}};
+	const pin={sha256: sha256(canonicalJson(r)),voComment: 1,upload: hosted.upload,digest: hosted.digest},ledger={candidate: corpusCandidate,installedFieldCorpus: {[suite]: pin}};
+	const project=record=>{
+		const m=new Map();for(const p of ["ordinary-source","reviewed-ir"]) for(const s of ["array","nat","string"]) m.set([host,s,p,"field"].join("/"),{evidence: s==="array" ? "cargo-compounds" : "structured-payload-fields"});
+		return addInstalledFieldCells(m,ledger,()=>Buffer.from(canonicalJson(record)));
+	};
+	assert.equal(project(r),36);
+	for(const edit of [bad=>bad.routes.pop(),bad=>{bad.hosted.job=lane.jobs.ruby;},bad=>{bad.routes[1].fields.pop();},bad=>{bad.routes[0].calls=[];}])
+	{
+		const bad=structuredClone(r);edit(bad);assert.throws(()=>project(bad));pin.sha256=sha256(canonicalJson(bad));assert.throws(()=>project(bad));pin.sha256=sha256(canonicalJson(r));
+	}
 });
 test("staging observes exactly four reviewed copied-record tests without altering the candidate programs",async t=>{
 	for(const host of Object.keys(collectionHosts))
