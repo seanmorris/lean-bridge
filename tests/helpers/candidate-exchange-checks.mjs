@@ -22,10 +22,28 @@ import {addPortableCheckedCells} from "../../scripts/lib/candidate-portable-chec
 import {portableNestedAuthor,portableNestedContract,nestedPortableReviews} from "../../scripts/lib/candidate-portable-nested.mjs";
 import {nestedValuesOutput} from "../../scripts/lib/candidate-portable-nested-clients.mjs";
 import {qualifyNestedPortableHosts} from "../../scripts/lib/candidate-portable-nested-replay.mjs";
+import {addPortableNestedCells} from "../../scripts/lib/candidate-portable-nested-cells.mjs";
 import {checkPortableCheckedObservations,portableCheckedClient} from "../../scripts/lib/candidate-portable-checked.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("standalone nested records add 24 cases, never a second Fin field or a result-only input",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),l=JSON.parse(read("ledger")),name="portable-nested-records",base=new Map();
+	for(const h of ["python","ruby","rust"])for(const route of ["ordinary-source","reviewed-ir"])base.set([h,"fin",route,"field"].join("/"),{evidence: "language-fin"});
+	const m=new Map(base);assert.equal(addPortableNestedCells(m,l,read),24);assert.equal(m.size,30);assert.throws(()=>addPortableNestedCells(m,l,read));assert.throws(()=>addPortableNestedCells(new Map(),l,read));
+	for(const [k,v] of base)assert.deepEqual(m.get(k),v);
+	for(const change of [
+		x=>{x.routes[3].rows.rust.api=x.routes[0].rows.rust.api;}
+		, x=>{x.routes[1].contract.erased="digit";}
+		, x=>{x.routes[2].rows.ruby.runs[0].observations[1].outputs[1]="0,0\n";}
+		, x=>{x.routes[2].rows.python.runs.pop();}
+		, x=>{x.routes[1].rows.python.archive=x.routes[0].rows.python.archive;}
+		, x=>{x.routes.pop();}
+	]){
+		const r=JSON.parse(read(name));change(r);const b=canonicalJson(r),pin={...l.portableNested,sha256: sha256(b)},out=new Map(base);
+		assert.throws(()=>addPortableNestedCells(out,{...l,portableNested: pin},n=>n===name?b:read(n)));assert.deepEqual(out,base);
+	}
+});
 test("nested evidence requires the same host on all four separate installations",()=>{
 	const hosts=["python","ruby","rust"],fixture=()=>["full","result-only"].flatMap(mode=>["ordinary","reviewed"].map(route=>{
 		const id=route+"/"+mode,rows=Object.fromEntries(hosts.map(h=>[h,{runs: [h]}]));rows.rust.vendor="closure";

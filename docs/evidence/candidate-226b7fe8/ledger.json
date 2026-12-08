@@ -1,6 +1,33 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "portableNested": {
+    "sha256": "7e972bdf8f01a2664ebed1c0aa00381cc136dbce7039437aad0775061fde38b6",
+    "voComment": 6132,
+    "log": "692c406ffe23d6470303b4cccbbbad1e0548f8300f354f9f9b5c725ea09c20fd",
+    "uploads": {
+      "ordinary-full": {
+        "bytes": 155156871,
+        "digest": "sha256:dfd174778f37e8f026eb3c42bfe4a24b1e0550695abe4650030811146ab5feb1",
+        "id": 16227740655
+      },
+      "ordinary-result-only": {
+        "bytes": 154490601,
+        "digest": "sha256:37662ab6310aff1cd3c82c14c3291ebbed58bf43d4ad2499b6c4c703ffc7b065",
+        "id": 16225654548
+      },
+      "reviewed-full": {
+        "bytes": 155295313,
+        "digest": "sha256:505f5e05a06162232aa54a94d2d6c329f2e2bb22494bb4cfcd06bc571964a35f",
+        "id": 16226617020
+      },
+      "reviewed-result-only": {
+        "bytes": 154526620,
+        "digest": "sha256:e0a9a124c2800f01d4fa76cae5919f78bb2f3048af3b2b2990d9bd005e158e97",
+        "id": 16228137128
+      }
+    }
+  },
   "jvmNestedAlias": {
     "sha256": "650a9553aea2d51f15932d80b9fcad2437f643d997d03d1ddc711e6bad3d7b16",
     "voComment": 6131

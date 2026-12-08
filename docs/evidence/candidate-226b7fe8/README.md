@@ -4,6 +4,18 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [portable nested-record receipt](portable-nested-records.json) adds **24
+cases**: checked records as arguments, results and fields, plus an erased
+proof field in each of Python, Ruby and Rust on both author routes. The
+[hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/48180142761/job/147880592764)
+built separate full and result-only packages. The callers saw `digit` and
+`word`, not the proof field `linked`, before and after relocation. The Rust
+compiler accepted the full input API and rejected those imports from the
+result-only crate. The six `Fin` fields already had evidence.
+To replay all four original uploads one at a time, run
+`node scripts/replay-candidate-portable-nested.mjs "$CANDIDATE_CHECKOUT" 48180142761 147880592764 build/nested-replay.json`
+with a new output filename.
+
 The [Java and Kotlin alias receipt](jvm-nested-alias.json) covers eight callback
 parameter and result positions. It reuses the [original Maven installations](jvm-recursive.json):
 the JARs expose distinct callbacks for arrays of optional aliases and arrays

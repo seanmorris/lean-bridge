@@ -91,6 +91,7 @@ export async function replayNestedPortableSelection(options)
 			{
 				const controls=join(root,"rust-controls"),record=await read(join(controls,"installation.json")),probe=await read(join(controls,"api-probe.json"));names.push("rust-controls");
 				assert.deepEqual(record.apiProbe,probe);assert.deepEqual(record.api,checkNestedCheckedRecordRustApiProbe(probe,mode));assert.equal(hash(record),t.controls);
+				facts.api=record.api;
 				assert.deepEqual([t.registry,t.sourceRemoved,t.executables["nested-consumer"],record.offline,record.emptyCargoHome,record.linkOnly,record.crateReceiptSha256],[facts.vendor.archive,true,record.executableSha256,true,true,true,o.inner]);
 				assert.equal((await readFile(join(controls,"api-probe.rs"))).toString(),nestedCheckedRecordRustApiProbe);assert.equal((await readFile(join(controls,"link-only"))).toString(),nestedCheckedRecordRustLinker);
 				assert.equal(sha256(await readFile(join(controls,"consumer.Cargo.lock"))),t.lock);for(const v of Object.values(t.executables))digest(v);assert.notEqual(t.executables.values,record.executableSha256);
