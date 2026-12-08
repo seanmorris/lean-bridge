@@ -1,0 +1,422 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "12233573f7f3eaa0d7a5f8c4781fffa72752684cb0889e9e40f7cdd831b8d2a5",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 6778237,
+    "conclusion": "success",
+    "digest": "sha256:e829ff4d4cde7d7e1f28b13d46741389943a2b1d6784fcdfc53a97232146dc01",
+    "job": 147732451062,
+    "run": 48138240896,
+    "upload": 16204193989
+  },
+  "inputs": {
+    "tests/fixtures/javascript-ledger/consumer.mts": "c7785075b26c8811cdecd38af8ff2e715a1dcc51c06a927f43ff640b0aa9c167",
+    "tests/fixtures/javascript-ledger/react.mjs": "b32643142b032c6cbdfd007d7fa33e3a10edf6a1f617394d03af48b401d98b4f",
+    "tests/fixtures/javascript-ledger/worker.mjs": "d5f03b3451abbd1317fd31a439ee7108b647f70bd7dac02b62b4d16f22335319",
+    "tests/fixtures/php-wasm-sync-io/Ledger.lean": "0a2211c53b6963ea373a6d2b9e0c27f0f58836e039e6e7fc9dcc1efbee1dec62",
+    "tests/fixtures/ruby-sync-io/RubyIO.lean": "4d5b9be87c0f30b4f18992c5f22c3b9f18de0bad9ed6288b7181ae59df24df54",
+    "tests/helpers/javascript-wasm-io-calls.mjs": "d73de4c2f6471c18f5fd13f83de45ec9c9ec85e2db07e944d8455ee1c7525854"
+  },
+  "log": "214ebd35e0d094003dd28946cd0c284b00803118a3d869115ffb59df31a9ae71",
+  "rows": [
+    {
+      "author": {
+        "Ledger.lean": "0a2211c53b6963ea373a6d2b9e0c27f0f58836e039e6e7fc9dcc1efbee1dec62",
+        "RubyIO.lean": "88c9232a77a6b4a3583fb7673edad18e851450699e7ffb80e7ba4e93b14b7443",
+        "lakefile.toml": "c77ed860f3f496fd1e9ec95f254fe0606ba73847c83c358b62ad7a4bd5672042",
+        "lean-bridge.exports.json": "74810f28d34ae3f4f968c0572be09162d236cf2df507fa8eecb20c3a15dd1998",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+      },
+      "compiler": "8b4cfb57d611c5e96e3512f5a9c40239f37f5faebdd5875f03fbafedca9b64df",
+      "consumers": {
+        "browsers": {
+          "chromium": {
+            "page": {
+              "assets": [
+                "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "checks": 45,
+                "counter": 3,
+                "scalarKinds": 19
+              }
+            },
+            "ui": {
+              "assets": [
+                "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "parentAfterWorker": 4,
+                "react": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                },
+                "text": "Total: 3",
+                "worker": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                }
+              }
+            },
+            "version": "151.0.7922.34"
+          },
+          "firefox": {
+            "page": {
+              "assets": [
+                "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "checks": 45,
+                "counter": 3,
+                "scalarKinds": 19
+              }
+            },
+            "ui": {
+              "assets": [
+                "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "parentAfterWorker": 4,
+                "react": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                },
+                "text": "Total: 3",
+                "worker": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                }
+              }
+            },
+            "version": "153.0"
+          },
+          "webkit": {
+            "page": {
+              "assets": [
+                "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "checks": 45,
+                "counter": 3,
+                "scalarKinds": 19
+              }
+            },
+            "ui": {
+              "assets": [
+                "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "parentAfterWorker": 4,
+                "react": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                },
+                "text": "Total: 3",
+                "worker": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                }
+              }
+            },
+            "version": "26.5"
+          }
+        },
+        "entry": "719a398469af8693dc142305d7be7ea3a6052505c4ad6adc7950f6a9004fdbb7",
+        "host": {
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "emittedSha256": "2847710826425ddf3e7d2a84ac068494f30990c7d2088566b8be35be11adf43f",
+          "node": {
+            "checks": 45,
+            "counter": 3,
+            "scalarKinds": 19
+          },
+          "nodeVersion": "v22.23.5",
+          "relocated": true,
+          "source": "abfb18b1cdeb29cf56c9d2012f10c2635f78d2e14316bc54445d17dac1ed1a3c",
+          "tsc": "Version 5.9.3",
+          "typescript": {
+            "after": 4,
+            "branch": 4000000000,
+            "common": {
+              "checks": 45,
+              "counter": 3,
+              "scalarKinds": 19
+            }
+          }
+        },
+        "sources": {
+          "calls.mjs": "d73de4c2f6471c18f5fd13f83de45ec9c9ec85e2db07e944d8455ee1c7525854",
+          "consumer.mts": "c7785075b26c8811cdecd38af8ff2e715a1dcc51c06a927f43ff640b0aa9c167",
+          "react.mjs": "b32643142b032c6cbdfd007d7fa33e3a10edf6a1f617394d03af48b401d98b4f",
+          "worker.mjs": "d5f03b3451abbd1317fd31a439ee7108b647f70bd7dac02b62b4d16f22335319"
+        }
+      },
+      "facts": {
+        "binding": "53bfbe6b5651598ace824a7801502850822f9536c8286cfb2f066d088c5500a2",
+        "component": {
+          "bytes": 22074,
+          "path": "@example-ledger-io-1.0.2.tgz",
+          "sha256": "39e61c807251d0e7173526c9f3b6b5de30f56444ecd14e9528f1b047cee20610"
+        },
+        "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+        "declarations": "b2acd0aae5301fe975b313c180e6a3719593e28a50cc1ee724e527dd86a7023f",
+        "receipt": "bc6dedc0e19ce4db6b4ba45db26f2027e4e5067f14b8193febbc32a086bf30df",
+        "review": null,
+        "route": "ordinary",
+        "runtime": {
+          "bytes": 1676845,
+          "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+          "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+        "tree": "b20b424d34ba1e9b5aa4ef7f6a56cdbfc4a926b38f474c5befa318168e9a1f2d",
+        "wasm": "23123174c699c16b0a8c28e5c4b11db2bcfed4b3148c748efbc0b57b98851031"
+      },
+      "local": {
+        "host": {
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "emittedSha256": "2847710826425ddf3e7d2a84ac068494f30990c7d2088566b8be35be11adf43f",
+          "node": {
+            "checks": 45,
+            "counter": 3,
+            "scalarKinds": 19
+          },
+          "nodeVersion": "v22.23.5",
+          "relocated": true,
+          "source": "abfb18b1cdeb29cf56c9d2012f10c2635f78d2e14316bc54445d17dac1ed1a3c",
+          "tsc": "Version 5.9.3",
+          "typescript": {
+            "after": 4,
+            "branch": 4000000000,
+            "common": {
+              "checks": 45,
+              "counter": 3,
+              "scalarKinds": 19
+            }
+          }
+        },
+        "sources": {
+          "calls.mjs": "d73de4c2f6471c18f5fd13f83de45ec9c9ec85e2db07e944d8455ee1c7525854",
+          "consumer.mts": "c7785075b26c8811cdecd38af8ff2e715a1dcc51c06a927f43ff640b0aa9c167",
+          "react.mjs": "b32643142b032c6cbdfd007d7fa33e3a10edf6a1f617394d03af48b401d98b4f",
+          "worker.mjs": "d5f03b3451abbd1317fd31a439ee7108b647f70bd7dac02b62b4d16f22335319"
+        }
+      },
+      "route": "ordinary"
+    },
+    {
+      "author": {
+        "Ledger.lean": "0a2211c53b6963ea373a6d2b9e0c27f0f58836e039e6e7fc9dcc1efbee1dec62",
+        "RubyIO.lean": "88c9232a77a6b4a3583fb7673edad18e851450699e7ffb80e7ba4e93b14b7443",
+        "lakefile.toml": "c77ed860f3f496fd1e9ec95f254fe0606ba73847c83c358b62ad7a4bd5672042",
+        "lean-bridge.exports.json": "f01baabe301e60f42ee58af076a1dffbd82c1b352e9e0089ff62234aad87497b",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "ledger.binding-ir.json": "542c7314e486ebb1825e38c07eef53124eca91e84703cea4e7beb6f985804c7a"
+      },
+      "compiler": "be976e1c94e47d761aa48138bb2c3a4b73390ddad64bf9b58d2d34ba7f03a4a7",
+      "consumers": {
+        "browsers": {
+          "chromium": {
+            "page": {
+              "assets": [
+                "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "checks": 45,
+                "counter": 3,
+                "scalarKinds": 19
+              }
+            },
+            "ui": {
+              "assets": [
+                "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "parentAfterWorker": 4,
+                "react": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                },
+                "text": "Total: 3",
+                "worker": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                }
+              }
+            },
+            "version": "151.0.7922.34"
+          },
+          "firefox": {
+            "page": {
+              "assets": [
+                "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "checks": 45,
+                "counter": 3,
+                "scalarKinds": 19
+              }
+            },
+            "ui": {
+              "assets": [
+                "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "parentAfterWorker": 4,
+                "react": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                },
+                "text": "Total: 3",
+                "worker": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                }
+              }
+            },
+            "version": "153.0"
+          },
+          "webkit": {
+            "page": {
+              "assets": [
+                "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "checks": 45,
+                "counter": 3,
+                "scalarKinds": 19
+              }
+            },
+            "ui": {
+              "assets": [
+                "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "observed": {
+                "parentAfterWorker": 4,
+                "react": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                },
+                "text": "Total: 3",
+                "worker": {
+                  "checks": 45,
+                  "counter": 3,
+                  "scalarKinds": 19
+                }
+              }
+            },
+            "version": "26.5"
+          }
+        },
+        "entry": "719a398469af8693dc142305d7be7ea3a6052505c4ad6adc7950f6a9004fdbb7",
+        "host": {
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "emittedSha256": "2847710826425ddf3e7d2a84ac068494f30990c7d2088566b8be35be11adf43f",
+          "node": {
+            "checks": 45,
+            "counter": 3,
+            "scalarKinds": 19
+          },
+          "nodeVersion": "v22.23.5",
+          "relocated": true,
+          "source": "abfb18b1cdeb29cf56c9d2012f10c2635f78d2e14316bc54445d17dac1ed1a3c",
+          "tsc": "Version 5.9.3",
+          "typescript": {
+            "after": 4,
+            "branch": 4000000000,
+            "common": {
+              "checks": 45,
+              "counter": 3,
+              "scalarKinds": 19
+            }
+          }
+        },
+        "sources": {
+          "calls.mjs": "d73de4c2f6471c18f5fd13f83de45ec9c9ec85e2db07e944d8455ee1c7525854",
+          "consumer.mts": "c7785075b26c8811cdecd38af8ff2e715a1dcc51c06a927f43ff640b0aa9c167",
+          "react.mjs": "b32643142b032c6cbdfd007d7fa33e3a10edf6a1f617394d03af48b401d98b4f",
+          "worker.mjs": "d5f03b3451abbd1317fd31a439ee7108b647f70bd7dac02b62b4d16f22335319"
+        }
+      },
+      "facts": {
+        "binding": "413943efe1f57a2b3ba26f9982515ef25abc9af2b6f7dc6760555e977742a7f9",
+        "component": {
+          "bytes": 24305,
+          "path": "@example-ledger-io-1.0.2.tgz",
+          "sha256": "7498b72716d9bf00b61e6e563c581b42e2dd7a6940eb931172966ab3863d36c9"
+        },
+        "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+        "declarations": "9fde89044a14ed42d296730d15ab5fe3878781aa758080690a18b85c7608d01e",
+        "receipt": "45e70eac8bd0ca8d617b7658db1fa6036e83adeff5d29f867f9c4b65ff8da45c",
+        "review": "542c7314e486ebb1825e38c07eef53124eca91e84703cea4e7beb6f985804c7a",
+        "route": "reviewed",
+        "runtime": {
+          "bytes": 1676845,
+          "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+          "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+        "tree": "c6e8c68c1ff101ad1643006263c5de93a6d27dbf6a23826ed741ced9877ad0e1",
+        "wasm": "711c0fb46d991138abccdef28537241e46457ae6c3ed189a5b9d548215116df2"
+      },
+      "local": {
+        "host": {
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "emittedSha256": "2847710826425ddf3e7d2a84ac068494f30990c7d2088566b8be35be11adf43f",
+          "node": {
+            "checks": 45,
+            "counter": 3,
+            "scalarKinds": 19
+          },
+          "nodeVersion": "v22.23.5",
+          "relocated": true,
+          "source": "abfb18b1cdeb29cf56c9d2012f10c2635f78d2e14316bc54445d17dac1ed1a3c",
+          "tsc": "Version 5.9.3",
+          "typescript": {
+            "after": 4,
+            "branch": 4000000000,
+            "common": {
+              "checks": 45,
+              "counter": 3,
+              "scalarKinds": 19
+            }
+          }
+        },
+        "sources": {
+          "calls.mjs": "d73de4c2f6471c18f5fd13f83de45ec9c9ec85e2db07e944d8455ee1c7525854",
+          "consumer.mts": "c7785075b26c8811cdecd38af8ff2e715a1dcc51c06a927f43ff640b0aa9c167",
+          "react.mjs": "b32643142b032c6cbdfd007d7fa33e3a10edf6a1f617394d03af48b401d98b4f",
+          "worker.mjs": "d5f03b3451abbd1317fd31a439ee7108b647f70bd7dac02b62b4d16f22335319"
+        }
+      },
+      "route": "reviewed"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-npm-ledger",
+  "verifier": "f1a5533f0cd0b52c861aa480206c6542297cde06"
+}

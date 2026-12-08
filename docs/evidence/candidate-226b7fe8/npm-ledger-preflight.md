@@ -1,4 +1,18 @@
-# Preparing the five-host Ledger IO check
+# Five-host Ledger IO: candidate evidence and preflight
+
+The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/48138240896/job/147732451062)
+and its [independent replay](npm-ledger.json) qualify **10 immediate IO cases**:
+five hosts on each author route. The two clean builds on each route produced
+identical package bytes. The archived and relocated clients observed actual
+state changes, not just the types of the returned values. To repeat the replay:
+
+```sh
+node scripts/replay-candidate-npm-ledger.mjs "$CANDIDATE_CHECKOUT" \
+  48138240896 /tmp/ledger-replay.json
+```
+
+Use a new output filename. The typed-error and terminal-fault requirements
+are separate from these 10 cases.
 
 The two author routes use the same Lean functions but start from different inputs.
 The ordinary project selects its exports by name. The reviewed project uses the
@@ -28,9 +42,8 @@ checks in Node before and after moving each installation. They distinguish an
 immediate state change, an error returned as data, and a typed error thrown
 by Lean. The original source trees and both relocated installations matched.
 
-This is preparation, **not** candidate release credit. VO #1224 still requires
-matching independent candidate builds on both routes and execution in Node,
-strict TypeScript, a browser page, a mounted React component, and a worker.
+This historical control does not earn candidate release credit. The hosted
+receipt above supplies the separate candidate builds and installed runs.
 
 ## Distinguishing a declared error from a terminal fault
 

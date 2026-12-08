@@ -97,3 +97,19 @@ test("Fin credit is atomic and requires all four positions, post-failure recover
 		assert.equal(m.size,0);
 	}
 });
+
+test("recoverable Ledger observations alone qualify only IO, on both routes, and reject an incomplete browser or source",()=>{
+	const e=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),ledger=JSON.parse(readFileSync(new URL("ledger.json",e)));
+	const name="npm-ledger",raw=readFileSync(new URL(name+".json",e)),m=new Map();assert.equal(addNpmBoundsEffects(m,ledger,()=>raw,name),10);
+	for(const k of m.keys()) assert.ok(k.includes("/io/") && k.endsWith("/signature"));
+	for(const alter of [
+		r=>delete r.rows[1].consumers.browsers.webkit
+		, r=>{r.rows[1].facts.runtime.sha256="0".repeat(64);}
+		, r=>{r.rows[1].local.host.typescript.after=0;}
+		, r=>delete r.rows[1].author["RubyIO.lean"]
+	]) {
+		const r=JSON.parse(raw);alter(r);const b=Buffer.from(canonicalJson(r)),empty=new Map();
+		assert.throws(()=>addNpmBoundsEffects(empty,{...ledger,npmLedger: {...ledger.npmLedger,sha256: sha256(b)}},()=>b,name));
+		assert.equal(empty.size,0);
+	}
+});
