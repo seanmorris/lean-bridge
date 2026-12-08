@@ -287,3 +287,13 @@ node scripts/replay-candidate-php-wasm-corpus.mjs "$CANDIDATE_CHECKOUT" \
 ```
 
 Repeat for `php-wasm-compounds` and `php-wasm-structured-callables`. The optional last argument is an existing original ZIP. The [replay](../../../scripts/lib/candidate-php-wasm-installed.mjs) checks the actual three archives, the deployed package files, both Wasm libraries in the bundle, the public callers and all twelve execution arrangements. Repeated builds, browsers and loading modes do not multiply positions.
+
+### Perl primitive callbacks
+
+The [historical Perl runs](../perl-callables-20260918.json) exercised four interpreters, but each interpreter received a different runtime archive. They cannot establish that one CPAN release works on all four. The [candidate producer](../../../scripts/run-candidate-perl-callables.mjs) explicitly gives the original test all four paths, retains both independent builds and runs the unchanged public Perl program against each installed pair:
+
+- Perl 5.36.3 and 5.38.2, each threaded and unthreaded.
+- Prebuilt-only installation and the downstream XS-only fallback on each interpreter.
+- The same caller before and after moving the installed directory, with no Lean compiler or runtime path.
+
+The [caller check](../../../scripts/lib/candidate-perl-callables.mjs) matches all nineteen primitive results to the interpreter probe and to the ABI receipts from both distributions. The original negative test must also reject altered reviewed signatures before linking. No rows count until an original hosted artifact replays. This suite does not qualify structured callbacks, escaped callbacks or fields.

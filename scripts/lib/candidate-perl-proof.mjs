@@ -32,7 +32,29 @@ export function requireProofPerlVariants(manifest)
  */
 export async function runProofPerlInstall(input)
 {
+	const {load,caller,command}=input;
+	const {relocatePerlConsumer}=await load("tests/helpers/perl-relocated-consumer.mjs");
+	return runVerifiedPerlInstall(input,"LeanBridge::DirectProofErasure",async({root,runCopied,copiedCleanEnvironment,env})=>{
+		const first=await runCopied(command,["consumer.pl"],root,env); assert.equal(first.stderr,""); assert.equal(first.stdout,"direct-proof-perl:1005\n");
+		const moved=await relocatePerlConsumer({root,command,success: "direct-proof-perl",checks: 1005});
+		assert.equal(moved.consumerSha256,sha256(caller));
+		const extra=await runCopied(command,["-e",boundary],moved.installed,{...copiedCleanEnvironment,PERL5LIB: moved.library});
+		assert.equal(extra.stderr,""); assert.equal(extra.stdout,"bounds:3,arity:1,recovery:42\n");
+		return {prefix: join(moved.installed,"installed"),observation: {first: first.stdout,relocated: moved.repeatExecution,extra: extra.stdout,probe: sha256(boundary)}};
+	});
+}
+
+/**
+ * Install and trace exactly one component/runtime pair before calling the host-specific public consumer.
+ *
+ * @param input - Candidate helpers, exact archives, pinned Perl, install mode, caller and retention directory.
+ * @param componentModule - Module the component distribution must actually supply.
+ * @param execute - Runs and relocates the public consumer, returning its moved prefix and observation.
+ */
+export async function runVerifiedPerlInstall(input,componentModule,execute)
+{
 	const {load,configuration,command,mode,handoff,packages,caller,output}=input;
+	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables"].includes(componentModule));
 	assert.ok(perlProofConfigs.includes(configuration) && perlProofModes.includes(mode));
 	const {installCpanArchive}=await load("src/release/cpan-install.mjs");
 	const {readVerifiedCpanPackage}=await load("src/release/cpan-package.mjs");
@@ -40,9 +62,8 @@ export async function runProofPerlInstall(input)
 	const {copiedCleanEnvironment,runCopied}=await load("tests/helpers/copied-fixture-install.mjs");
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
 	const {checkedRecordPerlInstalledFiles,probeCheckedRecordPerl}=await load("tests/helpers/checked-record-perl-install.mjs");
-	const {relocatePerlConsumer}=await load("tests/helpers/perl-relocated-consumer.mjs");
 	const scratch=await mkdtemp(join(tmpdir(),"lb-perl-install-")), root=join(scratch,"consumer"), prefix=join(root,"installed");
-	const traces={}; await mkdir(output,{recursive: true});
+	const traces={},abis=[]; await mkdir(output,{recursive: true});
 	const save=(name,value)=>writeFile(join(output,name),canonicalJson(value),{flag: "wx"});
 	try
 	{
@@ -62,7 +83,7 @@ export async function runProofPerlInstall(input)
 			await runCopied("/usr/bin/tar",["--use-compress-program=/usr/bin/gzip","-xf",archive,"-C",inspection],root);
 			const dirs=await readdir(inspection); assert.deepEqual(dirs,[pkg.name+"-"+pkg.version]);
 			const packageRoot=join(inspection,dirs[0]), {manifest}=await readVerifiedCpanPackage(packageRoot);
-			assert.equal(manifest.module,role==="component" ? "LeanBridge::DirectProofErasure" : "LeanBridge::Runtime");
+			assert.equal(manifest.module,role==="component" ? componentModule : "LeanBridge::Runtime");
 			assert.equal(manifest.nativeRuntimeIdentity,pkg.runtimeIdentity); requireProofPerlVariants(manifest);
 			if(role==="runtime") runtime=manifest;
 			assert.equal(manifest.runtimeIdentity,runtime.runtimeIdentity);
@@ -75,6 +96,7 @@ export async function runProofPerlInstall(input)
 			const trace=await traceCpanInstall({packageRoot,installRoot});
 			const observed=await runCopied(command,["-I.","-MLeanBridgeBuild","-e","print JSON::PP->new->canonical->encode(LeanBridgeBuild::abi())"],packageRoot);
 			assert.deepEqual(receipt.abi,JSON.parse(observed.stdout)); assert.equal(abiKey(receipt.abi),expectedAbi(configuration));
+			abis.push(receipt.abi);
 			const variant=manifest.prebuilt.find(v=>canonicalJson(v.abi)===canonicalJson(receipt.abi)); assert.ok(variant);
 			if(mode==="prebuilt-only") assert.equal(receipt.outputSha256,manifest.files[variant.path]);
 			assert.equal(trace.operation,mode==="build-xs" ? "generated-xs-only" : "prebuilt-xs");
@@ -86,13 +108,9 @@ export async function runProofPerlInstall(input)
 		await writeFile(join(root,"consumer.pl"),caller,{flag: "wx"});
 		const files=await checkedRecordPerlInstalledFiles(prefix); await save("installed-files.json",files);
 		const env={...copiedCleanEnvironment,PERL5LIB: join(prefix,"lib/perl5")};
-		const first=await runCopied(command,["consumer.pl"],root,env); assert.equal(first.stderr,""); assert.equal(first.stdout,"direct-proof-perl:1005\n");
-		const moved=await relocatePerlConsumer({root,command,success: "direct-proof-perl",checks: 1005});
-		assert.equal(moved.consumerSha256,sha256(caller));
-		const extra=await runCopied(command,["-e",boundary],moved.installed,{...copiedCleanEnvironment,PERL5LIB: moved.library});
-		assert.equal(extra.stderr,""); assert.equal(extra.stdout,"bounds:3,arity:1,recovery:42\n");
-		assert.deepEqual(await checkedRecordPerlInstalledFiles(join(moved.installed,"installed")),files);
-		const row={configuration,mode,interpreter,traces,first: first.stdout,relocated: moved.repeatExecution,extra: extra.stdout,caller: sha256(caller),probe: sha256(boundary),files: sha256(canonicalJson(files))};
+		const moved=await execute({root,env,runCopied,copiedCleanEnvironment,interpreter,abis});
+		assert.deepEqual(await checkedRecordPerlInstalledFiles(moved.prefix),files);
+		const row={configuration,mode,interpreter,traces,...moved.observation,caller: sha256(caller),files: sha256(canonicalJson(files))};
 		await save("report.json",row); return row;
 	}
 	finally
