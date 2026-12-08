@@ -10,6 +10,27 @@ const fieldCases = {
 };
 const only = rows=>{ assert.equal(rows.length,1); return rows[0]; };
 
+const comparisons = {
+	lists: ["sequences: [[1, 2], [], [3, 4, 5]]","sequences: [[5, 4, 3], [], [2, 1]]","equal(api.transform(input), expected)"]
+	, compounds: ["choice: some({ ok: [1n << 200n, undefined] })","products: [[0xffffffff","choice: some({ ok: [(1n << 200n) + 1n","products: [[0,","for(const nested of","equal(api.transform({ ...input, choice, rows: [], nested })","equal(api.transform(input), expected)"]
+	, aliases: ["const packet = { count: 41","equal(api.packet(input), { ...input, count: 42 })"]
+	, variants: ["for(const current of values)","const input = { kind: \"packet\", value: { ...packet, current } }","equal(api.nested(input), input)"]
+	, recursive: ["const envelope = { tree: leaf, alternatives: [[tree], []]","equal(api.envelope(envelope), envelope)"]
+};
+
+/**
+ * Identify the actual field inputs and output comparisons in the caller whose digest
+ * is bound to Node, the browser page, React and the dedicated worker observations.
+ *
+ * @param pkg - Named candidate suite.
+ * @param source - Caller recovered from the candidate commit.
+ */
+export function checkJsFieldComparisons(pkg,source)
+{
+	assert.ok(Object.hasOwn(comparisons,pkg));
+	for(const marker of comparisons[pkg]) assert.ok(source.includes(marker),"Missing installed "+pkg+" field comparison: "+marker);
+}
+
 /**
  * Confirm the public value, record identity and actual field type in shipped metadata.
  *

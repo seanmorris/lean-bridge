@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { openCorpusUpload } from "./lib/candidate-corpus-upload.mjs";
 import { checkCorpusBuild,corpusCandidate,fieldPackages } from "./lib/candidate-npm-corpus.mjs";
-import { inspectFieldPositions } from "./lib/candidate-npm-field-positions.mjs";
+import { checkJsFieldComparisons,inspectFieldPositions } from "./lib/candidate-npm-field-positions.mjs";
 import { runStrictNpmCaller } from "./lib/candidate-ts-records.mjs";
 
 const [verifier,id,previous,output,...extra] = process.argv.slice(2);
@@ -23,6 +23,10 @@ try
 		results[pkg] = [];
 		try
 		{
+			const folder={lists: "list",compounds: "compound",aliases: "alias",variants: "variant",recursive: "recursive"}[pkg];
+			const caller=execFileSync("git",["show",corpusCandidate+":tests/fixtures/"+folder+"-consumers/npm.mjs"],{encoding: "utf8"});
+			checkJsFieldComparisons(pkg,caller);
+			for(const r of original.results[pkg]) assert.equal(sha256(caller),r.consumerSha256);
 			for(const pass of ["first","second"])
 			{
 				const build = join(extracted.root,pkg,pass);

@@ -7,7 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { generateJavaScriptPackage } from "../../src/backends/javascript/generate.mjs";
-import { checkFieldCalls,inspectFieldPositions } from "../../scripts/lib/candidate-npm-field-positions.mjs";
+import { checkFieldCalls,checkJsFieldComparisons,inspectFieldPositions } from "../../scripts/lib/candidate-npm-field-positions.mjs";
+import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { listReviewedIr } from "./list-fixture.mjs";
 import { compoundReviewedIr } from "./compound-fixture.mjs";
 import { aliasReviewedIr } from "./alias-fixture.mjs";
@@ -15,6 +16,15 @@ import { variantReviewedIr } from "./variant-fixture.mjs";
 import { recursiveReviewedIr } from "./recursive-fixture.mjs";
 
 const fixtures = {lists: listReviewedIr,compounds: compoundReviewedIr,aliases: aliasReviewedIr,variants: variantReviewedIr,recursive: recursiveReviewedIr};
+
+test("the original JS client must compare the field output; mentioning a type or passing a strict TS client is not sufficient",()=>{
+	for(const [pkg,caller,method] of [["lists","list","transform"],["compounds","compound","transform"],["aliases","alias","packet"],["variants","variant","nested"],["recursive","recursive","envelope"]])
+	{
+		const source=execFileSync("git",["show",corpusCandidate+":tests/fixtures/"+caller+"-consumers/npm.mjs"],{encoding: "utf8"});
+		checkJsFieldComparisons(pkg,source);
+		assert.throws(()=>checkJsFieldComparisons(pkg,source.replaceAll("equal(api."+method+"(","ignore(api."+method+"(")),/Missing installed/u);
+	}
+});
 
 test("field observations require the named member, its real type and the public entry point for that record",()=>{
 	let count = 0;
