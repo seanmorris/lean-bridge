@@ -4,8 +4,9 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
-The [Ledger IO receipt](npm-ledger-preflight.md) adds 10 immediate IO cases.
-Declared errors and terminal faults require separate evidence.
+The [Ledger IO and fault receipts](npm-ledger-preflight.md) add 10 immediate
+IO cases and 20 typed-error cases. The second run checked the difference
+between a recoverable declared error and a guest fault that retires the heap.
 
 The [npm Fin receipt](npm-fin-callbacks.md) covers 40 bounded input, output
 and callback positions, independently of the earlier nested field.

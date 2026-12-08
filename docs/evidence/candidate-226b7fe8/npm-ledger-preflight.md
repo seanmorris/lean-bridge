@@ -14,6 +14,18 @@ node scripts/replay-candidate-npm-ledger.mjs "$CANDIDATE_CHECKOUT" \
 Use a new output filename. The typed-error and terminal-fault requirements
 are separate from these 10 cases.
 
+The [paired fault run](https://github.com/seanmorris/lean-bridge/actions/runs/48144000975/job/147752896714)
+passed on the original packages, including all three browser engines. Its
+[independent replay](npm-ledger-faults.json) qualifies **20 additional cases**:
+the EIO and declared-error signatures. It observed eight native callback
+finishes before each fault and none afterward. In the worker case the parent
+continued making successful calls after each of the four workers retired.
+
+```sh
+node scripts/replay-candidate-npm-ledger-faults.mjs "$CANDIDATE_CHECKOUT" \
+  48144000975 /tmp/ledger-faults-replay.json
+```
+
 The two author routes use the same Lean functions but start from different inputs.
 The ordinary project selects its exports by name. The reviewed project uses the
 [saved interface](../../../tests/fixtures/candidate-npm-consumers/ledger-io.binding-ir.json)
