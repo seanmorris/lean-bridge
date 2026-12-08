@@ -74,7 +74,7 @@ export function nominalCandidateSlices(ledger, read)
 		, ["browser",ledger.nominalSubtypeBrowser,nominalPrimitiveSubtypeBrowserProfiles]
 		, ["python",ledger.nominalSubtypePython,["python"]]
 		, ["native",ledger.nominalSubtypeNative,nominalPrimitiveSubtypeNativeProfiles]
-		, ...Object.hasOwn(ledger,"nominalSubtypeJvm") ? [["jvm",ledger.nominalSubtypeJvm,nominalPrimitiveSubtypeJvmProfiles]] : []
+		, ["jvm",ledger.nominalSubtypeJvm,nominalPrimitiveSubtypeJvmProfiles]
 	]) {
 		const raw = read("nominal-subtype-"+lane);
 		assert.equal(sha256(raw),pin.sha256,"Wrong nominal-Subtype "+lane+" receipt");

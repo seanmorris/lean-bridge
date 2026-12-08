@@ -2,7 +2,7 @@
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**48 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, 6 for Python, and 12 for C and C++. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.
+**60 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.
 
 ```sh
 npm run --silent candidate:gaps -- --candidate 226b7fe8
@@ -55,4 +55,14 @@ The [C/C++ job](https://github.com/seanmorris/lean-bridge/actions/runs/478340071
 mkdir -p build
 TMPDIR="$PWD/build" node scripts/check-nominal-subtype-candidate.mjs --native \
   226b7fe8db2bfef130b0587bcfabd9b218e1f759 47834007107 build/native-47834007107-replay
+```
+
+## Java and Kotlin Maven coverage
+
+The [JVM job](https://github.com/seanmorris/lean-bridge/actions/runs/47842789995/job/146710558219) checked Java and Kotlin callers after offline installation, relocation and removal of the consumer sources. [VO #1224 receipt 5932](nominal-subtype-jvm.json) records the verified Maven JAR and POM for each of four selections (24 executions total). Java 22.0.2 and Kotlin 2.2.0 compiler and interpreter measurements are bound to the authenticated job log. Each language earns six nominal-Subtype cells; result-only evidence applies only to output.
+
+```sh
+mkdir -p build
+TMPDIR="$PWD/build" node scripts/check-nominal-subtype-candidate.mjs --jvm \
+  226b7fe8db2bfef130b0587bcfabd9b218e1f759 47842789995 build/jvm-47842789995-replay
 ```
