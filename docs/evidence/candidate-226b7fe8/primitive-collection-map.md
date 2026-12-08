@@ -273,6 +273,12 @@ The [primitive callbacks](native-wit-callables.json) and [compound values](nativ
 
 The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292/job/147421685567) passed. Its [verified receipt](native-wit-structured-callables.json) adds **40 collection positions** from eight shapes. Each route produced 3,493 callbacks and 52 expected rejections; the verifier checked both the recorded path and SHA-256 of each loaded library. For `wit-structured-callables`, the replay command selects this job and requires the other two uploads to have been skipped.
 
+### C and C++: copied and checked record fields
+
+The [native field workflow](../../../.github/workflows/candidate-native-fields.yml) collects two separate kinds of evidence in one runner. The copied collection suite mutates the public fields of `Records.Primitives`, checks the resulting Lean predicate, and exercises records nested in arrays. The checked-record suite uses `Packet.digit : Fin 10`, a checked word, and their proof-backed relation. It builds both author routes with full and result-only APIs. Each of the four selections has its own original upload.
+
+Only previously missing positions can count. The C/C++ suites target up to 64 copied-field and 20 nested checked-record positions; the existing native oracle already covers several of the fields. Historical control executions exercise the checker but do not count toward this candidate.
+
 ### Java and Kotlin: the array inside the record
 
 The [structured JVM run](https://github.com/seanmorris/lean-bridge/actions/runs/48004411333) used a record whose `rows` field is an array of optional strings. Both installed callers compare the array length and each element, including the empty array, and check that a nonempty array returned through a callback is a detached copy. The [receipt](jvm-array-field.json) ties these calls to the actual Java accessor and Kotlin field inside the shipped JARs. That adds one array field per host and authoring route, not a separate Option or String field.

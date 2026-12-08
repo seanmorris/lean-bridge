@@ -9,9 +9,14 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","php-native","php-wasm","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 assert.ok(only===undefined || (profile==="wit-wasi" && only==="wit-structured-callables"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
+if(profile==="native-fields")
+{
+	const {checkNativeCollectionBuild}=await import("./lib/candidate-native-collection.mjs");
+	suites={"native-collections": ["native","collections","COLLECTION"]};checkBuild=checkNativeCollectionBuild;
+}
 if(profile==="php-native")
 {
 	const {phpSuites,checkPhpBuild}=await import("./lib/candidate-php-corpus.mjs");

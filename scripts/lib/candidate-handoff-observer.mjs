@@ -51,7 +51,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
 	assert.ok(["native","php-wasm"].includes(profile));
-	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds)|(?:c|cpp)-(?:callables|structured-callables)|native-compounds|perl-callables)\.test\.mjs$/u);
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds)|(?:c|cpp)-(?:callables|structured-callables)|native-(?:compounds|collections)|perl-callables)\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
