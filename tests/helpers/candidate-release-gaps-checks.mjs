@@ -40,6 +40,18 @@ test("a fresh proof compiler pass cannot qualify host cells without both install
 	}
 });
 
+test("native proof positions require both archives, relocated executions and negative callers",()=>{
+	const l=JSON.parse(receiptBytes("ledger")), pin=l.directProof.find(p=>p.key==="native");
+	const check=(r,map)=>{const bytes=Buffer.from(JSON.stringify(r));
+		addDirectProofCells(map,{...l,directProof: [{...pin,sha256: sha256(bytes)}]},k=>k==="direct-proof-native" ? bytes : receiptBytes(k));
+	};
+	const map=new Map(); check(JSON.parse(receiptBytes("direct-proof-native")),map); assert.equal(map.size,8);
+	for(const mutate of [r=>{r.routes[0].verified.executions--;},r=>{r.routes[1].verified.rejectedProofArguments=0;},r=>{r.routes[1].build.archives={};}])
+	{
+		const r=JSON.parse(receiptBytes("direct-proof-native")); mutate(r); assert.throws(()=>check(r,new Map()));
+	}
+});
+
 test("candidate integrity controls are bound to both original uploads, not to type positions",()=>{
 	const l=JSON.parse(receiptBytes("ledger")), bytes=receiptBytes("handoff-integrity"), r=JSON.parse(bytes);
 	assert.equal(sha256(bytes),l.handoffIntegrity.sha256);
@@ -267,9 +279,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families["checked-value"].withCandidateSlice,60);
 	assert.equal(families.primitive.withCandidateSlice,1688);
 	assert.equal(families.collection.withCandidateSlice,690);
-	assert.equal(families.proof.withCandidateSlice,20);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2470);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4262);
+	assert.equal(families.proof.withCandidateSlice,28);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2478);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4254);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

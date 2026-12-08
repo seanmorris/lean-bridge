@@ -20,7 +20,7 @@ export function addDirectProofCells(exact,ledger,read)
 	assert.equal(control.hosted.run,candidateProofId);
 	for(const pin of ledger.directProof)
 	{
-		assert.equal(pin.key,"npm","New host profiles require review of their installed callers and toolchains");
+		assert.ok(["npm","native"].includes(pin.key),"New host profiles require review of their installed callers and toolchains");
 		const lane=directProofErasureHostedLanes.find(l=>l.key===pin.key), raw=read("direct-proof-"+pin.key);
 		assert.equal(sha256(raw),pin.sha256);
 		const r=JSON.parse(raw); assert.equal(r.candidate,ledger.candidate); assert.equal(r.key,pin.key);
@@ -31,16 +31,24 @@ export function addDirectProofCells(exact,ledger,read)
 		assert.deepEqual(r.profiles,lane.profiles); assert.deepEqual(r.routes.map(x=>x.route),["ordinary","reviewed"]);
 		for(const row of r.routes)
 		{
-			assert.deepEqual(row.verified,{
-				route: row.route,producerCommit: ledger.candidate,profiles: r.profiles
-				, checks: 1005,executions: 2,rejections: 4,browserProfiles: 3
-			});
+			const identity={route: row.route,producerCommit: ledger.candidate,profiles: r.profiles};
 			assert.deepEqual([row.build.erasedProofs,row.build.runtimeParameters],[2,1]);
-			const ts=row.typescript; assert.equal(ts.sourceSha256,"2c4b6f4c9f0ee80feac7cd82a9ba7ef9c557b7b630eeeb014c39952af69511c9");
-			assert.match(ts.emittedSha256,/^[a-f0-9]{64}$/u); assert.match(ts.compilerSha256,/^[a-f0-9]{64}$/u);
-			assert.deepEqual(ts.result,{arity: 1,values: [0,1,2147483647,4294967295],rejected: 4,recovered: 42});
-			assert.deepEqual([ts.receiptSha256,ts.component,ts.runtime],[row.receipt,row.build.componentArchiveSha256,row.build.runtimeArchiveSha256]);
-			assert.equal(row.receipt,row.build.receiptSha256);
+			if(pin.key==="native")
+			{
+				assert.deepEqual(row.verified,{...identity,checks: 2010,executions: 4,rejectedProofArguments: 2});
+				assert.equal(row.receipt,row.build.packageSetReceiptSha256);
+				assert.deepEqual(Object.keys(row.build.archives),r.profiles.map(p=>"archives/directprooferasure-1.0.0-"+p+".tar.gz"));
+				for(const hash of Object.values(row.build.archives)) assert.match(hash,/^[a-f0-9]{64}$/u);
+			}
+			else
+			{
+				assert.deepEqual(row.verified,{...identity,checks: 1005,executions: 2,rejections: 4,browserProfiles: 3});
+				const ts=row.typescript; assert.equal(ts.sourceSha256,"2c4b6f4c9f0ee80feac7cd82a9ba7ef9c557b7b630eeeb014c39952af69511c9");
+				assert.match(ts.emittedSha256,/^[a-f0-9]{64}$/u); assert.match(ts.compilerSha256,/^[a-f0-9]{64}$/u);
+				assert.deepEqual(ts.result,{arity: 1,values: [0,1,2147483647,4294967295],rejected: 4,recovered: 42});
+				assert.deepEqual([ts.receiptSha256,ts.component,ts.runtime],[row.receipt,row.build.componentArchiveSha256,row.build.runtimeArchiveSha256]);
+				assert.equal(row.receipt,row.build.receiptSha256);
+			}
 			for(const profile of r.profiles) for(const pos of ["parameter","signature"])
 			{
 				const id=[profile,"proof",row.route==="ordinary" ? "ordinary-source" : "reviewed-ir",pos].join("/");
