@@ -169,6 +169,12 @@ node scripts/read-candidate-oracle-answers.mjs "$ORIGINAL_NATIVE_ORACLE_ZIP" | \
   cmp - docs/evidence/candidate-226b7fe8/oracle-answers.json
 ```
 
+To recompute the answers independently, pass a clean checkout of the pinned candidate and the prefix of its Lean 4.32.2 installation. This runs the two Lean source projects with their local dependency fixtures, without downloading packages or building a native distribution:
+
+```sh
+node scripts/check-candidate-lean-oracle.mjs "$CANDIDATE_CHECKOUT" "$LEAN_PREFIX"
+```
+
 The [Composer and WIT job](../../../.github/workflows/candidate-component-oracle.yml) builds both packages from a shared compiled model, twice for each project and route. The downstream PHP callers install the Composer archive offline. The WIT caller uses the packaged Wasmtime host after relocation. Each must match the existing Lean answers **and** pass its own error, isolation and toolchain checks. Each project/route has its own upload, so a failed selection does not require rebuilding the others to inspect their evidence. PHP-Wasm is a separate host and gets no coverage from this job.
 
 After the job finishes, replay each selection into its own new receipt:
