@@ -1,9 +1,10 @@
 /** @file Verify an original candidate proof-erasure job or package lane without copying the entire matrix to disk. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir,readFile,realpath,rm,stat,statfs,writeFile } from "node:fs/promises";
+import { mkdir,mkdtemp,readFile,realpath,rm,stat,statfs,symlink,writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname,join } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusApi } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
@@ -54,12 +55,21 @@ else
 	const extracted=await extractCallbackSubtypeHostedArtifact(zip);
 	try
 	{
+		// Export code from the pinned tree. A sparse release checkout may omit even
+		// an indirectly imported browser helper. Never borrow a checker from HEAD.
+		const code=await mkdtemp(join(extracted.root,"checker-"));
+		execFileSync("bash",["-c",'set -euo pipefail; git archive "$1" scripts src schema config tests/helpers tests/fixtures site package.json package-lock.json | tar -xf - -C "$2"',"candidate-checker",corpusCandidate,code],{cwd});
+		const req=createRequire(join(cwd,"package.json")), ts=req.resolve("typescript/package.json");
+		const lock=JSON.parse(await readFile(join(code,"package-lock.json")));
+		assert.equal(JSON.parse(await readFile(ts)).version,lock.packages["node_modules/typescript"].version);
+		await symlink(dirname(dirname(ts)),join(code,"node_modules"),"dir");
 		const routes=[];
 		for(const route of ["ordinary","reviewed"])
 		{
 			const dir=join(extracted.root,route), records=join(dir,"records"), checker="scripts/check-direct-proof-erasure-"+lane.checker+"-ci.mjs";
 			const tap=await readFile(join(dir,"run.tap")); checkProofRouteTap(tap,lane,route);
-			const args=[checker,...lane.group ? ["--group",lane.group] : [],...lane.profile ? ["--profile",lane.profile] : [],"--route",route,"--producer",corpusCandidate,"--directory",records,"--tap",join(dir,"run.tap")];
+			const entry=join(code,checker); assert.deepEqual(await readFile(entry),git("show",corpusCandidate+":"+checker));
+			const args=[entry,...lane.group ? ["--group",lane.group] : [],...lane.profile ? ["--profile",lane.profile] : [],"--route",route,"--producer",corpusCandidate,"--directory",records,"--tap",join(dir,"run.tap")];
 			const actual=execFileSync(process.execPath,args,{cwd,timeout: 300000,maxBuffer: 16<<20});
 			assert.deepEqual(actual,await readFile(join(dir,"verified.json")));
 			const verified=JSON.parse(actual); assert.equal(verified.producerCommit,corpusCandidate); assert.equal(verified.route,route);

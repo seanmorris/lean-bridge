@@ -1,0 +1,51 @@
+/** @file Qualify only the erased direct argument and public signature of the installed package. */
+import assert from "node:assert/strict";
+import { sha256 } from "../../src/capsule/node.mjs";
+import { directProofErasureHostedLanes } from "../../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
+import { candidateProofId } from "./candidate-proof-jobs.mjs";
+
+/**
+ * The compiler refusal control is a prerequisite, never an installed position.
+ * Every accepted lane also needs its own authenticated bytes and installed callers.
+ *
+ * @param exact - Previously qualified positions.
+ * @param ledger - Candidate and per-lane replay receipt pins.
+ * @param read - Compact receipt reader.
+ */
+export function addDirectProofCells(exact,ledger,read)
+{
+	const bytes=read("proof-refusal-control"); assert.equal(sha256(bytes),"b6317f6e59b1e1ac7ace96b74c526c95c631337805b83e858887992cd6a04868");
+	const control=JSON.parse(bytes);
+	assert.equal(control.candidate,ledger.candidate); assert.equal(control.scope,"compiler-control-no-host-cells");
+	assert.equal(control.hosted.run,candidateProofId);
+	for(const pin of ledger.directProof)
+	{
+		assert.equal(pin.key,"npm","New host profiles require review of their installed callers and toolchains");
+		const lane=directProofErasureHostedLanes.find(l=>l.key===pin.key), raw=read("direct-proof-"+pin.key);
+		assert.equal(sha256(raw),pin.sha256);
+		const r=JSON.parse(raw); assert.equal(r.candidate,ledger.candidate); assert.equal(r.key,pin.key);
+		assert.equal(r.scope,"installed-direct-proof-parameter-and-signature");
+		assert.deepEqual([r.hosted.run,r.hosted.attempt,r.hosted.workflow],[control.hosted.run,control.hosted.attempt,control.hosted.workflow]);
+		assert.equal(r.hosted.name,lane.job); assert.equal(r.hosted.job,pin.job);
+		assert.deepEqual([r.artifact.id,r.artifact.digest,r.artifact.name],[pin.upload,pin.digest,lane.artifactPrefix+"-"+ledger.candidate]);
+		assert.deepEqual(r.profiles,lane.profiles); assert.deepEqual(r.routes.map(x=>x.route),["ordinary","reviewed"]);
+		for(const row of r.routes)
+		{
+			assert.deepEqual(row.verified,{
+				route: row.route,producerCommit: ledger.candidate,profiles: r.profiles
+				, checks: 1005,executions: 2,rejections: 4,browserProfiles: 3
+			});
+			assert.deepEqual([row.build.erasedProofs,row.build.runtimeParameters],[2,1]);
+			const ts=row.typescript; assert.equal(ts.sourceSha256,"2c4b6f4c9f0ee80feac7cd82a9ba7ef9c557b7b630eeeb014c39952af69511c9");
+			assert.match(ts.emittedSha256,/^[a-f0-9]{64}$/u); assert.match(ts.compilerSha256,/^[a-f0-9]{64}$/u);
+			assert.deepEqual(ts.result,{arity: 1,values: [0,1,2147483647,4294967295],rejected: 4,recovered: 42});
+			assert.deepEqual([ts.receiptSha256,ts.component,ts.runtime],[row.receipt,row.build.componentArchiveSha256,row.build.runtimeArchiveSha256]);
+			assert.equal(row.receipt,row.build.receiptSha256);
+			for(const profile of r.profiles) for(const pos of ["parameter","signature"])
+			{
+				const id=[profile,"proof",row.route==="ordinary" ? "ordinary-source" : "reviewed-ir",pos].join("/");
+				assert.ok(!exact.has(id),id); exact.set(id,{evidence: "direct-proof-"+pin.key,voComment: pin.voComment});
+			}
+		}
+	}
+}

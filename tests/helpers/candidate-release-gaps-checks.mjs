@@ -13,6 +13,7 @@ import { candidateProofJob,checkProofRouteTap,proofControlTap } from "../../scri
 import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-archive.mjs";
 import { checkRustVendor } from "../../scripts/lib/candidate-rust-corpus.mjs";
 import { rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
+import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -24,6 +25,20 @@ const ledger = JSON.parse(read("ledger"));
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("a fresh proof compiler pass cannot qualify host cells without both installed routes and executed TypeScript",()=>{
+	const l=JSON.parse(receiptBytes("ledger")), map=new Map(), [pin]=l.directProof;
+	addDirectProofCells(map,{...l,directProof: [pin]},receiptBytes); assert.equal(map.size,20);
+	assert.ok([...map.keys()].every(k=>k.endsWith("/signature") || k.endsWith("/parameter")));
+	for(const change of [
+		r=>{delete r.routes[0].typescript;},r=>{r.routes.pop();}
+		, r=>{r.routes[1].build.erasedProofs=0;}
+		, r=>{r.profiles.push("python");},r=>{r.hosted.attempt++;}
+	]){
+		const r=JSON.parse(receiptBytes("direct-proof-npm")); change(r); const bytes=Buffer.from(JSON.stringify(r));
+		assert.throws(()=>addDirectProofCells(new Map(),{...l,directProof: [{...pin,sha256: sha256(bytes)}]},k=>k==="direct-proof-npm" ? bytes : receiptBytes(k)));
+	}
+});
 
 test("candidate integrity controls are bound to both original uploads, not to type positions",()=>{
 	const l=JSON.parse(receiptBytes("ledger")), bytes=receiptBytes("handoff-integrity"), r=JSON.parse(bytes);
@@ -252,8 +267,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families["checked-value"].withCandidateSlice,60);
 	assert.equal(families.primitive.withCandidateSlice,1688);
 	assert.equal(families.collection.withCandidateSlice,690);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2450);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4282);
+	assert.equal(families.proof.withCandidateSlice,20);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2470);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4262);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
