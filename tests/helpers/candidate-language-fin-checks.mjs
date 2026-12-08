@@ -1,6 +1,7 @@
 /** @file Distinguish which party supplies a checked callback value and which type carries the field bound. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import {mkdtemp,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -9,6 +10,7 @@ import {sha256,canonicalJson} from "../../src/capsule/node.mjs";
 import {languageFinContract,finLanguageTrees,finBoundaryOutput} from "../../scripts/lib/candidate-language-fin.mjs";
 import {checkLanguageFinTrace} from "../../scripts/lib/candidate-language-fin-replay.mjs";
 import {checkFinVendor} from "../../scripts/lib/candidate-language-fin-archives.mjs";
+import {addLanguageFinCells} from "../../scripts/lib/candidate-language-fin-cells.mjs";
 import {callbackFinReviewedIr} from "./callback-fin-fixture.mjs";
 import {reviewedCallbackFinReview} from "./reviewed-callback-fin-fixture.mjs";
 
@@ -67,4 +69,16 @@ test("the offline Cargo verifier opens the retained registry and checks its lock
 	}
 	finally
 {await rm(dir,{recursive: true});}
+});
+test("the exact ledger admits 12 distinct arguments and fields and keeps all six broader callback replies open",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir)),ledger=JSON.parse(read("ledger"));
+	const rows=new Map();assert.equal(addLanguageFinCells(rows,ledger,read),12);
+	assert.ok([...rows.keys()].every(k=>/^(ruby|python|rust)\/fin\/(ordinary-source|reviewed-ir)\/(field|callback-parameter)$/u.test(k)));
+	const collision=new Map([[rows.keys().next().value,{evidence: "another run"}]]);assert.throws(()=>addLanguageFinCells(collision,ledger,read));assert.equal(collision.size,1);
+	for(const mutate of [r=>{r.routes[1].runs.python.shift();},r=>{r.routes[0].runs.rust.sourceRemoved=false;},r=>{r.routes[0].contract.positions.push("parameter");},r=>{r.routes[1].runs.ruby.archive=r.routes[0].runs.ruby.archive;},r=>{r.hosted.uploads.reviewed=r.hosted.uploads.ordinary;},r=>{r.log="0".repeat(64);},r=>{r.routes[1].runs.python[1].observations[1].outputs.pop();}])
+	{
+		const data=JSON.parse(read("language-fin"));mutate(data);const raw=Buffer.from(canonicalJson(data)),m=new Map();
+		const edited={...ledger,languageFin: {...ledger.languageFin,sha256: sha256(raw)}};
+		assert.throws(()=>addLanguageFinCells(m,edited,n=>n==="language-fin"?raw:read(n)));assert.equal(m.size,0);
+	}
 });

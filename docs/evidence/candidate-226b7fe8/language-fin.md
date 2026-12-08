@@ -18,4 +18,26 @@ Alongside the original public clients, the [Python](../../../tests/fixtures/cand
 [Rust](../../../tests/fixtures/candidate-fin-consumers/bounds.rs) probes exercise
 every valid scalar digit, reject 10 and a 201-bit integer, recover, and cross
 the upper bound in a record field. The callback must observe 0 through 4 in order.
-Only an independently replayed candidate upload can add positions to the ledger.
+
+The [hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/48127071511/job/147692853487)
+passed. The [replayed receipt](language-fin.json) covers 12 cases: a bounded
+callback argument and a bounded record field on each host and authoring route.
+The second Python interpreter checks compatibility; it does not add matrix cases.
+
+Six callback-result cases remain open. Lean produced the values that the
+installed clients received from `counter`. In the other direction, the
+[canonical build check](language-fin-refusal.json) added `ReviewedCallbacks.three`,
+whose argument has type `Fin 3 → Fin 3`. On both routes the candidate compiler
+refused it: a failed host reply must leave a valid Lean value, and a bare
+`Fin` has no unbounded fallback. No package was emitted. This refusal is not
+one of the 34 expected proof refusals and does not count as installed evidence.
+Replies inside an `Option` have a possible fallback (`none`) and need their
+own installed tests.
+
+To verify the original uploads and reproduce the separate compiler control,
+use a clean checkout of the pinned candidate and new output paths:
+
+```sh
+node scripts/replay-candidate-language-fin.mjs "$CANDIDATE_CHECKOUT" build/fin-replay.json
+LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)" node scripts/check-candidate-language-fin-refusal.mjs "$CANDIDATE_CHECKOUT" build/fin-refusal.json
+```
