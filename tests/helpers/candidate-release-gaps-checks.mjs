@@ -129,6 +129,10 @@ test("an original candidate dispatch cannot stand in for a scoped verifier tag, 
 	const v=ledger.pythonCorpus.verifier,prior={event: "create",head_sha: v,path: ".github/workflows/candidate-native-delivery.yml",head_branch: "ci/vo1224-python-corpus/"+v};
 	assert.equal(checkCorpusProducer("python-corpus",v,prior).original,false);
 	assert.throws(()=>checkCorpusProducer("python-corpus",v,{...prior,event: "workflow_dispatch"}));
+	const sparse={...prior,path: ".github/workflows/candidate-npm-corpus.yml",head_branch: "ci/vo1224-npm-nested-records/"+v};
+	assert.equal(checkCorpusProducer("npm-nested-records",v,sparse).artifactPrefix,"candidate-npm-nested-records-"+sha);
+	assert.throws(()=>checkCorpusProducer("npm-nested-records",v,{...sparse,head_branch: "ci/vo1224-npm-fields/"+v}));
+	assert.throws(()=>checkCorpusProducer("npm-nested-records",sha,run));
 });
 
 test("Python identity rejects a sibling wheel, missing build, or cross-route caller trace without partial credit",()=>{

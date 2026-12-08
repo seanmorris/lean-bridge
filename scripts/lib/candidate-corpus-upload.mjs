@@ -10,7 +10,8 @@ import { downloadOwnedCandidateZip } from "./owned-candidate-replay.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 const lanes = {
-	"npm-corpus": ["Installed primitive callbacks, structured callbacks and record fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
+	"npm-nested-records": ["Four nested checked-record selections from the sparse candidate",100,180,"Build the locked engine and shared Wasm runtime once","Run all four original nested checked-record selections","Retain nested packages, controls and installed reports"]
+	, "npm-corpus": ["Installed primitive callbacks, structured callbacks and record fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
 	, "nested-checked-record-browser": ["Four nested checked-record selections in Node and three browsers",100,180,"Build the locked component engine","Build the pinned shared Wasm runtime","Require both author routes and both API modes","Preserve complete and partial installed records"]
 	, "python-proof": ["Install the original proof wheels on CPython 3.11 and 3.12",1,2,"Install locked checker dependencies","Replay the original upload and run both installed callers","Retain the two-floor receipt and original route reports"]
 	, "proof-archives": ["Verify original Maven, WIT and PHP proof archives",2,4,"Install locked checker dependencies","Replay the three original uploads serially","Retain compact replays and original route records"]
@@ -45,7 +46,7 @@ export function checkCorpusProducer(lane,verifier,run)
 {
 	assert.ok(Object.hasOwn(lanes,lane)); assert.match(verifier,/^[a-f0-9]{40}$/u);
 	const original=lane==="nested-checked-record-browser",tag="ci/vo1224-"+lane+"/";
-	const suite=({"npm-fields": "npm-corpus","jvm-structured": "jvm-corpus","oracle-native": "native-delivery","dotnet-corpus": "native-delivery","rust-corpus": "native-delivery","ruby-corpus": "native-delivery","python-corpus": "native-delivery","perl-proof": "native-delivery"}[lane]??lane);
+	const suite=({"npm-nested-records": "npm-corpus","npm-fields": "npm-corpus","jvm-structured": "jvm-corpus","oracle-native": "native-delivery","dotnet-corpus": "native-delivery","rust-corpus": "native-delivery","ruby-corpus": "native-delivery","python-corpus": "native-delivery","perl-proof": "native-delivery"}[lane]??lane);
 	const workflow=".github/workflows/"+(original ? lane : "candidate-"+suite)+".yml";
 	if(original) assert.equal(verifier,corpusCandidate);
 	assert.deepEqual([run.event,run.head_sha,run.path,run.head_branch],[

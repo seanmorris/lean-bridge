@@ -9,14 +9,16 @@ import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { runStrictNestedCaller } from "./lib/candidate-ts-records.mjs";
 import { nestedCheckedRecordNpmRoutes } from "../tests/helpers/nested-checked-record-npm-fixture.mjs";
 
-const [checkout,id,out,savedZip,...extra]=process.argv.slice(2); assert.ok(out && !extra.length);
+const args=process.argv.slice(2),scoped=args[0]==="--verifier";
+const verifier=scoped ? args.splice(0,2)[1] : corpusCandidate;
+const [checkout,id,out,savedZip,...extra]=args; assert.ok(out && !extra.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
 assert.equal(git("rev-parse","HEAD"),corpusCandidate); assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 const checker="scripts/check-nested-checked-record-browser-ci.mjs",lane="nested-checked-record-browser";
-const {root,extracted,hostedRun}=await openCorpusUpload(lane,corpusCandidate,id,out,savedZip);
+const {root,extracted,hostedRun}=await openCorpusUpload(scoped ? "npm-nested-records" : lane,verifier,id,out,savedZip);
 try
 {
-	const base=join(extracted.root,lane+"-ci"),routes=[];
+	const base=scoped ? extracted.root : join(extracted.root,lane+"-ci"),routes=[];
 	for(const route of nestedCheckedRecordNpmRoutes)
 	{
 		const dir=join(base,"records",route),tests=join(base,route);
@@ -37,7 +39,7 @@ try
 	}
 	assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 	const compact=canonicalJson({
-		schemaVersion: 1,candidate: corpusCandidate
+		schemaVersion: 1,candidate: corpusCandidate,verifier
 		, scope: "installed-nested-record-npm"
 		, hosted: hostedRun,checker: sha256(await readFile(join(cwd,checker))),routes
 	});
