@@ -1,0 +1,479 @@
+{
+  "attempt": 1,
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "conclusion": "success",
+  "donorReview": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+  "job": 147857439851,
+  "log": "910f589b5365826e29de9a18f22de1f978b9be93aab13ee0bc63084bcf0434be",
+  "qualified": [
+    "python",
+    "ruby",
+    "rust"
+  ],
+  "routes": {
+    "ordinary": {
+      "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+      "comparison": "b84382c11351cfafc04e77f30ae103dd20550bf5a3c5392ecaf40ce435a69004",
+      "contract": {
+        "constructor": "CallbackSubtypes.checkedPositive",
+        "payload": [
+          "nat"
+        ],
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "subtype"
+      },
+      "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+      "packages": {
+        "python": {
+          "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+          "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "0fd4ed7295822269e5858317dc3e679e7334d624c493ee40c74dff677d8d23e9",
+          "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+          "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+          "requires": [
+            "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+          "target": "pypi"
+        },
+        "ruby": {
+          "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+          "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "aa1c1982b1d5d92b57d056f2bb366d2a6677c592c718e6da4e938525b4584ed7",
+          "inner": "6a47fba10058200bb7a284f87e885aaa4bbb4eb0ff3c2551f9f48482951fda86",
+          "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+          "target": "rubygems"
+        },
+        "rust": {
+          "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+          "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "3ec13fb9de84c2929117d8a41c45700be615bfe6c37d04cd830b87080df48b4e",
+          "inner": "72ad57e13d6dab7e3fa38ccbce9d2995b63280e605c0875a29b4c85edce90454",
+          "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+          "target": "cargo"
+        }
+      },
+      "receipt": "1d80ef4957e4902134068934dfa5944d43dedd799a101c213d0bd597a6ffbab8",
+      "route": "ordinary",
+      "runs": {
+        "python": [
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": null,
+            "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+          "bounds": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "source": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+        },
+        "rust": {
+          "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+          "bounds": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "executables": {
+            "bounds": "0a6beb61c37c545bbac36c657972c7fd20d65082ea69bb0a7c2d8e0efec15b69",
+            "consumer": "b6d8974ebfdc970f70cb69a4d49514267f0f6cb8462f60b6972aedac8a09f730"
+          },
+          "lock": "49412c15ffc74375c83cd121f85838feef469a97570fea38fcc2b1184cc93bf6",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "source": "12de593929a64b0cdd3313d80ddb44b8c4f21021ee96a227b9ab391f811f309e",
+          "sourceRemoved": true
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "50054999aa4002ea2ca107ad87b94990900759d21ba156d819eb211a303000a6",
+      "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": [],
+      "vendor": {
+        "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "files": 685,
+        "lock": "ba6103310d53a0c9dea61441476788c1161f2d7258ccef4b04791d22b4e482e2",
+        "packages": 14
+      }
+    },
+    "reviewed": {
+      "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+      "comparison": "7cd0e4fcef660e7ebf0359f750345bb22b1761e7b9b6063143cbbb6d5b312380",
+      "contract": {
+        "constructor": "CallbackSubtypes.checkedPositive",
+        "payload": [
+          "nat"
+        ],
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "subtype"
+      },
+      "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+      "packages": {
+        "python": {
+          "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+          "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "88fbf9d70cd7c35eb2f3449001fa04737d9fe431e476711afc9910efbb24ce26",
+          "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+          "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+          "requires": [
+            "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+          "target": "pypi"
+        },
+        "ruby": {
+          "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+          "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "3f5800d06a5575e60cb57435713979c6cc32dbf3b1b001b19438550668561b9a",
+          "inner": "1b0958d46dabaa5998102aad6f55a832bfc583cc18c74744f2db65a0d1f35ec3",
+          "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+          "target": "rubygems"
+        },
+        "rust": {
+          "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+          "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "32cdd599d50e91283249cbdfbd387c56bd9024926351e1092cc707de85a49ccb",
+          "inner": "821d69987d08343eab8c2cc327ae566854309305e0c97e7cbdb5aead3cf46f2f",
+          "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+          "target": "cargo"
+        }
+      },
+      "receipt": "08d5bb3929cba7e05b8ba495c480fec73c2eebe6dd795551bdd6e957466f0375",
+      "route": "reviewed",
+      "runs": {
+        "python": [
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": null,
+            "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+          "bounds": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "source": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+        },
+        "rust": {
+          "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+          "bounds": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "executables": {
+            "bounds": "9cb3fc60210f8a683be6a67089581f0b6bc5157ba856578f338323770e0baa16",
+            "consumer": "9f14bf69f1291758bc7edb09967a3ff580cc7922b4fc9189a255a4854fd7c84d"
+          },
+          "lock": "49412c15ffc74375c83cd121f85838feef469a97570fea38fcc2b1184cc93bf6",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "source": "12de593929a64b0cdd3313d80ddb44b8c4f21021ee96a227b9ab391f811f309e",
+          "sourceRemoved": true
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "50054999aa4002ea2ca107ad87b94990900759d21ba156d819eb211a303000a6",
+      "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": [],
+      "vendor": {
+        "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "files": 685,
+        "lock": "ba6103310d53a0c9dea61441476788c1161f2d7258ccef4b04791d22b4e482e2",
+        "packages": 14
+      }
+    }
+  },
+  "run": 48173538286,
+  "schemaVersion": 1,
+  "scope": "installed-portable-callback-subtype",
+  "uploads": {
+    "ordinary": {
+      "bytes": 154381413,
+      "comparison": "b84382c11351cfafc04e77f30ae103dd20550bf5a3c5392ecaf40ce435a69004",
+      "digest": "sha256:0a863e29e63cdaec2deea707feab5926db6f59459774cb2a09d051429ded6c28",
+      "id": 16223583876
+    },
+    "reviewed": {
+      "bytes": 154439370,
+      "comparison": "7cd0e4fcef660e7ebf0359f750345bb22b1761e7b9b6063143cbbb6d5b312380",
+      "digest": "sha256:86e4c0537c64792df70ea22e7d556d2e17b712757d8e64308e08fe414199f33c",
+      "id": 16224516954
+    }
+  },
+  "verifier": "647c992897667151321fc94dd196510a962d9682"
+}

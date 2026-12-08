@@ -44,6 +44,10 @@ for(const route of ["ordinary","reviewed"]) test("proof erasure in the actual "+
 		x=>x.types.find(t=>t.id===contract.record).fields.push({name: "ordered",type: {kind: "primitive",name: "bool"}})
 		, x=>{x.types.find(t=>t.id===contract.record).fields[0].name="left";}
 		, x=>{x.declarations.find(f=>f.name==="callHost").parameters=[];}
+		, x=>{
+			const fn=x.declarations.find(f=>f.name==="callHost"),callback=x.types.find(t=>t.id===fn.parameters[0].type.id);
+			callback.callable.result.type={kind: "primitive",name: "nat"};
+		}
 	]){const bad=structuredClone(ir);edit(bad);assert.throws(()=>callbackProofContract(bad,lean));}
 	await assert.rejects(inspectProofHandoff(d,{...row,component: "0".repeat(64)},lean));
 	assert.equal(addCallbackProofCells(new Map(),{},()=>{throw new Error("read unpinned receipt");}),0);

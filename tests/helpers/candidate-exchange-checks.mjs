@@ -18,10 +18,28 @@ import {checkPortableFieldReport,portableFieldFiles,portableFieldSites} from "..
 import {addPortableFieldCells} from "../../scripts/lib/candidate-portable-field-cells.mjs";
 import {checkZendPrices} from "../../scripts/lib/candidate-zend-fields.mjs";
 import {addZendPriceCells} from "../../scripts/lib/candidate-zend-price-cells.mjs";
+import {addPortableCheckedCells} from "../../scripts/lib/candidate-portable-checked-cells.mjs";
 import {checkPortableCheckedObservations,portableCheckedClient} from "../../scripts/lib/candidate-portable-checked.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("portable checked callback evidence adds 36 separate positions without counting versions or refusing returns as data",()=>{
+	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+	const cells=new Map();assert.equal(addPortableCheckedCells(cells,ledger,read),36);
+	for(const host of ["python","ruby","rust"])for(const route of ["ordinary-source","reviewed-ir"])
+	{
+		assert.equal(cells.get([host,"proof",route,"callback-result"].join("/")).evidence,"portable-callback-checked-record");
+		assert.equal(cells.has([host,"proof",route,"result"].join("/")),false);
+	}
+	const blocked=new Map([["rust/subtype/reviewed-ir/callback-result",{evidence: "other"}]]);
+	assert.throws(()=>addPortableCheckedCells(blocked,ledger,read));assert.equal(blocked.size,1);
+	for(const edit of [r=>{r.routes.reviewed.runs.python.pop();},r=>{r.routes.reviewed.receipt=r.routes.ordinary.receipt;},r=>{r.routes.ordinary.proof.erased="missing";}])
+	{
+		const name="portable-callback-checked-record",r=JSON.parse(read(name));edit(r);
+		const raw=Buffer.from(canonicalJson(r)),next=structuredClone(ledger),empty=new Map();next.portableChecked["callback-checked-record"].sha256=sha256(raw);
+		assert.throws(()=>addPortableCheckedCells(empty,next,k=>k===name?raw:read(k)));assert.equal(empty.size,0);
+	}
+});
 test("checked callback receipts distinguish refusal, exact wide return and post-refusal recovery after relocation",()=>{
 	for(const [suite,payload] of [["callback-checked-record","record,1,3,1361129467683753853853498429727072845831,1,0,3\n"],["callback-subtype","subtype,1,1361129467683753853853498429727072845831,2,1,3\n"]])
 	for(const profile of ["python","ruby","rust"])

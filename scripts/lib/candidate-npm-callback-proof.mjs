@@ -21,17 +21,33 @@ const contract={record: "lean:CallbackCheckedRecords.Interval",declaration: "lea
  * A checked pair alone is not evidence of erasure. Require the exact theorem
  * field in the Lean source and only its two Nat payload fields at the shipped callback.
  *
- * @param ir - Binding IR decoded from the shipped npm archive.
+ * @param ir - Binding IR decoded from the installed language package.
  * @param lean - Original candidate module, named by its bundle manifest.
  */
-export function callbackProofContract(ir,lean)
+export function erasedIntervalRecord(ir,lean)
 {
 	assert.equal(sha256(lean),proofLean);const source=lean.toString();
 	for(const clause of ["structure Interval where\n  lo : Nat\n  hi : Nat\n  ordered : lo ≤ hi","if h : lo ≤ hi then some ⟨lo, hi, h⟩ else none","def callHost (callback : Interval → Interval) : Nat :="]) assert.ok(source.includes(clause));
-	const {constructor,positions}=checkedCallbackContract(proofSuite,ir);assert.equal(constructor,contract.constructor);assert.deepEqual(positions,contract.positions);
 	const records=ir.types.filter(t=>t.id===contract.record);assert.equal(records.length,1);const [r]=records;
 	assert.deepEqual([r.kind,r.representation,r.fields.map(f=>[f.name,f.type])],["record","copied",["lo","hi"].map(n=>[n,{kind: "primitive",name: "nat"}])]);
+	const declarations=ir.declarations.filter(d=>d.id===contract.declaration);assert.equal(declarations.length,1);
+	const args=declarations[0].parameters;assert.equal(args.length,1);assert.equal(args[0].type.kind,"named");
+	const callbacks=ir.types.filter(t=>t.id===args[0].type.id);assert.equal(callbacks.length,1);const [c]=callbacks;
+	const interval={kind: "named",id: contract.record};
+	assert.deepEqual([c.kind,c.callable.parameters.map(p=>p.type),c.callable.result.type],["callback",[interval],interval]);
 	return structuredClone(contract);
+}
+
+/**
+ * Connect the erased record to the two positions in the shipped npm callback contract.
+ *
+ * @param ir - Shipped npm binding.
+ * @param lean - Candidate source named by the archive.
+ */
+export function callbackProofContract(ir,lean)
+{
+	const record=erasedIntervalRecord(ir,lean),{constructor,positions}=checkedCallbackContract(proofSuite,ir);
+	assert.equal(constructor,record.constructor);assert.deepEqual(positions,record.positions);return record;
 }
 
 /**

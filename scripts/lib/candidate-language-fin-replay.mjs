@@ -12,6 +12,7 @@ import {finLanguages,finLanguageRoutes} from "./candidate-language-fin.mjs";
 import {inspectLanguageFinPackage,checkFinVendor} from "./candidate-language-fin-archives.mjs";
 import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
 import {checkedReplayLane} from "./candidate-checked-replay-lanes.mjs";
+import {erasedIntervalRecord} from "./candidate-npm-callback-proof.mjs";
 import {portableChecked,checkPortableCheckedObservations} from "./candidate-portable-checked.mjs";
 import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 export {finOrigin} from "./candidate-fin-replay-lanes.mjs";
@@ -90,6 +91,13 @@ export async function replayLanguageFinRoute(root,route,blob,events,suite="langu
 	assert.equal(sha256(canonicalJson(source)),sourceSet);assert.deepEqual(source,c.sources);
 	const modelRaw=await readFile(join(root,"model.json")),m=JSON.parse(modelRaw),model=sha256(modelRaw),binding=hashBindingIr(m.bindingIr);
 	const contract=lane.contract(m.bindingIr);assert.deepEqual(contract,lane.contract(review));assert.deepEqual(c.contract,contract);
+	let proof;
+	if(suite==="callback-checked-record")
+	{
+		const lean=blob(corpusCandidate,lane.fixture+"/"+lane.leanFile),module=lane.leanFile.slice(0,-5);
+		assert.equal(m.sourceIdentity.modules.find(v=>v.module===module).source.sha256,sha256(lean));
+		proof=erasedIntervalRecord(m.bindingIr,lean);assert.equal(proof.constructor,contract.constructor);assert.deepEqual(proof.positions,contract.positions);
+	}
 	assert.deepEqual([m.bindingIrSha256,m.sourceIdentity.sourceTreeSha256],[binding,sourceTree]);
 	const handoff=join(root,"handoff"),{receipt: r,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 	assert.equal(result.archives,3);assert.deepEqual(r.packages.map(p=>p.target).sort(),Object.keys(targets).sort());
@@ -133,5 +141,5 @@ export async function replayLanguageFinRoute(root,route,blob,events,suite="langu
 		}
 	}
 	assert.deepEqual((await readdir(root)).sort(),names.sort());
-	return {route,comparison: sha256(raw),sourceSet,sourceTree,receipt,model,binding,runtime,contract,packages,vendor,runs,tools: c.tools,...checked?{unavailable: c.unavailable}:{}};
+	return {route,comparison: sha256(raw),sourceSet,sourceTree,receipt,model,binding,runtime,contract,packages,vendor,runs,tools: c.tools,...checked?{unavailable: c.unavailable}:{},...proof?{proof}:{}};
 }
