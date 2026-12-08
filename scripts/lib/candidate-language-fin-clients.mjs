@@ -51,6 +51,9 @@ export async function runLanguageFinClient(options)
 		{
 			await mkdir(original);const archive=join(root,basename(file.path));await copyFile(join(handoff,file.path),archive);
 			for(const [name,b] of [["original",source],["bounds",bounds]]) await writeFile(join(original,name+"."+ext),b,{flag: "wx"});
+			const support=Object.entries(policy.support??{});for(const [n,b] of support)
+			{assert.equal(n,profile+"-values."+ext);await writeFile(join(original,n),b,{flag: "wx"});}
+			if(support.length)extra.support=Object.fromEntries(support.map(([n,b])=>[n,sha256(b)]));
 			let execute;
 			if(profile==="python")
 			{
@@ -82,6 +85,7 @@ export async function runLanguageFinClient(options)
 			await unlink(archive);for(const relocated of [false,true])
 			{
 				if(relocated) await rename(original,moved);const loc=relocated?moved:original;
+				for(const [n,b] of support)assert.deepEqual(await readFile(join(loc,n)),b);
 				for(const [n,b] of [["original",source],["bounds",bounds]]) assert.deepEqual(await readFile(join(loc,n+"."+ext)),b);
 				observations.push({relocated,outputs: check(await execute(loc,"original"),await execute(loc,"bounds"))});
 			}

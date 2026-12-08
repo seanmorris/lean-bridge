@@ -5,11 +5,20 @@ import test from "node:test";
 import {jvmRecursivePositions} from "../../scripts/lib/candidate-jvm-recursive.mjs";
 import {addJvmNestedAliasCells,addJvmRecursiveCells} from "../../scripts/lib/candidate-jvm-recursive-cells.mjs";
 import {nestedAliasCallbacks} from "../../scripts/lib/candidate-nested-alias.mjs";
+import {checkPortableRecursiveResult,portableRecursiveContract,recursiveBoundary} from "../../scripts/lib/candidate-portable-recursive.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fixture.mjs";
 
 const source=p=>readFileSync(new URL("../fixtures/structured-callable-consumers/"+p+"-recursive."+(p==="java"?"java":"kt"),import.meta.url),"utf8");
 const review=nativeRecursiveCallableReviewedIr(),positions=["parameter","result","callback-parameter","callback-result"];
+test("portable recursive coverage follows both callback edges and the observed host-specific original outputs",()=>{
+	const c=portableRecursiveContract(review);assert.deepEqual(c.recursive,positions);assert.deepEqual(c.aliases,nestedAliasCallbacks(review));
+	const tree=structuredClone(review);tree.types.find(t=>t.id===c.tree).cases[1].fields[0].type.arguments[0]={kind: "primitive",name: "nat"};assert.throws(()=>portableRecursiveContract(tree));
+	const cb=structuredClone(review);cb.types.find(t=>t.id===c.borrowed).callable.result.type={kind: "primitive",name: "nat"};assert.throws(()=>portableRecursiveContract(cb));
+	assert.equal(recursiveBoundary,"0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n");
+	checkPortableRecursiveResult("python",'{"checks":925,"calls":720,"rejected":508}');checkPortableRecursiveResult("ruby",'{"checks":379}');checkPortableRecursiveResult("rust","recursive-rust-ok:2349\n");
+	assert.throws(()=>checkPortableRecursiveResult("python",'{"checks":925,"calls":720,"rejected":0}'));assert.throws(()=>checkPortableRecursiveResult("rust","recursive-rust-ok:2348\n"));
+});
 test("the alias and plain callback are not interchangeable, even inside Array (Option _)",()=>{
 	const ids=nestedAliasCallbacks(review);assert.notEqual(ids.Alias,ids.Plain);
 	for(const side of ["parameter","result"])
