@@ -14,6 +14,8 @@ The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers
 | [#1222: effects](../effect-failure-crosswalk-20261126.md) | 0 | 102 | Immediate IO, typed failures and named errors as observed by each caller. |
 | [#1223: delivery](../async-delivery-crosswalk-20261125.md) | 0 | 136 | Tasks, cancellation and synchronous/asynchronous iteration. |
 
+The [native IO workflow](../../../.github/workflows/candidate-native-io.yml) tests the first part of the effects gap. Journal checks file effects, immediate values, returned errors and thrown errors in C, C++, Python and Rust. It builds separate Python extension wheels for CPython 3.11 and 3.12. Workshop and Peer test the stronger C/C++ contract: the thrown payload remains usable after its original binding closes, a recoverable failure permits a new call, and a terminal failure disables both packages. Each suite compares two independent builds on both author routes and retains the actual installed archives. A build or historical control alone does not qualify any signature.
+
 The gap report pins the three reviewed documents to Git blobs and checks their family, profile, route and position definitions. An older local qualification identifies a test to run; it never grants a candidate cell. For each remaining slice:
 
 1. Build the ordinary project and the reviewed interface twice in fresh locations. Compare the two builds **within each route**.
