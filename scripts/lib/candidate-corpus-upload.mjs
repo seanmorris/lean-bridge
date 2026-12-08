@@ -11,6 +11,7 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 const lanes = {
 	"npm-corpus": ["Installed primitive callbacks, structured callbacks and record fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
+	, "python-proof": ["Install the original proof wheels on CPython 3.11 and 3.12",1,2,"Install locked checker dependencies","Replay the original upload and run both installed callers","Retain the two-floor receipt and original route reports"]
 	, "npm-fields": ["Installed list, compound, alias, variant and recursive fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
 	, "native-delivery": ["Installed C and C++ tasks, cancellation and streams",640,650,"Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
 	, "oracle-native": ["One Lean oracle and four installed C, C++, Python and Ruby packages",1250,1280,"Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]

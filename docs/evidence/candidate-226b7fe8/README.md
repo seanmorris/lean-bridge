@@ -75,6 +75,16 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-proof-erasure.mjs \
 
 The hosted npm harness executes the JavaScript caller and type-checks its TypeScript example without emitting code. The replay also installs the authenticated archives offline, compiles a strict TypeScript caller, and executes the emitted program. It checks the unary signature, UInt32 boundaries, four rejected inputs and recovery. A historical replay can test the verifier but cannot qualify this candidate.
 
+The original Python job used CPython 3.12.16 for both author routes. Its job title is not evidence for 3.11. To exercise both, run the following on Linux x86-64 with glibc 2.38 or newer, passing absolute paths to the two CPython executables. This reuses the original wheels; no Lean toolchain or new package build is needed.
+
+```sh
+node scripts/replay-candidate-proof-erasure.mjs \
+  "$CANDIDATE_CHECKOUT" language-python build/python-proof-replay \
+  --python-floors "$PYTHON311" "$PYTHON312"
+```
+
+Each installation starts from a fresh virtual environment. The replay disables index and dependency lookup, removes the temporary wheel copy after installation, and moves the environment before repeating the caller. Both interpreters must agree on the signature, UInt32 boundaries, rejection of an extra proof argument, and recovery.
+
 The five nominal-Subtype receipts cover 60: 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each nominal receipt covers primitive-base Subtypes at parameter, result and field positions through ordinary and reviewed authoring; result-only evidence applies only to outputs.
 
 The [native Pulse receipt](native-pulse-delivery.json) adds 12: C and C++ each exercised tasks, cancellation and asynchronous iteration through both author routes. Both builds produced identical archives within each route. The installed callers checked pending and completed work, stale or cancelled operations, demand, typed step failure, exhaustion and cleanup. The common interface and runtime digests matched across hosts. The original ZIP was 411,190,792 bytes; the compact receipt records its GitHub digest and the constituent hashes. Neither synchronous iteration nor immediate effect signatures are included.

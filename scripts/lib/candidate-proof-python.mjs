@@ -27,6 +27,7 @@ else:
 print(json.dumps(dict(version=sys.version.split()[0], argument=arg.name, values=values,
                       diagnostic=diagnostic, recovered=api.keep(42))))
 `;
+export const pythonProofProbeSha256=sha256(probe);
 
 /**
  * Reject missing/duplicate floors and runs which did not relocate or reject.
@@ -55,6 +56,21 @@ export function checkProofPythonFloors(rows,route)
 		assert.deepEqual(row.runs[0].result,row.runs[1].result);
 	}
 	assert.equal(rows[0].innerReceipt,rows[1].innerReceipt);
+}
+
+/**
+ * Join both observed floors to this route's independently identified original wheel.
+ *
+ * @param p - Supplemental installed callers.
+ * @param route - Ordinary or reviewed route.
+ * @param build - Original reproducible package build.
+ */
+export function checkProofPythonRoute(p,route,build)
+{
+	assert.equal(p.caller,callerSha); assert.equal(p.probe,pythonProofProbeSha256);
+	assert.equal(p.archive,"archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl");
+	assert.equal(p.archiveSha256,pins[route][1]); assert.deepEqual(build.archives,{[p.archive]: p.archiveSha256});
+	checkProofPythonFloors(p.rows,route);
 }
 
 /**
@@ -101,5 +117,5 @@ export async function pythonProofFloors(report,records,binaries)
 		{ await rm(work,{recursive: true,force: true}); }
 	}
 	checkProofPythonFloors(rows,report.route);
-	return {archive: file.path,archiveSha256: file.sha256,caller: callerSha,probe: sha256(probe),rows};
+	return {archive: file.path,archiveSha256: file.sha256,caller: callerSha,probe: pythonProofProbeSha256,rows};
 }
