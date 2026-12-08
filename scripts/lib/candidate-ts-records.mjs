@@ -9,6 +9,7 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { verifyComponentPackageReceipt } from "../../src/release/component-package-receipt.mjs";
 import { fieldPackages } from "./candidate-npm-corpus.mjs";
 import { checkFieldCalls } from "./candidate-npm-field-positions.mjs";
+import { dependentPackage,dependentOutcome } from "./candidate-dependent-contract.mjs";
 
 /**
  * Only Node is on PATH; npm receives explicit offline archives and a new empty cache.
@@ -59,7 +60,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
 	const isProof=pkg==="direct-proof-erasure";
-	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords"].includes(pkg);
+	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage].includes(pkg);
 	assert.ok(nestedMode || isField || isProof || contract || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
@@ -89,7 +90,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		, files: ["caller.ts"]}));
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
-		if(pkg==="callbacksubtypes" || pkg==="callbackcheckedrecords")
+		if(pkg===dependentPackage) assert.deepEqual(result,dependentOutcome);
+		else if(pkg==="callbacksubtypes" || pkg==="callbackcheckedrecords")
 		{
 			const subtype=pkg==="callbacksubtypes";
 			assert.deepEqual(result,{argument: subtype ? "1" : "1,3",reply: subtype ? "2" : "4",recovered: subtype ? "3" : "4",badReply: true,badArgument: true});

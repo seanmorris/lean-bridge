@@ -1,0 +1,72 @@
+/** @file Exercise the direct dependent signature through source-free, offline npm installations. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {mkdir,readFile,realpath,rename,symlink,writeFile} from "node:fs/promises";
+import {dirname,join} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
+import {dependentBrowsers,dependentPackage,dependentOutcome,checkDependentBrowserResult,checkDependentBrowserRun} from "./candidate-dependent-contract.mjs";
+import {runStrictNpmCaller} from "./candidate-ts-records.mjs";
+
+const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs",import.meta.url);
+/**
+ * Check the archive contents before and after moving a project and before serving its static builds.
+ *
+ * @param options - Original package pair, scratch directory and exact candidate's browser/installation helpers.
+ * @param options.handoff - Original offline package pair.
+ * @param options.scratch - Empty directory for consumer installations.
+ * @param options.load - Import a helper from the pinned clean candidate.
+ * @param options.route - Ordinary or reviewed author inputs.
+ * @param options.facts - Verified archive identities.
+ */
+export async function runDependentConsumers({handoff,scratch,load,route,facts})
+{
+	const {installedBrowserCorpus,browserFrameworkArchives}=await load("tests/helpers/type-corpus-browser.mjs");
+	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
+	const receipt=JSON.parse(await readFile(join(handoff,"component-package-receipt.json"))),source=await readFile(caller);
+	const trees={};
+	for(const [name,item] of [[dependentPackage,receipt.package],["@lean-bridge/runtime",receipt.runtime]])
+	{
+		const files=readClosedPackageTarGz(await readFile(join(handoff,item.archive)),{root: "package",maxInput: 16<<20,maxBytes: 64<<20});
+		trees[name]=Object.fromEntries([...files].map(([p,b])=>[p,sha256(b)]));
+	}
+	const verifyTree=async root=>{
+		for(const [name,expected] of Object.entries(trees))
+		{
+			const dir=join(root,"node_modules",name),actual={};
+			for(const p of await nativeArtifactPaths(dir)) actual[p]=sha256(await readFile(join(dir,p)));
+			assert.deepEqual(actual,expected,name);
+		}
+	};
+	const clean=root=>({HOME: root,PATH: join(root,"bin"),NODE_PATH: "",LC_ALL: "C",npm_config_userconfig: "/dev/null",npm_config_update_notifier: "false",CC: "/unavailable/compiler",CXX: "/unavailable/compiler",LEAN_BRIDGE_LEAN: "/unavailable/lean",LEAN_BRIDGE_RUNTIME_ROOT: "/unavailable/runtime"});
+	const run=(root,args)=>execFileSync(process.execPath,args,{cwd: root,env: clean(root),encoding: "utf8",timeout: 120000}).trim();
+	const npm=await realpath(join(dirname(process.execPath),"npm")),profiles={};
+	for(const profile of ["node-javascript",...dependentBrowsers])
+	{
+		const root=join(scratch,profile);await mkdir(join(root,"bin"),{recursive: true});await symlink(process.execPath,join(root,"bin/node"));
+		await writeFile(join(root,"package.json"),canonicalJson({private: true,type: "module"}));
+		const framework=profile==="browser-react" ? await browserFrameworkArchives(root) : [];
+		run(root,[npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(root,"empty-cache"),join(handoff,receipt.runtime.archive),join(handoff,receipt.package.archive),...framework.map(x=>join(root,x.archive))]);
+		await verifyTree(root);await writeFile(join(root,"javascript.mjs"),source);
+		const request={module: dependentPackage,profile,route};
+		if(profile==="node-javascript")
+		{
+			const runner='import * as api from "dependentsignatures";import {executeCorpus} from "./javascript.mjs";console.log(JSON.stringify(executeCorpus('+JSON.stringify(request)+',api)));\n';
+			await writeFile(join(root,"index.mjs"),runner);const observation=JSON.parse(run(root,["index.mjs"]));assert.deepEqual(observation,dependentOutcome);
+			const moved=join(scratch,"relocated");await rename(root,moved);await verifyTree(moved);assert.deepEqual(JSON.parse(run(moved,["index.mjs"])),observation);
+			profiles[profile]={node: process.version,observation,relocated: true,runner: sha256(runner)};continue;
+		}
+		await writeFile(join(root,"request.json"),canonicalJson(request));
+		const phases=[];
+		const consumer={
+			validateObservation: (observation,phase)=>{checkDependentBrowserResult(observation,profile);phases.push({...phase,observation});}
+			, beforeInstallRemoval: ()=>verifyTree(root)
+		};
+		const {browser}=await installedBrowserCorpus({library: {npmModule: dependentPackage},profile,root,framework,environment: clean(root),consumer});
+		profiles[profile]={browser,phases};
+		checkDependentBrowserRun(profile,profiles[profile],facts);
+	}
+	const typed=await runStrictNpmCaller(handoff,dependentPackage);
+	assert.deepEqual([typed.receiptSha256,typed.component,typed.runtime,typed.declarationsSha256],[facts.receipt,facts.component,facts.runtime,facts.declarations]);
+	return {source: sha256(source),profiles: {...profiles,"node-typescript": typed}};
+}

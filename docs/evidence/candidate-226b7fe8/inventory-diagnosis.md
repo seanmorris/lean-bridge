@@ -30,6 +30,8 @@ The inventory requires the public call `dependent(bound, value)` to reject `valu
 
 For candidate acceptance, build the [two-argument Lean fixture](../../../tests/fixtures/onboarding/dependent-signatures/DependentSignatures.lean) on each authoring route. Check the shipped second argument's `fin-parameter` reference to argument 0 and execute the [boundary and recovery cases](../../../tests/helpers/dependent-signature-fixture.mjs) through the installed API. Historical record runs earn no direct-signature credit.
 
+The [focused npm producer](../../../scripts/run-candidate-direct-signature.mjs) makes two clean builds per route. It compares the archives, removes the author directories, then calls the installed package from Node, strict TypeScript, a browser page, React, and a worker. The [public caller](../../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs) tries zero, equality, a value above its bound, and a bound larger than 128 bits. A valid call must still work after each rejection. The three browser engines and repeat builds validate the same ten route/host cases; they do not multiply the count. The producer alone grants no inventory credit.
+
 ### Checking an npm callback argument and reply
 
 The [candidate callback job](https://github.com/seanmorris/lean-bridge/actions/runs/48087342811) produces separate uploads for Subtypes and checked records. To inspect an upload after the job finishes, run the replay from the verification checkout, with the locked TypeScript dependency installed:
