@@ -21,14 +21,16 @@ const versions=["3.11.18","3.12.16"], digest=s=>assert.match(s,/^[0-9a-f]{64}$/u
  * @param bytes - Verified package-set archive.
  * @param name - Distribution name.
  * @param module - Generated public module.
+ * @param kind - Independently selected ordinary-value or owned-value wheel format.
  */
-export async function inspectCorpusWheel(bytes,name,module)
+export async function inspectCorpusWheel(bytes,name,module,kind="lean-bridge-ordinary-python-package")
 {
 	const {readClosedPackageZip}=await import("../../tests/helpers/closed-package-zip.mjs");
 	const members=readClosedPackageZip(bytes),dist=name.replaceAll("-","_")+"-1.0.0.dist-info";
 	const innerPath=module+"/lean_bridge/package-receipt.json",recordPath=dist+"/RECORD";
 	const inner=members.get(innerPath),embedded=JSON.parse(inner); assert.equal(inner.toString(),canonicalJson(embedded));
-	assert.deepEqual([embedded.name,embedded.version,embedded.kind],[name,"1.0.0","lean-bridge-ordinary-python-package"]);
+	assert.ok(["lean-bridge-ordinary-python-package","lean-bridge-owned-python-package"].includes(kind));
+	assert.deepEqual([embedded.name,embedded.version,embedded.kind],[name,"1.0.0",kind]);
 	assert.deepEqual([...members.keys()].sort(),[...Object.keys(embedded.files),innerPath,recordPath].sort());
 	const recorded=new Set(members.get(recordPath).toString().trimEnd().split("\n")); assert.equal(recorded.size,members.size);
 	for(const [path,content] of members)

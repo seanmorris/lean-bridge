@@ -1,11 +1,32 @@
 /** @file Bind managed Ticket exchange evidence to distinct resources and real host callbacks. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {dirname,join} from "node:path";
 import test from "node:test";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {createDeterministicZip} from "../../src/release/deterministic-zip.mjs";
+import {inspectCorpusWheel} from "../../scripts/lib/candidate-python-corpus.mjs";
 import {exchangeHosts,exchangePlacements,exchangePrograms,exchangeValues,managedExchangeContract} from "../../scripts/lib/candidate-exchange-placements.mjs";
+import {portableExchangeCaller,portableExchangeHosts,portableExchangePositions} from "../../scripts/lib/candidate-portable-exchange.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("the same wheel cannot attest both the owned and ordinary package formats",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"exchange-format-"));t.after(()=>rm(root,{recursive: true}));
+	const name="tariff-quotes",module="lean_tariff_quotes",owned="lean-bridge-owned-python-package",body=module+"/__init__.py",source="value = 17\n";
+	const receipt=module+"/lean_bridge/package-receipt.json",record="tariff_quotes-1.0.0.dist-info/RECORD";
+	const inner=canonicalJson({kind: owned,name,version: "1.0.0",files: {[body]: {sha256: sha256(source),bytes: source.length}}});
+	const members={[body]: source,[receipt]: inner},line=(path,s)=>path+",sha256="+Buffer.from(sha256(s),"hex").toString("base64url")+","+Buffer.byteLength(s);
+	members[record]=[...Object.entries(members).map(([p,s])=>line(p,s)),record+",,"].join("\n")+"\n";
+	for(const [p,s] of Object.entries(members))
+	{await mkdir(join(root,dirname(p)),{recursive: true});await writeFile(join(root,p),s,{flag: "wx"});}
+	const pack=()=>createDeterministicZip({directory: root,sourceDateEpoch: 315532800}),wheel=await pack();
+	assert.equal((await inspectCorpusWheel(wheel,name,module,owned)).inner,sha256(inner));
+	await assert.rejects(inspectCorpusWheel(wheel,name,module));await assert.rejects(inspectCorpusWheel(wheel,name,module,"unknown"));
+	await writeFile(join(root,body),"value = 18\n");await assert.rejects(inspectCorpusWheel(await pack(),name,module,owned));
+});
 const program=h=>readFileSync(new URL("../fixtures/"+exchangePrograms[h],import.meta.url),"utf8");
 test("the manufactured Ticket, callback reply and serial result are three distinct positions",()=>{
 	assert.equal(managedExchangeContract(ir()).make,"lean:Owned.newTicket");
@@ -41,5 +62,54 @@ test("JVM exchange receipts require distinct replies, callback recovery and rele
 		, v=>{v.values.afterFailure=42;}
 	]) {
 		const copy=structuredClone(obs);change(copy);assert.throws(()=>exchangeValues("kotlin",copy));
+	}
+});
+
+const portableFixtures=h=>{
+	const [,ext]=portableExchangeHosts[h],file=s=>readFileSync(new URL("../fixtures/structured-types/tariff-"+s+"."+ext,import.meta.url),"utf8");
+	return {application: file("application-function"),observer: file("incoming-observer"),tickets: h==="rust"?readFileSync(new URL("../../scripts/fixtures/candidate-ticket-exchange.rs",import.meta.url),"utf8"):file("ticket-application")};
+};
+test("portable languages require their own Ticket result, callback error, and retained field call",()=>{
+	for(const h of Object.keys(portableExchangeHosts))
+	{
+		const {application,tickets}=portableFixtures(h),p=portableExchangePositions(h,application,tickets);
+		assert.deepEqual(p.slice(-2),["closure/field","closure/parameter"]);assert.equal(new Set(p).size,9);assert.ok(!p.includes("resource/field"));
+		assert.throws(()=>portableExchangePositions(h,application.replaceAll("906","905"),tickets));
+		assert.throws(()=>portableExchangePositions(h,application,tickets.replaceAll("ticket_serial","ignores_ticket")));
+	}
+});
+const trial=h=>{
+	const p=portableFixtures(h),[target]=portableExchangeHosts[h],digest=s=>sha256(s),vendor={archive: digest("vendors"),lock: digest("dependencies")},rust=h==="rust",python=h==="python";
+	const pkg={archive: digest("shipped "+target),members: 19,requires: []};
+	const packed={receipt: digest("release"),binding: digest("binding"),reviewed: null,component: digest("compiled Lean"),tree: digest("tree"),route: "ordinary",packages: {[target]: pkg}};
+	const idle=[1,1,1,1,1,1,0],output="transferred=[1, 43, 72, 4294967294]; rejected=4; recovered=4\n";
+	const versions=python?["Python 3.11.18","Python 3.12.16"]:rust?["rustc 1.90.0 (1159e78c4 2025-09-14)"]:["ruby 3.3.12 (release)"];
+	const all=versions.map(version=>({
+		version,tool: digest(version),archive: pkg.archive
+		, original: {
+			bindingIrSha256: packed.binding
+			, reviewedSourceSha256: null
+			, componentSha256: packed.component
+			, members: 19
+			, clientSha256: digest(p.application)
+			, observerSha256: digest(p.observer)
+			, ...rust?{held: 1,observed: new Array(7).fill(0),dependenciesSha256: vendor.archive,lockSha256: vendor.lock}:{observed: idle,ticketObserved: [...idle],ticketClientSha256: digest(p.tickets),...python?{python: version.split(" ")[1],dependency: null}:{ruby: version}}
+		}
+		, rustTicket: rust?{program: digest(p.tickets),executable: digest("relocated executable"),lock: digest("client lock"),first: output,second: output}:null
+	}));
+	return {row: {receipt: packed.receipt,all},check: r=>portableExchangeCaller(h,r,packed,p,vendor)};
+};
+test("one interpreter, a stale Ticket lease, or an unverified relocated Rust run cannot qualify",()=>{
+	for(const h of Object.keys(portableExchangeHosts))
+	{
+		const {row,check}=trial(h),facts=check(row);assert.equal(facts.host,h);
+		const edits=[
+			r=>{r.all[0].archive=sha256("other release");}
+			, r=>{r.all[0].original.componentSha256=sha256("other binary");}
+			, r=>{r.all[0].original.observerSha256=sha256("other source");}
+			, ...h==="python"?[r=>r.all.pop(),r=>{r.all[1].tool=r.all[0].tool;},r=>{r.all[0].original.dependency={};}]:[]
+			, ...h==="rust"?[r=>{r.all[0].rustTicket.second="";},r=>{r.all[0].original.lockSha256=sha256("wrong closure");},r=>{r.all[0].rustTicket.first=r.all[0].rustTicket.second="transferred=[0, 42, 71, 4294967295]";}]:[r=>{r.all[0].original.ticketObserved[6]=1;},r=>{r.all[0].original.ticketClientSha256=sha256("another caller");}]];
+		for(const change of edits)
+		{const r=structuredClone(row);change(r);assert.throws(()=>check(r));}
 	}
 });

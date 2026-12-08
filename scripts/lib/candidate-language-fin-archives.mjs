@@ -14,26 +14,25 @@ import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
 
 const suffix={pypi: "-py3-none-manylinux_2_38_x86_64.whl",rubygems: "-x86_64-linux.gem",cargo: ".crate"};
 /**
- * Verify every archive member against its native package receipt, including the installed declaration model.
+ * Verify every archive member against its native package receipt.
  *
  * @param dir - Original handoff directory with archives and package-set receipt.
  * @param pkg - Selected immutable target entry.
- * @param route - Ordinary Lean configuration or independently reviewed source.
- * @param suite - Original immutable job lane selected by the verifier.
+ * @param name - Independently selected release name.
+ * @param module - Public Python module.
+ * @param wheelKind - Expected wheel receipt format.
  */
-export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fin")
+export async function openPortableRelease(dir,pkg,name,module,wheelKind)
 {
 	const target=pkg.target,[file]=pkg.artifacts,path=join(dir,file.path);
-	const lane=finReplayLane(suite),name=lane.packageName,release=name+"-1.0.0",module="lean_"+name,review=lane.review();
-	assert.deepEqual([pkg.artifacts.length,file.path,pkg.name,pkg.version,pkg.ecosystem,pkg.role,pkg.profile,pkg.runtimeDelivery,pkg.requires],[1,"archives/"+release+suffix[target],name,"1.0.0",target,"component","native-library-v1","embedded",[]]);
+	const release=name+"-1.0.0",distribution=(target==="pypi"?name.replaceAll("-","_"):name)+"-1.0.0";
+	assert.deepEqual([pkg.artifacts.length,file.path,pkg.name,pkg.version,pkg.ecosystem,pkg.role,pkg.profile,pkg.runtimeDelivery,pkg.requires],[1,"archives/"+distribution+suffix[target],name,"1.0.0",target,"component","native-library-v1","embedded",[]]);
 	const archive=await readFile(path);assert.equal(archive.length,file.bytes);assert.equal(sha256(archive),file.sha256);
 	const base=target==="pypi"?module+"/lean_bridge/":"lean-bridge/",innerPath=base+"package-receipt.json";
 	let members,inner,embedded,lock=null;
 	if(target==="pypi")
 	{
-		({members,inner,embedded}=await inspectCorpusWheel(archive,name,module));
-		const meta=members.get(release+".dist-info/METADATA").toString().split("\n\n",1)[0];
-		assert.match(meta,/^Requires-Python: >=3\.11$/mu);assert.doesNotMatch(meta,/^Requires-Dist:/mu);
+		({members,inner,embedded}=await inspectCorpusWheel(archive,name,module,wheelKind));
 	}
 	else if(target==="rubygems")
 	{
@@ -51,6 +50,26 @@ export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fi
 		for(const [p,entry] of Object.entries(embedded.files))
 		{const b=members.get(p);assert.deepEqual({bytes: b.length,sha256: sha256(b)},entry,p);}
 		assert.ok(!members.has("build.rs"));lock=members.get("Cargo.lock");assert.ok(lock);
+	}
+	return {members,base,embedded,inner,lock,distribution};
+}
+
+/**
+ * Verify the exact Fin package's installed declaration model and metadata.
+ *
+ * @param dir - Original handoff directory.
+ * @param pkg - Selected target entry.
+ * @param route - Ordinary Lean configuration or independently reviewed source.
+ * @param suite - Immutable job lane selected by the verifier.
+ */
+export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fin")
+{
+	const lane=finReplayLane(suite),name=lane.packageName,review=lane.review(),target=pkg.target,[file]=pkg.artifacts;
+	const {members,base,embedded,inner,lock,distribution}=await openPortableRelease(dir,pkg,name,"lean_"+name,"lean-bridge-ordinary-python-package");
+	if(target==="pypi")
+	{
+		const meta=members.get(distribution+".dist-info/METADATA").toString().split("\n\n",1)[0];
+		assert.match(meta,/^Requires-Python: >=3\.11$/mu);assert.doesNotMatch(meta,/^Requires-Dist:/mu);
 	}
 	const raw=members.get(base+"component/model.json"),model=JSON.parse(raw),ir=model.bindingIr,binding=hashBindingIr(ir);
 	assert.deepEqual(JSON.parse(members.get(base+"component/binding-ir.json")),ir);assert.equal(reviewedContractDifference(review,ir),null);
