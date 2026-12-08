@@ -26,6 +26,7 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.witCorpus,{primitive: 88,collection: 58});
 	assert.deepEqual(s.phpWasmCorpus,{primitive: 156,collection: 68});
 	assert.deepEqual(s.perlPrimitiveCorpus,{primitive: 152,collection: 0});
+	assert.deepEqual(s.perlRecordFields,{primitive: 38,collection: 4});
 	assert.deepEqual(s.structuredPayloadFields,{primitive: 16,collection: 4});
 	assert.deepEqual(s.nativeRecordFields,{primitive: 60,collection: 4});
 	assert.deepEqual(s.jvmRecordFields,{primitive: 68,collection: 4});

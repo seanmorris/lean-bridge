@@ -4,6 +4,10 @@ All 4,760 required cells in these two families have historical installed passes:
 
 The map reads the inventory blob from the candidate commit. For each cell it intersects the packaging and installed-execution references, then resolves those IDs to the original command, revision, scope and artifact paths with SHA-256 digests. A multi-target evidence record lists its complete historical artifact set; consumers must still select the package and caller for their own host and author route.
 
+### Perl record fields
+
+The [Perl record-field receipt](perl-collections.json) covers all 19 primitive fields, plus an array field and a record field, on both authoring routes. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/48086751041/job/147549203917) ran 32 installations: four Perl ABIs, prebuilt-only and XS-only installation, two authoring routes, and two clean builds. The [replay](../../../scripts/replay-candidate-perl-callables.mjs) checks the original packages, installation traces, and observed field changes. Those installations add **42 distinct fields across the two routes**, not 32 copies of each field.
+
 ### Observing Unit in Java and Kotlin callbacks
 
 The original Maven callers invoked Unit callbacks but ignored the argument. The [new callers](../../../tests/fixtures/candidate-unit-consumers) compare the argument with the public `Unit.INSTANCE` singleton, including on a repeated invocation and after an exception. The [replay](../../../scripts/replay-candidate-jvm-unit.mjs) compiles them against the exact JARs from [the original upload](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237), then runs both languages before and after moving each installation. The consumer runs without a network or compiler on glibc 2.43, above the package's 2.38 minimum. The [receipt](jvm-unit-callback.json) proves four Unit callback-parameter cases: Java and Kotlin, each on both authoring routes.
