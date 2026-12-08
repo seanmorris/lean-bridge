@@ -63,6 +63,21 @@ in a callback argument and reply, not a function returning a proof.
 node scripts/replay-candidate-npm-callback-proof.mjs build/npm-callback-proof.json
 ```
 
+The same two npm uploads also identify the original reviewed *author inputs*.
+To prepare a new downstream run, reconstruct the inputs and check their byte
+length and SHA-256 against the reviewed source manifests in both builds:
+
+```sh
+node scripts/restore-candidate-callback-review.mjs callback-checked-record --verify
+node scripts/restore-candidate-callback-review.mjs callback-subtype --verify
+```
+
+Replace `--verify` with a new filename to save the verified contract. These are
+38,057 bytes for checked records and 24,285 bytes for subtypes. The installed
+binding IR has a different digest: it describes the built interface and is
+not a substitute for the submitted author file. Recovering an input does
+not qualify a downstream language; that still requires its installed client.
+
 ### Reproduce
 
 From the verifier checkout with the cited Git revisions available:
