@@ -6,6 +6,16 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addDependentSignatureCells} from "../../scripts/lib/candidate-dependent-cells.mjs";
 
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+test("proof of a bounded argument cannot substitute for a finite generic, implicit binder or selected dictionary",()=>{
+	const ledger=JSON.parse(read("ledger")),original=JSON.parse(read("npm-direct-dependent"));
+	assert.equal(addDependentSignatureCells(new Map(),{...ledger,npmSpecializations: undefined},()=>assert.fail("read an unpinned specialization"),true),0);
+	const wrong=structuredClone(original);
+	wrong.scope="installed-npm-specializations";wrong.verifier="834a27bfe149091732586e953699f617fc7208e8";
+	wrong.hosted.run=48114118021;wrong.hosted.job=147646758912;
+	const bytes=Buffer.from(canonicalJson(wrong)),pin={...ledger.npmDirectDependent,sha256: sha256(bytes)},map=new Map();
+	assert.throws(()=>addDependentSignatureCells(map,{...ledger,npmSpecializations: pin},()=>bytes,true));
+	assert.equal(map.size,0);
+});
 test("five installed consumers × two routes qualify ten direct dependent signatures and nothing else",()=>{
 	const ledger=JSON.parse(read("ledger")),m=new Map();assert.equal(addDependentSignatureCells(m,ledger,read),10);assert.throws(()=>addDependentSignatureCells(m,ledger,read));
 	assert.deepEqual([...m.keys()].sort(),["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"].flatMap(p=>["ordinary-source","reviewed-ir"].map(r=>p+"/dependent/"+r+"/signature")).sort());

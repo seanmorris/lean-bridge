@@ -36,7 +36,7 @@ const ticketRow=(row,sources)=>{
  */
 export function addFiveIdentityCells(exact,ledger,read,name)
 {
-	assert.ok(Object.hasOwn(fiveProducers,name));const tariff=name==="npm-tariff",pin=tariff?ledger.npmTariff:ledger.npmTicket;
+	assert.ok(["npm-tariff","npm-ticket"].includes(name));const tariff=name==="npm-tariff",pin=tariff?ledger.npmTariff:ledger.npmTicket;
 	if(!pin) return 0;
 	const raw=read(name),r=JSON.parse(raw),h=r.hosted,v=fiveProducers[name],positions=tariff?tariffPlacements:ticketPlacements;
 	assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),pin.sha256);assert.ok(Number.isSafeInteger(pin.voComment) && pin.voComment>0);

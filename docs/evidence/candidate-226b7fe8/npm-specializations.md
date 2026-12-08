@@ -19,3 +19,11 @@ The three signature positions (generic, implicit and instance) on five hosts
 and two routes represent 30 possible cases. Repeated builds, overloads and
 browser engines do not increase that count. A successful compilation, or a
 report for a previous release, does not establish installed candidate coverage.
+
+After the [candidate job](https://github.com/seanmorris/lean-bridge/actions/runs/48114118021/job/147646758912)
+succeeds, replay its original upload from the verifier checkout with the
+locked TypeScript dependency and a clean checkout of the candidate:
+
+```sh
+node scripts/replay-candidate-npm-specializations.mjs "$CANDIDATE_CHECKOUT" 48114118021 build/npm-specializations-replay.json
+```

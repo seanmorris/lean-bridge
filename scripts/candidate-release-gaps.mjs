@@ -85,6 +85,7 @@ if(key==="226b7fe8")
 	addCallbackProofCells(exact,ledger,read);
 	for(const suite of ["npm-tariff","npm-ticket"]) addFiveIdentityCells(exact,ledger,read,suite);
 	addDependentSignatureCells(exact,ledger,read);
+	addDependentSignatureCells(exact,ledger,read,true);
 	addJvmUnitCells(exact,ledger,read);
 	addDotnetUnitCells(exact,ledger,read);
 	addNativeUnitCells(exact,ledger,read);

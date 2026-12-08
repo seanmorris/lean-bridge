@@ -7,6 +7,7 @@ import {checkInstalledSuiteOrigin} from "./candidate-installed-origin.mjs";
 export const fiveProducers={
 	"npm-tariff": {verifier: "a851a5f9e92220fbca9694c7d479bdc6cb63c397",run: 48107510719,job: 147623174135,title: "Installed borrowed and leased Tariff functions in five npm hosts",execution: "Build and execute installed Tariff functions on both routes",uploadStep: "Retain original Tariff handoffs and installed calls"}
 	, "npm-ticket": {verifier: "c2de1ca240cfd1d63094a1b85ae9fff874b80b27",run: 48111309744,job: 147636778355,title: "Installed Ticket and incoming functions in five npm hosts",execution: "Build and execute installed Ticket and incoming functions",uploadStep: "Retain original Ticket handoffs and both installed clients"}
+	, "npm-specializations": {verifier: "834a27bfe149091732586e953699f617fc7208e8",run: 48114118021,job: 147646758912,title: "Installed finite Lean specializations in five npm hosts",execution: "Build and execute the finite specialization signatures",uploadStep: "Retain original specialization packages and installed calls"}
 };
 
 /**
