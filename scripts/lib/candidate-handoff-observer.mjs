@@ -42,7 +42,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
  */
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false)
 {
-	assert.match(relative,/^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php)-(?:callables|structured-callables|compounds)|(?:c|cpp)-(?:callables|structured-callables)|native-compounds)\.test\.mjs$/u);
+	assert.match(relative,/^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds)|(?:c|cpp)-(?:callables|structured-callables)|native-compounds)\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -92,22 +92,22 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			, "}",""
 		].join("\n"),{flag: "wx"});
 	}
-	const install="copied-fixture-install.mjs",native=/^(?:c-|cpp-|native-compounds)/u.test(relative);
-	if(native)
+	const install="copied-fixture-install.mjs",native=/^(?:c-|cpp-|native-compounds)/u.test(relative),wit=/^wit-(?:structured-)?callables\.test\.mjs$/u.test(relative);
+	if(native || wit)
 	{
 		assert.ok(imports.includes(install)); const uri=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",install)).href);
 		await writeFile(join(helpers,install),[
 			"import {installCopiedConsumer as original} from "+uri+";"
 			, "export * from "+uri+";"
-			, "import {observeCFamilyConsumer} from "+JSON.stringify(new URL("./candidate-c-family-relocation.mjs",import.meta.url).href)+";"
+			, "import {"+(wit ? "observeWitCaller" : "observeCFamilyConsumer")+" as observe} from "+JSON.stringify(new URL(wit ? "./candidate-wit-relocation.mjs" : "./candidate-c-family-relocation.mjs",import.meta.url).href)+";"
 			, "export async function installCopiedConsumer(options) {"
 			, "  const observed=await original(options);"
-			, "  await observeCFamilyConsumer(options,observed,"+JSON.stringify(folder)+");"
+			, "  await observe(options,observed,"+JSON.stringify(folder)+");"
 			, "  return observed;"
 			, "}",""
 		].join("\n"),{flag: "wx"});
 	}
-	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper) && !(rust && p===vendorHelper) && !(native && p===install))))
+	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper) && !(rust && p===vendorHelper) && !((native || wit) && p===install))))
 		await symlink(join(candidate,"tests/helpers",name),join(helpers,name));
 	const helper = JSON.stringify(pathToFileURL(join(candidate,"tests/helpers/package-set.mjs")).href);
 	await writeFile(join(helpers,"package-set.mjs"),[

@@ -255,3 +255,7 @@ node scripts/replay-candidate-php-corpus.mjs "$CANDIDATE_CHECKOUT" \
 ```
 
 Repeat for `php-compounds` and `php-structured-callables`. An optional final argument reuses an original ZIP and leaves it intact. The three callers can witness 228 distinct positions; 78 already have receipts from the two-library oracle. No position is added for running a second lexical mode or build.
+
+### WIT callbacks and compound values
+
+The Wasmtime corpus uses three separate uploads: primitive callbacks, structured callbacks, and compounds. The original compound caller already runs twice from its relocated installation; the callback suites also run their original linked executables before and after moving the installed package. The [relocation check](../../../scripts/lib/candidate-wit-relocation.mjs) compares the six libraries actually loaded to their paths and hashes in the delivered manifest. A Wasm validation or a successful C compilation is not a runtime observation.
