@@ -1,0 +1,152 @@
+{
+  "caller": "1231452ddc6e770c9a2425999d19d005e614e72aab82ca015434ad25a9d51baf",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": [
+    {
+      "passes": [
+        {
+          "binding": "9d7e9bd69065092f6cb72198e73894fa8dc660515225cd0c56e04c764be361dd",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "3cdc55121c6b1fab6b2947d298f48ab6517f07ec6ca7974f859dc39b11461886",
+          "observation": {
+            "checks": 450,
+            "primitive": "uint32",
+            "rejectedCases": 4,
+            "validCases": 4
+          },
+          "pass": "first",
+          "traces": [
+            "59c43d96f9403f1a119ed6d6b2163cd45d093c5adacba233ce1c2d9a79723797",
+            "82a22e212af556a7f42ee93875db72ce18d5a6922018f2a15214ad853d85d3df",
+            "fd2e1385220ec0ef521cba1159ddfaf1edd1cfcc4d542f74c9035dcdd48bfe13",
+            "25b212338119c572b9738b6cc0e014759f97b116f06d0981119b436461feb71a",
+            "1dfd50633ead680022bbdd6471c88a182d6e7c48a0a2505aad7eaf3249a20874",
+            "877777d00b7250b832727a21cbedce3eabee88f3286d89042eff3d4d69817a37",
+            "63d3e1b0b15800cab6e3c36fbd12cbd3ab71d6f18be4390710d6558be96e719c",
+            "2f0a28627d1c9e802204ab5dce051e2cbeb7840d555eb6ba1524e737f8fb99ff"
+          ]
+        },
+        {
+          "binding": "9d7e9bd69065092f6cb72198e73894fa8dc660515225cd0c56e04c764be361dd",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "3cdc55121c6b1fab6b2947d298f48ab6517f07ec6ca7974f859dc39b11461886",
+          "observation": {
+            "checks": 450,
+            "primitive": "uint32",
+            "rejectedCases": 4,
+            "validCases": 4
+          },
+          "pass": "second",
+          "traces": [
+            "ba845afe1d4bbbb6d07d6d1fcd3318b42f9695890871b9957454e2b744d46317",
+            "2903d4de8c76bfa81ca045146ca541bb1acf0fcf0b58ff4b84814d931b82de3c",
+            "57ddd061aef669add51df2a316f5e197babdc212231be174529d16256c3b2ec5",
+            "5b93e86be09e041f6073d381bcfdadca9f19ee4d18500dfd8ce48c8bc874b525",
+            "f02a9f1a7b633615a2556682a6cf194fe32f05cde0873713a3c941ea3d318673",
+            "222a3ddf8af3ee41660092f83b68b565d389a389ba2cfc81db6650ea3059f132",
+            "55476566d671b4ec6bb76ad047f199dc4a775d12be84a647cd2be268bcd24d66",
+            "2e8cedf37d2d3965ca99e37ed14dc1b0887b292ba1cc16c54d344bb094424ba1"
+          ]
+        }
+      ],
+      "path": "ordinary-source"
+    },
+    {
+      "passes": [
+        {
+          "binding": "16660526931bbdc8b9efc57117a0c8d0188974fcee12db868e2002638d6628a4",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "058a3ba6a7b52886c9f59f64ec02b00869961e16dafe2b30ba63abd005c618ba",
+          "observation": {
+            "checks": 450,
+            "primitive": "uint32",
+            "rejectedCases": 4,
+            "validCases": 4
+          },
+          "pass": "first",
+          "traces": [
+            "c0bdddad6e56ba44e640a36cb5213fab4de48ef66437edf0a58993b01492b82b",
+            "bcb76e633ef22e9a756d317c47c7027fc89c7638f3f448c55697fc1f992bf0b7",
+            "fa941f7b206d7f92d4efb815a0fa8d817542a08b9902125d6ccc3a72ef7f452a",
+            "4cac37e58c68ea362b3e06f7f24434d1bf87a3333b7b44c9ecb952573b91a386",
+            "eff7581fe7f6fc5fe0009e5014692422ea1192bd8b66ed476e27926091f2e097",
+            "8b09a048bb5e8333cf8d7563b118e38599db492317d0ee6d9fdda09b8c0f6b87",
+            "2d50ca42ccf51e7ffcb3883f67d2b699fc2cfdd940a4b338033815eac296569f",
+            "2254692d3eb49e28bc694c76480ed0f1734a4703ba0bc02dd07d71e7dc7d0743"
+          ]
+        },
+        {
+          "binding": "16660526931bbdc8b9efc57117a0c8d0188974fcee12db868e2002638d6628a4",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "058a3ba6a7b52886c9f59f64ec02b00869961e16dafe2b30ba63abd005c618ba",
+          "observation": {
+            "checks": 450,
+            "primitive": "uint32",
+            "rejectedCases": 4,
+            "validCases": 4
+          },
+          "pass": "second",
+          "traces": [
+            "8a5fb6c88bd04568bb35390c93b3fb2bf4f41077f00f98cde6160b58bd1a057f",
+            "d5888a7a1c0c3174eabebf0fbde9b07f1ad036a121a4b6212ce0565df4029ee0",
+            "03078ae948e7d4e600ae26a61bd6a9236a7b650f431950056a0926802c5c7c65",
+            "0c412b29aa5f6dcc0cab1242410c5d906d86e30c060f5bd8e7bee2abe3568ca1",
+            "d6e16df9e307cdb1d405cddfc86c02a62551c46fb25e0f4390b15d25f6441d44",
+            "f9dbf608764d1c01af99a574ece262de24f5661486ca224bc2d57d9ffbf4e51a",
+            "a2b2b2731750a7344d45e98019d6be3d1a5b9b14f3a466acc0f106c94982c89e",
+            "3b374a5639366812b6cf5d636b6a7a589111ac4b009d3dc3cd56e8dda2fafd32"
+          ]
+        }
+      ],
+      "path": "reviewed-ir"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-perl-direct-callable-identity",
+  "source": "22805608db53ce1af67fd9bb708e729683ebfba8e79dc89bde941f67b7edb045",
+  "zip": "sha256:43bc155bcc17907ec0e5948ae125c736a604936fcd50491829c02e5cadc5790b"
+}

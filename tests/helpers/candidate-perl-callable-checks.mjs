@@ -10,11 +10,29 @@ import { checkPerlCallableTap,checkPerlPrimitiveResult,perlPrimitivePositions } 
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { addPerlCallableCells } from "../../scripts/lib/candidate-perl-callable-cells.mjs";
+import { addPerlIdentityCells } from "../../scripts/lib/candidate-perl-identity.mjs";
+import { directIdentitySource } from "../../scripts/lib/candidate-callable-identity.mjs";
 import { installedSuiteLanes } from "../../scripts/lib/candidate-installed-origin.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { perlProofConfigs,perlProofModes } from "../../scripts/lib/candidate-perl-proof.mjs";
 
 const root=fileURLToPath(new URL("../../",import.meta.url)),read=p=>readFile(join(root,p),"utf8");
+test("direct Perl identity requires both build passes, every relocation trace, and the public post-close and re-entry probes",async()=>{
+	const dir="docs/evidence/candidate-226b7fe8/",name="direct-callable-identity-perl";
+	const [ledger,base,receipt]=await Promise.all(["ledger","perl-callables",name].map(async n=>JSON.parse(await read(dir+n+".json"))));
+	const project=(r,exact=new Map())=>{
+		const raw=Buffer.from(canonicalJson(r)),pin={...ledger.perlIdentity,sha256: sha256(raw)};
+		const result=addPerlIdentityCells(exact,{...ledger,perlIdentity: pin},k=>k===name ? raw : Buffer.from(canonicalJson(base)));
+		assert.equal(result,4);return [...exact.keys()].sort();
+	};
+	assert.deepEqual(project(receipt),["perl/callback/ordinary-source/parameter","perl/callback/reviewed-ir/parameter","perl/closure/ordinary-source/result","perl/closure/reviewed-ir/result"]);
+	for(const edit of [r=>r.routes.pop(),r=>r.routes[1].passes.pop(),r=>r.routes[0].passes[0].traces.reverse(),r=>{r.routes[0].passes[0].contract.callback.position="result";},r=>{r.routes[0].passes[0].observation.validCases=0;}])
+	{
+		const changed=structuredClone(receipt),empty=new Map();edit(changed);assert.throws(()=>project(changed,empty));assert.equal(empty.size,0);
+	}
+	const caller=await read("tests/fixtures/callable-consumers/perl.pl");assert.equal(directIdentitySource("perl",caller),base.caller);
+	for(const source of [caller.replaceAll("$closure->closed","0"),caller.replaceAll("sub { $closure->call","sub { 1 || $closure->call")]) assert.throws(()=>directIdentitySource("perl",source));
+});
 test("Perl scope requires the actual public comparison, failure and recovery for each primitive",async()=>{
 	const caller=await read("tests/fixtures/callable-consumers/perl.pl"),ir=callableReviewedIr();
 	const positions=perlPrimitivePositions(ir,caller);assert.equal(positions.length,19);
