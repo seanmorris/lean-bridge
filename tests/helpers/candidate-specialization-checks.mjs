@@ -9,6 +9,7 @@ import test from "node:test";
 import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
 import {checkManagedSignatureResults} from "../../scripts/lib/candidate-managed-specialization-clients.mjs";
 import {checkManagedSignatureTrace} from "../../scripts/lib/candidate-managed-specialization-replay.mjs";
+import {addManagedSignatureCells} from "../../scripts/lib/candidate-managed-signature-cells.mjs";
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
 import {checkInstalledRustSpecializations} from "../../scripts/lib/candidate-specialization-portable.mjs";
@@ -37,6 +38,14 @@ test("NuGet specialization evidence cannot substitute another restore, deploymen
 	checkManagedSignatureTrace("dotnet",t,pkg,sources);
 	for(const change of [x=>{x.archive=sha256("uninstalled");},x=>{x.observations[1].source=src;},x=>{x.observations[1].closure={...x.observations[0].closure};},x=>{x.observations[1].closure.receiptSha256=sha256("other");},x=>{delete x.observations[0].closure.buildInputsSha256;},x=>{delete x.observations[0].relocated;}])
 	{const changed=structuredClone(t);change(changed);assert.throws(()=>checkManagedSignatureTrace("dotnet",changed,pkg,sources));}
+});
+test("accept eighteen signatures from both genuine managed installations but never a substituted package or borrowed host",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger")),name="managed-specializations",m=new Map();
+	assert.equal(addManagedSignatureCells(m,ledger,read),18);assert.ok([...m.keys()].every(k=>/^(java|kotlin|dotnet)\/(generic|implicit|instance)\/(ordinary-source|reviewed-ir)\/signature$/u.test(k)));assert.throws(()=>addManagedSignatureCells(m,ledger,read));
+	for(const change of [r=>{r.routes[0].rows.kotlin=r.routes[0].rows.java;},r=>{delete r.routes[1].rows.dotnet;},r=>{r.routes[0].packages.maven.archive=r.routes[1].packages.maven.archive;},r=>{r.routes[0].rows.java.resolution.pom=r.routes[0].packages.maven.manifest;},r=>{r.routes[0].rows.dotnet.observations[1].relocated="";},r=>{r.routes[1].contract.applications.chooseWord="unselected";}])
+	{
+		const r=JSON.parse(read(name));change(r);const raw=canonicalJson(r),pin={...ledger.managedSpecializations,sha256: sha256(raw)},out=new Map();assert.throws(()=>addManagedSignatureCells(out,{...ledger,managedSpecializations: pin},n=>n===name?raw:read(n)));assert.equal(out.size,0);
+	}
 });
 
 test("Rust alias controls reject a bare payload only at the designated installed argument or result",{

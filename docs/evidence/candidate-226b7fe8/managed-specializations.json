@@ -1,0 +1,479 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 147904979417,
+    "run": 48187109215,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 102826143,
+        "digest": "sha256:90698aa5d108aace761af2a2a744db4cb03da8dcc74025430531e15f6374739c",
+        "id": 16229593708
+      },
+      "reviewed-ir": {
+        "bytes": 102870934,
+        "digest": "sha256:a14a20f29ddcfc522f5f228a530ce30d3d8aefc4d18664abe51869283018dba0",
+        "id": 16228814763
+      }
+    }
+  },
+  "log": "46d9d8d3dab80b1e99d04d556fc0d723d0d62b681330c289666e4e7bdacbfdfb",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 51393610,
+          "path": "archives/specialized-1.0.0.jar",
+          "sha256": "52827a1ab7e302c11cb87c9a9832659a36582acd5a0a4a974f959f36688eb14b"
+        },
+        {
+          "bytes": 621,
+          "path": "archives/specialized-1.0.0.pom",
+          "sha256": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec"
+        },
+        {
+          "bytes": 51365418,
+          "path": "archives/Specialized.Api.1.0.0.nupkg",
+          "sha256": "9651fc2091c5b443ef4a0844d1c33752d16419ee4910c6541022f8ba68d55f8a"
+        }
+      ],
+      "binding": "8edfbfdb5d0301b03ac96c3b8564d2aa4d1b7a52a0f69c1997ccb70e36848072",
+      "comparison": "07891d9933659fe43ef2fd8aed5e527d793b8fe0aa7568ee868441a14e280d08",
+      "contract": {
+        "applications": {
+          "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+          "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+          "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+          "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+          "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+          "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+          "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+          "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+          "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+          "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+        },
+        "closedExports": [
+          "chooseText",
+          "chooseWord",
+          "chooseWords",
+          "doubleNat",
+          "doubleWord",
+          "echoNat",
+          "echoText",
+          "echoWord",
+          "echoWords",
+          "firstTextWord",
+          "plain"
+        ],
+        "shapes": [
+          "generic",
+          "implicit",
+          "instance"
+        ]
+      },
+      "model": "bf59dbfd7f65f120eeefad8fa2a4cc609c616250027e324897d0193c77159044",
+      "packages": {
+        "maven": {
+          "api": {
+            "org/leanbridge/specialized/Api.class": "719338e79db20db3fcd4e91a536362c1001defe3ecc9e76b842bf46a08e21abc",
+            "org/leanbridge/specialized/kotlin/Api.class": "9194c18a90e51272c525327fd59524fdff38cd45c8d143389d72cff171c3c09e"
+          },
+          "archive": "52827a1ab7e302c11cb87c9a9832659a36582acd5a0a4a974f959f36688eb14b",
+          "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+          "fileSet": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+          "manifest": "412191c9c562659b9a4471e1b51af01bd57abdbae4e62b3ccdffd8ed1dfae666",
+          "pom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.Specialized.dll": "01bfddfd7de8d56fabe9bc991bfdebc33cab4dae4de19acdd5e419c05d54129e"
+          },
+          "archive": "9651fc2091c5b443ef4a0844d1c33752d16419ee4910c6541022f8ba68d55f8a",
+          "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+          "fileSet": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+          "manifest": "dbccd2194d4b010d53c67c17b2886de950c6041d1523c9c138733b214dad2141",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "receipt": "dc68a72fd7bfdd35c5a66929c33aeadda3ceb25085c520773201d85ae4f5bfa4",
+      "route": "ordinary-source",
+      "rows": {
+        "dotnet": {
+          "archive": "9651fc2091c5b443ef4a0844d1c33752d16419ee4910c6541022f8ba68d55f8a",
+          "checks": 2030,
+          "observations": [
+            {
+              "closure": {
+                "buildInputsSha256": "571c500647f8d24f36b1192427708c8102ed9f4244656bb6a9e69d7f86f035ce",
+                "cacheFilesSha256": "45c1af89453acb2d623ac8e1c1dc7e2086ae20caa891f726a116d1079034a7a9",
+                "deployedFilesSha256": "1de512990522e04962f7228177058129ef650a64c6e9a19af44b8c8472c614e4",
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "packageFileSetSha256": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+                "receiptSha256": "dbccd2194d4b010d53c67c17b2886de950c6041d1523c9c138733b214dad2141"
+              },
+              "id": "original",
+              "original": "specialization-ok:2030\n",
+              "relocated": "specialization-ok:2030\n",
+              "source": "aefe683414e9a9a11530a5a6bd07a96310a75a2e29014eaf54f7a3d2713bdece"
+            },
+            {
+              "closure": {
+                "buildInputsSha256": "e2da6ee750a7792904bc255c3ccc9ef9a9d8f699b6ca4396ce6846dc1bbc22ad",
+                "cacheFilesSha256": "d90c079983921769b43439c0686186346ef91ff5cb0b517e3114643ad13cc48c",
+                "deployedFilesSha256": "22c27acc168a624b0687a3dbcba0c317627d8d96ba575cb2d4023e1de151c497",
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "packageFileSetSha256": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+                "receiptSha256": "dbccd2194d4b010d53c67c17b2886de950c6041d1523c9c138733b214dad2141"
+              },
+              "id": "boundary",
+              "original": "15,4,37,0,0\n15,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "relocated": "15,4,37,0,0\n15,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "source": "bbb374051d15e33a84d87d512f94bce04944b9360ffa7e14b43cac177f27990d"
+            }
+          ]
+        },
+        "java": {
+          "archive": "52827a1ab7e302c11cb87c9a9832659a36582acd5a0a4a974f959f36688eb14b",
+          "checks": 2070,
+          "observations": [
+            {
+              "closure": {
+                "classpathFilesSha256": "b4e84a38d607b25f019be66c49c7b4161321105ac359458821c3be4e873dfde7",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "412191c9c562659b9a4471e1b51af01bd57abdbae4e62b3ccdffd8ed1dfae666"
+              },
+              "id": "original",
+              "original": "specialization-ok:2070\n",
+              "relocated": "specialization-ok:2070\n",
+              "source": "ea480a4537a2c3bb903e76791c1ac7e8def6b5b8299926cdd513449892b97e21"
+            },
+            {
+              "closure": {
+                "classpathFilesSha256": "62000179e164f31ff2535186d11bcb805978a3778bba4dd1a2659d342d67dee4",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "412191c9c562659b9a4471e1b51af01bd57abdbae4e62b3ccdffd8ed1dfae666"
+              },
+              "id": "boundary",
+              "original": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "relocated": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "source": "679f992b931c1b4f3718cd09560a38a045992fbdbab93b6a4959db9347efb8a3"
+            }
+          ],
+          "resolution": {
+            "pom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+            "resolved": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "52827a1ab7e302c11cb87c9a9832659a36582acd5a0a4a974f959f36688eb14b"
+            }
+          }
+        },
+        "kotlin": {
+          "archive": "52827a1ab7e302c11cb87c9a9832659a36582acd5a0a4a974f959f36688eb14b",
+          "checks": 2036,
+          "observations": [
+            {
+              "closure": {
+                "classpathFilesSha256": "bf36c4278edd90242453729a1f9904286757159c604e8f1caacdc8a45a8aec56",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "412191c9c562659b9a4471e1b51af01bd57abdbae4e62b3ccdffd8ed1dfae666"
+              },
+              "id": "original",
+              "original": "specialization-ok:2036\n",
+              "relocated": "specialization-ok:2036\n",
+              "source": "92d46b0957df6c6c2537ed1245a2b65c65225ac35a22284e066f3155e133f81c"
+            },
+            {
+              "closure": {
+                "classpathFilesSha256": "085291cb315e9ae93b0383f2006dc6b036d7bb54b701657f2de3e4aa83bd7845",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "412191c9c562659b9a4471e1b51af01bd57abdbae4e62b3ccdffd8ed1dfae666"
+              },
+              "id": "boundary",
+              "original": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "relocated": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "source": "79d13900b4b122a842539eb35fbc5edcbffa0413ddd3119daba0ae545e5b8b53"
+            }
+          ],
+          "resolution": {
+            "pom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+            "resolved": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "52827a1ab7e302c11cb87c9a9832659a36582acd5a0a4a974f959f36688eb14b"
+            }
+          }
+        }
+      },
+      "sourceTree": "d7aeed28691c4a25f2ff742c1fd81ced51ac4e658a5feb04ae6f400c35d5fae5",
+      "sources": {
+        "scripts/fixtures/candidate-specializations/managed.cs": "bbb374051d15e33a84d87d512f94bce04944b9360ffa7e14b43cac177f27990d",
+        "scripts/fixtures/candidate-specializations/managed.java": "679f992b931c1b4f3718cd09560a38a045992fbdbab93b6a4959db9347efb8a3",
+        "scripts/fixtures/candidate-specializations/managed.kt": "79d13900b4b122a842539eb35fbc5edcbffa0413ddd3119daba0ae545e5b8b53",
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/dotnet.cs": "aefe683414e9a9a11530a5a6bd07a96310a75a2e29014eaf54f7a3d2713bdece",
+        "tests/fixtures/specialization-consumers/java.java": "ea480a4537a2c3bb903e76791c1ac7e8def6b5b8299926cdd513449892b97e21",
+        "tests/fixtures/specialization-consumers/kotlin.kt": "92d46b0957df6c6c2537ed1245a2b65c65225ac35a22284e066f3155e133f81c"
+      },
+      "tools": {
+        "dotnet": [
+          "8.0.134",
+          "8.0.206",
+          "8.0.319",
+          "8.0.424",
+          "8.0.428",
+          "9.0.124",
+          "9.0.205",
+          "9.0.321",
+          "10.0.115",
+          "10.0.204",
+          "10.0.303",
+          "10.0.404",
+          "11.0.100"
+        ],
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2",
+        "kotlin": "2.2.0"
+      },
+      "unavailable": []
+    },
+    {
+      "archives": [
+        {
+          "bytes": 51396820,
+          "path": "archives/specialized-1.0.0.jar",
+          "sha256": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+        },
+        {
+          "bytes": 621,
+          "path": "archives/specialized-1.0.0.pom",
+          "sha256": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec"
+        },
+        {
+          "bytes": 51368594,
+          "path": "archives/Specialized.Api.1.0.0.nupkg",
+          "sha256": "cbce68e7d90123147de441dd25ac4e02a4e12e5da956e490d6003459de446442"
+        }
+      ],
+      "binding": "1fcecef173f81240cc3ee20cf43df62d6f76b9a393dd987e4c024b6271d59cdf",
+      "comparison": "e46cb59275097a7b957d69a8170d539db8be4fe7aaa309f1a9d10e04330639cc",
+      "contract": {
+        "applications": {
+          "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+          "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+          "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+          "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+          "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+          "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+          "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+          "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+          "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+          "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+        },
+        "closedExports": [
+          "chooseText",
+          "chooseWord",
+          "chooseWords",
+          "doubleNat",
+          "doubleWord",
+          "echoNat",
+          "echoText",
+          "echoWord",
+          "echoWords",
+          "firstTextWord",
+          "plain"
+        ],
+        "shapes": [
+          "generic",
+          "implicit",
+          "instance"
+        ]
+      },
+      "model": "2ca08c627091aecc912342b365e83314c0811049b6f3166c01ae5d7fe6a98b9b",
+      "packages": {
+        "maven": {
+          "api": {
+            "org/leanbridge/specialized/Api.class": "719338e79db20db3fcd4e91a536362c1001defe3ecc9e76b842bf46a08e21abc",
+            "org/leanbridge/specialized/kotlin/Api.class": "9194c18a90e51272c525327fd59524fdff38cd45c8d143389d72cff171c3c09e"
+          },
+          "archive": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385",
+          "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+          "fileSet": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+          "manifest": "3de2d6f685e9f72cae97f73eb03294fbe52f63e287d8a8967f6679a16f024f06",
+          "pom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.Specialized.dll": "52362591b9bd51811ee3cb21b43c4d6d7be4960862a847055179c164e8d97e42"
+          },
+          "archive": "cbce68e7d90123147de441dd25ac4e02a4e12e5da956e490d6003459de446442",
+          "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+          "fileSet": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+          "manifest": "a55847d1164c28d732c9b1adcb608bc7d65e4b6b959a7b01ff1a8f7b3a40fa9c",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "receipt": "2c2d8182ad82b3fb8e5f3603a62f8025047c21bb409d0bca16ecd62478bf5a1e",
+      "route": "reviewed-ir",
+      "rows": {
+        "dotnet": {
+          "archive": "cbce68e7d90123147de441dd25ac4e02a4e12e5da956e490d6003459de446442",
+          "checks": 2030,
+          "observations": [
+            {
+              "closure": {
+                "buildInputsSha256": "e2fd56d1c263c22c79dee70c3b5604b8c2b855a4d834a1570afef9f655018a9f",
+                "cacheFilesSha256": "c4549195091d3775f97ebd833543b9d7a31d706d1f0e064f3ad14038a2249723",
+                "deployedFilesSha256": "2867c9154c56dfa5f64ad6794aa6d583f2be38f2743bbc3347ebaae520f33f4c",
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "packageFileSetSha256": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+                "receiptSha256": "a55847d1164c28d732c9b1adcb608bc7d65e4b6b959a7b01ff1a8f7b3a40fa9c"
+              },
+              "id": "original",
+              "original": "specialization-ok:2030\n",
+              "relocated": "specialization-ok:2030\n",
+              "source": "aefe683414e9a9a11530a5a6bd07a96310a75a2e29014eaf54f7a3d2713bdece"
+            },
+            {
+              "closure": {
+                "buildInputsSha256": "9026ef44149d234ad5b8ccd54feb25cc22679d5d629b9332d5a8a75841c3d3b6",
+                "cacheFilesSha256": "ffe17cf6f762cf43005d0befeb51c3c5f6c7654fa5afc9f935ee838a6a322eeb",
+                "deployedFilesSha256": "d7058cb5ac672f6c212159c6401a65b325163c0ed2d8782bf617c54abb64e6c6",
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "packageFileSetSha256": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+                "receiptSha256": "a55847d1164c28d732c9b1adcb608bc7d65e4b6b959a7b01ff1a8f7b3a40fa9c"
+              },
+              "id": "boundary",
+              "original": "15,4,37,0,0\n15,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "relocated": "15,4,37,0,0\n15,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "source": "bbb374051d15e33a84d87d512f94bce04944b9360ffa7e14b43cac177f27990d"
+            }
+          ]
+        },
+        "java": {
+          "archive": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385",
+          "checks": 2070,
+          "observations": [
+            {
+              "closure": {
+                "classpathFilesSha256": "4a0ea158d1b27e317a729da4df7c45f4a523292d07ab6c3dbdf490ef7e125506",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "3de2d6f685e9f72cae97f73eb03294fbe52f63e287d8a8967f6679a16f024f06"
+              },
+              "id": "original",
+              "original": "specialization-ok:2070\n",
+              "relocated": "specialization-ok:2070\n",
+              "source": "ea480a4537a2c3bb903e76791c1ac7e8def6b5b8299926cdd513449892b97e21"
+            },
+            {
+              "closure": {
+                "classpathFilesSha256": "b8c9e7068580b0ea74a2874d53cf60e1344f9c80c8fe0aba1bbc2977318fc438",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "3de2d6f685e9f72cae97f73eb03294fbe52f63e287d8a8967f6679a16f024f06"
+              },
+              "id": "boundary",
+              "original": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "relocated": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "source": "679f992b931c1b4f3718cd09560a38a045992fbdbab93b6a4959db9347efb8a3"
+            }
+          ],
+          "resolution": {
+            "pom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+            "resolved": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+            }
+          }
+        },
+        "kotlin": {
+          "archive": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385",
+          "checks": 2036,
+          "observations": [
+            {
+              "closure": {
+                "classpathFilesSha256": "8b2aa53ae38eea80093433733e72e94c630202fafcf79efc561cf1b747dc4fae",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "3de2d6f685e9f72cae97f73eb03294fbe52f63e287d8a8967f6679a16f024f06"
+              },
+              "id": "original",
+              "original": "specialization-ok:2036\n",
+              "relocated": "specialization-ok:2036\n",
+              "source": "92d46b0957df6c6c2537ed1245a2b65c65225ac35a22284e066f3155e133f81c"
+            },
+            {
+              "closure": {
+                "classpathFilesSha256": "f3292453a8b68a881dcde048269f29661939c9669fe90a48b96a0e7f537f81fd",
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "packageFileSetSha256": "4c7944043f84fb938f162abbbeb72fd3d4883d7456eab3cf48f7b64e7af91829",
+                "receiptSha256": "3de2d6f685e9f72cae97f73eb03294fbe52f63e287d8a8967f6679a16f024f06"
+              },
+              "id": "boundary",
+              "original": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "relocated": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+              "source": "79d13900b4b122a842539eb35fbc5edcbffa0413ddd3119daba0ae545e5b8b53"
+            }
+          ],
+          "resolution": {
+            "pom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+            "resolved": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+            }
+          }
+        }
+      },
+      "sourceTree": "e9f13b937336670ac2dea9360c9a69f1990e8cc9b6d001b076a890b74160e79e",
+      "sources": {
+        "scripts/fixtures/candidate-specializations/managed.cs": "bbb374051d15e33a84d87d512f94bce04944b9360ffa7e14b43cac177f27990d",
+        "scripts/fixtures/candidate-specializations/managed.java": "679f992b931c1b4f3718cd09560a38a045992fbdbab93b6a4959db9347efb8a3",
+        "scripts/fixtures/candidate-specializations/managed.kt": "79d13900b4b122a842539eb35fbc5edcbffa0413ddd3119daba0ae545e5b8b53",
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/dotnet.cs": "aefe683414e9a9a11530a5a6bd07a96310a75a2e29014eaf54f7a3d2713bdece",
+        "tests/fixtures/specialization-consumers/java.java": "ea480a4537a2c3bb903e76791c1ac7e8def6b5b8299926cdd513449892b97e21",
+        "tests/fixtures/specialization-consumers/kotlin.kt": "92d46b0957df6c6c2537ed1245a2b65c65225ac35a22284e066f3155e133f81c"
+      },
+      "tools": {
+        "dotnet": [
+          "8.0.134",
+          "8.0.206",
+          "8.0.319",
+          "8.0.424",
+          "8.0.428",
+          "9.0.124",
+          "9.0.205",
+          "9.0.321",
+          "10.0.115",
+          "10.0.204",
+          "10.0.303",
+          "10.0.404",
+          "11.0.100"
+        ],
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2",
+        "kotlin": "2.2.0"
+      },
+      "unavailable": []
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-managed-specializations",
+  "verifier": "f08f67205ac3972be5c1d909d21ebc9d56efe348"
+}

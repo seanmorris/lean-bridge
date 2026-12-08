@@ -4,6 +4,18 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [Maven and NuGet specialization receipt](managed-specializations.json)
+adds **18 signatures**: finite generics, implicit arguments and Lean-selected
+instances in Java, Kotlin and C#, through both authoring routes. The
+[original job](https://github.com/seanmorris/lean-bridge/actions/runs/48187109215/job/147904979417)
+built each route twice, then installed its packages offline. The clients saw
+the selected instance return `37`, rejected a negative natural number and
+doubled a value wider than 128 bits before and after relocation. The four
+unspecialized functions were absent from the public APIs.
+To replay the original uploads one at a time from the verifier checkout, use
+`node scripts/replay-candidate-native-specializations.mjs "$CANDIDATE_CHECKOUT" 48187109215 147904979417 build/managed-signature-replay.json managed`
+with a new output filename.
+
 The [nested alias callback receipt](portable-alias.json) adds **12 positions**:
 callback arguments and results in Python, Ruby and Rust, on both author routes.
 The [downstream job](https://github.com/seanmorris/lean-bridge/actions/runs/48185556619/job/147899528085)
