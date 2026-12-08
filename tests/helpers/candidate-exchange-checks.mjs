@@ -16,9 +16,31 @@ import {checkManagedFieldCalls,fieldFiles,managedFieldSites} from "../../scripts
 import {addManagedFieldCells} from "../../scripts/lib/candidate-managed-field-cells.mjs";
 import {checkPortableFieldReport,portableFieldFiles,portableFieldSites} from "../../scripts/lib/candidate-portable-fields.mjs";
 import {addPortableFieldCells} from "../../scripts/lib/candidate-portable-field-cells.mjs";
+import {checkZendPrices} from "../../scripts/lib/candidate-zend-fields.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("wasm32 callable results must match in both VMs and both loaders at both loading times",()=>{
+	const managed=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/managed-fields.json",import.meta.url))),runs=managed.groups.jvm.rows.ordinary.facts.java.runs;
+	const rows=runs[0].trimEnd().split("\n").map(s=>s.split(","));
+	const result={direct: {baseline: 0},rows,bindingShutdown: [1,0],refreshed: ["42",0]};
+	const observations=[];for(const host of ["Node","Chromium"])for(const mode of ["embedded","composer"])for(const loading of ["startup","lazy"])
+		observations.push({host,mode,loading,result: structuredClone(result)});
+	checkZendPrices(observations,true);
+	const edits=[
+		a=>{a.pop();}
+		, a=>{a[7]=a[0];}
+		, a=>{a[7].result.rows[2][4]="4294967296";}
+		, a=>{a[7].result.rows[1][6]="804";}
+		, a=>{a[7].result.bindingShutdown=[0,0];}
+		, a=>{a[7].result.refreshed=["42",1];}
+	];
+	for(const edit of edits)
+{const a=structuredClone(observations);edit(a);assert.throws(()=>checkZendPrices(a,true));}
+	const payload={...result,direct: {baseline: 0,expired: 0,held: 4,forward: 0,nested: 0,fresh: 0},application: ["42","43","47",["0","2","3","7"]]};delete payload.rows;
+	const forwarded=observations.map(row=>({...row,result: structuredClone(payload)}));checkZendPrices(forwarded,false);
+	forwarded[6].result.direct.held=0;assert.throws(()=>checkZendPrices(forwarded,false));
+});
 test("portable fields must pass across all installed floors and agree with the independent managed client",()=>{
 	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url));
 	const donor=JSON.parse(read("portable-exchange")),reference=JSON.parse(read("managed-fields")),r=JSON.parse(read("portable-fields"));
