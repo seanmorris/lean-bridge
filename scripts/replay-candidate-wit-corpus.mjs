@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { sha256 } from "../src/capsule/node.mjs";
 import { checkWitBuild } from "./lib/candidate-wit-corpus.mjs";
 import { witPositionFacts } from "./lib/candidate-wit-positions.mjs";
-import { installedSuiteLanes } from "./lib/candidate-installed-origin.mjs";
+import { witSuiteLane } from "./lib/candidate-installed-origin.mjs";
 import { replayInstalledSuite } from "./lib/candidate-suite-replay.mjs";
 
-await replayInstalledSuite(installedSuiteLanes.wit,process.argv.slice(2),checkWitBuild,async({cwd,suite,first,rows,events})=>{
+await replayInstalledSuite(witSuiteLane(process.argv[3]),process.argv.slice(2),checkWitBuild,async({cwd,suite,first,rows,events})=>{
 	const from=f=>import(pathToFileURL(join(cwd,f))),sources={}; let positions;
 	for(const row of rows)
 	{

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { directIdentityPositions } from "./candidate-callable-identity.mjs";
 import { expectedCallableScopes } from "./candidate-callable-join.mjs";
-import { installedSuiteLanes } from "./candidate-installed-origin.mjs";
+import { witSuiteLane } from "./candidate-installed-origin.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 const tests={
@@ -24,13 +24,13 @@ const positive=n=>Number.isSafeInteger(n) && n>0;
  */
 export function addWitCorpusCells(exact,ledger,read)
 {
-	const lane=installedSuiteLanes.wit,pins=ledger.witCorpus??{},pending=new Map(),uploads=new Set(),expected=expectedCallableScopes(true);
+	const pins=ledger.witCorpus??{},pending=new Map(),uploads=new Set(),expected=expectedCallableScopes(true);
 	assert.ok(Object.keys(pins).every(k=>Object.hasOwn(tests,k)));
 	for(const [suite,test] of Object.entries(tests))
 	{
 		const pin=pins[suite]; if(!pin) continue;
 		const key="native-"+suite,raw=read(key),r=JSON.parse(raw),h=r.hosted,fixture=suite.slice(4),structured=fixture==="structured-callables",primitive=fixture==="callables";
-		const name=structured ? "structured" : fixture;
+		const lane=witSuiteLane(suite),name=structured ? "structured" : fixture;
 		assert.equal(sha256(raw),pin.sha256); assert.equal(ledger.candidate,corpusCandidate);
 		assert.deepEqual([r.schemaVersion,r.scope,r.suite,r.candidate,r.run,r.job,r.verifier,r.test],[1,"installed-native-wit-corpus",suite,corpusCandidate,lane.run,lane.job,lane.verifier,test]);
 		assert.deepEqual([h.upload,h.digest,h.attempt],[pin.upload,pin.digest,1]); digest(r.log); digest(r.comparison);

@@ -12,7 +12,7 @@ import { observeWitCaller,witLoadedFiles } from "../../scripts/lib/candidate-wit
 import { checkWitStructuredLibraries,witSuites } from "../../scripts/lib/candidate-wit-corpus.mjs";
 import { addWitCorpusCells } from "../../scripts/lib/candidate-wit-cells.mjs";
 import { addComponentOracleCells } from "../../scripts/lib/candidate-component-oracle-cells.mjs";
-import { checkInstalledSuiteOrigin,installedSuiteLanes } from "../../scripts/lib/candidate-installed-origin.mjs";
+import { checkInstalledSuiteOrigin,installedSuiteLanes,witSuiteLane } from "../../scripts/lib/candidate-installed-origin.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { witPositionFacts } from "../../scripts/lib/candidate-wit-positions.mjs";
 import { compileCopiedWitModel } from "../../src/backends/wit/copied-model.mjs";
@@ -49,6 +49,15 @@ test("WIT upload identity cannot be borrowed from a sibling suite, another run o
 	assert.throws(()=>checkInstalledSuiteOrigin(installedSuiteLanes.php,suite,run,job,a));
 	assert.throws(()=>checkInstalledSuiteOrigin(lane,suite,{...run,head_branch: "master"},job,a));
 	assert.throws(()=>checkInstalledSuiteOrigin(lane,suite,run,job,{...a,workflow_run: {...a.workflow_run,id: 42}}));
+	const selected="wit-structured-callables",retry=witSuiteLane(selected);
+	assert.equal(witSuiteLane(suite),lane); assert.equal(witSuiteLane("wit-compounds"),lane);
+	assert.throws(()=>checkInstalledSuiteOrigin(retry,suite,run,job,a));
+	assert.throws(()=>checkInstalledSuiteOrigin(retry,selected,run,job,a));
+	const rr={...run,id: retry.run,head_sha: retry.verifier,head_branch: "ci/vo1224-wit-structured/"+retry.verifier};
+	const jj={...job,id: retry.job,run_id: rr.id,head_sha: retry.verifier,steps: [...retry.setup,"Retain "+selected+" originals",retry.execution,"Retain wit-callables originals","Retain wit-compounds originals"].map(name=>({name,conclusion: ["Retain wit-callables originals","Retain wit-compounds originals"].includes(name) ? "skipped" : name===retry.execution ? rr.conclusion : "success"}))};
+	const aa={...a,name: "candidate-"+selected+"-"+corpusCandidate+"-"+retry.verifier,workflow_run: {id: rr.id,head_sha: retry.verifier}};
+	checkInstalledSuiteOrigin(retry,selected,rr,jj,aa);
+	assert.throws(()=>checkInstalledSuiteOrigin(retry,selected,rr,{...jj,steps: jj.steps.slice(0,-1)},aa));
 });
 
 test("WIT ledger adds only the witnessed positions and preserves every prior two-library witness",async()=>{
@@ -57,10 +66,10 @@ test("WIT ledger adds only the witnessed positions and preserves every prior two
 		, ["wit-compounds",compoundReviewedIr(),await witCompoundConsumer()]
 		, ["wit-structured-callables",structured,await witStructuredConsumer(compileCopiedWitModel(structured,{},{callables: true}))]
 	];
-	const h=sha256("control"),pass={tap: h,report: h},receipts={},pins={},lane=installedSuiteLanes.wit;
+	const h=sha256("control"),pass={tap: h,report: h},receipts={},pins={};
 	for(const [i,[suite,ir,src]] of cases.entries())
 	{
-		const name=suite==="wit-structured-callables" ? "structured" : suite.slice(4),sources={};
+		const lane=witSuiteLane(suite),name=suite==="wit-structured-callables" ? "structured" : suite.slice(4),sources={};
 		const libraries=Object.fromEntries([name,name+"_wasmtime","component_ab3","lean_bridge_native","leanshared","wasmtime"].map(s=>["lib/lib"+s+".so",h]));
 		const rows=["ordinary-source","reviewed-ir"].map(path=>{
 			sources[path]=sha256(src);

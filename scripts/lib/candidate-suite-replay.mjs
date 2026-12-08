@@ -28,6 +28,7 @@ export async function replayInstalledSuite(lane,args,checkBuild,inspect)
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=api("jobs/"+lane.job);
 	assert.equal(run.status,"completed","Wait for terminal Actions evidence");
 	const list=api("runs/"+run.id+"/artifacts?per_page=100"); assert.equal(list.artifacts.length,list.total_count); assert.ok(list.total_count<=3);
+	if(lane.only) assert.equal(list.total_count,1);
 	const matching=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+corpusCandidate+"-"+lane.verifier); assert.equal(matching.length,1);
 	const a=api("artifacts/"+matching[0].id); assert.equal(a.id,matching[0].id); checkInstalledSuiteOrigin(lane,suite,run,job,a);
 	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));

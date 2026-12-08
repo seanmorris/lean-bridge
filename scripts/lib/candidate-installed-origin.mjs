@@ -9,6 +9,27 @@ export const installedSuiteLanes={
 	, wit: {host: "wit",...witOrigin,workflow: "candidate-component-oracle.yml",title: "Installed Wasmtime callbacks and compound values",setup: ["Check out the immutable PR candidate separately","Install Lean, Composer and the pinned Wasmtime tools"],execution: "Run the original native WIT consumers twice",maxMiB: 200}
 };
 
+const witStructuredRetry={
+	...installedSuiteLanes.wit
+	, verifier: "fa959bd9d9dc2acb34efa39d0ad713fd5514d77d"
+	, run: 48050198292
+	, job: 147421685567
+	, tag: "wit-structured"
+	, only: "wit-structured-callables"
+};
+
+/**
+ * Only the incomplete structured suite moves to a second producer; the two
+ * completed selections keep their immutable first-job identities.
+ *
+ * @param suite - Name of the installed WIT selection.
+ */
+export function witSuiteLane(suite)
+{
+	assert.ok(["wit-callables","wit-compounds","wit-structured-callables"].includes(suite));
+	return suite===witStructuredRetry.only ? witStructuredRetry : installedSuiteLanes.wit;
+}
+
 /**
  * A sibling's successful comparison is not evidence for this suite.
  *
@@ -21,14 +42,16 @@ export const installedSuiteLanes={
 export function checkInstalledSuiteOrigin(lane,suite,run,job,a)
 {
 	assert.ok(["callables","compounds","structured-callables"].some(s=>suite===lane.host+"-"+s)); const {verifier}=lane,repo="seanmorris/lean-bridge";
+	if(lane.only) assert.equal(suite,lane.only);
 	assert.deepEqual([run.id,job.id,run.head_sha,job.head_sha],[lane.run,lane.job,verifier,verifier]);
 	assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,repo]);
-	assert.deepEqual([run.path,run.event,run.head_branch],[".github/workflows/"+lane.workflow,"create","ci/vo1224-"+lane.host+"-corpus/"+verifier]);
+	assert.deepEqual([run.path,run.event,run.head_branch],[".github/workflows/"+lane.workflow,"create","ci/vo1224-"+(lane.tag??lane.host+"-corpus")+"/"+verifier]);
 	assert.deepEqual([job.run_id,run.run_attempt,job.run_attempt,job.name],[run.id,1,1,lane.title]);
 	assert.ok(job.labels.includes("ubuntu-24.04")); assert.deepEqual([run.status,job.status],["completed","completed"]);
 	assert.ok(["success","failure"].includes(run.conclusion)); assert.equal(job.conclusion,run.conclusion);
 	const step=name=>job.steps.filter(s=>s.name===name).map(s=>s.conclusion);
 	for(const name of [...lane.setup,"Retain "+suite+" originals"]) assert.deepEqual(step(name),["success"]);
+	if(lane.only) for(const other of ["wit-callables","wit-compounds"]) assert.deepEqual(step("Retain "+other+" originals"),["skipped"]);
 	assert.deepEqual(step(lane.execution),[run.conclusion]);
 	assert.equal(a.name,"candidate-"+suite+"-"+corpusCandidate+"-"+verifier);
 	assert.deepEqual([a.workflow_run.id,a.workflow_run.head_sha,a.expired],[run.id,verifier,false]); assert.match(a.digest,/^sha256:[0-9a-f]{64}$/u);

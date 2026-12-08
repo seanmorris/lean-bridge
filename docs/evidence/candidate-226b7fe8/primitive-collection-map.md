@@ -270,3 +270,5 @@ node scripts/replay-candidate-wit-corpus.mjs "$CANDIDATE_CHECKOUT" \
 The other suite names are `wit-structured-callables` and `wit-compounds`. A final optional argument selects an existing original ZIP. No WIT positions are inferred from the PHP run.
 
 The [primitive callbacks](native-wit-callables.json) and [compound values](native-wit-compounds.json) completed both builds and passed independent replay, adding 88 primitive, 18 collection and four direct identity positions. The structured callback caller passed its first build, but the original verifier rejected its library records before the second build. That upload grants no positions.
+
+The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292/job/147421685567) checks both the recorded path and SHA-256. For `wit-structured-callables`, the replay command selects this job and requires the other two uploads to have been skipped.
