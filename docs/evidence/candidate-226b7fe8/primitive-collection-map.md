@@ -130,3 +130,11 @@ The replay links the original blobs under their package filenames and runs the p
 The `dotnet-corpus` lane runs the candidate’s three installed C# suites: primitive callbacks, structured callbacks, and compound values. Each builds the ordinary and reviewed packages, installs from a local NuGet feed, checks rejected calls, and runs the consumer twice without the SDK. The structured suite also compiles and runs the example from the candidate’s C# guide.
 
 The verifier repeats all three suites in new directories. It checks the assembly and model inside each `.nupkg` against the public caller’s report. Both build receipts remain in the upload. A second archive copy is omitted only after both original files pass verification and match. A green batch is not, on its own, a count of observed positions.
+
+To replay the [NuGet batch](https://github.com/seanmorris/lean-bridge/actions/runs/48009053988) after a successful upload:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-nuget-corpus.mjs \
+  ee592eb81577e4f84cdcb2c844f31c853fb862fa 48009053988 \
+  /path/to/checkout-at-226b7fe8 build/nuget-corpus-48009053988
+```

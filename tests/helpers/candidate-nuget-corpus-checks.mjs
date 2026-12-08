@@ -9,8 +9,26 @@ import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { nugetCallerFacts,nugetFixtures } from "../../scripts/lib/candidate-nuget-corpus.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { dotnetPositionFacts } from "../../scripts/lib/candidate-nuget-positions.mjs";
+import { callableReviewedIr } from "./callable-fixture.mjs";
+import { compoundReviewedIr } from "./compound-fixture.mjs";
+import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
+import { dotnetCallableConsumer,dotnetCallableSignatures } from "./dotnet-callable-fixture.mjs";
 
 const original=path=>execFileSync("git",["show",corpusCandidate+":"+path]);
+test("C# positional mapping distinguishes field, direct and callable slots and fails on a changed call",()=>{
+	for(const [fixture,ir,source,count] of [
+		["callables",callableReviewedIr(dotnetCallableSignatures),dotnetCallableConsumer(),75]
+		, ["structured-callables",structuredCallableReviewedIr(),original("tests/fixtures/structured-callable-consumers/dotnet.cs").toString(),30]
+		, ["compounds",compoundReviewedIr(),original("tests/fixtures/compound-consumers/dotnet.cs").toString(),10]
+	]) {
+		const facts=dotnetPositionFacts(fixture,ir,source);
+		assert.equal(facts.reduce((n,f)=>n+f.positions.length,0),count);
+		assert.throws(()=>dotnetPositionFacts(fixture,ir,source.replaceAll("Api.","Mock.")));
+		const wrong=structuredClone(ir); wrong.declarations=[];
+		assert.throws(()=>dotnetPositionFacts(fixture,wrong,source));
+	}
+});
 test("NuGet acceptance cannot substitute a compiled assembly, SDK run or missing rejection",()=>{
 	const history=JSON.parse(original("docs/evidence/dotnet-structured-callables-20260924.json"));
 	const examples={callables: history.primitiveReports,compounds: JSON.parse(original("docs/evidence/dotnet-compounds-20260920.json")).runs,"structured-callables": history.reports};
