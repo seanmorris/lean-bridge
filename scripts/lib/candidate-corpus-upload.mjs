@@ -11,6 +11,7 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 const lanes = {
 	"npm-corpus": ["Installed primitive callbacks, structured callbacks and record fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
 	, "native-delivery": ["Installed C and C++ tasks, cancellation and streams",640,650,"Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
+	, "jvm-corpus": ["Installed Java and Kotlin callbacks and compound values",800,820,"Build twice and run the original Java and Kotlin callers","Retain Maven handoffs and installed caller evidence"]
 };
 
 /**

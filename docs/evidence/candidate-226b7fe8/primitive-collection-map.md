@@ -65,3 +65,11 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-ts-callbacks.mjs \
 ```
 
 The [JVM batch](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237) runs original Java and Kotlin public callers for primitive callbacks, structured callbacks and compounds. One test helper copies the already-created package-set handoff before its consumer removes it. The candidate producer, test bodies and downstream callers remain unchanged. The hosted job and its independent archive replay must pass before it can add cells.
+
+To independently check a successful JVM upload, point the verifier at a clean checkout of the candidate. It reconstructs each caller from the original test sources and checks the JAR/POM, compiled declarations, runtime-only deployment, tools and observations from both relocated builds:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-jvm-corpus.mjs \
+  51db65b21469e44bde5e583cd50fbfbfb60e521f 48000637237 \
+  /path/to/checkout-at-226b7fe8 build/jvm-corpus-48000637237
+```
