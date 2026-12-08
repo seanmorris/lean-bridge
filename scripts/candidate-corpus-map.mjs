@@ -1,0 +1,89 @@
+/** @file Map primitive and collection cells to historical package/test identities on the pinned PR tree. */
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { candidateGapRows,nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
+
+const root = fileURLToPath(new URL("../",import.meta.url));
+const dir = new URL("../docs/evidence/candidate-226b7fe8/",import.meta.url);
+const read = lane=>readFileSync(new URL(lane+".json",dir));
+const ledger = JSON.parse(read("ledger")), slices = nominalCandidateSlices(ledger,read);
+const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
+assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
+const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
+const [mode="--summary",filter,...rest] = process.argv.slice(2);
+assert.ok(["--summary","--rows","--sources"].includes(mode) && !rest.length);
+const observations = new Map(doc.observations.map(o=>[o.id,o]));
+const sources = new Map(doc.evidence.map(e=>[e.id,e]));
+const counts = {}, uses = new Map(), fixtures = new Set(), matches = [], components = new Set(), shared = new Set();
+for(const lane of ["npm","browser","python","native","jvm"])
+{
+	for(const route of JSON.parse(read("nominal-subtype-"+lane)).routes)
+	{
+		if(lane==="npm")
+		{
+			components.add(route.artifacts.nominalprimitivesubtypes.sha256);
+			shared.add(route.artifacts["@lean-bridge/runtime"].sha256);
+		}
+		if(lane==="browser") components.add(route.archiveSha256.component);
+		if(lane==="python") components.add(route.handoff.archiveSha256);
+		if(lane==="native") for(const p of route.packages) components.add(p.artifact.sha256);
+		if(lane==="jvm") for(const a of route.artifacts.filter(a=>a.path.endsWith(".jar"))) components.add(a.sha256);
+	}
+}
+const batches = {npm: ["npm-callables-installed","npm-structured-callables-installed","npm-records-installed"]};
+const sharedMatches = [], batch = {primitive: 0,collection: 0}, family = {};
+if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
+if(mode==="--summary") assert.equal(filter,undefined);
+for(const row of candidateGapRows(doc,slices))
+{
+	if(row.requirement==="reviewed-exclusion" || !["primitive","collection"].includes(row.family)) continue;
+	assert.equal(row.installedState,"passed");
+	const obs = observations.get(row.observation);
+	assert.equal(obs.stages.packaging.state,"passed");
+	const references = row.historicalEvidence.filter(id=>obs.stages.packaging.evidence.includes(id));
+	assert.ok(references.length>0,row.id);
+	for(const id of references)
+	{
+		assert.ok(sources.has(id));
+		uses.set(id,(uses.get(id)??0)+1);
+	}
+	const npm = ["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"].includes(row.profile);
+	const first = npm && references.some(id=>batches.npm.includes(id));
+	if(first) batch[row.family]++;
+	family[row.family] = (family[row.family]??0)+1;
+	counts[row.profile] = (counts[row.profile]??0)+1;
+	if(mode==="--rows" && (!filter || filter===row.profile))
+		console.log(JSON.stringify({cell: row.id,observation: row.observation,references,firstNpmBatch: first,candidateSlices: row.candidateSlices}));
+}
+let artifacts = 0;
+for(const [id,cells] of [...uses].sort(([a],[b])=>a.localeCompare(b)))
+{
+	const e = sources.get(id);
+	const tests = [...new Set(e.command.match(/tests\/[\w./-]+\.mjs/gu)??[])];
+	assert.ok(e.command && e.artifacts.length,id);
+	for(const item of e.artifacts)
+	{
+		assert.match(item.sha256,/^[a-f0-9]{64}$/u); artifacts++;
+		if(components.has(item.sha256)) matches.push({id,...item});
+		if(shared.has(item.sha256)) sharedMatches.push({id,...item});
+	}
+	for(const t of tests) fixtures.add(t);
+	if(mode==="--sources" && (!filter || filter===id))
+		console.log(JSON.stringify({id,cells,revision: e.revision,command: e.command,tests,artifacts: e.artifacts,scope: e.scope}));
+}
+if(mode==="--sources" && filter) assert.ok(uses.has(filter),"Unknown evidence ID");
+if(mode==="--summary") console.log(JSON.stringify({
+	candidate: ledger.candidate
+	, inventoryBlob: ledger.inventoryBlob
+	, family
+	, profiles: counts
+	, historicalSources: uses.size
+	, artifactEntries: artifacts
+	, testFilesInCommands: fixtures.size
+	, distinctCandidateComponents: components.size
+	, componentMatches: matches
+	, sharedRuntimeMatches: sharedMatches
+	, firstNpmBatch: {references: batches.npm,potentialCells: batch}
+},null,2));

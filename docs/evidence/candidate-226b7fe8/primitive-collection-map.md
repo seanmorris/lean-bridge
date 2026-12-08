@@ -1,0 +1,27 @@
+# Direct primitives and collections on `226b7fe8`
+
+All 4,760 required cells in these two families have historical installed passes: 19 primitives and nine collections, each at five positions, through two author routes on 17 profiles. The inventory links them to 119 distinct evidence records. A reference shared by several positions or hosts is not a separate test run per cell.
+
+The map reads the inventory blob from the candidate commit. For each cell it intersects the packaging and installed-execution references, then resolves those IDs to the original command, revision, scope and artifact paths with SHA-256 digests. A multi-target evidence record lists its complete historical artifact set; consumers must still select the package and caller for their own host and author route.
+
+```sh
+node scripts/candidate-corpus-map.mjs --summary
+node scripts/candidate-corpus-map.mjs --rows node-typescript
+node scripts/candidate-corpus-map.mjs --sources npm-callables-installed
+```
+
+At the JVM milestone, none of the 555 historical artifact entries matched the 20 distinct component archives authenticated by the Node, browser, Python, C/C++ and JVM nominal-Subtype receipts. None matched even the separately tracked shared npm runtime. Running a direct primitive through a nominal wrapper does not establish the direct API contract.
+
+## First hosted batch
+
+Three original npm fixtures share one locked component engine, runtime and browser setup:
+
+| Test | Installed package | Why run it |
+| --- | --- | --- |
+| `tests/component-callables.test.mjs` | `callables` | Direct primitive calls and primitive callback arguments/results |
+| `tests/component-structured-callables.test.mjs` | `structured` | Callback arguments/results for all nine collection shapes |
+| `tests/component-records.test.mjs` | `records` | Primitive fields, nested records and arrays |
+
+Together these historical references occur on **890 primitive and 240 collection cells** across Node JavaScript, strict TypeScript, browser JavaScript, React and workers. This is the upper bound to review, **not coverage awarded at dispatch**. Browser engines and repeated builds do not multiply cells. The per-cell map identifies the remaining npm rows and all other consumer profiles.
+
+The hosted verifier checks out the candidate separately and runs its unmodified tests twice with fresh temporary roots. It preserves the original TAP, installed reports, component and runtime tarballs, and package receipts. Each handoff must verify independently; package identities and observed values must agree across builds per author route. Failing fixtures retain their available evidence and do not suppress the other fixtures. Only a CI tag naming the exact verifier commit (or an explicit manual dispatch) starts this job; it does not publish packages or move the PR.

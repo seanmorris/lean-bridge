@@ -38,7 +38,8 @@ const pathScopedAutomaticWorkflows = new Set([
 ]);
 
 const nonSweepWorkflows = new Set([
-	"checked-record-value-index-matrix.yml"
+	"candidate-npm-corpus.yml"
+	, "checked-record-value-index-matrix.yml"
 	, "consumer-matrix.yml"
 	, "demos-pages.yml"
 	, "dependent-checked-record-matrix.yml"
@@ -126,7 +127,7 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 	const names = (await readdir(workflowDirectory))
 		.filter(name => name.endsWith(".yml"))
 		.sort();
-	assert.equal(names.length, 127, "review every workflow added to the repository");
+	assert.equal(names.length, 128, "review every workflow added to the repository");
 	const sources = new Map();
 
 	for(const name of names)
@@ -144,7 +145,7 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 
 	assert.equal(approvedAutomaticEvents.size, 12);
 	assert.equal(pathScopedAutomaticWorkflows.size, 7);
-	assert.equal(nonSweepWorkflows.size, 15);
+	assert.equal(nonSweepWorkflows.size, 16);
 });
 
 test("the trigger policy fails closed on accidental dedicated-workflow fan-out", async () => {

@@ -1,5 +1,7 @@
 # PR #11 exact-archive ledger: `226b7fe8`
 
+The [primitive and collection test map](primitive-collection-map.md) links the next 4,760 cells to their original tests and package identities. It is a worklist, not a release receipt.
+
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
 **60 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.

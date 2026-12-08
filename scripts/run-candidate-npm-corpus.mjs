@@ -1,0 +1,76 @@
+/** @file Collect and compare independent builds of the pinned candidate's own installed tests. */
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { access,mkdir,mkdtemp,open,realpath,rename,rm,writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join,resolve } from "node:path";
+import { canonicalJson } from "../src/capsule/node.mjs";
+import { checkCorpusBuild,corpusCandidate,corpusPackages } from "./lib/candidate-npm-corpus.mjs";
+
+const [candidateDir,dest,...extra] = process.argv.slice(2);
+assert.ok(candidateDir && dest && !extra.length);
+const cwd = await realpath(candidateDir), output = resolve(dest);
+const git = (...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
+assert.equal(git("rev-parse","HEAD"),corpusCandidate);
+assert.equal(git("status","--porcelain","--untracked-files=no"),"");
+assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,"chromium,firefox,webkit");
+await mkdir(output);
+const results = {}, failures = [];
+for(const fixture of Object.keys(corpusPackages))
+{
+	const builds = [];
+	for(const pass of ["first","second"])
+	{
+		const folder = join(output,fixture,pass), report = join(cwd,"build",fixture,"npm");
+		await mkdir(folder,{recursive: true});
+		// Never overwrite or credit a report from a previous run.
+		await assert.rejects(access(report),{code: "ENOENT"});
+		const fd = await open(join(folder,"run.tap"),"wx");
+		const tmp = await mkdtemp(join(tmpdir(),"lb-corpus-"));
+		console.log(fixture,pass,"started");
+		let failure;
+		try
+		{
+			const args = [
+				"--test","--test-concurrency=1","--test-reporter=tap"
+				, "--test-name-pattern=^"+corpusPackages[fixture][1]+"$"
+				, "tests/component-"+fixture+".test.mjs"
+			];
+			execFileSync(process.execPath,args,{cwd,stdio: ["ignore",fd.fd,fd.fd],env: {...process.env,TMPDIR: tmp}});
+		}
+		catch(error)
+		{
+			failure = error;
+		}
+		finally
+		{
+			await fd.close();
+			await rm(tmp,{recursive: true,force: true});
+		}
+		// The candidate test saves the exact packages it installs, even if later checks fail.
+		try
+		{
+			await rename(report,join(folder,"npm"));
+			if(failure) throw failure;
+			builds.push(await checkCorpusBuild(folder,fixture));
+		}
+		catch(error)
+		{
+			failures.push(fixture+"/"+pass+": "+(failure?.message??error.message)); break;
+		}
+	}
+	if(builds.length===2)
+	{
+		try
+		{
+			assert.deepEqual(builds[1],builds[0]); results[fixture] = builds[0];
+		}
+		catch(error)
+		{
+			failures.push(fixture+": reproducibility: "+error.message);
+		}
+	}
+}
+assert.equal(git("status","--porcelain","--untracked-files=no"),"");
+await writeFile(join(output,"comparison.json"),canonicalJson({candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,results,failures}),{flag: "wx"});
+if(failures.length) throw Error(failures.join("\n"));
