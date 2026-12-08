@@ -19,10 +19,26 @@ import {addPortableFieldCells} from "../../scripts/lib/candidate-portable-field-
 import {checkZendPrices} from "../../scripts/lib/candidate-zend-fields.mjs";
 import {addZendPriceCells} from "../../scripts/lib/candidate-zend-price-cells.mjs";
 import {addPortableCheckedCells} from "../../scripts/lib/candidate-portable-checked-cells.mjs";
+import {portableNestedAuthor,portableNestedContract,nestedPortableReviews} from "../../scripts/lib/candidate-portable-nested.mjs";
+import {nestedValuesOutput} from "../../scripts/lib/candidate-portable-nested-clients.mjs";
 import {checkPortableCheckedObservations,portableCheckedClient} from "../../scripts/lib/candidate-portable-checked.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("a nested output-only package cannot witness constructor rejection or an enclosing input field",()=>{
+	const lean=readFileSync(new URL("../fixtures/onboarding/nested-checked-records/NestedCheckedRecords.lean",import.meta.url));
+	for(const mode of ["full","result-only"])
+	{
+		const {review,config}=portableNestedAuthor("ordinary",mode),other=portableNestedAuthor("reviewed",mode);
+		assert.deepEqual(review,other.review);assert.equal(sha256(canonicalJson(review)),nestedPortableReviews[mode]);assert.notDeepEqual(config,other.config);
+		const contract=portableNestedContract(review,mode,lean);assert.equal(contract.erased,"linked");
+		assert.deepEqual(contract.positions,mode==="full"?["checked-record/result","checked-record/parameter","checked-record/field","fin/field","proof/field"]:["checked-record/result"]);
+		assert.throws(()=>portableNestedContract(review,mode==="full"?"result-only":"full",lean));
+		const bad=structuredClone(review);bad.types.find(t=>t.name==="Packet").source.extensions["lean-lang.org/erased-proofs"].fields=["other"];
+		assert.throws(()=>portableNestedContract(bad,mode,lean));assert.throws(()=>portableNestedContract(review,mode,Buffer.from("structure Packet where\n  digit : Nat")));
+	}
+	assert.equal(nestedValuesOutput,"0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n");
+});
 test("portable checked callback evidence adds 36 separate positions without counting versions or refusing returns as data",()=>{
 	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 	const cells=new Map();assert.equal(addPortableCheckedCells(cells,ledger,read),36);

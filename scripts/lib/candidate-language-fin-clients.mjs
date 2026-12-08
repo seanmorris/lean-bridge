@@ -16,7 +16,8 @@ export async function runLanguageFinClient(options)
 	const {profile,load,handoff,pkg,source,bounds,env,python,deps}=options,{ext}=finLanguages[profile],[file]=pkg.artifacts;
 	const policy=options.policy??{success: "callback-fin-language-ok",checks: finLanguages[profile].checks,boundary: finBoundaryOutput,module: "lean_reviewedcallbacks"};
 	const check=(original,boundary)=>{
-		assert.deepEqual([original.stderr,original.stdout,boundary.stderr,boundary.stdout],["",policy.success+":"+policy.checks+"\n","",policy.boundary]);
+		assert.deepEqual([original.stderr,boundary.stderr,boundary.stdout],["","",policy.boundary]);
+		if(policy.parseResult)policy.parseResult(original.stdout);else assert.equal(original.stdout,policy.success+":"+policy.checks+"\n");
 		return [original.stdout,boundary.stdout];
 	};
 	assert.equal(pkg.artifacts.length,1);const root=await mkdtemp(join(tmpdir(),"lb-fin-language-")),original=join(root,"install"),moved=join(root,"relocated");
@@ -61,7 +62,7 @@ export async function runLanguageFinClient(options)
 					assert.ok(moduleFile.startsWith(join(original,"venv/lib/")));const site=dirname(dirname(moduleFile)),raw=await readFile(join(site,policy.module,"lean_bridge/package-receipt.json"));
 					await verifyNativeFiles(site,JSON.parse(raw).files);assert.equal(sha256(await readFile(archive)),file.sha256);
 					Object.assign(extra,{interpreter: sha256(await readFile(python)),version: resolved.python,inner: sha256(raw),dependency: resolved.dependency,requires: resolved.requires,resolvedOffline: true});
-					execute=(loc,n)=>runCopied(join(loc,"venv/bin/python"),["-I","-B",n+".py"],loc,copiedCleanEnvironment);
+					execute=(loc,n)=>runCopied(join(loc,"venv/bin/python"),["-I","-B",n+".py",...n==="original"?policy.originalArgs??[]:[]],loc,copiedCleanEnvironment);
 				}
 				else
 				{
@@ -75,7 +76,7 @@ export async function runLanguageFinClient(options)
 			{
 				assert.equal(profile,"ruby");const {installFinContainerEdgeRuby,runFinContainerEdgeRuby}=await load("tests/helpers/fin-container-edge-ruby-closure.mjs");
 				const {context}=await installFinContainerEdgeRuby({command: env.LEAN_BRIDGE_RUBY,gemCommand: env.LEAN_BRIDGE_GEM,root: original,archive,archiveSha256: file.sha256});
-				execute=(loc,n)=>runFinContainerEdgeRuby({...context,gems: join(loc,"gems")},[n+".rb"],loc);
+				execute=(loc,n)=>runFinContainerEdgeRuby({...context,gems: join(loc,"gems")},[n+".rb",...n==="original"?policy.originalArgs??[]:[]],loc);
 				extra.interpreter=sha256(await readFile(env.LEAN_BRIDGE_RUBY));
 			}
 			await unlink(archive);for(const relocated of [false,true])
