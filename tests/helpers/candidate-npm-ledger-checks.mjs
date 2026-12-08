@@ -6,6 +6,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkLedgerHosts,common,ledgerTyped,ledgerUI} from "../../scripts/lib/candidate-ledger-contract.mjs";
 import {checkLedgerCompiler,checkLedgerSchedule} from "../../scripts/lib/candidate-ledger-replay.mjs";
 import {addNpmBoundsEffects} from "../../scripts/lib/candidate-npm-bounds-effects-cells.mjs";
+import {checkLedgerFaults,faultOutcomes,reactFaults,typedFaults,workerFaults} from "../../scripts/lib/candidate-ledger-fault-contract.mjs";
 
 const sample=()=>{
 	const hash="a".repeat(64),facts={core: "b".repeat(64),wasm: "c".repeat(64)},assets=[facts.core,facts.wasm];
@@ -58,6 +59,23 @@ test("no Ledger or Fin case can be admitted from a preflight or an unpinned run"
 		const exact=new Map();assert.equal(addNpmBoundsEffects(exact,{},()=>assert.fail("read unpinned "+name),name),0);
 		assert.equal(exact.size,0);
 	}
+});
+
+test("terminal fault evidence needs every realm, both import orders, propagation choices and an unaffected worker parent",()=>{
+	const sample={node: faultOutcomes,typescript: typedFaults},hash="a".repeat(64);
+	const host={first: sample,moved: sample,compiler: hash,emitted: hash,typescript: "Version 5.9.3",node: "v22.23.5"};
+	const reports=Object.fromEntries(["chromium","firefox","webkit"].map(k=>[k,{version: "1.0",page: faultOutcomes,react: reactFaults,worker: workerFaults}]));
+	checkLedgerFaults(host,undefined,true);assert.throws(()=>checkLedgerFaults(host));checkLedgerFaults(host,reports);
+	for(const mutate of [
+		b=>delete b.webkit
+		, b=>b.chromium.page.pop()
+		, b=>b.webkit.react[0].labels.pop()
+		, b=>{b.firefox.worker.parentCounter=20;}
+		, b=>{b.chromium.page[2].finishesAfterTrap=1;}
+	]) {
+		const copy=JSON.parse(JSON.stringify(reports));mutate(copy);assert.throws(()=>checkLedgerFaults(host,copy));
+	}
+	assert.throws(()=>checkLedgerFaults({...host,moved: host.first.node},reports));
 });
 
 test("Fin credit is atomic and requires all four positions, post-failure recovery, all engines and both routes",()=>{

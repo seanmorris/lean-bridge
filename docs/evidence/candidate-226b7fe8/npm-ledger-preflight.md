@@ -31,3 +31,37 @@ by Lean. The original source trees and both relocated installations matched.
 This is preparation, **not** candidate release credit. VO #1224 still requires
 matching independent candidate builds on both routes and execution in Node,
 strict TypeScript, a browser page, a mounted React component, and a worker.
+
+## Distinguishing a declared error from a terminal fault
+
+An ordinary typed error must leave the package usable. An unexpected guest
+fault must retire its heap: even a sibling package cannot continue making
+calls. These are different guarantees. The first Ledger job checks recoverable
+errors; it cannot qualify the EIO and declared-error signatures by itself.
+
+The [paired consumer](../../../scripts/run-candidate-npm-ledger-faults.mjs)
+uses the original Ledger and Ticket uploads and refuses to pair components
+unless they require the same runtime identity **and the same runtime archive
+bytes**. It never compiles Lean or modifies either package. Four fresh heaps
+cover both import orders and both callback behaviors (return normally after a
+fault, or propagate it). The dedicated worker also verifies its unaffected
+parent can keep using its own heap. A green local test on historical packages
+does not add candidate cases.
+
+The test-only [283-byte diagnostic](../../../tests/fixtures/candidate-npm-consumers/ledger-fault.json)
+matches the original [candidate C fixture](../../../tests/fixtures/javascript-wasm-callback-io/fault.c).
+To reproduce it with the pinned Emscripten 6.0.6 toolchain, set
+`WASM_LEAN_INCLUDE` to the **browser runtime's** Lean header directory:
+
+```sh
+emcc -O2 -fPIC -fwasm-exceptions -sSIDE_MODULE=2 -Wl,--no-entry \
+  -Wl,--export=initialize_BridgeTestFault \
+  -Wl,--export=lean_bridge_9a08ea85b538463aadcffcde \
+  -I "$WASM_LEAN_INCLUDE" tests/fixtures/javascript-wasm-callback-io/fault.c \
+  -o fault.wasm
+sha256sum fault.wasm
+```
+
+Expected SHA-256: `13ff90868ddcb9a22825ebe19bca7ba32dc23817cabc50d06090719342d77c85`.
+This file is only loaded by the test application and is not shipped in the
+Ledger, Ticket or runtime package.
