@@ -107,6 +107,17 @@ export async function openWasmRelease(handoff,row,set)
 		const actual=Object.fromEntries([...files].map(([p,b])=>[p,{bytes: b.length,sha256: sha256(b)}]));
 		assert.deepEqual(actual,subset(set.files,spec.directory+"/")); all[pkg.role]=files;
 	}
+	return inspectWasmArchiveMembers(all,row,set);
+}
+/**
+ * Join the actual npm and Composer coordinates, generated model and two wasm libraries.
+ *
+ * @param all - Closed files decoded from the exact three release archives.
+ * @param row - Expected outer packages and component model/binding hashes.
+ * @param set - Coordinates and identities recorded for this installation.
+ */
+export function inspectWasmArchiveMembers(all,row,set)
+{
 	const component=all.component,runtime=all.runtime,manifest=JSON.parse(component.get("compiled/php-wasm-component.json"));
 	const npm=JSON.parse(component.get("package.json")),provider=JSON.parse(runtime.get("package.json")),api=JSON.parse(all.api.get("composer.json"));
 	const coordinates=p=>({name: p.name,version: p.version});
