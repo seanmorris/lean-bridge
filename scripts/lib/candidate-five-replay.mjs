@@ -18,8 +18,9 @@ const sum=async path=>sha256(await readFile(path));
  * @param cwd - Pinned candidate checkout, with the locked downstream TypeScript tools.
  * @param toolchain - Original compiler digest.
  * @param files - Trusted suite's candidate-relative client paths.
+ * @param threaded - Start the original file entry point so pthread workers do not inherit eval-mode flags.
  */
-export async function replayFiveConsumers(handoff,report,cwd,toolchain,files)
+export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,threaded=false)
 {
 	const {receipt: {packages},result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 	assert.equal(result.receiptSha256,report.receiptSha256);
@@ -38,7 +39,7 @@ export async function replayFiveConsumers(handoff,report,cwd,toolchain,files)
 		await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));
 		const run=(path,...args)=>execFileSync(process.execPath,args,{cwd: path,env: {PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: scratch}}).toString();
 		run(app,ts,"-p","tsconfig.json");const emitted=await sum(join(app,"typed.mjs"));
-		const call=path=>{const node=JSON.parse(run(path,"--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'));
+		const call=path=>{const node=JSON.parse(threaded?run(path,"object-node.mjs"):run(path,"--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'));
 			const typed=JSON.parse(run(path,"typed.mjs"));assert.deepEqual([node,typed],[report.node,report.typescript]);return {node,typed};};
 		const installed=call(app);await rename(app,moved);assert.deepEqual(call(moved),installed);
 		return {emitted,relocated: true,...installed};

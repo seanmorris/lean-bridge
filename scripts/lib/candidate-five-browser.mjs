@@ -6,10 +6,11 @@
  * @param pw - Playwright installed by the candidate.
  * @param startSiteServer - Candidate loopback static server.
  * @param check - Suite-specific assertions for page, mounted React and worker observations.
+ * @param isolated - Require a cross-origin-isolated deployment for the shared-memory runtime.
  */
-export async function runFiveBrowserEngines(root,pw,startSiteServer,check)
+export async function runFiveBrowserEngines(root,pw,startSiteServer,check,isolated=false)
 {
-	const site=await startSiteServer({root,base: "/"}),engines={};
+	const site=await startSiteServer({root,base: "/",isolated}),engines={};
 	try
 	{
 		for(const name of ["chromium","firefox","webkit"])
@@ -20,6 +21,7 @@ export async function runFiveBrowserEngines(root,pw,startSiteServer,check)
 				const context=await browser.newContext({serviceWorkers: "block"}),origin=new URL(site.url).origin;
 				await context.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
 				const page=await context.newPage();await page.goto(site.url,{timeout: 90000});
+				if(isolated && !await page.evaluate(()=>globalThis.crossOriginIsolated && typeof globalThis.SharedArrayBuffer==="function")) throw new Error(name+" installed site cannot use the threaded runtime");
 				await page.waitForFunction(()=>Boolean(globalThis.recordReady),null,{timeout: 30000});
 				let timer;const obs=await Promise.race([page.evaluate(async()=>(await globalThis.recordReady.promise)()),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(name+" installed browser execution timed out")),120000);})]).finally(()=>clearTimeout(timer));
 				check(obs);engines[name]={version: browser.version(),observations: obs};
