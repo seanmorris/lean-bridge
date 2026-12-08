@@ -9,8 +9,8 @@ permissions:
 
 jobs:
   native-delivery:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) || github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 'Installed C and C++ callback and compound corpus' || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'Installed CPAN proof erasure across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) && 'Installed CPAN primitive callbacks across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'Installed NuGet primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'Installed Python primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'Installed Ruby primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'Installed Cargo primitive callbacks, structured callbacks and compounds' || 'Installed C and C++ tasks, cancellation and streams' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-collections/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) || github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 'Installed C and C++ callback and compound corpus' || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'Installed CPAN proof erasure across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-perl-collections/{0}', github.sha) && 'Installed CPAN record fields across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) && 'Installed CPAN primitive callbacks across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'Installed NuGet primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'Installed Python primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'Installed Ruby primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'Installed Cargo primitive callbacks, structured callbacks and compounds' || 'Installed C and C++ tasks, cancellation and streams' }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 180 || 110 }}
     env:
@@ -19,7 +19,7 @@ jobs:
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       MAKEFLAGS: -j1
-      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 'c-family' || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'perl-proof' || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) && 'perl-callables' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'dotnet-corpus' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'python-corpus' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'ruby-corpus' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'rust-corpus' || 'native-delivery' }}
+      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 'c-family' || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'perl-proof' || github.event.ref == format('ci/vo1224-perl-collections/{0}', github.sha) && 'perl-collections' || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) && 'perl-callables' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'dotnet-corpus' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'python-corpus' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'ruby-corpus' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'rust-corpus' || 'native-delivery' }}
     defaults:
       run:
         working-directory: candidate
@@ -33,8 +33,8 @@ jobs:
           sparse-checkout: |
             scripts
             src
-            ${{ (env.NATIVE_LANE == 'ruby-corpus' || env.NATIVE_LANE == 'python-corpus' || env.NATIVE_LANE == 'perl-callables') && 'tests/helpers' || '' }}
-            ${{ env.NATIVE_LANE == 'perl-callables' && 'tests/fixtures' || '' }}
+            ${{ (env.NATIVE_LANE == 'ruby-corpus' || env.NATIVE_LANE == 'python-corpus' || (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections')) && 'tests/helpers' || '' }}
+            ${{ (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections') && 'tests/fixtures' || '' }}
       - name: Check out the immutable PR candidate separately
         uses: actions/checkout@v6
         with:
@@ -94,13 +94,13 @@ jobs:
           bash scripts/bootstrap-toolchains.sh --lean-only
           if [[ "$NATIVE_LANE" == rust-corpus ]]; then bash scripts/bootstrap-rust-ci.sh; fi
       - name: Restore the four CPAN interpreters at their original absolute prefix
-        if: env.NATIVE_LANE == 'perl-proof' || env.NATIVE_LANE == 'perl-callables'
+        if: env.NATIVE_LANE == 'perl-proof' || (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections')
         uses: actions/cache/restore@v4
         with:
           path: .toolchains/perl
           key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
       - name: Verify or build the four Perl toolchains
-        if: env.NATIVE_LANE == 'perl-proof' || env.NATIVE_LANE == 'perl-callables'
+        if: env.NATIVE_LANE == 'perl-proof' || (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections')
         timeout-minutes: 60
         run: |
           set -euo pipefail
@@ -152,6 +152,8 @@ jobs:
             "$LEAN_BRIDGE_RUBY" --version
             sha256sum "$LEAN_BRIDGE_RUBY" "$LEAN_BRIDGE_GEM"
             node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" ruby-corpus
+          elif [[ "$NATIVE_LANE" == perl-collections ]]; then
+            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/native-delivery" "$GITHUB_WORKSPACE/.toolchains/perl" collections
           elif [[ "$NATIVE_LANE" == perl-callables ]]; then
             node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/native-delivery" "$GITHUB_WORKSPACE/.toolchains/perl"
           elif [[ "$NATIVE_LANE" == perl-proof ]]; then

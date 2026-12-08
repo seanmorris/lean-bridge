@@ -1,7 +1,7 @@
 /** @file Build the immutable CPAN callable pair twice; run each pair across four Perls and both delivery modes. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir,mkdtemp,open,readFile,realpath,rm,writeFile } from "node:fs/promises";
+import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,13 +12,16 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { perlProofConfigs,perlProofModes } from "./lib/candidate-perl-proof.mjs";
 import { checkPerlCallableTap,perlPrimitivePositions,runPerlCallableInstall } from "./lib/candidate-perl-callables.mjs";
+import { checkCorpusTap } from "./lib/candidate-npm-corpus.mjs";
+import { perlRecordFields,perlRecordTitle,runPerlRecordInstall } from "./lib/candidate-perl-record-fields.mjs";
 
-const [checkout,dest,toolchains,...rest]=process.argv.slice(2);assert.ok(toolchains && !rest.length);
+const [checkout,dest,toolchains,selection="callables",...rest]=process.argv.slice(2);assert.ok(toolchains && !rest.length && ["collections","callables"].includes(selection));
+const record=selection==="collections",suite="perl-"+selection;
 const cwd=await realpath(checkout),output=resolve(dest),bins=await realpath(toolchains);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);clean();await mkdir(output);
 const load=p=>import(pathToFileURL(join(cwd,p)).href),original=p=>git("show",corpusCandidate+":"+p);
-const name="perl-callables.test.mjs",source=original("tests/"+name),client="tests/fixtures/callable-consumers/perl.pl",caller=original(client);
+const name=suite+".test.mjs",source=original("tests/"+name),client="tests/fixtures/"+(record ? "collection" : "callable")+"-consumers/perl.pl",caller=original(client);
 assert.deepEqual(await readFile(join(cwd,client)),caller);
 const {probeCheckedRecordPerl}=await load("tests/helpers/checked-record-perl-install.mjs");
 const commands=perlProofConfigs.map(c=>join(bins,c,"bin/perl")),interpreters=[];
@@ -33,12 +36,13 @@ for(const pass of ["first","second"])
 	{
 		await mkdir(folder);const staged=await stageObservedPackageTest(cwd,name,scratch,folder);
 		assert.deepEqual(await readFile(staged),source);const report=join(folder,"report.json"),tap=join(folder,"run.tap");
+		const produced=join(cwd,"build/collections/perl.json");if(record) await assert.rejects(access(produced),{code: "ENOENT"});
 		const fd=await open(tap,"wx");console.log(pass+" CPAN builds started");
 		try
 		{
 			const env={...process.env
 				, TMPDIR: scratch
-				, LEAN_BRIDGE_PERL_CALLABLE_TEST: "1"
+				, [record ? "LEAN_BRIDGE_PERL_COLLECTION_TEST" : "LEAN_BRIDGE_PERL_CALLABLE_TEST"]: "1"
 				, LEAN_BRIDGE_CALLABLE_REPORT: report
 				, LEAN_BRIDGE_PERLS: JSON.stringify(commands)
 				, LEAN_BRIDGE_CORPUS_PERL: commands[0]};
@@ -48,16 +52,21 @@ for(const pass of ["first","second"])
 		{ console.error((await readFile(tap,"utf8")).slice(-7000));throw e; }
 		finally
 		{ await fd.close(); }
-		const t=await readFile(tap,"utf8");checkPerlCallableTap(t);const raw=await readFile(report),{reports}=JSON.parse(raw);
+		const t=await readFile(tap,"utf8");
+		if(record)
+		{checkCorpusTap(t,perlRecordTitle);await rename(produced,report);}else checkPerlCallableTap(t);
+		const raw=await readFile(report),{reports}=JSON.parse(raw);
 		originals[pass]={tap: sha256(t),report: sha256(raw)};
-		assert.deepEqual(reports.map(r=>r.path),["ordinary-source","reviewed-ir"]);const rows=[];
-		for(const r of reports)
+		const routes=["ordinary-source","reviewed-ir"];
+		assert.deepEqual(reports.map(r=>r.path),record ? routes.flatMap(p=>perlProofConfigs.map(()=>p)) : routes);const rows=[];
+		for(const route of routes)
 		{
+			const refs=reports.filter(r=>r.path===route),[r]=refs;
 			const dir=join(folder,r.path),handoff=join(dir,"handoff");
 			const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
-			const bytes=await readFile(join(dir,"model.json")),model=JSON.parse(bytes),positions=perlPrimitivePositions(model.bindingIr,caller.toString());
+			const bytes=await readFile(join(dir,"model.json")),model=JSON.parse(bytes),positions=(record ? perlRecordFields : perlPrimitivePositions)(model.bindingIr,caller.toString());
 			assert.deepEqual(r.packages,receipt.packages);assert.equal(result.archives,2);
-			assert.equal(r.profile,"perl");for(const k of ["sourceRemovedBeforeInstallation","compilerFreePath","offlineInstall"]) assert.equal(r[k],true);
+			assert.equal(r.profile,"perl");for(const k of ["sourceRemovedBeforeInstallation",record ? "compilerFreeExecution" : "compilerFreePath","offlineInstall"]) assert.equal(r[k],true);
 			assert.equal(r.consumerSha256,sha256(caller));assert.equal(r.receiptSha256,result.receiptSha256);
 			assert.equal(r.bindingIrSha256,hashBindingIr(model.bindingIr));assert.equal(r.modelSha256,sha256(bytes));
 			assert.equal(r.sourceTreeSha256,model.sourceIdentity.sourceTreeSha256);assert.equal(r.sourceTreeSha256,receipt.source.treeSha256);
@@ -66,7 +75,16 @@ for(const pass of ["first","second"])
 			for(const [i,configuration] of perlProofConfigs.entries()) for(const mode of perlProofModes)
 			{
 				console.log(pass,r.path,configuration,mode);
-				const x=await runPerlCallableInstall({load,configuration,mode,command: commands[i],handoff,packages: r.packages,caller,output: join(dir,"installs",configuration,mode)});
+				const input={load,configuration,mode,command: commands[i],handoff,packages: r.packages,caller,output: join(dir,"installs",configuration,mode)};
+				if(record)
+				{
+					const reference=refs[i];
+					for(const k of ["profile","path","packages","receiptSha256","modelSha256","bindingIrSha256","sourceTreeSha256","consumerSha256"]) assert.deepEqual(reference[k],r[k],k);
+					const x=await runPerlRecordInstall({...input,reference});assert.deepEqual(x.interpreter,interpreters[i]);
+					installs.push({configuration,mode,semantic: x.semantic,interpreter: x.interpreter.executableSha256,operations: [x.traces.runtime.operation,x.traces.component.operation]});
+					continue;
+				}
+				const x=await runPerlCallableInstall(input);
 				assert.deepEqual(x.interpreter,interpreters[i]);assert.deepEqual(x.result.primitives,r.result.primitives);assert.equal(x.result.checks,r.checks);
 				if(i===0) assert.deepEqual(x.result,r.result);
 				installs.push({configuration
@@ -88,4 +106,4 @@ for(const pass of ["first","second"])
 	{ await rm(scratch,{recursive: true,force: true}); }
 }
 const comparison={candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,test: sha256(source),caller: sha256(caller),originals,rows: baseline};
-await save(join(output,"comparison.json"),comparison);console.log("perl-callables checked: "+sha256(canonicalJson(comparison)));
+await save(join(output,"comparison.json"),comparison);console.log(suite+" checked: "+sha256(canonicalJson(comparison)));
