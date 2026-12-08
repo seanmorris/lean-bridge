@@ -15,6 +15,7 @@ import { checkRustVendor } from "../../scripts/lib/candidate-rust-corpus.mjs";
 import { addRustCells,rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
 import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs";
 import { requireProofPerlVariants } from "../../scripts/lib/candidate-perl-proof.mjs";
+import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -82,6 +83,21 @@ test("a one-interpreter Perl producer does not count as the four-ABI installer m
 	assert.deepEqual(r.routes.map(row=>row.verified.executions),[2,2]); assert.ok(!l.directProof.some(p=>p.key===r.key));
 	const pin={key: r.key,sha256: sha256(bytes),job: r.hosted.job,upload: r.artifact.id,digest: r.artifact.digest,voComment: 5955};
 	assert.throws(()=>addDirectProofCells(new Map(),{...l,directProof: [pin]},k=>k==="direct-proof-language-perl" ? bytes : receiptBytes(k)));
+});
+
+test("four ABI proof credit requires both CPAN deliveries and both package roles on each route",()=>{
+	const l=JSON.parse(receiptBytes("ledger")), name="perl-proof-four-abi", map=new Map();
+	addPerlProofCells(map,l,receiptBytes); assert.equal(map.size,4); assert.throws(()=>addPerlProofCells(map,l,receiptBytes));
+	for(const mutate of [
+		r=>{r.routes[0].installs.pop();},r=>{r.routes[1].installs[0].relocated=false;}
+		, r=>{r.routes[1].installs[1].traces.runtime.operation="prebuilt-xs";}
+		, r=>{r.routes[1].installs[7].configuration="5.36.3-threaded";}
+		, r=>{r.routes[1].installs[0].probe="";}
+		, r=>{r.routes[0].installs[0].traces.component.archive="";}
+	]){
+		const r=JSON.parse(receiptBytes(name)); mutate(r); const bytes=Buffer.from(JSON.stringify(r));
+		assert.throws(()=>addPerlProofCells(new Map(),{...l,perlProof: {...l.perlProof,sha256: sha256(bytes)}},k=>k===name ? bytes : receiptBytes(k)));
+	}
 });
 
 test("candidate integrity controls are bound to both original uploads, not to type positions",()=>{
@@ -318,9 +334,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families["checked-value"].withCandidateSlice,60);
 	assert.equal(families.primitive.withCandidateSlice,1840);
 	assert.equal(families.collection.withCandidateSlice,758);
-	assert.equal(families.proof.withCandidateSlice,36);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2706);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4026);
+	assert.equal(families.proof.withCandidateSlice,40);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2710);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4022);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

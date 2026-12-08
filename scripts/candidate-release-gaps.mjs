@@ -12,6 +12,7 @@ import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
+import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
@@ -36,6 +37,7 @@ if(key==="226b7fe8")
 	addNugetCells(exact,ledger,read);
 	addRustCells(exact,ledger,read);
 	addDirectProofCells(exact,ledger,read);
+	addPerlProofCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);

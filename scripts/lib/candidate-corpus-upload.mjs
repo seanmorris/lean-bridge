@@ -15,6 +15,7 @@ const lanes = {
 	, "oracle-native": ["One Lean oracle and four installed C, C++, Python and Ruby packages",1250,1280,"Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
 	, "dotnet-corpus": ["Installed NuGet primitive callbacks, structured callbacks and compounds",660,700,"Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
 	, "rust-corpus": ["Installed Cargo primitive callbacks, structured callbacks and compounds",660,720,"Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
+	, "perl-proof": ["Installed CPAN proof erasure across four ABIs and two install modes",180,220,"Verify or build the four Perl toolchains","Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
 	, "jvm-corpus": ["Installed Java and Kotlin callbacks and compound values",800,820,"Build twice and run the original Java and Kotlin callers","Retain Maven handoffs and installed caller evidence"]
 	, "jvm-structured": ["Installed Java and Kotlin structured callbacks with named documentation examples",800,820,"Build twice and run the original Java and Kotlin callers","Retain Maven handoffs and installed caller evidence"]
 };
@@ -44,7 +45,7 @@ export async function openCorpusUpload(lane,verifier,id,output,retainedZip = nul
 	const [jobName,zipMiB,unpackedMiB,...steps] = lanes[lane];
 	if(jvmDiagnostic) assert.deepEqual([lane,id,verifier],["jvm-corpus","48000637237","51db65b21469e44bde5e583cd50fbfbfb60e521f"]);
 	const conclusion = jvmDiagnostic ? "failure" : "success";
-	const workflow = ".github/workflows/candidate-"+({"npm-fields": "npm-corpus","jvm-structured": "jvm-corpus","oracle-native": "native-delivery","dotnet-corpus": "native-delivery","rust-corpus": "native-delivery"}[lane]??lane)+".yml", tag = "ci/vo1224-"+lane+"/";
+	const workflow = ".github/workflows/candidate-"+({"npm-fields": "npm-corpus","jvm-structured": "jvm-corpus","oracle-native": "native-delivery","dotnet-corpus": "native-delivery","rust-corpus": "native-delivery","perl-proof": "native-delivery"}[lane]??lane)+".yml", tag = "ci/vo1224-"+lane+"/";
 	const artifactPrefix = "candidate-"+lane+"-"+corpusCandidate;
 	const runRaw = corpusApi("runs/"+id), run = JSON.parse(runRaw);
 	assert.equal(String(run.id),id); assert.equal(run.event,"create"); assert.equal(run.head_sha,verifier);

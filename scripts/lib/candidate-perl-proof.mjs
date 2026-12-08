@@ -11,6 +11,8 @@ const abiKey=a=>[a.api_version,a.useithreads].join(":");
 const expectedAbi=c=>c.split(".")[1]+":"+(c.endsWith("-threaded") ? "define" : "");
 const boundary='use strict; use warnings; use LeanBridge::DirectProofErasure; my $f=\\&LeanBridge::DirectProofErasure::keep; for my $v (0,2147483647,4294967295) {die "value" unless $f->($v)==$v} eval {$f->(1,0,1)}; die "missing arity rejection" unless $@ =~ /expects 1 arguments|Usage:/i; die "recovery" unless $f->(42)==42; print "bounds:3,arity:1,recovery:42\\n";';
 
+export const perlProofBoundarySha256=sha256(boundary);
+
 /**
  * Reject missing ABIs even if the runner had all four interpreters on disk.
  *

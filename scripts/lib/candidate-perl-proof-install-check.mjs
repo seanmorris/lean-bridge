@@ -1,0 +1,91 @@
+/** @file Check CPAN traces against the delivered archive and the observed installed file tree. */
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
+import { assertCheckedRecordPerlIdentity } from "../../tests/helpers/checked-record-perl-install.mjs";
+import { readClosedPackageTarGz } from "../../tests/helpers/closed-package-tar.mjs";
+import { perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-perl-proof.mjs";
+
+/**
+ * Authenticate the complete tar namespace and the model tied to the proof checker.
+ *
+ * @param records - Original route's records.
+ * @param pkg - One verified package-set entry.
+ * @param build - Equal first and second build facts.
+ */
+export async function perlProofArchive(records,pkg,build)
+{
+	assert.equal(pkg.artifacts.length,1); const [a]=pkg.artifacts, root=pkg.name+"-"+pkg.version;
+	assert.equal(a.path,"archives/"+root+".tar.gz"); assert.equal(a.sha256,build.archives[a.path]);
+	const bytes=await readFile(join(records,"handoff",a.path)); assert.equal(bytes.length,a.bytes); assert.equal(sha256(bytes),a.sha256);
+	const files=readClosedPackageTarGz(bytes,{root}), manifest=JSON.parse(files.get("lean-bridge-package.json"));
+	files.delete("lean-bridge-package.json"); assert.deepEqual([...files.keys()].sort(),Object.keys(manifest.files).sort());
+	for(const [p,data] of files) assert.equal(sha256(data),manifest.files[p],p);
+	assert.deepEqual([manifest.backend,manifest.ecosystem,manifest.distribution,manifest.version,manifest.nativeRuntimeIdentity],["perl","cpan",pkg.name,pkg.version,pkg.runtimeIdentity]);
+	assert.equal(manifest.module,pkg.role==="component" ? "LeanBridge::DirectProofErasure" : "LeanBridge::Runtime");
+	requireProofPerlVariants(manifest);
+	if(pkg.role==="component")
+		assert.deepEqual([manifest.files["model.json"],manifest.files["binding-ir.json"]],[build.modelSha256,build.bindingIrFileSha256]);
+	else assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);
+	return {manifest,archive: a.sha256};
+}
+
+/**
+ * Replay the receipt derivation against the exact variant, payload and installed hashes.
+ *
+ * @param input - One recorded install, its role-specific package, and authenticated installed-file inventory.
+ */
+export function checkProofPerlTrace(input)
+{
+	const {manifest,installation,trace,files,identity,mode}=input, operation=mode==="prebuilt-only" ? "prebuilt-xs" : "generated-xs-only";
+	assert.deepEqual([trace.schemaVersion,trace.ecosystem,trace.operation,trace.nativePayloadUnchanged,trace.runtimeIdentity],[1,"cpan",operation,true,manifest.runtimeIdentity]);
+	assert.equal(installation.operation,operation); assert.equal(installation.schemaVersion,1);
+	const abi=installation.abi;
+	for(const k of ["archname","useithreads","usemultiplicity","ivsize","ptrsize"]) assert.equal(abi[k],identity[k]??"");
+	assert.equal(abi.api_version,identity.version.split(".")[1]); assert.equal(abi.api_revision,"5");
+	const variant=manifest.prebuilt.find(v=>canonicalJson(v.abi)===canonicalJson(abi)); assert.ok(variant);
+	const relative=manifest.module.replaceAll("::","/"), stem=relative.split("/").at(-1), suffix=relative+"/install-receipt.json";
+	const matches=Object.keys(files).filter(f=>f.endsWith("/"+suffix)); assert.equal(matches.length,1);
+	const base=matches[0].slice(0,-suffix.length);
+	// Build.pm writes compact sorted JSON::PP with a newline. The producer also
+	// retains the decoded receipt in canonical (indented) evidence JSON.
+	const encoded=JSON.stringify(JSON.parse(canonicalJson(installation)))+"\n";
+	assert.deepEqual(files[matches[0]],{bytes: Buffer.byteLength(encoded),sha256: sha256(encoded)});
+	const original=Object.entries(manifest.files).filter(([p])=>p.startsWith("lib/")).map(([p,sha256])=>({path: p.slice(4),sha256,origin: "prepared-payload"}));
+	assert.deepEqual(trace.files,[...original,{path: "auto/"+relative+"/"+stem+".so",sha256: installation.outputSha256,origin: operation}]);
+	for(const f of trace.files) assert.equal(files[base+f.path]?.sha256,f.sha256);
+	if(mode==="prebuilt-only") assert.equal(installation.outputSha256,manifest.files[variant.path]);
+	else
+	{
+		assert.equal(installation.sourceSha256,manifest.files[manifest.xs]); assert.equal(installation.runtimeIdentity,manifest.runtimeIdentity);
+		assert.match(installation.generatedCSha256,/^[a-f0-9]{64}$/u); assert.equal(installation.commands.length,2);
+		const [cc,ld]=installation.commands; assert.deepEqual(cc.filter(arg=>arg.endsWith(".c")),["_xs-build/"+stem+".c"]);
+		assert.ok(cc.includes("-c")); assert.ok(ld.includes("_xs-build/"+stem+".o") && ld.includes("_xs-build/"+stem+".so"));
+		for(const command of [cc[0],ld[0]]) assert.match(command,/^(?:\/usr\/bin\/)?(?:cc|gcc|x86_64-linux-gnu-gcc)$/u);
+	}
+}
+
+/**
+ * Authenticate the original caller, interpreter, boundary checks and both install traces.
+ *
+ * @param input - Expected ABI/mode/fixture, directory and package pair.
+ */
+export async function qualifyProofPerlInstall(input)
+{
+	const {dir,configuration,mode,caller,packages}=input;
+	const json=async name=>{const bytes=await readFile(join(dir,name+".json")),v=JSON.parse(bytes);
+		assert.equal(bytes.toString(),canonicalJson(v)); return v;};
+	const row=await json("report"), files=await json("installed-files");
+	assert.deepEqual([row.configuration,row.mode,row.caller,row.probe,row.files],[configuration,mode,caller,perlProofBoundarySha256,sha256(canonicalJson(files))]);
+	assert.deepEqual([row.first,row.relocated,row.extra],["direct-proof-perl:1005\n",true,"bounds:3,arity:1,recovery:42\n"]);
+	assert.equal(row.interpreter.configuration,configuration); assertCheckedRecordPerlIdentity(configuration,row.interpreter.identity);
+	assert.match(row.interpreter.executableSha256,/^[a-f0-9]{64}$/u);
+	for(const role of ["runtime","component"])
+	{
+		const {manifest,archive}=packages[role], trace=await json(role+"-trace"), installation=await json(role+"-install");
+		checkProofPerlTrace({manifest,installation,trace,files,identity: row.interpreter.identity,mode});
+		assert.deepEqual(row.traces[role],{archive,receipt: sha256(canonicalJson(installation)),trace: sha256(canonicalJson(trace)),operation: installation.operation});
+	}
+	return row;
+}

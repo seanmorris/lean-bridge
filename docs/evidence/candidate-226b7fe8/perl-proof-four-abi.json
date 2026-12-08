@@ -1,0 +1,685 @@
+{
+  "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "4226b67e27af2b22ee074edd1c5812563bf51ba81b46acf0209313246e49ec60",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:81376baba78f31be114d95c05672bc41a12ff6f1c895c8d14eab94283b341f83",
+      "bytes": 103356666,
+      "createdAt": "2026-12-08T08:30:41Z",
+      "expiresAt": "2027-01-07T08:30:37Z",
+      "id": 16147964953,
+      "name": "candidate-perl-proof-226b7fe8db2bfef130b0587bcfabd9b218e1f759-19d0c8f38680a03626a7e5b2441d6203f041c7f6",
+      "sha256": "81376baba78f31be114d95c05672bc41a12ff6f1c895c8d14eab94283b341f83"
+    },
+    "createdAt": "2026-12-08T08:16:27Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T08:30:44Z",
+      "id": 147311780489,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed CPAN proof erasure across four ABIs and two install modes",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085665",
+      "startedAt": "2026-12-08T08:16:31Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48018021590,
+    "updatedAt": "2026-12-08T08:30:45Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48018021590",
+    "workflow": ".github/workflows/candidate-native-delivery.yml"
+  },
+  "log": "8fb4d35e5a0bff717dbe93affca45b8d3dc257359cf4b18dc5a2d165d39badbb",
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/LeanBridge-DirectProofErasure-1.000.tar.gz": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+          "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "artifactsSha256": "b7d491dcf657af34451f7e8f4d2f828bdbcd83adbdb8e4a756527ea8e668a1c9",
+        "bindingIrFileSha256": "943df69fb36545bad25c81bc19a2ae3998eebc86c909cb6a6a366277dc9a1c31",
+        "bindingIrSha256": "6c95598e62c34beabea6c36ae3199092ea5ffd615479d92ea242f65a505e4765",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "ffcf3ca76a06f14b81faeac6a3fee996bbe38c3b498c5e67791afb6046e7f9b2",
+        "nativeComponentReceiptSha256": "4d3388fe07cc85e56c355cf4076f085c25caf38a6930abb7c3111b2ef6d877bd",
+        "packageSetReceiptSha256": "78d084e6112617d0857a823690ed3dfa1b259974a2af24d8eb7a6b8960c1df0f",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "installs": [
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "daaf5f5dba7e1c305ae6f290e856b285085ab1397af3e501f5c18927c7d61230",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-threaded",
+            "executableSha256": "27118ad37fb824f096a87aa053b4dc7232a6dd092f0b40f7d7cd75b3bc34735a",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.36.3"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "prebuilt-xs",
+              "receipt": "b48f28d4f2693b757ff0334f58a5a176a5286b24ed536f348b1aeae08193b4e1",
+              "trace": "142ec13c961bfb5639b356401e80eda793d1daccc6d39fb1f650d3a114fe8d8c"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+              "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "f875ba7766064cb07e94278224e595766ce9ef57614954c7c9767851a4ce9752",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-threaded",
+            "executableSha256": "27118ad37fb824f096a87aa053b4dc7232a6dd092f0b40f7d7cd75b3bc34735a",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.36.3"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "generated-xs-only",
+              "receipt": "d1c230e2733d3a500651859a0a8f9d67e47f530a8fdb1e4705b08d03d1fb4fed",
+              "trace": "555758d7c7e12c3245d7727e1c3ff995311fd5ce6817a0d9ae88c99fd2f6a50e"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+              "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "7098817dd310eb1af9c059af427fb2b333ad711bc8354c7bd56b69aa7b125770",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-unthreaded",
+            "executableSha256": "62cb46be60203d3975309ff08714aa5bb66b6e467cd12093bd024e518113a9f0",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.36.3"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "prebuilt-xs",
+              "receipt": "bd2874f1b1f08be9f3387bcc420063e6761359c57c35e2f980cb6621f654db6a",
+              "trace": "2260c8c7cfaa57877d9a48d23a87ec0c6fcb4c36bed4b5bc7460b6da3278e0f6"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+              "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "bf75d659ae2c6e15fcc68513ba8f0ad2990e40b5142a28e34ecfc44a31a1b569",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-unthreaded",
+            "executableSha256": "62cb46be60203d3975309ff08714aa5bb66b6e467cd12093bd024e518113a9f0",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.36.3"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "generated-xs-only",
+              "receipt": "f4b55204e8a4a2020b66ec1293bd42111e82d500429c9a7c7e8f7417b6cc2262",
+              "trace": "3dafde1adac24fba1a4e747da0684e2ae0a33f0097dd369f32ed3c9668e570f7"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+              "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "8948bfefbc1136004aaa0c19b3ac302f4e4e9e2298367d5172f967e4919e0ba6",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-threaded",
+            "executableSha256": "0f74dba404f6f7aea1914f71a444b24ab7a9092a48981b6bc3771261c318a6dc",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.38.2"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "prebuilt-xs",
+              "receipt": "9cc35bd1afd34a2be7eb1a1b0a46aa4e8011cdca290c9bd3d8513b2dc25125b1",
+              "trace": "8501bbfa35fa08f50a919e8299e35fbc9b8e0c0cb233936a20c5f6d1f115311e"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+              "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "04526d9511133be6afb793c076deb3a10e0329690d85b72f51efea68f46c8ae7",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-threaded",
+            "executableSha256": "0f74dba404f6f7aea1914f71a444b24ab7a9092a48981b6bc3771261c318a6dc",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.38.2"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "generated-xs-only",
+              "receipt": "d3324f64c490627d8594b738015e291263042c4ad6cab7c8d9c7bc80df062251",
+              "trace": "fca4d8c2b429e735eacf58ff77d2b353687353613cf9d0219b36bd35f0556730"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+              "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "4bcdab465632032899a273194bdfc0600b104383a74c5ea8d553ec8cab7b63bb",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-unthreaded",
+            "executableSha256": "2583035e33b0bdefede416c47d923a52f38e8b04202efbf6c0017644b8037f1b",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.38.2"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "prebuilt-xs",
+              "receipt": "1ce7250415b14c52ca152d34ebc1cca7b60950ad5699e75df5b3bf546f51c264",
+              "trace": "14604be0831775451a8f4e1cd79bac7f9d087e5d1bd753b33dd6e9375feaa68e"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+              "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "e457434dc91c73e6c771ef594924afac89314ae63a344f3c29f3111296169938",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-unthreaded",
+            "executableSha256": "2583035e33b0bdefede416c47d923a52f38e8b04202efbf6c0017644b8037f1b",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.38.2"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "9fe500b65d25ceedbc667437e1e8d41f64e26609e7aa5e91cd5c2812fdebf345",
+              "operation": "generated-xs-only",
+              "receipt": "a394cb96e977b1cb045a2a741e26ecbd99c2a7b8de50de8084f315b302e51356",
+              "trace": "edca08a145378196d6d3b061428f32ca1918e4f8711f5b7d85adf5b497d427d3"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+              "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+            }
+          }
+        }
+      ],
+      "receipt": "78d084e6112617d0857a823690ed3dfa1b259974a2af24d8eb7a6b8960c1df0f",
+      "report": "3c6ba85f6229cc542d451eac26999901f9962689f70d0b3e000eeb503f12b90a",
+      "route": "ordinary",
+      "tap": "902684bc31b1927dceeb2196f6f35b1d1f8588bb67259df95d499c203b3ec5f1",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "perl",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/LeanBridge-DirectProofErasure-1.000.tar.gz": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+          "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "artifactsSha256": "b770a44b66e07cdc5a7c63e65a5b7c1be54804b6bf36f5db4fb95a11d5b763f9",
+        "bindingIrFileSha256": "22e1653b479ca13dc5ee3ccce75c73e7a6946f3da3a95da91da4c6d09d2361bd",
+        "bindingIrSha256": "99c844c86763b390ff923d707f9e878782ee47f67a45f393b0b723db31f857b9",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "15902c738ea1ced6f9e76eaf9cc83a74b64317e94848fe0f708e41be27c0d77e",
+        "nativeComponentReceiptSha256": "3849add82c057d4c2a6c3b6bbdd743752f4f8f40947e7272d6b76ec2db40e18b",
+        "packageSetReceiptSha256": "3d450afbb146bf202ee351c0eaa38bdf123f4a868ccea8df4f510791cf607de2",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "installs": [
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "1f516bc91318ecc10d3c826883b6556e7224e70126cc53f533ad2c80b42ad3a3",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-threaded",
+            "executableSha256": "27118ad37fb824f096a87aa053b4dc7232a6dd092f0b40f7d7cd75b3bc34735a",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.36.3"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "prebuilt-xs",
+              "receipt": "b48f28d4f2693b757ff0334f58a5a176a5286b24ed536f348b1aeae08193b4e1",
+              "trace": "142ec13c961bfb5639b356401e80eda793d1daccc6d39fb1f650d3a114fe8d8c"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+              "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "c33f8a3a6619621fd1113c1ec700139a2c8bfa92bc48cd685540aa3fcb0d52e9",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-threaded",
+            "executableSha256": "27118ad37fb824f096a87aa053b4dc7232a6dd092f0b40f7d7cd75b3bc34735a",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.36.3"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "generated-xs-only",
+              "receipt": "d1c230e2733d3a500651859a0a8f9d67e47f530a8fdb1e4705b08d03d1fb4fed",
+              "trace": "555758d7c7e12c3245d7727e1c3ff995311fd5ce6817a0d9ae88c99fd2f6a50e"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+              "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "fc82f6fd1f6ab276494fe1e529868fad60cf3e35d943085fba8cb269f85edea1",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-unthreaded",
+            "executableSha256": "62cb46be60203d3975309ff08714aa5bb66b6e467cd12093bd024e518113a9f0",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.36.3"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "prebuilt-xs",
+              "receipt": "bd2874f1b1f08be9f3387bcc420063e6761359c57c35e2f980cb6621f654db6a",
+              "trace": "2260c8c7cfaa57877d9a48d23a87ec0c6fcb4c36bed4b5bc7460b6da3278e0f6"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+              "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.36.3-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "cd2fd7b9eeac2ef7d0c9882589833909e4d8f56d078572f1a8fa9c72446c8c28",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.36.3-unthreaded",
+            "executableSha256": "62cb46be60203d3975309ff08714aa5bb66b6e467cd12093bd024e518113a9f0",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.36.3"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "generated-xs-only",
+              "receipt": "f4b55204e8a4a2020b66ec1293bd42111e82d500429c9a7c7e8f7417b6cc2262",
+              "trace": "3dafde1adac24fba1a4e747da0684e2ae0a33f0097dd369f32ed3c9668e570f7"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+              "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "89ae04d7bc3f0cd61cd222687cdeba9eb278c06a2eacc526a27bdc4e05b1883f",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-threaded",
+            "executableSha256": "0f74dba404f6f7aea1914f71a444b24ab7a9092a48981b6bc3771261c318a6dc",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.38.2"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "prebuilt-xs",
+              "receipt": "9cc35bd1afd34a2be7eb1a1b0a46aa4e8011cdca290c9bd3d8513b2dc25125b1",
+              "trace": "8501bbfa35fa08f50a919e8299e35fbc9b8e0c0cb233936a20c5f6d1f115311e"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+              "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-threaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "7ee08e83979201c9ea40c8b50cdb0bae4ee509ef1943468c0c25fa4687c36126",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-threaded",
+            "executableSha256": "0f74dba404f6f7aea1914f71a444b24ab7a9092a48981b6bc3771261c318a6dc",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.38.2"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "generated-xs-only",
+              "receipt": "d3324f64c490627d8594b738015e291263042c4ad6cab7c8d9c7bc80df062251",
+              "trace": "fca4d8c2b429e735eacf58ff77d2b353687353613cf9d0219b36bd35f0556730"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+              "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "fb357db738abe927ef6624de1ba6700548504a2b8d0f1d6f368d63df9b106c95",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-unthreaded",
+            "executableSha256": "2583035e33b0bdefede416c47d923a52f38e8b04202efbf6c0017644b8037f1b",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.38.2"
+            }
+          },
+          "mode": "prebuilt-only",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "prebuilt-xs",
+              "receipt": "1ce7250415b14c52ca152d34ebc1cca7b60950ad5699e75df5b3bf546f51c264",
+              "trace": "14604be0831775451a8f4e1cd79bac7f9d087e5d1bd753b33dd6e9375feaa68e"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+              "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+            }
+          }
+        },
+        {
+          "caller": "082d5d3c9c31faf3b851af167c6eb684d17e17c80346cf6e0eda20e26c50d348",
+          "configuration": "5.38.2-unthreaded",
+          "extra": "bounds:3,arity:1,recovery:42\n",
+          "files": "8a6862b4ed40e8944e8c0cf563a4e87726bccf9adf71ee17ca1424e01d930090",
+          "first": "direct-proof-perl:1005\n",
+          "interpreter": {
+            "configuration": "5.38.2-unthreaded",
+            "executableSha256": "2583035e33b0bdefede416c47d923a52f38e8b04202efbf6c0017644b8037f1b",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.38.2"
+            }
+          },
+          "mode": "build-xs",
+          "probe": "249745b30b48b3dcea64bddee074ecbba3b9508a4833fa2072aceca118067cd8",
+          "relocated": true,
+          "traces": {
+            "component": {
+              "archive": "32045cdacfd7d9040aa3aea2a0cdb8db61a9160776527f3f4e0c336f22611920",
+              "operation": "generated-xs-only",
+              "receipt": "a394cb96e977b1cb045a2a741e26ecbd99c2a7b8de50de8084f315b302e51356",
+              "trace": "edca08a145378196d6d3b061428f32ca1918e4f8711f5b7d85adf5b497d427d3"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+              "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+            }
+          }
+        }
+      ],
+      "receipt": "3d450afbb146bf202ee351c0eaa38bdf123f4a868ccea8df4f510791cf607de2",
+      "report": "0a2ae43ccf962465c8634ee8f87b4fc7db0ca45125e417cc99efdd959b4898b0",
+      "route": "reviewed",
+      "tap": "2690d02a211c0f3c5eb3f617865351ede0fcfb379aa7037d13d23f094bc9d4d4",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "perl",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-four-abi-perl-proof-parameter-and-signature",
+  "stage": "4ed1f0cdebe637b07881ce3c203213adf6671f893d2171f7770d1a2a6fa3274a",
+  "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+  "verifier": "19d0c8f38680a03626a7e5b2441d6203f041c7f6"
+}

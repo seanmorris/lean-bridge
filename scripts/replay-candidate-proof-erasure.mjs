@@ -1,14 +1,14 @@
 /** @file Verify an original candidate proof-erasure job or package lane without copying the entire matrix to disk. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir,mkdtemp,readFile,realpath,rm,stat,statfs,symlink,writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { mkdir,realpath,rm,stat,statfs,writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname,join } from "node:path";
+import { join } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusApi } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
-import { candidateProofId,candidateProofJob,checkProofRouteTap,proofControlTap } from "./lib/candidate-proof-jobs.mjs";
+import { candidateProofId,candidateProofJob,proofControlTap } from "./lib/candidate-proof-jobs.mjs";
+import { openProofChecker,verifyProofRoute } from "./lib/candidate-proof-checker.mjs";
 import { runStrictNpmCaller } from "./lib/candidate-ts-records.mjs";
 import { proofLanguageRecord } from "./lib/candidate-proof-languages.mjs";
 import { directProofErasureHostedLanes,directProofErasureHostedRefusal } from "../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
@@ -56,30 +56,12 @@ else
 	const extracted=await extractCallbackSubtypeHostedArtifact(zip);
 	try
 	{
-		// Export code from the pinned tree. A sparse release checkout may omit even
-		// an indirectly imported browser helper. Never borrow a checker from HEAD.
-		const code=await mkdtemp(join(extracted.root,"checker-"));
-		execFileSync("bash",["-c",'set -euo pipefail; git archive "$1" scripts src schema config tests/helpers tests/fixtures site package.json package-lock.json | tar -xf - -C "$2"',"candidate-checker",corpusCandidate,code],{cwd});
-		const req=createRequire(join(cwd,"package.json")), ts=req.resolve("typescript/package.json");
-		const lock=JSON.parse(await readFile(join(code,"package-lock.json")));
-		assert.equal(JSON.parse(await readFile(ts)).version,lock.packages["node_modules/typescript"].version);
-		await symlink(dirname(dirname(ts)),join(code,"node_modules"),"dir");
+		const code=await openProofChecker(cwd,extracted.root);
 		const routes=[];
 		for(const route of ["ordinary","reviewed"])
 		{
-			const dir=join(extracted.root,route), records=join(dir,"records"), checker="scripts/check-direct-proof-erasure-"+lane.checker+"-ci.mjs";
-			const tap=await readFile(join(dir,"run.tap")); checkProofRouteTap(tap,lane,route);
-			const entry=join(code,checker); assert.deepEqual(await readFile(entry),git("show",corpusCandidate+":"+checker));
-			const args=[entry,...lane.group ? ["--group",lane.group] : [],...lane.profile ? ["--profile",lane.profile] : [],"--route",route,"--producer",corpusCandidate,"--directory",records,"--tap",join(dir,"run.tap")];
-			const actual=execFileSync(process.execPath,args,{cwd,timeout: 300000,maxBuffer: 16<<20});
-			assert.deepEqual(actual,await readFile(join(dir,"verified.json")));
-			const verified=JSON.parse(actual); assert.equal(verified.producerCommit,corpusCandidate); assert.equal(verified.route,route);
-			const raw=await readFile(join(records,"report.json")), report=JSON.parse(raw);
-			assert.equal(report.producerCommit,corpusCandidate); assert.equal(report.route,route); assert.equal(report.builds.length,2);
-			assert.deepEqual(report.builds[0],report.builds[1]); assert.equal(report.independentBuilds,2);
-			for(const flag of ["relocatedInstallation","offlineInstall","compilerFreePath","sourceRemovedBeforeInstallation","reproducible"]) assert.equal(report[flag],true);
-			const meta=await readFile(join(records,"handoff",lane.checker==="npm" ? "component-package-receipt.json" : "package-set-receipt.json"));
-			assert.deepEqual(JSON.parse(meta),report.receipt); await save(route+"-report.json",raw); await save(route+"-package-receipt.json",meta);
+			const {records,checker,tap,verified,raw,report,meta}=await verifyProofRoute(cwd,extracted.root,code,lane,route);
+			await save(route+"-report.json",raw); await save(route+"-package-receipt.json",meta);
 			const handoff=JSON.parse(meta);
 			const typescript=lane.checker==="npm" ? await runStrictNpmCaller(join(records,"handoff"),"direct-proof-erasure") : null;
 			if(typescript)
