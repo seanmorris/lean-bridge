@@ -24,7 +24,7 @@ export async function perlProofArchive(records,pkg,build,componentModule="LeanBr
 	files.delete("lean-bridge-package.json"); assert.deepEqual([...files.keys()].sort(),Object.keys(manifest.files).sort());
 	for(const [p,data] of files) assert.equal(sha256(data),manifest.files[p],p);
 	assert.deepEqual([manifest.backend,manifest.ecosystem,manifest.distribution,manifest.version,manifest.nativeRuntimeIdentity],["perl","cpan",pkg.name,pkg.version,pkg.runtimeIdentity]);
-	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables","LeanBridge::Collections","LeanBridge::Structured"].includes(componentModule));
+	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables","LeanBridge::Collections","LeanBridge::Structured","LeanBridge::HostNullDemo"].includes(componentModule));
 	assert.equal(manifest.module,pkg.role==="component" ? componentModule : "LeanBridge::Runtime");
 	requireProofPerlVariants(manifest);
 	if(pkg.role==="component")
