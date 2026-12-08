@@ -307,3 +307,14 @@ The [npm contract producer](../../../scripts/run-candidate-npm-contract.mjs) use
 Both fixtures compare independent builds on each author route. Node, Chromium, Firefox and WebKit run the original public callers; each browser exercises the page, a mounted React component and a dedicated worker. The verifier also installs the exact tarballs in a fresh directory, compiles a strict TypeScript client against the delivered declarations and executes it. The [nullable caller](../../../tests/fixtures/candidate-npm-consumers/host-null-demo.ts) checks nested Option, callback failures and recovery. The [optional caller](../../../tests/fixtures/candidate-npm-consumers/optional-parameters.ts) compares omitted and explicit values for all seven declared defaults.
 
 The two receipts can qualify 50 nullable-value positions and 10 optional signatures. Multiple browser engines do not multiply that count, and the historical packages used to test the verifier earn no candidate positions.
+
+Once the [npm contract workflow](../../../.github/workflows/candidate-npm-corpus.yml) finishes, replay each successful suite independently. Use the clean candidate checkout, the numeric run ID and a new output filename:
+
+```sh
+node scripts/replay-candidate-npm-contract.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" \
+  host-null build/npm-host-null.json
+node scripts/replay-candidate-npm-contract.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" \
+  optional-parameter build/npm-optional-parameter.json
+```
+
+The replay authenticates the selected upload, runs the strict client against both installed packages and matches its results to the hosted comparison. A failure in the other suite does not invalidate a successful comparison. A failed or skipped suite never qualifies.
