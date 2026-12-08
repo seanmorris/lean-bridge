@@ -4,7 +4,7 @@ The [primitive and collection test map](primitive-collection-map.md) links the n
 
 ## What is left for #1224?
 
-6,672 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+6,660 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |
@@ -31,7 +31,9 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-native-delivery.mjs \
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**60 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.
+**72 of 6,732 required cells have scoped evidence on this SHA.** The five nominal-Subtype receipts cover 60: 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each profile covers nominal primitive-base Subtypes at parameter, result and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs.
+
+The [native Pulse receipt](native-pulse-delivery.json) adds 12: C and C++ each exercised tasks, cancellation and asynchronous iteration through both author routes. Both builds produced identical archives within each route. The installed callers checked pending and completed work, stale or cancelled operations, demand, typed step failure, exhaustion and cleanup. The common interface and runtime digests matched across hosts. The original ZIP was 411,190,792 bytes; the compact receipt records its GitHub digest and the constituent hashes. Neither synchronous iteration nor immediate effect signatures are included.
 
 ```sh
 npm run --silent candidate:gaps -- --candidate 226b7fe8

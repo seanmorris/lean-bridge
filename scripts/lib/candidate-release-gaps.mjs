@@ -170,10 +170,11 @@ export function nominalCandidateSlices(ledger, read)
  *
  * @param doc - Inventory read from the candidate commit, never the verifier working tree.
  * @param slices - Verified owned package receipts by consumer profile.
+ * @param exact - Reviewed new receipts keyed by complete inventory cell, independent of historical evidence.
  */
-export function* candidateGapRows(doc, slices)
+export function* candidateGapRows(doc, slices, exact = new Map())
 {
-	const byCell = new Map();
+	const byCell = new Map(), seen = new Set();
 	for(const o of doc.observations)
 		for(const shape of o.shapes) for(const profile of o.profiles) for(const pos of o.positions)
 		{
@@ -194,6 +195,12 @@ export function* candidateGapRows(doc, slices)
 					&& s.shape===shape && (!s.position || s.position===position) && (!s.path || s.path===path)
 					&& installed?.state==="passed" && o.stages.packaging?.state==="passed"
 					&& prior.includes(s.evidence) && o.stages.packaging.evidence.includes(s.evidence));
+				const confirmed = matches.map(({evidence,voComment})=>({evidence,voComment}));
+				if(exact.has(id))
+				{
+					assert.notEqual(requirement,"reviewed-exclusion","Receipt names an excluded cell: "+id);
+					confirmed.push(exact.get(id)); seen.add(id);
+				}
 				yield {
 					id
 					, family
@@ -205,7 +212,8 @@ export function* candidateGapRows(doc, slices)
 					, observation: o?.id ?? null
 					, installedState: installed?.state ?? "unreviewed"
 					, historicalEvidence: prior
-					, candidateSlices: matches.map(({evidence,voComment})=>({evidence,voComment}))
+					, candidateSlices: confirmed
 				};
 			}
+	assert.equal(seen.size,exact.size,"Receipt names a cell outside the pinned inventory");
 }

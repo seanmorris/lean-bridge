@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
+import { nativePulseCells } from "./lib/candidate-native-pulse-cells.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -15,14 +16,15 @@ const dir = new URL("../docs/evidence/candidate-"+key+"/",import.meta.url);
 const ledger = JSON.parse(readFileSync(new URL("ledger.json",dir)));
 assert.equal(ledger.candidate.slice(0,8),key);
 const verify = key==="95fcc027" ? checkedCandidateSlices : nominalCandidateSlices;
-const slices = verify(ledger,lane=>readFileSync(new URL(lane+".json",dir)));
+const read = lane=>readFileSync(new URL(lane+".json",dir));
+const slices = verify(ledger,read), exact = key==="226b7fe8" ? nativePulseCells(ledger,read) : new Map();
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
 const prior = key==="226b7fe8" ? priorQualifications(doc,path=>git("rev-parse",ledger.candidate+":"+path).toString().trim()) : new Map();
 assert.ok(!filter || doc.profiles.some(p=>p.id===filter),"Unknown profile: "+filter);
 const families = {};
-for(const row of candidateGapRows(doc,slices))
+for(const row of candidateGapRows(doc,slices,exact))
 {
 	if(filter && row.profile!==filter) continue;
 	const f = families[row.family] ??= {required: 0,excluded: 0,historicalInstalledPassed: 0,additionalPreviouslyQualified: 0,withoutHistoricalWitness: 0,withCandidateSlice: 0,withoutCandidateReceipt: 0};
