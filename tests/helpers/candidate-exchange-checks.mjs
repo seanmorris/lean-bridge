@@ -11,9 +11,26 @@ import {inspectCorpusWheel} from "../../scripts/lib/candidate-python-corpus.mjs"
 import {exchangeBindingHash,exchangeHosts,exchangePlacements,exchangePrograms,exchangeValues,managedExchangeContract} from "../../scripts/lib/candidate-exchange-placements.mjs";
 import {portableExchangeCaller,portableExchangeHosts,portableExchangePositions} from "../../scripts/lib/candidate-portable-exchange.mjs";
 import {addManagedExchangeCells} from "../../scripts/lib/candidate-managed-exchange-cells.mjs";
+import {addPortableExchangeCells} from "../../scripts/lib/candidate-portable-exchange-cells.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("portable ledger distinguishes Python floors, both Rust locations, and the exact vendored closure",()=>{
+	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
+	const ledger=JSON.parse(read("ledger")),raw=read("portable-exchange"),cells=new Map();
+	assert.equal(addPortableExchangeCells(cells,ledger,read),54);assert.ok(!cells.has("python/resource/ordinary-source/field"));
+	for(const edit of [
+		r=>r.callers.python.facts.ordinary.python.floors.pop()
+		, r=>{r.vendor.ordinary.archive=sha256("other Cargo closure");}
+		, r=>{r.callers.rust.facts.reviewed.rust.floors[0].rustTicket.second="missing"; }
+		, r=>{r.callers.ruby.facts.reviewed.ruby.floors[0].ticketOwnership[6]=1;}
+		, r=>{r.callers.python.facts.ordinary.python.observer=r.callers.python.facts.ordinary.python.program;}
+		, r=>{r.callers.rust.facts.ordinary.rust.positions.push("resource/field");}
+	]) {
+		const r=JSON.parse(raw);edit(r);const b=Buffer.from(canonicalJson(r)),copy=structuredClone(ledger),exact=new Map();
+		copy.portableExchange.sha256=sha256(b);assert.throws(()=>addPortableExchangeCells(exact,copy,()=>b));assert.equal(exact.size,0);
+	}
+});
 test("managed ledger atomically admits exactly the caller positions in both original releases",()=>{
 	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
 	const ledger=JSON.parse(read("ledger")),raw=read("managed-exchange"),exact=new Map();
