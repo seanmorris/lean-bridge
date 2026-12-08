@@ -4,6 +4,8 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
+
 4,026 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |

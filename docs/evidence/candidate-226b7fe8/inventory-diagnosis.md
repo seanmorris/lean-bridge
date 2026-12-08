@@ -1,0 +1,30 @@
+# Why the pinned inventory does not pass
+
+The [existing six-name change](https://github.com/seanmorris/lean-bridge/commit/74f72a31dcb922af83906e0b450b08906f99729a) fixes the structural error on `226b7fe8`. It does **not** fix evidence validation. The [path audit](inventory-live-drift.json) found 99 files whose candidate bytes differ from the hashes the inventory cites. All 99 are live paths outside `docs/evidence/`; 318 evidence records cite at least one of them.
+
+The diagnosis compares every IR classification, not just the first assertion. Only `hostTarget` differs. Inserting the six schema values produces exactly the previously reviewed inventory blob, `bfe005cf3e42b3bda30e08cf6d8860dc26bbaae8`. The candidate’s structural validator accepts that in-memory change. No host mappings or observations change.
+
+### What can be recovered?
+
+The audit checked every cited live path and also checked distinct Git blobs sharing a claimed SHA-256. For each mismatch it then hashed the same path at each cited producer revision. All 174 referenced commits were available.
+
+| Observation | Count | Meaning |
+| --- | ---: | --- |
+| Mismatching paths with a byte-identical retained copy among the checked blobs | 26 of 99 | The bytes exist. Confirm the copy belongs to the claimed run before changing its reference. |
+| Matching producer revision/path pairs | 28 of 1,319 | These specific producer files reproduce the cited digest. |
+| Nonmatching producer revision/path pairs | 1,259 of 1,319 | Moving the reference to that revision does not fix it. |
+| Path absent at its cited revision | 32 of 1,319 | The commit exists; the claimed path does not. |
+| Mismatching paths with neither a retained match in this scan nor a match at any cited producer | 71 of 99 | Locate the original inputs or rerun their acceptance. Do not substitute the current file’s hash. |
+
+For example, the checked-in `src/backends/perl/Runtime.xs` has changed; the [retained producer source](../callback-subtype-perl-20261022/sources/producer/src/backends/perl/Runtime.xs) matches the cited bytes. Byte equality alone does not establish that this archive proves a different observation.
+
+### Reproduce
+
+From the verifier checkout with the cited Git revisions available:
+
+```sh
+node scripts/audit-candidate-inventory.mjs --size
+node scripts/audit-candidate-inventory.mjs --live live-drift.json
+```
+
+`--live` exits 1 after writing all found discrepancies. It hashes 2,658 selected candidate blobs (26,756,500 bytes), then checks relevant historical files. It is **not** a verification of all 123,815 cited paths. The complete pass (`--verify`) streams 21,001 unique candidate blobs totaling 27,251,324,408 bytes without writing an evidence checkout. Reserve that pass for the release evidence check. No mode modifies the candidate, accepts a matrix position, or changes a recorded digest.
