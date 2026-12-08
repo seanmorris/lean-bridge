@@ -12,6 +12,7 @@ import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
 import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
+import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
@@ -25,6 +26,7 @@ addNpmFieldCells(exact,ledger,read);
 addPartialJvmCells(exact,ledger,read);
 addStructuredJvmCells(exact,ledger,read);
 addOracleCells(exact,ledger,read);
+addComponentOracleCells(exact,ledger,read);
 addCFamilyCells(exact,ledger,read);
 addRubyCells(exact,ledger,read);
 addPythonCorpusCells(exact,ledger,read);
@@ -65,6 +67,7 @@ const cargoAccepted = {primitive: 0,collection: 0};
 const pythonAccepted = {primitive: 0,collection: 0};
 const rubyAccepted = {primitive: 0,collection: 0};
 const cFamilyAccepted = {primitive: 0,collection: 0};
+const componentOracleAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
 for(const row of candidateGapRows(doc,slices,exact))
@@ -88,7 +91,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	{
 		const evidence=exact.get(row.id).evidence;
 		const group=npm ? row.position==="field" ? directFields : directExports
-			: evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
+			: evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
 	}
@@ -132,6 +135,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, completedJvmSuites: jvmAccepted
 	, nativeOracle: oracleAccepted
 	, cFamilyCorpus: cFamilyAccepted
+	, componentOracle: componentOracleAccepted
 	, nugetCorpus: nugetAccepted
 	, cargoCorpus: cargoAccepted
 	, rubyCorpus: rubyAccepted

@@ -171,6 +171,15 @@ node scripts/read-candidate-oracle-answers.mjs "$ORIGINAL_NATIVE_ORACLE_ZIP" | \
 
 The [Composer and WIT job](../../../.github/workflows/candidate-component-oracle.yml) builds both packages from a shared compiled model, twice for each project and route. The downstream PHP callers install the Composer archive offline. The WIT caller uses the packaged Wasmtime host after relocation. Each must match the existing Lean answers **and** pass its own error, isolation and toolchain checks. Each project/route has its own upload, so a failed selection does not require rebuilding the others to inspect their evidence. PHP-Wasm is a separate host and gets no coverage from this job.
 
+After the job finishes, replay each selection into its own new receipt:
+
+```sh
+node scripts/replay-candidate-component-oracle.mjs "$RUN_ID" shop ordinary-source \
+  build/shop-ordinary-component-oracle.json
+```
+
+Repeat for `shop` and `telemetry` on `ordinary-source` and `reviewed-ir`. The replay authenticates the selected upload, verifies both package-set receipts, checks the files inside the Composer ZIP and Wasmtime tarball, and compares the observations to the reference answers. It excludes unsupported and compile-only cases from runtime coverage. An optional final argument selects a retained original ZIP instead of downloading it; the replay does not delete that copy.
+
 ### Python wheels on two interpreters
 
 The `python-corpus` job builds the ordinary and reviewed versions of each of three wheels twice. It installs each wheel offline on CPython 3.11.18 and 3.12.16. For primitive callbacks and compound values, it runs the candidate’s caller before and after moving the installation. The structured callback suite already moves both installations, runs the guide example, checks 13 invalid calls with mypy, and injects failures. The type checker is separate from the installed package.

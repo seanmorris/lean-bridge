@@ -1,12 +1,10 @@
 /** @file Authenticate one hosted native suite and its original package payloads without retaining another ZIP copy. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp,readFile,realpath,rm,stat,statfs,writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readFile,realpath,writeFile } from "node:fs/promises";
 import { join,resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
-import { callbackSubtypeHostedDigest as hashFile,extractCallbackSubtypeHostedArtifact as extract } from "../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { readOwnedPerlCallbackVariantTar as readPackage } from "../tests/helpers/owned-perl-callback-result-variant-archives.mjs";
 import { corpusApi } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
@@ -14,7 +12,7 @@ import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-c
 import { cFamilyOrigin,checkCFamilyComparisonLog,checkCFamilyOrigin } from "./lib/candidate-c-family-origin.mjs";
 import { cFamilyPositionFacts } from "./lib/candidate-c-family-positions.mjs";
 import { directIdentityContract,directIdentityPositions,directIdentitySource } from "./lib/candidate-callable-identity.mjs";
-import { downloadOwnedCandidateZip } from "./lib/owned-candidate-replay.mjs";
+import { withBoundedCandidateArchive } from "./lib/candidate-bounded-archive.mjs";
 
 const [checkout,suite,out,previous,...extra]=process.argv.slice(2);
 assert.ok(out && !extra.length && Object.hasOwn(nativeCorpusSuites,suite),"Expected candidate checkout, named C-family suite, new compact output, and optional original ZIP");
@@ -29,17 +27,8 @@ const a=api("artifacts/"+chosen[0].id); assert.equal(a.id,chosen[0].id); checkCF
 const log=corpusApi("jobs/"+job.id+"/logs");
 const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 assert.ok(events.some(s=>s.startsWith("Lean (version 4.32.2,") && s.includes("commit f3b06c705e6c85f5314019d5d3baab0fec5b580c")));
-const available=async()=>{const s=await statfs(tmpdir()); return s.bsize*s.bavail;};
-assert.ok(await available()>(saved ? 0 : a.size_in_bytes)+128*1024**2,"Insufficient space for a bounded native replay");
-const scratch=await mkdtemp(join(tmpdir(),"lb-c-family-replay-")); let unpacked;
-try
-{
-	const zip=saved??join(scratch,"original.zip"); if(!saved) await downloadOwnedCandidateZip(a,zip);
-	assert.equal((await stat(zip)).size,a.size_in_bytes); assert.equal("sha256:"+await hashFile(zip),a.digest);
-	const listing=execFileSync("unzip",["-Z","-t",zip],{encoding: "utf8",env: {...process.env,LC_ALL: "C"}});
-	const size=Number(listing.match(/(\d+) bytes uncompressed/u)?.[1]);
-	assert.ok(size>0 && size<=330*1024**2 && await available()>size+96*1024**2);
-	unpacked=await extract(zip); const root=unpacked.root,raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);
+await withBoundedCandidateArchive(a,saved,330,async root=>{
+	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);
 	checkCFamilyComparisonLog(log,suite,sha256(raw));
 	assert.deepEqual(Object.keys(c).sort(),["candidate","rows","suite","test","verifier"]);
 	assert.deepEqual([c.verifier,c.candidate,c.suite,c.test],[cFamilyOrigin.verifier,corpusCandidate,suite,sha256(git("show",corpusCandidate+":tests/"+suite+".test.mjs"))]);
@@ -102,9 +91,4 @@ try
 		}
 	});
 	await writeFile(output,receipt,{flag: "wx"}); console.log(suite+" archive: "+sha256(receipt));
-}
-finally
-{
-	if(unpacked) await rm(unpacked.root,{recursive: true,force: true});
-	await rm(scratch,{recursive: true,force: true});
-}
+});

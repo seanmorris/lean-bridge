@@ -15,6 +15,7 @@ import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addNestedBrowserCells } from "./lib/candidate-nested-browser-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
+import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.mjs";
 import { addCallableIdentityCells } from "./lib/candidate-callable-identity.mjs";
 import { addPythonIdentityCells } from "./lib/candidate-python-identity.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
@@ -40,6 +41,7 @@ if(key==="226b7fe8")
 	addPartialJvmCells(exact,ledger,read);
 	addStructuredJvmCells(exact,ledger,read);
 	addOracleCells(exact,ledger,read);
+	addComponentOracleCells(exact,ledger,read);
 	addCFamilyCells(exact,ledger,read);
 	addRubyCells(exact,ledger,read);
 	addPythonCorpusCells(exact,ledger,read);
