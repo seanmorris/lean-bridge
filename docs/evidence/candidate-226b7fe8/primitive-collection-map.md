@@ -56,13 +56,27 @@ The [hosted batch receipt](npm-direct-corpus.json), [strict records receipt](npm
 | structured | Callback arguments/results for all nine collection shapes | 180 |
 | records | All 19 primitive record fields; array and record export arguments, results and fields | 250 |
 
-The same original JS checks ran in Node, three browser engines, mounted React, and workers. A separate strict TypeScript caller exercised boundary values, rejected malformed inputs and callback replies, and called the API again after rejection. Char and the platform-sized integers at **direct** parameter/result positions have different inventory witnesses, so they aren't counted here. To reproduce the callback supplement without downloading or compiling Lean again:
+The same original JS checks ran in Node, three browser engines, mounted React, and workers. A separate strict TypeScript caller exercised boundary values, rejected malformed inputs and callback replies, and called the API again after rejection. To reproduce the callback supplement without downloading or compiling Lean again:
 
 ```sh
 TMPDIR="$PWD/build" node scripts/replay-candidate-ts-callbacks.mjs \
   46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39 47994394749 \
   build/npm-corpus-47994394749 build/ts-callbacks-47994394749
 ```
+
+### Direct arguments and results
+
+The [signature receipt](npm-export-positions.json) adds **200** cells outside that historical intersection. The installed callers passed Char, USize, ISize, List, Option, Result, tuple, alias, variant and recursive values to a public function, observed the callback, then compared the function's return value to the original input. The replay matches the actual exported declaration and binding IR in both builds to the executed JS and strict TypeScript callers. That distinction matters: TypeScript spells both USize and ISize as `number`, while the binding IR distinguishes them. For recursive values the verifier checks that a tree branch actually refers back to the tree type.
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-npm-export-positions.mjs \
+  46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39 47994394749 \
+  build/npm-corpus-47994394749/artifact.zip build/npm-export-positions
+```
+
+Each of the five npm profiles now has **266 of 280** primitive/collection cells. The remaining 14 per profile are **record fields** on two routes: list, option, result, tuple, alias, variant and recursive. Use the installed lists, compounds, aliases, variants and recursive consumer suites for those positions; a callback or export argument does not qualify a field.
+
+### JVM batch
 
 The [JVM batch](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237) runs original Java and Kotlin public callers for primitive callbacks, structured callbacks and compounds. One test helper copies the already-created package-set handoff before its consumer removes it. The candidate producer, test bodies and downstream callers remain unchanged. The hosted job and its independent archive replay must pass before it can add cells.
 

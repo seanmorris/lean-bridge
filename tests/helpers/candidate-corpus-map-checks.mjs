@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkCorpusTap,corpusPackages } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { addDirectNpmSlices } from "../../scripts/lib/candidate-direct-npm-cells.mjs";
+import { addNpmExportCells,inspectExportPositions } from "../../scripts/lib/candidate-npm-export-positions.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 
 const run = (...args)=>execFileSync(process.execPath,["scripts/candidate-corpus-map.mjs",...args],{encoding: "utf8"});
@@ -18,19 +19,54 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.componentMatches,[]); assert.deepEqual(s.sharedRuntimeMatches,[]);
 	assert.deepEqual(s.firstNpmBatch.potentialCells,{primitive: 890,collection: 240});
 	assert.deepEqual(s.firstNpmBatch.acceptedCells,{primitive: 890,collection: 240});
+	assert.deepEqual(s.supplementalNpmExports,{primitive: 60,collection: 140});
 });
 
 test("map links type, author route and position to the original consumer commands and archives", () => {
 	const rows = run("--rows","node-typescript").trimEnd().split("\n").map(s=>JSON.parse(s));
 	assert.equal(new Set(rows.map(r=>r.cell)).size,280);
-	assert.equal(rows.filter(r=>r.candidateSlices.length).length,226);
-	assert.ok(!rows.find(r=>r.cell==="node-typescript/char/ordinary-source/parameter").candidateSlices.length);
+	assert.equal(rows.filter(r=>r.candidateSlices.length).length,266);
+	assert.deepEqual(rows.find(r=>r.cell==="node-typescript/char/ordinary-source/parameter").candidateSlices.map(s=>s.evidence),["npm-export-positions"]);
+	assert.ok(rows.filter(r=>!r.candidateSlices.length).every(r=>r.cell.endsWith("/field")));
 	const callbacks = rows.filter(r=>r.cell.endsWith("/callback-result") && r.references.includes("npm-callables-installed"));
 	assert.equal(callbacks.length,38);
 	assert.ok(callbacks.every(r=>r.firstNpmBatch));
 	const source = JSON.parse(run("--sources","npm-callables-installed"));
 	assert.ok(source.tests.includes("tests/component-callables.test.mjs"));
 	assert.ok(source.artifacts.some(a=>a.path==="reviewed-ir/callables-1.0.0.tgz"));
+});
+
+test("export replay rejects a wrong direct type even when the callback and downstream type spelling agree",()=>{
+	const dir = new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url);
+	const read = name=>readFileSync(new URL(name+".json",dir)), evidence = JSON.parse(read("npm-export-positions"));
+	const ledger = JSON.parse(read("ledger")), exact = new Map();
+	addNpmExportCells(exact,ledger,read);
+	assert.equal(exact.size,200); assert.ok([...exact.keys()].every(id=>/\/(?:parameter|result)$/u.test(id)));
+	assert.throws(()=>addNpmExportCells(exact,ledger,read),/Overlapping/u);
+	for(const row of evidence.results.callables)
+	{
+		const text = row.exports.map(e=>e.signature).join("\n"), prefix = row.path==="ordinary-source" ? "arg" : "value";
+		const declarations = row.exports.map(e=>({
+			name: e.method
+			, parameters: [
+				{name: prefix+"0",ownership: "copy",type: e.argument}
+				, {name: prefix+"1",ownership: "borrow",type: {kind: "named",id: "bridge:"+e.signature.match(/Callback[0-9a-f]+/u)[0]}}
+			]
+			, result: {ownership: "copy",type: e.argument}
+		}));
+		assert.deepEqual(inspectExportPositions({declarations},text,"callables"),row.exports);
+		for(const mutate of [
+			d=>{d[0].parameters[0].type = {kind: "primitive",name: "string"};}
+			, d=>{d[1].parameters[0].type = d[1].result.type = {kind: "primitive",name: "uint32"};}
+			, d=>{d[2].parameters.reverse();}
+			, d=>{d[0].result.ownership="borrow";}
+			, d=>d.pop()
+		]){
+			const changed = structuredClone(declarations); mutate(changed);
+			assert.throws(()=>inspectExportPositions({declarations: changed},text,"callables"));
+		}
+		assert.throws(()=>inspectExportPositions({declarations},text.replaceAll("string","number"),"callables"));
+	}
 });
 
 test("direct npm credit rejects swapped handoffs, absent compiler rejections, missing shapes and edited browser originals",()=>{
