@@ -1,0 +1,582 @@
+{
+  "attempt": 1,
+  "callers": {
+    "dotnet": {
+      "facts": {
+        "ordinary": {
+          "dotnet": {
+            "archive": "81354082586fb0bc5b527b33643aee82cc2235f3d12429e98f072ba45f7eedec",
+            "host": "dotnet",
+            "hostFacts": {
+              "client": "bd756ef51da8f7782ea9c868a4369967b11eaa2d4ffee7990e0a211316daaf5c",
+              "compiled": "280a2529ead8f8895b1d0f57a6e62971a8af2d478c2b86762b23d1b95cf463c7",
+              "observer": "33e12898ca74d5074e75aefa9daf93c910d3e8e1f2fcae8c4808ca5ab49b3248"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": null
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "2df0723174a4df74cb6d877ab226ea82f17cdd6560b0d96b39b6feee0e4f83df",
+            "receipt": "1c1ad0746e962c1fd4e46a5fbd31248e40db114af1f0f2857017e92487c39563",
+            "route": "ordinary",
+            "tree": "57b8a53f10b5ebc8c8dd56d2209cfd538aa20f3daf4ec45cac015d541d8fa6eb"
+          }
+        },
+        "reviewed": {
+          "dotnet": {
+            "archive": "41efacae76aef8654c5b67052bd1f0787a322e1a0e9a1774955b44430df5a30c",
+            "host": "dotnet",
+            "hostFacts": {
+              "client": "bd756ef51da8f7782ea9c868a4369967b11eaa2d4ffee7990e0a211316daaf5c",
+              "compiled": "5732a045a539529648920cf3e47c98fe830fdad5491ef6c99f2ca604c59411d7",
+              "observer": "33e12898ca74d5074e75aefa9daf93c910d3e8e1f2fcae8c4808ca5ab49b3248"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": null
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "2df0723174a4df74cb6d877ab226ea82f17cdd6560b0d96b39b6feee0e4f83df",
+            "receipt": "b6b5cb3aaddff5ca881073550697c46e4d8c979e5170b0a9044508bfe0ed5426",
+            "route": "reviewed",
+            "tree": "4be08cc3242eb81c31172c3f8e4b3b97c040708a9b42d7fe19589b49ca46f269"
+          }
+        }
+      },
+      "reports": {
+        "ordinary": "8387ee7e1e64f3c9cb450c6c4314fe7b66d1241b2a361e8c4a527eb3a92889b6",
+        "reviewed": "e0b30b5e7fa705bd8bdcdf3c8bc4ed7c5a65eb82b94df336a7e3cfe91054e31b"
+      },
+      "tap": "880ce9fd93d3b3eae22fae27be5e138339530f601cb715f4add6e39324d70ac1"
+    },
+    "jvm": {
+      "facts": {
+        "ordinary": {
+          "java": {
+            "archive": "0c1f9f1c369fe1a79722a14594bf8c7098517a69d6bf6713f459ab71a161933b",
+            "host": "java",
+            "hostFacts": {
+              "compiled": "b4dcad6cdae0ed0b7409ba9b05e036b7f1327104548dfa419a7f82f58791f5d4",
+              "deployed": {
+                "annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "tariff-quotes-1.0.0.jar": "0c1f9f1c369fe1a79722a14594bf8c7098517a69d6bf6713f459ab71a161933b"
+              },
+              "modules": "java.base@22.0.2"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": {
+                "afterFailure": 43,
+                "calls": 3,
+                "firstTicket": 43,
+                "forwarded": 42,
+                "secondTicket": 72
+              }
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "program": "a30ec41e4dfd67484f44cb7c2ef9ef0ba908a09b168eeaea66b33f14074a194a",
+            "receipt": "1c1ad0746e962c1fd4e46a5fbd31248e40db114af1f0f2857017e92487c39563",
+            "route": "ordinary",
+            "tree": "57b8a53f10b5ebc8c8dd56d2209cfd538aa20f3daf4ec45cac015d541d8fa6eb"
+          },
+          "kotlin": {
+            "archive": "0c1f9f1c369fe1a79722a14594bf8c7098517a69d6bf6713f459ab71a161933b",
+            "host": "kotlin",
+            "hostFacts": {
+              "compiled": "25abc5979d227c677dcb79effe38ce56e4c046fd54b5f8db60019f41b817cb00",
+              "deployed": {
+                "annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "tariff-quotes-1.0.0.jar": "0c1f9f1c369fe1a79722a14594bf8c7098517a69d6bf6713f459ab71a161933b"
+              },
+              "modules": "java.base@22.0.2"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": {
+                "afterFailure": 43,
+                "calls": 3,
+                "firstTicket": 43,
+                "forwarded": 42,
+                "secondTicket": 72
+              }
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "program": "76d40cb1ebf673bdda951cfda8d4be1a12b59e15471ea12aaa5805ee7c11a7be",
+            "receipt": "1c1ad0746e962c1fd4e46a5fbd31248e40db114af1f0f2857017e92487c39563",
+            "route": "ordinary",
+            "tree": "57b8a53f10b5ebc8c8dd56d2209cfd538aa20f3daf4ec45cac015d541d8fa6eb"
+          }
+        },
+        "reviewed": {
+          "java": {
+            "archive": "630e6a92936ec1d3d8ff9380d0f1c6ad368c61b7e5683f3848e8827a351d8ee4",
+            "host": "java",
+            "hostFacts": {
+              "compiled": "b4dcad6cdae0ed0b7409ba9b05e036b7f1327104548dfa419a7f82f58791f5d4",
+              "deployed": {
+                "annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "tariff-quotes-1.0.0.jar": "630e6a92936ec1d3d8ff9380d0f1c6ad368c61b7e5683f3848e8827a351d8ee4"
+              },
+              "modules": "java.base@22.0.2"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": {
+                "afterFailure": 43,
+                "calls": 3,
+                "firstTicket": 43,
+                "forwarded": 42,
+                "secondTicket": 72
+              }
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "program": "a30ec41e4dfd67484f44cb7c2ef9ef0ba908a09b168eeaea66b33f14074a194a",
+            "receipt": "b6b5cb3aaddff5ca881073550697c46e4d8c979e5170b0a9044508bfe0ed5426",
+            "route": "reviewed",
+            "tree": "4be08cc3242eb81c31172c3f8e4b3b97c040708a9b42d7fe19589b49ca46f269"
+          },
+          "kotlin": {
+            "archive": "630e6a92936ec1d3d8ff9380d0f1c6ad368c61b7e5683f3848e8827a351d8ee4",
+            "host": "kotlin",
+            "hostFacts": {
+              "compiled": "25abc5979d227c677dcb79effe38ce56e4c046fd54b5f8db60019f41b817cb00",
+              "deployed": {
+                "annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "tariff-quotes-1.0.0.jar": "630e6a92936ec1d3d8ff9380d0f1c6ad368c61b7e5683f3848e8827a351d8ee4"
+              },
+              "modules": "java.base@22.0.2"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": {
+                "afterFailure": 43,
+                "calls": 3,
+                "firstTicket": 43,
+                "forwarded": 42,
+                "secondTicket": 72
+              }
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "program": "76d40cb1ebf673bdda951cfda8d4be1a12b59e15471ea12aaa5805ee7c11a7be",
+            "receipt": "b6b5cb3aaddff5ca881073550697c46e4d8c979e5170b0a9044508bfe0ed5426",
+            "route": "reviewed",
+            "tree": "4be08cc3242eb81c31172c3f8e4b3b97c040708a9b42d7fe19589b49ca46f269"
+          }
+        }
+      },
+      "reports": {
+        "ordinary": "5c2c0829f8210a7c5eabfd7173e875a8f5202f9100a039bf1807b5e6d7b537d2",
+        "reviewed": "5e9455d73ff2371c8492235fd8c8186840672d554594a2727bffde09645fa1cd"
+      },
+      "tap": "a4ddbf5fad1c7e5cde3ef7b21e457f1ed46ce306ccaf60678e95a510a2bcd814"
+    },
+    "php": {
+      "facts": {
+        "ordinary": {
+          "php-native": {
+            "archive": "208bc115dd3b650c63b8cc3ddb5492d2d59371f1a89fe9b060217e5eabd8e0c7",
+            "host": "php-native",
+            "hostFacts": {
+              "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+              "interpreter": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+              "lock": "e9800166ec62f8e4ff11c13c56416909e939cf435ecf090ea04dc42a162f8290",
+              "php": "8.3.6"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": {
+                "after": 43,
+                "forwarded": 42,
+                "replies": [
+                  43,
+                  72
+                ],
+                "trace": [
+                  0,
+                  2,
+                  3
+                ]
+              }
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "program": "d3f92232b8163578b96b260f68a36933eca33d76db4d3cffd59e9de298097f96",
+            "receipt": "1c1ad0746e962c1fd4e46a5fbd31248e40db114af1f0f2857017e92487c39563",
+            "route": "ordinary",
+            "tree": "57b8a53f10b5ebc8c8dd56d2209cfd538aa20f3daf4ec45cac015d541d8fa6eb"
+          }
+        },
+        "reviewed": {
+          "php-native": {
+            "archive": "5b1bbf99aed814cef8de6637ad525846473ebfe9da0c67b1158dc57583e9debf",
+            "host": "php-native",
+            "hostFacts": {
+              "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+              "interpreter": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+              "lock": "5984783ec4d59dcdaf42152b682326891a24e278bc565ce9084b7c7b26abce02",
+              "php": "8.3.6"
+            },
+            "observations": {
+              "baseline": 1,
+              "closed": 0,
+              "held": 9,
+              "values": {
+                "after": 43,
+                "forwarded": 42,
+                "replies": [
+                  43,
+                  72
+                ],
+                "trace": [
+                  0,
+                  2,
+                  3
+                ]
+              }
+            },
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "program": "d3f92232b8163578b96b260f68a36933eca33d76db4d3cffd59e9de298097f96",
+            "receipt": "b6b5cb3aaddff5ca881073550697c46e4d8c979e5170b0a9044508bfe0ed5426",
+            "route": "reviewed",
+            "tree": "4be08cc3242eb81c31172c3f8e4b3b97c040708a9b42d7fe19589b49ca46f269"
+          }
+        }
+      },
+      "reports": {
+        "ordinary": "7264cd3f17b366af8dece29dffbbba9685d8545e6154411b40d22a7932011cdc",
+        "reviewed": "fdcf0befb181408de2b6530a6b421d9a02bb9b20e980c2705c05cf8fb626c51d"
+      },
+      "tap": "28be790e5a3cf9be2f7dc21e886ae4da1976d680e4e1192b29f660a491e76c95"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparisons": {
+    "author": "e3fb5919b5929fc09a8b57ab67c7b7eb9b31975f56cc5177d13df9a18256a72a",
+    "dotnet": "03d1c59bb965aa038c7a8b06c0e13503bda85e6f9afc8bf3b94f52e60065175c",
+    "jvm": "a695ea4079711080860dde5e0222a148e9a46c1abf09236c565d3fbd0600383f",
+    "php": "b82fe45c6a7524021ff61c08384d0d8b87268ca4b4179c6733fbc4227da20a2d"
+  },
+  "conclusion": "success",
+  "inputs": {
+    "tests/fixtures/jvm-tariff/JavaApplication.java": "a30ec41e4dfd67484f44cb7c2ef9ef0ba908a09b168eeaea66b33f14074a194a",
+    "tests/fixtures/jvm-tariff/KotlinApplication.kt": "76d40cb1ebf673bdda951cfda8d4be1a12b59e15471ea12aaa5805ee7c11a7be",
+    "tests/fixtures/jvm-tariff/Ownership.java": "c0acc0469c467f2f2ab8445abddebb592fc4c9bef281e168c487369cc147f924",
+    "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+    "tests/fixtures/structured-types/exchange-ticket.lean": "adc2f1fe763a04d4c7bc3585b67374e88aef72aa24a0645550adf2a972cce99a",
+    "tests/fixtures/structured-types/pass-application-quote.lean": "cc916e4dc4a331fa2c04d493a7bbeec27cef7ce866c5b5cf8ff8226db0667c47",
+    "tests/fixtures/structured-types/tariff-application-observer.php": "7c3ba663d709cc2d262511e921d722f40f83f21c4895fcb93375855c147c77a8",
+    "tests/fixtures/structured-types/tariff-application.cs": "2df0723174a4df74cb6d877ab226ea82f17cdd6560b0d96b39b6feee0e4f83df",
+    "tests/fixtures/structured-types/tariff-application.php": "d3f92232b8163578b96b260f68a36933eca33d76db4d3cffd59e9de298097f96",
+    "tests/fixtures/structured-types/tariff-incoming-observer.cs": "33e12898ca74d5074e75aefa9daf93c910d3e8e1f2fcae8c4808ca5ab49b3248",
+    "tests/helpers/dotnet-application-installed.mjs": "a8afbb940242d0a78b527f26f178b0d8d04c432dcb048a21e5f39bbfd049c069",
+    "tests/helpers/jvm-function-fields-installed.mjs": "6488d0032ab9a6465d611152578220892bda35edc5743cc6af8df61a96d5eebd",
+    "tests/helpers/managed-application-packages.mjs": "82f603e9d630f574f12174e2ddc13c94202aa9336da989e932334c35ea46aa4a",
+    "tests/helpers/php-application-installed.mjs": "ee7752fad59ed4ac3a3a9adb5d2bf0a02f78fad6ec3d31727fb4972a45d48154",
+    "tests/helpers/staged-quote-project.mjs": "4f0baf4c315580b84475b5dde375e0f7df14a77c1476509ee25cd40f850c4d64"
+  },
+  "job": 147812504134,
+  "log": "4edbf1acdb4ced2985667e32fcdc22499c7b2b0c1a997aa33fb9b5b581e898dc",
+  "packed": {
+    "ordinary": {
+      "binding": "7dec9cf1caa36528359fbfaefe85c2ec34174025f4c203b59d417ed8bba00dc7",
+      "component": "73d6c66a4063609061b7e3ce9686b02193558d1f3d456447fde18d2574441988",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "model": "65805be4b433ec8be84e23de0552175f5d3e5c234cb59abfb907b8dcab32f890",
+      "packages": {
+        "maven": {
+          "api": {
+            "org/leanbridge/tariff_quotes/Api.class": "2a4b7ac79ab50eab05243e516bafca974758664c2e14f1dd5e9061ecd6470f05",
+            "org/leanbridge/tariff_quotes/kotlin/Api.class": "2ade5daa2b5aff239d4f7d303418e9db8f2cb9ef666366c2e81e1fede0b2949e"
+          },
+          "archive": "0c1f9f1c369fe1a79722a14594bf8c7098517a69d6bf6713f459ab71a161933b",
+          "artifacts": [
+            {
+              "bytes": 54192727,
+              "path": "archives/tariff-quotes-1.0.0.jar",
+              "sha256": "0c1f9f1c369fe1a79722a14594bf8c7098517a69d6bf6713f459ab71a161933b"
+            },
+            {
+              "bytes": 623,
+              "path": "archives/tariff-quotes-1.0.0.pom",
+              "sha256": "2e53c4de856b3c7082abb8ba04417dc8a2344ed262377b6c62ce1939e4443826"
+            }
+          ],
+          "component": "73d6c66a4063609061b7e3ce9686b02193558d1f3d456447fde18d2574441988",
+          "files": "6f1dccce0bb340eddf246e93dc73b6feed02fb4454ffd731edd928fa4a2c39ce",
+          "manifest": "8b9f4098749a63595d24afd429615a9029598dedcdf92bd368e2fd83feecd415",
+          "name": "org.leanbridge:tariff-quotes"
+        },
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.TariffQuotes.dll": "dc95b7e4b3daa2b59cf2de5023cfd23bc23405241bf579265e46611d06f3d479"
+          },
+          "archive": "81354082586fb0bc5b527b33643aee82cc2235f3d12429e98f072ba45f7eedec",
+          "artifacts": [
+            {
+              "bytes": 53973239,
+              "path": "archives/tariff-quotes.1.0.0.nupkg",
+              "sha256": "81354082586fb0bc5b527b33643aee82cc2235f3d12429e98f072ba45f7eedec"
+            }
+          ],
+          "component": "73d6c66a4063609061b7e3ce9686b02193558d1f3d456447fde18d2574441988",
+          "files": "493052efeb857f5b0855f2506d9ccc0b0e09aa2b714a984d305dffb4c07e588b",
+          "manifest": "208722937f356663620ab02a1ee15e4cbbef3a9442bf68127bc2c28e922782e5",
+          "name": "tariff-quotes"
+        },
+        "php-native": {
+          "api": {
+            "src/Api.php": "154ea71bcb238471e45e27770abc7b8c8aad1cb17c58fa3ff07da86d6dca6c70"
+          },
+          "archive": "208bc115dd3b650c63b8cc3ddb5492d2d59371f1a89fe9b060217e5eabd8e0c7",
+          "artifacts": [
+            {
+              "bytes": 53953778,
+              "path": "archives/example-tariff-quotes-1.0.0-linux-x86_64.zip",
+              "sha256": "208bc115dd3b650c63b8cc3ddb5492d2d59371f1a89fe9b060217e5eabd8e0c7"
+            }
+          ],
+          "component": "73d6c66a4063609061b7e3ce9686b02193558d1f3d456447fde18d2574441988",
+          "files": "5671e778fa8e46cceb2cf02e929d49acf7c14868445c3ba4fb4414dc741f6be1",
+          "manifest": "6cd32f70690dcf54085739acc457b392b74a4888917825831b54600a95d93cac",
+          "name": "example/tariff-quotes"
+        }
+      },
+      "receipt": "1c1ad0746e962c1fd4e46a5fbd31248e40db114af1f0f2857017e92487c39563",
+      "reviewed": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+      "tree": "57b8a53f10b5ebc8c8dd56d2209cfd538aa20f3daf4ec45cac015d541d8fa6eb"
+    },
+    "reviewed": {
+      "binding": "fc9dd449be346cecbf5952ba6cc84605c7e11b71b18329305a11dd8e984a8580",
+      "component": "bfeb529725690337eaf8ae409f1fcbd8cec9e59af2462308b8a7142c418504d4",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "model": "0961149ee31f47c33b14ece941329cbd0cff2caaf78360c541f935a5ad6f84c3",
+      "packages": {
+        "maven": {
+          "api": {
+            "org/leanbridge/tariff_quotes/Api.class": "2a4b7ac79ab50eab05243e516bafca974758664c2e14f1dd5e9061ecd6470f05",
+            "org/leanbridge/tariff_quotes/kotlin/Api.class": "2ade5daa2b5aff239d4f7d303418e9db8f2cb9ef666366c2e81e1fede0b2949e"
+          },
+          "archive": "630e6a92936ec1d3d8ff9380d0f1c6ad368c61b7e5683f3848e8827a351d8ee4",
+          "artifacts": [
+            {
+              "bytes": 54196892,
+              "path": "archives/tariff-quotes-1.0.0.jar",
+              "sha256": "630e6a92936ec1d3d8ff9380d0f1c6ad368c61b7e5683f3848e8827a351d8ee4"
+            },
+            {
+              "bytes": 623,
+              "path": "archives/tariff-quotes-1.0.0.pom",
+              "sha256": "2e53c4de856b3c7082abb8ba04417dc8a2344ed262377b6c62ce1939e4443826"
+            }
+          ],
+          "component": "bfeb529725690337eaf8ae409f1fcbd8cec9e59af2462308b8a7142c418504d4",
+          "files": "fb1f6fa39db4cee2bcc46133d17f290cf36a343637d3c03472673681de3df516",
+          "manifest": "98c40143770b67cbcd873f9cb51aee4870e8047cb3db9ca54ea908752117796e",
+          "name": "org.leanbridge:tariff-quotes"
+        },
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.TariffQuotes.dll": "2b8bc842223274418daef1f4ab521a08f86b916872dd74a624bb1d13d62cec24"
+          },
+          "archive": "41efacae76aef8654c5b67052bd1f0787a322e1a0e9a1774955b44430df5a30c",
+          "artifacts": [
+            {
+              "bytes": 53977435,
+              "path": "archives/tariff-quotes.1.0.0.nupkg",
+              "sha256": "41efacae76aef8654c5b67052bd1f0787a322e1a0e9a1774955b44430df5a30c"
+            }
+          ],
+          "component": "bfeb529725690337eaf8ae409f1fcbd8cec9e59af2462308b8a7142c418504d4",
+          "files": "20843ccb54b3793839b758f68aa6d4f8fb0609ea0cb3baaecd5b23e5f6655fab",
+          "manifest": "51c6b9c1216050b9ef72130e76069ca8b79167cb6c0b94ffc0e7402efab1e349",
+          "name": "tariff-quotes"
+        },
+        "php-native": {
+          "api": {
+            "src/Api.php": "154ea71bcb238471e45e27770abc7b8c8aad1cb17c58fa3ff07da86d6dca6c70"
+          },
+          "archive": "5b1bbf99aed814cef8de6637ad525846473ebfe9da0c67b1158dc57583e9debf",
+          "artifacts": [
+            {
+              "bytes": 53957957,
+              "path": "archives/example-tariff-quotes-1.0.0-linux-x86_64.zip",
+              "sha256": "5b1bbf99aed814cef8de6637ad525846473ebfe9da0c67b1158dc57583e9debf"
+            }
+          ],
+          "component": "bfeb529725690337eaf8ae409f1fcbd8cec9e59af2462308b8a7142c418504d4",
+          "files": "48888cc1e4a3f1a6df27120eb77e20797aea634b6b98812c3561b91aadab4265",
+          "manifest": "bbdb6bc09ced0d043e0f6c406b3532c2a5f647a9d2f877d592e18e29ce92a93e",
+          "name": "example/tariff-quotes"
+        }
+      },
+      "receipt": "b6b5cb3aaddff5ca881073550697c46e4d8c979e5170b0a9044508bfe0ed5426",
+      "reviewed": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+      "tree": "4be08cc3242eb81c31172c3f8e4b3b97c040708a9b42d7fe19589b49ca46f269"
+    }
+  },
+  "pins": {
+    "author": {
+      "bytes": 20539,
+      "digest": "sha256:de03af43f9ebc381709211639e3016e968f42e31d9080ff52ddb2db873118b6b",
+      "upload": 16219142390
+    },
+    "dotnet": {
+      "bytes": 3213,
+      "digest": "sha256:e45698c30db7a5c2a84ef9be91c8901eb9cb9155db97d5f723fc24f398e4e814",
+      "upload": 16216943455
+    },
+    "jvm": {
+      "bytes": 4073,
+      "digest": "sha256:28cdb0e6d42a853b50753b3be930f2a199abe1ba3f357a1560e645c22165ac6e",
+      "upload": 16220287220
+    },
+    "ordinary": {
+      "bytes": 162123913,
+      "digest": "sha256:02483cfbd9a0bfbab0d38ff8c454ad48d2a93a04c720c3e7c95dad600514fbce",
+      "upload": 16219732148
+    },
+    "php": {
+      "bytes": 3541,
+      "digest": "sha256:44d524c18d87b001f823ebc5b3631b639ceaf34728bc0e1ddbe68e43a8073e49",
+      "upload": 16218127411
+    },
+    "reviewed": {
+      "bytes": 162136453,
+      "digest": "sha256:81100a7660515222ac0a46213cd0f78ad8a1c35dc4050f6fecd81d957ff91d98",
+      "upload": 16220011425
+    }
+  },
+  "run": 48160815516,
+  "schemaVersion": 1,
+  "scope": "installed-managed-exchange",
+  "unavailable": [],
+  "verifier": "422ac32add263467ba76fd40fdb853c7ad0f8961"
+}

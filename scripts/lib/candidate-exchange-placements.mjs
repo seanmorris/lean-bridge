@@ -1,6 +1,8 @@
 /** @file Separate application functions and leased Ticket resources at the actual installed call sites. */
 import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
+import {validateOwnedAggregateBindingIr} from "../../src/binding-ir/contract.mjs";
 import {applicationContract} from "./candidate-application-callback.mjs";
 
 export const exchangeHosts=["dotnet","php-native","java","kotlin"];
@@ -8,6 +10,15 @@ export const exchangeTargets={dotnet: "nuget","php-native": "php-native",java: "
 export const exchangePrograms={dotnet: "structured-types/tariff-application.cs","php-native": "structured-types/tariff-application.php",java: "jvm-tariff/JavaApplication.java",kotlin: "jvm-tariff/KotlinApplication.kt"};
 const placements=["resource/parameter","resource/result","resource/callback-parameter","resource/callback-result","callback/result","callback/callback-parameter","callback/callback-result"];
 const only=xs=>{assert.equal(xs.length,1);return xs[0];};
+/**
+ * Hash the validated ownership-aware v4 contract, which the ordinary v3 reader must reject.
+ *
+ * @param ir - Exact original IR embedded in the installed archive.
+ */
+export function exchangeBindingHash(ir)
+{
+	validateOwnedAggregateBindingIr(ir);return sha256(canonicalizeJsonValue(ir));
+}
 /**
  * Inspect the four resource positions; exchangeTicket returns an integer, not a Ticket.
  * The resource result comes from newTicket. The chooser returns a forwarded application function.

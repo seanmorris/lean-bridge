@@ -3,9 +3,8 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
-import {managedExchangeContract} from "./candidate-exchange-placements.mjs";
+import {exchangeBindingHash,managedExchangeContract} from "./candidate-exchange-placements.mjs";
 
 export const exchangeRoutes=["ordinary","reviewed"],exchangePackageNames={maven: "org.leanbridge:tariff-quotes",nuget: "tariff-quotes","php-native": "example/tariff-quotes"};
 const json=b=>{const value=JSON.parse(b);assert.equal(b.toString(),canonicalJson(value));return value;};
@@ -41,7 +40,7 @@ export async function replayManagedExchangePackages(root,facts,author,tools)
 		for(const [key,id] of Object.entries(m.files))
 		{const b=member(key);assert.deepEqual(id,{bytes: b.length,sha256: sha256(b)});}
 		const componentPath=prefix+"component/",modelRaw=member(componentPath+"model.json"),model=json(modelRaw),ir=json(member(componentPath+"binding-ir.json"));
-		assert.equal(sha256(modelRaw),facts.model);assert.equal(model.bindingIrSha256,facts.binding);assert.equal(hashBindingIr(ir),facts.binding);
+		assert.equal(sha256(modelRaw),facts.model);assert.equal(model.bindingIrSha256,facts.binding);assert.equal(exchangeBindingHash(ir),facts.binding);
 		assert.deepEqual(model.bindingIr,ir);assert.deepEqual(managedExchangeContract(ir),contract);
 		assert.deepEqual(model.sourceIdentity,m.sourceIdentity);assert.equal(m.sourceIdentity.sourceTreeSha256,tree);
 		assert.equal(m.sourceIdentity.reviewedBindingIr?.source??null,reviewed);assert.equal(m.sourceIdentity.modules.find(v=>v.module==="Owned").source.sha256,source);

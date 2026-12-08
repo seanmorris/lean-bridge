@@ -8,11 +8,34 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {createDeterministicZip} from "../../src/release/deterministic-zip.mjs";
 import {inspectCorpusWheel} from "../../scripts/lib/candidate-python-corpus.mjs";
-import {exchangeHosts,exchangePlacements,exchangePrograms,exchangeValues,managedExchangeContract} from "../../scripts/lib/candidate-exchange-placements.mjs";
+import {exchangeBindingHash,exchangeHosts,exchangePlacements,exchangePrograms,exchangeValues,managedExchangeContract} from "../../scripts/lib/candidate-exchange-placements.mjs";
 import {portableExchangeCaller,portableExchangeHosts,portableExchangePositions} from "../../scripts/lib/candidate-portable-exchange.mjs";
+import {addManagedExchangeCells} from "../../scripts/lib/candidate-managed-exchange-cells.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("managed ledger atomically admits exactly the caller positions in both original releases",()=>{
+	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
+	const ledger=JSON.parse(read("ledger")),raw=read("managed-exchange"),exact=new Map();
+	assert.equal(addManagedExchangeCells(exact,ledger,read),60);
+	for(const route of ["ordinary-source","reviewed-ir"])
+	{
+		assert.ok(exact.has("dotnet/closure/"+route+"/field"));assert.ok(!exact.has("php-native/closure/"+route+"/field"));
+		assert.ok(!exact.has("kotlin/resource/"+route+"/field"));assert.ok(exact.has("java/resource/"+route+"/callback-result"));
+	}
+	for(const change of [
+		r=>{r.callers.jvm.facts.reviewed.kotlin.observations.values.firstTicket=42;}
+		, r=>{r.callers.dotnet.facts.reviewed.dotnet.program=r.callers.php.facts.reviewed["php-native"].program;}
+		, r=>{r.callers.php.facts.ordinary["php-native"].positions.push("resource/field");}
+		, r=>{r.callers.jvm.facts.reviewed.java.archive=r.callers.jvm.facts.ordinary.java.archive;}
+		, r=>{r.pins.ordinary=r.pins.reviewed;}
+		, r=>{r.callers.jvm.reports.ordinary=r.callers.jvm.reports.reviewed;}
+	]) {
+		const r=JSON.parse(raw);change(r);const altered=Buffer.from(canonicalJson(r)),copy=structuredClone(ledger),empty=new Map();
+		copy.managedExchange.sha256=sha256(altered);copy.managedExchange.uploads=r.pins;
+		assert.throws(()=>addManagedExchangeCells(empty,copy,()=>altered));assert.equal(empty.size,0);
+	}
+});
 test("the same wheel cannot attest both the owned and ordinary package formats",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"exchange-format-"));t.after(()=>rm(root,{recursive: true}));
 	const name="tariff-quotes",module="lean_tariff_quotes",owned="lean-bridge-owned-python-package",body=module+"/__init__.py",source="value = 17\n";
@@ -29,6 +52,8 @@ test("the same wheel cannot attest both the owned and ordinary package formats",
 });
 const program=h=>readFileSync(new URL("../fixtures/"+exchangePrograms[h],import.meta.url),"utf8");
 test("the manufactured Ticket, callback reply and serial result are three distinct positions",()=>{
+	assert.match(exchangeBindingHash(ir()),/^[a-f0-9]{64}$/u);
+	const wrong=ir();wrong.schemaVersion=3;assert.throws(()=>exchangeBindingHash(wrong));
 	assert.equal(managedExchangeContract(ir()).make,"lean:Owned.newTicket");
 	for(const change of [
 		(r,d,cb)=>{cb.callable.parameters[0].ownership="copy";}

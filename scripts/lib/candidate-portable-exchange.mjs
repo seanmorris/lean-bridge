@@ -2,8 +2,7 @@
 import assert from "node:assert/strict";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
-import {managedExchangeContract} from "./candidate-exchange-placements.mjs";
+import {exchangeBindingHash,managedExchangeContract} from "./candidate-exchange-placements.mjs";
 import {openPortableRelease} from "./candidate-language-fin-archives.mjs";
 
 export const portableExchangeHosts={python: ["pypi","py"],ruby: ["rubygems","rb"],rust: ["cargo","rs"]};
@@ -33,7 +32,7 @@ export async function replayPortableExchangePackages(root,facts,author,tools)
 		const {target}=pkg,[archive]=pkg.artifacts,{members,base,embedded: m,inner,lock,distribution}=await openPortableRelease(root,pkg,"tariff-quotes","lean_tariff_quotes","lean-bridge-owned-python-package");
 		paths.push(archive.path);assert.deepEqual([m.kind,m.ecosystem,m.bindingIrSha256,m.glibcMinimumVersion,m.runtimeIdentity,pkg.runtimeIdentity],["lean-bridge-owned-"+names[target]+"-package",target,facts.binding,"2.38",facts.runtime,facts.runtime]);
 		const get=k=>{const b=members.get(k);assert.ok(b,k);return b;},modelRaw=get(base+"component/model.json"),model=exact(modelRaw),ir=exact(get(base+"component/binding-ir.json"));
-		assert.equal(sha256(modelRaw),facts.model);assert.equal(model.bindingIrSha256,facts.binding);assert.equal(hashBindingIr(ir),facts.binding);assert.deepEqual(model.bindingIr,ir);
+		assert.equal(sha256(modelRaw),facts.model);assert.equal(model.bindingIrSha256,facts.binding);assert.equal(exchangeBindingHash(ir),facts.binding);assert.deepEqual(model.bindingIr,ir);
 		assert.deepEqual(managedExchangeContract(ir),contract);assert.deepEqual(model.sourceIdentity,m.sourceIdentity);
 		assert.equal(m.sourceIdentity.sourceTreeSha256,tree);assert.equal(m.sourceIdentity.reviewedBindingIr?.source??null,reviewed);
 		assert.equal(m.sourceIdentity.modules.find(v=>v.module==="Owned").source.sha256,source);assert.equal(sha256(get(base+"runtime.json")),facts.runtime);
