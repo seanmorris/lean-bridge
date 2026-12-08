@@ -4,6 +4,19 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [four-ABI Perl run](https://github.com/seanmorris/lean-bridge/actions/runs/48101585950/job/147602034645)
+and its [replayed receipt](perl-structured-callables.json) add **52 collection
+positions**. Both author routes exercised arrays, lists, options, results, tuples,
+records and variants as direct arguments and results and in both callback
+directions. Aliases count only in the two direct positions; the callback takes
+the underlying record. Eight previously verified direct array and record cases
+are excluded from the new total. Every ABI ran both the prebuilt and XS-only
+installs before and after relocation.
+
+```sh
+node scripts/replay-candidate-perl-callables.mjs --structured 48101585950 147602034645 "$CANDIDATE_CHECKOUT" build/perl-structured-replay.json
+```
+
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
 Run the [gap report](../../../scripts/candidate-release-gaps.mjs) from the verification checkout to see which of the **6,732 required cases** still lack an accepted receipt on this commit:
