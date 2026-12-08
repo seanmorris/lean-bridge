@@ -8,6 +8,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {observeCFamilyConsumer} from "./lib/candidate-c-family-relocation.mjs";
+import {nativeSpecializationProbes} from "./lib/candidate-native-specialization-probes.mjs";
 
 const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length);
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.equal(await realpath(process.cwd()),cwd);assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -88,7 +89,8 @@ for(const route of routes)
 			const obs=await installSpecializationConsumer(opts);assert.equal(obs.checks,counts[profile]);
 			assert.equal(obs.consumerSha256,sources["tests/fixtures/specialization-consumers/"+profile+"."+profile]);
 			await observeCFamilyConsumer({...opts,fixture: {success: "specialization-ok"}},obs,output);
-			const {command,...portable}=obs;assert.equal(command,join(consumer,profile,"consumer"));runs[profile]=portable;
+			const probes=await nativeSpecializationProbes(profile,join(consumer,profile,"specialized-1.0.0-"+profile,"include"));
+			const {command,...portable}=obs;assert.equal(command,join(consumer,profile,"consumer"));runs[profile]={...portable,probes};
 			console.log(route,profile,"source-free and relocated checks",obs.checks);
 		}
 		finally

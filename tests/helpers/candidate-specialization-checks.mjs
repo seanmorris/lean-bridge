@@ -8,6 +8,21 @@ import {join} from "node:path";
 import test from "node:test";
 import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
+import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
+
+test("native header controls distinguish an open generic from a missing or broken header",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-native-header-control-"));t.after(()=>rm(root,{recursive: true}));
+	const closed=["echo_word","choose_word","first_text_word","double_word"];
+	for(const host of ["c","cpp"])
+	{
+		const cpp=host==="cpp",header=join(root,cpp?"specialized.hpp":"specialized.h");
+		const stub=names=>(cpp?"namespace lean_bridge::specialized {":"")+names.map(n=>"void "+(cpp?"":"specialized_")+n+"(void);").join("\n")+(cpp?"}":"");
+		await writeFile(header,stub(closed));const facts=await nativeSpecializationProbes(host,root);
+		assert.equal(facts.recovery,true);assert.deepEqual(Object.keys(facts.refused),["echo","choose","first","duplicate"]);
+		await writeFile(header,stub([...closed,"choose"]));await assert.rejects(nativeSpecializationProbes(host,root));
+		await writeFile(header,stub(closed.slice(1)));await assert.rejects(nativeSpecializationProbes(host,root));
+	}
+});
 
 test("the generated closed declarations compile the strict downstream client and expose no open implementation",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-specialization-types-"));t.after(()=>rm(root,{recursive: true}));
