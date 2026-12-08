@@ -9,6 +9,21 @@ import test from "node:test";
 import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
+import {checkNativeSignatureTrace} from "../../scripts/lib/candidate-native-specialization-replay.mjs";
+
+test("native relocation checks both loaded libraries and the host-specific installed assertion count",()=>{
+	const historical=JSON.parse(execFileSync("git",["show","226b7fe8:docs/evidence/native-specialization-closure-20261010/c-family.json"]));
+	for(const {profile,checks,consumerSha256,packages,bindingIrSha256} of historical.reports)
+	{
+		const expected={archive: packages[0].artifacts[0].sha256,source: consumerSha256,runtime: packages[0].runtimeIdentity,binding: bindingIrSha256,manifest: "a".repeat(64),fileSet: "b".repeat(64),header: "c".repeat(64)};
+		// Only an envelope for rejection tests: this is not a replay of a hosted executable.
+		const runs=[false,true].map(relocated=>({relocated,stdout: "specialization-ok:"+checks+"\n",libraries: ["libleanshared.so","libspecialized_gmp.so"]}));
+		const input={...expected,profile,runpath: "$ORIGIN/lib",compilerFreeExecution: true,runs,compiler: {version: "13.3.0",sha256: "d".repeat(64)},executable: "e".repeat(64)};
+		checkNativeSignatureTrace(profile,input,expected);
+		for(const edit of [x=>{x.runs[1].relocated=false;},x=>{x.runs[1].stdout="specialization-ok:100\n";},x=>{x.runs[0].libraries=["libspecialized.so"];},x=>{x.runs[1].libraries=[];},x=>{x.archive=x.binding;},x=>{x.compilerFreeExecution=false;}])
+		{const bad=structuredClone(input);edit(bad);assert.throws(()=>checkNativeSignatureTrace(profile,bad,expected));}
+	}
+});
 
 test("native header controls distinguish an open generic from a missing or broken header",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-native-header-control-"));t.after(()=>rm(root,{recursive: true}));

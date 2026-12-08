@@ -11,14 +11,15 @@ const cases=[["echo_word","echo"],["choose_word","choose"],["first_text_word","f
  *
  * @param host - Public native language, C or C++.
  * @param include - Verified installed include directory.
+ * @param boost - Optional system Boost include directory for the independent C++ compiler.
  */
-export async function nativeSpecializationProbes(host,include)
+export async function nativeSpecializationProbes(host,include,boost=null)
 {
 	assert.ok(["c","cpp"].includes(host));const cpp=host==="cpp",compiler=cpp?"/usr/bin/c++":"/usr/bin/cc";
 	const header=cpp?"specialized.hpp":"specialized.h",prefix=cpp?"lean_bridge::specialized::":"specialized_";
 	const source=names=>"#include <"+header+">\nint main(void) { "+names.map(n=>"(void)&"+prefix+n+";").join(" ")+" return 0; }\n";
 	const compile=input=>{
-		const proc=spawnSync(compiler,["-x",cpp?"c++":"c","-std="+(cpp?"c++20":"c11"),"-fsyntax-only","-fdiagnostics-color=never","-Wall","-Wextra","-Werror","-I",include,"-"],{input,encoding: "utf8",timeout: 30000,env: {PATH: "/unavailable",LC_ALL: "C"}});
+		const proc=spawnSync(compiler,["-x",cpp?"c++":"c","-std="+(cpp?"c++20":"c11"),"-fsyntax-only","-fdiagnostics-color=never","-Wall","-Wextra","-Werror","-I",include,...cpp && boost?["-isystem",boost]:[],"-"],{input,encoding: "utf8",timeout: 30000,env: {PATH: "/unavailable",LC_ALL: "C"}});
 		if(proc.error) throw proc.error;assert.equal(proc.signal,null);assert.equal(proc.stdout,"");return proc;
 	};
 	const good=source(cases.map(([closed])=>closed));

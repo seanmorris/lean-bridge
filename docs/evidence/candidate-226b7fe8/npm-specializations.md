@@ -27,3 +27,7 @@ locked TypeScript dependency and a clean checkout of the candidate:
 ```sh
 node scripts/replay-candidate-npm-specializations.mjs "$CANDIDATE_CHECKOUT" 48114118021 build/npm-specializations-replay.json
 ```
+
+The [C and C++ check](native-specializations.md) uses the same Lean source but
+separate native releases, installed headers, shared libraries and host programs.
+An npm receipt does not count for either native language.
