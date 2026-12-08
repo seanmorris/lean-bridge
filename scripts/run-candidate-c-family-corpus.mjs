@@ -9,9 +9,19 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-fields","php-native","php-wasm","wit-wasi"].includes(profile));
-assert.ok(only===undefined || (profile==="wit-wasi" && only==="wit-structured-callables"),"Unsupported focused candidate suite");
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const installed=profile==="installed-fields";
+assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && only==="wit-structured-callables"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
+let testFilter=[];
+if(installed)
+{
+	const {collectionHosts,checkInstalledCollections}=await import("./lib/candidate-installed-collections.mjs");
+	suites={[only+"-collections"]: [only,"collections","COLLECTION"]};checkBuild=checkInstalledCollections;
+	// The Python file also has an unrelated standalone documentation example. It installs
+	// a different component; it is not a third Collections route.
+	if(only==="python") testFilter=["--test-name-pattern=^"+collectionHosts.python[2]+"$"];
+}
 if(profile==="native-fields")
 {
 	const {checkNativeCollectionBuild}=await import("./lib/candidate-native-collection.mjs");
@@ -52,7 +62,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
 			try
 			{
-				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",staged],{
+				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",...testFilter,staged],{
 					cwd
 					, env: {...process.env,TMPDIR: scratch,["LEAN_BRIDGE_"+target.toUpperCase().replaceAll("-","_")+"_"+flag+"_TEST"]: "1"}
 					, stdio: ["ignore",tap.fd,tap.fd]

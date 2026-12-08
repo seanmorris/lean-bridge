@@ -1,0 +1,137 @@
+name: Exact candidate installed record fields
+on: create
+permissions:
+  contents: read
+jobs:
+  fields:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-installed-fields/{0}', github.sha) }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        host: [dotnet, rust, ruby, python]
+    name: Installed ${{ matrix.host }} record fields
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    env:
+      HOST: ${{ matrix.host }}
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      CARGO_BUILD_JOBS: "1"
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned Lean and native tooling
+        id: setup
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.39"
+      - name: Select the pinned .NET 8 SDK
+        if: matrix.host == 'dotnet'
+        uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/collection-dotnet
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install pinned Rust 1.90.0
+        if: matrix.host == 'rust'
+        run: bash scripts/bootstrap-rust-ci.sh
+      - name: Select MRI Ruby 3.3.12
+        if: matrix.host == 'ruby'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Select CPython 3.11.18
+        id: py311
+        if: matrix.host == 'python'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.18'
+      - name: Select CPython 3.12.16
+        id: py312
+        if: matrix.host == 'python'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Prepare the isolated Python type checker
+        if: matrix.host == 'python'
+        env:
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          "$PY312" -m venv build/python-collection-typecheck
+          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir --only-binary=:all: mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2
+      - name: Build twice and run installed record callers
+        timeout-minutes: 45
+        env:
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_LEAN_PREFIX
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          case "$HOST" in
+            dotnet)
+              export LEAN_BRIDGE_DOTNET="$RUNNER_TEMP/collection-dotnet/dotnet" DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
+              test "$("$LEAN_BRIDGE_DOTNET" --version)" = 8.0.424 ;;
+            rust)
+              export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc" ;;
+            ruby)
+              export LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
+              LEAN_BRIDGE_RUBY=$(command -v ruby)
+              LEAN_BRIDGE_GEM=$(command -v gem) ;;
+            python)
+              export LEAN_BRIDGE_PYTHON="$PY311" LEAN_BRIDGE_COLLECTION_PYTHONS
+              LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312") ;;
+          esac
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/installed-fields" installed-fields "$HOST"
+      - name: Retain installed record archives and observations
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ matrix.host }}-collections-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: installed-fields/${{ matrix.host }}-collections/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
