@@ -52,6 +52,15 @@ test("native proof positions require both archives, relocated executions and neg
 	}
 });
 
+test("a one-interpreter Perl producer does not count as the four-ABI installer matrix",()=>{
+	const l=JSON.parse(receiptBytes("ledger")), bytes=receiptBytes("direct-proof-perl-partial"), r=JSON.parse(bytes);
+	assert.equal(sha256(bytes),"f25d79f4018d5820a7a4dab8f92c07a59a9093e84944cf0533a796a079eb6604");
+	assert.equal(r.key,"language-perl"); assert.equal(r.hosted.job,147299313013); assert.equal(r.candidate,l.candidate);
+	assert.deepEqual(r.routes.map(row=>row.verified.executions),[2,2]); assert.ok(!l.directProof.some(p=>p.key===r.key));
+	const pin={key: r.key,sha256: sha256(bytes),job: r.hosted.job,upload: r.artifact.id,digest: r.artifact.digest,voComment: 5955};
+	assert.throws(()=>addDirectProofCells(new Map(),{...l,directProof: [pin]},k=>k==="direct-proof-language-perl" ? bytes : receiptBytes(k)));
+});
+
 test("candidate integrity controls are bound to both original uploads, not to type positions",()=>{
 	const l=JSON.parse(receiptBytes("ledger")), bytes=receiptBytes("handoff-integrity"), r=JSON.parse(bytes);
 	assert.equal(sha256(bytes),l.handoffIntegrity.sha256);
