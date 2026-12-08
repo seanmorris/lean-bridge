@@ -70,8 +70,8 @@ node scripts/replay-candidate-proof-archives.mjs \
 The [first nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/48033211866/job/147363275646) stopped in Nix: the runner could no longer write the pinned Lean source archive after checking out the repository's full evidence history. No package or consumer ran. Its replacement uses the sparse npm workflow with the same candidate and the original four selections: full and result-only packages on both routes, built twice each. The original TypeScript example is compile-only. After a successful run, the replay checks the package reports and executes emitted TypeScript against all four handoffs. No field position counts until the receipts are accepted.
 
 ```sh
-node scripts/replay-candidate-nested-browser.mjs --verifier "$VERIFIER_SHA" \
-  "$CANDIDATE_CHECKOUT" "$NESTED_RUN_ID" build/nested-browser-replay
+node scripts/replay-candidate-nested-browser.mjs --verifier 0cfd303a8239a9b723e986052be21ccd69437be6 \
+  "$CANDIDATE_CHECKOUT" 48037159276 build/nested-browser-replay
 ```
 
 The [Ruby](direct-proof-language-ruby.json) and [Rust](direct-proof-language-rust.json) callers establish another eight proof positions on those same two routes. Ruby 3.3.12 rejected the extra argument at runtime; Rust 1.90 rejected it at compilation. Both installed callers ran after relocation. The Rust replay also matched each locked registry dependency to its vendored checksum.

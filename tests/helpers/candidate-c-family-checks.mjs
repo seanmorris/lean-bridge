@@ -10,6 +10,45 @@ import { observeCFamilyConsumer } from "../../scripts/lib/candidate-c-family-rel
 import { nativeCorpusSuites } from "../../scripts/lib/candidate-c-family-corpus.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { cFamilyOrigin,checkCFamilyComparisonLog,checkCFamilyOrigin } from "../../scripts/lib/candidate-c-family-origin.mjs";
+import { cFamilyPositionFacts } from "../../scripts/lib/candidate-c-family-positions.mjs";
+import { directIdentitySource } from "../../scripts/lib/candidate-callable-identity.mjs";
+import { callableReviewedIr } from "./callable-fixture.mjs";
+import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
+import { compoundReviewedIr } from "./compound-source-fixture.mjs";
+import { callableCConsumer } from "./callable-c-consumer.mjs";
+import { structuredCallableCConsumer } from "./structured-callable-c-consumer.mjs";
+import { nativeCompoundConsumer } from "./native-compound-consumers.mjs";
+
+test("native archive scope requires observed calls, never the ignored Unit input or a transparent alias callback",async()=>{
+	for(const host of ["c","cpp"]) for(const [fixture,ir] of [["callables",callableReviewedIr()],["compounds",compoundReviewedIr()],["structured-callables",structuredCallableReviewedIr()]])
+	{
+		const caller=fixture==="compounds" ? await nativeCompoundConsumer(host) : host==="cpp" ? await readFile("tests/fixtures/"+(fixture==="callables" ? "callable" : "structured-callable")+"-consumers/cpp.cpp","utf8") : fixture==="callables" ? callableCConsumer() : structuredCallableCConsumer();
+		const facts=cFamilyPositionFacts(fixture,ir,host,caller);
+		assert.equal(facts.reduce((n,s)=>n+s.positions.length,0),{callables: 75,compounds: 10,"structured-callables": 30}[fixture]);
+		const excluded=f=>f.shape==="unit" && f.positions.includes("callback-parameter") || f.shape==="alias" && f.positions.includes("callback-result");
+		assert.ok(!facts.some(excluded));
+		if(fixture==="callables") assert.equal(directIdentitySource(host,caller),sha256(caller));
+		const remove=fixture==="compounds" ? "transform(" : host==="cpp" ? "EXERCISE(" : "static void check_";
+		assert.throws(()=>cFamilyPositionFacts(fixture,ir,host,caller.replaceAll(remove,"missing(")));
+	}
+});
+
+test("a sibling upload, retry or echoed hash cannot qualify a native suite",()=>{
+	const suite="c-callables",sha=cFamilyOrigin.verifier,repo={full_name: "seanmorris/lean-bridge"};
+	const run={id: cFamilyOrigin.run,head_sha: sha,repository: repo,head_repository: repo,path: ".github/workflows/candidate-native-delivery.yml",event: "create",head_branch: "ci/vo1224-c-family/"+sha,run_attempt: 1,status: "completed",conclusion: "success"};
+	const names=["Check out the immutable PR candidate separately","Install the pinned producer toolchain","Build twice and replay with downstream tools only","Retain "+suite+" package evidence"];
+	const job={id: cFamilyOrigin.job,run_id: run.id,run_attempt: 1,name: "Installed C and C++ callback and compound corpus",head_sha: sha,labels: ["ubuntu-24.04"],status: "completed",conclusion: "success",started_at: "2026-12-08T10:00:00Z",completed_at: "2026-12-08T10:30:00Z",steps: names.map(name=>({name,conclusion: "success"}))};
+	const h="a".repeat(64),a={id: 1,name: "candidate-"+suite+"-"+corpusCandidate+"-"+sha,workflow_run: {id: run.id,head_sha: sha},expired: false,digest: "sha256:"+h,size_in_bytes: 1024,created_at: "2026-12-08T10:29:00Z"};
+	checkCFamilyOrigin(suite,run,job,a);
+	assert.throws(()=>checkCFamilyOrigin(suite,run,job,{...a,name: a.name.replace("c-callables","cpp-callables")}));
+	assert.throws(()=>checkCFamilyOrigin(suite,run,{...job,run_attempt: 2},a));
+	assert.throws(()=>checkCFamilyOrigin(suite,run,job,{...a,created_at: "2026-12-08T09:59:00Z"}));
+	const line="2026-12-08T10:20:00.123Z "+suite+" checked: "+h;
+	checkCFamilyComparisonLog(line,suite,h); assert.throws(()=>checkCFamilyComparisonLog(line+"\n"+line,suite,h));
+	assert.throws(()=>checkCFamilyComparisonLog(line.replace("Z ","Z echo "),suite,h));
+	assert.throws(()=>checkCFamilyComparisonLog(line,"cpp-callables",h));
+});
 
 test("the native observer stages the five exact candidate tests without rewriting their public callers",async()=>{
 	const scratch=await mkdtemp(join(tmpdir(),"lb-observe-control-"));

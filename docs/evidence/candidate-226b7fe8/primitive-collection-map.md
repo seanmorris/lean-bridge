@@ -192,3 +192,12 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-nuget-corpus.mjs \
 The [native corpus producer](../../../scripts/run-candidate-c-family-corpus.mjs) runs the candidate's C and C++ primitive callbacks, structured callbacks and shared compound-value suites. One runner builds each author route twice in fresh directories. The copied candidate tests keep their original fault and negative callers. A separate observer compiles the same installed caller against the shipped headers, then runs its binary before and after moving it with only the packaged shared libraries. It checks the loader's actual library paths and records the caller, compiler and package identities.
 
 Five uploads keep the suites independent. A second build's archive can be deduplicated only after its bytes and observations match the first. No new position counts until its original upload and installed caller have been replayed and mapped to that position.
+
+To verify an upload from the [C and C++ job](https://github.com/seanmorris/lean-bridge/actions/runs/48035895691/job/147372457548), use the clean candidate checkout and a new output filename. The output is a compact receipt; temporary archive copies are removed. To reuse an existing original ZIP, pass its path as the last argument.
+
+```sh
+node scripts/replay-candidate-c-family-corpus.mjs "$CANDIDATE_CHECKOUT" \
+  c-callables build/c-callables-48035895691.json
+```
+
+The five suite names are `c-callables`, `cpp-callables`, `c-structured-callables`, `cpp-structured-callables`, and `native-compounds`. Each needs its own receipt. The position review excludes callback inputs the callers ignore and aliases lost in the compiled callback signature.

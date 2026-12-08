@@ -68,7 +68,9 @@ export function directIdentityContract(ir)
 // These are run-time operations in the original public clients, including
 // re-entry, loss of validity or double disposal. A declaration or printed test title is not a caller.
 const checks={
-	python: ["check(api.call_uint32(41, lambda value: value + 1) == 42)","rejects(api.LeanBridgeError, lambda: escaped(41))","with api.make_uint32(42) as choose:","check(api.call_uint32(0, lambda value: choose(True, value)) == 42)","check(closure.closed)","rejects(RuntimeError, lambda: closure(True, other))"]
+	c: ["CHECK(callables_call_uint32(42, &cb, &result, &error) == CALLABLES_STATUS_OK && ctx.calls == 1)","CHECK(ctx.calls == 0 && strstr(error.message, \"Expired\"))","callables_make_uint32(123, &captured, &error)","_call(captured, true, 7, &result, &error) == CALLABLES_STATUS_OK && result == 123","_dispose(&owned); CHECK(!owned)"]
+	, cpp: ["check(api::call_uint32(41, [](uint32_t n) { return n + 1; }) == 42)","rejected([&] { escaped.call(41); })","auto f = api::make_uint32(42); check(f.call(true, 0) == 42)","moved.close(); moved.close(); check(moved.is_closed())"]
+	, python: ["check(api.call_uint32(41, lambda value: value + 1) == 42)","rejects(api.LeanBridgeError, lambda: escaped(41))","with api.make_uint32(42) as choose:","check(api.call_uint32(0, lambda value: choose(True, value)) == 42)","check(closure.closed)","rejects(RuntimeError, lambda: closure(True, other))"]
 	, javascript: ["equal(api.callUInt32(41, value => value + 1), 42)","equal(calls, 1)","const closure = api.makeUInt32(i); equal(closure(true, 0), i); closure.dispose()","check(alias.disposed","throws(() => closure(true, value)"]
 	, ruby: ["API.call_uint32(3) { |n| API.call_uint32(n) { |m| m + 2 } } == 5","rejects(RangeError) { escaped.call(3) }","closure = API.make_uint32(42)","check(closure.call(true, 1) == 42)","check(closure.closed? && live == baseline)"]
 	, rust: ["api::call_uint32(41, |v| Ok(v + 1))? == 42","check(escaped.call(41).is_err())","let choose = api::make_uint32(42)?","check(choose.call(true, 0)? == 42)","choose.close()?; choose.close()?;","Err(Error::Closed)"]
