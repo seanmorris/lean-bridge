@@ -6,6 +6,23 @@ import { directProofErasureFocusedWorkflow } from "../../tests/helpers/direct-pr
 import { corpusCandidate,checkCorpusTap } from "./candidate-npm-corpus.mjs";
 
 export const candidateProofId=48010228804;
+
+/**
+ * Require the original named package test and a single complete, unskipped terminal TAP.
+ *
+ * @param bytes - Original uploaded TAP output.
+ * @param lane - One of the ten named package lanes.
+ * @param route - Actual authoring route.
+ */
+export function checkProofRouteTap(bytes,lane,route)
+{
+	assert.ok(directProofErasureHostedLanes.includes(lane)); assert.ok(["ordinary","reviewed"].includes(route));
+	let part=(lane.checker==="php" ? "PHP" : lane.checker)+" packages reproduce and relocate";
+	if(lane.checker==="language") part=lane.profile+" package reproduces and relocates";
+	if(lane.checker==="managed") part+=" "+lane.group;
+	if(lane.checker==="wit") part="WIT package reproduces and relocates";
+	checkCorpusTap(bytes.toString(),"installed direct proof-erasure "+part+" "+route);
+}
 /**
  * Verify the candidate, workflow, dispatch, attempt, hosted runner and individual
  * successful job. This never implies the workflow as a whole succeeded.

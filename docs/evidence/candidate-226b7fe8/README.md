@@ -39,6 +39,17 @@ The [C, C++, Python and Ruby corpus](native-oracle-corpus.json) adds **328** pos
 
 The [compiler control](proof-refusal-control.json) and its [terminal TAP](proof-refusal-control.tap) confirm that Lean erased a closed proof argument, retained the theorem reference and refused a dependent proof argument and a proof-valued export. This counts as **zero installed-host positions**. Replaying a package lane requires the original run’s installed caller and exact archives; the control alone cannot qualify any of the 17 hosts.
 
+Replay a finished proof job from [the pinned workflow](https://github.com/seanmorris/lean-bridge/actions/runs/48010228804). Set `CANDIDATE_CHECKOUT` to a clean checkout of the full candidate SHA. Use a new output directory per replay:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-proof-erasure.mjs \
+  "$CANDIDATE_CHECKOUT" refusal build/proof-refusal-replay
+TMPDIR="$PWD/build" node scripts/replay-candidate-proof-erasure.mjs \
+  "$CANDIDATE_CHECKOUT" npm build/proof-npm-replay
+```
+
+The hosted npm harness executes the JavaScript caller and type-checks its TypeScript example without emitting code. The replay also installs the authenticated archives offline, compiles a strict TypeScript caller, and executes the emitted program. It checks the unary signature, UInt32 boundaries, four rejected inputs and recovery. A historical replay can test the verifier but cannot qualify this candidate.
+
 The five nominal-Subtype receipts cover 60: 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each nominal receipt covers primitive-base Subtypes at parameter, result and field positions through ordinary and reviewed authoring; result-only evidence applies only to outputs.
 
 The [native Pulse receipt](native-pulse-delivery.json) adds 12: C and C++ each exercised tasks, cancellation and asynchronous iteration through both author routes. Both builds produced identical archives within each route. The installed callers checked pending and completed work, stale or cancelled operations, demand, typed step failure, exhaustion and cleanup. The common interface and runtime digests matched across hosts. The original ZIP was 411,190,792 bytes; the compact receipt records its GitHub digest and the constituent hashes. Neither synchronous iteration nor immediate effect signatures are included.

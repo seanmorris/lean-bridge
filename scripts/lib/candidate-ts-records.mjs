@@ -22,13 +22,14 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 	const dir = await realpath(handoff), receiptPath = join(dir,"component-package-receipt.json");
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
-	assert.ok(isField || ["records","callables","structured"].includes(pkg));
+	const isProof=pkg==="direct-proof-erasure";
+	assert.ok(isField || isProof || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
 	const caller = await readFile(new URL(pkg+".ts",files));
 	const helperName = isField ? "field-check" : "callback-check";
-	const helper = pkg==="records" ? null : await readFile(new URL(helperName+".ts",files));
+	const helper = pkg==="records" || isProof ? null : await readFile(new URL(helperName+".ts",files));
 	const npm = await realpath(join(dirname(process.execPath),"npm")), tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc");
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
@@ -55,6 +56,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 			assert.deepEqual(result,{fields: expected,rejectedFields: expected,emptyArray: true,nestedArrays: true,independentCopies: true});
 		}
 		else if(isField) checkFieldCalls(pkg,result);
+		else if(isProof) assert.deepEqual(result,{arity: 1,values: [0,1,0x7fffffff,0xffffffff],rejected: 4,recovered: 42});
 		else
 		{
 			const names = pkg==="callables" ? ["unit","bool","uint8","uint16","uint32","uint64","int8","int16","int32","int64","nat","int","float32","float64","string","bytes","char","usize","isize"] : ["array","list","option","result","tuple","record","alias","variant","recursive"];

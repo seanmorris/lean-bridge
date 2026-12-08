@@ -9,7 +9,7 @@ import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
 import { addNugetCells } from "../../scripts/lib/candidate-nuget-positions.mjs";
-import { candidateProofJob,proofControlTap } from "../../scripts/lib/candidate-proof-jobs.mjs";
+import { candidateProofJob,checkProofRouteTap,proofControlTap } from "../../scripts/lib/candidate-proof-jobs.mjs";
 import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-archive.mjs";
 
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
@@ -71,6 +71,11 @@ test("the proof control cannot substitute an echoed command, skipped test, faile
 	candidateProofJob(run,{...job,name: lane.job,steps},"npm");
 	assert.throws(()=>candidateProofJob(run,{...job,name: lane.job,steps: steps.slice(1)},"npm"));
 	const tap=readFileSync(new URL("proof-refusal-control.tap",current),"utf8");
+	const npmTap=tap.replaceAll(r.test,"installed direct proof-erasure npm packages reproduce and relocate ordinary");
+	checkProofRouteTap(npmTap,lane,"ordinary");
+	assert.throws(()=>checkProofRouteTap(npmTap,lane,"reviewed"));
+	assert.throws(()=>checkProofRouteTap(npmTap.replace("# skipped 0","# skipped 1"),lane,"ordinary"));
+	assert.throws(()=>checkProofRouteTap(tap,lane,"ordinary"));
 	const log=r.compiler+"\n"+tap; assert.equal(sha256(proofControlTap(Buffer.from(log)).tap),r.tapSha256);
 	for(const bad of [tap,r.compiler+"\n"+r.test,log+tap,log.replace("# skipped 0","# skipped 1"),log.replace("ok 1 - ","not ok 1 - ")])
 		assert.throws(()=>proofControlTap(Buffer.from(bad)));

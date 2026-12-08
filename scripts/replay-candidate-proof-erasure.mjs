@@ -7,7 +7,8 @@ import { join } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusApi } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
-import { candidateProofId,candidateProofJob,proofControlTap } from "./lib/candidate-proof-jobs.mjs";
+import { candidateProofId,candidateProofJob,checkProofRouteTap,proofControlTap } from "./lib/candidate-proof-jobs.mjs";
+import { runStrictNpmCaller } from "./lib/candidate-ts-records.mjs";
 import { directProofErasureHostedLanes,directProofErasureHostedRefusal } from "../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
 import { callbackSubtypeHostedDigest,extractCallbackSubtypeHostedArtifact } from "../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { downloadOwnedCandidateZip } from "./lib/owned-candidate-replay.mjs";
@@ -57,6 +58,7 @@ else
 		for(const route of ["ordinary","reviewed"])
 		{
 			const dir=join(extracted.root,route), records=join(dir,"records"), checker="scripts/check-direct-proof-erasure-"+lane.checker+"-ci.mjs";
+			const tap=await readFile(join(dir,"run.tap")); checkProofRouteTap(tap,lane,route);
 			const args=[checker,...lane.group ? ["--group",lane.group] : [],...lane.profile ? ["--profile",lane.profile] : [],"--route",route,"--producer",corpusCandidate,"--directory",records,"--tap",join(dir,"run.tap")];
 			const actual=execFileSync(process.execPath,args,{cwd,timeout: 300000,maxBuffer: 16<<20});
 			assert.deepEqual(actual,await readFile(join(dir,"verified.json")));
@@ -67,7 +69,14 @@ else
 			for(const flag of ["relocatedInstallation","offlineInstall","compilerFreePath","sourceRemovedBeforeInstallation","reproducible"]) assert.equal(report[flag],true);
 			const meta=await readFile(join(records,"handoff",lane.checker==="npm" ? "component-package-receipt.json" : "package-set-receipt.json"));
 			assert.deepEqual(JSON.parse(meta),report.receipt); await save(route+"-report.json",raw); await save(route+"-package-receipt.json",meta);
-			routes.push({route,verified,report: sha256(raw),checker: sha256(git("show",corpusCandidate+":"+checker)),receipt: sha256(meta),build: report.builds[0],tap: sha256(await readFile(join(dir,"run.tap")))});
+			const handoff=JSON.parse(meta);
+			const typescript=lane.checker==="npm" ? await runStrictNpmCaller(join(records,"handoff"),"direct-proof-erasure") : null;
+			if(typescript)
+			{
+				assert.deepEqual([typescript.component,typescript.runtime,typescript.declarationsSha256],[handoff.package.sha256,handoff.runtime.sha256,report.declarationsSha256]);
+				assert.equal(typescript.receiptSha256,sha256(meta));
+			}
+			routes.push({route,verified,report: sha256(raw),checker: sha256(git("show",corpusCandidate+":"+checker)),receipt: sha256(meta),build: report.builds[0],tap: sha256(tap),...typescript ? {typescript} : {}});
 		}
 		Object.assign(receipt,{scope: "installed-direct-proof-parameter-and-signature",profiles: lane.profiles,artifact: {id: a.id,name: a.name,bytes: a.size_in_bytes,digest: a.digest},routes});
 	}
