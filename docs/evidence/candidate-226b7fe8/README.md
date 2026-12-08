@@ -2,6 +2,31 @@
 
 The [primitive and collection test map](primitive-collection-map.md) links the next 4,760 cells to their original tests and package identities. It is a worklist, not a release receipt.
 
+## What is left for #1224?
+
+6,672 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+
+| Review | Previously in inventory | Additional positions | What to replay |
+| --- | ---: | ---: | --- |
+| [#1221: identity](../host-worker-qualification-20261125.md#installed-coverage-after-the-november-26-replays) | 74 | 606 | Resource, host object and function identity; check lifetime separately against the [ownership review](../host-lifetime-acceptance-20261127.md). |
+| [#1222: effects](../effect-failure-crosswalk-20261126.md) | 0 | 102 | Immediate IO, typed failures and named errors as observed by each caller. |
+| [#1223: delivery](../async-delivery-crosswalk-20261125.md) | 0 | 136 | Tasks, cancellation and synchronous/asynchronous iteration. |
+
+The gap report pins the three reviewed documents to Git blobs and checks their family, profile, route and position definitions. An older local qualification identifies a test to run; it never grants a candidate cell. For each remaining slice:
+
+1. Build the ordinary project and the reviewed interface twice in fresh locations. Compare the two builds **within each route**.
+2. Verify the shipped package graph, archive hashes, runtime identity and generated declarations. Reject stale, corrupt and incompatible handoffs.
+3. Install in a clean consumer. Exercise the mapped public API at runtime, including rejected and boundary inputs. Downstream compilation is allowed; Lean compilation, lifecycle scripts and manual runtime wiring are not. Check the prepared and XS-only fallback cases for Perl.
+4. Preserve the original archives, host/tool versions and results. Match equivalent values, errors and identities across hosts, and join receipts to their exact cells once. A type-check alone does not qualify a runtime call.
+
+The [focused C/C++ delivery job](../../../.github/workflows/candidate-native-delivery.yml) tests Pulse tasks, cancellation and asynchronous streams on both routes. The producer and replay use the original candidate tests; the latter runs with a fresh home and only system downstream tools on its path. It retains both copies of each archive, package-set digests, source and consumer inputs, and terminal TAP. The two independently built copies must match within each host and route. This job does **not** exercise a synchronous iterator.
+
+After authenticating the Actions upload and extracting it into a fresh directory, inspect both builds without compiling anything:
+
+```sh
+node scripts/run-candidate-native-delivery.mjs inspect /path/to/checkout-at-226b7fe8 /path/to/native-delivery
+```
+
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
 **60 of 6,732 required cells have scoped evidence on this SHA:** 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React, and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each profile covers nominal primitive-base Subtypes at parameter, result, and field positions through ordinary and reviewed authoring. Full API evidence covers all three positions; result-only evidence applies to outputs. These receipts do not qualify direct primitive APIs or callbacks.

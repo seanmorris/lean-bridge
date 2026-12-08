@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
+import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -18,19 +19,23 @@ const slices = verify(ledger,lane=>readFileSync(new URL(lane+".json",dir)));
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
+const prior = key==="226b7fe8" ? priorQualifications(doc,path=>git("rev-parse",ledger.candidate+":"+path).toString().trim()) : new Map();
 assert.ok(!filter || doc.profiles.some(p=>p.id===filter),"Unknown profile: "+filter);
 const families = {};
 for(const row of candidateGapRows(doc,slices))
 {
 	if(filter && row.profile!==filter) continue;
-	const f = families[row.family] ??= {required: 0,excluded: 0,historicalInstalledPassed: 0,withCandidateSlice: 0,withoutCandidateReceipt: 0};
+	const f = families[row.family] ??= {required: 0,excluded: 0,historicalInstalledPassed: 0,additionalPreviouslyQualified: 0,withoutHistoricalWitness: 0,withCandidateSlice: 0,withoutCandidateReceipt: 0};
 	if(row.requirement==="reviewed-exclusion") f.excluded++;
 	else
 	{
 		f.required++;
 		if(row.installedState==="passed") f.historicalInstalledPassed++;
+		else if(prior.has(row.family)) f.additionalPreviouslyQualified++;
+		else f.withoutHistoricalWitness++;
+		if(prior.has(row.family)) row.priorQualification = prior.get(row.family);
 		if(row.candidateSlices.length) f.withCandidateSlice++; else f.withoutCandidateReceipt++;
 	}
 	if(mode==="--rows" || (mode==="--gaps" && !row.candidateSlices.length && row.requirement!=="reviewed-exclusion")) console.log(JSON.stringify(row));
 }
-if(mode==="--summary") console.log(JSON.stringify({candidate: ledger.candidate,inventoryBlob: ledger.inventoryBlob,families},null,2));
+if(mode==="--summary") console.log(JSON.stringify({candidate: ledger.candidate,inventoryBlob: ledger.inventoryBlob,priorQualifications: Object.fromEntries(prior),families},null,2));

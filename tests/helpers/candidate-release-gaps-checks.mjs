@@ -137,6 +137,8 @@ test("default gap report counts 12 Node, 18 browser, 6 Python, 12 native and 12 
 	assert.equal(families["checked-value"].withCandidateSlice,60);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),60);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),6672);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,0]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
 
 test("native ledger rejects single-host, incomplete, or substituted C/C++ package evidence", () => {
