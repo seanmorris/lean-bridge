@@ -1,6 +1,8 @@
 /** @file Controls for independent Ledger observations and release-local source binding. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkLedgerHosts,common,ledgerTyped,ledgerUI} from "../../scripts/lib/candidate-ledger-contract.mjs";
 import {checkLedgerCompiler,checkLedgerSchedule} from "../../scripts/lib/candidate-ledger-replay.mjs";
 import {addNpmBoundsEffects} from "../../scripts/lib/candidate-npm-bounds-effects-cells.mjs";
@@ -55,5 +57,25 @@ test("no Ledger or Fin case can be admitted from a preflight or an unpinned run"
 	{
 		const exact=new Map();assert.equal(addNpmBoundsEffects(exact,{},()=>assert.fail("read unpinned "+name),name),0);
 		assert.equal(exact.size,0);
+	}
+});
+
+test("Fin credit is atomic and requires all four positions, post-failure recovery, all engines and both routes",()=>{
+	const evidence=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url);
+	const ledger=JSON.parse(readFileSync(new URL("ledger.json",evidence))),name="npm-fin-callbacks";
+	const raw=readFileSync(new URL(name+".json",evidence)),exact=new Map();
+	assert.equal(addNpmBoundsEffects(exact,ledger,()=>raw,name),40);
+	assert.throws(()=>addNpmBoundsEffects(exact,ledger,()=>raw,name));
+	for(const alter of [
+		r=>r.rows.pop()
+		, r=>r.rows[1].positions.pop()
+		, r=>r.rows[1].node.observation.recovered.pop()
+		, r=>delete r.rows[1].browsers["browser-react"].engines.webkit
+		, r=>{r.rows[1].typed.relocated=false;}
+		, r=>{r.hosted.job++;}
+	]) {
+		const r=JSON.parse(raw);alter(r);const b=Buffer.from(canonicalJson(r)),m=new Map();
+		assert.throws(()=>addNpmBoundsEffects(m,{...ledger,npmFinCallbacks: {...ledger.npmFinCallbacks,sha256: sha256(b)}},()=>b,name));
+		assert.equal(m.size,0);
 	}
 });

@@ -4,6 +4,9 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [npm Fin receipt](npm-fin-callbacks.md) covers 40 bounded input, output
+and callback positions, independently of the earlier nested field.
+
 The [Workshop delivery receipt](workshop-task-delivery.md) adds 20 task and
 cancellation signatures across the five npm hosts. The downstream job reused
 the already verified component and runtime archives on both authoring routes.
