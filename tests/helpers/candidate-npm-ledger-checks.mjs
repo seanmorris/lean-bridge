@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {checkLedgerHosts,common,ledgerTyped,ledgerUI} from "../../scripts/lib/candidate-ledger-contract.mjs";
+import {checkLedgerCompiler,checkLedgerSchedule} from "../../scripts/lib/candidate-ledger-replay.mjs";
+import {addNpmBoundsEffects} from "../../scripts/lib/candidate-npm-bounds-effects-cells.mjs";
 
 const sample=()=>{
 	const hash="a".repeat(64),facts={core: "b".repeat(64),wasm: "c".repeat(64)},assets=[facts.core,facts.wasm];
@@ -28,5 +30,30 @@ test("a release needs the emitted typed caller, page, mounted React and a separa
 		, o=>{o.browsers.webkit.page.assets=["a".repeat(64),facts.core];}
 	]) {
 		const copy=structuredClone(report);mutate(copy);assert.throws(()=>checkLedgerHosts(copy,facts,inputs));
+	}
+});
+
+test("the producer must finish two separate builds before running the clients for each route",()=>{
+	const engines=["chromium","firefox","webkit"].map(s=>s+": verified Ledger in a page, mounted React and dedicated worker");
+	const log=["ordinary","reviewed"].flatMap(r=>[r+" first: compile Ledger",r+" second: compile Ledger",r+": source-free installed clients",...engines]);
+	const digest="a".repeat(64);log.push("verified Ledger comparison: "+digest);checkLedgerSchedule(log,digest);
+	for(const missing of [0,1,5,6,7,11,12]) assert.throws(()=>checkLedgerSchedule(log.filter((_,i)=>i!==missing),digest));
+	assert.throws(()=>checkLedgerSchedule([...log,log[0]],digest));assert.throws(()=>checkLedgerSchedule(log,"b".repeat(64)));
+});
+
+test("the compiler must identify each exact module and its reviewed author input",()=>{
+	const h="a".repeat(64),author={"Ledger.lean": "b".repeat(64),"RubyIO.lean": "c".repeat(64),"lean-bridge.exports.json": h,"ledger.binding-ir.json": "d".repeat(64)};
+	const meta={configurationSha256: h,reviewedSourceSha256: author["ledger.binding-ir.json"],metadata: {leanVersion: "4.32.2"},selection: {synchronousIO: true,exportModules: ["Ledger","RubyIO"]},interfaces: ["Ledger","RubyIO"].map(module=>({module,sourceSha256: author[module+".lean"],cSha256: h,oleanSha256: h,interfaceSha256: h}))};
+	checkLedgerCompiler(meta,author);
+	assert.throws(()=>checkLedgerCompiler({...meta,reviewedSourceSha256: null},author));
+	assert.throws(()=>checkLedgerCompiler(meta,{...author,"RubyIO.lean": h}));
+	assert.throws(()=>checkLedgerCompiler({...meta,interfaces: meta.interfaces.slice(0,1)},author));
+});
+
+test("no Ledger or Fin case can be admitted from a preflight or an unpinned run",()=>{
+	for(const name of ["npm-ledger","npm-fin-callbacks"])
+	{
+		const exact=new Map();assert.equal(addNpmBoundsEffects(exact,{},()=>assert.fail("read unpinned "+name),name),0);
+		assert.equal(exact.size,0);
 	}
 });
