@@ -1,0 +1,227 @@
+{
+  "caller": "a12c3baab79f6f58256f5e9d24d21d3acce1f5c476de7fb84ad4f1a532e3a4e3",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 6841112,
+    "conclusion": "success",
+    "digest": "sha256:cfd5ca42f35b148387addbea7fa8c4a53e93181a619f0dd62372d7ec74731f59",
+    "job": 147591452587,
+    "run": 48098609159,
+    "upload": 16187269108
+  },
+  "lean": "8e6babb2f13a48d39de6158814b75f54c59173780e1310f2fa521cdd110909b7",
+  "parent": "c91d88822bb12b77356d7d136099bf34b4b19280cb483206df3424b3893ecdd8",
+  "rows": [
+    {
+      "contract": {
+        "constructor": "CallbackCheckedRecords.mkInterval",
+        "declaration": "lean:CallbackCheckedRecords.callHost",
+        "erased": "ordered",
+        "payload": [
+          "lo",
+          "hi"
+        ],
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "record": "lean:CallbackCheckedRecords.Interval"
+      },
+      "manifest": "69e4e2c5f210347c5532a27f7723c0c29b08ef841853e7cae5272ffd4424e7de",
+      "passes": {
+        "first": {
+          "browsers": {
+            "browser-javascript": {
+              "sha256": "bfa0c542a7f8c98ba47b52f39ccbf1aaadc345c457771f7a137feeb803b88d88",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-react": {
+              "sha256": "2820cbc198ac0dc1509c583a91a4f5a1222bdf58705cd0be49d9e258dd68cd41",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-worker": {
+              "sha256": "5628ccae261a8e1203ed032c5b11edc3355460f00288ae65f00365a48406be30",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            }
+          },
+          "report": "d54f5a952214678f02d8539f1acfb6218a0991d19da19b35eb0ffd4d4c83bc09"
+        },
+        "second": {
+          "browsers": {
+            "browser-javascript": {
+              "sha256": "bfa0c542a7f8c98ba47b52f39ccbf1aaadc345c457771f7a137feeb803b88d88",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-react": {
+              "sha256": "2820cbc198ac0dc1509c583a91a4f5a1222bdf58705cd0be49d9e258dd68cd41",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-worker": {
+              "sha256": "5628ccae261a8e1203ed032c5b11edc3355460f00288ae65f00365a48406be30",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            }
+          },
+          "report": "d54f5a952214678f02d8539f1acfb6218a0991d19da19b35eb0ffd4d4c83bc09"
+        }
+      },
+      "receipt": "c1f755aaf7c0305496cc9d23a62fc1abe51e6f69fc10ed110fbc2e991bab65bd",
+      "route": "ordinary",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "7d120443ac9b4967ebfbec69ad006e12e1edb362155792faa28e2042da41afd4",
+        "declarationsSha256": "c164bcd2dcf662914007b825ac37be01f1afe2ccbb2e9d2b994504cf29f2bc4f",
+        "emittedSha256": "02901bf2faa5f844c8b595bd9a91f48fb651ea4fd97d7783c9161fef0ad59476",
+        "node": "v22.23.5",
+        "receiptSha256": "c1f755aaf7c0305496cc9d23a62fc1abe51e6f69fc10ed110fbc2e991bab65bd",
+        "result": {
+          "argument": [
+            "hi",
+            "lo"
+          ],
+          "entries": 1,
+          "recovery": "0",
+          "rejected": true,
+          "replyWidth": "7",
+          "result": [
+            "hi",
+            "lo"
+          ]
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "0a8f9721bba147904a730b00a37b7412e521e91ea6935ba2ac32bb013aeecc94",
+        "tsc": "Version 5.9.3"
+      }
+    },
+    {
+      "contract": {
+        "constructor": "CallbackCheckedRecords.mkInterval",
+        "declaration": "lean:CallbackCheckedRecords.callHost",
+        "erased": "ordered",
+        "payload": [
+          "lo",
+          "hi"
+        ],
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "record": "lean:CallbackCheckedRecords.Interval"
+      },
+      "manifest": "04da45b88ddd845bf206b207e296fdac808b03166495265690c528cc2660899e",
+      "passes": {
+        "first": {
+          "browsers": {
+            "browser-javascript": {
+              "sha256": "d0d7feaafd8a5f0ef8003aa0d7b9bdbad096458a019af9654e8478ef638e1738",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-react": {
+              "sha256": "38e044d85fed10d9b5fedd609d77884d206eb1b53d5bf4fad4142a34af312264",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-worker": {
+              "sha256": "bb61a25bbb86a11678b65b363b5cc60f38b1ab46113a13eefe888e7af9b8a94a",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            }
+          },
+          "report": "d54f5a952214678f02d8539f1acfb6218a0991d19da19b35eb0ffd4d4c83bc09"
+        },
+        "second": {
+          "browsers": {
+            "browser-javascript": {
+              "sha256": "d0d7feaafd8a5f0ef8003aa0d7b9bdbad096458a019af9654e8478ef638e1738",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-react": {
+              "sha256": "38e044d85fed10d9b5fedd609d77884d206eb1b53d5bf4fad4142a34af312264",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            },
+            "browser-worker": {
+              "sha256": "bb61a25bbb86a11678b65b363b5cc60f38b1ab46113a13eefe888e7af9b8a94a",
+              "versions": {
+                "chromium": "151.0.7922.34",
+                "firefox": "153.0",
+                "webkit": "26.5"
+              }
+            }
+          },
+          "report": "d54f5a952214678f02d8539f1acfb6218a0991d19da19b35eb0ffd4d4c83bc09"
+        }
+      },
+      "receipt": "cb0a7fb6423d2b2f011e52728e84e5551aa28edab72a1fe64aa1fda28a81191f",
+      "route": "reviewed",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "18db4db68cfa452339a1d10b6016b232bb5e35be28b3c619bad0ca585d6a454f",
+        "declarationsSha256": "5c4d1792fff82815ea2d665fa2d2a06de9c7f1ab4dfd06f90cd15efee202c360",
+        "emittedSha256": "02901bf2faa5f844c8b595bd9a91f48fb651ea4fd97d7783c9161fef0ad59476",
+        "node": "v22.23.5",
+        "receiptSha256": "cb0a7fb6423d2b2f011e52728e84e5551aa28edab72a1fe64aa1fda28a81191f",
+        "result": {
+          "argument": [
+            "hi",
+            "lo"
+          ],
+          "entries": 1,
+          "recovery": "0",
+          "rejected": true,
+          "replyWidth": "7",
+          "result": [
+            "hi",
+            "lo"
+          ]
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "0a8f9721bba147904a730b00a37b7412e521e91ea6935ba2ac32bb013aeecc94",
+        "tsc": "Version 5.9.3"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "npm-callback-proof"
+}

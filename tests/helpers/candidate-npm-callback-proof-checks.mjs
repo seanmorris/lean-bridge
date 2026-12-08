@@ -1,11 +1,12 @@
 /** @file Use historical handoffs to exercise the erasure checker without awarding release credit. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {addCallbackProofCells,callbackProofBrowsers,callbackProofContract,inspectProofHandoff} from "../../scripts/lib/candidate-npm-callback-proof.mjs";
 import {readClosedPackageTarGz} from "./closed-package-tar.mjs";
@@ -13,6 +14,22 @@ import {readClosedPackageTarGz} from "./closed-package-tar.mjs";
 const historical="docs/evidence/callback-checked-record-browser-20261023/hosted/output/callback-checked-record-browser-ci/records";
 const blob=path=>execFileSync("git",["show",corpusCandidate+":"+path],{maxBuffer: 16<<20});
 const lean=blob("tests/fixtures/onboarding/callback-checked-records/CallbackCheckedRecords.lean");
+test("the candidate proof receipt cannot substitute the runtime, parent, payload or engine evidence",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=k=>readFileSync(new URL(k+".json",dir));
+	const ledger=JSON.parse(read("ledger")),name="npm-callback-proof",original=JSON.parse(read(name)),exact=new Map();
+	assert.equal(addCallbackProofCells(exact,ledger,read),20);
+	assert.throws(()=>addCallbackProofCells(exact,ledger,read));assert.equal(exact.size,20);
+	for(const edit of [
+		r=>{r.parent=r.lean;}
+		, r=>{r.rows[0].typed.runtime=r.rows[0].typed.component;}
+		, r=>{r.rows[1].contract.payload.push("ordered");}
+		, r=>{delete r.rows[1].passes.second.browsers["browser-worker"].versions.webkit;}
+	]){
+		const bad=structuredClone(original);edit(bad);const bytes=Buffer.from(canonicalJson(bad));
+		const pin={...ledger,npmCallbackProof: {...ledger.npmCallbackProof,sha256: sha256(bytes)}},cells=new Map();
+		assert.throws(()=>addCallbackProofCells(cells,pin,k=>k===name?bytes:read(k)));assert.equal(cells.size,0);
+	}
+});
 for(const route of ["ordinary","reviewed"]) test("proof erasure in the actual "+route+" callback package; not a top-level proof result",async t=>{
 	const d=await mkdtemp(join(tmpdir(),"lb-callback-proof-control-"));t.after(()=>rm(d,{recursive: true}));
 	const path=historical+"/"+route+"/handoff";
