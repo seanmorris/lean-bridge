@@ -1,0 +1,39 @@
+/** @file Join installed callable and compound positions without counting shared witnesses twice. */
+import assert from "node:assert/strict";
+import { callablePrimitives } from "../../tests/helpers/callable-fixture.mjs";
+
+/**
+ * Only concrete host comparisons qualify. In particular, not every caller inspects Unit.
+ *
+ * @param exact - Already qualified candidate positions.
+ * @param r - Authenticated receipt.
+ * @param config - Profile, evidence prefix, Unit behavior and host-specific row validator.
+ */
+export function joinCallableCorpus(exact,r,config)
+{
+	const {profile,prefix,voComment,unitCompared,validate}=config;
+	const direct=["parameter","result"], all=[...direct,"callback-parameter","callback-result"];
+	const expected={
+		callables: callablePrimitives.map(([,s])=>[s,s==="unit" && !unitCompared ? [...direct,"callback-result"] : all])
+		, compounds: ["option","tuple","result","array"].map(s=>[s,s==="array" ? ["field"] : [...direct,"field"]])
+		, "structured-callables": ["array","list","option","result","tuple","record","variant","alias"].map(s=>[s,s==="alias" ? direct : all])
+	};
+	assert.deepEqual(Object.keys(r.results).sort(),Object.keys(expected)); assert.deepEqual(Object.keys(r.scopes).sort(),Object.keys(expected));
+	for(const [fixture,scope] of Object.entries(expected))
+	{
+		const rows=r.results[fixture]; assert.deepEqual(rows.map(x=>x.path),["ordinary-source","reviewed-ir"]);
+		assert.deepEqual(r.scopes[fixture].map(s=>[s.shape,s.positions]),scope);
+		assert.equal(r.originals[fixture].first.test,r.originals[fixture].second.test);
+		for(const row of rows)
+		{
+			validate(row,fixture);
+			for(const [shape,ps] of scope) for(const p of ps)
+			{
+				const id=[profile,shape,row.path,p].join("/");
+				if(fixture==="structured-callables" && ["option","tuple","result"].includes(shape) && direct.includes(p))
+				{ assert.equal(exact.get(id)?.evidence,prefix+"-compounds"); continue; }
+				assert.ok(!exact.has(id),id); exact.set(id,{evidence: prefix+"-"+fixture,voComment});
+			}
+		}
+	}
+}

@@ -4,7 +4,7 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
-4,254 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+4,034 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |
@@ -40,13 +40,15 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-native-delivery.mjs \
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**2,478 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
+**2,698 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
 
 The [installed npm proof-erasure receipt](direct-proof-npm.json) covers **20 proof positions**. The two erased Lean binders are absent from both the public parameter list and the signature on each authoring route. Node JavaScript, emitted strict TypeScript, browser JavaScript, React and workers called the installed unary function. This does not qualify proof-valued results, fields or callbacks.
 
 The [C/C++ proof-erasure receipt](direct-proof-native.json) adds eight: both hosts, both authoring routes, parameter and signature. Each installed caller passed 1,005 checks before and after relocation. Both compilers rejected an extra proof argument using the installed headers.
 
 The [C# NuGet receipt](nuget-corpus.json) adds **218** positions, 150 primitive and 68 collection. The [installed tests](https://github.com/seanmorris/lean-bridge/actions/runs/48009053988) compiled the original C# callers with SDK 8.0.424 and ran them with runtime 8.0.30. Two clean builds agreed on every route. The receipt distinguishes exported arguments and results, callback arguments and results, and fields. It does not count the ignored Unit callback input, transparent alias callback positions or repeated direct option, tuple and result witnesses twice.
+
+The [Rust Cargo receipt](cargo-corpus.json) adds **220** positions: 152 primitive and 68 collection. Each installed Rust 1.90 caller ran without the producer sources. The independent replay authenticated both builds on both authoring routes, including the crate, binding model, lockfile and vendored dependencies. Unlike the C# caller, the Rust caller compares its Unit callback input.
 
 The [C, C++, Python and Ruby corpus](native-oracle-corpus.json) adds **328** positions: 288 primitive and 40 collection. For each of two libraries, the four installed hosts agreed with the same Lean oracle across both routes. Python 3.11.18 and 3.12.16 agreed; that counts as one Python profile. The receipt records the exact cases and archives. Only direct arguments, results and five explicitly exercised record member types count. See [replay instructions](primitive-collection-map.md#native-oracle).
 

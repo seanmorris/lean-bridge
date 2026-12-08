@@ -19,7 +19,7 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
 
 The [Cargo producer](https://github.com/seanmorris/lean-bridge/actions/runs/48013241283) runs the original Rust primitive callback, structured callback and compound consumers. Each fixture builds twice on each authoring route. It retains the delivered crates, models, package receipts, caller reports and exact vendored dependencies. The strict replay checks every registry package against the embedded `Cargo.lock`, then checks the public caller and its source-free execution. Compiler diagnostics do not count as runtime positions. A Unit callback input counts only if the caller actually inspects it; a callback receiving the underlying record does not also establish a named alias callback.
 
-After a successful run, replay the original upload into a new directory:
+The [accepted Cargo receipt](cargo-corpus.json) accounts for 152 primitive and 68 collection positions. On each route the installed callers ran 35,890 primitive checks, 1,970 structured checks and 5,311 compound checks. Six direct positions appear in two suites and count once per route. Replay the original upload into a new directory:
 
 ```sh
 TMPDIR="$PWD/build" node scripts/replay-candidate-rust-corpus.mjs \

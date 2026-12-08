@@ -12,7 +12,7 @@ import { addNugetCells } from "../../scripts/lib/candidate-nuget-positions.mjs";
 import { candidateProofJob,checkProofRouteTap,proofControlTap } from "../../scripts/lib/candidate-proof-jobs.mjs";
 import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-archive.mjs";
 import { checkRustVendor } from "../../scripts/lib/candidate-rust-corpus.mjs";
-import { rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
+import { addRustCells,rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
 import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
@@ -92,7 +92,7 @@ test("Rust vendor manifests must match every registry checksum inside the delive
 	assert.throws(()=>checkRustVendor(lock,{packages: [pkg]},()=>Buffer.from("{}")));
 });
 
-test("native oracle and NuGet joins reject unobserved claims, even if a changed receipt is repinned",()=>{
+test("native oracle, Cargo and NuGet joins reject unobserved claims, even if a changed receipt is repinned",()=>{
 	const config=JSON.parse(receiptBytes("ledger"));
 	for(const [file,key,join,total,mutations] of [
 		["native-oracle-corpus","nativeOracle",addOracleCells,328,[
@@ -100,6 +100,13 @@ test("native oracle and NuGet joins reject unobserved claims, even if a changed 
 			, r=>{r.observations[0][1].pop();}
 			, r=>{r.observations.push(["c/unit/ordinary-source/callback-result",["shop/unit","telemetry/unit"]]);}
 			, r=>{r.observations.find(([id])=>id==="cpp/bool/ordinary-source/parameter")[1].push("shop/uint16-below");}
+		]]
+		, ["cargo-corpus","cargoCorpus",addRustCells,220,[
+			r=>{r.scopes.callables[0].positions.pop();}
+			, r=>{r.scopes["structured-callables"].find(x=>x.shape==="alias").positions.push("callback-parameter");}
+			, r=>{r.results.compounds[0].facts.sourceFreeChecks=0;}
+			, r=>{r.compiler.rustcSha256=r.compiler.cargoSha256;}
+			, r=>{r.results.callables[1].lock="";}
 		]]
 		, ["nuget-corpus","nugetCorpus",addNugetCells,218,[
 			r=>{r.scopes.callables[0].positions.push("callback-parameter");}
@@ -277,11 +284,11 @@ test("the release gap report counts individual required positions, not browser e
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,60);
-	assert.equal(families.primitive.withCandidateSlice,1688);
-	assert.equal(families.collection.withCandidateSlice,690);
+	assert.equal(families.primitive.withCandidateSlice,1840);
+	assert.equal(families.collection.withCandidateSlice,758);
 	assert.equal(families.proof.withCandidateSlice,28);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2478);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4254);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2698);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4034);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

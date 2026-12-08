@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { callablePrimitives } from "../../tests/helpers/callable-fixture.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { joinCallableCorpus } from "./candidate-callable-join.mjs";
 
 const only=xs=>{assert.equal(xs.length,1); return xs[0];};
 
@@ -16,32 +17,14 @@ export function addNugetCells(exact,ledger,read)
 {
 	const bytes=read("nuget-corpus"), {voComment,sha256: digest}=ledger.nugetCorpus;
 	assert.equal(sha256(bytes),digest);
-	const r=JSON.parse(bytes), direct=["parameter","result"], all=[...direct,"callback-parameter","callback-result"];
+	const r=JSON.parse(bytes);
 	assert.equal(r.candidate,ledger.candidate); assert.equal(r.scope,"direct-nuget-corpus"); assert.deepEqual(r.failures,[]);
 	assert.equal(r.hosted.runId,48009053988); assert.equal(r.hosted.artifact.sha256,"bbfa5f38dcc83afd59b981c1aa5f6183a3fe486717277c0d6c0684786a6db271");
-	const expected={
-		callables: callablePrimitives.map(([,s])=>[s,s==="unit" ? [...direct,"callback-result"] : all])
-		, compounds: ["option","tuple","result","array"].map(s=>[s,s==="array" ? ["field"] : [...direct,"field"]])
-		, "structured-callables": ["array","list","option","result","tuple","record","variant","alias"].map(s=>[s,s==="alias" ? direct : all])
-	};
-	assert.deepEqual(Object.keys(r.results).sort(),Object.keys(expected)); assert.deepEqual(Object.keys(r.scopes).sort(),Object.keys(expected));
-	for(const [fixture,scope] of Object.entries(expected))
-	{
-		const rows=r.results[fixture]; assert.deepEqual(rows.map(x=>x.path),["ordinary-source","reviewed-ir"]);
-		assert.deepEqual(r.scopes[fixture].map(s=>[s.shape,s.positions]),scope);
-		assert.equal(r.originals[fixture].first.test,r.originals[fixture].second.test);
-		for(const {facts,path} of rows)
-		{
-			assert.deepEqual([facts.sdk,facts.runtime,facts.fxr],["8.0.424","8.0.30","8.0.30"]); assert.ok(facts.checks>0);
-			for(const [shape,ps] of scope) for(const p of ps)
-			{
-				const id=["dotnet",shape,path,p].join("/");
-				if(fixture==="structured-callables" && ["option","tuple","result"].includes(shape) && direct.includes(p))
-				{ assert.equal(exact.get(id)?.evidence,"nuget-compounds"); continue; }
-				assert.ok(!exact.has(id),id); exact.set(id,{evidence: "nuget-"+fixture,voComment});
-			}
-		}
-	}
+	joinCallableCorpus(exact,r,{
+		profile: "dotnet",prefix: "nuget",voComment,unitCompared: false
+		, validate: ({facts})=>{
+			assert.deepEqual([facts.sdk,facts.runtime,facts.fxr],["8.0.424","8.0.30","8.0.30"]); assert.ok(facts.checks>0);}
+	});
 }
 /**
  * A nested field, callback result and exported return are different observations.

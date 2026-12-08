@@ -10,6 +10,7 @@ import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
+import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
 const dir = new URL("../docs/evidence/candidate-226b7fe8/",import.meta.url);
@@ -22,6 +23,7 @@ addPartialJvmCells(exact,ledger,read);
 addStructuredJvmCells(exact,ledger,read);
 addOracleCells(exact,ledger,read);
 addNugetCells(exact,ledger,read);
+addRustCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
@@ -53,6 +55,7 @@ const directFields = {primitive: 0,collection: 0};
 const jvmAccepted = {primitive: 0,collection: 0};
 const oracleAccepted = {primitive: 0,collection: 0};
 const nugetAccepted = {primitive: 0,collection: 0};
+const cargoAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
 for(const row of candidateGapRows(doc,slices,exact))
@@ -77,7 +80,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 		const evidence=exact.get(row.id).evidence;
 		const group=npm ? row.position==="field" ? directFields : directExports
 			: evidence==="native-oracle-corpus" ? oracleAccepted : row.profile==="dotnet" ? nugetAccepted
-				: ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
+				: row.profile==="rust" ? cargoAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
 	}
 	family[row.family] = (family[row.family]??0)+1;
@@ -120,4 +123,5 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, completedJvmSuites: jvmAccepted
 	, nativeOracle: oracleAccepted
 	, nugetCorpus: nugetAccepted
+	, cargoCorpus: cargoAccepted
 },null,2));

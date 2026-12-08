@@ -13,6 +13,7 @@ import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-po
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
+import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -33,6 +34,7 @@ if(key==="226b7fe8")
 	addStructuredJvmCells(exact,ledger,read);
 	addOracleCells(exact,ledger,read);
 	addNugetCells(exact,ledger,read);
+	addRustCells(exact,ledger,read);
 	addDirectProofCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
