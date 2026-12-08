@@ -37,6 +37,7 @@ jobs:
             scripts
             src
             tests/helpers
+            tests/fixtures
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:

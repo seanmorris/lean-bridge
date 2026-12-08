@@ -10,6 +10,24 @@ import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-ob
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 
 const original=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
+test("the hosted sparse verifier contains every tracked static import of the installed-field producer",async()=>{
+	const workflow=await readFile(".github/workflows/candidate-installed-fields.yml","utf8");
+	const roots=workflow.match(/path: verifier[\s\S]*?sparse-checkout: \|\n((?: {12}[^\n]+\n)+)/u)[1].trim().split(/\s+/u);
+	const {relative,dirname}=await import("node:path"),seen=new Set();
+	/**
+	 * Follow repo-relative modules from the producer into its fixture helpers.
+	 *
+	 * @param file - Repository-relative module name.
+	 */
+	async function walk(file)
+	{
+		if(seen.has(file)) return;seen.add(file);assert.ok(roots.some(p=>file.startsWith(p+"/")),file);
+		const code=await readFile(file,"utf8");
+		for(const m of code.matchAll(/(?:^import[^;\n]*?from |^export[^;\n]*?from |import\()["'](\.[^"']+\.mjs)["']/gmu))
+			await walk(relative(".",resolve(dirname(file),m[1])));
+	}
+	await walk("scripts/run-candidate-c-family-corpus.mjs");assert.ok(seen.has("tests/fixtures/type-corpus/cases.mjs"));
+});
 for(const host of Object.keys(collectionHosts)) test(host+" requires the original public record caller and the relocated release",()=>{
 	const {executions}=JSON.parse(original("docs/evidence/"+host+"-collections-20260922.json"));assert.equal(executions.length,2);
 	for(const row of executions)
