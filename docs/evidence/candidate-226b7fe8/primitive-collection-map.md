@@ -15,6 +15,10 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
   9fd25c0e177a9419f8e14055729727ae9b9caf72 48007325332 build/native-oracle-replay
 ```
 
+### Ruby batch
+
+The Ruby batch runs the candidate’s primitive callback, structured callback and compound suites with MRI 3.3.12. It retains the original gems, installed caller reports and both independent builds on each authoring route. For primitive callbacks it also installs the same gem in a clean RubyGems environment, moves that installation and repeats the public caller. Historical reports can test the checker; only candidate uploads qualify release positions.
+
 ### Cargo batch
 
 The [Cargo producer](https://github.com/seanmorris/lean-bridge/actions/runs/48013241283) runs the original Rust primitive callback, structured callback and compound consumers. Each fixture builds twice on each authoring route. It retains the delivered crates, models, package receipts, caller reports and exact vendored dependencies. The strict replay checks every registry package against the embedded `Cargo.lock`, then checks the public caller and its source-free execution. Compiler diagnostics do not count as runtime positions. A Unit callback input counts only if the caller actually inspects it; a callback receiving the underlying record does not also establish a named alias callback.

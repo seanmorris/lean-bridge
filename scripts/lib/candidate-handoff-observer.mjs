@@ -42,7 +42,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
  */
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false)
 {
-	assert.match(relative,/^(?:jvm-[a-z-]+|(?:dotnet|rust)-(?:callables|structured-callables|compounds))\.test\.mjs$/u);
+	assert.match(relative,/^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby)-(?:callables|structured-callables|compounds))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");

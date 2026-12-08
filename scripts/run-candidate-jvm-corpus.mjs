@@ -1,4 +1,4 @@
-/** @file Run the candidate's named JVM, NuGet or Cargo package tests twice and retain the handoffs. */
+/** @file Run the candidate's named package tests twice and retain their installed handoffs. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,unlink,writeFile } from "node:fs/promises";
@@ -10,6 +10,8 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs";
 import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
+import { checkRubyBuild,rubyFixtures } from "./lib/candidate-ruby-corpus.mjs";
+import { runRubyCallableRelocation } from "./lib/candidate-ruby-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
 const suites={
@@ -17,6 +19,7 @@ const suites={
 	, "jvm-structured": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
 	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
+	, "ruby-corpus": ["ruby",rubyFixtures,checkRubyBuild]
 };
 assert.ok(candidateDir && dest && !extra.length && Object.hasOwn(suites,lane));
 const [target,fixtures,checkBuild]=suites[lane];
@@ -56,13 +59,14 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 				await fd.close();
 			}
 			await rename(originalReport,join(folder,"report.json"));
+			if(target==="ruby" && fixture==="callables") await runRubyCallableRelocation(cwd,folder);
 			const rows = await checkBuild(folder,fixture);
 			if(pass==="first") results[fixture] = rows;
 			else
 			{
 				assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
 				// Keep both receipts and reports. Only collapse already verified, identical
-				// NuGet and Cargo archives in this job's own second evidence directory.
+				// archives in this job's own second evidence directory.
 				if(target!=="jvm") for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
 			}
 		}

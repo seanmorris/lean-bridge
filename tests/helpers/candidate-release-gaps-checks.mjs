@@ -18,6 +18,7 @@ import { requireProofPerlVariants } from "../../scripts/lib/candidate-perl-proof
 import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.mjs";
 import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python.mjs";
 import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
+import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -86,6 +87,17 @@ test("C# proof positions require the installed NuGet package, unary signature an
 	]){
 		const r=JSON.parse(receiptBytes(name)); change(r.routes[1].dotnet); assert.throws(()=>check(r,new Map()));
 	}
+});
+
+test("Ruby primitive callback coverage requires an after-move public caller tied to the gem receipt",()=>{
+	const hash="a".repeat(64),row={profile: "ruby",sourceRemovedBeforeInstallation: true,offlineInstall: true,compilerFreePath: true,consumerSha256: hash,checks: 50912};
+	const extra={receiptSha256: hash,caller: hash,interpreterSha256: hash,environmentSha256: hash,gemspecSha256: hash,packageFileSetSha256: hash,runs: [false,true].map(relocated=>({relocated,stdout: "callable-ruby-ok:50912\n"}))};
+	const validate=(r,e)=>rubyCallerFacts("callables",r,e,hash);
+	assert.equal(validate(row,extra).checks,50912);
+	assert.throws(()=>validate(row,{...extra,runs: extra.runs.slice(0,1)}));
+	assert.throws(()=>validate(row,{...extra,receiptSha256: "b".repeat(64)}));
+	assert.throws(()=>validate({...row,checks: 50911},extra));
+	assert.throws(()=>validate({...row,sourceRemovedBeforeInstallation: false},extra));
 });
 
 test("only captured logs and ZIPs opt in to raw output on a CLI which supports it",()=>{
