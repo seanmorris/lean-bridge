@@ -25,6 +25,22 @@ const ledger = JSON.parse(read("ledger"));
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
 
+test("candidate integrity controls are bound to both original uploads, not to type positions",()=>{
+	const l=JSON.parse(receiptBytes("ledger")), bytes=receiptBytes("handoff-integrity"), r=JSON.parse(bytes);
+	assert.equal(sha256(bytes),l.handoffIntegrity.sha256);
+	assert.equal(r.candidate,l.candidate); assert.equal(r.scope,"candidate-handoff-integrity-controls-no-type-positions");
+	for(const [name,key,ids] of [
+		["npm","npm-direct-corpus",["other-authoring-route","one-byte-archive-corruption","unsupported-receipt-schema"]]
+		, ["nuget","nuget-corpus",["other-authoring-route","one-byte-archive-corruption","package-profile-runtime-disagreement","stale-detached-checksum"]]
+	]){
+		const raw=receiptBytes(key), source=JSON.parse(raw), checks=r.results[name];
+		assert.equal(checks.base,sha256(raw)); assert.equal(checks.zip,source.hosted.artifact.sha256);
+		assert.deepEqual(checks.positive,Object.fromEntries(source.results.callables.map(row=>[row.path,row.receipt])));
+		assert.deepEqual(checks.mutations.map(i=>i.id),ids);
+		assert.ok(checks.mutations.every(i=>i.rejected.length>0));
+	}
+});
+
 test("Rust position review distinguishes actual Unit and alias callback inputs and copied fields",()=>{
 	const fixtures=new URL("../fixtures/",import.meta.url);
 	const load=f=>readFileSync(new URL(f+"-consumers/rust.rs",fixtures),"utf8");

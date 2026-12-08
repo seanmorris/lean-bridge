@@ -19,6 +19,15 @@ The gap report pins the three reviewed documents to Git blobs and checks their f
 3. Install in a clean consumer. Exercise the mapped public API at runtime, including rejected and boundary inputs. Downstream compilation is allowed; Lean compilation, lifecycle scripts and manual runtime wiring are not. Check the prepared and XS-only fallback cases for Perl.
 4. Preserve the original archives, host/tool versions and results. Match equivalent values, errors and identities across hosts, and join receipts to their exact cells once. A type-check alone does not qualify a runtime call.
 
+The [handoff integrity controls](handoff-integrity.json) check step 2 on the exact npm and NuGet Callables packages. Both authoring routes passed. Both verifiers rejected an archive from the other route and a copy with a single changed byte. The npm verifier rejected an unsupported schema. The package-set verifier rejected mismatched package and profile runtime identities and a stale receipt checksum. These are release integrity checks, not seven additional type positions. To repeat them without any build or network access:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-handoff-integrity.mjs \
+  "$CANDIDATE_CHECKOUT" "$NPM_CORPUS_ZIP" "$NUGET_CORPUS_ZIP" build/handoff-integrity-replay.json
+```
+
+Use the original uploads from [the npm corpus run](https://github.com/seanmorris/lean-bridge/actions/runs/47994394749) and [the NuGet corpus run](https://github.com/seanmorris/lean-bridge/actions/runs/48009053988). The checker verifies both ZIP digests, changes only temporary copies, and rechecks the originals before writing a result.
+
 The [focused C/C++ delivery job](../../../.github/workflows/candidate-native-delivery.yml) tests Pulse tasks, cancellation and asynchronous streams on both routes. The producer and replay use the original candidate tests; the latter runs with a fresh home and only system downstream tools on its path. It retains both copies of each archive, package-set digests, source and consumer inputs, and terminal TAP. The two independently built copies must match within each host and route. This job does **not** exercise a synchronous iterator.
 
 Authenticate the [original Actions upload](https://github.com/seanmorris/lean-bridge/actions/runs/47997759917) and compare all eight archives with their caller and producer records. Use a filesystem with room for the download and extraction; replay requires neither a compiler nor a new package build:
