@@ -160,6 +160,12 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
 
 The replay links the original blobs under their package filenames and runs the public receipt verifier. It checks caller observations, oracle source, compiled declarations, both Python versions and repeated C/C++ executions. Its output names the cases observed at each position. The release ledger counts distinct positions only after review.
 
+### Python wheels on two interpreters
+
+The `python-corpus` job builds the ordinary and reviewed versions of each of three wheels twice. It installs each wheel offline on CPython 3.11.18 and 3.12.16. For primitive callbacks and compound values, it runs the candidate’s caller before and after moving the installation. The structured callback suite already moves both installations, runs the guide example, checks 13 invalid calls with mypy, and injects failures. The type checker is separate from the installed package.
+
+The verifier checks the wheel’s complete file list against both its embedded receipt and its standard `RECORD`. The two Python versions are compatibility evidence for one target, not two sets of release positions. A successful build alone does not add any positions to the ledger.
+
 ### NuGet batch
 
 The `dotnet-corpus` lane runs the candidate’s three installed C# suites: primitive callbacks, structured callbacks, and compound values. Each builds the ordinary and reviewed packages, installs from a local NuGet feed, checks rejected calls, and runs the consumer twice without the SDK. The structured suite also compiles and runs the example from the candidate’s C# guide.

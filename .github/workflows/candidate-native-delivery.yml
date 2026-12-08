@@ -9,8 +9,8 @@ permissions:
 
 jobs:
   native-delivery:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) || github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'Installed CPAN proof erasure across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'Installed NuGet primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'Installed Ruby primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'Installed Cargo primitive callbacks, structured callbacks and compounds' || 'Installed C and C++ tasks, cancellation and streams' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) || github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'Installed CPAN proof erasure across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'Installed NuGet primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'Installed Python primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'Installed Ruby primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'Installed Cargo primitive callbacks, structured callbacks and compounds' || 'Installed C and C++ tasks, cancellation and streams' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -19,7 +19,7 @@ jobs:
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       MAKEFLAGS: -j1
-      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'perl-proof' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'dotnet-corpus' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'ruby-corpus' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'rust-corpus' || 'native-delivery' }}
+      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'perl-proof' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'dotnet-corpus' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'python-corpus' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'ruby-corpus' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'rust-corpus' || 'native-delivery' }}
     defaults:
       run:
         working-directory: candidate
@@ -33,7 +33,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
-            ${{ env.NATIVE_LANE == 'ruby-corpus' && 'tests/helpers' || '' }}
+            ${{ (env.NATIVE_LANE == 'ruby-corpus' || env.NATIVE_LANE == 'python-corpus') && 'tests/helpers' || '' }}
       - name: Check out the immutable PR candidate separately
         uses: actions/checkout@v6
         with:
@@ -58,17 +58,25 @@ jobs:
         with:
           dotnet-version: '8.0.424'
       - name: Select CPython 3.11
-        if: env.NATIVE_LANE == 'oracle-native'
+        if: env.NATIVE_LANE == 'oracle-native' || env.NATIVE_LANE == 'python-corpus'
         id: py311
         uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: ${{ env.NATIVE_LANE == 'python-corpus' && '3.11.18' || '3.11' }}
       - name: Select CPython 3.12
-        if: env.NATIVE_LANE == 'oracle-native'
+        if: env.NATIVE_LANE == 'oracle-native' || env.NATIVE_LANE == 'python-corpus'
         id: py312
         uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: ${{ env.NATIVE_LANE == 'python-corpus' && '3.12.16' || '3.12' }}
+      - name: Prepare the isolated Python type checker
+        if: env.NATIVE_LANE == 'python-corpus'
+        env:
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          "$PY312" -m venv build/python-collection-typecheck
+          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir --only-binary=:all: mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2
       - name: Select MRI Ruby 3.3
         if: env.NATIVE_LANE == 'oracle-native' || env.NATIVE_LANE == 'ruby-corpus'
         uses: ruby/setup-ruby@v1
@@ -123,6 +131,15 @@ jobs:
             "$LEAN_BRIDGE_PYTHON" --version
             "$LEAN_BRIDGE_CORPUS_SECOND_PYTHON" --version
             node ../verifier/scripts/run-candidate-oracle-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery"
+          elif [[ "$NATIVE_LANE" == python-corpus ]]; then
+            export LEAN_BRIDGE_PYTHON="$ORACLE_PY311"
+            export LEAN_BRIDGE_COLLECTION_PYTHONS
+            LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$ORACLE_PY311" "$ORACLE_PY312")
+            sha256sum "$ORACLE_PY311" "$ORACLE_PY312"
+            "$ORACLE_PY311" --version
+            "$ORACLE_PY312" --version
+            build/python-collection-typecheck/bin/python -I -m mypy --version
+            node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" python-corpus
           elif [[ "$NATIVE_LANE" == ruby-corpus ]]; then
             export LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
             LEAN_BRIDGE_RUBY=$(command -v ruby)

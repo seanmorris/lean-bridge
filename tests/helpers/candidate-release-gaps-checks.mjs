@@ -19,6 +19,7 @@ import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.
 import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python.mjs";
 import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
+import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
@@ -29,6 +30,24 @@ import { compoundReviewedIr } from "./compound-source-fixture.mjs";
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
 const read = name=>readFileSync(new URL(name+".json",dir));
 const ledger = JSON.parse(read("ledger"));
+
+test("Python corpus requires independent relocated callers on both floors, including the 3.12 fork diagnostic",()=>{
+	const hash=c=>c.repeat(64), inner=hash("a");
+	const row={profile: "python",sourceRemovedBeforeInstallation: true,offlineInstall: true,compilerFreePath: true,checks: 210,consumerSha256: hash("b")};
+	const floor=(version,i)=>{
+		const runs=[false,true].map(relocated=>({relocated,stdout: "callable-python-ok:"+(row.checks+i*2)+"\n"}));
+		return {version,baseline: hash("c"),environment: hash("d"),interpreter: hash(String(i)),inner,runs};
+	};
+	const extra={caller: row.consumerSha256,floors: [floor("3.11.18",0),floor("3.12.16",1)]};
+	assert.equal(pythonCallerFacts("callables",row,extra,inner).floors.length,2);
+	for(const alter of [
+		e=>e.floors.pop(),e=>{ e.floors[1].interpreter=e.floors[0].interpreter; }
+		, e=>{ e.floors[0].runs.pop(); },e=>{ e.floors[1].runs=e.floors[0].runs; }
+		, e=>{ e.floors[1].inner=hash("e"); },e=>{ e.caller=hash("f"); }
+	]){
+		const copy=structuredClone(extra); alter(copy); assert.throws(()=>pythonCallerFacts("callables",row,copy,inner));
+	}
+});
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));

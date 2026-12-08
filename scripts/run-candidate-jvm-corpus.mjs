@@ -12,6 +12,8 @@ import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs"
 import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
 import { checkRubyBuild,rubyFixtures } from "./lib/candidate-ruby-corpus.mjs";
 import { runRubyCallableRelocation } from "./lib/candidate-ruby-relocation.mjs";
+import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.mjs";
+import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
 const suites={
@@ -20,6 +22,7 @@ const suites={
 	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
 	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
 	, "ruby-corpus": ["ruby",rubyFixtures,checkRubyBuild]
+	, "python-corpus": ["python",pythonFixtures,checkPythonBuild]
 };
 assert.ok(candidateDir && dest && !extra.length && Object.hasOwn(suites,lane));
 const [target,fixtures,checkBuild]=suites[lane];
@@ -60,6 +63,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			}
 			await rename(originalReport,join(folder,"report.json"));
 			if(target==="ruby" && fixture==="callables") await runRubyCallableRelocation(cwd,folder);
+			if(target==="python" && fixture!=="structured-callables") await runPythonCorpusRelocation(cwd,folder,fixture);
 			const rows = await checkBuild(folder,fixture);
 			if(pass==="first") results[fixture] = rows;
 			else
