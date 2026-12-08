@@ -35,3 +35,13 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-npm-corpus.mjs \
 ```
 
 Replay verifies the GitHub run and original ZIP digest, both builds' tarballs and receipts, the exact candidate sources and callers, and all three browser reports. A successful replay writes `acceptance.json`; it does not itself change the release ledger.
+
+The original strict TypeScript records example passes an empty record array. Its type annotations alone are not a runtime witness for all 19 fields. The [supplemental typed caller](../../../tests/fixtures/candidate-npm-consumers/records.ts) installs the original handoffs offline and exercises every field: it sends populated records, compares returned values, rejects malformed fields, and checks nested arrays and independent copies. To replay both routes without another download, provide the original ZIP from the preceding command:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-ts-records.mjs \
+  46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39 47994394749 \
+  build/npm-corpus-47994394749/artifact.zip build/ts-records-47994394749
+```
+
+The checker authenticates the ZIP against GitHub again, compares both clean builds, and records the source, declarations, emitted JavaScript and TypeScript compiler digests. It verifies `records` only, not the other npm packages or other languages.

@@ -28,8 +28,9 @@ export const corpusApi = path=>execFileSync("gh",["api","--hostname","github.com
  * @param verifier - Exact verifier commit which created the tag.
  * @param id - Original hosted run ID.
  * @param output - Fresh retention directory.
+ * @param retainedZip - Optional previously downloaded ZIP. Recheck it against fresh GitHub metadata.
  */
-export async function openCorpusUpload(lane,verifier,id,output)
+export async function openCorpusUpload(lane,verifier,id,output,retainedZip = null)
 {
 	assert.match(verifier,/^[a-f0-9]{40}$/u); assert.match(id,/^[1-9]\d*$/u);
 	assert.ok(Object.hasOwn(lanes,lane));
@@ -52,13 +53,16 @@ export async function openCorpusUpload(lane,verifier,id,output)
 	assert.ok(artifact.size_in_bytes>0 && artifact.size_in_bytes<=zipMiB*1024**2);
 	assert.ok(Date.parse(job.started_at)<=Date.parse(artifact.created_at) && Date.parse(artifact.created_at)<=Date.parse(job.completed_at));
 	await mkdir(output);
-	const root = await realpath(output), zip = join(root,"artifact.zip"), selected = {"artifact-zip": zip};
+	const root = await realpath(output), zip = retainedZip ? await realpath(retainedZip) : join(root,"artifact.zip"), selected = {"artifact-zip": zip};
 	for(const [key,raw] of [["run",runRaw],["job",jobRaw],["artifact",artifactRaw]])
 	{
 		selected[key+"-json"] = join(root,key+".json"); await writeFile(selected[key+"-json"],raw,{flag: "wx"});
 	}
-	const space = await statfs(root); assert.ok(space.bavail*space.bsize>artifact.size_in_bytes+128*1024**2);
-	await downloadOwnedCandidateZip(artifact,zip);
+	if(!retainedZip)
+	{
+		const space = await statfs(root); assert.ok(space.bavail*space.bsize>artifact.size_in_bytes+128*1024**2);
+		await downloadOwnedCandidateZip(artifact,zip);
+	}
 	const {hostedRun} = await inspectCallbackSubtypeHostedArtifact(selected,{workflow,jobName,artifactPrefix,createTagPrefix: tag});
 	const listing = execFileSync("/usr/bin/unzip",["-Z","-t",zip],{encoding: "utf8",env: {...process.env,LC_ALL: "C"}});
 	const bytes = Number(listing.match(/(\d+) bytes uncompressed/u)?.[1]), spaceTmp = await statfs(tmpdir());
