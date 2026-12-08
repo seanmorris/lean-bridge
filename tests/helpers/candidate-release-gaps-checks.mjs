@@ -11,6 +11,12 @@ import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
 import { addNugetCells } from "../../scripts/lib/candidate-nuget-positions.mjs";
 import { candidateProofJob,checkProofRouteTap,proofControlTap } from "../../scripts/lib/candidate-proof-jobs.mjs";
 import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-archive.mjs";
+import { checkRustVendor } from "../../scripts/lib/candidate-rust-corpus.mjs";
+import { rustPositionFacts } from "../../scripts/lib/candidate-rust-positions.mjs";
+import { callableReviewedIr } from "./callable-fixture.mjs";
+import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
+import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
+import { compoundReviewedIr } from "./compound-source-fixture.mjs";
 
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
 const read = name=>readFileSync(new URL(name+".json",dir));
@@ -18,6 +24,30 @@ const ledger = JSON.parse(read("ledger"));
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("Rust position review distinguishes actual Unit and alias callback inputs and copied fields",()=>{
+	const fixtures=new URL("../fixtures/",import.meta.url);
+	const load=f=>readFileSync(new URL(f+"-consumers/rust.rs",fixtures),"utf8");
+	const positions=(f,ir,caller,key)=>rustPositionFacts(f,ir,caller).find(s=>s.shape===key).positions;
+	const call=load("callable"), ir=callableReviewedIr(rustCallableSignatures);
+	assert.deepEqual(positions("callables",ir,call,"unit"),["parameter","result","callback-parameter","callback-result"]);
+	assert.throws(()=>rustPositionFacts("callables",ir,call.replace("same(&item, &value);","")));
+	const structured=structuredCallableReviewedIr(), text=load("structured-callable");
+	assert.deepEqual(positions("structured-callables",structured,text,"alias"),["parameter","result"]);
+	const compound=compoundReviewedIr(), packet=load("compound");
+	assert.deepEqual(positions("compounds",compound,packet,"array"),["field"]);
+	assert.throws(()=>rustPositionFacts("compounds",compound,packet.replace("same(&copied.rows,","")));
+});
+
+test("Rust vendor manifests must match every registry checksum inside the delivered crate lock",()=>{
+	const hash="a".repeat(64), lock='[[package]]\nname = "lib"\nversion = "1.0.0"\nsource = "registry+https://github.com/rust-lang/crates.io-index"\nchecksum = "'+hash+'"\n';
+	const bytes=Buffer.from(JSON.stringify({package: hash,files: {"src/lib.rs": "b".repeat(64)}}));
+	const pkg={directory: "lib-1.0.0",files: 1,checksum: hash,manifestSha256: sha256(bytes)};
+	checkRustVendor(lock,{packages: [pkg]},()=>bytes);
+	for(const packages of [[],[pkg,pkg],[{...pkg,checksum: "c".repeat(64)}],[{...pkg,files: 2}]])
+		assert.throws(()=>checkRustVendor(lock,{packages},()=>bytes));
+	assert.throws(()=>checkRustVendor(lock,{packages: [pkg]},()=>Buffer.from("{}")));
+});
 
 test("native oracle and NuGet joins reject unobserved claims, even if a changed receipt is repinned",()=>{
 	const config=JSON.parse(receiptBytes("ledger"));

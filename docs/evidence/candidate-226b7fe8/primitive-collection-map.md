@@ -15,6 +15,17 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
   9fd25c0e177a9419f8e14055729727ae9b9caf72 48007325332 build/native-oracle-replay
 ```
 
+### Cargo batch
+
+The [Cargo producer](https://github.com/seanmorris/lean-bridge/actions/runs/48013241283) runs the original Rust primitive callback, structured callback and compound consumers. Each fixture builds twice on each authoring route. It retains the delivered crates, models, package receipts, caller reports and exact vendored dependencies. The strict replay checks every registry package against the embedded `Cargo.lock`, then checks the public caller and its source-free execution. Compiler diagnostics do not count as runtime positions. A Unit callback input counts only if the caller actually inspects it; a callback receiving the underlying record does not also establish a named alias callback.
+
+After a successful run, replay the original upload into a new directory:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-rust-corpus.mjs \
+  719b66ec5d140869452753868b9b2bc91b72e774 48013241283 build/cargo-corpus-replay
+```
+
 ```sh
 node scripts/candidate-corpus-map.mjs --summary
 node scripts/candidate-corpus-map.mjs --rows node-typescript

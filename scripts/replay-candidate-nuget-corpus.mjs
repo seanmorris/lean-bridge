@@ -1,7 +1,7 @@
 /** @file Authenticate NuGet uploads and bind each package to its compiler, original C# source and observed positions. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { access,readFile,realpath,rm,writeFile } from "node:fs/promises";
+import { readFile,realpath,rm,writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { sha256,canonicalJson } from "../src/capsule/node.mjs";
@@ -9,6 +9,7 @@ import { corpusApi,openCorpusUpload } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { nugetFixtures,checkNugetBuild } from "./lib/candidate-nuget-corpus.mjs";
 import { dotnetPositionFacts } from "./lib/candidate-nuget-positions.mjs";
+import { replayPackageSuites } from "./lib/candidate-package-suites.mjs";
 
 const [verifier,id,checkout,dest,zip,...rest]=process.argv.slice(2); assert.ok(dest && !rest.length);
 const cwd=await realpath(checkout), git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"});
@@ -24,35 +25,18 @@ try
 {
 	const log=corpusApi("jobs/"+hostedRun.job.id+"/logs"), lines=log.toString();
 	assert.ok(lines.includes("Lean (version 4.32.2") && lines.includes("commit f3b06c705e6c85f5314019d5d3baab0fec5b580c"));
-	const results={}, scopes={}, originals={};
-	for(const fixture of Object.keys(nugetFixtures))
-	{
-		const first=join(extracted.root,fixture,"first");
-		const test=sha256(file("tests/dotnet-"+fixture+".test.mjs"));
-		originals[fixture]={};
-		for(const pass of ["first","second"])
-		{
-			const dir=join(extracted.root,fixture,pass), shared=pass==="first" ? undefined : first;
-			const rows=await checkNugetBuild(dir,fixture,shared);
-			assert.equal(await readFile(join(dir,"test.sha256"),"utf8"),test+"\n");
-			originals[fixture][pass]={test,tap: sha256(await readFile(join(dir,"run.tap"))),report: sha256(await readFile(join(dir,"report.json")))};
-			if(!shared) results[fixture]=rows; else assert.deepEqual(rows,results[fixture]);
-			for(const row of rows)
+	const {results,scopes,originals}=await replayPackageSuites({
+		root: extracted.root,fixtures: nugetFixtures,profile: "dotnet"
+		, checkBuild: checkNugetBuild,positionFacts: dotnetPositionFacts,file,sources
+		, inspect: (fixture,row)=>{
+			assert.ok(lines.includes(row.facts.sdk) && lines.includes(row.facts.runtime));
+			if(fixture==="structured-callables")
 			{
-				if(shared) await assert.rejects(access(join(dir,row.path,"handoff",row.archive.path)),{code: "ENOENT"});
-				assert.ok(lines.includes(row.facts.sdk) && lines.includes(row.facts.runtime));
-				assert.equal(sha256(sources[fixture]),row.facts.caller);
-				if(fixture==="structured-callables")
-				{
-					assert.equal(sha256(file("tests/fixtures/structured-callable-consumers/dotnet-values.cs")),row.facts.values);
-					assert.equal(sha256(example),row.facts.example);
-				}
-				const model=JSON.parse(await readFile(join(dir,row.path,"model.json")));
-				const facts=dotnetPositionFacts(fixture,model.bindingIr,sources[fixture]);
-				if(scopes[fixture]) assert.deepEqual(facts,scopes[fixture]); else scopes[fixture]=facts;
+				assert.equal(sha256(file("tests/fixtures/structured-callable-consumers/dotnet-values.cs")),row.facts.values);
+				assert.equal(sha256(example),row.facts.example);
 			}
 		}
-	}
+	});
 	const compared={candidate: corpusCandidate,verifier,results,failures: []};
 	assert.equal(await readFile(join(extracted.root,"comparison.json"),"utf8"),canonicalJson(compared));
 	const raw=canonicalJson({schemaVersion: 1,scope: "direct-nuget-corpus",...compared,hosted: hostedRun,scopes,originals,logSha256: sha256(log)});

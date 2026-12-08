@@ -15,6 +15,36 @@ export const rustFixtures={
 };
 const validHash=s=>assert.match(s,/^[a-f0-9]{64}$/u);
 /**
+ * Match every registry package in the embedded Cargo.lock to exactly one
+ * vendored checksum manifest. A digest of an unrelated vendor bundle is insufficient.
+ *
+ * @param lock - Cargo.lock from inside the installed crate.
+ * @param vendor - Candidate dependency receipt.
+ * @param manifest - Reader for a single checksum manifest in the retained vendor tarball.
+ */
+export function checkRustVendor(lock,vendor,manifest)
+{
+	const packages=new Map();
+	for(const section of lock.toString().split(/^\[\[package\]\]\s*$/mu).slice(1))
+	{
+		const prop=k=>section.match(new RegExp('^'+k+' = "([^"]+)"$',"mu"))?.[1], source=prop("source");
+		if(!source) continue;
+		assert.equal(source,"registry+https://github.com/rust-lang/crates.io-index");
+		const name=prop("name"),version=prop("version"),checksum=prop("checksum");
+		assert.match(name,/^[a-zA-Z0-9_-]+$/u); assert.match(version,/^[0-9][a-zA-Z0-9.+-]*$/u); validHash(checksum);
+		const id=name+"-"+version; assert.ok(!packages.has(id)); packages.set(id,checksum);
+	}
+	assert.deepEqual(vendor.packages.map(p=>p.directory).sort(),[...packages.keys()].sort());
+	for(const p of vendor.packages)
+	{
+		assert.equal(p.checksum,packages.get(p.directory));
+		const bytes=manifest(p.directory); assert.equal(sha256(bytes),p.manifestSha256);
+		const stored=JSON.parse(bytes); assert.equal(stored.package,p.checksum);
+		assert.ok(p.files>0); assert.equal(Object.keys(stored.files).length,p.files);
+		for(const hash of Object.values(stored.files)) validHash(hash);
+	}
+}
+/**
  * Separate reproducible package inputs and runtime outcomes from compiler-produced
  * executable digests. Consumer binaries may embed their temporary source paths.
  *
@@ -89,9 +119,8 @@ export async function checkRustBuild(folder,fixture,shared)
 		else assert.ok(cfg.exports.length);
 		const vendor=JSON.parse(await readFile(join(dir,"vendor.json"))); assert.equal(vendor.archive,"rust-dependencies.tar.gz");
 		assert.equal(vendor.sha256,sha256(await readFile(join(dir,vendor.archive))));
-		assert.equal(vendor.lockSha256,sha256(member("Cargo.lock")));
-		for(const p of vendor.packages)
-		{ validHash(p.checksum); validHash(p.manifestSha256); assert.ok(p.files>0); }
+		const lock=member("Cargo.lock"); assert.equal(vendor.lockSha256,sha256(lock));
+		checkRustVendor(lock,vendor,p=>execFileSync("tar",["-xOzf",join(dir,vendor.archive),"dependencies/"+p+"/.cargo-checksum.json"],{maxBuffer: 1<<20}));
 		for(const name of ["num-bigint-0.4.6","sha2-0.10.9"]) assert.ok(vendor.packages.some(p=>p.directory===name));
 		rows.push({path,archive,inner: sha256(inner),vendor: vendor.sha256,lock: vendor.lockSha256,runtime: pkg.runtimeIdentity,receipt: result.receiptSha256,model: row.modelSha256,bindingIr: row.bindingIrSha256,sourceTree: row.sourceTreeSha256,facts: rustCallerFacts(row,fixture)});
 	}
