@@ -37,6 +37,7 @@ import { addPerlIdentityCells } from "./lib/candidate-perl-identity.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
 import {addJvmUnitCells} from "./lib/candidate-jvm-unit.mjs";
+import {addDotnetUnitCells} from "./lib/candidate-dotnet-unit.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
@@ -74,6 +75,7 @@ if(key==="226b7fe8")
 	addNpmContractCells(exact,ledger,read);
 	addNpmCheckedCells(exact,ledger,read);
 	addJvmUnitCells(exact,ledger,read);
+	addDotnetUnitCells(exact,ledger,read);
 	addNestedBrowserCells(exact,ledger,read);
 	addNestedFinFields(exact,ledger,read);
 	addPayloadFieldCells(exact,ledger,read);
