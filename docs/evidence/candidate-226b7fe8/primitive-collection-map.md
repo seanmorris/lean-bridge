@@ -229,3 +229,12 @@ node scripts/replay-candidate-c-family-corpus.mjs "$CANDIDATE_CHECKOUT" \
 The five suite names are `c-callables`, `cpp-callables`, `c-structured-callables`, `cpp-structured-callables`, and `native-compounds`. Each needs its own receipt. The position review excludes callback inputs the callers ignore and aliases lost in the compiled callback signature.
 
 All five original uploads passed replay: [C primitives](c-family-c-callables.json), [C++ primitives](c-family-cpp-callables.json), [C structured callbacks](c-family-c-structured-callables.json), [C++ structured callbacks](c-family-cpp-structured-callables.json), and [compound values in both languages](c-family-native-compounds.json). Together they add **296 distinct positions**: 172 primitive, 116 collection, and eight direct callable-identity positions. The ledger preserves the earlier native oracle wherever both suites observed the same position.
+
+The [structured field receipt](structured-payload-fields.json) reuses the [Maven](jvm-structured-corpus.json), [NuGet](nuget-corpus.json), and [Cargo](cargo-corpus.json) uploads. The installed callers visit two named fields, `Payload.text` and `Payload.count`, when comparing records across a callback. Four hosts and two routes give 16 distinct primitive field positions. A primitive inside an option, array, or tuple is not a named field of the outer record and does not count here.
+
+To replay from the three original ZIPs without starting CI, use a clean candidate checkout, a fresh output filename and the JDK's `javap` on your path:
+
+```sh
+node scripts/replay-candidate-payload-fields.mjs "$CANDIDATE_CHECKOUT" \
+  build/structured-payload-fields.json "$MAVEN_ZIP" "$NUGET_ZIP" "$CARGO_ZIP"
+```
