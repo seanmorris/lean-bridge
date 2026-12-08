@@ -5,6 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { structuredExampleSource } from "../../scripts/lib/candidate-jvm-doc-example.mjs";
 
 /**
  * Combine the public caller and value factory without generating expectations.
@@ -28,11 +29,10 @@ export const jvmStructuredCallableConsumer = profile => {
 export const jvmStructuredCallableExamples = profile => {
 	assert.ok(["java", "kotlin"].includes(profile));
 	const guide = readFileSync(new URL(`../../docs/consume/${profile}.md`, import.meta.url), "utf8");
-	const source = guide.match(new RegExp("### Structured callback values\\n[\\s\\S]*?```" + profile + "\\n([\\s\\S]*?)\\n```", "u"))?.[1];
-	assert.ok(source, `${profile} structured example`);
+	const source = structuredExampleSource(guide,profile);
 	return [{ id: "structured-callback-example"
 		, file: `StructuredExample.${profile === "java" ? "java" : "kt"}`
-		, main: "StructuredExample", source: source + "\n"
+		, main: "StructuredExample", source
 		, stdout: "copied\nfalse\n2\n" }];
 };
 

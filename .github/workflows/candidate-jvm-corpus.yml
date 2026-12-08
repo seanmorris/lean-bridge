@@ -9,14 +9,15 @@ permissions:
 
 jobs:
   jvm-corpus:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-corpus/{0}', github.sha)) }}
-    name: Installed Java and Kotlin callbacks and compound values
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'Installed Java and Kotlin structured callbacks with named documentation examples' || 'Installed Java and Kotlin callbacks and compound values' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 220
     env:
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
+      JVM_LANE: ${{ github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'jvm-structured' || 'jvm-corpus' }}
       OMP_NUM_THREADS: "1"
       MAKEFLAGS: -j1
     defaults:
@@ -82,12 +83,12 @@ jobs:
           "$LEAN_BRIDGE_JAVA" -version
           "$LEAN_BRIDGE_KOTLINC" -version
           mvn --version
-          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/jvm-corpus"
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/jvm-corpus" "$JVM_LANE"
       - name: Retain Maven handoffs and installed caller evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: candidate-jvm-corpus-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: candidate-${{ env.JVM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
           path: jvm-corpus/
           compression-level: 0
           if-no-files-found: error

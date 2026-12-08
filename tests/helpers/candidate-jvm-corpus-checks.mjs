@@ -4,10 +4,14 @@ import { execFileSync } from "node:child_process";
 import { mkdir,mkdtemp,readFile,realpath,rm,writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import test from "node:test";
 import { jvmCallerEvidence,jvmFixtures } from "../../scripts/lib/candidate-jvm-corpus.mjs";
 import { observeJvmHandoff,stageObservedJvmTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { createPackageSetHandoff,retainPackageSetEvidence } from "./package-set.mjs";
+import { structuredExampleSource } from "../../scripts/lib/candidate-jvm-doc-example.mjs";
+import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { sha256 } from "../../src/capsule/node.mjs";
 
 test("the observer retains a closed receipt set without modifying or wiring the consumer",async t=>{
 	const {root: handoff,receiptPath} = await createPackageSetHandoff(t);
@@ -40,6 +44,24 @@ test("only the handoff test helper changes; all three original JVM suites still 
 		const tap = execFileSync(process.execPath,["--test","--test-reporter=tap",path],{encoding: "utf8",env});
 		assert.ok(tap.includes(name+" # SKIP")); assert.match(tap,/# pass 0\n/u);
 	}
+});
+
+test("the structured retry selects the complete named source, not a nearby tariff fragment",async t=>{
+	const scratch = await mkdtemp(join(tmpdir(),"lb-jvm-named-test-"));
+	t.after(()=>rm(scratch,{recursive: true,force: true}));
+	await stageObservedJvmTest(resolve("."),"jvm-structured-callables.test.mjs",scratch,join(scratch,"evidence"),true);
+	const staged = await import(pathToFileURL(join(scratch,"tests/helpers/jvm-structured-callable-fixture.mjs")));
+	for(const profile of ["java","kotlin"])
+	{
+		const guide = execFileSync("git",["show",corpusCandidate+":docs/consume/"+profile+".md"],{encoding: "utf8"});
+		const source = structuredExampleSource(guide,profile), [example] = staged.jvmStructuredCallableExamples(profile);
+		assert.equal(source,example.source); assert.equal(example.stdout,"copied\nfalse\n2\n");
+		assert.equal(sha256(source),profile==="java" ? "1ad3c7115a63280956b967d7e099ae83edbe061e38cdb0643cb99ad5fcddbfe9" : "f6ce48b5241cb269b7a8f2e86867b39610d308239b389699ede25b356f4dc410");
+		const label = "`"+example.file+"`:";
+		for(const wrong of [guide.replace(label,"missing"),guide.replace(label,label+"\n"+label),guide.replace(label,"### Other section\n"+label)])
+			assert.throws(()=>structuredExampleSource(wrong,profile));
+	}
+	await assert.rejects(stageObservedJvmTest(resolve("."),"jvm-compounds.test.mjs",join(scratch,"wrong"),join(scratch,"wrong-out"),true));
 });
 
 test("installed JVM evidence matches the JAR and POM, public execution and negative calls, not just a green test",async()=>{

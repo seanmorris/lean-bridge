@@ -38,8 +38,9 @@ export async function observeJvmHandoff(source,handoff,folder,retain)
  * @param relative - Reviewed test filename within tests/.
  * @param scratch - Private temporary directory.
  * @param folder - Retention root for one fixture and build.
+ * @param namedExample - Repair only the documentation selector for the isolated structured retry.
  */
-export async function stageObservedJvmTest(candidate,relative,scratch,folder)
+export async function stageObservedJvmTest(candidate,relative,scratch,folder,namedExample = false)
 {
 	assert.match(relative,/^jvm-[a-z-]+\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
@@ -50,7 +51,26 @@ export async function stageObservedJvmTest(candidate,relative,scratch,folder)
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
 	assert.equal(imports.filter(p=>p==="package-set.mjs").length,1);
-	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs")))
+	const docsHelper = "jvm-structured-callable-fixture.mjs";
+	if(namedExample)
+	{
+		assert.equal(relative,"jvm-structured-callables.test.mjs"); assert.ok(imports.includes(docsHelper));
+		const originalHelper = JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",docsHelper)).href);
+		// Delegate all original value, fault and rejection callers. Keep the candidate's
+		// filename, entry point and expected stdout; replace only the Markdown fence lookup.
+		await writeFile(join(helpers,docsHelper),[
+			"import { readFileSync } from 'node:fs';"
+			, "import { structuredExampleSource } from "+JSON.stringify(new URL("./candidate-jvm-doc-example.mjs",import.meta.url).href)+";"
+			, "import { jvmStructuredCallableExamples as original } from "+originalHelper+";"
+			, "export * from "+originalHelper+";"
+			, "export function jvmStructuredCallableExamples(profile) {"
+			, "  const [example] = original(profile);"
+			, "  const guide = readFileSync("+JSON.stringify(join(candidate,"docs/consume")+"/")+"+profile+'.md','utf8');"
+			, "  return [{...example, source:structuredExampleSource(guide,profile)}];"
+			, "}",""
+		].join("\n"),{flag: "wx"});
+	}
+	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper))))
 		await symlink(join(candidate,"tests/helpers",name),join(helpers,name));
 	const helper = JSON.stringify(pathToFileURL(join(candidate,"tests/helpers/package-set.mjs")).href);
 	await writeFile(join(helpers,"package-set.mjs"),[

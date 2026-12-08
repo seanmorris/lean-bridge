@@ -9,8 +9,8 @@ import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { stageObservedJvmTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 
-const [candidateDir,dest,...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length);
+const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
+assert.ok(candidateDir && dest && !extra.length && ["jvm-corpus","jvm-structured"].includes(lane));
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd});
 const clean = ()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
@@ -19,13 +19,14 @@ await mkdir(output);
 const results = {}, failures = [];
 for(const [fixture,[flag]] of Object.entries(jvmFixtures))
 {
+	if(lane==="jvm-structured" && fixture!=="structured-callables") continue;
 	for(const pass of ["first","second"])
 	{
 		const folder = join(output,fixture,pass), tmp = await mkdtemp(join(tmpdir(),"lb-jvm-corpus-"));
 		try
 		{
 			await mkdir(folder,{recursive: true});
-			const relative = "jvm-"+fixture+".test.mjs", test = await stageObservedJvmTest(cwd,relative,tmp,folder);
+			const relative = "jvm-"+fixture+".test.mjs", test = await stageObservedJvmTest(cwd,relative,tmp,folder,lane==="jvm-structured");
 			const input = git("show",corpusCandidate+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});
