@@ -19,6 +19,7 @@ import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.
 import { addJvmArrayFieldCells } from "./lib/candidate-jvm-array-field.mjs";
 import { addNativeFieldCells } from "./lib/candidate-native-field-cells.mjs";
 import { addJvmFieldCells } from "./lib/candidate-jvm-field-cells.mjs";
+import { addNativeIoCells } from "./lib/candidate-native-io-cells.mjs";
 import { addNestedBrowserCells } from "./lib/candidate-nested-browser-cells.mjs";
 import { addNestedFinFields } from "./lib/candidate-nested-fin-field.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
@@ -69,6 +70,7 @@ if(key==="226b7fe8")
 	addJvmArrayFieldCells(exact,ledger,read);
 	addNativeFieldCells(exact,ledger,read);
 	addJvmFieldCells(exact,ledger,read);
+	addNativeIoCells(exact,ledger,read);
 	addPhpCorpusCells(exact,ledger,read);
 	addPhpWasmCells(exact,ledger,read);
 	addWitCorpusCells(exact,ledger,read);
