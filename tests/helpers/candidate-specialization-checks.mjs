@@ -10,10 +10,27 @@ import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
 import {checkInstalledRustSpecializations} from "../../scripts/lib/candidate-specialization-portable.mjs";
+import {checkRustAliasRefusals,rustAliasProbe} from "../../scripts/lib/candidate-portable-alias-controls.mjs";
 import {checkNativeSignatureTrace} from "../../scripts/lib/candidate-native-specialization-replay.mjs";
 import {readFileSync} from "node:fs";
 import {addNativeSignatureCells} from "../../scripts/lib/candidate-native-signature-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+
+test("Rust alias controls reject a bare payload only at the designated installed argument or result",{
+	skip: !process.env.LEAN_BRIDGE_CARGO || !process.env.LEAN_BRIDGE_RUSTC
+},async t=>{
+	const app=await mkdtemp(join(tmpdir(),"alias-probe-control-"));t.after(()=>rm(app,{recursive: true}));
+	await mkdir(join(app,"src/bin"),{recursive: true});const tools=process.env;
+	await writeFile(join(app,"Cargo.toml"),'[package]\nname="structured-api"\nversion="1.0.0"\nedition="2021"\n');
+	const lib=join(app,"src/lib.rs"),base="#[derive(Clone)] pub struct Payload; pub struct Held; pub fn make_nested_alias(_: &Payload)->Result<Held,()>{Ok(Held)} ";
+	const call="pub fn call_nested_alias(_: &Payload,_:impl FnMut(Vec<Option<Payload>>)->Result<Vec<Option<Payload>>,()>)->Result<String,()>{Ok(String::new())}";
+	const held="impl Held{pub fn call(&self,_:&[Option<Payload>]){}}";await writeFile(lib,base+held+call);
+	const env={PATH: "/usr/bin:/bin",RUSTC: tools.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(app,"cargo-home")};execFileSync(tools.LEAN_BRIDGE_CARGO,["generate-lockfile","--offline"],{cwd: app,env});
+	const result=await checkRustAliasRefusals(app,tools,env);
+	for(const site of ["argument","result"])assert.deepEqual(result[site],{code: 101,source: sha256(rustAliasProbe(site)),diagnostic: "E0308"});assert.deepEqual(result.control,result.recovery);
+	await writeFile(lib,base+held);await assert.rejects(checkRustAliasRefusals(app,tools,env));
+	await writeFile(lib,base+"impl Held{pub fn call<T>(&self,_:&[T]){}}"+call);await assert.rejects(checkRustAliasRefusals(app,tools,env));
+});
 
 test("native signature credit requires both real placed packages, the original callers and restored compiler controls",()=>{
 	const name="native-specializations",read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
