@@ -27,7 +27,7 @@ assert.notEqual(trees[routes[0]],trees[routes[1]]);if(destination==="--preflight
 const runId=48154452221,jobId=147789953477,verifier="fbf97b6105ffeb749fbd6269cc648913ee89f8bb",tag="php-host-null",suite=tag+"-"+(wasm?"wasm":"native");
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+runId),job=singleAttemptJob(api,run),list=api("runs/"+runId+"/artifacts?per_page=100");
 const label=wasm?"wasm32":"native",execution="Install and execute both "+label+" PHP releases twice",uploadStep="Retain both original "+label+" PHP releases and checks";
-const setup=["Check out the verifier","Check out the immutable candidate","Verify both PHP fixtures and install the native tools"];
+const setup=["Check out verifier","Check out the immutable candidate","Verify both PHP fixtures and install the native tools"];
 if(wasm) setup.push("Check out the exact Lean runtime sources","Install the locked PHP-Wasm SDK and Chromium","Build the pinned shared wasm32 runtime");
 const lane={verifier,run: runId,job: jobId,host: profile,tag,only: suite,workflow: "candidate-php-host-null.yml",title: "Installed nullable values in PHP CLI and PHP-Wasm",setup: [...setup,execution],execution: "Require both installed profiles",uploadStep,maxMiB: wasm?185:230};
 const found=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+verifier);assert.equal(found.length,1);const a=api("artifacts/"+found[0].id);assert.equal(a.id,found[0].id);

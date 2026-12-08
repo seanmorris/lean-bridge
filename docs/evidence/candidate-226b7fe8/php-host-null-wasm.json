@@ -1,0 +1,276 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "fb3639ada9a3e61e0cef59c6bf408fad7ba9915d0b046c35c2e17c4fe9f4174e",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 4857950,
+    "conclusion": "success",
+    "digest": "sha256:0946a82ff7c99e9fb243b0f5cc2d26504ccf1155d7480076a9f2704f5329a647",
+    "job": 147789953477,
+    "run": 48154452221,
+    "upload": 16214773116
+  },
+  "inputs": {
+    "scripts/bootstrap-php-wasm-ci.sh": "649680b8e908a7ddc50b43065821e950b57bf0de9903b573dcc0a09ee53b401d",
+    "scripts/check-host-null-php-reports.mjs": "6ac8da0b36d106e3c3f4146a54b67f7d6df47348692e56ac563b60ae16efff43",
+    "tests/fixtures/host-null-consumers/php.php": "f6d84cfebf39e59bddc81bafa10297b62aeb23fb426e488975b603b35b0b12ad",
+    "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+    "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+    "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+    "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+    "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+    "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+    "tests/helpers/host-null-php-report.mjs": "2a94cfbde6d88c0e96bb84b05a331c90d6c2df0ef0820db83863e32e3912c8fd",
+    "tests/helpers/php-host-null-fixture.mjs": "928f2f1f7e897f790f6deda1923bfd9a4c0d26fcc3b46e86051126f9927a5d5f",
+    "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+    "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+    "tests/php-wasm-host-null.test.mjs": "b457723244e85bf68cf45dcf868f20ed7ad81c4090f5dc4c540f931bb4dc47ba"
+  },
+  "log": "18cbf0657d61a1cd74b6dc49b6c0181d14d7c08557e87ad3ad090121d2858553",
+  "profile": "php-wasm",
+  "records": [
+    {
+      "comparison": "c4a407cbda83fa20cb2438c25ae94d4795dc3f83ff6cd3fa681b8c2c5c489d06",
+      "pass": "first",
+      "report": "331038407f3985c29d7f382fb3c4145905a8cd8b9e92fb0f5e6607c196b7443d",
+      "tap": "8885988077971e87c0b71632e619ace7906555dba381b94200298f169b61ed57"
+    },
+    {
+      "comparison": "c2bd63cc04d1840b1867142e93baa40057c63324e0ab2c901d0eda0a6c0fe4ed",
+      "pass": "second",
+      "report": "bae145ac8a25b57c1a992aeb75fc1256c58cd1992ddf9e5b1e3fd5fa9a4542af",
+      "tap": "95e9bb48f6059e4cc0e72a011672c8dcca389e76b9c3492a06a735faa04c5528"
+    }
+  ],
+  "reviewSha": "8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633",
+  "rows": [
+    {
+      "binding": "6446e7414d9f25ad31c9f48fdb34fb4564923eab0c1eb5f5ff4ac602041ee6f3",
+      "browser": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+      "browserVersion": "151.0.7922.34",
+      "checks": 214,
+      "component": "21f1da6e858bab17a529034657013deb3fa806e2aec23bd9e15c9ed39f40f13a",
+      "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+      "libraries": {
+        "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+          "bytes": 9045493,
+          "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+        },
+        "php8.4-lb_host_null_demo_6446e7414d9f25ad.so": {
+          "bytes": 274111,
+          "sha256": "143f29bedc95c3517726750a34c49c6655208dd8b59f2cf6b9d39eb0bb196948"
+        }
+      },
+      "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+      "model": "fe39633c6c1b83a739d9eea66e2d2a37be4db57fd1f11174c83297c5ee73c81d",
+      "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+      "observations": "f6e562c1c737896a20039bfa8cead5b35d7b5369571aed58f236ee074605e315",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 77629,
+              "path": "packages/php-wasm/archives/host-null-demo-wasm-1.0.0-php-wasm.zip",
+              "sha256": "8c361dc5a51b44b7c6526c5311d8984a9c4853e9a0ba31ee78631855b1931668"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "host-null-demo/wasm",
+          "profile": "php-wasm-copied-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "host-null-demo-wasm",
+              "version": "1.0.0"
+            }
+          ],
+          "role": "api",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "target": "php-wasm",
+          "version": "1.0.0"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 1661063,
+              "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+              "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-bridge/php-wasm-copied-runtime",
+          "profile": "php-wasm-copied-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "target": "php-wasm",
+          "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 128284,
+              "path": "packages/php-wasm/archives/host-null-demo-wasm-1.0.0.tgz",
+              "sha256": "00b87452cf642c494b580a07541908def0d08e7f76334a12c5954b11a1468500"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "host-null-demo-wasm",
+          "profile": "php-wasm-copied-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "target": "php-wasm",
+          "version": "1.0.0"
+        }
+      ],
+      "programs": {
+        "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+        "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+        "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+      },
+      "receipt": "4ac3557b50fed22e79f6ee72c6f4519a93bf7ec74422d204c8ba6994790c70b0",
+      "requests": {
+        "composer": "e40387e5d734c62b9491dc0ed5888434773e0acb6525e74dea6d4fe08cbfe7dd",
+        "embedded": "70558509aa043bcfd2f83df181f031323f211d6c49db6571d8ef437b9ffaf5bb"
+      },
+      "route": "ordinary-source",
+      "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+      "sources": {
+        "strict": "9a49065fbcc8df406f147069254ffacb9759d181c26ed08613b8ac05297b903a",
+        "weak": "a4e942c3580a2e5ee402306268dcb84a24a74de31f60aa19ad377e6889556832"
+      },
+      "tree": "a8824431ecdf5d38afc406a8adba15143dcd6c2567ac2b168837c48f677773f5"
+    },
+    {
+      "binding": "450b21b2638d0af147494f069920c00a913d8f455318cda090f6db49ad71a552",
+      "browser": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+      "browserVersion": "151.0.7922.34",
+      "checks": 214,
+      "component": "df8bb77e5ec2d6b726815e1bf3a19071ad1910128d08a6cde87307ea0080add8",
+      "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+      "libraries": {
+        "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+          "bytes": 9045493,
+          "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+        },
+        "php8.4-lb_host_null_demo_450b21b2638d0af1.so": {
+          "bytes": 274111,
+          "sha256": "fa268ddd2e99d9352bdf3e8d4af550fbe194ad039a973b0a934486a7b6b591a7"
+        }
+      },
+      "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+      "model": "2e04dc3e03292dd9d99d7067fe6f46414ba18e9490324c371923144ab9ed2a72",
+      "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+      "observations": "1b404347ce6fb6204d9948012ba2acec665f98525ae2f83e1631151889b93b5c",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 79024,
+              "path": "packages/php-wasm/archives/host-null-demo-wasm-1.0.0-php-wasm.zip",
+              "sha256": "2f5efb14a499e234d712c93bf674755901ac61ba158fbf2e14365569107a5d8d"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "host-null-demo/wasm",
+          "profile": "php-wasm-copied-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "host-null-demo-wasm",
+              "version": "1.0.0"
+            }
+          ],
+          "role": "api",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "target": "php-wasm",
+          "version": "1.0.0"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 1661063,
+              "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+              "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-bridge/php-wasm-copied-runtime",
+          "profile": "php-wasm-copied-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "target": "php-wasm",
+          "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 131722,
+              "path": "packages/php-wasm/archives/host-null-demo-wasm-1.0.0.tgz",
+              "sha256": "5845d1e42d40fdcf6bae6e924d52039e8309d60890af5b07313f2dbc85958207"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "host-null-demo-wasm",
+          "profile": "php-wasm-copied-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "target": "php-wasm",
+          "version": "1.0.0"
+        }
+      ],
+      "programs": {
+        "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+        "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+        "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+      },
+      "receipt": "38d571df13ea2d842a4da62797556f8bef52398ada85ed53e3bf537a78afcb1c",
+      "requests": {
+        "composer": "f9e090a9b3522a9aaea76252f76e9afb82444f171379c6f83c707d0d7462a2da",
+        "embedded": "9de34d0e495b613990e8b0fae1615a6f1c7cf45738a1d3da631d41b1f1e9ddaa"
+      },
+      "route": "reviewed-ir",
+      "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+      "sources": {
+        "strict": "d636dd02f689668fe7233a63060751ba2be71c3b2aa4e2a4a0c334d818633aed",
+        "weak": "f56c23aa05ae33e4e1355b028d6c8f5a9727b973eacd409e9865557c299ac940"
+      },
+      "tree": "a742a162fda5842dea28733dc0d21cf3b7a9afc2ac917fa5dd7d6919f2b2d9f3"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "php-host-null-wasm",
+  "verifier": "fbf97b6105ffeb749fbd6269cc648913ee89f8bb"
+}

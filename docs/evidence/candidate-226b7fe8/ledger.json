@@ -1,6 +1,53 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "jvmRecursive": {
+    "sha256": "db6e283d35ddd9c912464207bca420b15e4ac517a4f7c86572cff8f94d9968c2",
+    "log": "d19379476bccef897fcfd870c6ee488ee28704c6f49de66b34c97ba0c98c5b94",
+    "uploads": {
+      "ordinary": {
+        "upload": 16213692239,
+        "bytes": 52708911,
+        "digest": "sha256:34075b1471f1a68e4e9c7e812eceda131ebe1c0d814350372e741abaf3a9d523",
+        "comparison": "e4567a472c82f518a76d69345436b0df88c283e7651e1f7c543832a6d31e5ccf",
+        "observations": {
+          "java": "6983f73a73962c12f26e9eb7438546f9c49c69c470b37667e50d8478bdb61578",
+          "kotlin": "6139f7742a53811b5e691f11c40d75260ca4629b0fe155a7ce60cf50da4967f0"
+        }
+      },
+      "reviewed": {
+        "upload": 16213652909,
+        "bytes": 52966802,
+        "digest": "sha256:7e94337d2534f62fbb68e880b7fc07331ddf85001d7c45523cbf61464baf7825",
+        "comparison": "653b86cb41f169e04338d4960915d004a5362c68e4961f7cfe134077f47687d7",
+        "observations": {
+          "java": "256f7c72427e6297e9cc511f3bc86dcdc963912bcfb5ee6c71e14653f9bcce92",
+          "kotlin": "b740ae7dd5ad5154878729d6101c500f41c919eb8a88648a956d0a38f5badd31"
+        }
+      }
+    },
+    "voComment": 6106
+  },
+  "phpHostNull": {
+    "php-native": {
+      "sha256": "23afa897c23e561a5f4ba1156fee882f7fd67c9aaa68de0632b350befb38ff50",
+      "log": "18cbf0657d61a1cd74b6dc49b6c0181d14d7c08557e87ad3ad090121d2858553",
+      "comparison": "9252d5145406d39a0c172e037d10f1783fb1f26757f341c69fc8f8f3fc13bec1",
+      "upload": 16210974863,
+      "bytes": 103200714,
+      "digest": "sha256:68f87a0f9c85d434464fcb7aa22f363ace5a3e217d72bcddb57d51f5eeeb9601",
+      "voComment": 6105
+    },
+    "php-wasm": {
+      "sha256": "6e7ba2067bf452b92485f5e482594416e365e3d45dccaf5b673de16d439189ef",
+      "log": "18cbf0657d61a1cd74b6dc49b6c0181d14d7c08557e87ad3ad090121d2858553",
+      "comparison": "fb3639ada9a3e61e0cef59c6bf408fad7ba9915d0b046c35c2e17c4fe9f4174e",
+      "upload": 16214773116,
+      "bytes": 4857950,
+      "digest": "sha256:0946a82ff7c99e9fb243b0f5cc2d26504ccf1155d7480076a9f2704f5329a647",
+      "voComment": 6105
+    }
+  },
   "scriptingHostNull": {
     "sha256": "7a00aca82fb19d7d36d13cb6103cd083ffe22865bedddd39ba2b0fbd6298e67d",
     "log": "eb2ab68fb565ee0cfd9bcd7467b97619794663bfc57e25b0da01993b30870274",

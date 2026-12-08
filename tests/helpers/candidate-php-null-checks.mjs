@@ -1,11 +1,32 @@
 /** @file Reject swapped lexical modes and loading arrangements before granting nullable PHP credit. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {addPhpNullCells} from "../../scripts/lib/candidate-php-null-cells.mjs";
 import {checkPhpNullSources} from "../../scripts/lib/candidate-php-null-replay.mjs";
 import {wasmInstallObservations} from "../../scripts/lib/candidate-php-wasm-installed.mjs";
 import {phpHostNullNativeConsumer,phpHostNullWasmConsumer} from "./php-host-null-fixture.mjs";
 import {phpWasmIsolationFlags} from "./type-corpus-php-wasm-evidence.mjs";
+
+test("independently replayed PHP host-null uploads qualify 20 distinct positions, never more",()=>{
+	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
+	const ledger=JSON.parse(read("ledger")),exact=new Map();
+	assert.equal(addPhpNullCells(exact,ledger,read),20);assert.equal(exact.size,20);
+	assert.throws(()=>addPhpNullCells(exact,ledger,read));assert.equal(exact.size,20);
+	for(const change of [
+		row=>{row.sources.strict=row.sources.weak;}
+		, row=>{row.packages.find(p=>p.role==="component").requires=[];}
+		, row=>{row.requests.embedded=row.requests.composer;}
+		, row=>{row.checks=215;}
+		, row=>{row.libraries={};}
+	]) {
+		const bad=JSON.parse(read("php-host-null-wasm"));change(bad.rows[1]);const raw=Buffer.from(canonicalJson(bad));
+		const pins=structuredClone(ledger);pins.phpHostNull["php-wasm"].sha256=sha256(raw);
+		const untouched=new Map();assert.throws(()=>addPhpNullCells(untouched,pins,name=>name==="php-host-null-wasm"?raw:read(name)));
+		assert.equal(untouched.size,0,"Do not publish a partial PHP matrix on invalid evidence");
+	}
+});
 
 test("PHP release receipts cannot substitute a weak caller for a strict one or change its author route",()=>{
 	for(const emit of [phpHostNullNativeConsumer,phpHostNullWasmConsumer]) for(const route of ["ordinary-source","reviewed-ir"])
