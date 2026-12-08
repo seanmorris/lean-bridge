@@ -12,6 +12,7 @@ import {checkLanguageFinTrace} from "../../scripts/lib/candidate-language-fin-re
 import {checkFinVendor} from "../../scripts/lib/candidate-language-fin-archives.mjs";
 import {addLanguageFinCells} from "../../scripts/lib/candidate-language-fin-cells.mjs";
 import {optionRepliesReview,optionReplyContract,optionReplyTrees} from "../../scripts/lib/candidate-fin-option-replies.mjs";
+import {finReplayLane} from "../../scripts/lib/candidate-fin-replay-lanes.mjs";
 import {callbackFinReviewedIr} from "./callback-fin-fixture.mjs";
 import {reviewedCallbackFinReview} from "./reviewed-callback-fin-fixture.mjs";
 
@@ -96,4 +97,12 @@ test("the independently reviewed application reply is optional, bounded and borr
 		, m=>{m.types.find(t=>t.id===contract.calls.wide.callback).callable.result.type={kind: "primitive",name: "nat"};}
 		, m=>{m.declarations.find(d=>d.name==="twice").parameters.pop();}
 	]){const m=structuredClone(ir);mutate(m);assert.throws(()=>optionReplyContract(m));}
+});
+test("Lean-produced results cannot substitute for application-supplied replies, even with a real installed trace",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),r=JSON.parse(readFileSync(new URL("language-fin.json",dir)));
+	const trace=r.routes[0].runs.python[0],lane=finReplayLane("option-fin");assert.throws(()=>finReplayLane("constructor"));
+	checkLanguageFinTrace("python",trace,trace);assert.throws(()=>checkLanguageFinTrace("python",trace,trace,"option-fin"));
+	const edited=structuredClone(trace);for(const o of edited.observations) o.outputs=lane.expected("python");
+	checkLanguageFinTrace("python",edited,trace,"option-fin");edited.observations[1].outputs[1]="option-fin-bounds:6-refused\n";
+	assert.throws(()=>checkLanguageFinTrace("python",edited,trace,"option-fin"));
 });

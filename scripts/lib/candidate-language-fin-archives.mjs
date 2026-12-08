@@ -8,30 +8,31 @@ import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {reviewedContractDifference} from "../../src/analyze/reviewed-source.mjs";
 import {readOwnedPerlCallbackVariantTar as openTar} from "../../tests/helpers/owned-perl-callback-result-variant-archives.mjs";
 import {checkNominalPrimitiveSubtypeRubyArchive as openGem} from "../../tests/helpers/nominal-primitive-subtype-ruby-archive.mjs";
-import {callbackFinReviewedIr} from "../../tests/helpers/callback-fin-fixture.mjs";
 import {inspectCorpusWheel} from "./candidate-python-corpus.mjs";
 import {checkRustVendor} from "./candidate-rust-corpus.mjs";
-import {languageFinContract,finLanguageTrees} from "./candidate-language-fin.mjs";
+import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
 
-const names={pypi: "reviewedcallbacks-1.0.0-py3-none-manylinux_2_38_x86_64.whl",rubygems: "reviewedcallbacks-1.0.0-x86_64-linux.gem",cargo: "reviewedcallbacks-1.0.0.crate"};
+const suffix={pypi: "-py3-none-manylinux_2_38_x86_64.whl",rubygems: "-x86_64-linux.gem",cargo: ".crate"};
 /**
  * Verify every archive member against its native package receipt, including the installed declaration model.
  *
  * @param dir - Original handoff directory with archives and package-set receipt.
  * @param pkg - Selected immutable target entry.
  * @param route - Ordinary Lean configuration or independently reviewed source.
+ * @param suite - Original immutable job lane selected by the verifier.
  */
-export async function inspectLanguageFinPackage(dir,pkg,route)
+export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fin")
 {
 	const target=pkg.target,[file]=pkg.artifacts,path=join(dir,file.path);
-	assert.deepEqual([pkg.artifacts.length,file.path,pkg.name,pkg.version,pkg.ecosystem,pkg.role,pkg.profile,pkg.runtimeDelivery,pkg.requires],[1,"archives/"+names[target],"reviewedcallbacks","1.0.0",target,"component","native-library-v1","embedded",[]]);
+	const lane=finReplayLane(suite),name=lane.packageName,release=name+"-1.0.0",module="lean_"+name,review=lane.review();
+	assert.deepEqual([pkg.artifacts.length,file.path,pkg.name,pkg.version,pkg.ecosystem,pkg.role,pkg.profile,pkg.runtimeDelivery,pkg.requires],[1,"archives/"+release+suffix[target],name,"1.0.0",target,"component","native-library-v1","embedded",[]]);
 	const archive=await readFile(path);assert.equal(archive.length,file.bytes);assert.equal(sha256(archive),file.sha256);
-	const base=target==="pypi"?"lean_reviewedcallbacks/lean_bridge/":"lean-bridge/",innerPath=base+"package-receipt.json";
+	const base=target==="pypi"?module+"/lean_bridge/":"lean-bridge/",innerPath=base+"package-receipt.json";
 	let members,inner,embedded,lock=null;
 	if(target==="pypi")
 	{
-		({members,inner,embedded}=await inspectCorpusWheel(archive,pkg.name,"lean_reviewedcallbacks"));
-		const meta=members.get("reviewedcallbacks-1.0.0.dist-info/METADATA").toString().split("\n\n",1)[0];
+		({members,inner,embedded}=await inspectCorpusWheel(archive,name,module));
+		const meta=members.get(release+".dist-info/METADATA").toString().split("\n\n",1)[0];
 		assert.match(meta,/^Requires-Python: >=3\.11$/mu);assert.doesNotMatch(meta,/^Requires-Dist:/mu);
 	}
 	else if(target==="rubygems")
@@ -44,7 +45,7 @@ export async function inspectLanguageFinPackage(dir,pkg,route)
 	}
 	else
 	{
-		assert.equal(target,"cargo");members=openTar(archive,"reviewedcallbacks-1.0.0");
+		assert.equal(target,"cargo");members=openTar(archive,release);
 		const raw=members.get(innerPath);embedded=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(embedded));inner=sha256(raw);
 		assert.deepEqual([...members.keys()].sort(),[...Object.keys(embedded.files),innerPath].sort());
 		for(const [p,entry] of Object.entries(embedded.files))
@@ -52,10 +53,10 @@ export async function inspectLanguageFinPackage(dir,pkg,route)
 		assert.ok(!members.has("build.rs"));lock=members.get("Cargo.lock");assert.ok(lock);
 	}
 	const raw=members.get(base+"component/model.json"),model=JSON.parse(raw),ir=model.bindingIr,binding=hashBindingIr(ir);
-	assert.deepEqual(JSON.parse(members.get(base+"component/binding-ir.json")),ir);assert.equal(reviewedContractDifference(callbackFinReviewedIr(),ir),null);
-	const contract=languageFinContract(ir);assert.equal(model.sourceIdentity.sourceTreeSha256,finLanguageTrees[route]);
+	assert.deepEqual(JSON.parse(members.get(base+"component/binding-ir.json")),ir);assert.equal(reviewedContractDifference(review,ir),null);
+	const contract=lane.contract(ir);assert.equal(model.sourceIdentity.sourceTreeSha256,lane.trees[route]);
 	assert.deepEqual(embedded.sourceIdentity,model.sourceIdentity);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),route==="reviewed");
-	if(route==="reviewed") assert.equal(model.sourceIdentity.reviewedBindingIr.sourceSha256,sha256(canonicalJson(callbackFinReviewedIr())));
+	if(route==="reviewed") assert.equal(model.sourceIdentity.reviewedBindingIr.sourceSha256,sha256(canonicalJson(review)));
 	assert.deepEqual([embedded.name,embedded.version,embedded.bindingIrSha256,model.bindingIrSha256,embedded.runtimeIdentity],[pkg.name,pkg.version,binding,binding,pkg.runtimeIdentity]);
 	assert.equal(sha256(members.get(base+"runtime.json")),pkg.runtimeIdentity);
 	return {facts: {target,archive: file.sha256,inner,files: sha256(canonicalJson(embedded.files)),model: sha256(raw),binding,sourceTree: model.sourceIdentity.sourceTreeSha256,runtime: pkg.runtimeIdentity,contract},lock};

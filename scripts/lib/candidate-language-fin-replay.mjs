@@ -7,19 +7,15 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {inspectLeanProject} from "../../src/analyze/lean-project.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {callbackFinConfiguration,callbackFinFixture,callbackFinReviewedIr} from "../../tests/helpers/callback-fin-fixture.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-import {finBoundaryOutput,finLanguages,finLanguageRoutes,finLanguageTrees,languageFinContract} from "./candidate-language-fin.mjs";
+import {finLanguages,finLanguageRoutes} from "./candidate-language-fin.mjs";
 import {inspectLanguageFinPackage,checkFinVendor} from "./candidate-language-fin-archives.mjs";
+import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
+export {finOrigin} from "./candidate-fin-replay-lanes.mjs";
 
-export const finOrigin={verifier: "470247d9ec2d89c4466c15c258ad5f78dcdb1cc6",run: 48127071511,job: 147692853487};
-const sourceSet="e9506961624599d6335549d4fdf0db88014059ba89a26255fccac2637e24297c";
-const reviewSha="4dba9813f6b740b40b95f1c7bfb2dd2ed46d8db64eba4d200011424dd70c4c67";
 const keys=(o,xs)=>assert.deepEqual(Object.keys(o).sort(),[...xs].sort());
 const digest=s=>assert.match(s,/^[0-9a-f]{64}$/u);
 const once=(events,line)=>assert.equal(events.filter(s=>s===line).length,1,line);
-const caller=(h,ext)=>"tests/fixtures/callback-fin-consumers/"+h+"."+ext;
-const bounds=ext=>"tests/fixtures/candidate-fin-consumers/bounds."+ext;
 
 /**
  * Validate the digest-bound outcome from both deployment locations, including the extra host requirements.
@@ -27,12 +23,13 @@ const bounds=ext=>"tests/fixtures/candidate-fin-consumers/bounds."+ext;
  * @param host - Python, Ruby or Rust.
  * @param trace - Installed observations from the authenticated job.
  * @param expected - Independent archive and client identities, interpreter floor or offline registry.
+ * @param suite - Original or optional-reply client suite, from the verifier.
  */
-export function checkLanguageFinTrace(host,trace,expected)
+export function checkLanguageFinTrace(host,trace,expected,suite="language-fin")
 {
 	const common=["archive","source","bounds","observations"],extra={python: ["version","interpreter","inner","baseline"],ruby: ["interpreter"],rust: ["lock","executables","registry","sourceRemoved"]};
 	keys(trace,[...common,...extra[host]]);for(const k of common.slice(0,3)) assert.equal(trace[k],expected[k],k);
-	const outputs=["callback-fin-language-ok:"+finLanguages[host].checks+"\n",finBoundaryOutput];
+	const outputs=finReplayLane(suite).expected(host);
 	assert.deepEqual(trace.observations,[false,true].map(relocated=>({relocated,outputs})));
 	if(host==="python")
 	{assert.equal(trace.version,expected.version);assert.equal(trace.inner,expected.inner);digest(trace.baseline);}
@@ -52,36 +49,38 @@ export function checkLanguageFinTrace(host,trace,expected)
  * @param route - Ordinary or reviewed source.
  * @param blob - Immutable Git blob reader taking commit and path.
  * @param events - Original first-attempt log lines without timestamps.
+ * @param suite - The named first-attempt job, selected independently of the ZIP.
  */
-export async function replayLanguageFinRoute(root,route,blob,events)
+export async function replayLanguageFinRoute(root,route,blob,events,suite="language-fin")
 {
 	assert.ok(finLanguageRoutes.includes(route));const reviewed=route==="reviewed";
+	const lane=finReplayLane(suite),{sourceSet,reviewSha}=lane,optional=suite==="option-fin";
 	const configFile="lean-bridge.exports.json",reviewFile="api.binding-ir.json";
 	const names=["handoff","vendor","model.json","comparison.json",configFile,...reviewed?[reviewFile]:[]];
 	assert.deepEqual((await readdir(root)).sort(),names.sort());
 	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(c));
-	keys(c,["schemaVersion","candidate","verifier","route","sources","contract","tools","builds","runs"]);
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route],[1,corpusCandidate,finOrigin.verifier,route]);
+	keys(c,["schemaVersion","candidate","verifier","route","sources","contract","tools","builds","runs",...optional?["suite"]:[]]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route],[1,corpusCandidate,lane.verifier,route]);if(optional) assert.equal(c.suite,suite);
 	once(events,route+" candidate language Fin receipt "+sha256(raw));
-	const source={},review=callbackFinReviewedIr();assert.equal(sha256(canonicalJson(review)),reviewSha);
-	const profiles=Object.entries(finLanguages),targets=Object.fromEntries(profiles.map(([,v])=>[v.target,{name: "reviewedcallbacks",version: "1.0.0"}]));
-	const config={...callbackFinConfiguration(route),targets};const project=await mkdtemp(join(tmpdir(),"lb-verify-fin-author-"));let sourceTree;
+	const source={},review=lane.review();assert.equal(sha256(canonicalJson(review)),reviewSha);
+	const profiles=Object.entries(finLanguages),targets=Object.fromEntries(profiles.map(([,v])=>[v.target,{name: lane.packageName,version: "1.0.0"}]));
+	const config={...lane.configure(route),targets};const project=await mkdtemp(join(tmpdir(),"lb-verify-fin-author-"));let sourceTree;
 	try
 	{
-		for(const name of ["LICENSE","ReviewedCallbacks.lean","lakefile.toml","lean-toolchain","package.json"])
-		{const p=callbackFinFixture+"/"+name,b=blob(corpusCandidate,p);source[p]=sha256(b);await writeFile(join(project,name),b,{flag: "wx"});}
+		for(const name of ["LICENSE",lane.leanFile,"lakefile.toml","lean-toolchain","package.json"])
+		{const p=lane.fixture+"/"+name,b=blob(corpusCandidate,p);source[p]=sha256(b);await writeFile(join(project,name),b,{flag: "wx"});}
 		for(const [name,value] of [[configFile,config],...reviewed?[[reviewFile,review]]:[]])
 		{const b=await readFile(join(root,name));assert.equal(b.toString(),canonicalJson(value));await writeFile(join(project,name),b,{flag: "wx"});}
 		({sourceTreeSha256: sourceTree}=await inspectLeanProject(project));
 	}
 	finally
 	{await rm(project,{recursive: true});}
-	assert.equal(sourceTree,finLanguageTrees[route]);
+	assert.equal(sourceTree,lane.trees[route]);
 	for(const [h,{ext}] of profiles)
-	{const p=caller(h,ext),q=bounds(ext);source[p]=sha256(blob(corpusCandidate,p));source[q]=sha256(blob(finOrigin.verifier,q));}
+	{const p=lane.source(h,ext),q=lane.bounds(ext);source[p]=sha256(blob(optional?lane.verifier:corpusCandidate,p));source[q]=sha256(blob(lane.verifier,q));}
 	assert.equal(sha256(canonicalJson(source)),sourceSet);assert.deepEqual(source,c.sources);
 	const modelRaw=await readFile(join(root,"model.json")),m=JSON.parse(modelRaw),model=sha256(modelRaw),binding=hashBindingIr(m.bindingIr);
-	const contract=languageFinContract(m.bindingIr);assert.deepEqual(contract,languageFinContract(review));assert.deepEqual(c.contract,contract);
+	const contract=lane.contract(m.bindingIr);assert.deepEqual(contract,lane.contract(review));assert.deepEqual(c.contract,contract);
 	assert.deepEqual([m.bindingIrSha256,m.sourceIdentity.sourceTreeSha256],[binding,sourceTree]);
 	const handoff=join(root,"handoff"),{receipt: r,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 	assert.equal(result.archives,3);assert.deepEqual(r.packages.map(p=>p.target).sort(),Object.keys(targets).sort());
@@ -95,21 +94,21 @@ export async function replayLanguageFinRoute(root,route,blob,events)
 	const packages={},runs=c.runs;let vendor;
 	for(const [host,{ext,target}] of profiles)
 	{
-		const pkg=r.packages.find(p=>p.target===target),{facts,lock}=await inspectLanguageFinPackage(handoff,pkg,route);
+		const pkg=r.packages.find(p=>p.target===target),{facts,lock}=await inspectLanguageFinPackage(handoff,pkg,route,suite);
 		packages[host]=facts;assert.deepEqual([facts.contract,facts.model,facts.binding,facts.sourceTree,facts.runtime],[contract,model,binding,sourceTree,runtime]);
-		const expected={archive: facts.archive,source: source[caller(host,ext)],bounds: source[bounds(ext)],inner: facts.inner};
+		const expected={archive: facts.archive,source: source[lane.source(host,ext)],bounds: source[lane.bounds(ext)],inner: facts.inner};
 		once(events,route+" "+host+" installed and relocated Fin callers "+sha256(canonicalJson(runs[host])));
 		if(host==="python")
 		{
 			assert.equal(runs.python.length,2);
-			for(const [i,v] of ["3.11.18","3.12.16"].entries()) checkLanguageFinTrace(host,runs.python[i],{...expected,version: v});
+			for(const [i,v] of ["3.11.18","3.12.16"].entries()) checkLanguageFinTrace(host,runs.python[i],{...expected,version: v},suite);
 			assert.notEqual(runs.python[0].interpreter,runs.python[1].interpreter);
 		}
 		else
 		{
 			if(host==="rust")
 			{vendor=await checkFinVendor(join(root,"vendor"),lock);expected.registry=vendor.archive;}
-			checkLanguageFinTrace(host,runs[host],expected);
+			checkLanguageFinTrace(host,runs[host],expected,suite);
 		}
 	}
 	return {route,comparison: sha256(raw),sourceSet,sourceTree,receipt,model,binding,runtime,contract,packages,vendor,runs,tools: c.tools};
