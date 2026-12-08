@@ -109,6 +109,19 @@ node scripts/check-nominal-subtype-candidate.mjs \
   226b7fe8db2bfef130b0587bcfabd9b218e1f759 47795643655 build/npm-47795643655-replay
 ```
 
+### Replaying the original Maven, WIT and PHP proof packages
+
+The [hosted archive checker](https://github.com/seanmorris/lean-bridge/actions/runs/48031484750) reads the original uploads from the [direct proof run](https://github.com/seanmorris/lean-bridge/actions/runs/48010228804). It processes Maven, WIT and PHP in sequence on one runner. It checks the delivered Java method descriptor, the WIT component and its interface, and the generated PHP APIs. It does not rebuild the packages.
+
+After a successful hosted run, verify its compact output with:
+
+```sh
+node scripts/replay-candidate-proof-archives.mjs \
+  5060522d8670d6a2274dd15cdfe784982de11f83 48031484750 build/proof-archives-replay
+```
+
+The local replay keeps only the small output. It authenticates each original compressed upload in temporary storage before moving to the next. An extra erased parameter and the public signature are the two positions at issue here; these replays do not exercise proof-valued results, fields or callbacks.
+
 ## Reconciliation against the previous candidate
 
 The [old ledger](../candidate-95fcc027/README.md) remains valid for its own revision. The two candidate trees differ only in `nix/component-engine-source-boundary.json`; the fixture sources and the type inventory blob are unchanged. Hashing each exact Git tree's engine inputs using `identifyBuildEngine` yields 175 files on the old revision and 179 on the new one, with different engine identities.

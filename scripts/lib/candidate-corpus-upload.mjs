@@ -12,6 +12,7 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 const lanes = {
 	"npm-corpus": ["Installed primitive callbacks, structured callbacks and record fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
 	, "python-proof": ["Install the original proof wheels on CPython 3.11 and 3.12",1,2,"Install locked checker dependencies","Replay the original upload and run both installed callers","Retain the two-floor receipt and original route reports"]
+	, "proof-archives": ["Verify original Maven, WIT and PHP proof archives",2,4,"Install locked checker dependencies","Replay the three original uploads serially","Retain compact replays and original route records"]
 	, "python-corpus": ["Installed Python primitive callbacks, structured callbacks and compounds",460,500,"Select CPython 3.11","Select CPython 3.12","Prepare the isolated Python type checker","Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
 	, "ruby-corpus": ["Installed Ruby primitive callbacks, structured callbacks and compounds",460,500,"Select MRI Ruby 3.3","Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
 	, "npm-fields": ["Installed list, compound, alias, variant and recursive fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]

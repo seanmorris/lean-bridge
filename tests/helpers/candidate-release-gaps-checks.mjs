@@ -22,6 +22,7 @@ import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
 import { addPythonCorpusCells,assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
 import { addCallableIdentityCells,directIdentityContract } from "../../scripts/lib/candidate-callable-identity.mjs";
+import { checkProofArchiveCells } from "../../scripts/lib/candidate-proof-archive-cells.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { pythonPositionFacts } from "../../scripts/lib/candidate-python-positions.mjs";
 import { addRubyCells,mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
@@ -59,6 +60,22 @@ test("Python corpus requires independent relocated callers on both floors, inclu
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("WIT proof replay requires both a relocated unary call and the public rejection of three arguments",()=>{
+	const hash="a".repeat(64),candidate="b".repeat(40),route="ordinary",files={"archives/directprooferasure-1.0.0-wit-wasi.tar.gz": hash};
+	const closure={receiptSha256: hash,packageFileSetSha256: hash};
+	const o={profile: "wit-wasi",checks: 1005,proofSlots: 0,runtimeParameters: 1,compilerFreePath: true,offlineInstall: true,consumerSha256: hash,headerSha256: hash,witSha256: hash,closure};
+	o.executions=[false,true].map(relocated=>({checks: 1005,relocated}));
+	o.negativeProofArgument={rejected: true,relocated: true,suppliedArguments: 3,diagnostic: "Unknown export, invalid WIT input or 16 MiB conversion limit"};
+	const surfaces={...closure,archive: hash,header: hash,wit: hash,component: hash,runtime: hash};
+	const row={route,receipt: hash,surface: {files,surfaces,observation: [o],receipt: hash},build: {archives: files,packageSetReceiptSha256: hash}};
+	row.verified={route,producerCommit: candidate,profile: "wit-wasi",checks: 1005,executions: 2,rejectedProofArguments: 1};
+	checkProofArchiveCells("wit",row,candidate);
+	for(const change of [x=>{x.witSha256="b".repeat(64);},x=>{x.negativeProofArgument.suppliedArguments=1;},x=>{x.executions.pop();}])
+	{
+		const copy=structuredClone(row); change(copy.surface.observation[0]); assert.throws(()=>checkProofArchiveCells("wit",copy,candidate));
+	}
+});
 
 test("Python acceptance preserves the original oracle and refuses a missing floor, fault run or relocation",()=>{
 	const ledger=JSON.parse(receiptBytes("ledger")),base=new Map(); addOracleCells(base,ledger,receiptBytes);
