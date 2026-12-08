@@ -10,9 +10,23 @@ import { jvmCallerEvidence,jvmFixtures } from "../../scripts/lib/candidate-jvm-c
 import { observeJvmHandoff,stageObservedJvmTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { createPackageSetHandoff,retainPackageSetEvidence } from "./package-set.mjs";
 import { structuredExampleSource } from "../../scripts/lib/candidate-jvm-doc-example.mjs";
-import { addPartialJvmCells } from "../../scripts/lib/candidate-jvm-positions.mjs";
+import { addPartialJvmCells,addStructuredJvmCells } from "../../scripts/lib/candidate-jvm-positions.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
+
+test("structured JVM evidence adds 96 unique cells, preserving overlap and the compiled alias boundary",async()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url), raw=new Map();
+	for(const key of ["ledger","jvm-partial-corpus","jvm-partial-positions","jvm-structured-corpus","jvm-structured-positions"])
+		raw.set(key,await readFile(new URL(key+".json",dir)));
+	const read=key=>raw.get(key), ledger=JSON.parse(read("ledger")), exact=new Map();
+	addPartialJvmCells(exact,ledger,read); addStructuredJvmCells(exact,ledger,read);
+	assert.equal(exact.size,432); assert.equal(exact.get("java/tuple/reviewed-ir/parameter").evidence,"jvm-partial-compounds");
+	assert.ok(exact.has("kotlin/option/reviewed-ir/callback-result")); assert.ok(!exact.has("java/alias/reviewed-ir/callback-result"));
+	assert.ok(!exact.has("java/recursive/ordinary-source/parameter")); assert.throws(()=>addStructuredJvmCells(new Map(),ledger,read));
+	const pos=JSON.parse(read("jvm-structured-positions")); pos.results["structured-callables"].facts.at(-1).positions.push("callback-result");
+	const bytes=Buffer.from(JSON.stringify(pos)), key="jvm-structured-positions";
+	assert.throws(()=>addStructuredJvmCells(new Map(),{...ledger,jvmStructured: {...ledger.jvmStructured,[key]: sha256(bytes)}},k=>k===key ? bytes : read(k)));
+});
 
 test("the observer retains a closed receipt set without modifying or wiring the consumer",async t=>{
 	const {root: handoff,receiptPath} = await createPackageSetHandoff(t);

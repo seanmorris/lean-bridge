@@ -8,7 +8,7 @@ import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
 import { nativePulseCells } from "./lib/candidate-native-pulse-cells.mjs";
 import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
-import { addPartialJvmCells } from "./lib/candidate-jvm-positions.mjs";
+import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -25,6 +25,7 @@ if(key==="226b7fe8")
 {
 	addDirectNpmSlices(slices,ledger,read); addNpmExportCells(exact,ledger,read);
 	addPartialJvmCells(exact,ledger,read);
+	addStructuredJvmCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);

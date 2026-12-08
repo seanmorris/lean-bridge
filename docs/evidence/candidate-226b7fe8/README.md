@@ -4,7 +4,7 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
-4,994 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+4,898 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |
@@ -31,7 +31,7 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-native-delivery.mjs \
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
 
-**1,738 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells matched to historical tests. The [direct export review](npm-export-positions.json) adds 200 from the same installed packages: ten shapes passed as the first argument and returned by the public function. Together they cover 950 primitive and 380 collection cells. The [two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure; no structured callback positions were accepted from it.
+**1,834 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells. The [direct export review](npm-export-positions.json) adds 200 from the same installed packages. Together they cover 950 primitive and 380 collection cells. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
 
 The five nominal-Subtype receipts cover 60: 12 for Node JavaScript and strict TypeScript, 18 for browser JavaScript, React and workers, 6 for Python, 12 for C and C++, and 12 for Java and Kotlin. Each nominal receipt covers primitive-base Subtypes at parameter, result and field positions through ordinary and reviewed authoring; result-only evidence applies only to outputs.
 

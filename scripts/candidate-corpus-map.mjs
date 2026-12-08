@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { candidateGapRows,nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
-import { addPartialJvmCells } from "./lib/candidate-jvm-positions.mjs";
+import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
 const dir = new URL("../docs/evidence/candidate-226b7fe8/",import.meta.url);
@@ -15,6 +15,7 @@ const ledger = JSON.parse(read("ledger")), slices = nominalCandidateSlices(ledge
 addDirectNpmSlices(slices,ledger,read);
 const exact = new Map(); addNpmExportCells(exact,ledger,read);
 addPartialJvmCells(exact,ledger,read);
+addStructuredJvmCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));

@@ -1,0 +1,120 @@
+{
+  "base": "d6a046f06bdb835f4d4c9745353758f002d65c1344274a8c77d4dd5f169cd89f",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "results": {
+    "structured-callables": {
+      "facts": [
+        {
+          "callback": "bridge:Callback0d5702fb527140b985f2",
+          "export": "lean:Structured.callArray",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "array"
+        },
+        {
+          "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+          "export": "lean:Structured.callList",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "list"
+        },
+        {
+          "callback": "bridge:Callback66003fa3e74b7a3e871d",
+          "export": "lean:Structured.callOption",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "option"
+        },
+        {
+          "callback": "bridge:Callbackac730f95379041fc59fe",
+          "export": "lean:Structured.callResult",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "result"
+        },
+        {
+          "callback": "bridge:Callback408e3ae09cf3321a10a0",
+          "export": "lean:Structured.callTuple",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "tuple"
+        },
+        {
+          "callback": "bridge:Callback496663587973650f6f39",
+          "export": "lean:Structured.callRecord",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "record"
+        },
+        {
+          "callback": "bridge:Callbackc09a6857b525111d0a7d",
+          "export": "lean:Structured.callVariant",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "variant"
+        },
+        {
+          "callback": "bridge:Callback496663587973650f6f39",
+          "export": "lean:Structured.callAlias",
+          "positions": [
+            "parameter",
+            "result"
+          ],
+          "shape": "alias"
+        }
+      ],
+      "routes": [
+        {
+          "bindingIr": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+          "callers": [
+            "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+          ],
+          "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+          "path": "ordinary-source",
+          "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830"
+        },
+        {
+          "bindingIr": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+          "callers": [
+            "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+          ],
+          "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+          "path": "reviewed-ir",
+          "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "jvm-structured-positions"
+}

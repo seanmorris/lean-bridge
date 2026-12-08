@@ -104,6 +104,8 @@ node scripts/replay-candidate-jvm-positions.mjs \
   /path/to/checkout-at-226b7fe8 build/jvm-partial/positions.json
 ```
 
+The JVM retry's [position review](jvm-structured-positions.json) identifies 120 observations on Java and Kotlin, ordinary and reviewed: 24 arguments and returns already covered by the compound suite, and 96 new positions. The installed alias export takes and returns the named alias; the callback in the compiled model takes and returns the underlying record. Only the two direct alias positions count. Recursive values, record fields and uninspected Unit callback arguments get no credit from this retry.
+
 ### One Lean oracle, four downstream packages
 
 The `oracle-native` lane runs the candidate’s shop and telemetry projects through both author routes. For each project and route it builds twice, then runs the C, C++, Python and Ruby clients against the installed packages. Each client compares its results with the Lean oracle for that project. A second Python interpreter installs the same wheel in a fresh environment.

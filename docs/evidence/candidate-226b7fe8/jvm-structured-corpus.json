@@ -1,0 +1,295 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "failures": [],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:91a7d9dca10d340972bf17d91831f75e6baccc9c00ff52bc053417a89fae2327",
+      "bytes": 211642687,
+      "createdAt": "2026-12-08T06:53:56Z",
+      "expiresAt": "2027-01-07T06:53:54Z",
+      "id": 16142549173,
+      "name": "candidate-jvm-structured-226b7fe8db2bfef130b0587bcfabd9b218e1f759-f757f9e619dcbdcc727a244b4621e7b21aa1f0e8",
+      "sha256": "91a7d9dca10d340972bf17d91831f75e6baccc9c00ff52bc053417a89fae2327"
+    },
+    "createdAt": "2026-12-08T06:42:17Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T06:53:59Z",
+      "id": 147267059247,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed Java and Kotlin structured callbacks with named documentation examples",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085648",
+      "startedAt": "2026-12-08T06:42:19Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48004411333,
+    "updatedAt": "2026-12-08T06:54:00Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48004411333",
+    "workflow": ".github/workflows/candidate-jvm-corpus.yml"
+  },
+  "logSha256": "70079f73698b7c6ba217448df76bbacc877e9faa1c37fc04d7a8313022b538af",
+  "originals": {
+    "structured-callables": {
+      "first": {
+        "report": "a84ca7ab6f4df86e62ac0b3a3f8502e2e4efbeb8aed6dc08ba043770277e9ac5",
+        "tap": "5c09680097314e55008b479d2fb4c69257bf64dd7479d63b4f13028949564efa",
+        "test": "f2b6294ffeccc4276ec56a2e4ae1af6182396c2867091553bc34c855e4e76e1b"
+      },
+      "second": {
+        "report": "276e82af15775d56a3822dec3229300476923518a8b72bbfc58570c75e964100",
+        "tap": "954bac48367619259e5c4f2f9a430b5027552645663868dbb680c2d9e71214a7",
+        "test": "f2b6294ffeccc4276ec56a2e4ae1af6182396c2867091553bc34c855e4e76e1b"
+      }
+    }
+  },
+  "results": {
+    "structured-callables": [
+      {
+        "artifacts": [
+          {
+            "bytes": 51693382,
+            "path": "archives/structured-1.0.0.jar",
+            "sha256": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842"
+          },
+          {
+            "bytes": 620,
+            "path": "archives/structured-1.0.0.pom",
+            "sha256": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          }
+        ],
+        "bindingIr": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+        "callers": [
+          {
+            "checks": 257978,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "257978"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "807"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "ef32fe2785fb90b6b0dceca9f6df100893e7e6b066f06d66b0d4ecfdec8bead1",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/async-result",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/kotlin-record"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+          },
+          {
+            "checks": 177270,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "177270"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "789"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "ef32fe2785fb90b6b0dceca9f6df100893e7e6b066f06d66b0d4ecfdec8bead1",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/null-record",
+              "structured/null-callback",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/java-record",
+              "structured/async-result"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9",
+            "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+          }
+        ],
+        "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+        "path": "ordinary-source",
+        "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "e4bf29cab808f4f8a4247c7d29f75d9e4e6399fd82096045d9d19c51f8881edf"
+      },
+      {
+        "artifacts": [
+          {
+            "bytes": 51704376,
+            "path": "archives/structured-1.0.0.jar",
+            "sha256": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb"
+          },
+          {
+            "bytes": 620,
+            "path": "archives/structured-1.0.0.pom",
+            "sha256": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          }
+        ],
+        "bindingIr": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+        "callers": [
+          {
+            "checks": 257978,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "257978"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "807"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "c6760b2db2f8fdb648e46cb8688d270de6d8c0030476f3463adf52c329673c75",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/async-result",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/kotlin-record"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+          },
+          {
+            "checks": 177270,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "177270"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "789"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "c6760b2db2f8fdb648e46cb8688d270de6d8c0030476f3463adf52c329673c75",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/null-record",
+              "structured/null-callback",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/java-record",
+              "structured/async-result"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9",
+            "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+          }
+        ],
+        "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+        "path": "reviewed-ir",
+        "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "954dc1bc404fa555d89a55df2040dbea18cddf61e1857272b6c18f593f99bd56"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "direct-jvm-structured",
+  "tools": {
+    "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39",
+    "java": "openjdk version \"22.0.2\" 2024-07-16",
+    "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "maven": "Apache Maven 3.8.7"
+  },
+  "verifier": "f757f9e619dcbdcc727a244b4621e7b21aa1f0e8"
+}
