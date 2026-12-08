@@ -19,8 +19,9 @@ const sum=async path=>sha256(await readFile(path));
  * @param toolchain - Original compiler digest.
  * @param files - Trusted suite's candidate-relative client paths.
  * @param threaded - Start the original file entry point so pthread workers do not inherit eval-mode flags.
+ * @param resolveSource - Locate an authenticated caller supplied by the candidate or by a separately pinned verifier.
  */
-export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,threaded=false)
+export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,threaded=false,resolveSource=p=>join(cwd,"tests/fixtures",p))
 {
 	const {receipt: {packages},result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 	assert.equal(result.receiptSha256,report.receiptSha256);
@@ -33,7 +34,7 @@ export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,thr
 		execFileSync("npm",["install","--offline","--ignore-scripts","--no-fund","--no-audit","--cache",join(scratch,"empty-cache"),...packages.map(p=>join(handoff,p.artifacts[0].path))],{cwd: app,env: {...process.env,npm_config_offline: "true"}});
 		for(const [name,path] of Object.entries(files)) if(!["page.mjs","worker.mjs"].includes(name))
 		{
-			const src=join(cwd,"tests/fixtures",path);assert.equal(await sum(src),report.sourceHashes[name],name);
+			const src=resolveSource(path);assert.equal(await sum(src),report.sourceHashes[name],name);
 			await copyFile(src,join(app,name));
 		}
 		await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));

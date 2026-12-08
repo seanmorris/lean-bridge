@@ -8,6 +8,16 @@ import {addFiveIdentityCells} from "../../scripts/lib/candidate-five-identity-ce
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkTicketReport,ticketContract,ticketFiles,ticketSuites} from "../../scripts/lib/candidate-ticket.mjs";
 import {ownedDotnetCallbacksReviewedIr} from "./owned-dotnet-callback-fixture.mjs";
+import {ticketFieldContract,ticketFieldResult,checkTicketFieldBrowser} from "../../scripts/lib/candidate-ticket-field.mjs";
+
+test("a resource field requires the nominal Ticket on both sides of the echo and valid independent browser observations",()=>{
+	const ir=ownedDotnetCallbacksReviewedIr(),c=ticketFieldContract(ir);assert.deepEqual(c,{record: "lean:Owned.Bundle",field: "primary",resource: "lean:Owned.Ticket",echo: "lean:Owned.echoRecord"});
+	for(const mutate of [d=>{d.types.find(t=>t.id===c.record).fields[0].type={kind: "primitive",name: "nat"};},d=>{d.types.find(t=>t.id===c.resource).host={targets: ["javascript"]};},d=>{d.declarations.find(v=>v.id===c.echo).result.ownership="copy";}])
+	{const bad=structuredClone(ir);mutate(bad);assert.throws(()=>ticketFieldContract(bad));}
+	const obs={page: ticketFieldResult(false),react: ticketFieldResult(true),worker: ticketFieldResult(true)};checkTicketFieldBrowser(obs);
+	for(const mutate of [o=>{o.react=o.page;},o=>{o.worker.rejected.pop();},o=>{o.page.recovery="0";},o=>{o.page.after=1;}])
+	{const bad=structuredClone(obs);mutate(bad);assert.throws(()=>checkTicketFieldBrowser(bad));}
+});
 
 const blob=path=>execFileSync("git",["show",corpusCandidate+":"+path]);
 test("only the pinned Ticket packages qualify both routes and all five host profiles",()=>{
