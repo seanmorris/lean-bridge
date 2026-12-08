@@ -20,6 +20,7 @@ import { addNativeFieldCells } from "./lib/candidate-native-field-cells.mjs";
 import { addJvmFieldCells } from "./lib/candidate-jvm-field-cells.mjs";
 import { addInstalledFieldCells } from "./lib/candidate-installed-fields-cells.mjs";
 import { addComponentFieldCells } from "./lib/candidate-component-field-cells.mjs";
+import { addPhpWasmFieldCells } from "./lib/candidate-php-wasm-field-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.mjs";
@@ -50,6 +51,7 @@ addInstalledFieldCells(exact,ledger,read);
 addComponentFieldCells(exact,ledger,read);
 addPhpCorpusCells(exact,ledger,read);
 addPhpWasmCells(exact,ledger,read);
+addPhpWasmFieldCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
 addWitCorpusCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
@@ -118,7 +120,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	if(exact.has(row.id))
 	{
 		const evidence=exact.get(row.id).evidence;
-		const group=["php-collections","wit-collections"].includes(evidence) ? componentFieldAccepted : ["dotnet-collections","rust-collections","python-collections","ruby-collections"].includes(evidence) ? installedFieldAccepted
+		const group=["php-collections","wit-collections","php-wasm-collections"].includes(evidence) ? componentFieldAccepted : ["dotnet-collections","rust-collections","python-collections","ruby-collections"].includes(evidence) ? installedFieldAccepted
 			: evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
 				: evidence==="jvm-collections" ? jvmFieldAccepted : evidence==="native-collections" ? nativeFieldAccepted : ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 					: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;

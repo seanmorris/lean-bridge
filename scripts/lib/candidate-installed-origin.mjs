@@ -20,6 +20,18 @@ const witStructuredRetry={
 	, only: "wit-structured-callables"
 	, skippedUploads: ["wit-callables","wit-compounds"]
 };
+export const phpWasmFieldOrigin={
+	...installedSuiteLanes.phpWasm
+	, verifier: "13b76c3d7f9adcc02874e7e4159e305b7ff8144d"
+	, run: 48082857861
+	, job: 147535288554
+	, tag: "php-wasm-fields"
+	, title: "Installed wasm32 PHP record fields"
+	, only: "php-wasm-collections"
+	, scope: "installed-php-wasm-record-fields",requireSuccess: true
+	, skippedUploads: ["php-wasm-callables","php-wasm-compounds","php-wasm-structured-callables"]
+	, verifierInputs: ["docs/php.md","tests/helpers/php-wasm-collection-fixture.mjs","tests/fixtures/collection-consumers/php-wasm.php","tests/helpers/collection-fixture.mjs"]
+};
 
 /**
  * Only the incomplete structured suite moves to a second producer; the two
@@ -44,7 +56,7 @@ export function witSuiteLane(suite)
  */
 export function checkInstalledSuiteOrigin(lane,suite,run,job,a)
 {
-	assert.ok(["callables","compounds","structured-callables"].some(s=>suite===lane.host+"-"+s)); const {verifier}=lane,repo="seanmorris/lean-bridge";
+	assert.ok(lane.only===suite || ["callables","compounds","structured-callables"].some(s=>suite===lane.host+"-"+s)); const {verifier}=lane,repo="seanmorris/lean-bridge";
 	if(lane.only) assert.equal(suite,lane.only);
 	assert.deepEqual([run.id,job.id,run.head_sha,job.head_sha],[lane.run,lane.job,verifier,verifier]);
 	assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,repo]);
@@ -52,6 +64,7 @@ export function checkInstalledSuiteOrigin(lane,suite,run,job,a)
 	assert.deepEqual([job.run_id,run.run_attempt,job.run_attempt,job.name],[run.id,1,1,lane.title]);
 	assert.ok(job.labels.includes("ubuntu-24.04")); assert.deepEqual([run.status,job.status],["completed","completed"]);
 	assert.ok(["success","failure"].includes(run.conclusion)); assert.equal(job.conclusion,run.conclusion);
+	if(lane.requireSuccess) assert.equal(job.conclusion,"success");
 	const step=name=>job.steps.filter(s=>s.name===name).map(s=>s.conclusion);
 	for(const name of [...lane.setup,lane.uploadStep??"Retain "+suite+" originals"]) assert.deepEqual(step(name),["success"]);
 	for(const other of lane.skippedUploads??[]) assert.deepEqual(step("Retain "+other+" originals"),["skipped"]);

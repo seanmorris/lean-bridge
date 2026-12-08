@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile,realpath,writeFile } from "node:fs/promises";
 import { join,resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 import { corpusApi } from "./candidate-corpus-upload.mjs";
@@ -20,11 +21,12 @@ import { checkInstalledSuiteOrigin } from "./candidate-installed-origin.mjs";
  */
 export async function replayInstalledSuite(lane,args,checkBuild,inspect)
 {
-	const [checkout,suite,out,saved,...extra]=args;assert.ok(["callables","compounds","structured-callables"].some(s=>suite===lane.host+"-"+s) && out && !extra.length);
+	const [checkout,suite,out,saved,...extra]=args;assert.ok(suite && (suite===lane.only || ["callables","compounds","structured-callables"].some(s=>suite===lane.host+"-"+s)) && out && !extra.length);
 	const cwd=await realpath(checkout),output=resolve(out),previous=saved && await realpath(saved),git=(...xs)=>execFileSync("git",xs,{cwd});
-	process.chdir(cwd);
+	process.chdir(lane.verifierInputs ? fileURLToPath(new URL("../../",import.meta.url)) : cwd);
 	const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate); clean();
+	for(const p of lane.verifierInputs??[]) assert.deepEqual(await readFile(p),git("show",corpusCandidate+":"+p),p);
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=api("jobs/"+lane.job);
 	assert.equal(run.status,"completed","Wait for terminal Actions evidence");
 	const list=api("runs/"+run.id+"/artifacts?per_page=100"); assert.equal(list.artifacts.length,list.total_count); assert.ok(list.total_count<=3);

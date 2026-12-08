@@ -21,6 +21,7 @@ import { addNativeFieldCells } from "./lib/candidate-native-field-cells.mjs";
 import { addJvmFieldCells } from "./lib/candidate-jvm-field-cells.mjs";
 import { addInstalledFieldCells } from "./lib/candidate-installed-fields-cells.mjs";
 import { addComponentFieldCells } from "./lib/candidate-component-field-cells.mjs";
+import { addPhpWasmFieldCells } from "./lib/candidate-php-wasm-field-cells.mjs";
 import { addNativeIoCells } from "./lib/candidate-native-io-cells.mjs";
 import { addNestedBrowserCells } from "./lib/candidate-nested-browser-cells.mjs";
 import { addNestedFinFields } from "./lib/candidate-nested-fin-field.mjs";
@@ -78,6 +79,7 @@ if(key==="226b7fe8")
 	addNativeIoCells(exact,ledger,read);
 	addPhpCorpusCells(exact,ledger,read);
 	addPhpWasmCells(exact,ledger,read);
+	addPhpWasmFieldCells(exact,ledger,read);
 	addWitCorpusCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);
 }
