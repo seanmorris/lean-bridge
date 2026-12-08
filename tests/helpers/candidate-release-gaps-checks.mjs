@@ -21,6 +21,7 @@ import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
 import { assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
+import { addCallableIdentityCells,directIdentityContract } from "../../scripts/lib/candidate-callable-identity.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { pythonPositionFacts } from "../../scripts/lib/candidate-python-positions.mjs";
 import { addRubyCells,mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
@@ -58,6 +59,30 @@ test("Python corpus requires independent relocated callers on both floors, inclu
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("direct callable identity requires a call-scoped borrow and a distinct explicit return lease",()=>{
+	const ir=callableReviewedIr(),actual=directIdentityContract(ir);
+	assert.deepEqual([actual.callback.position,actual.closure.position],["parameter","result"]);
+	assert.notEqual(actual.callback.type,actual.closure.type);
+	const make=ir.declarations.find(d=>d.id===actual.closure.export);
+	make.result.lifetime.scope="call"; assert.throws(()=>directIdentityContract(ir));
+});
+
+test("direct identity cannot count different positions, forged installed tools or a sibling route",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),key="direct-callable-identity",map=new Map();
+	addCallableIdentityCells(map,l,receiptBytes); assert.equal(map.size,40);
+	assert.ok(map.has("browser-worker/closure/reviewed-ir/result")); assert.ok(!map.has("java/closure/reviewed-ir/parameter"));
+	for(const mutate of [
+		r=>{r.bases["npm-direct-corpus"].routes[1].ts.result.expired=false;}
+		, r=>{r.bases["jvm-partial-corpus"].routes[0].callers.kotlin=r.bases["jvm-partial-corpus"].routes[0].callers.java;}
+		, r=>{r.bases["cargo-corpus"].routes[1].contract.closure.position="field";}
+		, r=>{r.bases["rubygems-corpus"].routes[0].archives=r.bases["rubygems-corpus"].routes[1].archives;}
+	]){
+		const receipt=JSON.parse(receiptBytes(key)); mutate(receipt); const bytes=Buffer.from(JSON.stringify(receipt)),empty=new Map();
+		assert.throws(()=>addCallableIdentityCells(empty,{...l,callableIdentity: {...l.callableIdentity,sha256: sha256(bytes)}},k=>k===key ? bytes : receiptBytes(k)));
+		assert.equal(empty.size,0);
+	}
+});
 
 test("accepted Ruby upload adds only new positions and rejects a repinned incomplete replay",()=>{
 	const l=JSON.parse(receiptBytes("ledger")),map=new Map(); addOracleCells(map,l,receiptBytes);
@@ -486,9 +511,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.primitive.withCandidateSlice,1928);
 	assert.equal(families.collection.withCandidateSlice,816);
 	assert.equal(families.proof.withCandidateSlice,48);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2864);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3868);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2904);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3828);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,40],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
 

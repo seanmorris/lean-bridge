@@ -1,0 +1,424 @@
+{
+  "bases": {
+    "cargo-corpus": {
+      "routes": [
+        {
+          "archives": [
+            "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b"
+          ],
+          "binding": "a0cb29a40186b1f1532a259de1ee7a203e078ccda64101296e3989ca10da1a33",
+          "callers": {
+            "rust": {
+              "checks": 35890,
+              "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "35ef10dd6621def6d08aac18a0e4d4489efb7a07719bdf3db301a810b352a983",
+          "ts": null
+        },
+        {
+          "archives": [
+            "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804"
+          ],
+          "binding": "e2c620192998e0295295b6ffb8cbd639dfe7a8526f9e8a6d3dfe2b924810c11e",
+          "callers": {
+            "rust": {
+              "checks": 35890,
+              "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "49eed0284d6b0bae22833d1e101b5b1dc1e781d58f10a447f6138af9d75bf79d",
+          "ts": null
+        }
+      ],
+      "run": 48013241283,
+      "source": "8ae117cc21510771769df5ea9a92c4187b719102b7eb68b5fb4a33ef7cf2299b",
+      "upload": 16146969896,
+      "zip": "ffd83547dd65fd20e89c5c58775189ca4b904ef66c891da00af7ee0a9f31558d"
+    },
+    "jvm-partial-corpus": {
+      "routes": [
+        {
+          "archives": [
+            "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8",
+            "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6"
+          ],
+          "binding": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+          "callers": {
+            "java": {
+              "checks": 66683,
+              "source": "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381"
+            },
+            "kotlin": {
+              "checks": 66655,
+              "source": "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef",
+          "ts": null
+        },
+        {
+          "archives": [
+            "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8",
+            "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6"
+          ],
+          "binding": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+          "callers": {
+            "java": {
+              "checks": 66683,
+              "source": "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381"
+            },
+            "kotlin": {
+              "checks": 66655,
+              "source": "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b",
+          "ts": null
+        }
+      ],
+      "run": 48000637237,
+      "source": "e8870e21898541dcd390e59f637b5cf3dc17acbe4c4c5ad1db271fee66c68b79",
+      "upload": 16141144461,
+      "zip": "a7fdf81f4315d8a6a21fcfc7a309c7b09ea199ece5e58f1181a1362edd484071"
+    },
+    "npm-direct-corpus": {
+      "routes": [
+        {
+          "archives": [
+            "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+            "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          ],
+          "binding": "f901d6053ea05e723900cea9f0880c4e8daa48a0f053e4d75043dd1d68a7b9b2",
+          "callers": {
+            "browser-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-react": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-worker": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-typescript": {
+              "result": {
+                "calls": 2,
+                "disposed": true,
+                "expired": true,
+                "recovered": 42,
+                "values": [
+                  4294967295,
+                  7,
+                  9
+                ]
+              },
+              "source": "be42d1c23882f85b9e364580c989c6f73da95ded9845b3df53dc44dadd09fd57"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+          "ts": {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+            "declarationsSha256": "30c5e367a23f513ff3ff7fcdbd1e3fa4359f237a03afcfc1cc08c13e470d746e",
+            "emittedSha256": "4fc46117932ca76b78a35656e82cf3a584ebefcfd0be3a010d5bc4c7be584edc",
+            "node": "v22.23.5",
+            "receiptSha256": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+            "result": {
+              "calls": 2,
+              "disposed": true,
+              "expired": true,
+              "recovered": 42,
+              "values": [
+                4294967295,
+                7,
+                9
+              ]
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "be42d1c23882f85b9e364580c989c6f73da95ded9845b3df53dc44dadd09fd57",
+            "tsc": "Version 5.9.3"
+          }
+        },
+        {
+          "archives": [
+            "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+            "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          ],
+          "binding": "0702efc374bd1459d44652f26a24fbd9d7b5cd169623165384ffce1513f62497",
+          "callers": {
+            "browser-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-react": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-worker": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-typescript": {
+              "result": {
+                "calls": 2,
+                "disposed": true,
+                "expired": true,
+                "recovered": 42,
+                "values": [
+                  4294967295,
+                  7,
+                  9
+                ]
+              },
+              "source": "be42d1c23882f85b9e364580c989c6f73da95ded9845b3df53dc44dadd09fd57"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+          "ts": {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+            "declarationsSha256": "2d2970c31e31afb61e158a58512b94bd276c292e31f8992c7e3df06a86d696d7",
+            "emittedSha256": "4fc46117932ca76b78a35656e82cf3a584ebefcfd0be3a010d5bc4c7be584edc",
+            "node": "v22.23.5",
+            "receiptSha256": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+            "result": {
+              "calls": 2,
+              "disposed": true,
+              "expired": true,
+              "recovered": 42,
+              "values": [
+                4294967295,
+                7,
+                9
+              ]
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "be42d1c23882f85b9e364580c989c6f73da95ded9845b3df53dc44dadd09fd57",
+            "tsc": "Version 5.9.3"
+          }
+        }
+      ],
+      "run": 47994394749,
+      "source": "423ea3c127bc546cc14ba3fa4391145c69ec119afa538750c5001622306b608d",
+      "upload": 16140352994,
+      "zip": "a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91"
+    },
+    "nuget-corpus": {
+      "routes": [
+        {
+          "archives": [
+            "4ee9a6dc0698ee6bbb82d6b62b2a2e6f74b3070f7a260a2f8345f1be0133cf09"
+          ],
+          "binding": "4625a548b9c211ee419e1ba84526152b1c04ba032b802360b7c17d5dde72957d",
+          "callers": {
+            "dotnet": {
+              "checks": 128247,
+              "source": "26b49c6b0729c74835d7f7479206bc0270c2ef6233cf96a1456d64d1e51f8420"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "e6b1eb930898b481f2da5a885a2219ceb41ababdced8c09ae278a5810c4c24f5",
+          "ts": null
+        },
+        {
+          "archives": [
+            "5e26b27585f089dcf3ca6a9b8dfb2f91b66143c7e4aae82ec7ae49a99657f4f4"
+          ],
+          "binding": "87823312d73d2d765e30be8e7ec3f6175e6dd8b3ca52f9376ce112ee19c389a1",
+          "callers": {
+            "dotnet": {
+              "checks": 128247,
+              "source": "26b49c6b0729c74835d7f7479206bc0270c2ef6233cf96a1456d64d1e51f8420"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "9fa3d740132f28057517b7cccfd15629457e805c906584b5f23a2312243a32e7",
+          "ts": null
+        }
+      ],
+      "run": 48009053988,
+      "source": "edbe8c1ce32faf6c65e45fc1dda6454ea0fba672fc4f9cce2d44a243adbe7c03",
+      "upload": 16145936459,
+      "zip": "bbfa5f38dcc83afd59b981c1aa5f6183a3fe486717277c0d6c0684786a6db271"
+    },
+    "rubygems-corpus": {
+      "routes": [
+        {
+          "archives": [
+            "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6"
+          ],
+          "binding": "9af9d5e235bb442e6dd07d99aa71687ab602cdb88d7d77c6c837d0a102bd5308",
+          "callers": {
+            "ruby": {
+              "checks": 50912,
+              "source": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "82dbe2ef1ae5bf8a8c5946eeee56f60de963bbb9818785a1179a37e3309da4f6",
+          "ts": null
+        },
+        {
+          "archives": [
+            "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f"
+          ],
+          "binding": "f9e5f7635dcd501a82b554df236df0f9056a00a5acbbdc274c7b2e28791db4ce",
+          "callers": {
+            "ruby": {
+              "checks": 50912,
+              "source": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "c30362d9205f972045b36a72e3517afe3e37c6d38881b764dd50aca3a8ec9a34",
+          "ts": null
+        }
+      ],
+      "run": 48025343519,
+      "source": "4bb277165036f51dc371109736fddc481401319debf18d84884b94e8ddf5b5af",
+      "upload": 16152132970,
+      "zip": "98049ef549a2caea9fe4aae419e8288299e2069dab1a53b701ef19c103116860"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "leanSource": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+  "schemaVersion": 1,
+  "scope": "installed-direct-callable-identity"
+}

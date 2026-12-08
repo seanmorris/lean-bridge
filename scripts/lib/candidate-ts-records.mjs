@@ -16,8 +16,9 @@ import { checkFieldCalls } from "./candidate-npm-field-positions.mjs";
  *
  * @param handoff - Directory containing the original component and runtime tarballs.
  * @param pkg - Reviewed fixture package.
+ * @param identity - Run the direct callable identity and lifetime consumer.
  */
-export async function runStrictNpmCaller(handoff,pkg = "records")
+export async function runStrictNpmCaller(handoff,pkg = "records",identity = false)
 {
 	const dir = await realpath(handoff), receiptPath = join(dir,"component-package-receipt.json");
 	const checked = await verifyComponentPackageReceipt({receiptPath});
@@ -27,9 +28,10 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
-	const caller = await readFile(new URL(pkg+".ts",files));
+	if(identity) assert.equal(pkg,"callables");
+	const caller = await readFile(new URL((identity ? "callable-identity" : pkg)+".ts",files));
 	const helperName = isField ? "field-check" : "callback-check";
-	const helper = pkg==="records" || isProof ? null : await readFile(new URL(helperName+".ts",files));
+	const helper = pkg==="records" || isProof || identity ? null : await readFile(new URL(helperName+".ts",files));
 	const npm = await realpath(join(dirname(process.execPath),"npm")), tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc");
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
@@ -50,7 +52,8 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 		, files: ["caller.ts"]}));
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
-		if(pkg==="records")
+		if(identity) assert.deepEqual(result,{calls: 2,values: [4294967295,7,9],expired: true,disposed: true,recovered: 42});
+		else if(pkg==="records")
 		{
 			const expected = ["unit","flag","u8","u16","u32","u64","i8","i16","i32","i64","natural","integer","f32","f64","text","bytes","char","usize","isize"];
 			assert.deepEqual(result,{fields: expected,rejectedFields: expected,emptyArray: true,nestedArrays: true,independentCopies: true});

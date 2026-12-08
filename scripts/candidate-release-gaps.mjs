@@ -12,6 +12,7 @@ import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
+import { addCallableIdentityCells } from "./lib/candidate-callable-identity.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
 import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
@@ -38,6 +39,7 @@ if(key==="226b7fe8")
 	addRubyCells(exact,ledger,read);
 	addNugetCells(exact,ledger,read);
 	addRustCells(exact,ledger,read);
+	addCallableIdentityCells(exact,ledger,read);
 	addDirectProofCells(exact,ledger,read);
 	addPerlProofCells(exact,ledger,read);
 }

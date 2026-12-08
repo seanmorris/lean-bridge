@@ -6,7 +6,7 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
-3,868 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
+3,828 required cells still lack an accepted receipt for this commit. This is an **archive qualification** gap, not a count of unimplemented behaviors. The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:
 
 | Review | Previously in inventory | Additional positions | What to replay |
 | --- | ---: | ---: | --- |
@@ -44,7 +44,9 @@ The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/477956
 
 The [RubyGems receipt](rubygems-corpus.json) covers 220 Ruby positions. Of those, 74 already had a native-oracle receipt; 88 primitive and 58 collection positions are new. Both ordinary and reviewed gems reproduced and the installed callers passed after relocation.
 
-**2,864 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
+The [direct callable identity receipt](direct-callable-identity.json) covers 40 positions: a host callback passed to Lean and a Lean closure returned to the host, on both routes across ten profiles. The two positions are not interchangeable. Neither qualifies callbacks stored in a field, passed down another callback, or returned by a callback. The replay reuses five original uploads; its strict TypeScript caller also checks disposal and recovery against the original installed tarballs.
+
+**2,904 of 6,732 required cells have scoped evidence on this SHA.** The [direct npm batch](npm-direct-corpus.json) covers 1,130 cells, the [export review](npm-export-positions.json) adds 200, and the [installed field batch](npm-field-corpus.json) adds 70. Together they cover all 950 primitive and 450 collection positions across the five npm profiles. The [first two completed Maven suites](jvm-partial-positions.json) add 300 primitive and 36 collection cells. Their [partial receipt](jvm-partial-corpus.json) retains the third suite's failure. The [focused structured retry](jvm-structured-corpus.json) subsequently passed; its [position review](jvm-structured-positions.json) adds 96 distinct collection cells.
 
 The [installed npm proof-erasure receipt](direct-proof-npm.json) covers **20 proof positions**. The two erased Lean binders are absent from both the public parameter list and the signature on each authoring route. Node JavaScript, emitted strict TypeScript, browser JavaScript, React and workers called the installed unary function. This does not qualify proof-valued results, fields or callbacks.
 
