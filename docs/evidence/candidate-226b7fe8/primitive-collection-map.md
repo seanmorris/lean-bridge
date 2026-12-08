@@ -25,3 +25,13 @@ Three original npm fixtures share one locked component engine, runtime and brows
 Together these historical references occur on **890 primitive and 240 collection cells** across Node JavaScript, strict TypeScript, browser JavaScript, React and workers. This is the upper bound to review, **not coverage awarded at dispatch**. Browser engines and repeated builds do not multiply cells. The per-cell map identifies the remaining npm rows and all other consumer profiles.
 
 The hosted verifier checks out the candidate separately and runs its unmodified tests twice with fresh temporary roots. It preserves the original TAP, installed reports, component and runtime tarballs, and package receipts. Each handoff must verify independently; package identities and observed values must agree across builds per author route. Failing fixtures retain their available evidence and do not suppress the other fixtures. Only a CI tag naming the exact verifier commit (or an explicit manual dispatch) starts this job; it does not publish packages or move the PR.
+
+The [first batch](https://github.com/seanmorris/lean-bridge/actions/runs/47994394749/job/147234100342) uses verifier `46d9e4f` to build candidate `226b7fe8`. After a successful upload, replay it into a new directory:
+
+```sh
+mkdir -p build
+TMPDIR="$PWD/build" node scripts/replay-candidate-npm-corpus.mjs \
+  46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39 47994394749 build/npm-corpus-47994394749
+```
+
+Replay verifies the GitHub run and original ZIP digest, both builds' tarballs and receipts, the exact candidate sources and callers, and all three browser reports. A successful replay writes `acceptance.json`; it does not itself change the release ledger.
