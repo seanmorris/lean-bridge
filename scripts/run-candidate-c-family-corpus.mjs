@@ -9,7 +9,7 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","php-native","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","php-native","php-wasm","wit-wasi"].includes(profile));
 assert.ok(only===undefined || (profile==="wit-wasi" && only==="wit-structured-callables"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 if(profile==="php-native")
@@ -22,6 +22,11 @@ if(profile==="wit-wasi")
 {
 	const {witSuites,checkWitBuild}=await import("./lib/candidate-wit-corpus.mjs");
 	suites=only ? {[only]: witSuites[only]} : witSuites; checkBuild=checkWitBuild;
+}
+if(profile==="php-wasm")
+{
+	const {phpWasmSuites,checkPhpWasmBuild}=await import("./lib/candidate-php-wasm-build.mjs");
+	suites=phpWasmSuites; checkBuild=checkPhpWasmBuild;
 }
 const cwd=await realpath(candidate),root=resolve(dest);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
@@ -36,7 +41,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 		const folder=join(dir,pass),scratch=await mkdtemp(join(tmpdir(),"lb-native-build-")); await mkdir(folder);
 		try
 		{
-			const staged=await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder);
+			const staged=await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
 			assert.deepEqual(await readFile(staged),input);
 			const original=join(cwd,"build",fixture,(target==="php" ? "php-native" : target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
@@ -44,7 +49,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{
 				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",staged],{
 					cwd
-					, env: {...process.env,TMPDIR: scratch,["LEAN_BRIDGE_"+target.toUpperCase()+"_"+flag+"_TEST"]: "1"}
+					, env: {...process.env,TMPDIR: scratch,["LEAN_BRIDGE_"+target.toUpperCase().replaceAll("-","_")+"_"+flag+"_TEST"]: "1"}
 					, stdio: ["ignore",tap.fd,tap.fd]
 				});
 			}
@@ -57,8 +62,11 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{
 				assert.deepEqual(rows,baseline,"Independent builds or installed observations disagree: "+suite);
 				// Drop only this fresh second build's identical archive after both bytes and execution match.
-				for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
-				assert.deepEqual(await checkBuild(folder,suite,first),baseline);
+				if(profile!=="php-wasm")
+				{
+					for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
+					assert.deepEqual(await checkBuild(folder,suite,first),baseline);
+				}
 				clean(); const comparison=canonicalJson({
 					candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,suite
 					, test: sha256(input),rows

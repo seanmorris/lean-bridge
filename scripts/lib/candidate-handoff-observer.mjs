@@ -116,7 +116,25 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			, "}",""
 		].join("\n"),{flag: "wx"});
 	}
-	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper) && !(rust && p===vendorHelper) && !((native || wit) && p===install))))
+	const wasmInstall="copied-fixture-php-wasm.mjs",wasm=profile==="php-wasm" && relative!=="php-wasm-compounds.test.mjs";
+	if(wasm)
+	{
+		assert.ok(imports.includes(wasmInstall)); const uri=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",wasmInstall)).href);
+		await writeFile(join(helpers,wasmInstall),[
+			"import {installCopiedPhpWasm as original} from "+uri+";"
+			, "export * from "+uri+";"
+			, "import {readFile} from 'node:fs/promises';"
+			, "import {join} from 'node:path';"
+			, "import {retainWasmCaller} from "+JSON.stringify(new URL("./candidate-php-wasm-caller.mjs",import.meta.url).href)+";"
+			, "export async function installCopiedPhpWasm(options) {"
+			, "  const receipt=await readFile(join(options.handoff,'package-set-receipt.json'));"
+			, "  const result=await original({...options,fixture:{...options.fixture,attestDeployment:true,removeHandoff:true}});"
+			, "  await retainWasmCaller(options,receipt,result,"+JSON.stringify(folder)+");"
+			, "  return result;"
+			, "}",""
+		].join("\n"),{flag: "wx"});
+	}
+	for(const name of new Set(imports.filter(p=>p!=="package-set.mjs" && !(namedExample && p===docsHelper) && !(rust && p===vendorHelper) && !((native || wit) && p===install) && !(wasm && p===wasmInstall))))
 		await symlink(join(candidate,"tests/helpers",name),join(helpers,name));
 	const helper = JSON.stringify(pathToFileURL(join(candidate,"tests/helpers/package-set.mjs")).href);
 	await writeFile(join(helpers,"package-set.mjs"),[

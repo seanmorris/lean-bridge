@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { observeJvmHandoff,stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { checkPhpWasmHandoff } from "../../scripts/lib/candidate-php-wasm-handoff.mjs";
+import { retainWasmCaller } from "../../scripts/lib/candidate-php-wasm-caller.mjs";
+import { phpWasmSuites } from "../../scripts/lib/candidate-php-wasm-build.mjs";
+import { sha256 } from "../../src/capsule/node.mjs";
 
 test("both original compound handoffs agree on the PHP-Wasm package graph, not native PHP",async()=>{
 	const d=JSON.parse(await readFile(new URL("../../docs/evidence/php-wasm-compounds-20260920.json",import.meta.url)));
@@ -32,9 +35,29 @@ test("PHP-Wasm copies the exact original test and keeps the host choice out of n
 		const file="php-wasm-"+suite+".test.mjs",dir=join(tmp,suite),copy=await stageObservedPackageTest(root,file,dir,tmp,false,"php-wasm");
 		assert.deepEqual(await readFile(copy),await readFile(join(root,"tests",file)));
 		assert.ok((await readFile(join(dir,"tests/helpers/package-set.mjs"),"utf8")).includes('retain,"php-wasm"'));
+		const [,fixture,flag,title]=phpWasmSuites["php-wasm-"+suite],body=await readFile(copy,"utf8");
+		assert.equal(fixture,suite); assert.ok(body.includes("LEAN_BRIDGE_PHP_WASM_"+flag+"_TEST")); assert.ok(body.includes('test("'+title+'"'));
+		if(suite!=="compounds") assert.ok((await readFile(join(dir,"tests/helpers/copied-fixture-php-wasm.mjs"),"utf8")).includes("attestDeployment:true,removeHandoff:true"));
 		await assert.rejects(stageObservedPackageTest(root,file,dir,tmp));
 		await assert.rejects(stageObservedPackageTest(root,"php-"+suite+".test.mjs",dir,tmp,false,"php-wasm"));
 	}
+});
+
+test("capture binds both installed PHP-Wasm entry points and the original driver to the selected handoff",async t=>{
+	const tmp=await mkdtemp(join(tmpdir(),"lb-wasm-caller-")); t.after(()=>rm(tmp,{recursive: true,force: true}));
+	const dest=join(tmp,"ordinary-source"),ins=join(tmp,"php-wasm"),host=join(tmp,"host"),pkg=join(ins,"node_modules/php-wasm");
+	for(const dir of [join(dest,"handoff"),host,pkg]) await mkdir(dir,{recursive: true});
+	const receipt=Buffer.from("original");await writeFile(join(dest,"handoff/package-set-receipt.json"),receipt);
+	for(const f of ["weak.php","strict.php","node.mjs","browser.mjs","entry.mjs","driver.mjs","index.html"]) await writeFile(join(ins,f),f);
+	for(const f of ["PhpNode.mjs","PhpWeb.mjs","package.json"]) for(const root of [host,pkg]) await writeFile(join(root,f),f);
+	const options={consumer: tmp,environment: {CHROMIUM_PATH: join(host,"PhpWeb.mjs"),LEAN_BRIDGE_PHP_WASM_HOST: host}};
+	const r={driverSha256: sha256("driver.mjs"),executions: Array(12),unchangedDeployment: true,handoffRemovedBeforeExecution: true};
+	await assert.rejects(retainWasmCaller(options,Buffer.from("sibling"),r,tmp)); await retainWasmCaller(options,receipt,r,tmp);
+	const tools=JSON.parse(await readFile(join(dest,"caller/tools.json")));
+	assert.equal(tools.host["PhpNode.mjs"],sha256("PhpNode.mjs")); assert.equal(tools.browser,sha256("PhpWeb.mjs"));
+	assert.equal(await readFile(join(dest,"caller/weak.php"),"utf8"),"weak.php");
+	await mkdir(join(tmp,"reviewed-ir/handoff"),{recursive: true}); const other=Buffer.from("other"); await writeFile(join(tmp,"reviewed-ir/handoff/package-set-receipt.json"),other);
+	await writeFile(join(pkg,"PhpWeb.mjs"),"substitution");await assert.rejects(retainWasmCaller(options,other,r,tmp));
 });
 
 test("the observer retains the Wasm subreceipt and selected 32-bit model, never the coexisting native model",async t=>{

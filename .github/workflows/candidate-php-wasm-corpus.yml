@@ -1,0 +1,132 @@
+name: Exact candidate PHP-Wasm corpus
+on: create
+
+permissions:
+  contents: read
+
+jobs:
+  php-wasm:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-wasm-corpus/{0}', github.sha) }}
+    name: Installed wasm32 PHP in Node and Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 245
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_WASM_RUNTIME_PROFILE: browser
+      LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
+      LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+      EMCC_CORES: "2"
+      LEAN_NUM_THREADS: "2"
+      MAKEFLAGS: -j2
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check out the exact Lean runtime sources
+        uses: actions/checkout@v6
+        with:
+          repository: leanprover/lean4
+          ref: f3b06c705e6c85f5314019d5d3baab0fec5b580c
+          path: candidate/.toolchains/lean4-src
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned PHP-Wasm SDK and both downstream hosts
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          df -h .
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake pkg-config php-cli php-dev php-common php-zip php-mbstring composer zstd ripgrep libgmp-dev libuv1-dev
+          if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-php-wasm-ci.sh
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/install-playwright-browsers.sh chromium
+      - name: Build the pinned shared wasm32 runtime
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          export LEAN_WASM_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
+          bash scripts/build-lean-runtime.sh
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/candidate-runtime");'
+          test -s build/candidate-runtime/php-wasm-runtime/runtime.json
+      - name: Run the original PHP-Wasm callers twice
+        timeout-minutes: 125
+        run: |
+          set -euo pipefail
+          export LEAN_WASM_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          export LEAN_BRIDGE_LEAN_PREFIX CHROMIUM_PATH
+          export LEAN_BRIDGE_PHP=/usr/bin/php LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+          export LEAN_BRIDGE_PHP_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME="$PWD/build/candidate-runtime/php-wasm-runtime"
+          export LEAN_BRIDGE_PHP_COPIED_RUNTIME="$LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME"
+          lean --version
+          node --version
+          "$CHROMIUM_PATH" --version
+          emcc --version
+          sha256sum "$(command -v node)" "$CHROMIUM_PATH" /usr/bin/php /usr/bin/composer build/php-wasm-host/package-lock.json build/candidate-runtime/php-wasm-runtime/runtime.json
+          df -h .
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-wasm-corpus" php-wasm
+      - name: Retain php-wasm-callables originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-wasm-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-wasm-corpus/php-wasm-callables/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain php-wasm-compounds originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-wasm-compounds-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-wasm-corpus/php-wasm-compounds/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain php-wasm-structured-callables originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-wasm-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-wasm-corpus/php-wasm-structured-callables/
+          if-no-files-found: error
+          retention-days: 30
