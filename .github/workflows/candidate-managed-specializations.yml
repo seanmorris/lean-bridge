@@ -1,0 +1,140 @@
+name: Exact Maven and NuGet specialization releases
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  languages:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-specializations/{0}', github.sha) }}
+    name: Installed finite Lean specializations on Java, Kotlin and C#
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_BRIDGE_SPECIALIZATION_COHORT: managed
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      DOTNET_PROCESSOR_COUNT: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier and boundary clients
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /package.json
+            /tests/helpers/
+            /tests/fixtures/
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.424'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Install pinned Lean and downstream managed tools
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-native-specializations.mjs "$PWD" --preflight
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          seed="$RUNNER_TEMP/specialized-maven-prerequisites"
+          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
+            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          source scripts/env.sh
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_JAVA=$JAVA_HOME/bin/java"
+            echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+            echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$seed"
+            echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+            echo "LEAN_BRIDGE_DOTNET=$(command -v dotnet)"
+          } >> "$GITHUB_ENV"
+      - name: Build twice and run the ordinary-source clients
+        id: ordinary
+        continue-on-error: true
+        timeout-minutes: 38
+        env:
+          LEAN_BRIDGE_SPECIALIZATION_ROUTE: ordinary-source
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          status=0
+          node ../verifier/scripts/run-candidate-native-specializations.mjs "$PWD" "$GITHUB_WORKSPACE/managed-signatures" || status=$?
+          if test -s "$GITHUB_WORKSPACE/managed-signatures/ordinary-source/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
+          exit "$status"
+      - name: Retain ordinary-source exact releases and installed results
+        if: ${{ !cancelled() && steps.ordinary.outputs.captured == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-specializations-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: managed-signatures/ordinary-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Build twice and run the reviewed-ir clients
+        id: reviewed
+        continue-on-error: true
+        timeout-minutes: 38
+        env:
+          LEAN_BRIDGE_SPECIALIZATION_ROUTE: reviewed-ir
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          status=0
+          node ../verifier/scripts/run-candidate-native-specializations.mjs "$PWD" "$GITHUB_WORKSPACE/managed-signatures" || status=$?
+          if test -s "$GITHUB_WORKSPACE/managed-signatures/reviewed-ir/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
+          exit "$status"
+      - name: Retain reviewed-ir exact releases and installed results
+        if: ${{ !cancelled() && steps.reviewed.outputs.captured == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-specializations-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: managed-signatures/reviewed-ir/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Require both installed author routes
+        if: always()
+        run: |
+          test "${{ steps.ordinary.outcome }}" = success
+          test "${{ steps.reviewed.outcome }}" = success

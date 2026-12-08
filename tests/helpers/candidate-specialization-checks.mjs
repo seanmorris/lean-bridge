@@ -7,6 +7,18 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
 import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
+import {checkManagedSignatureResults} from "../../scripts/lib/candidate-managed-specialization-clients.mjs";
+
+test("managed specializations require original and relocated outputs, correct instance choice, closed names and a wide Nat",()=>{
+	const wide=(1n<<130n)+7n;
+	for(const [profile,n,checks] of [["java",11,2070],["kotlin",11,2036],["dotnet",15,2030]])
+	{
+		const original="specialization-ok:"+checks+"\n",bounds=n+",4,37,0,0\n"+[n,4,37,wide,2n*wide].join(",")+"\n";
+		const record=s=>[[original,original],[s,s]];assert.equal(checkManagedSignatureResults(profile,record(bounds)),checks);
+		for(const other of [bounds.replaceAll(",37,",",42,"),bounds.replaceAll(",4,",",3,"),bounds.split("\n")[0]+"\n",bounds.replace(String(2n*wide),"14")])assert.throws(()=>checkManagedSignatureResults(profile,record(other)));
+		assert.throws(()=>checkManagedSignatureResults(profile,[[original,original],[bounds,""]]));assert.throws(()=>checkManagedSignatureResults(profile,[["specialization-ok:1\n","specialization-ok:1\n"],[bounds,bounds]]));
+	}
+});
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
 import {checkInstalledRustSpecializations} from "../../scripts/lib/candidate-specialization-portable.mjs";
