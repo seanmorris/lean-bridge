@@ -20,7 +20,7 @@ import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python
 import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
-import { assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
+import { addPythonCorpusCells,assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
 import { addCallableIdentityCells,directIdentityContract } from "../../scripts/lib/candidate-callable-identity.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { pythonPositionFacts } from "../../scripts/lib/candidate-python-positions.mjs";
@@ -59,6 +59,22 @@ test("Python corpus requires independent relocated callers on both floors, inclu
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("Python acceptance preserves the original oracle and refuses a missing floor, fault run or relocation",()=>{
+	const ledger=JSON.parse(receiptBytes("ledger")),base=new Map(); addOracleCells(base,ledger,receiptBytes);
+	const good=new Map(base); assert.deepEqual(addPythonCorpusCells(good,ledger,receiptBytes),{previous: 74,added: 146});
+	for(const [id,v] of base) assert.deepEqual(good.get(id),v);
+	for(const change of [
+		r=>{r.python.pop();}
+		, r=>{r.results.callables[0].facts.floors[1].runs.pop();}
+		, r=>{r.results["structured-callables"][1].facts.floors[1].faults.faults=0;}
+		, r=>{delete r.relocations["compounds/second/reviewed-ir"];}
+	]){
+		const receipt=JSON.parse(receiptBytes("pypi-corpus")); change(receipt); const bytes=Buffer.from(JSON.stringify(receipt));
+		const pin={...ledger.pythonCorpus,sha256: sha256(bytes)};
+		assert.throws(()=>addPythonCorpusCells(new Map(base),{...ledger,pythonCorpus: pin},()=>bytes));
+	}
+});
 
 test("direct callable identity requires a call-scoped borrow and a distinct explicit return lease",()=>{
 	const ir=callableReviewedIr(),actual=directIdentityContract(ir);
@@ -508,11 +524,11 @@ test("the release gap report counts individual required positions, not browser e
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,60);
-	assert.equal(families.primitive.withCandidateSlice,1928);
-	assert.equal(families.collection.withCandidateSlice,816);
+	assert.equal(families.primitive.withCandidateSlice,2016);
+	assert.equal(families.collection.withCandidateSlice,874);
 	assert.equal(families.proof.withCandidateSlice,48);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2904);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3828);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),3050);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3682);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,40],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

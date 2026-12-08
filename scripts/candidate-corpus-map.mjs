@@ -8,6 +8,7 @@ import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
 import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
+import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
@@ -24,6 +25,7 @@ addPartialJvmCells(exact,ledger,read);
 addStructuredJvmCells(exact,ledger,read);
 addOracleCells(exact,ledger,read);
 addRubyCells(exact,ledger,read);
+addPythonCorpusCells(exact,ledger,read);
 addNugetCells(exact,ledger,read);
 addRustCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
@@ -58,6 +60,7 @@ const jvmAccepted = {primitive: 0,collection: 0};
 const oracleAccepted = {primitive: 0,collection: 0};
 const nugetAccepted = {primitive: 0,collection: 0};
 const cargoAccepted = {primitive: 0,collection: 0};
+const pythonAccepted = {primitive: 0,collection: 0};
 const rubyAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
@@ -83,7 +86,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 		const evidence=exact.get(row.id).evidence;
 		const group=npm ? row.position==="field" ? directFields : directExports
 			: evidence==="native-oracle-corpus" ? oracleAccepted : row.profile==="dotnet" ? nugetAccepted
-				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
+				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
 	}
 	family[row.family] = (family[row.family]??0)+1;
@@ -128,4 +131,5 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, nugetCorpus: nugetAccepted
 	, cargoCorpus: cargoAccepted
 	, rubyCorpus: rubyAccepted
+	, pythonCorpus: pythonAccepted
 },null,2));

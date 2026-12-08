@@ -166,7 +166,7 @@ The `python-corpus` job builds the ordinary and reviewed versions of each of thr
 
 The verifier checks the wheel’s complete file list against both its embedded receipt and its standard `RECORD`. The two Python versions are compatibility evidence for one target, not two sets of release positions. A successful build alone does not add any positions to the ledger.
 
-After the [Python job](https://github.com/seanmorris/lean-bridge/actions/runs/48027899165) succeeds, replay its original upload into a fresh directory:
+The [accepted receipt](pypi-corpus.json) adds 146 positions; 74 more matched the earlier oracle. Replay the [original Python job](https://github.com/seanmorris/lean-bridge/actions/runs/48027899165) into a fresh directory:
 
 ```sh
 node scripts/replay-candidate-python-corpus.mjs \
