@@ -19,6 +19,7 @@ import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.
 import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python.mjs";
 import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
+import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -87,6 +88,20 @@ test("C# proof positions require the installed NuGet package, unary signature an
 	]){
 		const r=JSON.parse(receiptBytes(name)); change(r.routes[1].dotnet); assert.throws(()=>check(r,new Map()));
 	}
+});
+
+test("Ruby positions distinguish a compared Unit argument, transparent aliases and nested packet fields",()=>{
+	const file=(suite,name="ruby.rb")=>readFileSync(new URL("../fixtures/"+suite+"-consumers/"+name,import.meta.url),"utf8");
+	const primitive=file("callable"),structured=file("structured-callable"),compound=file("compound"),values=file("structured-callable","ruby-values.rb");
+	const ir=callableReviewedIr(), all=rubyPositionFacts("callables",ir,primitive);
+	assert.equal(all.length,19); assert.deepEqual(all.find(x=>x.shape==="unit").positions,["parameter","result","callback-parameter","callback-result"]);
+	assert.throws(()=>rubyPositionFacts("callables",ir,primitive.replace("same(item, expected); seen << item; other","other")));
+	const sir=structuredCallableReviewedIr(),alias=rubyPositionFacts("structured-callables",sir,structured,values).find(x=>x.shape==="alias");
+	assert.deepEqual(alias.positions,["parameter","result"]);
+	assert.throws(()=>rubyPositionFacts("structured-callables",sir,structured,values.replace("variant alias","variant")));
+	const cir=compoundReviewedIr(),array=rubyPositionFacts("compounds",cir,compound).find(x=>x.shape==="array");
+	assert.deepEqual(array.positions,["field"]);
+	assert.throws(()=>rubyPositionFacts("compounds",cir,compound.replace("output = API.transform(original)","output = original")));
 });
 
 test("Ruby primitive callback coverage requires an after-move public caller tied to the gem receipt",()=>{
