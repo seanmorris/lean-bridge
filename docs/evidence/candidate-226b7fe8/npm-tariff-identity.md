@@ -27,3 +27,16 @@ two authoring routes. Browser engines and repeat builds do not multiply that
 number. The [older Tariff report](../npm-function-fields-20261126.md) is a
 control for the checker, not release evidence for this candidate. A different
 fixture is needed for a callback receiving a Lean closure, for example.
+
+After the original job succeeds, use a clean candidate checkout with the
+locked TypeScript dependency installed and a new output path:
+
+```sh
+node scripts/replay-candidate-npm-tariff.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" build/npm-tariff-replay.json
+```
+
+The replay verifies the Actions upload, rebuilds each source configuration,
+reads the compiler evidence inside all four handoffs, and checks the original
+page, React and worker observations in each browser. It also reinstalls each
+route offline and executes the JavaScript and TypeScript clients before and
+after moving the installation. It does not rerun browsers locally.

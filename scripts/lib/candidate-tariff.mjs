@@ -43,8 +43,7 @@ export function tariffContract(ir)
 
 const applicationField={visits: 2,innerCalls: 2,first: 42,second: 42,recovered: 42};
 const calls=base=>({baseline: 0,after: 0,keptValue: base+2,entries: 0,stageCalls: 1,stagedValue: base+4,nextValue: 42,applicationField});
-const observed=({held,...values},expected)=>
-{
+const observed=({held,...values},expected)=> {
 	assert.ok(Number.isSafeInteger(held) && held>0,"Observer must see a live lease before disposal");
 	assert.deepEqual(values,expected);
 };
