@@ -21,10 +21,12 @@ The gap report pins the three reviewed documents to Git blobs and checks their f
 
 The [focused C/C++ delivery job](../../../.github/workflows/candidate-native-delivery.yml) tests Pulse tasks, cancellation and asynchronous streams on both routes. The producer and replay use the original candidate tests; the latter runs with a fresh home and only system downstream tools on its path. It retains both copies of each archive, package-set digests, source and consumer inputs, and terminal TAP. The two independently built copies must match within each host and route. This job does **not** exercise a synchronous iterator.
 
-After authenticating the Actions upload and extracting it into a fresh directory, inspect both builds without compiling anything:
+Authenticate the [original Actions upload](https://github.com/seanmorris/lean-bridge/actions/runs/47997759917) and compare all eight archives with their caller and producer records. Use a filesystem with room for the download and extraction; replay requires neither a compiler nor a new package build:
 
 ```sh
-node scripts/run-candidate-native-delivery.mjs inspect /path/to/checkout-at-226b7fe8 /path/to/native-delivery
+mkdir -p build
+TMPDIR="$PWD/build" node scripts/replay-candidate-native-delivery.mjs \
+  3456ff5a8876f2853a178b1deeefad2f848023a2 47997759917 build/native-delivery-47997759917
 ```
 
 The [Node npm job](https://github.com/seanmorris/lean-bridge/actions/runs/47795643655/job/146548644297) passed on this revision. [VO #1224 receipt 5924](nominal-subtype-npm.json) records the original ZIP digest, component and runtime archive digests, package receipts, runtime, and installed/relocated outcomes. Both author routes reproduce their component and runtime archives from two builds. Each full consumer ran 1,213 checks (283 rejections); each result-only consumer ran 578 checks. Local replay verified the original installed records, not a new compilation.
