@@ -1,0 +1,498 @@
+{
+  "artifact": {
+    "bytes": 106219706,
+    "digest": "sha256:4d1f71d421f4d2c0a6c9caab42dcd0705b6e9a8986200695bf40cbf08f6f145e",
+    "id": 16149818305,
+    "name": "direct-proof-erasure-php-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:36:33Z",
+    "job": 147312497999,
+    "name": "PHP and PHP-Wasm producer / Four nominal Subtype selections in PHP-Wasm",
+    "run": 48010228804,
+    "started": "2026-12-08T08:17:53Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "722ac9e1ab5c0a4db7e99e5a078ccc2acebbd52472f551dbcbb224e53e6ba929",
+  "key": "php",
+  "logSha256": "9e13a4ed76ca4df1af0160e355927f47cade2e223464e37722d80efd964ff165",
+  "profiles": [
+    "php-native",
+    "php-wasm"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "profiles/native/archives/example-directprooferasure-1.0.0-linux-x86_64.zip": "c3150f9aa635eb443109ad4603eacd0d3c2d05a77f530a47fbed0ec3b110800b",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip": "ca4294977d508da20d24a20a1e53966f4d1620ca746dc649b6fb367ea0463410",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz": "411bcb299b282471a3e1251f91bdada7b9fefae8355eda1489b4e69c95631dbb",
+          "profiles/php-wasm/packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+        },
+        "bindingIrSha256": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+        "erasedProofs": 2,
+        "nativeArtifactsSha256": "8b87235ee1cf403046beff7a2c7efad36f7fde490a4a76df7097d1abc470ca5d",
+        "nativeBindingIrFileSha256": "e56311db5f1d4ac263aaf1fae1fab63a8aa4dfd6f361a179c1b931f69cf405f7",
+        "nativeComponentReceiptSha256": "9acf59b87a35318f733aa47d3e4ad1d80bbe8106767f52814fde21c114f819d9",
+        "nativeGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "nativeMetadataSha256": "8e2b2f05d8b7a1cf3799bcde7f0ecb6d16606f8f181926bb8643682b17350e83",
+        "nativeModelSha256": "d89cf8888ff0454aebcbbf34b7ca5197e441d55997d8441f0061bc67ecd836b6",
+        "packageSetReceiptSha256": "6a9b0ec3e7e64082ba7cb24642cc44239495592b8279a13f9a3890658649ea57",
+        "phpWasmArtifactsSha256": "620f6b8bf9997cb77389dfd95a7def4b62adfd2801b9f20179758805b6b443aa",
+        "phpWasmBindingIrFileSha256": "e56311db5f1d4ac263aaf1fae1fab63a8aa4dfd6f361a179c1b931f69cf405f7",
+        "phpWasmComponentReceiptSha256": "c7ab863cc39938e9322b6cc127d19fc1ef386bcf925cb733bf01db632dbd36fa",
+        "phpWasmGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "phpWasmMetadataSha256": "8e2b2f05d8b7a1cf3799bcde7f0ecb6d16606f8f181926bb8643682b17350e83",
+        "phpWasmModelSha256": "06b8eaa3b00faeedd395ff382c50566fa019a10984f1e298ebf2aab4c32a7379",
+        "runtimeParameters": 1
+      },
+      "checker": "604cab1f77129e473577e038a18edc3888573704b77a73ca06d0187d857792c7",
+      "receipt": "6a9b0ec3e7e64082ba7cb24642cc44239495592b8279a13f9a3890658649ea57",
+      "report": "1a35b05c174f59c9d30cbb94f78dc07fd1239554225fd5cd2afa896f95ea08bb",
+      "route": "ordinary",
+      "surface": {
+        "files": {
+          "profiles/native/archives/example-directprooferasure-1.0.0-linux-x86_64.zip": "c3150f9aa635eb443109ad4603eacd0d3c2d05a77f530a47fbed0ec3b110800b",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip": "ca4294977d508da20d24a20a1e53966f4d1620ca746dc649b6fb367ea0463410",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz": "411bcb299b282471a3e1251f91bdada7b9fefae8355eda1489b4e69c95631dbb",
+          "profiles/php-wasm/packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+        },
+        "observation": [
+          {
+            "apiSha256": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+            "checks": 1005,
+            "compilerFreePath": true,
+            "consumerSha256": "38cf6dff66b708e890921557bf4884e6b71d7b2e69829d8264ea2105471c4642",
+            "executions": [
+              {
+                "checks": 1005,
+                "mode": "strict",
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "mode": "weak",
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "mode": "weak",
+                "relocated": true
+              },
+              {
+                "checks": 1005,
+                "mode": "strict",
+                "relocated": true
+              }
+            ],
+            "negativeProofArgument": {
+              "attempts": 4,
+              "namedArguments": "_before,arg0,_after",
+              "rejected": true
+            },
+            "offlineInstall": true,
+            "profile": "php-native",
+            "proofSlots": 0,
+            "runtimeParameters": 1
+          },
+          {
+            "apiSha256": "c108027d4e5ffe0240c59f003f38c5214e944930142d4b3c738f3019c04c2640",
+            "browserVersion": "151.0.7922.34",
+            "checks": 1005,
+            "compilerFreePath": true,
+            "consumerSha256": "4e69741aa8ac98c8e7156599506061d3f43108a456d9b8ef1107dff2f5383936",
+            "driverSha256": "dce3a555f637ae3fec1fcfdd4449c1beb8e9bd7a2813161bca2783ad9b37ca2a",
+            "executions": [
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "weak",
+                "realm": "chromium"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "strict",
+                "realm": "chromium"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "weak",
+                "realm": "chromium"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "strict",
+                "realm": "chromium"
+              }
+            ],
+            "negativeProofArgument": {
+              "attempts": 24,
+              "namedArguments": "_before,arg0,_after",
+              "rejected": true
+            },
+            "offlineInstall": true,
+            "profile": "php-wasm",
+            "proofSlots": 0,
+            "runtimeParameters": 1
+          }
+        ],
+        "receipt": "6a9b0ec3e7e64082ba7cb24642cc44239495592b8279a13f9a3890658649ea57",
+        "surfaces": {
+          "php-native": {
+            "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+            "archive": "c3150f9aa635eb443109ad4603eacd0d3c2d05a77f530a47fbed0ec3b110800b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "php-wasm": {
+            "api": "c108027d4e5ffe0240c59f003f38c5214e944930142d4b3c738f3019c04c2640",
+            "archive": "ca4294977d508da20d24a20a1e53966f4d1620ca746dc649b6fb367ea0463410",
+            "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a"
+          }
+        }
+      },
+      "tap": "403da9380b412b008d48f60d42c318b2297caebf7f84fd39b34b48b248e6b972",
+      "verified": {
+        "checks": 2010,
+        "executions": 16,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "php-native",
+          "php-wasm"
+        ],
+        "rejectedProofArguments": 28,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "profiles/native/archives/example-directprooferasure-1.0.0-linux-x86_64.zip": "070b3c2215b871cf6dc92b5ab29dc9601869717d3f6574bf1b3fe88ffab591be",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip": "5dccb1138d53babcd7f66074690b8b9f119d579eec50a3badf96b70ef9354382",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz": "1029c2e2f47331412797f06a9169374496acbedaa6296402494d4584251d5f9c",
+          "profiles/php-wasm/packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+        },
+        "bindingIrSha256": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+        "erasedProofs": 2,
+        "nativeArtifactsSha256": "42d73a40c812288ae7145cbfed6f3cb9b5a6a042016d27117c0113c3f6fca04b",
+        "nativeBindingIrFileSha256": "b75a7ca5c3dc1ac5d5d8a74473be63eb601ebe23fddafa3462a157341259cc16",
+        "nativeComponentReceiptSha256": "98cf89c910c52401e978ca2bce71c1a985cef509dc9e4e77291af487566aeeab",
+        "nativeGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "nativeMetadataSha256": "ff5c7db1697d2aadc90bfb66edd9bd6634997a3615844c8a365f439db8648319",
+        "nativeModelSha256": "3b4082db0eda6901c1ef4245e525c44a26b4e562963d31e050a8ed46ea1b63cc",
+        "packageSetReceiptSha256": "6378c78c3e9670720d53f90ef4e1506470f75c4f401e6c709c6d8e5cad87a142",
+        "phpWasmArtifactsSha256": "5be57c033ad704cef28b66e891f605410aaaf3882a77bc292b29659e6abd4daa",
+        "phpWasmBindingIrFileSha256": "b75a7ca5c3dc1ac5d5d8a74473be63eb601ebe23fddafa3462a157341259cc16",
+        "phpWasmComponentReceiptSha256": "9f7ff6a2c1e6fea40cea44172396c039a55954f5683f8c18b8b18f8a0dfd6fdf",
+        "phpWasmGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "phpWasmMetadataSha256": "ff5c7db1697d2aadc90bfb66edd9bd6634997a3615844c8a365f439db8648319",
+        "phpWasmModelSha256": "5620c9d6a513f57f90b9b4cc82dac5bc3e0078f68413420a562c094d8a0d06aa",
+        "runtimeParameters": 1
+      },
+      "checker": "604cab1f77129e473577e038a18edc3888573704b77a73ca06d0187d857792c7",
+      "receipt": "6378c78c3e9670720d53f90ef4e1506470f75c4f401e6c709c6d8e5cad87a142",
+      "report": "c97446755c53d91799eb95186bf056bf438ef0080cf779fa3d156900b6b1395a",
+      "route": "reviewed",
+      "surface": {
+        "files": {
+          "profiles/native/archives/example-directprooferasure-1.0.0-linux-x86_64.zip": "070b3c2215b871cf6dc92b5ab29dc9601869717d3f6574bf1b3fe88ffab591be",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip": "5dccb1138d53babcd7f66074690b8b9f119d579eec50a3badf96b70ef9354382",
+          "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz": "1029c2e2f47331412797f06a9169374496acbedaa6296402494d4584251d5f9c",
+          "profiles/php-wasm/packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+        },
+        "observation": [
+          {
+            "apiSha256": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+            "checks": 1005,
+            "compilerFreePath": true,
+            "consumerSha256": "22019d3af4ff790bc3f1ed0aea1c2b095d4a4ac4fbb3d1e27333684ee5a0e137",
+            "executions": [
+              {
+                "checks": 1005,
+                "mode": "strict",
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "mode": "weak",
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "mode": "weak",
+                "relocated": true
+              },
+              {
+                "checks": 1005,
+                "mode": "strict",
+                "relocated": true
+              }
+            ],
+            "negativeProofArgument": {
+              "attempts": 4,
+              "namedArguments": "_before,value,_after",
+              "rejected": true
+            },
+            "offlineInstall": true,
+            "profile": "php-native",
+            "proofSlots": 0,
+            "runtimeParameters": 1
+          },
+          {
+            "apiSha256": "056a792980ad6f13b48bd13e3cbb552b3ca9a072255324ab1dcd254d0b52d603",
+            "browserVersion": "151.0.7922.34",
+            "checks": 1005,
+            "compilerFreePath": true,
+            "consumerSha256": "a6074ff4b5a3de059b3269a49bc5df60988bca5459b1396df3d2a18c332abf86",
+            "driverSha256": "61b614432767788dd64d6215d29643f58c04825a417c4522643cb107955980bd",
+            "executions": [
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "embedded",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "weak",
+                "realm": "node"
+              },
+              {
+                "arrangement": "composer",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "strict",
+                "realm": "node"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "weak",
+                "realm": "chromium"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "startup",
+                "mode": "strict",
+                "realm": "chromium"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "weak",
+                "realm": "chromium"
+              },
+              {
+                "arrangement": "bundled",
+                "checks": 1005,
+                "libraries": 2,
+                "loading": "lazy",
+                "mode": "strict",
+                "realm": "chromium"
+              }
+            ],
+            "negativeProofArgument": {
+              "attempts": 24,
+              "namedArguments": "_before,value,_after",
+              "rejected": true
+            },
+            "offlineInstall": true,
+            "profile": "php-wasm",
+            "proofSlots": 0,
+            "runtimeParameters": 1
+          }
+        ],
+        "receipt": "6378c78c3e9670720d53f90ef4e1506470f75c4f401e6c709c6d8e5cad87a142",
+        "surfaces": {
+          "php-native": {
+            "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+            "archive": "070b3c2215b871cf6dc92b5ab29dc9601869717d3f6574bf1b3fe88ffab591be",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "php-wasm": {
+            "api": "056a792980ad6f13b48bd13e3cbb552b3ca9a072255324ab1dcd254d0b52d603",
+            "archive": "5dccb1138d53babcd7f66074690b8b9f119d579eec50a3badf96b70ef9354382",
+            "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a"
+          }
+        }
+      },
+      "tap": "3321ab135891f3778dccfa3d457b34bd0b1c2a96241009c96cd52bedae1ac7ea",
+      "verified": {
+        "checks": 2010,
+        "executions": 16,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "php-native",
+          "php-wasm"
+        ],
+        "rejectedProofArguments": 28,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature",
+  "supplement": {
+    "hosted": {
+      "artifact": {
+        "apiDigest": "sha256:f3aaaa69d308afaaf3b041f0a2a321b08cbe1043299b82431511740ce9f7c126",
+        "bytes": 33681,
+        "createdAt": "2026-12-08T09:44:49Z",
+        "expiresAt": "2027-01-07T09:44:48Z",
+        "id": 16155206002,
+        "name": "candidate-proof-archives-226b7fe8db2bfef130b0587bcfabd9b218e1f759-5060522d8670d6a2274dd15cdfe784982de11f83",
+        "sha256": "f3aaaa69d308afaaf3b041f0a2a321b08cbe1043299b82431511740ce9f7c126"
+      },
+      "createdAt": "2026-12-08T09:38:29Z",
+      "event": "create",
+      "job": {
+        "completedAt": "2026-12-08T09:44:51Z",
+        "id": 147357322350,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Verify original Maven, WIT and PHP proof archives",
+        "runnerGroup": "GitHub Actions",
+        "runnerName": "GitHub Actions 1000085672",
+        "startedAt": "2026-12-08T09:38:31Z"
+      },
+      "repository": "seanmorris/lean-bridge",
+      "runAttempt": 1,
+      "runId": 48031484750,
+      "updatedAt": "2026-12-08T09:44:52Z",
+      "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48031484750",
+      "workflow": ".github/workflows/candidate-proof-archives.yml"
+    },
+    "log": "5214120aa9b6a49916b3871d7524ddd9dd4faa397dd0fa2ec3c8c43422d0e78a",
+    "receipt": "60c941bb5267275fa89404d3eb670b97a77624a142ca72676ec4f446e4945a87",
+    "verifier": "5060522d8670d6a2274dd15cdfe784982de11f83"
+  }
+}

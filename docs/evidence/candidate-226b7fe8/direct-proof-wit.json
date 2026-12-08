@@ -1,0 +1,223 @@
+{
+  "artifact": {
+    "bytes": 118215678,
+    "digest": "sha256:7df3f918e9ddef3005b97271d9139c35e94001516cf43bb5ca0f7914959bd20f",
+    "id": 16147394701,
+    "name": "direct-proof-erasure-wit-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:16:56Z",
+    "job": 147309502277,
+    "name": "Managed and WIT producers / Generic Subtypes in WIT and WASI components",
+    "run": 48010228804,
+    "started": "2026-12-08T08:12:07Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "99df7570f839ba8d3c58ae3eb1963ba1a2c519a4194724dcfc8f3a982e7070db",
+  "key": "wit",
+  "logSha256": "e60ddb0236394c1bc751c5dcec0f856b36bcaed182fa362b9e8557d8ebf55b31",
+  "profiles": [
+    "wit-wasi"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-wit-wasi.tar.gz": "8a5916ae1cc24d49573b9c85e6939a886d806e679033d3361d8e6c0de2c7ce4b"
+        },
+        "artifactsSha256": "7bd7e46b938d14fec32813a86894a0859f604a87d01baf8fa3538c179547c169",
+        "bindingIrFileSha256": "5fbe784d4be5ce90ce27f0e7deed8c914155cd4382adc7ba136082b92484d3d3",
+        "bindingIrSha256": "f831795285099bcf52ff9472e9c9d69bc498a4890cf2611c4b3c0de434e6d2f6",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "f0a9363d4f4beb45cfda4b2b9eea3e9ecd40194d7803ee19e95d030831bde2b0",
+        "nativeComponentReceiptSha256": "76478cd0bfaeaa3bf1180eb3bbb3ca6eff6d2f83a41bc56a90091bfe8c363faa",
+        "packageSetReceiptSha256": "ac7c77d7b1ec834c96229d232e0ce19108c3d1a8987cae7dc986e62dd5f70ea9",
+        "runtimeParameters": 1
+      },
+      "checker": "e3a3073db4a7155b9731b06a79f88208c2ab6f8cb0ec0d28c30d6697e14c3290",
+      "receipt": "ac7c77d7b1ec834c96229d232e0ce19108c3d1a8987cae7dc986e62dd5f70ea9",
+      "report": "ac7263895692f385481336607cf03df7ffbedef6e23cd1b383c60c35460e6d73",
+      "route": "ordinary",
+      "surface": {
+        "files": {
+          "archives/directprooferasure-1.0.0-wit-wasi.tar.gz": "8a5916ae1cc24d49573b9c85e6939a886d806e679033d3361d8e6c0de2c7ce4b"
+        },
+        "observation": [
+          {
+            "checks": 1005,
+            "closure": {
+              "packageFileSetSha256": "c82ddb793132e765c9cbb9d1cf4a6b379224572e52c5668ed299caa1d39da451",
+              "receiptSha256": "f15656e60f37912abfa43f6e3a1d606d2762f6d982b3949a067c286c5b9449a5"
+            },
+            "compilerFreePath": true,
+            "componentWitSha256": "37f52981de9420fc0aa112b01d8f7d737a75540f45471db291eafde849ad7db4",
+            "consumerSha256": "3c2cffedb3ee71523f1dba11d4e15e90c4909bd423fdd78cb49c1a1803c0d156",
+            "executableSha256": "c337908710a0403bfcfb1db913b57e6239fa56a820118a9737b07a1eb815f3c9",
+            "executions": [
+              {
+                "checks": 1005,
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "relocated": true
+              }
+            ],
+            "headerSha256": "aecdd945814bd3914f63ff6d62c3143decdc1ee4c8ba0617b877a0e944a04d8b",
+            "negativeProofArgument": {
+              "diagnostic": "Unknown export, invalid WIT input or 16 MiB conversion limit",
+              "rejected": true,
+              "relocated": true,
+              "suppliedArguments": 3
+            },
+            "offlineInstall": true,
+            "profile": "wit-wasi",
+            "proofSlots": 0,
+            "runtimeParameters": 1,
+            "witSha256": "7e8900e62e59418c6aabf119476477c879af51f4898d12c20d63345d51e49fdb"
+          }
+        ],
+        "receipt": "ac7c77d7b1ec834c96229d232e0ce19108c3d1a8987cae7dc986e62dd5f70ea9",
+        "surfaces": {
+          "archive": "8a5916ae1cc24d49573b9c85e6939a886d806e679033d3361d8e6c0de2c7ce4b",
+          "component": "ebaafb1241af5dd0670856e1094a537933918894810f415e3b7d33498b7fc9c1",
+          "header": "aecdd945814bd3914f63ff6d62c3143decdc1ee4c8ba0617b877a0e944a04d8b",
+          "packageFileSetSha256": "c82ddb793132e765c9cbb9d1cf4a6b379224572e52c5668ed299caa1d39da451",
+          "receiptSha256": "f15656e60f37912abfa43f6e3a1d606d2762f6d982b3949a067c286c5b9449a5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "wit": "7e8900e62e59418c6aabf119476477c879af51f4898d12c20d63345d51e49fdb"
+        }
+      },
+      "tap": "741d62a0a0e3e3ed3d58357611b8bf3dd61741930d87df868610d8224c636131",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "wit-wasi",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-wit-wasi.tar.gz": "0bde6a06354ffd3367e27a388c57498b6bc40bb55b28a497e6aa927dae0fcc30"
+        },
+        "artifactsSha256": "75b859e0ea3aa3c8b461a039a86605912469779398519c36b4350a0db4ec151e",
+        "bindingIrFileSha256": "99f725d4e155a366947ea95fcbef326bfeb6029e27ab2df93a0faff432a71c23",
+        "bindingIrSha256": "adbfa02d869f7022722cf9f3162729b8a5444995fd98755d613e36c9bfc51b4a",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "48d333dc39c87e80a0b235178afee6607334a4a03f03dcf64ec7955536bc37cb",
+        "nativeComponentReceiptSha256": "c61cc78cb42add94e613af18b8d3f0c59a02db2df1cd4b5f09bd25095c025d89",
+        "packageSetReceiptSha256": "020d652c255a7805b3a1dd58246bb8fbdc3bda5ee730f0e74ed050334bacd976",
+        "runtimeParameters": 1
+      },
+      "checker": "e3a3073db4a7155b9731b06a79f88208c2ab6f8cb0ec0d28c30d6697e14c3290",
+      "receipt": "020d652c255a7805b3a1dd58246bb8fbdc3bda5ee730f0e74ed050334bacd976",
+      "report": "bfd1b8efa3bb6531db0c36bc71cfd039ecfe33d1ba5952486904a676c208a651",
+      "route": "reviewed",
+      "surface": {
+        "files": {
+          "archives/directprooferasure-1.0.0-wit-wasi.tar.gz": "0bde6a06354ffd3367e27a388c57498b6bc40bb55b28a497e6aa927dae0fcc30"
+        },
+        "observation": [
+          {
+            "checks": 1005,
+            "closure": {
+              "packageFileSetSha256": "c82ddb793132e765c9cbb9d1cf4a6b379224572e52c5668ed299caa1d39da451",
+              "receiptSha256": "e6357f12f02978c6189311e36a678e60e4046423ecd8b5dc6e69c81ea5ad40c0"
+            },
+            "compilerFreePath": true,
+            "componentWitSha256": "2b975d49b9ddbe7d81bde05896ba3f086e1eed5ee2e2756f92f2cd03ffe86dc1",
+            "consumerSha256": "3c2cffedb3ee71523f1dba11d4e15e90c4909bd423fdd78cb49c1a1803c0d156",
+            "executableSha256": "c337908710a0403bfcfb1db913b57e6239fa56a820118a9737b07a1eb815f3c9",
+            "executions": [
+              {
+                "checks": 1005,
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "relocated": true
+              }
+            ],
+            "headerSha256": "aecdd945814bd3914f63ff6d62c3143decdc1ee4c8ba0617b877a0e944a04d8b",
+            "negativeProofArgument": {
+              "diagnostic": "Unknown export, invalid WIT input or 16 MiB conversion limit",
+              "rejected": true,
+              "relocated": true,
+              "suppliedArguments": 3
+            },
+            "offlineInstall": true,
+            "profile": "wit-wasi",
+            "proofSlots": 0,
+            "runtimeParameters": 1,
+            "witSha256": "7d1fff59362629fd28ed3757cb011725d860cd672ca8d474472c438421d46709"
+          }
+        ],
+        "receipt": "020d652c255a7805b3a1dd58246bb8fbdc3bda5ee730f0e74ed050334bacd976",
+        "surfaces": {
+          "archive": "0bde6a06354ffd3367e27a388c57498b6bc40bb55b28a497e6aa927dae0fcc30",
+          "component": "0be0970a64972dbc617f24e4dac2ff0d98409364053b8c95bd1165c7761cd3e0",
+          "header": "aecdd945814bd3914f63ff6d62c3143decdc1ee4c8ba0617b877a0e944a04d8b",
+          "packageFileSetSha256": "c82ddb793132e765c9cbb9d1cf4a6b379224572e52c5668ed299caa1d39da451",
+          "receiptSha256": "e6357f12f02978c6189311e36a678e60e4046423ecd8b5dc6e69c81ea5ad40c0",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "wit": "7d1fff59362629fd28ed3757cb011725d860cd672ca8d474472c438421d46709"
+        }
+      },
+      "tap": "b65a29a382ca44f8196e47ebe79a68bf0dabc4696668d98d2ab019d02dd0f9a6",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "wit-wasi",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature",
+  "supplement": {
+    "hosted": {
+      "artifact": {
+        "apiDigest": "sha256:f3aaaa69d308afaaf3b041f0a2a321b08cbe1043299b82431511740ce9f7c126",
+        "bytes": 33681,
+        "createdAt": "2026-12-08T09:44:49Z",
+        "expiresAt": "2027-01-07T09:44:48Z",
+        "id": 16155206002,
+        "name": "candidate-proof-archives-226b7fe8db2bfef130b0587bcfabd9b218e1f759-5060522d8670d6a2274dd15cdfe784982de11f83",
+        "sha256": "f3aaaa69d308afaaf3b041f0a2a321b08cbe1043299b82431511740ce9f7c126"
+      },
+      "createdAt": "2026-12-08T09:38:29Z",
+      "event": "create",
+      "job": {
+        "completedAt": "2026-12-08T09:44:51Z",
+        "id": 147357322350,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Verify original Maven, WIT and PHP proof archives",
+        "runnerGroup": "GitHub Actions",
+        "runnerName": "GitHub Actions 1000085672",
+        "startedAt": "2026-12-08T09:38:31Z"
+      },
+      "repository": "seanmorris/lean-bridge",
+      "runAttempt": 1,
+      "runId": 48031484750,
+      "updatedAt": "2026-12-08T09:44:52Z",
+      "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48031484750",
+      "workflow": ".github/workflows/candidate-proof-archives.yml"
+    },
+    "log": "5214120aa9b6a49916b3871d7524ddd9dd4faa397dd0fa2ec3c8c43422d0e78a",
+    "receipt": "73f02b031a4fb8db2d2b31dc5aebd2733087a1a946b6f9abad8d5373033ef47c",
+    "verifier": "5060522d8670d6a2274dd15cdfe784982de11f83"
+  }
+}

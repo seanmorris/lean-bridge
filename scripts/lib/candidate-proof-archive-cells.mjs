@@ -15,6 +15,7 @@ export function checkProofArchiveCells(key,row,candidate)
 {
 	const {files,surfaces: s,observation: obs,receipt}=row.surface, build=row.build;
 	assert.equal(receipt,row.receipt); assert.equal(receipt,build.packageSetReceiptSha256); assert.deepEqual(files,build.archives);
+	digest(receipt); Object.values(files).forEach(digest);
 	const expected=key==="managed-jvm" ? ["java","kotlin"] : key==="wit" ? ["wit-wasi"] : ["php-native","php-wasm"];
 	assert.deepEqual(obs.map(o=>o.profile),expected);
 	for(const o of obs)
@@ -58,8 +59,8 @@ export function checkProofArchiveCells(key,row,candidate)
 		assert.notEqual(s["php-native"].archive,s["php-wasm"].archive);
 		assert.deepEqual(native.executions,[["strict",false],["weak",false],["weak",true],["strict",true]].map(([mode,relocated])=>({checks: 1005,mode,relocated})));
 		assert.equal(wasm.executions.length,12); assert.ok(wasm.executions.every(e=>e.checks===1005 && e.libraries===2));
-		assert.equal(new Set(wasm.executions.map(e=>[e.arrangement,e.loading,e.mode,e.realm].join("/"))).size,12);
-		for(const [k,values] of [["realm",["chromium","node"]],["loading",["lazy","startup"]],["mode",["strict","weak"]]])
-			assert.deepEqual([...new Set(wasm.executions.map(e=>e[k]))].sort(),values);
+		const modes=[["embedded","node"],["composer","node"],["bundled","chromium"]].flatMap(([a,r])=>
+			["startup","lazy"].flatMap(l=>["weak","strict"].map(m=>[a,r,l,m].join("/"))));
+		assert.deepEqual(wasm.executions.map(e=>[e.arrangement,e.realm,e.loading,e.mode].join("/")).sort(),modes.sort());
 	}
 }

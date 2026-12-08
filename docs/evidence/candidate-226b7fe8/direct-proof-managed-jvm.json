@@ -1,0 +1,282 @@
+{
+  "artifact": {
+    "bytes": 102585619,
+    "digest": "sha256:760291dc2f54d69fcb48718d561c748d4625e88c137e70b079c042690171565f",
+    "id": 16148363719,
+    "name": "direct-proof-erasure-managed-jvm-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:17:31Z",
+    "job": 147309502194,
+    "name": "Managed and WIT producers / Generic Subtypes in Java and Kotlin",
+    "run": 48010228804,
+    "started": "2026-12-08T08:12:08Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "a625588441cadcff6fd73ba2d661da00db5e9c2c9fee63f4e0173003e96db957",
+  "key": "managed-jvm",
+  "logSha256": "c5246751c8f1ea90c47a513703b25a7e517b9121857f6d1cc1b23fc3cb984442",
+  "profiles": [
+    "java",
+    "kotlin"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0.jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05",
+          "archives/directprooferasure-1.0.0.pom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+        },
+        "artifactsSha256": "45ecdb4699b646f536376e1ef3d2e5d4745747939bf8778308d08ad92fd34cb1",
+        "bindingIrFileSha256": "525c5207b9f246a30d105bc9c14d5e6f1558ce47bb9a909ed322e3c284fe079c",
+        "bindingIrSha256": "aedb0e3f65aea4bd5601184d6cb65538e93249591cc89b153a50068f780b32d2",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "c191513b851a95d32e0f4302d9770d4c6c7464e75f3f71e33bf37ea3ca059f69",
+        "nativeComponentReceiptSha256": "c7924c1bbaf53f553b800a8c54e91fb2d3e754027fd18d747dcdc48a8e2bc234",
+        "packageSetReceiptSha256": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+        "runtimeParameters": 1
+      },
+      "checker": "39eca8d1b5458f2e019019ccc7de531c11351c97f0a255e2c34060472fa740a3",
+      "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+      "report": "819b2e0d6db3737d334a1b9c70eca47746cdcbcb53dfe9c8e5a71c12b180772f",
+      "route": "ordinary",
+      "surface": {
+        "files": {
+          "archives/directprooferasure-1.0.0.jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05",
+          "archives/directprooferasure-1.0.0.pom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+        },
+        "observation": [
+          {
+            "checks": 1005,
+            "classpathFilesSha256": "1bedf2a0e998e4eb4d6567ee9dcf279f993d1fa0e1cb767df24a2c1329cd52f0",
+            "compilerFreePath": true,
+            "consumerSha256": "a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef",
+            "executions": [
+              {
+                "checks": 1005,
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "negativeProofArgument": {
+              "diagnostic": "consumer.java:2: error: method keep in class Api cannot be applied to given types;\nfinal class Consumer { public static void main(String[] args) { Api.keep(true, 0L, true); } }\n                                                                   ^\n  required: long\n  found:    boolean,long,boolean\n  reason: actual and formal argument lists differ in length\n1 error\n\n/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/22.0.2-9/x64/bin/javac exited with status 1: {\"command\":\"/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/22.0.2-9/x64/bin/javac\",\"args\":[\"--release\",\"22\",\"-Werror\",\"-proc:none\",\"-cp\",\"component.jar\",\"-d\",\"classes\",\"consumer.java\"],\"exitCode\":1,\"signal\":null,\"stderr\":\"consumer.java:2: error: method keep in class Api cannot be applied to given types;\\nfinal class Consumer { public static void main(String[] args) { Api.keep(true, 0L, true); } }\\n                                                                   ^\\n  required: long\\n  found:    boolean,long,boolean\\n  reason: actual and formal argument lists differ in length\\n1 error\\n\",\"stdout\":\"\",\"outputPolicy\":\"fail\",\"stdoutBytes\":0,\"stderrBytes\":364,\"stdoutTruncated\":false,\"stderrTruncated\":false}",
+              "rejected": true,
+              "relocated": false
+            },
+            "offlineInstall": true,
+            "packageFileSetSha256": "cc3e639cba549dd0adc6d479d2d781ce0aafc81b0fd3971d1c8de4e70d83af5f",
+            "profile": "java",
+            "proofSlots": 0,
+            "receiptSha256": "d6d136433d136b33e126eacebef6bd7fa5ce9a7dc8132f935ebb96ead77b1a0e",
+            "runtimeParameters": 1
+          },
+          {
+            "checks": 1005,
+            "classpathFilesSha256": "a339f798d72b3a6a346b164e98af6d71e062fc0937afe99a46656fcf0ad35855",
+            "compilerFreePath": true,
+            "consumerSha256": "b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565",
+            "executions": [
+              {
+                "checks": 1005,
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "negativeProofArgument": {
+              "diagnostic": "consumer.kt:2:23: error: no parameter with name '_before' found.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                      ^^^^^^^\nconsumer.kt:2:39: error: no parameter with name 'value' found.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                                      ^^^^^\nconsumer.kt:2:51: error: no parameter with name '_after' found.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                                                  ^^^^^^\nconsumer.kt:2:51: error: no value passed for parameter 'arg0'.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                                                  ^^^^^^^^^^^^^^\n\n/home/runner/work/lean-bridge/lean-bridge/build/kotlin-tools/kotlinc/bin/kotlinc exited with status 1: {\"command\":\"/home/runner/work/lean-bridge/lean-bridge/build/kotlin-tools/kotlinc/bin/kotlinc\",\"args\":[\"-Werror\",\"-jvm-target\",\"22\",\"-cp\",\"component.jar\",\"consumer.kt\",\"-include-runtime\",\"-d\",\"consumer.jar\"],\"exitCode\":1,\"signal\":null,\"stderr\":\"consumer.kt:2:23: error: no parameter with name '_before' found.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                      ^^^^^^^\\nconsumer.kt:2:39: error: no parameter with name 'value' found.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                                      ^^^^^\\nconsumer.kt:2:51: error: no parameter with name '_after' found.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                                                  ^^^^^^\\nconsumer.kt:2:51: error: no value passed for parameter 'arg0'.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                                                  ^^^^^^^^^^^^^^\\n\",\"stdout\":\"\",\"outputPolicy\":\"fail\",\"stdoutBytes\":0,\"stderrBytes\":719,\"stdoutTruncated\":false,\"stderrTruncated\":false}",
+              "rejected": true,
+              "relocated": false
+            },
+            "offlineInstall": true,
+            "packageFileSetSha256": "cc3e639cba549dd0adc6d479d2d781ce0aafc81b0fd3971d1c8de4e70d83af5f",
+            "profile": "kotlin",
+            "proofSlots": 0,
+            "receiptSha256": "d6d136433d136b33e126eacebef6bd7fa5ce9a7dc8132f935ebb96ead77b1a0e",
+            "runtimeParameters": 1
+          }
+        ],
+        "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+        "surfaces": {
+          "api": "511aab8ec8e10be647e3b231a043485148d0573b0515cff03c45ccfd3c4b97f3",
+          "descriptor": "(J)J",
+          "inner": "d6d136433d136b33e126eacebef6bd7fa5ce9a7dc8132f935ebb96ead77b1a0e",
+          "jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05",
+          "packageFileSetSha256": "cc3e639cba549dd0adc6d479d2d781ce0aafc81b0fd3971d1c8de4e70d83af5f",
+          "pom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "tap": "afcf1f39c4e093a3b578a2c3fe9fcebf128c93718eb659c8a2f7b76535b39d64",
+      "verified": {
+        "checks": 2010,
+        "executions": 4,
+        "group": "jvm",
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "java",
+          "kotlin"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0.jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703",
+          "archives/directprooferasure-1.0.0.pom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+        },
+        "artifactsSha256": "b91c4aa034a506f8b13ab06265c54aed47dc14b38a376ecec8026cd0378d28c7",
+        "bindingIrFileSha256": "b8fa2f0b895d8d919bf65a540b4b3ec66ccc233eed195c57e572357c9cc7eaf7",
+        "bindingIrSha256": "cca6743e648b5bf758efba16e7a6fdc385fbfdd50efa173000d00c43fdda927e",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "4586359ad22a0afb733089da3f3b1df7306d48dd4b704db154cf192d559bac37",
+        "nativeComponentReceiptSha256": "95d7e99cd361581c5548325fc6d505da0aa7460fc01b7ed57e39f4037c0f0af8",
+        "packageSetReceiptSha256": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+        "runtimeParameters": 1
+      },
+      "checker": "39eca8d1b5458f2e019019ccc7de531c11351c97f0a255e2c34060472fa740a3",
+      "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+      "report": "9f6ad1053bfca12f57c75a23b8af1c1745f363daf85e3c184b4da159b2574a80",
+      "route": "reviewed",
+      "surface": {
+        "files": {
+          "archives/directprooferasure-1.0.0.jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703",
+          "archives/directprooferasure-1.0.0.pom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+        },
+        "observation": [
+          {
+            "checks": 1005,
+            "classpathFilesSha256": "fd4a3ce7c18832e21178a9a86a1e1681f87463a4a080ab908408d84b3de31f4b",
+            "compilerFreePath": true,
+            "consumerSha256": "a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef",
+            "executions": [
+              {
+                "checks": 1005,
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "negativeProofArgument": {
+              "diagnostic": "consumer.java:2: error: method keep in class Api cannot be applied to given types;\nfinal class Consumer { public static void main(String[] args) { Api.keep(true, 0L, true); } }\n                                                                   ^\n  required: long\n  found:    boolean,long,boolean\n  reason: actual and formal argument lists differ in length\n1 error\n\n/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/22.0.2-9/x64/bin/javac exited with status 1: {\"command\":\"/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/22.0.2-9/x64/bin/javac\",\"args\":[\"--release\",\"22\",\"-Werror\",\"-proc:none\",\"-cp\",\"component.jar\",\"-d\",\"classes\",\"consumer.java\"],\"exitCode\":1,\"signal\":null,\"stderr\":\"consumer.java:2: error: method keep in class Api cannot be applied to given types;\\nfinal class Consumer { public static void main(String[] args) { Api.keep(true, 0L, true); } }\\n                                                                   ^\\n  required: long\\n  found:    boolean,long,boolean\\n  reason: actual and formal argument lists differ in length\\n1 error\\n\",\"stdout\":\"\",\"outputPolicy\":\"fail\",\"stdoutBytes\":0,\"stderrBytes\":364,\"stdoutTruncated\":false,\"stderrTruncated\":false}",
+              "rejected": true,
+              "relocated": false
+            },
+            "offlineInstall": true,
+            "packageFileSetSha256": "cc3e639cba549dd0adc6d479d2d781ce0aafc81b0fd3971d1c8de4e70d83af5f",
+            "profile": "java",
+            "proofSlots": 0,
+            "receiptSha256": "576cb3b93d3a07a05490f1bfa8c268aad18b9202f5f4771e0db6d28274938c4f",
+            "runtimeParameters": 1
+          },
+          {
+            "checks": 1005,
+            "classpathFilesSha256": "f6b33d328276c1b6bb3214e28d75fefe2f5b5486d6a895b8fa3a8bb21882edb9",
+            "compilerFreePath": true,
+            "consumerSha256": "b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565",
+            "executions": [
+              {
+                "checks": 1005,
+                "relocated": false
+              },
+              {
+                "checks": 1005,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "negativeProofArgument": {
+              "diagnostic": "consumer.kt:2:23: error: no parameter with name '_before' found.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                      ^^^^^^^\nconsumer.kt:2:39: error: no parameter with name 'value' found.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                                      ^^^^^\nconsumer.kt:2:51: error: no parameter with name '_after' found.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                                                  ^^^^^^\nconsumer.kt:2:51: error: no value passed for parameter 'arg0'.\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\n                                                  ^^^^^^^^^^^^^^\n\n/home/runner/work/lean-bridge/lean-bridge/build/kotlin-tools/kotlinc/bin/kotlinc exited with status 1: {\"command\":\"/home/runner/work/lean-bridge/lean-bridge/build/kotlin-tools/kotlinc/bin/kotlinc\",\"args\":[\"-Werror\",\"-jvm-target\",\"22\",\"-cp\",\"component.jar\",\"consumer.kt\",\"-include-runtime\",\"-d\",\"consumer.jar\"],\"exitCode\":1,\"signal\":null,\"stderr\":\"consumer.kt:2:23: error: no parameter with name '_before' found.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                      ^^^^^^^\\nconsumer.kt:2:39: error: no parameter with name 'value' found.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                                      ^^^^^\\nconsumer.kt:2:51: error: no parameter with name '_after' found.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                                                  ^^^^^^\\nconsumer.kt:2:51: error: no value passed for parameter 'arg0'.\\nfun main() { Api.keep(_before = true, value = 0L, _after = true) }\\n                                                  ^^^^^^^^^^^^^^\\n\",\"stdout\":\"\",\"outputPolicy\":\"fail\",\"stdoutBytes\":0,\"stderrBytes\":719,\"stdoutTruncated\":false,\"stderrTruncated\":false}",
+              "rejected": true,
+              "relocated": false
+            },
+            "offlineInstall": true,
+            "packageFileSetSha256": "cc3e639cba549dd0adc6d479d2d781ce0aafc81b0fd3971d1c8de4e70d83af5f",
+            "profile": "kotlin",
+            "proofSlots": 0,
+            "receiptSha256": "576cb3b93d3a07a05490f1bfa8c268aad18b9202f5f4771e0db6d28274938c4f",
+            "runtimeParameters": 1
+          }
+        ],
+        "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+        "surfaces": {
+          "api": "511aab8ec8e10be647e3b231a043485148d0573b0515cff03c45ccfd3c4b97f3",
+          "descriptor": "(J)J",
+          "inner": "576cb3b93d3a07a05490f1bfa8c268aad18b9202f5f4771e0db6d28274938c4f",
+          "jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703",
+          "packageFileSetSha256": "cc3e639cba549dd0adc6d479d2d781ce0aafc81b0fd3971d1c8de4e70d83af5f",
+          "pom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "tap": "6f7ef3ab626283a7b1990d312bc9a3a7420bce7c13578e440dc0bfb5fb10e578",
+      "verified": {
+        "checks": 2010,
+        "executions": 4,
+        "group": "jvm",
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "java",
+          "kotlin"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature",
+  "supplement": {
+    "hosted": {
+      "artifact": {
+        "apiDigest": "sha256:f3aaaa69d308afaaf3b041f0a2a321b08cbe1043299b82431511740ce9f7c126",
+        "bytes": 33681,
+        "createdAt": "2026-12-08T09:44:49Z",
+        "expiresAt": "2027-01-07T09:44:48Z",
+        "id": 16155206002,
+        "name": "candidate-proof-archives-226b7fe8db2bfef130b0587bcfabd9b218e1f759-5060522d8670d6a2274dd15cdfe784982de11f83",
+        "sha256": "f3aaaa69d308afaaf3b041f0a2a321b08cbe1043299b82431511740ce9f7c126"
+      },
+      "createdAt": "2026-12-08T09:38:29Z",
+      "event": "create",
+      "job": {
+        "completedAt": "2026-12-08T09:44:51Z",
+        "id": 147357322350,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Verify original Maven, WIT and PHP proof archives",
+        "runnerGroup": "GitHub Actions",
+        "runnerName": "GitHub Actions 1000085672",
+        "startedAt": "2026-12-08T09:38:31Z"
+      },
+      "repository": "seanmorris/lean-bridge",
+      "runAttempt": 1,
+      "runId": 48031484750,
+      "updatedAt": "2026-12-08T09:44:52Z",
+      "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48031484750",
+      "workflow": ".github/workflows/candidate-proof-archives.yml"
+    },
+    "log": "5214120aa9b6a49916b3871d7524ddd9dd4faa397dd0fa2ec3c8c43422d0e78a",
+    "receipt": "692512d2c89edc9b61b7c2f6315171fe1a545b9a596db2091c0ef3f54569866e",
+    "verifier": "5060522d8670d6a2274dd15cdfe784982de11f83"
+  }
+}

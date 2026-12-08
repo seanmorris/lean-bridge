@@ -174,6 +174,27 @@ test("installed Ruby and Rust proof callers require relocation, tool identity an
 	}
 });
 
+test("JVM, WIT and PHP proof positions require their shipped signatures, installed calls and exact mode coverage",()=>{
+	const ledger=JSON.parse(receiptBytes("ledger"));
+	for(const [key,count,change] of [
+		["managed-jvm",8,s=>{s.surfaces.descriptor="(JJ)J";}]
+		, ["wit",4,s=>{s.observation[0].closure.packageFileSetSha256=s.surfaces.component;}]
+		, ["php",8,s=>{s.observation[1].executions[0].realm="chromium";}]
+	]){
+		const name="direct-proof-"+key,pin=ledger.directProof.find(p=>p.key===key);
+		const collect=r=>{const raw=Buffer.from(JSON.stringify(r)),cells=new Map();
+			addDirectProofCells(cells,{...ledger,directProof: [{...pin,sha256: sha256(raw)}]},k=>k===name ? raw : receiptBytes(k));
+			return cells;
+		};
+		const r=JSON.parse(receiptBytes(name)); assert.equal(collect(r).size,count);
+		for(const route of [0,1])
+		{
+			const edited=structuredClone(r); change(edited.routes[route].surface); assert.throws(()=>collect(edited));
+		}
+		r.supplement.hosted.artifact.id++; assert.throws(()=>collect(r));
+	}
+});
+
 test("C# proof positions require the installed NuGet package, unary signature and compiler rejection",()=>{
 	const l=JSON.parse(receiptBytes("ledger")), name="direct-proof-managed-dotnet", pin=l.directProof.find(p=>p.key==="managed-dotnet");
 	const check=(r,map)=>{const raw=Buffer.from(JSON.stringify(r));
@@ -543,9 +564,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families["checked-value"].withCandidateSlice,60);
 	assert.equal(families.primitive.withCandidateSlice,2016);
 	assert.equal(families.collection.withCandidateSlice,874);
-	assert.equal(families.proof.withCandidateSlice,48);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),3050);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3682);
+	assert.equal(families.proof.withCandidateSlice,68);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),3070);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3662);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,40],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
