@@ -27,9 +27,9 @@ export async function scriptingNullAuthor(cwd,blob)
 	for(const p of ["tests/helpers/host-null-fixture.mjs","tests/helpers/host-null-scripting-installed.mjs","tests/helpers/checked-record-perl-install.mjs","tests/helpers/fin-container-edge-python-closure.mjs","tests/helpers/fin-container-edge-ruby-closure.mjs","scripts/check-host-null-scripting-ci.mjs"]) await remember(p);
 	for(const [p,ext] of Object.entries(scriptingExtensions)) callers[p]=await remember("tests/fixtures/host-null-consumers/"+p+"."+ext);
 	const projectFiles={};for(const n of names) projectFiles[n]=await remember(fixture+n);
-	const configure=async(dir,route)=>{
+	const configure=async(dir,route,targets=scriptingTargets)=>{
 		assert.ok(scriptingRoutes.includes(route));await mkdir(dir);
-		const cfg={schemaVersion: 1,modules: ["HostNullDemo"],hostProjections: [hostNullProjection],targets: scriptingTargets};
+		const cfg={schemaVersion: 1,modules: ["HostNullDemo"],hostProjections: [hostNullProjection],targets};
 		if(route==="ordinary") Object.assign(cfg,{exports: review.declarations.map(d=>d.source.declaration),arities: hostNullArities});
 		for(const [n,b] of Object.entries(projectFiles)) await writeFile(join(dir,basename(n)),b,{flag: "wx"});
 		await writeFile(join(dir,"lean-bridge.exports.json"),canonicalJson(cfg),{flag: "wx"});

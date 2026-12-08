@@ -22,7 +22,7 @@ const modes=["weak","strict"];
  */
 export function wasmInstallObservations(suite,row,set,libs)
 {
-	const record=suite==="php-wasm-collections",compound=suite==="php-wasm-compounds" || record,structured=suite==="php-wasm-structured-callables",e=compound ? row.phpWasm : row,installed=e.deployment;
+	const nullable=suite==="php-wasm-host-null",record=suite==="php-wasm-collections",compound=suite==="php-wasm-compounds" || record || nullable,structured=suite==="php-wasm-structured-callables",e=compound ? row.phpWasm : row,installed=e.deployment;
 	assert.ok(compound || structured || suite==="php-wasm-callables"); assert.equal(row.sourceRemovedBeforeInstallation,true);
 	for(const k of compound ? phpWasmIsolationFlags : ["unchangedDeployment","handoffRemovedBeforeExecution","compilerFreePath","offlineInstall"]) assert.equal(e[k],true,k);
 	assert.deepEqual(Object.entries(installed).filter(([p])=>p.startsWith("bundled/assets/") && p.endsWith(".so")).map(([,v])=>v.sha256).sort(),Object.values(libs).map(v=>v.sha256).sort());
@@ -41,7 +41,14 @@ export function wasmInstallObservations(suite,row,set,libs)
 		{
 			assert.deepEqual(x.phases.map(p=>p.stage),["ready","autoload","invalid","complete"]);
 			for(const phase of x.phases) assert.deepEqual([...phase.libraries].sort(),x.loading==="startup" || phase.stage==="complete" ? expected : []);
-			const o=x.observation; assert.equal(o.word_bits,32); assert.equal(o.primitives.length,19); assert.equal(new Set(o.primitives.map(p=>p.name)).size,19);
+			const o=x.observation;
+			if(nullable)
+			{
+				assert.deepEqual([o.wordBits,o.checks,o.rejections,o.nestedOptionDistinct,o.profile,o.path,o.callerMode],[32,214,30,true,"php-wasm",row.path,x.mode]);
+				assert.equal(o.api,"/vendor/"+set.composerSettings.name+"/src/Api.php");assert.deepEqual(o.positions,["parameter","result","field","callback-parameter","callback-result"]);
+				counts.add(o.checks);continue;
+			}
+			assert.equal(o.word_bits,32); assert.equal(o.primitives.length,19); assert.equal(new Set(o.primitives.map(p=>p.name)).size,19);
 			assert.ok(o.primitives.every(p=>p.checks>0)); assert.equal(o.api,"/vendor/"+set.composerSettings.name+"/src/Api.php");
 			assert.ok(o.checks>40000); counts.add(o.checks);
 			if(record)
@@ -76,10 +83,24 @@ export function wasmInstallObservations(suite,row,set,libs)
  */
 export async function replayWasmPackages(dir,suite,row)
 {
-	const set=JSON.parse(await readFile(join(dir,"php-wasm-package-set.json"))),modelBytes=await readFile(join(dir,"model.json")),model=JSON.parse(modelBytes),all={};
+	const set=JSON.parse(await readFile(join(dir,"php-wasm-package-set.json"))),modelBytes=await readFile(join(dir,"model.json"));
+	const {modelRaw,libs}=await openWasmRelease(join(dir,"handoff"),row,set);assert.deepEqual(modelRaw,modelBytes);
+	const facts=wasmInstallObservations(suite,row,set,libs);return {...facts,component: set.componentIdentity,loader: set.loaderIdentity};
+}
+/**
+ * Verify both npm archives and the Composer archive, including their payload inventories and loaded libraries.
+ * Read the model from the actual package so a caller need not have preserved a separate author tree.
+ *
+ * @param handoff - Verified package-set directory.
+ * @param row - Original installed result.
+ * @param set - Package inventory captured by the same consumer.
+ */
+export async function openWasmRelease(handoff,row,set)
+{
+	const all={};
 	for(const pkg of row.packages)
 	{
-		const [a]=pkg.artifacts,raw=await readFile(join(dir,"handoff",a.path));
+		const [a]=pkg.artifacts,raw=await readFile(join(handoff,a.path));
 		assert.equal(raw.length,a.bytes);assert.equal(sha256(raw),a.sha256);
 		const files=pkg.role==="api" ? readClosedPackageZip(raw) : readOwnedPerlCallbackVariantTar(raw,"package");
 		const spec=set.archives.find(x=>x.role===pkg.role);
@@ -95,7 +116,8 @@ export async function replayWasmPackages(dir,suite,row)
 	const extra=api.extra["lean-bridge"];assert.deepEqual(extra.npm,coordinates(npm));assert.deepEqual(api.autoload.files,["src/Api.php"]);
 	for(const item of [npm.leanBridge,provider.leanBridge,extra]) assert.equal(item.runtimeIdentity,set.runtimeIdentity);
 	for(const item of [npm.leanBridge,extra]) assert.equal(item.componentIdentity,set.componentIdentity);
-	assert.deepEqual(component.get("compiled/model.json"),modelBytes); assert.deepEqual(JSON.parse(component.get("compiled/binding-ir.json")),model.bindingIr);
+	const modelRaw=component.get("compiled/model.json"),model=JSON.parse(modelRaw);assert.equal(sha256(modelRaw),row.modelSha256);
+	assert.deepEqual(JSON.parse(component.get("compiled/binding-ir.json")),model.bindingIr);
 	assert.deepEqual([manifest.pointerBits,manifest.bindingIrSha256,manifest.modelSha256,manifest.runtimeIdentity],[32,row.bindingIrSha256,row.modelSha256,set.runtimeIdentity]);
 	assert.deepEqual(manifest.sourceIdentity,model.sourceIdentity);
 	const rt=runtime.get("compiled/runtime.json");assert.equal(sha256(rt),set.runtimeIdentity); const r=JSON.parse(rt);assert.equal(r.pointerBits,32);
@@ -107,6 +129,5 @@ export async function replayWasmPackages(dir,suite,row)
 	assert.equal(Object.keys(libs).length,2);
 	const composer=JSON.parse(all.api.get("lean-bridge/compiled-package.json")); assert.equal(composer.bindingIrSha256,row.bindingIrSha256); assert.deepEqual(composer.sourceIdentity,model.sourceIdentity);
 	hash(set.componentIdentity);hash(set.loaderIdentity);
-	const facts=wasmInstallObservations(suite,row,set,libs);
-	return {...facts,component: set.componentIdentity,loader: set.loaderIdentity};
+	return {libs,modelRaw,manifest,runtime: r};
 }
