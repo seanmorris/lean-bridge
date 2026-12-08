@@ -10,9 +10,9 @@ positions for borrowed callbacks and leased Lean functions. Its companion
 resources and functions passed into callbacks. Both receipts passed independent
 replay from the original uploaded packages.
 
-The [application-callback job](npm-application-callbacks.md) checks the other
-direction of ownership: Lean forwards a function registered by the host. Those
-cases are separate from returning a Lean-created closure.
+The [application-callback receipt](npm-application-callbacks.md) adds 30 positions
+in the other direction of ownership: Lean forwards a function registered by
+the host. Those cases are separate from returning a Lean-created closure.
 
 The [finite specialization receipt](npm-specializations.md) adds 30 positions
 for polymorphic exports, implicit arguments, and typeclass instances on five

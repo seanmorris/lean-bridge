@@ -60,6 +60,19 @@ test("the authentic Tariff replay cannot qualify the Ticket job, a missing engin
 	}
 });
 
+test("application callback credit requires a working host registration on every route",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const l=JSON.parse(read("ledger")),name="npm-application-callbacks",m=new Map();assert.equal(addFiveIdentityCells(m,l,read,name),30);
+	assert.throws(()=>addFiveIdentityCells(m,l,read,name));assert.equal(m.size,30);
+	for(const edit of [r=>{r.rows[1].replay.node.staleCalls=1;},r=>{r.rows[0].replay.typed.errorPreserved=false;},r=>{r.rows[1].replay.relocated=false;},r=>{
+		delete r.rows[0].engines.webkit;r.rows[0].browsers=sha256(canonicalJson(r.rows[0].engines));
+	}])
+	{
+		const r=JSON.parse(read(name));edit(r);const b=canonicalJson(r),map=new Map(),pin={...l.npmApplicationCallbacks,sha256: sha256(b)};
+		assert.throws(()=>addFiveIdentityCells(map,{...l,npmApplicationCallbacks: pin},()=>b,name));assert.equal(map.size,0);
+	}
+});
+
 test("only four witnessed identity positions, not all directions of a function or a declared Ticket",()=>{
 	const ir=fixture(),facts=tariffContract(ir);
 	assert.deepEqual(facts.placements,["callback/field","closure/field","closure/parameter","closure/callback-result"]);

@@ -17,9 +17,11 @@ positions: a host callback as an export result, as a callback argument, and
 as a callback result. The [Tariff](npm-tariff-identity.md) and
 [Ticket](npm-ticket-identity.md) receipts cover different operations.
 
-The original upload must pass independent replay before any of the 30 cases
-counts. From the verifier checkout with a clean candidate checkout and its
-locked TypeScript dependency:
+The [replayed receipt](npm-application-callbacks.json) covers all 30 cases:
+three positions on five hosts and both authoring routes. In the relocated
+Node.js install, the callback ran three times, no stale callback ran, and the
+exception reached the application unchanged. To repeat the check from the
+verifier checkout, use a clean candidate checkout and its locked TypeScript:
 
 ```sh
 node scripts/replay-candidate-npm-tariff.mjs "$CANDIDATE_CHECKOUT" 48116335929 build/npm-application-callbacks.json
