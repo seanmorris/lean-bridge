@@ -1,7 +1,7 @@
 /** @file Preserve earlier native-oracle witnesses when a Ruby suite repeats a position. */
 import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { joinCallableCorpus } from "./candidate-callable-join.mjs";
+import { joinCallableCorpus,mergeNativeCorpusPositions } from "./candidate-callable-join.mjs";
 import { rubyFixtures } from "./candidate-ruby-corpus.mjs";
 
 /**
@@ -13,15 +13,7 @@ import { rubyFixtures } from "./candidate-ruby-corpus.mjs";
  */
 export function mergeRubyPositions(exact,batch)
 {
-	const additions=[];
-	for(const [id,obs] of batch)
-	{
-		assert.ok(id.startsWith("ruby/") && obs.evidence.startsWith("rubygems-"));
-		if(!exact.has(id)) additions.push([id,obs]);
-		else assert.equal(exact.get(id).evidence,"native-oracle-corpus","Unexpected overlap: "+id);
-	}
-	for(const [id,value] of additions) exact.set(id,value);
-	return {previous: batch.size-additions.length,added: additions.length};
+	return mergeNativeCorpusPositions(exact,batch,"ruby","rubygems");
 }
 
 /**

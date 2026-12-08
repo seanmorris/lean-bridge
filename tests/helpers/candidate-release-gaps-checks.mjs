@@ -20,7 +20,9 @@ import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python
 import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
+import { assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
+import { pythonPositionFacts } from "../../scripts/lib/candidate-python-positions.mjs";
 import { addRubyCells,mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
@@ -39,7 +41,12 @@ test("Python corpus requires independent relocated callers on both floors, inclu
 		return {version,baseline: hash("c"),environment: hash("d"),interpreter: hash(String(i)),inner,runs};
 	};
 	const extra={caller: row.consumerSha256,floors: [floor("3.11.18",0),floor("3.12.16",1)]};
-	assert.equal(pythonCallerFacts("callables",row,extra,inner).floors.length,2);
+	const facts=pythonCallerFacts("callables",row,extra,inner);
+	const archive={sha256: hash("e"),path: "archives/callables_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl"};
+	const tools=extra.floors.map(f=>({version: f.version,sha256: f.interpreter}));
+	assertPythonCorpusRoute({archive,inner,facts},"callables",tools);
+	assert.throws(()=>assertPythonCorpusRoute({archive,inner: hash("d"),facts},"callables",tools));
+	assert.throws(()=>assertPythonCorpusRoute({archive,inner,facts},"callables",[tools[1],tools[0]]));
 	for(const alter of [
 		e=>e.floors.pop(),e=>{ e.floors[1].interpreter=e.floors[0].interpreter; }
 		, e=>{ e.floors[0].runs.pop(); },e=>{ e.floors[1].runs=e.floors[0].runs; }
@@ -123,6 +130,18 @@ test("C# proof positions require the installed NuGet package, unary signature an
 	]){
 		const r=JSON.parse(receiptBytes(name)); change(r.routes[1].dotnet); assert.throws(()=>check(r,new Map()));
 	}
+});
+
+test("Python corpus position claims require actual callback, owned result and packet-field comparisons",()=>{
+	const source=(suite,name="python.py")=>readFileSync(new URL("../fixtures/"+suite+"-consumers/"+name,import.meta.url),"utf8");
+	const primitive=source("callable"),structured=source("structured-callable"),compound=source("compound");
+	const values=source("structured-callable","python-values.py"),p=callableReviewedIr(),s=structuredCallableReviewedIr(),c=compoundReviewedIr();
+	assert.deepEqual(pythonPositionFacts("callables",p,primitive).find(f=>f.shape==="unit").positions,["parameter","result","callback-parameter","callback-result"]);
+	assert.throws(()=>pythonPositionFacts("callables",p,primitive.replace("same(item, expected)","pass")));
+	assert.deepEqual(pythonPositionFacts("structured-callables",s,structured,values).find(f=>f.shape==="alias").positions,["parameter","result"]);
+	assert.throws(()=>pythonPositionFacts("structured-callables",s,structured,values.replace('"variant", "alias"','"variant"')));
+	assert.deepEqual(pythonPositionFacts("compounds",c,compound).find(f=>f.shape==="array").positions,["field"]);
+	assert.throws(()=>pythonPositionFacts("compounds",c,compound.replace("same(copied.nested, nested)","pass")));
 });
 
 test("Ruby positions distinguish a compared Unit argument, transparent aliases and nested packet fields",()=>{

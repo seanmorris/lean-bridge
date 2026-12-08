@@ -3,6 +3,27 @@ import assert from "node:assert/strict";
 import { callablePrimitives } from "../../tests/helpers/callable-fixture.mjs";
 
 /**
+ * Keep native-oracle witnesses. Validate every overlap before inserting any new row.
+ *
+ * @param exact - Earlier accepted evidence.
+ * @param batch - Independently verified callable and compound positions.
+ * @param profile - Host in the new batch.
+ * @param prefix - Receipt evidence prefix.
+ */
+export function mergeNativeCorpusPositions(exact,batch,profile,prefix)
+{
+	const additions=[];
+	for(const [id,obs] of batch)
+	{
+		assert.ok(id.startsWith(profile+"/") && obs.evidence.startsWith(prefix+"-"));
+		if(!exact.has(id)) additions.push([id,obs]);
+		else assert.equal(exact.get(id).evidence,"native-oracle-corpus","Unexpected overlap: "+id);
+	}
+	for(const [id,value] of additions) exact.set(id,value);
+	return {previous: batch.size-additions.length,added: additions.length};
+}
+
+/**
  * Only concrete host comparisons qualify. In particular, not every caller inspects Unit.
  *
  * @param exact - Already qualified candidate positions.

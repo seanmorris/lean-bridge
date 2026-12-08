@@ -166,6 +166,13 @@ The `python-corpus` job builds the ordinary and reviewed versions of each of thr
 
 The verifier checks the wheel’s complete file list against both its embedded receipt and its standard `RECORD`. The two Python versions are compatibility evidence for one target, not two sets of release positions. A successful build alone does not add any positions to the ledger.
 
+After the [Python job](https://github.com/seanmorris/lean-bridge/actions/runs/48027899165) succeeds, replay its original upload into a fresh directory:
+
+```sh
+node scripts/replay-candidate-python-corpus.mjs \
+  ff66fb258a86244115854a70776f3ea0d697875a 48027899165 build/python-corpus-replay
+```
+
 ### NuGet batch
 
 The `dotnet-corpus` lane runs the candidate’s three installed C# suites: primitive callbacks, structured callbacks, and compound values. Each builds the ordinary and reviewed packages, installs from a local NuGet feed, checks rejected calls, and runs the consumer twice without the SDK. The structured suite also compiles and runs the example from the candidate’s C# guide.
