@@ -3,7 +3,19 @@ import assert from "node:assert/strict";
 import {copyFile,cp,mkdir,readFile,unlink,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
-import {canonicalJson} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+
+const reviews={Pulls: "62fc1424546cb147a85d2cb96b9a24754c69b74d7bda0e66233f8a600860082b",Workshop: "442a7745bd2411c0060d0965a1fb2db63511abdb5476ff342d0a963c47bf1014",Gauge: "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac"};
+/**
+ * Read the pre-existing verifier-side interface, without access to an ordinary release.
+ *
+ * @param module - Reviewed author project; the independent Gauge peer is not a reviewed release.
+ */
+export async function readNpmGapReview(module)
+{
+	assert.ok(Object.hasOwn(reviews,module));const bytes=await readFile(new URL("../../tests/fixtures/candidate-npm-gap-reviews/"+module+".binding-ir.json",import.meta.url));
+	assert.equal(sha256(bytes),reviews[module]);return bytes;
+}
 
 const lake=module=>'name="'+module.toLowerCase()+'"\nversion="1.0.0"\n[[lean_lib]]\nname="'+module+'"\n';
 /**

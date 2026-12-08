@@ -19,6 +19,10 @@ output path:
 node scripts/replay-candidate-ticket-field.mjs "$CANDIDATE_CHECKOUT" build/ticket-field-replay.json
 ```
 
+The [remaining npm work](npm-remaining-interfaces.md) covers host-object
+fields, immediate iterators and async iterators. Their independently reviewed
+interfaces are ready; the installed releases are not yet qualified.
+
 The [Maven and NuGet specialization receipt](managed-specializations.json)
 adds **18 signatures**: finite generics, implicit arguments and Lean-selected
 instances in Java, Kotlin and C#, through both authoring routes. The

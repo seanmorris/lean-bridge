@@ -1,0 +1,380 @@
+{
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "pulls@1.0.0",
+    "name": "pulls",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Pulls.checked; close on exhaustion or early exit."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:EIO.Pulls.checked",
+          "error:Step.Pulls.checked"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Pulls.checked",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "checked",
+      "overloadKey": "Pulls.checked",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "n",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Pulls.checked",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-effect": "EIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Pulls.finish",
+            "next": "Pulls.nextChecked",
+            "open": "Pulls.checked"
+          },
+          "lean-lang.org/effect": "EIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry Pulls.counts."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Pulls.counts",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "counts",
+      "overloadKey": "Pulls.counts",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Pulls.counts",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Pulls.replies; close on exhaustion or early exit."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Pulls.replies",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "replies",
+      "overloadKey": "Pulls.replies",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "n",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ],
+          "constructor": "result",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Pulls.replies",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-effect": "BaseIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Pulls.finish",
+            "next": "Pulls.nextReply",
+            "open": "Pulls.replies"
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull successive integers on demand; ending iteration closes this cursor."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Pulls.sequence",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "sequence",
+      "overloadKey": "Pulls.sequence",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "n",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Pulls.sequence",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-effect": "BaseIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Pulls.finish",
+            "next": "Pulls.next",
+            "open": "Pulls.sequence"
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Pulls.units; close on exhaustion or early exit."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:Step.Pulls.units"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Pulls.units",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "units",
+      "overloadKey": "Pulls.units",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "n",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "unit"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Pulls.units",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-effect": "IO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Pulls.finish",
+            "next": "Pulls.nextUnit",
+            "open": "Pulls.units"
+          },
+          "lean-bridge.dev/step-failure": "IO.Error",
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled synchronous IO API for pulls."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Typed synchronous failure of Pulls.checked."
+      },
+      "id": "error:EIO.Pulls.checked",
+      "name": "EIO_Pulls_checked",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Pulls.checked."
+      },
+      "id": "error:Step.Pulls.checked",
+      "name": "Step_Pulls_checked",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Pulls.units."
+      },
+      "id": "error:Step.Pulls.units",
+      "name": "Step_Pulls_units",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": []
+}
