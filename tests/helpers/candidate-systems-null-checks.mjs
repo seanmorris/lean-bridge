@@ -4,7 +4,20 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addSystemsNullCells} from "../../scripts/lib/candidate-systems-null-cells.mjs";
+import {linkageModes,linkageProject} from "../../scripts/lib/candidate-systems-null-linkage.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("linkage comparisons use package discovery without hand-written runtime flags or library lists",()=>{
+	for(const p of ["c","cpp","wit-wasi"]) for(const mode of linkageModes(p))
+	{
+		if(mode==="pkg-config")
+		{assert.throws(()=>linkageProject(p,mode));continue;}
+		const source=linkageProject(p,mode);
+		assert.doesNotMatch(source,/RPATH|LD_LIBRARY_PATH|libcomponent|liblean|target_link_options|target_link_directories/u);
+		assert.match(source,p==="wit-wasi"?/pkg_check_modules\(Host REQUIRED IMPORTED_TARGET host-null-demo-wit\)/u:/find_package\(LeanBridgeHostNullDemo CONFIG REQUIRED\)/u);
+		assert.match(source,/target_link_libraries\(consumer PRIVATE (?:PkgConfig::Host|LeanBridge::host_null_demo)\)/u);
+	}
+});
 
 test("the mixed systems verdict adds only Rust and cannot substitute assisted relocation or erase failures",()=>{
 	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir));

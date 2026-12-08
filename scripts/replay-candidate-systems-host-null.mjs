@@ -11,8 +11,9 @@ import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
 import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {systemsNullJob,checkSystemsNullRoute} from "./lib/candidate-systems-null-route.mjs";
 import {runSystemsNullConsumers} from "./lib/candidate-systems-null-consumers.mjs";
+import {auditSystemsLinkage} from "./lib/candidate-systems-null-linkage.mjs";
 
-const [checkout,output,mode="--inspect",...rest]=process.argv.slice(2);assert.ok(checkout && output && ["--inspect","--execute"].includes(mode) && !rest.length);
+const [checkout,output,mode="--inspect",...rest]=process.argv.slice(2);assert.ok(checkout && output && ["--inspect","--execute","--link-audit"].includes(mode) && !rest.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+systemsNullJob.run),job=singleAttemptJob(api,run),list=api("runs/"+run.id+"/artifacts?per_page=100");
@@ -32,7 +33,7 @@ for(const route of ["ordinary","reviewed"])
 	const execute=mode==="--inspect"?null:async opts=>{
 		const token=process.env.GH_TOKEN,alt=process.env.GITHUB_TOKEN;delete process.env.GH_TOKEN;delete process.env.GITHUB_TOKEN;
 		try
-		{return await runSystemsNullConsumers(opts);}
+		{return await (mode==="--link-audit"?auditSystemsLinkage:runSystemsNullConsumers)(opts);}
 		finally
 		{if(token) process.env.GH_TOKEN=token;if(alt) process.env.GITHUB_TOKEN=alt;}
 	};
