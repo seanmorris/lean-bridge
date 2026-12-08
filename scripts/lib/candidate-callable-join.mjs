@@ -3,6 +3,22 @@ import assert from "node:assert/strict";
 import { callablePrimitives } from "../../tests/helpers/callable-fixture.mjs";
 
 /**
+ * Position expectations shared by native installed callers. A caller that
+ * ignores its Unit argument must not qualify that callback input.
+ *
+ * @param unitCompared - Whether the original callback inspects its Unit argument.
+ */
+export function expectedCallableScopes(unitCompared)
+{
+	const direct=["parameter","result"], all=[...direct,"callback-parameter","callback-result"];
+	return {
+		callables: callablePrimitives.map(([,s])=>[s,s==="unit" && !unitCompared ? [...direct,"callback-result"] : all])
+		, compounds: ["option","tuple","result","array"].map(s=>[s,s==="array" ? ["field"] : [...direct,"field"]])
+		, "structured-callables": ["array","list","option","result","tuple","record","variant","alias"].map(s=>[s,s==="alias" ? direct : all])
+	};
+}
+
+/**
  * Keep native-oracle witnesses. Validate every overlap before inserting any new row.
  *
  * @param exact - Earlier accepted evidence.
@@ -33,12 +49,7 @@ export function mergeNativeCorpusPositions(exact,batch,profile,prefix)
 export function joinCallableCorpus(exact,r,config)
 {
 	const {profile,prefix,voComment,unitCompared,validate}=config;
-	const direct=["parameter","result"], all=[...direct,"callback-parameter","callback-result"];
-	const expected={
-		callables: callablePrimitives.map(([,s])=>[s,s==="unit" && !unitCompared ? [...direct,"callback-result"] : all])
-		, compounds: ["option","tuple","result","array"].map(s=>[s,s==="array" ? ["field"] : [...direct,"field"]])
-		, "structured-callables": ["array","list","option","result","tuple","record","variant","alias"].map(s=>[s,s==="alias" ? direct : all])
-	};
+	const direct=["parameter","result"],expected=expectedCallableScopes(unitCompared);
 	assert.deepEqual(Object.keys(r.results).sort(),Object.keys(expected)); assert.deepEqual(Object.keys(r.scopes).sort(),Object.keys(expected));
 	for(const [fixture,scope] of Object.entries(expected))
 	{

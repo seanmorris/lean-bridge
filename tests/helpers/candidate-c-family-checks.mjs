@@ -19,6 +19,57 @@ import { compoundReviewedIr } from "./compound-source-fixture.mjs";
 import { callableCConsumer } from "./callable-c-consumer.mjs";
 import { structuredCallableCConsumer } from "./structured-callable-c-consumer.mjs";
 import { nativeCompoundConsumer } from "./native-compound-consumers.mjs";
+import { addCFamilyCells } from "../../scripts/lib/candidate-c-family-cells.mjs";
+import { expectedCallableScopes } from "../../scripts/lib/candidate-callable-join.mjs";
+import { directIdentityPositions } from "../../scripts/lib/candidate-callable-identity.mjs";
+import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
+
+test("only pinned native suites add cells; authentic overlaps retain their original witness",async()=>{
+	const docs=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url);
+	const ledger=JSON.parse(await readFile(new URL("ledger.json",docs))),oracle=await readFile(new URL("native-oracle-corpus.json",docs));
+	const exact=new Map(); addOracleCells(exact,ledger,()=>oracle); const original=new Map(exact);
+	assert.equal(addCFamilyCells(exact,{candidate: corpusCandidate},()=>assert.fail("read without pin")),0);
+	const receipts={},pins={},hash=sha256("control");
+	for(const [i,[suite,[target,f]]] of Object.entries(nativeCorpusSuites).entries())
+	{
+		const hosts=target==="native" ? ["c","cpp"] : [target],rows=["ordinary-source","reviewed-ir"].flatMap(path=>hosts.map(profile=>({
+			profile
+			, path
+			, archive: {sha256: sha256(profile+path)}
+			, caller: hash
+			, model: hash
+			, runtime: hash
+			, receipt: hash
+			, binding: hash
+		})));
+		const entries=(arr,fn)=>Object.fromEntries(arr.map(key=>[key,fn(key)])),ids=rows.map(row=>row.profile+"/"+row.path);
+		const pass={report: hash,tap: hash,relocations: entries(ids,()=>hash)},upload=i+1,digest="sha256:"+hash;
+		const r={
+			schemaVersion: 1
+			, scope: "installed-native-corpus-archive"
+			, suite
+			, candidate: corpusCandidate
+			, verifier: cFamilyOrigin.verifier
+			, hosted: {...cFamilyOrigin,attempt: 1,conclusion: "failure",upload,digest}
+			, log: hash,test: hash,comparison: hash,originals: {first: pass,second: pass}
+			, sources: entries(hosts,()=>hash)
+			, rows
+			, identity: f==="callables" ? entries(ids,()=>directIdentityPositions) : {}
+			, scopes: entries(hosts,()=>expectedCallableScopes(false)[f].map(([shape,positions])=>({shape,positions})))
+		};
+		const bytes=canonicalJson(r); receipts["c-family-"+suite]=bytes; pins[suite]={sha256: sha256(bytes),upload,digest,voComment: 1};
+	}
+	const read=k=>receipts[k],join=(m,p)=>addCFamilyCells(m,{candidate: corpusCandidate,cFamilyCorpus: p},read);
+	assert.equal(join(exact,pins),296); for(const [id,obs] of original) assert.deepEqual(exact.get(id),obs);
+	assert.equal(exact.has("c/unit/reviewed-ir/callback-parameter"),false);
+	assert.equal(exact.has("cpp/alias/ordinary-source/callback-result"),false);
+	assert.equal(exact.get("c/closure/reviewed-ir/result").evidence,"c-family-c-callables");
+	const partial=new Map(original); join(partial,{"cpp-callables": pins["cpp-callables"]});
+	assert.equal(partial.has("c/closure/reviewed-ir/result"),false);
+	assert.throws(()=>join(partial,{"cpp-callables": pins["c-callables"]})); const untouched=new Map(original);
+	assert.throws(()=>join(untouched,{...pins,"cpp-structured-callables": {...pins["cpp-structured-callables"],upload: -1}}));
+	assert.deepEqual(untouched,original);
+});
 
 test("native archive scope requires observed calls, never the ignored Unit input or a transparent alias callback",async()=>{
 	for(const host of ["c","cpp"]) for(const [fixture,ir] of [["callables",callableReviewedIr()],["compounds",compoundReviewedIr()],["structured-callables",structuredCallableReviewedIr()]])

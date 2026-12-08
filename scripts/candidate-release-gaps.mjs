@@ -11,6 +11,7 @@ import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
 import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
+import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addCallableIdentityCells } from "./lib/candidate-callable-identity.mjs";
@@ -38,6 +39,7 @@ if(key==="226b7fe8")
 	addPartialJvmCells(exact,ledger,read);
 	addStructuredJvmCells(exact,ledger,read);
 	addOracleCells(exact,ledger,read);
+	addCFamilyCells(exact,ledger,read);
 	addRubyCells(exact,ledger,read);
 	addPythonCorpusCells(exact,ledger,read);
 	addNugetCells(exact,ledger,read);
