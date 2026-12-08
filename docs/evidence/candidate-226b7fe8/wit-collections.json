@@ -1,0 +1,150 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "33c32babd916fb87ec7c4feacdd40ab278308331c4857f29b426b787387b53ee",
+  "host": "wit-wasi",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 123171678,
+    "conclusion": "success",
+    "digest": "sha256:ef99a2590106ace39c6a532280cf1590c62297b79c0ffe3db5b71150cd6b8b8d",
+    "job": 147527115289,
+    "run": 48080552279,
+    "upload": 16178233208
+  },
+  "log": "b33c4aa36a7498e63b0007de9be9494c1dd38b68f1c35bc6eb255f61deb28a4c",
+  "originals": {
+    "first": {
+      "report": "73d39d95cfc552326f82078ac063216ddddb942815a18b17785aee204c4d5991",
+      "tap": "cd5cb6492400d5079f4be17d3c6ad018e1d02d431d5737b2005adcc4f7dae689"
+    },
+    "second": {
+      "report": "00343757e636fcdc29433e71cadb16e5da4d5f92e86492a7550616518ebebfbd",
+      "tap": "99056f2297373d0dfa1d44098f53b18f2fb7279ff984194cab307ad2786b41ed"
+    }
+  },
+  "routes": [
+    {
+      "archive": {
+        "bytes": 59411018,
+        "path": "archives/collections-1.0.0-wit-wasi.tar.gz",
+        "sha256": "39690c74f2b622c8aef444e4220d1d9401d21a4bea058c9f2b0f83cf86f0528f"
+      },
+      "binding": "97a781c51cdcc4e7195b2558f4b118e6e0e2ee8cdc42a75508b6d86438f31c40",
+      "component": "88fbcc854d13ec1689da6fb86301aa6279abd8b4743224751567f540199a2cd0",
+      "facts": {
+        "binary": "c7828a98a7f6c1cad5653fb149fd38ec2b6f3e152f8f47361dd04b588349d976",
+        "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+        "calls": 2836,
+        "checks": 800719,
+        "compiler": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "fields": [
+          "unit",
+          "bool",
+          "uint8",
+          "uint16",
+          "uint32",
+          "uint64",
+          "int8",
+          "int16",
+          "int32",
+          "int64",
+          "nat",
+          "int",
+          "float32",
+          "float64",
+          "string",
+          "bytes",
+          "char",
+          "usize",
+          "isize",
+          "array",
+          "record"
+        ],
+        "libraries": {
+          "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+          "lib/libcollections_wasmtime.so": "345f773c277228da83ac80c49b2f5da9d16b235b596fc0102feb94b77a51acdb",
+          "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "rejected": 75,
+        "wasmTools": "ab280f26f95e2769d36a2f0bd8d5fa46f35a2b699010c00dd0214118cf7dc30f"
+      },
+      "inner": "becb4ac48d17c679c4b9028e2702954a50ea516276da47d9ef5e611526da56a3",
+      "model": "a15f7b525cdca7b13c5a809ccc7f40b0d5ba043b2f413d4bb92ce95cef49139b",
+      "path": "ordinary-source",
+      "profile": "wit-wasi",
+      "receipt": "5bf029971931babac14392e458c7f78eace3f92b268a5768ec8fa42c13d0b00a",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "cd5d34353c773f872ac7f38c77caee6fcb1234928db572c3085ba8153bcfac95"
+    },
+    {
+      "archive": {
+        "bytes": 59420430,
+        "path": "archives/collections-1.0.0-wit-wasi.tar.gz",
+        "sha256": "e6eeab3f7b2a3b167d47f4e782641834d30702cdc77904041bc10428ce44dd69"
+      },
+      "binding": "566e9567b5b118f8fc69228d3ee1629af2aab258da8d2581679a39f5c0b95b1f",
+      "component": "52d8e5ccbc28242025ed0bdee56516cf1d01556eed9c85850908970028885b80",
+      "facts": {
+        "binary": "c7828a98a7f6c1cad5653fb149fd38ec2b6f3e152f8f47361dd04b588349d976",
+        "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+        "calls": 2836,
+        "checks": 800719,
+        "compiler": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "fields": [
+          "unit",
+          "bool",
+          "uint8",
+          "uint16",
+          "uint32",
+          "uint64",
+          "int8",
+          "int16",
+          "int32",
+          "int64",
+          "nat",
+          "int",
+          "float32",
+          "float64",
+          "string",
+          "bytes",
+          "char",
+          "usize",
+          "isize",
+          "array",
+          "record"
+        ],
+        "libraries": {
+          "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+          "lib/libcollections_wasmtime.so": "7a152d11b6484af62ec810c29ccab1198c2782f605ebaf695c76f88c287e6969",
+          "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "rejected": 75,
+        "wasmTools": "ab280f26f95e2769d36a2f0bd8d5fa46f35a2b699010c00dd0214118cf7dc30f"
+      },
+      "inner": "c62082f9eb56aadd207b91d645c9262f1a013a1f7207d36c205d518a16ebd521",
+      "model": "ef628eed874643b28fa169bd5ff2ab2f70256ec190aab73a289b8c2f8c6a3adf",
+      "path": "reviewed-ir",
+      "profile": "wit-wasi",
+      "receipt": "96ebc955637e31fc73ca7322c6975f04e8e2669afc8eb21b0d677f9c6f92335d",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "3f2e60abbf8d1453186ae999b13a634898b2190e2ce9ac9ea510eebcfb1e6883"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-component-record-fields",
+  "sourceInputs": {
+    "tests/fixtures/callable-consumers/wit-component.c": "be7510bd447bb28872bc2af3292735fc2637d1570846c78579fed2d970bff3a0",
+    "tests/fixtures/collection-consumers/wit-wasi.c": "fb4d81346331546a86579f6edb0484c632109ac6c843c1cf29c423efad5ab067",
+    "tests/fixtures/list-consumers/wit-wasi.c": "e1196270960b61c4c024ba1416bb7830b16cd6ea4e2aa5301508706aa01c7e63",
+    "tests/helpers/wit-collection-fixture.mjs": "f89f7d7042fb4a485eb7414c94d20bd9f7db2067ec1c1aa962aaf2e7b46e7c48",
+    "tests/helpers/wit-list-fixture.mjs": "2994334cf6f6ed73ed8b846708c158215d7203904b1e92a51cbfb5d7036d772b"
+  },
+  "test": "90e11c7b077ebca00a81ccb2e8b45d793a0eb09b897bc86521cfb20289ecd040",
+  "verifier": "9183fedd8fae591272974d8ae2c47db94403724c"
+}

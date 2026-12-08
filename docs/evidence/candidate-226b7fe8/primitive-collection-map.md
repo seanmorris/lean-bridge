@@ -372,7 +372,11 @@ Run the replay from the verification checkout with `CANDIDATE_CHECKOUT` pointing
 node scripts/replay-candidate-installed-fields.mjs "$CANDIDATE_CHECKOUT" php-native build/php-fields.json
 ```
 
-For WIT/WASI, select `wit-wasi` instead of `php-native`. The PHP-Wasm replay uses [a separate job](https://github.com/seanmorris/lean-bridge/actions/runs/48082857861) that exercises Node and Chromium with the wasm32 runtime. Its twelve loading arrangements check the same field positions; they do not add twelve copies of each case.
+For [WIT/WASI](wit-collections.json), select `wit-wasi` instead of `php-native`. Its Wasmtime run added 32 cases after the same ten overlaps. The [PHP-Wasm receipt](php-wasm-collections.json) adds 36: six of its 42 cases already had evidence. Its [separate job](https://github.com/seanmorris/lean-bridge/actions/runs/48082857861) exercises Node and Chromium with the wasm32 runtime. Its twelve loading arrangements check the same field positions; they do not add twelve copies of each case.
+
+```sh
+node scripts/replay-candidate-php-wasm-fields.mjs "$CANDIDATE_CHECKOUT" build/php-wasm-fields.json
+```
 
 For a completed CPAN record job, use the run and job IDs from the original Actions URL:
 
