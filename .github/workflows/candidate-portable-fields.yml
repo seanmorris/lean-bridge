@@ -1,0 +1,136 @@
+name: Installed portable callable fields
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consumers:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-fields/{0}', github.sha) }}
+    name: Source-free callable fields in Python Ruby and Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_NUM_THREADS: "1"
+      CARGO_BUILD_JOBS: "1"
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /scripts/
+            /docs/evidence/candidate-226b7fe8/portable-exchange.json
+      - name: Check out immutable installers and contracts
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-python@v6
+        id: py312
+        with:
+          python-version: '3.12.16'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Prepare downstream wheels gems and Cargo tools
+        timeout-minutes: 15
+        env:
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-fund --no-audit
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-portable-fields.mjs "$PWD" --preflight
+          bash scripts/bootstrap-rust-ci.sh
+          {
+            echo "LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312")"
+            echo "LEAN_BRIDGE_RUBY=$(command -v ruby)"
+            echo "LEAN_BRIDGE_CARGO=$PWD/.toolchains/rust-1.90.0/bin/cargo"
+            echo "LEAN_BRIDGE_RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          } >> "$GITHUB_ENV"
+      - name: Receive original portable releases and offline Cargo inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          donor=../verifier/docs/evidence/candidate-226b7fe8/portable-exchange.json
+          echo "488bef48665b43f547efa3835191e8d989058b831ae82772b9f16d5e4f122192  $donor" | sha256sum --check
+          mkdir "$RUNNER_TEMP/releases"
+          for item in ordinary reviewed vendor; do
+            id="$(jq -er --arg item "$item" '.pins[$item].upload' "$donor")"
+            digest="$(jq -er --arg item "$item" '.pins[$item].digest | sub("^sha256:";"")' "$donor")"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq '.workflow_run.id' | grep -Fx 48163093146
+            archive="$RUNNER_TEMP/$item.zip"
+            curl --fail --silent --show-error --location --retry 3 --output "$archive" \
+              -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip"
+            echo "$digest  $archive" | sha256sum --check
+            unzip -q "$archive" -d "$RUNNER_TEMP/releases/$item"
+          done
+      - name: Run installed python field client
+        id: python
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node ../verifier/scripts/run-candidate-portable-fields.mjs "$PWD" python "$RUNNER_TEMP/releases" "$GITHUB_WORKSPACE/python"
+      - name: Retain python field results
+        if: steps.python.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-portable-fields-python-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: python/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run installed ruby field client
+        id: ruby
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node ../verifier/scripts/run-candidate-portable-fields.mjs "$PWD" ruby "$RUNNER_TEMP/releases" "$GITHUB_WORKSPACE/ruby"
+      - name: Retain ruby field results
+        if: steps.ruby.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-portable-fields-ruby-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ruby/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run installed rust field client
+        id: rust
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node ../verifier/scripts/run-candidate-portable-fields.mjs "$PWD" rust "$RUNNER_TEMP/releases" "$GITHUB_WORKSPACE/rust"
+      - name: Retain rust field results
+        if: steps.rust.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-portable-fields-rust-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: rust/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require all portable installed field clients
+        if: ${{ !cancelled() }}
+        run: |
+          test "${{ steps.python.outcome }}" = success
+          test "${{ steps.ruby.outcome }}" = success
+          test "${{ steps.rust.outcome }}" = success
