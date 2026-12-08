@@ -11,6 +11,7 @@ import { readVerifiedPackageSetReceipt,validatePackageSetReceipt } from "../../s
 
 export const oracleProfiles = ["c","cpp","python","ruby"];
 export const oracleTargets = ["c","cpp","pypi","rubygems"];
+export const componentOracleTargets = ["php-native","wit-wasi"];
 export const oracleLibraries = ["shop","telemetry"];
 export const oracleRoutes = ["ordinary-source","reviewed-ir"];
 
@@ -32,11 +33,13 @@ export async function archiveDigest(file)
  *
  * @param extracted - Authenticated archive root on one filesystem.
  * @param pass - Retained original receipt directory.
+ * @param targets - Closed target set for this independently replayed lane.
  */
-export async function replayOraclePackageSet(extracted,pass)
+export async function replayOraclePackageSet(extracted,pass,targets=oracleTargets)
 {
 	const receiptPath=join(pass,"package-set-receipt.json"), doc=JSON.parse(await readFile(receiptPath));
-	validatePackageSetReceipt(doc); assert.deepEqual(doc.packages.map(p=>p.target).sort(),oracleTargets);
+	assert.ok(targets===oracleTargets || targets===componentOracleTargets);
+	validatePackageSetReceipt(doc); assert.deepEqual(doc.packages.map(p=>p.target).sort(),targets);
 	assert.equal(doc.profiles.length,1);
 	const artifactRoot=await mkdtemp(join(extracted,".restore-"));
 	try
@@ -63,14 +66,16 @@ export async function replayOraclePackageSet(extracted,pass)
  * @param output - Private retention root for all four source/route test cases.
  * @param library - Pinned corpus library.
  * @param route - Author route.
+ * @param targets - Closed target set requested from the original producer.
  */
-export async function retainOracleBuild(built,project,output,library,route)
+export async function retainOracleBuild(built,project,output,library,route,targets=oracleTargets)
 {
 	assert.ok(oracleLibraries.includes(library) && oracleRoutes.includes(route));
 	const pass = basename(built.output); assert.ok(["release-0","release-1"].includes(pass));
 	const receiptPath = join(built.output,"package-set-receipt.json");
 	const {result,receipt} = await readVerifiedPackageSetReceipt({receiptPath});
-	assert.deepEqual(receipt.packages.map(p=>p.target).sort(),oracleTargets);
+	assert.ok(targets===oracleTargets || targets===componentOracleTargets);
+	assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets);
 	assert.equal(receipt.profiles.length,1);
 	const [profile] = receipt.profiles; assert.equal(profile.bindingIrSha256,built.bindingIrSha256);
 	assert.ok(receipt.packages.every(p=>p.profile===profile.id && p.runtimeIdentity===profile.runtimeIdentity));
@@ -94,7 +99,7 @@ export async function retainOracleBuild(built,project,output,library,route)
 	assert.equal(m.sourceIdentity.sourceTreeSha256,receipt.source.treeSha256);
 	assert.equal(Boolean(m.sourceIdentity.reviewedBindingIr),route==="reviewed-ir");
 	const config = await readFile(join(project,"lean-bridge.exports.json"));
-	assert.deepEqual(Object.keys(JSON.parse(config).targets).sort(),oracleTargets);
+	assert.deepEqual(Object.keys(JSON.parse(config).targets).sort(),targets);
 	await writeFile(join(dst,"lean-bridge.exports.json"),config,{flag: "wx"});
 	if(route==="reviewed-ir")
 	{

@@ -160,6 +160,17 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
 
 The replay links the original blobs under their package filenames and runs the public receipt verifier. It checks caller observations, oracle source, compiled declarations, both Python versions and repeated C/C++ executions. Its output names the cases observed at each position. The release ledger counts distinct positions only after review.
 
+#### Comparing Composer and WIT with the same Lean answers
+
+[Shop and Telemetry's reference answers](oracle-answers.json) come from the accepted four-host upload above. Each library has 62 catalog cases, including expected rejections, and 47 named Lean answers. Both source routes and all four primary hosts agreed. To reproduce the reference file, use the **original** ZIP; only the four observation entries are unpacked, to memory:
+
+```sh
+node scripts/read-candidate-oracle-answers.mjs "$ORIGINAL_NATIVE_ORACLE_ZIP" | \
+  cmp - docs/evidence/candidate-226b7fe8/oracle-answers.json
+```
+
+The [Composer and WIT job](../../../.github/workflows/candidate-component-oracle.yml) builds both packages from a shared compiled model, twice for each project and route. The downstream PHP callers install the Composer archive offline. The WIT caller uses the packaged Wasmtime host after relocation. Each must match the existing Lean answers **and** pass its own error, isolation and toolchain checks. Each project/route has its own upload, so a failed selection does not require rebuilding the others to inspect their evidence. PHP-Wasm is a separate host and gets no coverage from this job.
+
 ### Python wheels on two interpreters
 
 The `python-corpus` job builds the ordinary and reviewed versions of each of three wheels twice. It installs each wheel offline on CPython 3.11.18 and 3.12.16. For primitive callbacks and compound values, it runs the candidate’s caller before and after moving the installation. The structured callback suite already moves both installations, runs the guide example, checks 13 invalid calls with mypy, and injects failures. The type checker is separate from the installed package.

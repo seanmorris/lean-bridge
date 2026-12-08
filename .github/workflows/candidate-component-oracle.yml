@@ -1,0 +1,129 @@
+name: Exact Composer and WIT candidate oracle
+
+on:
+  create:
+
+permissions:
+  contents: read
+
+jobs:
+  component-oracle:
+    if: ${{ github.event_name == 'create' && github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-component-oracle/{0}', github.sha) }}
+    name: Installed Composer and WIT packages against the common Lean oracle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+      - name: Check out the immutable PR candidate separately
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install Lean, Composer and the pinned Wasmtime tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          df -h . /tmp
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake composer curl git jq libboost-dev libgmp-dev libuv1-dev m4 php-cli php-common php-mbstring php-zip pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          mkdir -p build
+          stage=$(mktemp -d build/wasmtime-oracle.XXXXXX)
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/dist.tar.xz"
+          mkdir "$stage/unpacked"
+          tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/unpacked"
+          test -s "$stage/unpacked/include/wasmtime.h"
+          test -s "$stage/unpacked/lib/libwasmtime.so"
+          test -s "$stage/unpacked/lib/libwasmtime.a"
+          test ! -e build/wasmtime-c-api
+          mv -T "$stage/unpacked" build/wasmtime-c-api
+      - name: Build and run all four independent oracle selections
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
+          export LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          export LEAN_BRIDGE_PHP=/usr/bin/php LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+          lean --version
+          node --version
+          "$LEAN_BRIDGE_PHP" --version
+          "$LEAN_BRIDGE_COMPOSER" --version
+          "$LEAN_BRIDGE_WASM_TOOLS" --version
+          sha256sum "$LEAN_BRIDGE_PHP" "$LEAN_BRIDGE_COMPOSER" "$LEAN_BRIDGE_WASM_TOOLS" /usr/bin/cc
+          mkdir "$GITHUB_WORKSPACE/component-oracle"
+          failed=0
+          for lib in shop telemetry; do
+            for route in ordinary-source reviewed-ir; do
+              node ../verifier/scripts/run-candidate-component-oracle.mjs . "$lib" "$route" "$GITHUB_WORKSPACE/component-oracle/$lib-$route" || failed=1
+            done
+          done
+          exit "$failed"
+      - name: Retain shop-ordinary-source originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-component-oracle-shop-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: component-oracle/shop-ordinary-source/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain shop-reviewed-ir originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-component-oracle-shop-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: component-oracle/shop-reviewed-ir/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain telemetry-ordinary-source originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-component-oracle-telemetry-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: component-oracle/telemetry-ordinary-source/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain telemetry-reviewed-ir originals
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-component-oracle-telemetry-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: component-oracle/telemetry-reviewed-ir/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
