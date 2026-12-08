@@ -17,6 +17,7 @@ import {addManagedFieldCells} from "../../scripts/lib/candidate-managed-field-ce
 import {checkPortableFieldReport,portableFieldFiles,portableFieldSites} from "../../scripts/lib/candidate-portable-fields.mjs";
 import {addPortableFieldCells} from "../../scripts/lib/candidate-portable-field-cells.mjs";
 import {checkZendPrices} from "../../scripts/lib/candidate-zend-fields.mjs";
+import {addZendPriceCells} from "../../scripts/lib/candidate-zend-price-cells.mjs";
 import {checkPortableCheckedObservations,portableCheckedClient} from "../../scripts/lib/candidate-portable-checked.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
@@ -52,6 +53,18 @@ test("wasm32 callable results must match in both VMs and both loaders at both lo
 	const payload={...result,direct: {baseline: 0,expired: 0,held: 4,forward: 0,nested: 0,fresh: 0},application: ["42","43","47",["0","2","3","7"]]};delete payload.rows;
 	const forwarded=observations.map(row=>({...row,result: structuredClone(payload)}));checkZendPrices(forwarded,false);
 	forwarded[6].result.direct.held=0;assert.throws(()=>checkZendPrices(forwarded,false));
+});
+test("Zend admits sixteen unique positions and rejects conflicting evidence without partial credit",()=>{
+	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+	const cells=new Map();assert.equal(addZendPriceCells(cells,ledger,read),16);
+	assert.equal(cells.has("php-wasm/closure/reviewed-ir/result"),false);
+	const last=[...cells.keys()].at(-1),blocked=new Map([[last,{evidence: "other"}]]);
+	assert.throws(()=>addZendPriceCells(blocked,ledger,read));assert.deepEqual([...blocked.keys()],[last]);
+	for(const edit of [r=>{r.groups.fields.records.reviewed.observations.pop();},r=>{r.groups.fields.records.reviewed.receipt=r.groups.fields.records.ordinary.receipt;}])
+	{
+		const receipt=JSON.parse(read("zend-prices"));edit(receipt);const bytes=Buffer.from(canonicalJson(receipt)),next=structuredClone(ledger);
+		next.zendPrices.sha256=sha256(bytes);const empty=new Map();assert.throws(()=>addZendPriceCells(empty,next,k=>k==="zend-prices"?bytes:read(k)));assert.equal(empty.size,0);
+	}
 });
 test("portable fields must pass across all installed floors and agree with the independent managed client",()=>{
 	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url));

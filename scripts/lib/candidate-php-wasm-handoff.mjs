@@ -18,6 +18,7 @@ export function checkPhpWasmHandoff(model,set,packages)
 	assert.deepEqual(packages.map(p=>p.role).sort(),roles); assert.deepEqual(set.archives.map(a=>a.role).sort(),roles);
 	assert.equal(entry("runtime").name,"@lean-bridge/php-wasm-copied-runtime");
 	const dep=({ecosystem,name,version})=>({ecosystem,name,version});
+	const coordinate=d=>d.ecosystem+":"+d.name.toLowerCase()+"@"+d.version;
 	for(const role of roles)
 	{
 		const p=entry(role),a=set.archives.find(v=>v.role===role);
@@ -25,6 +26,7 @@ export function checkPhpWasmHandoff(model,set,packages)
 		assert.deepEqual(dep(a),dep(p)); assert.match(a.archive,/^[\w.@+-]+\.(?:tgz|zip)$/u); assert.ok(a.archive.endsWith(role==="api" ? ".zip" : ".tgz"));
 		assert.match(a.sha256,/^[0-9a-f]{64}$/u); assert.ok(Number.isSafeInteger(a.bytes) && a.bytes>0);
 		assert.deepEqual(p.artifacts,[{path: "packages/php-wasm/archives/"+a.archive,bytes: a.bytes,sha256: a.sha256}]);
-		assert.deepEqual(p.requires,role==="runtime" ? [] : role==="component" ? [dep(entry("runtime"))] : [dep(entry("runtime")),dep(entry("component"))]);
+		const required=role==="runtime" ? [] : role==="component" ? [dep(entry("runtime"))] : [dep(entry("runtime")),dep(entry("component"))];
+		assert.deepEqual(p.requires,required.sort((x,y)=>coordinate(x)<coordinate(y)?-1:coordinate(x)>coordinate(y)?1:0));
 	}
 }
