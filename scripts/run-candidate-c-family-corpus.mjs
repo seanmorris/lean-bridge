@@ -11,7 +11,7 @@ import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
 const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
-assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && only==="wit-structured-callables"),"Unsupported focused candidate suite");
+assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
 if(installed)
@@ -30,13 +30,15 @@ if(profile==="native-fields")
 if(profile==="php-native")
 {
 	const {phpSuites,checkPhpBuild}=await import("./lib/candidate-php-corpus.mjs");
-	suites=Object.fromEntries(Object.entries(phpSuites).map(([suite,[flag]])=>[suite,["php",suite.slice(4),flag]]));
+	const {componentRecordSuites}=await import("./lib/candidate-component-record-fields.mjs");
+	suites=only ? {[only]: componentRecordSuites[only]} : Object.fromEntries(Object.entries(phpSuites).map(([suite,[flag]])=>[suite,["php",suite.slice(4),flag]]));
 	checkBuild=checkPhpBuild;
 }
 if(profile==="wit-wasi")
 {
 	const {witSuites,checkWitBuild}=await import("./lib/candidate-wit-corpus.mjs");
-	suites=only ? {[only]: witSuites[only]} : witSuites; checkBuild=checkWitBuild;
+	const {componentRecordSuites}=await import("./lib/candidate-component-record-fields.mjs");
+	suites=only ? {[only]: witSuites[only]??componentRecordSuites[only]} : witSuites; checkBuild=checkWitBuild;
 }
 if(profile==="php-wasm")
 {

@@ -11,6 +11,7 @@ import { witCallableConsumer } from "../../tests/helpers/wit-callable-consumer.m
 import { witCompoundConsumer } from "../../tests/helpers/wit-compound-fixture.mjs";
 import { witStructuredConsumer } from "../../tests/helpers/wit-structured-callable-fixture.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
+import { componentRecordFields,componentRecordSuites } from "./candidate-component-record-fields.mjs";
 
 export const witSuites={
 	"wit-callables": ["wit","callables","CALLABLE","installed WIT callbacks and Lean closures preserve nineteen primitives on both source paths"]
@@ -49,7 +50,7 @@ export function checkWitStructuredLibraries(row,libraries,result)
  */
 export async function checkWitBuild(folder,suite,shared)
 {
-	const [,fixture,,title]=witSuites[suite],structured=fixture==="structured-callables",compound=fixture==="compounds",name=structured ? "structured" : fixture;
+	const [,fixture,,title]=suite==="wit-collections" ? componentRecordSuites[suite] : witSuites[suite],structured=fixture==="structured-callables",compound=fixture==="compounds",record=fixture==="collections",name=structured ? "structured" : fixture;
 	checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
 	const report=JSON.parse(await readFile(join(folder,"report.json")));assert.deepEqual(report.reports.map(r=>r.path),["ordinary-source","reviewed-ir"]);
 	const rows=[]; for(const row of report.reports)
@@ -84,15 +85,21 @@ export async function checkWitBuild(folder,suite,shared)
 		const libs=Object.fromEntries(Object.entries(m.files).filter(([p])=>/^lib\/lib\w+\.so$/u.test(p)));
 		assert.equal(Object.keys(libs).length,6); const libraries=Object.fromEntries(Object.entries(libs).map(([p,id])=>[p,id.sha256]));
 		let facts;
-		if(compound)
+		if(compound || record)
 		{
 			const {wit: w,observation: o}=row;assert.equal(row.handoffRemovedBeforeExecution,true);
 			for(const k of ["compilerFreeExecution","installedSourcesRemoved","localLibraries","offline","publicHeadersOnly","runtimeOverridesDisabled","sourcesRemovedBeforeInstall"]) assert.equal(w[k],true);
 			assert.equal(w.repeatExecutions,2);assert.equal(w.archiveSha256,archive.sha256);assert.deepEqual(w.packageReceipt,m);assert.equal(w.packageReceiptSha256,sha256(manifest));
-			assert.deepEqual(w.libraries,libs);assert.equal(o.primitives,19);assert.equal(o.hostVersion,m.wasmtime);assert.ok(o.copiesSurviveSessionClose && o.checks>30000 && o.rejections>=80);
+			assert.deepEqual(w.libraries,libs);assert.equal(o.primitives,19);assert.equal(o.hostVersion,m.wasmtime);assert.ok(o.copiesSurviveSessionClose && o.checks>30000 && o.rejections>=(record ? 70 : 80));
 			for(const p of Object.keys(libs)) assert.ok(o.loadedLibraries.includes(join(w.deploymentRoot,p)));
-			assert.equal(w.sourceSha256,sha256(await witCompoundConsumer()));digest(w.compilerSha256);digest(w.executableSha256);digest(w.wasmToolsSha256);
+			const caller=record ? await (await import("../../tests/helpers/wit-collection-fixture.mjs")).witCollectionConsumer() : await witCompoundConsumer();
+			assert.equal(w.sourceSha256,sha256(caller));digest(w.compilerSha256);digest(w.executableSha256);digest(w.wasmToolsSha256);
 			facts={caller: w.sourceSha256,binary: w.executableSha256,compiler: w.compilerSha256,wasmTools: w.wasmToolsSha256,checks: o.checks,calls: o.calls,rejected: o.rejections,libraries};
+			if(record)
+			{
+				assert.equal(o.records,7);assert.ok(o.checks>100000 && o.calls>2500);
+				facts.fields=componentRecordFields(suite,ir,caller);
+			}
 		}
 		else
 		{

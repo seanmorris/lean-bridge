@@ -106,6 +106,6 @@ test("staging observes exactly four reviewed copied-record tests without alterin
 		const name=host+"-collections.test.mjs",staged=await stageObservedPackageTest(resolve("."),name,tmp,join(tmp,"evidence"));
 		assert.deepEqual(await readFile(staged),original("tests/"+name));
 	}
-	for(const name of ["php-collections.test.mjs","some-collections.test.mjs","python-collections-extra.test.mjs"])
+	for(const name of ["php-wasm-collections.test.mjs","some-collections.test.mjs","python-collections-extra.test.mjs"])
 		await assert.rejects(stageObservedPackageTest(".",name,"missing","missing"));
 });
