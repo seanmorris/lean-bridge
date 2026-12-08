@@ -12,9 +12,48 @@ import {exchangeBindingHash,exchangeHosts,exchangePlacements,exchangePrograms,ex
 import {portableExchangeCaller,portableExchangeHosts,portableExchangePositions} from "../../scripts/lib/candidate-portable-exchange.mjs";
 import {addManagedExchangeCells} from "../../scripts/lib/candidate-managed-exchange-cells.mjs";
 import {addPortableExchangeCells} from "../../scripts/lib/candidate-portable-exchange-cells.mjs";
+import {checkManagedFieldCalls,fieldFiles,managedFieldSites} from "../../scripts/lib/candidate-managed-fields.mjs";
+import {addManagedFieldCells} from "../../scripts/lib/candidate-managed-field-cells.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("a new consumer job must reference the same managed releases and may not count C# fields twice",()=>{
+	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
+	const ledger=JSON.parse(read("ledger")),map=new Map(),raw=read("managed-fields");
+	assert.throws(()=>addManagedFieldCells(map,ledger,read));assert.equal(map.size,0);
+	addManagedExchangeCells(map,ledger,read);const before=new Map(map);
+	assert.equal(addManagedFieldCells(map,ledger,read),36);assert.equal(map.size,96);
+	assert.deepEqual(map.get("dotnet/closure/ordinary-source/field"),before.get("dotnet/closure/ordinary-source/field"));
+	for(const edit of [
+		r=>{r.groups.jvm.rows.reviewed.facts.kotlin.runs[1]=""; }
+		, r=>{r.groups.dotnet.rows.ordinary.archive=r.groups.dotnet.rows.reviewed.archive;}
+		, r=>{r.positions["php-native"].push("resource/field");}
+		, r=>{r.groups.php.rows.ordinary.facts["php-native"].program=r.programs.java;}
+	]) {
+		const r=JSON.parse(raw);edit(r);const b=Buffer.from(canonicalJson(r)),copy=structuredClone(ledger),exact=new Map(before);
+		copy.managedFields.sha256=sha256(b);assert.throws(()=>addManagedFieldCells(exact,copy,k=>k==="managed-fields"?b:read(k)));assert.deepEqual(exact,before);
+	}
+});
+test("a relocated field client must keep the genuine function, reject expired access and report wrapped UInt32 results",()=>{
+	const donor=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/managed-exchange.json",import.meta.url))),p=donor.packed.ordinary;
+	const sources={},output="0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n";
+	for(const [host,file] of Object.entries(fieldFiles))
+	{
+		const src=readFileSync(new URL("../../scripts/fixtures/candidate-managed-fields/"+file,import.meta.url),"utf8");sources[host]=sha256(src);
+		assert.equal(managedFieldSites(host,src).length,5);assert.throws(()=>managedFieldSites(host,src.replaceAll(/retain/giu,"drop")));
+		const t=sha256("test"),f={program: sources[host],compiled: t,runtime: t,composer: t,lock: t,runs: [output,output],modules: "java.base@22.0.2",jars: donor.callers.jvm.facts.ordinary.java.hostFacts.deployed};
+		assert.equal(checkManagedFieldCalls(host,f,p,donor,sources).length,3);
+		for(const edit of [
+			r=>{r.runs.pop();}
+			, r=>{r.runs[1]=output.replace("40,43","40,42");}
+			, r=>{r.runs=[output,output].map(s=>s.replace("4294967294,43,44,2,0,1,2","4294967294,43,44,2,4294967296,1,2"));}
+			, r=>{r.runs=[output,output].map(s=>s.replace(",2,42,43,44",",2,42,43,804"));}
+			, r=>{r.program=sha256("different client");}
+		]) {
+			const r=structuredClone(f);edit(r);assert.throws(()=>checkManagedFieldCalls(host,r,p,donor,sources));
+		}
+	}
+});
 test("portable ledger distinguishes Python floors, both Rust locations, and the exact vendored closure",()=>{
 	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
 	const ledger=JSON.parse(read("ledger")),raw=read("portable-exchange"),cells=new Map();
