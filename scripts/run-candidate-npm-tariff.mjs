@@ -10,8 +10,12 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {checkTariffBrowser,checkTariffReport,tariffContract,tariffFiles} from "./lib/candidate-tariff.mjs";
 import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
+import {applicationContract,applicationFiles,checkApplicationBrowser,checkApplicationReport} from "./lib/candidate-application-callback.mjs";
 
-const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout && dest && !extra.length);
+const [checkout,dest,mode,...extra]=process.argv.slice(2);assert.ok(checkout && dest && !extra.length && (mode===undefined || mode==="application-callbacks"));
+const app=mode==="application-callbacks",options={hostFunctions: app},suite=app?"npm-application-callbacks":"npm-tariff";
+const manifest=app?applicationFiles:tariffFiles,inspect=app?applicationContract:tariffContract;
+const check=app?checkApplicationReport:checkTariffReport,browser=app?checkApplicationBrowser:checkTariffBrowser;
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[0-9a-f]{40}$/u);
 assert.equal(await realpath(process.cwd()),cwd);
 const load=p=>import(pathToFileURL(join(cwd,p)).href);
@@ -25,7 +29,7 @@ const {runFiveInstalledNpm}=await load("tests/helpers/npm-five-installed.mjs");
 const {ledgerFrameworkArchives}=await load("tests/helpers/javascript-ledger-delivery.mjs");
 const {startSiteServer}=await load("site/serve.mjs");
 const files={},sources={};
-for(const [name,rel] of Object.entries(tariffFiles))
+for(const [name,rel] of Object.entries(manifest))
 {
 	const path="tests/fixtures/"+rel,bytes=git("show",candidate+":"+path);files[name]=join(cwd,path);
 	assert.deepEqual(await readFile(files[name]),bytes);sources[name]=sha256(bytes);
@@ -38,12 +42,12 @@ if(dest==="--preflight")
 	const root=await mkdtemp(join(tmpdir(),"lb-tariff-preflight-"));
 	try
 	{
-		for(const route of ["ordinary","reviewed"]) await prepareStagedQuoteProject(join(root,route),route,"npm");
-		tariffContract(JSON.parse(await readFile(join(root,"reviewed","api.binding-ir.json"))));
+		for(const route of ["ordinary","reviewed"]) await prepareStagedQuoteProject(join(root,route),route,"npm",options);
+		inspect(JSON.parse(await readFile(join(root,"reviewed","api.binding-ir.json"))));
 	}
 	finally
 	{await rm(root,{recursive: true});}
-	console.log("Tariff candidate source, both author routes and downstream helper imports verified");process.exit(0);
+	console.log(suite+" candidate source, both author routes and downstream helper imports verified");process.exit(0);
 }
 const out=resolve(dest);await mkdir(out);const rows={};
 const absent=p=>assert.rejects(stat(p),{code: "ENOENT"});
@@ -59,7 +63,7 @@ for(const route of ["ordinary","reviewed"])
 		let original;
 		try
 		{
-			console.log(route,pass,"build");await prepareStagedQuoteProject(project,route,"npm");await cp(project,join(dir,"source"),{recursive: true});
+			console.log(route,pass,"build");await prepareStagedQuoteProject(project,route,"npm",options);await cp(project,join(dir,"source"),{recursive: true});
 			await buildCanonicalProject({projectRoot: project,outputRoot: release,engineRoot: cwd,environment,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 			original=await retainPackageSetEvidence(join(release,"packages/npm"),join(dir,"handoff"));
 			await cp(join(release,"javascript-wasm-release.json"),join(dir,"release.json"));
@@ -71,13 +75,13 @@ for(const route of ["ordinary","reviewed"])
 		try
 		{
 			console.log(route,pass,"relocated JS, emitted TS, Chromium, Firefox and WebKit");let contract;
-			const verify=(model,ir,profile,r)=>{contract=tariffContract(ir);return checkStagedQuoteIdentities(model,ir,profile,r);};
+			const verify=(model,ir,profile,r)=>{contract=inspect(ir);return checkStagedQuoteIdentities(model,ir,profile,r,options);};
 			const frameworks=await ledgerFrameworkArchives(work);
 			const report=await runFiveInstalledNpm({work,set: join(dir,"handoff"),route,name: "@example/tariff-quotes",files,frameworks,verify});
-			checkTariffReport(report,sources);assert.equal(report.receiptSha256,original.receiptSha256);assert.equal(report.route,route);
+			check(report,sources);assert.equal(report.receiptSha256,original.receiptSha256);assert.equal(report.route,route);
 			assert.deepEqual(report.archives,original.receipt.packages.map(p=>p.artifacts[0]));
 			await absent(join(work,route+"-app"));await absent(join(work,route+"-handoff"));
-			const engines=await runFiveBrowserEngines(join(work,route+"-site"),pw,startSiteServer,checkTariffBrowser);
+			const engines=await runFiveBrowserEngines(join(work,route+"-site"),pw,startSiteServer,browser);
 			const facts={report,contract,engines};await save(dir,"consumers.json",facts);passes.push(facts);
 		}
 		finally
@@ -87,6 +91,6 @@ for(const route of ["ordinary","reviewed"])
 }
 assert.notEqual(rows.ordinary.report.receiptSha256,rows.reviewed.report.receiptSha256);
 assert.equal(rows.ordinary.report.reviewedSourceSha256,null);assert.match(rows.reviewed.report.reviewedSourceSha256,/^[a-f0-9]{64}$/u);
-for(const key of ["record","field","placements"]) assert.deepEqual(rows.ordinary.contract[key],rows.reviewed.contract[key]);
+assert.deepEqual(rows.ordinary.contract,rows.reviewed.contract);
 clean();const comparison=canonicalJson({candidate,verifier,toolchain,sources,rows});
-await writeFile(join(out,"comparison.json"),comparison,{flag: "wx"});console.log("npm-tariff checked: "+sha256(comparison));
+await writeFile(join(out,"comparison.json"),comparison,{flag: "wx"});console.log(suite+" checked: "+sha256(comparison));

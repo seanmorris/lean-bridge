@@ -9,10 +9,32 @@ import {checkTariffReport,tariffContract,tariffFiles} from "../../scripts/lib/ca
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 import {checkTariffEngines} from "../../scripts/lib/candidate-tariff-replay.mjs";
 import {addFiveIdentityCells} from "../../scripts/lib/candidate-five-identity-cells.mjs";
+import {applicationContract,applicationFiles,checkApplicationReport} from "../../scripts/lib/candidate-application-callback.mjs";
 
 const fixture=()=>leasedClosureFieldReviewedIr({staged: true});
 const blob=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
 const sources=Object.fromEntries(Object.entries(tariffFiles).map(([name,path])=>[name,sha256(blob("tests/fixtures/"+path))]));
+
+test("an application registration forwarded by Lean is not a Lean-created closure",()=>{
+	const project=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true}),facts=applicationContract(project());
+	assert.deepEqual(facts.placements,["callback/result","callback/callback-parameter","callback/callback-result"]);
+	assert.throws(()=>applicationContract(fixture()));
+	for(const edit of [
+		x=>{x.declarations.find(d=>d.id===facts.pass).result.ownership="borrow";}
+		, x=>{x.types.find(t=>t.id===facts.visitor).callable.parameters[0].lifetime.scope="explicit";}
+		, x=>{x.types.find(t=>t.id===facts.chooser).callable.result.type={kind: "primitive",name: "uint32"};}
+	]){
+		const bad=project();edit(bad);assert.throws(()=>applicationContract(bad));
+	}
+	const files=Object.fromEntries(Object.entries(applicationFiles).map(([k,p])=>[k,sha256(blob("tests/fixtures/"+p))]));
+	for(const r of ["ordinary","reviewed"])
+	{
+		const original=JSON.parse(blob("docs/evidence/npm-application-functions-20261126/"+r+".json"));
+		checkApplicationReport(original,files);
+		for(const edit of [x=>{x.node.calls=2;},x=>{x.typescript.typedValue=100;},x=>{x.browser.react=x.browser.page;},x=>{x.browser.worker.staleCalls=1;},x=>{x.browser.worker.errorPreserved=false;}])
+		{const bad=structuredClone(original);edit(bad);assert.throws(()=>checkApplicationReport(bad,files));}
+	}
+});
 
 test("the authentic Tariff replay cannot qualify the Ticket job, a missing engine or a different function placement",()=>{
 	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=k=>readFileSync(new URL(k+".json",dir));
