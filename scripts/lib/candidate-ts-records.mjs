@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import { dirname,join } from "node:path";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { verifyComponentPackageReceipt } from "../../src/release/component-package-receipt.mjs";
+import { fieldPackages } from "./candidate-npm-corpus.mjs";
+import { checkFieldCalls } from "./candidate-npm-field-positions.mjs";
 
 /**
  * Only Node is on PATH; npm receives explicit offline archives and a new empty cache.
@@ -19,12 +21,14 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 {
 	const dir = await realpath(handoff), receiptPath = join(dir,"component-package-receipt.json");
 	const checked = await verifyComponentPackageReceipt({receiptPath});
-	assert.ok(["records","callables","structured"].includes(pkg));
+	const isField = Object.hasOwn(fieldPackages,pkg);
+	assert.ok(isField || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
 	const caller = await readFile(new URL(pkg+".ts",files));
-	const helper = pkg==="records" ? null : await readFile(new URL("callback-check.ts",files));
+	const helperName = isField ? "field-check" : "callback-check";
+	const helper = pkg==="records" ? null : await readFile(new URL(helperName+".ts",files));
 	const npm = await realpath(join(dirname(process.execPath),"npm")), tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc");
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
@@ -34,7 +38,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 		const run = args=>execFileSync(process.execPath,args,{cwd: root,env,encoding: "utf8",timeout: 90000}).trim();
 		await writeFile(join(root,"package.json"),canonicalJson({private: true,type: "module"}));
 		await writeFile(join(root,"caller.ts"),caller);
-		if(helper) await writeFile(join(root,"callback-check.ts"),helper);
+		if(helper) await writeFile(join(root,helperName+".ts"),helper);
 		run([npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(root,"cache"),join(dir,receipt.runtime.archive),join(dir,receipt.package.archive)]);
 		// Do not let the choice of scratch filesystem pull ambient @types from ancestor workspaces.
 		// Imported package declarations and the complete standard library are still type-checked.
@@ -50,6 +54,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 			const expected = ["unit","flag","u8","u16","u32","u64","i8","i16","i32","i64","natural","integer","f32","f64","text","bytes","char","usize","isize"];
 			assert.deepEqual(result,{fields: expected,rejectedFields: expected,emptyArray: true,nestedArrays: true,independentCopies: true});
 		}
+		else if(isField) checkFieldCalls(pkg,result);
 		else
 		{
 			const names = pkg==="callables" ? ["unit","bool","uint8","uint16","uint32","uint64","int8","int16","int32","int64","nat","int","float32","float64","string","bytes","char","usize","isize"] : ["array","list","option","result","tuple","record","alias","variant","recursive"];
@@ -66,7 +71,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records")
 			, component: receipt.package.sha256,runtime: receipt.runtime.sha256
 			, sourceSha256: sha256(caller),declarationsSha256: sha256(declaration)
 			, emittedSha256: sha256(await readFile(join(root,"caller.js")))
-			, ...helper ? {helper: sha256(helper),emittedHelper: sha256(await readFile(join(root,"callback-check.js")))} : {}
+			, ...helper ? {helper: sha256(helper),emittedHelper: sha256(await readFile(join(root,helperName+".js")))} : {}
 			, compilerSha256: sha256(await readFile(join(dirname(tsc),"_tsc.js")))
 			, node: process.version,tsc: run([tsc,"--version"]),result
 		};

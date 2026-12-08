@@ -81,9 +81,11 @@ The `npm-fields` batch groups those five suites on one runner with one engine/br
 ```sh
 TMPDIR="$PWD/build" node scripts/replay-candidate-npm-corpus.mjs \
   "$VERIFIER_SHA" "$FIELD_RUN_ID" build/npm-fields-replay npm-fields
+TMPDIR="$PWD/build" node scripts/replay-candidate-npm-fields.mjs \
+  "$VERIFIER_SHA" "$FIELD_RUN_ID" build/npm-fields-replay build/npm-fields-strict
 ```
 
-A successful batch authenticates the packages and installed tests. Award field positions only after matching the field declarations to the JS and executed strict TypeScript callers, with a supplemental installed caller wherever the original test lacks field-level assertions.
+A successful batch authenticates the packages and installed tests. The second command reuses its ZIP and installs each of the ten handoffs offline. Strict TypeScript callers transform the list, option, result, tuple, alias, variant and recursive fields, check boundary values, reject malformed fields and call again after rejection. The verifier follows the compiled record and variant declarations to the actual member. Compiling a caller locally against reviewed declarations is a useful preflight but grants no runtime credit.
 
 ### JVM batch
 
