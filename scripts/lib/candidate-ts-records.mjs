@@ -49,7 +49,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
 	const isProof=pkg==="direct-proof-erasure";
-	assert.ok(nestedMode || isField || isProof || ["records","callables","structured"].includes(pkg));
+	const contract=["host-null-demo","optional-parameters"].includes(pkg);
+	assert.ok(nestedMode || isField || isProof || contract || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
@@ -57,7 +58,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const fixture=nestedMode ? "nested-"+nestedMode : identity ? "callable-identity" : pkg;
 	const caller = await readFile(new URL(fixture+".ts",files));
 	const helperName = isField ? "field-check" : "callback-check";
-	const helper = pkg==="records" || isProof || identity || nestedMode ? null : await readFile(new URL(helperName+".ts",files));
+	const helper = pkg==="records" || isProof || contract || identity || nestedMode ? null : await readFile(new URL(helperName+".ts",files));
 	const npm = await realpath(join(dirname(process.execPath),"npm")), tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc");
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
@@ -91,6 +92,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		}
 		else if(isField) checkFieldCalls(pkg,result);
 		else if(isProof) assert.deepEqual(result,{arity: 1,values: [0,1,0x7fffffff,0xffffffff],rejected: 4,recovered: 42});
+		else if(pkg==="host-null-demo") assert.deepEqual(result,{positions: 5,nestedOptionDistinct: true,calls: 2,invalid: 6,recovered: 17});
+		else if(pkg==="optional-parameters") assert.deepEqual(result,{defaults: 7,invalid: 5,recovered: 11});
 		else
 		{
 			const names = pkg==="callables" ? ["unit","bool","uint8","uint16","uint32","uint64","int8","int16","int32","int64","nat","int","float32","float64","string","bytes","char","usize","isize"] : ["array","list","option","result","tuple","record","alias","variant","recursive"];

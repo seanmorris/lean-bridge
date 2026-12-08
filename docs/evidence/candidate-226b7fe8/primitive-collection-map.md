@@ -299,3 +299,11 @@ The [historical Perl runs](../perl-callables-20260918.json) exercised four inter
 The [caller check](../../../scripts/lib/candidate-perl-callables.mjs) matches all nineteen primitive results to the interpreter probe and to the ABI receipts from both distributions. The original negative test must also reject altered reviewed signatures before linking. No rows count until an original hosted artifact replays. This suite does not qualify structured callbacks, escaped callbacks or fields.
 
 For the [four-ABI candidate run](https://github.com/seanmorris/lean-bridge/actions/runs/48055812970/job/147440900603), replay the terminal upload with `node scripts/replay-candidate-perl-callables.mjs "$CANDIDATE_CHECKOUT" build/perl-callables.json`. Both original CPAN archives and their installed file traces are checked for each route. The replay writes nothing on failure. A completed replay can support up to 152 distinct positions, not 152 per interpreter.
+
+### Nullable values and omitted arguments in npm
+
+The [npm contract producer](../../../scripts/run-candidate-npm-contract.mjs) uses one locked build engine but retains two separate results. A nullable value can carry `null`, including inside a record or across a callback. An omitted argument asks Lean for its default; passing `null` is not omission.
+
+Both fixtures compare independent builds on each author route. Node, Chromium, Firefox and WebKit run the original public callers; each browser exercises the page, a mounted React component and a dedicated worker. The verifier also installs the exact tarballs in a fresh directory, compiles a strict TypeScript client against the delivered declarations and executes it. The [nullable caller](../../../tests/fixtures/candidate-npm-consumers/host-null-demo.ts) checks nested Option, callback failures and recovery. The [optional caller](../../../tests/fixtures/candidate-npm-consumers/optional-parameters.ts) compares omitted and explicit values for all seven declared defaults.
+
+The two receipts can qualify 50 nullable-value positions and 10 optional signatures. Multiple browser engines do not multiply that count, and the historical packages used to test the verifier earn no candidate positions.
