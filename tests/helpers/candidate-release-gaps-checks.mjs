@@ -601,9 +601,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.primitive.withCandidateSlice,2960);
 	assert.equal(families.collection.withCandidateSlice,1206);
 	assert.equal(families.proof.withCandidateSlice,86);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),4542);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),2190);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,72],[0,102,14],[0,136,12]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),4544);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),2188);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,72],[0,102,16],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
 
