@@ -21,7 +21,7 @@ import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
-import { mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
+import { addRubyCells,mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -51,6 +51,21 @@ test("Python corpus requires independent relocated callers on both floors, inclu
 
 const current=new URL("../candidate-226b7fe8/",dir);
 const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("accepted Ruby upload adds only new positions and rejects a repinned incomplete replay",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),map=new Map(); addOracleCells(map,l,receiptBytes);
+	const old=new Map(map); assert.deepEqual(addRubyCells(map,l,receiptBytes),{previous: 74,added: 146});
+	for(const [id,cell] of old) assert.deepEqual(map.get(id),cell);
+	for(const change of [
+		r=>{r.results.callables[1].facts.relocation.runs.pop();}
+		, r=>{r.ruby.interpreter.sha256="1".repeat(64);}
+		, r=>{r.results["structured-callables"][0].facts.documentation.executed=false;}
+	]){
+		const receipt=JSON.parse(receiptBytes("rubygems-corpus")); change(receipt);
+		const bytes=Buffer.from(JSON.stringify(receipt)),pin={...l.rubyCorpus,sha256: sha256(bytes)};
+		assert.throws(()=>addRubyCells(new Map(old),{...l,rubyCorpus: pin},()=>bytes));
+	}
+});
 
 test("a fresh proof compiler pass cannot qualify host cells without both installed routes and executed TypeScript",()=>{
 	const l=JSON.parse(receiptBytes("ledger")), map=new Map(), [pin]=l.directProof;
@@ -449,11 +464,11 @@ test("the release gap report counts individual required positions, not browser e
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,60);
-	assert.equal(families.primitive.withCandidateSlice,1840);
-	assert.equal(families.collection.withCandidateSlice,758);
+	assert.equal(families.primitive.withCandidateSlice,1928);
+	assert.equal(families.collection.withCandidateSlice,816);
 	assert.equal(families.proof.withCandidateSlice,48);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2718);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4014);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2864);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3868);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

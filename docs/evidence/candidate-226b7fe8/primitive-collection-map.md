@@ -19,14 +19,14 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
 
 The Ruby batch runs the candidate’s primitive callback, structured callback and compound suites with MRI 3.3.12. It retains the original gems, installed caller reports and both independent builds on each authoring route. For primitive callbacks it also installs the same gem in a clean RubyGems environment, moves that installation and repeats the public caller. Historical reports can test the checker; only candidate uploads qualify release positions.
 
-To check the [Ruby batch](https://github.com/seanmorris/lean-bridge/actions/runs/48025343519) after a successful upload:
+To reproduce the [accepted receipt](rubygems-corpus.json) from the [original Ruby job](https://github.com/seanmorris/lean-bridge/actions/runs/48025343519):
 
 ```sh
 TMPDIR="$PWD/build" node scripts/replay-candidate-ruby-corpus.mjs \
   bf38913a82d70c5f0d72451d09fc9926952d6b1d 48025343519 build/ruby-corpus-replay
 ```
 
-The position checker follows each Ruby caller into its compiled declaration. It counts a callback argument only where the caller compares the received value, and an alias callback carrying its underlying record is not a distinct alias position. The 220 mapped positions overlap the earlier native-oracle run in 74 places.
+The position checker follows each Ruby caller into its compiled declaration. It counts a callback argument only where the caller compares the received value. A callback carrying the alias’s underlying record is not a separate alias position. The 220 mapped positions overlap the earlier native-oracle run in 74 places. This receipt adds 88 primitive and 58 collection positions.
 
 ### Cargo batch
 

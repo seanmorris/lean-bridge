@@ -10,6 +10,7 @@ import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
 import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
+import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
 import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
@@ -34,6 +35,7 @@ if(key==="226b7fe8")
 	addPartialJvmCells(exact,ledger,read);
 	addStructuredJvmCells(exact,ledger,read);
 	addOracleCells(exact,ledger,read);
+	addRubyCells(exact,ledger,read);
 	addNugetCells(exact,ledger,read);
 	addRustCells(exact,ledger,read);
 	addDirectProofCells(exact,ledger,read);
