@@ -271,7 +271,7 @@ The other suite names are `wit-structured-callables` and `wit-compounds`. A fina
 
 The [primitive callbacks](native-wit-callables.json) and [compound values](native-wit-compounds.json) completed both builds and passed independent replay, adding 88 primitive, 18 collection and four direct identity positions. The structured callback caller passed its first build, but the original verifier rejected its library records before the second build. That upload grants no positions.
 
-The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292/job/147421685567) checks both the recorded path and SHA-256. For `wit-structured-callables`, the replay command selects this job and requires the other two uploads to have been skipped.
+The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292/job/147421685567) passed. Its [verified receipt](native-wit-structured-callables.json) adds **40 collection positions** from eight shapes. Each route produced 3,493 callbacks and 52 expected rejections; the verifier checked both the recorded path and SHA-256 of each loaded library. For `wit-structured-callables`, the replay command selects this job and requires the other two uploads to have been skipped.
 
 ### PHP-Wasm handoff
 

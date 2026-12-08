@@ -1,0 +1,201 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "72d7215335fa387fe1ae329bbbc5eb64d1a778bce366ccb0b95c8414d1271ca5",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 122463445,
+    "conclusion": "success",
+    "digest": "sha256:ecb0f4f2005c49f185b99449fd5a2dc4cf38e0b7b85b20f51176efe8e496fadb",
+    "upload": 16163526172
+  },
+  "job": 147421685567,
+  "log": "ad97956797975fa3bc1e1bf035e08b5081c16378ce9d79b5fcb4c972b7760470",
+  "originals": {
+    "first": {
+      "report": "2f5f370c047d075dab0f3d60ddd295565ba013893a9625c10e20a3209362b3c7",
+      "tap": "ecc1ad96ef05e987a1c4692bd60e2284ebd0ab050eb17e20a742a6d5e9a15d6b"
+    },
+    "second": {
+      "report": "c05b11d43b3a6b01b5fb3d885163634de9c7a9f24b8330334cb3205dea808848",
+      "tap": "2983b52768b72c25e466774dcff992336f742f565b242255919bfa308364913a"
+    }
+  },
+  "positions": {
+    "scope": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59399306,
+        "path": "archives/structured-1.0.0-wit-wasi.tar.gz",
+        "sha256": "134a8ceb926d45ddf4e8b9ea489ae2bf6af63e7c76f1949ebff4cc0f65be38d7"
+      },
+      "binding": "4171bc8b8108a020dbda993129f87f387f429e6d47890ade07ad30a981144cde",
+      "component": "5ff6a746e3b7b0e00397e50f3a08b1ebbe37f3e0ee21866dcd2ec0c0384b4d59",
+      "facts": {
+        "binary": "b7aec0fbb9a13aca55e812638b79a37ebfacc010944dce1a84e0124d95f2755f",
+        "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+        "checks": 470573,
+        "compiler": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "libraries": {
+          "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+          "lib/libstructured_wasmtime.so": "d03ab00f41583002ccd0ac06218a1574d91ac27924f9edf51667ea9271c71bf4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "result": {
+          "callbacks": 3493,
+          "calls": 3911,
+          "checks": 470573,
+          "finalized": 401,
+          "rejected": 52,
+          "shapes": 8
+        }
+      },
+      "inner": "51ce5a02f3b77cda7c8429123b973a4d1efb65cff91d21d14fab4fb2d7b25308",
+      "model": "954330e8d36ea06bde7432db292d090659e21de065c16c66239b49484fe7c444",
+      "path": "ordinary-source",
+      "profile": "wit-wasi",
+      "receipt": "820ac57889a461598ea796fa411bbe733ee95614f8453a13cb89bbcbd88a6252",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "73b26cbf7de8fccf22e2087b11854581087739c076d9391f09d4078b49708f5a"
+    },
+    {
+      "archive": {
+        "bytes": 59408980,
+        "path": "archives/structured-1.0.0-wit-wasi.tar.gz",
+        "sha256": "34d4ea5627c64f8f59527b3faafac1e117d535aa9cefe5e0a654a0a2c6942b5e"
+      },
+      "binding": "44f4fbe300c834cdc23339262b79090567af04e7ae2bc9b964921e448557e840",
+      "component": "9f72998ea941a209219b98bb4134d36fffd5cd6d04e4c5fec0aaff62f4b20453",
+      "facts": {
+        "binary": "b7aec0fbb9a13aca55e812638b79a37ebfacc010944dce1a84e0124d95f2755f",
+        "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+        "checks": 470573,
+        "compiler": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "libraries": {
+          "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+          "lib/libstructured_wasmtime.so": "d8e14f44cd61a108bdf1421833c38997517d31a8ffc0437ba66154c92bd05a52",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "result": {
+          "callbacks": 3493,
+          "calls": 3911,
+          "checks": 470573,
+          "finalized": 401,
+          "rejected": 52,
+          "shapes": 8
+        }
+      },
+      "inner": "5af37a034cbd04b6ec609265ac524e368fce9cb4e44ae9ac5878db8ec1410690",
+      "model": "ba35bdf0ed4b1939a8dcf107895a96ea25f88f9012a3ba182d39115bc62e7200",
+      "path": "reviewed-ir",
+      "profile": "wit-wasi",
+      "receipt": "e178269e6111543baae7b34ccaf78ec72b3aa0d5d07802bf32a1dc03937a4111",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "ced8dd6cb1171c11d155dd5e42fe95bd4ff2aef12e2aec6ad59b2e0dcf1191e6"
+    }
+  ],
+  "run": 48050198292,
+  "schemaVersion": 1,
+  "scope": "installed-native-wit-corpus",
+  "sources": {
+    "ordinary-source": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+    "reviewed-ir": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149"
+  },
+  "suite": "wit-structured-callables",
+  "test": "74ad5da9d4e392d375acbe42c11bd43a5202ca9a47c0d52fdd941f9f630fd123",
+  "verifier": "fa959bd9d9dc2acb34efa39d0ad713fd5514d77d"
+}

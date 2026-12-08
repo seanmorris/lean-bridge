@@ -88,6 +88,7 @@ test("WIT ledger adds only the witnessed positions and preserves every prior two
 	addComponentOracleCells(original,JSON.parse(originals.ledger),k=>originals[k]);
 	const collect=(m,p)=>addWitCorpusCells(m,{candidate: corpusCandidate,witCorpus: p},k=>receipts[k]);
 	const all=new Map(original),newCount=collect(all,pins);assert.equal(collect(new Map(),{}),0);assert.equal(collect(new Map(),pins),224);
+	assert.equal(newCount,150); // 74 of the full corpus's positions already belong to both oracle libraries.
 	assert.equal(newCount,[...all.values()].filter(v=>v.evidence.startsWith("native-wit-")).length);
 	for(const [id,prior] of original) assert.deepEqual(all.get(id),prior);
 	const only=new Map(original);collect(only,{"wit-callables": pins["wit-callables"]});
