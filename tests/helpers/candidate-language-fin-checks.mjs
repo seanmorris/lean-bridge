@@ -13,6 +13,7 @@ import {checkFinVendor} from "../../scripts/lib/candidate-language-fin-archives.
 import {addLanguageFinCells} from "../../scripts/lib/candidate-language-fin-cells.mjs";
 import {optionRepliesReview,optionReplyContract,optionReplyTrees} from "../../scripts/lib/candidate-fin-option-replies.mjs";
 import {finReplayLane} from "../../scripts/lib/candidate-fin-replay-lanes.mjs";
+import {addOptionFinCells} from "../../scripts/lib/candidate-option-fin-cells.mjs";
 import {callbackFinReviewedIr} from "./callback-fin-fixture.mjs";
 import {reviewedCallbackFinReview} from "./reviewed-callback-fin-fixture.mjs";
 
@@ -72,7 +73,7 @@ test("the offline Cargo verifier opens the retained registry and checks its lock
 	finally
 {await rm(dir,{recursive: true});}
 });
-test("the exact ledger admits 12 distinct arguments and fields and keeps all six broader callback replies open",()=>{
+test("the original receipt alone admits 12 distinct arguments and fields, not a host-produced reply",()=>{
 	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir)),ledger=JSON.parse(read("ledger"));
 	const rows=new Map();assert.equal(addLanguageFinCells(rows,ledger,read),12);
 	assert.ok([...rows.keys()].every(k=>/^(ruby|python|rust)\/fin\/(ordinary-source|reviewed-ir)\/(field|callback-parameter)$/u.test(k)));
@@ -82,6 +83,18 @@ test("the exact ledger admits 12 distinct arguments and fields and keeps all six
 		const data=JSON.parse(read("language-fin"));mutate(data);const raw=Buffer.from(canonicalJson(data)),m=new Map();
 		const edited={...ledger,languageFin: {...ledger.languageFin,sha256: sha256(raw)}};
 		assert.throws(()=>addLanguageFinCells(m,edited,n=>n==="language-fin"?raw:read(n)));assert.equal(m.size,0);
+	}
+});
+test("Fin callback-result credit needs both producers, active invalid replies and recovery after relocation",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir)),ledger=JSON.parse(read("ledger"));
+	const rows=new Map();assert.equal(addOptionFinCells(rows,ledger,read),6);
+	assert.ok([...rows.keys()].every(k=>/^(ruby|python|rust)\/fin\/(ordinary-source|reviewed-ir)\/callback-result$/u.test(k)));
+	assert.throws(()=>addOptionFinCells(new Map(),{...ledger,languageFin: null},read));
+	const collision=new Map([[Array.from(rows.keys()).at(-1),{}]]);assert.throws(()=>addOptionFinCells(collision,ledger,read));assert.equal(collision.size,1);
+	for(const change of [r=>{r.routes[0].runs.rust.sourceRemoved=false;},r=>{r.routes[1].contract.calls.none0.bound="1";},r=>{r.routes[1].runs.python.pop();},r=>{r.routes[0].runs.python[0].observations[1].outputs.pop();},r=>{r.hosted.uploads.reviewed=r.hosted.uploads.ordinary;},r=>{r.routes[1].runs.ruby.archive=r.routes[0].runs.ruby.archive;}])
+	{
+		const r=JSON.parse(read("option-fin"));change(r);const bytes=Buffer.from(canonicalJson(r)),pin={...ledger.optionFin,sha256: sha256(bytes)},map=new Map();
+		assert.throws(()=>addOptionFinCells(map,{...ledger,optionFin: pin},n=>n==="option-fin"?bytes:read(n)));assert.equal(map.size,0);
 	}
 });
 test("the independently reviewed application reply is optional, bounded and borrowed on both compiler routes",()=>{

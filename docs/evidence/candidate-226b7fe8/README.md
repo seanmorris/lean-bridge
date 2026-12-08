@@ -4,10 +4,11 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
-The [installed Fin clients](language-fin.md) qualify 12 callback-argument and
-record-field cases in Python, Ruby and Rust. Six callback-result cases remain
-open: the packages return bounded values from Lean closures, but the compiler
-rejects a bare bounded reply from the application.
+The [installed Fin clients](language-fin.md) qualify 18 cases in Python, Ruby
+and Rust. The first receipt covers 12 callback-argument and record-field
+cases. A second receipt supplies the application side for six callback-result
+cases: the application can reply with an optional bounded value; it cannot
+return a bare bounded value to running Lean.
 
 The [Workshop host-object receipt](npm-workshop-objects.md) adds 40 positions
 across the five npm hosts. Both authoring routes preserve the identity of the

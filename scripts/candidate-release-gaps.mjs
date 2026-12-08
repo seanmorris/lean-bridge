@@ -7,6 +7,7 @@ import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from
 import {addNativeSignatureCells} from "./lib/candidate-native-signature-cells.mjs";
 import {addWorkshopObjectCells} from "./lib/candidate-workshop-cells.mjs";
 import {addLanguageFinCells} from "./lib/candidate-language-fin-cells.mjs";
+import {addOptionFinCells} from "./lib/candidate-option-fin-cells.mjs";
 import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
 import { nativePulseCells } from "./lib/candidate-native-pulse-cells.mjs";
 import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
@@ -92,6 +93,7 @@ if(key==="226b7fe8")
 	addNativeSignatureCells(exact,ledger,read);
 	addWorkshopObjectCells(exact,ledger,read);
 	addLanguageFinCells(exact,ledger,read);
+	addOptionFinCells(exact,ledger,read);
 	addJvmUnitCells(exact,ledger,read);
 	addDotnetUnitCells(exact,ledger,read);
 	addNativeUnitCells(exact,ledger,read);

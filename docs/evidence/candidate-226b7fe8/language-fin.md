@@ -24,7 +24,7 @@ passed. The [replayed receipt](language-fin.json) covers 12 cases: a bounded
 callback argument and a bounded record field on each host and authoring route.
 The second Python interpreter checks compatibility; it does not add matrix cases.
 
-Six callback-result cases remain open. Lean produced the values that the
+That first receipt does not qualify six callback-result cases. Lean produced the values that the
 installed clients received from `counter`. In the other direction, the
 [canonical build check](language-fin-refusal.json) added `ReviewedCallbacks.three`,
 whose argument has type `Fin 3 → Fin 3`. On both routes the candidate compiler
@@ -32,7 +32,7 @@ refused it: a failed host reply must leave a valid Lean value, and a bare
 `Fin` has no unbounded fallback. No package was emitted. This refusal is not
 one of the 34 expected proof refusals and does not count as installed evidence.
 Replies inside an `Option` have a possible fallback (`none`) and need their
-own installed tests.
+own installed tests, recorded below.
 
 The [optional-reply compiler check](language-fin-option-preflight.json) passed
 on both authoring routes using the unmodified `FinReplies.lean`. The [downstream
@@ -41,10 +41,19 @@ valid and invalid `some` values, and a later callback that must not run after
 an invalid reply. They exercise `Fin 0`, `Fin 5` and a bound wider than 64
 bits. Passing the compiler check alone adds no installed cases.
 
+The [hosted optional-reply clients](https://github.com/seanmorris/lean-bridge/actions/runs/48131166510/job/147707398285)
+passed on both authoring routes. The [independent replay](option-fin.json)
+ties each observation to a wheel, gem or crate from that job. Each client
+rejected six invalid replies, recovered six times, and verified that Lean
+did not call the continuation after a bad reply. Together the two receipts
+qualify six callback-result positions. They do not change the compiler's
+refusal of a bare bounded reply.
+
 To verify the original uploads and reproduce the separate compiler control,
 use a clean checkout of the pinned candidate and new output paths:
 
 ```sh
 node scripts/replay-candidate-language-fin.mjs "$CANDIDATE_CHECKOUT" build/fin-replay.json
+node scripts/replay-candidate-language-fin.mjs "$CANDIDATE_CHECKOUT" build/fin-option-replay.json option-fin
 LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)" node scripts/check-candidate-language-fin-refusal.mjs "$CANDIDATE_CHECKOUT" build/fin-refusal.json
 ```
