@@ -1,0 +1,123 @@
+{
+  "build": {
+    "archives": {
+      "archives/nestedcheckedrecords-1.0.0-c.tar.gz": "60b92f3d679d30328d0084539fd1fe6e034151587b51d25d4b196a693f94ec48",
+      "archives/nestedcheckedrecords-1.0.0-cpp.tar.gz": "d267d7e6bae44de09d46dcc6a78bcada941d6e28a6f80a6218f5ca47f693b134"
+    },
+    "bindingIrSha256": "0d80645ecbfcc8bfdeeea98456336ac9fcfd9073191b4c000a4c8ddc6edc2018",
+    "modelSha256": "debaad67ed996870ea1c7d01e0e9e65c7707e15f222856cf248f8bfc8e66fd43",
+    "receiptSha256": "c6a0d94b4a9eee000e726cb02425856c178e3da87fb2aaf7fc51f2bd1933d7d8"
+  },
+  "callers": {
+    "c": {
+      "executable": "8d2124b052717b7c618e688889bad9173228c062d318743777b6a87fe18f0c3d",
+      "header": "46e0df3709b421798706edb393ea14053dcb1ca7b8d37c7b0507e5515a77328e",
+      "positions": [
+        "checked-record/parameter",
+        "checked-record/result",
+        "checked-record/field",
+        "fin/field",
+        "proof/field"
+      ],
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "5a85eb26c347909b3e48e0469cea72dc925f526231afdfd782c996b346d6337d"
+    },
+    "cpp": {
+      "executable": "5c38430ef2dd63b853df3c62135061a89271470b58dc8ffdd2b1625b36a175e0",
+      "header": "ffeb47676b2dcc5f2347d34dab389af7337abfda2882500047613a54af1c1782",
+      "positions": [
+        "checked-record/parameter",
+        "checked-record/result",
+        "checked-record/field",
+        "fin/field",
+        "proof/field"
+      ],
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "661c401d4f32b2b0580c7f3fe857835ef426a6ec22e121adcc0c4f6b7f45a500"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "controls": {
+    "modelControls": 4,
+    "packageControls": 2,
+    "recordControls": 33,
+    "reportControls": 34,
+    "resourceControls": 5
+  },
+  "facts": {
+    "counts": {
+      "c": {
+        "checks": 3369,
+        "recoveries": 256,
+        "rejections": 524,
+        "rounds": 256,
+        "snapshots": 1294
+      },
+      "cpp": {
+        "checks": 3884,
+        "recoveries": 256,
+        "rejections": 526,
+        "rounds": 256,
+        "snapshots": 1296
+      }
+    },
+    "executions": 4,
+    "floor": "2.38",
+    "initialExecutions": 2,
+    "maxLoad": 12,
+    "mode": "full",
+    "packages": [
+      {
+        "artifact": {
+          "bytes": 53898487,
+          "path": "archives/nestedcheckedrecords-1.0.0-c.tar.gz",
+          "sha256": "60b92f3d679d30328d0084539fd1fe6e034151587b51d25d4b196a693f94ec48"
+        },
+        "files": 36,
+        "packageFileSetSha256": "9dc6e7ce8765de951e48d563b396aa8ae8ffb1863e69b095b3d03f97caeaa801",
+        "profile": "c",
+        "receiptSha256": "295aa1ab1192edc03acca5abf4a1b18edfa0efa4d695862e5526ccb29c5c5de3"
+      },
+      {
+        "artifact": {
+          "bytes": 51818163,
+          "path": "archives/nestedcheckedrecords-1.0.0-cpp.tar.gz",
+          "sha256": "d267d7e6bae44de09d46dcc6a78bcada941d6e28a6f80a6218f5ca47f693b134"
+        },
+        "files": 226,
+        "packageFileSetSha256": "fb2b67fd19289e990763555b30e43ab23e5478a7e90cdc8df5720afde8ed4de1",
+        "profile": "cpp",
+        "receiptSha256": "d984989eb116b46770a03ef255f80a4272a32c5747e3495410fe5c73c8b77de4"
+      }
+    ],
+    "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "profiles": [
+      "c",
+      "cpp"
+    ],
+    "route": "reviewed",
+    "runtime": {
+      "arch": "x64",
+      "glibc": "2.39",
+      "platform": "linux"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106319884,
+    "conclusion": "success",
+    "digest": "sha256:1d567a060c5b1c48c7d5e5b88d29f01e8cf71023bc1a7d90dfb99d77bff1ee89",
+    "job": 147462474719,
+    "run": 48062081279,
+    "upload": 16168149503
+  },
+  "log": "4c6e2106f359fed94be21777b6111095074d355c768016772e26d14d7af4a325",
+  "report": "d740637495114ea8ecd60210f8ed0e412578c6e41a0bc25549ed09a990c0290f",
+  "schemaVersion": 1,
+  "scope": "installed-native-fields",
+  "suite": "native-nested-reviewed-full",
+  "tap": "4d9f70e66c47e42c30db34d89bd33c495182a7864be82845960cc7a7fe9f29f5",
+  "test": "0c5b7ea2908debf382c5b23d31d3d47012ad97dfed69fb29dd1b18da0367911a",
+  "verification": "8cbfee34c2a06d11e718dfe4e03107c9164dad68168bf5e1f97fdad42cd820e3",
+  "verifier": "cafe31e9ab5a58559df364e6a9d8677cc83617b4"
+}

@@ -1,0 +1,115 @@
+{
+  "build": {
+    "archives": {
+      "archives/nestedcheckedrecords-1.0.0-c.tar.gz": "db7e6822441c7a35d31009db005d4a8064db16e017b4d7677e85e7734256dd95",
+      "archives/nestedcheckedrecords-1.0.0-cpp.tar.gz": "7b0cb1e72f18f5f15decfffd42bf746b4ecfa4b7992d6fdea34284f01ca30b52"
+    },
+    "bindingIrSha256": "4f817bafaee85dbb1e4c88267d6a9ff94c3103c72e8a4a9f46055c82330b5ea2",
+    "modelSha256": "c56a8151dbb9d8962264c17a302bf4980b4edc02e64351bcf5cc081f7533a350",
+    "receiptSha256": "bdf278257bc1dd939d8496dfaaab4a521329d9cd08dd0e00b2ff3ee34946053a"
+  },
+  "callers": {
+    "c": {
+      "executable": "d353d6cfadabb3ff0d7002bc262cddaa75483fc34c21431dc0edef9b2787f6e7",
+      "header": "672b989f1f4f2176f19f79ed3d75ce79aff48d1534e16b37ccf2539b698e7647",
+      "positions": [
+        "checked-record/result"
+      ],
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "2afbd0272da3e2ce73b40394d56cfc40e579d3aedc11642556490df3521e55f2"
+    },
+    "cpp": {
+      "executable": "e3f2c4c48a10e9e57ed44329b55e4dedc675d8d4466e9d05b837889d3be8016f",
+      "header": "792d100f4dbc8e967348226ea7d7d31ba748bbb4152321d419fd7904050a0d5f",
+      "positions": [
+        "checked-record/result"
+      ],
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "523cb41b8a08ba9c25068025635ce552e13e9768e35cd50f1c3ae12c3a234be5"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "controls": {
+    "modelControls": 4,
+    "packageControls": 2,
+    "recordControls": 33,
+    "reportControls": 34,
+    "resourceControls": 5
+  },
+  "facts": {
+    "counts": {
+      "c": {
+        "checks": 768,
+        "recoveries": 0,
+        "rejections": 0,
+        "rounds": 256,
+        "snapshots": 0
+      },
+      "cpp": {
+        "checks": 1280,
+        "recoveries": 0,
+        "rejections": 0,
+        "rounds": 256,
+        "snapshots": 0
+      }
+    },
+    "executions": 4,
+    "floor": "2.38",
+    "initialExecutions": 2,
+    "maxLoad": 12,
+    "mode": "result-only",
+    "packages": [
+      {
+        "artifact": {
+          "bytes": 53834717,
+          "path": "archives/nestedcheckedrecords-1.0.0-c.tar.gz",
+          "sha256": "db7e6822441c7a35d31009db005d4a8064db16e017b4d7677e85e7734256dd95"
+        },
+        "files": 36,
+        "packageFileSetSha256": "9dc6e7ce8765de951e48d563b396aa8ae8ffb1863e69b095b3d03f97caeaa801",
+        "profile": "c",
+        "receiptSha256": "7b8f5110235336eaf6567dc53ebb6e439680702e39393bd08cedd259d96fa2ae"
+      },
+      {
+        "artifact": {
+          "bytes": 51764671,
+          "path": "archives/nestedcheckedrecords-1.0.0-cpp.tar.gz",
+          "sha256": "7b0cb1e72f18f5f15decfffd42bf746b4ecfa4b7992d6fdea34284f01ca30b52"
+        },
+        "files": 226,
+        "packageFileSetSha256": "fb2b67fd19289e990763555b30e43ab23e5478a7e90cdc8df5720afde8ed4de1",
+        "profile": "cpp",
+        "receiptSha256": "c307cb1152158cbed07688ecbaa97da8fe6110599247e29ba0c44c42a7f2e1c9"
+      }
+    ],
+    "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "profiles": [
+      "c",
+      "cpp"
+    ],
+    "route": "reviewed",
+    "runtime": {
+      "arch": "x64",
+      "glibc": "2.39",
+      "platform": "linux"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 105782286,
+    "conclusion": "success",
+    "digest": "sha256:42b20cf5e1dfe426d027fcc6d3e7fc45cc88058c9d25750e97e803355770dace",
+    "job": 147462474719,
+    "run": 48062081279,
+    "upload": 16170593652
+  },
+  "log": "4c6e2106f359fed94be21777b6111095074d355c768016772e26d14d7af4a325",
+  "report": "3cfc638651692d90690d5c42cc3c5f46c91a8ad810486138ca120bca6a1be594",
+  "schemaVersion": 1,
+  "scope": "installed-native-fields",
+  "suite": "native-nested-reviewed-result-only",
+  "tap": "7198feb3d40f2bb269e928650906088129c57290f50affb7d58bde2e9caea5da",
+  "test": "0c5b7ea2908debf382c5b23d31d3d47012ad97dfed69fb29dd1b18da0367911a",
+  "verification": "f1f5ca7c085608abb89c27e54bf80e9d9d45ecdb15cfbf1ec6005c428211aa7c",
+  "verifier": "cafe31e9ab5a58559df364e6a9d8677cc83617b4"
+}

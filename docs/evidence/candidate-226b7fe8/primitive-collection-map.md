@@ -277,7 +277,7 @@ The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/ru
 
 The [native field workflow](../../../.github/workflows/candidate-native-fields.yml) collects two separate kinds of evidence in one runner. The copied collection suite mutates the public fields of `Records.Primitives`, checks the resulting Lean predicate, and exercises records nested in arrays. The checked-record suite uses `Packet.digit : Fin 10`, a checked word, and their proof-backed relation. It builds both author routes with full and result-only APIs. Each of the four selections has its own original upload.
 
-Only previously missing positions can count. The C/C++ suites target up to 64 copied-field and 20 nested checked-record positions; the existing native oracle already covers several of the fields. Historical control executions exercise the checker but do not count toward this candidate.
+The [five authenticated uploads](https://github.com/seanmorris/lean-bridge/actions/runs/48062081279/job/147462474719) qualified 64 new copied fields and 20 nested positions on the candidate. Twenty copied fields already had native oracle evidence and were not counted again. Historical controls do not qualify release positions.
 
 After the [native field job](https://github.com/seanmorris/lean-bridge/actions/runs/48062081279/job/147462474719) finishes, authenticate each successful upload separately. The replay needs space for one ZIP and its contents, not all five at once.
 

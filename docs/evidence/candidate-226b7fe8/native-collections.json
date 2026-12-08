@@ -1,0 +1,331 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "419554838501c35e16efd62579dda988134c55be06286ca7296f7e01fa8fa8c4",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 214966593,
+    "conclusion": "success",
+    "digest": "sha256:8f6914483bebad352bbcd1f064bbed1e0c5fecce3d3ceb906e18d79b2e6b3e73",
+    "job": 147462474719,
+    "run": 48062081279,
+    "upload": 16169640792
+  },
+  "log": "4c6e2106f359fed94be21777b6111095074d355c768016772e26d14d7af4a325",
+  "originals": {
+    "first": {
+      "report": "e5aa77aeff80d7ba9728b8f90a8e850e8d537a8e1cdc7d37ae9ed7b641b3f93a",
+      "tap": "f4bbc299c8709350821f4ff4167477ce4cfa9aba691f4ec6accae2319ef53542"
+    },
+    "second": {
+      "report": "1755fccd8f9a87c17f0823617fc8f5d19b73012c01a3646f34e2e09e2de41eb1",
+      "tap": "87769734fe535493036e7ecf9d68ab8c54d3fee3df0399c921eb13744a7bcd05"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 54007089,
+        "path": "archives/collections-1.0.0-c.tar.gz",
+        "sha256": "2f3f46c33360df1cc17314eefd0140e97f1dceddd38182ae12751500cf16e5a6"
+      },
+      "binding": "0f9c4f740f45f8931bb0db226c43e85591390828d64c3d076cdff87a92686632",
+      "caller": "c7ba23d9f56436a5260cf9ba88fa1a0b1d61e49f98bc6c5ce0b9d34701f8a44d",
+      "dependency": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "executed": {
+        "allocationFailures": 0,
+        "calls": 2752,
+        "checks": 87265,
+        "loadedLibraries": [
+          {
+            "bytes": 184944,
+            "path": "lib/libcollections_gmp.so",
+            "sha256": "1e9b6278355bdda4eb40b1772bec9e88f33ae838d88b06a59903672f6a5aa9c2"
+          },
+          {
+            "bytes": 187848,
+            "path": "lib/libcollections.so",
+            "sha256": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219"
+          },
+          {
+            "bytes": 147480,
+            "path": "lib/libcomponent_4b14a94f6762b3de9a61.so",
+            "sha256": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab"
+          },
+          {
+            "bytes": 735208,
+            "path": "lib/libgmp.so.10",
+            "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+          },
+          {
+            "bytes": 22112,
+            "path": "lib/liblean_bridge_native.so",
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          {
+            "bytes": 158401256,
+            "path": "lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        ],
+        "rejected": 91
+      },
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "files": "3411a5cd9c7820d6b58a840e56629660eedffff95926b227d270d957fb727298",
+      "header": "f0208a517074c20c3391544edbcb2da514b64bffe94bb6803ff891f4d50c7a77",
+      "manifest": "03b32dd4348d3da8f20a99cc14ac5a164f720d7ce2cb5c0d58f7aa0a99377e64",
+      "model": "e579c686a82eef5dbc270e1611326c368601ed13aac760d690702319a997d200",
+      "path": "ordinary-source",
+      "profile": "c",
+      "receipt": "fe7752e955143bb4189e109671323d5581edff955508035125222ac1a748e824",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "41b6bd76797d99f9e081ea9bc9e9bd9bde7a9d60fef493b00191411a68c05adf"
+    },
+    {
+      "archive": {
+        "bytes": 51896235,
+        "path": "archives/collections-1.0.0-cpp.tar.gz",
+        "sha256": "db32e6befbb8f5c67c05db2fe804426b089ca4698b40360235c51eccf3ea88d2"
+      },
+      "binding": "0f9c4f740f45f8931bb0db226c43e85591390828d64c3d076cdff87a92686632",
+      "caller": "8f523b2b15f16de2b3650a68ca48bd30e8eac4f1addf7302fae3822fbec3f8c8",
+      "dependency": "6f4b548f393ddcdce8f5d8b3064d2dc58c9d09e856c80d8b37e4748d6c602ffb",
+      "executed": {
+        "allocationFailures": 80,
+        "calls": 3244,
+        "checks": 71265,
+        "loadedLibraries": [
+          {
+            "bytes": 187848,
+            "path": "lib/libcollections.so",
+            "sha256": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219"
+          },
+          {
+            "bytes": 147480,
+            "path": "lib/libcomponent_4b14a94f6762b3de9a61.so",
+            "sha256": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab"
+          },
+          {
+            "bytes": 22112,
+            "path": "lib/liblean_bridge_native.so",
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          {
+            "bytes": 158401256,
+            "path": "lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        ],
+        "rejected": 12
+      },
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "files": "16d9d7c3be4dc622d02b81a4e96939664333e646596d146c4a2b3801476f5cd4",
+      "header": "db72b28269e6fa2ca964ffcb6f1a76740c68e05bbbe6c4e5e8ed47d59e148d08",
+      "manifest": "db675fb1c7ca1d6e556aafb6a779d7dcfbac894562651a71f46ed758c64690bd",
+      "model": "e579c686a82eef5dbc270e1611326c368601ed13aac760d690702319a997d200",
+      "path": "ordinary-source",
+      "profile": "cpp",
+      "receipt": "fe7752e955143bb4189e109671323d5581edff955508035125222ac1a748e824",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "41b6bd76797d99f9e081ea9bc9e9bd9bde7a9d60fef493b00191411a68c05adf"
+    },
+    {
+      "archive": {
+        "bytes": 54013781,
+        "path": "archives/collections-1.0.0-c.tar.gz",
+        "sha256": "c4c4bfc509ded60a7499dcbed21c64a7c6532e58803a05a893e0badbf151d013"
+      },
+      "binding": "cbcbbb4d4a3f40ea2d8c3955dfb1867bab0bff0b01c7871d3b0e2703c35a0c3b",
+      "caller": "c7ba23d9f56436a5260cf9ba88fa1a0b1d61e49f98bc6c5ce0b9d34701f8a44d",
+      "dependency": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "executed": {
+        "allocationFailures": 0,
+        "calls": 2752,
+        "checks": 87265,
+        "loadedLibraries": [
+          {
+            "bytes": 184944,
+            "path": "lib/libcollections_gmp.so",
+            "sha256": "1e9b6278355bdda4eb40b1772bec9e88f33ae838d88b06a59903672f6a5aa9c2"
+          },
+          {
+            "bytes": 187848,
+            "path": "lib/libcollections.so",
+            "sha256": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219"
+          },
+          {
+            "bytes": 147480,
+            "path": "lib/libcomponent_4b14a94f6762b3de9a61.so",
+            "sha256": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab"
+          },
+          {
+            "bytes": 735208,
+            "path": "lib/libgmp.so.10",
+            "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+          },
+          {
+            "bytes": 22112,
+            "path": "lib/liblean_bridge_native.so",
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          {
+            "bytes": 158401256,
+            "path": "lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        ],
+        "rejected": 91
+      },
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "files": "a421153658f6c30bd8f0ab63cd6293bdf9c8f6e7e230a06aedbdad896bf2f2f9",
+      "header": "f0208a517074c20c3391544edbcb2da514b64bffe94bb6803ff891f4d50c7a77",
+      "manifest": "53d3b9c62e0edf5f8dfe84df2280a4242c323e7f2fa1033edf7ce17973c5fc9f",
+      "model": "0f986b24a04258f912e6bd3920caae7fd267a185d0e53634fa382ab20e7209f9",
+      "path": "reviewed-ir",
+      "profile": "c",
+      "receipt": "c9615d05c5a9428a76805d06ef763c1d136c92a4e0842e7682d4d3ccafc5a84b",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "ab90409db4e40d650be2f389a765fb4aac7aa6f61cf3d257c00ac25f0e30835d"
+    },
+    {
+      "archive": {
+        "bytes": 51901547,
+        "path": "archives/collections-1.0.0-cpp.tar.gz",
+        "sha256": "921f498f52602a428dbcd2d74090efe8939dd26cf112876dd9bb1799e1f0b972"
+      },
+      "binding": "cbcbbb4d4a3f40ea2d8c3955dfb1867bab0bff0b01c7871d3b0e2703c35a0c3b",
+      "caller": "8f523b2b15f16de2b3650a68ca48bd30e8eac4f1addf7302fae3822fbec3f8c8",
+      "dependency": "6f4b548f393ddcdce8f5d8b3064d2dc58c9d09e856c80d8b37e4748d6c602ffb",
+      "executed": {
+        "allocationFailures": 80,
+        "calls": 3244,
+        "checks": 71265,
+        "loadedLibraries": [
+          {
+            "bytes": 187848,
+            "path": "lib/libcollections.so",
+            "sha256": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219"
+          },
+          {
+            "bytes": 147480,
+            "path": "lib/libcomponent_4b14a94f6762b3de9a61.so",
+            "sha256": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab"
+          },
+          {
+            "bytes": 22112,
+            "path": "lib/liblean_bridge_native.so",
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          {
+            "bytes": 158401256,
+            "path": "lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        ],
+        "rejected": 12
+      },
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "files": "ef82ecda569dc8f1f1e3dacc1dff381d839e46deac8d6d36bdf6b5920dee860d",
+      "header": "112007caeee01832f19b11e5189c8d21330915bdac29fc52b4bb27325a876109",
+      "manifest": "031cfedf3beee954f0f77a559795700840d754631616c8a27ce5ae6d2fcdd333",
+      "model": "0f986b24a04258f912e6bd3920caae7fd267a185d0e53634fa382ab20e7209f9",
+      "path": "reviewed-ir",
+      "profile": "cpp",
+      "receipt": "c9615d05c5a9428a76805d06ef763c1d136c92a4e0842e7682d4d3ccafc5a84b",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "ab90409db4e40d650be2f389a765fb4aac7aa6f61cf3d257c00ac25f0e30835d"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-fields",
+  "suite": "native-collections",
+  "test": "9ee9f02940989b9d4965bdd511c06929015c4e9ef6310b56966202f09cd45ffa",
+  "verifier": "cafe31e9ab5a58559df364e6a9d8677cc83617b4"
+}
