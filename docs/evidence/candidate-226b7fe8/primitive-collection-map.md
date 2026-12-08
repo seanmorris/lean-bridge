@@ -279,6 +279,17 @@ The [native field workflow](../../../.github/workflows/candidate-native-fields.y
 
 Only previously missing positions can count. The C/C++ suites target up to 64 copied-field and 20 nested checked-record positions; the existing native oracle already covers several of the fields. Historical control executions exercise the checker but do not count toward this candidate.
 
+After the [native field job](https://github.com/seanmorris/lean-bridge/actions/runs/48062081279/job/147462474719) finishes, authenticate each successful upload separately. The replay needs space for one ZIP and its contents, not all five at once.
+
+```sh
+node scripts/replay-candidate-native-field.mjs "$CANDIDATE_CHECKOUT" \
+  native-collections build/native-collections.json
+node scripts/replay-candidate-native-field.mjs "$CANDIDATE_CHECKOUT" \
+  native-nested-ordinary-full build/native-nested-ordinary-full.json
+```
+
+Repeat for `native-nested-reviewed-full`, `native-nested-ordinary-result-only`, and `native-nested-reviewed-result-only`. An optional final argument reuses an existing original ZIP. The full and output-only packages qualify their author route together. No extra position is awarded for confirming the same result in both modes.
+
 ### Java and Kotlin: the array inside the record
 
 The [structured JVM run](https://github.com/seanmorris/lean-bridge/actions/runs/48004411333) used a record whose `rows` field is an array of optional strings. Both installed callers compare the array length and each element, including the empty array, and check that a nonempty array returned through a callback is a detached copy. The [receipt](jvm-array-field.json) ties these calls to the actual Java accessor and Kotlin field inside the shipped JARs. That adds one array field per host and authoring route, not a separate Option or String field.

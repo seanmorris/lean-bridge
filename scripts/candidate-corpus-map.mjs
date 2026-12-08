@@ -16,6 +16,7 @@ import { addPerlCallableCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
 import { addJvmArrayFieldCells } from "./lib/candidate-jvm-array-field.mjs";
+import { addNativeFieldCells } from "./lib/candidate-native-field-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.mjs";
@@ -40,6 +41,7 @@ addNugetCells(exact,ledger,read);
 addRustCells(exact,ledger,read);
 addPayloadFieldCells(exact,ledger,read);
 addJvmArrayFieldCells(exact,ledger,read);
+addNativeFieldCells(exact,ledger,read);
 addPhpCorpusCells(exact,ledger,read);
 addPhpWasmCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
@@ -84,6 +86,7 @@ const phpWasmAccepted = {primitive: 0,collection: 0};
 const perlAccepted = {primitive: 0,collection: 0};
 const witAccepted = {primitive: 0,collection: 0};
 const payloadFieldAccepted = {primitive: 0,collection: 0};
+const nativeFieldAccepted = {primitive: 0,collection: 0};
 const componentOracleAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
@@ -108,7 +111,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	{
 		const evidence=exact.get(row.id).evidence;
 		const group=evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
-			: ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
+			: evidence==="native-collections" ? nativeFieldAccepted : ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
 	}
@@ -157,6 +160,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, perlPrimitiveCorpus: perlAccepted
 	, witCorpus: witAccepted
 	, structuredPayloadFields: payloadFieldAccepted
+	, nativeRecordFields: nativeFieldAccepted
 	, componentOracle: componentOracleAccepted
 	, nugetCorpus: nugetAccepted
 	, cargoCorpus: cargoAccepted
