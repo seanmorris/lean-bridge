@@ -67,10 +67,11 @@ export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fi
  *
  * @param dir - Directory with the original dependency archive and receipt.
  * @param lock - Cargo.lock taken from the shipped crate.
+ * @param description - Optional descriptor from an authenticated release report rather than a sidecar.
  */
-export async function checkFinVendor(dir,lock)
+export async function checkFinVendor(dir,lock,description)
 {
-	const desc=JSON.parse(await readFile(join(dir,"dependencies.json")));assert.equal(desc.archive,"rust-dependencies.tar.gz");
+	const desc=description??JSON.parse(await readFile(join(dir,"dependencies.json")));assert.equal(desc.archive,"rust-dependencies.tar.gz");
 	assert.equal(desc.lockSha256,sha256(lock));const bytes=await readFile(join(dir,desc.archive));assert.equal(sha256(bytes),desc.sha256);
 	const members=openTar(bytes,"dependencies"),seen=[];
 	checkRustVendor(lock,desc,p=>members.get(p+"/.cargo-checksum.json"));

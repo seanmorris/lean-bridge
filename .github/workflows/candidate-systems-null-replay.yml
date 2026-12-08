@@ -1,0 +1,80 @@
+name: Independent systems HostNull consumers
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  downstream:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-systems-null-replay/{0}', github.sha) }}
+    name: Install the four systems releases without Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CARGO_BUILD_JOBS: '1'
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the independent release verifier
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the exact application callers
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install only the downstream tools
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential libboost-dev libgmp-dev pkg-config unzip
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          bash scripts/bootstrap-rust-ci.sh
+          mkdir "$GITHUB_WORKSPACE/replay"
+      - name: Run the eight original packages before and after relocation
+        timeout-minutes: 32
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          node ../verifier/scripts/replay-candidate-systems-host-null.mjs "$PWD" "$GITHUB_WORKSPACE/replay/systems.json" --execute
+      - name: Retain the four language outcomes on both author routes
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-systems-null-replay-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: replay/systems.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require every moved program to run without a loader override
+        run: |
+          jq -er '[.rows[].local | to_entries[] | {profile: .key, exit: .value.unaided.code}] | (map(select(.exit != 0)) | debug) | length == 0' "$GITHUB_WORKSPACE/replay/systems.json"
