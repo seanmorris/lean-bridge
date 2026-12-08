@@ -1,0 +1,137 @@
+name: Installed managed callable fields
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consumers:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-fields/{0}', github.sha) }}
+    name: Source-free callable fields in Java Kotlin C# and PHP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      DOTNET_PROCESSOR_COUNT: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      LEAN_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /docs/evidence/candidate-226b7fe8/managed-exchange.json
+      - name: Check out immutable installers and contracts
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.424'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Prepare offline downstream package managers
+        timeout-minutes: 18
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y maven php-cli php-common php-mbstring php-zip composer unzip
+          npm ci --ignore-scripts --no-fund --no-audit
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-managed-fields.mjs "$PWD" --preflight
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          seed="$RUNNER_TEMP/fields-maven-seed"
+          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
+            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          {
+            echo "LEAN_BRIDGE_JVM_TASK_M2_SEED=$seed"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_DOTNET=$(command -v dotnet)"
+            echo "LEAN_BRIDGE_PHP=/usr/bin/php"
+            echo "LEAN_BRIDGE_COMPOSER=/usr/bin/composer"
+          } >> "$GITHUB_ENV"
+      - name: Receive the two previously verified release archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          donor=../verifier/docs/evidence/candidate-226b7fe8/managed-exchange.json
+          echo "91971b32796a29d4302e2cbd5cfd1afca0524e6799414e0ec918cb6dbfe6483d  $donor" | sha256sum --check
+          mkdir "$RUNNER_TEMP/releases"
+          for route in ordinary reviewed; do
+            id="$(jq -er --arg route "$route" '.pins[$route].upload' "$donor")"
+            digest="$(jq -er --arg route "$route" '.pins[$route].digest | sub("^sha256:";"")' "$donor")"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq '.workflow_run.id' | grep -Fx 48160815516
+            archive="$RUNNER_TEMP/$route.zip"
+            curl --fail --silent --show-error --location --retry 3 --output "$archive" \
+              -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip"
+            echo "$digest  $archive" | sha256sum --check
+            unzip -q "$archive" -d "$RUNNER_TEMP/releases/$route"
+          done
+      - name: Run installed dotnet field client
+        id: dotnet
+        continue-on-error: true
+        run: node ../verifier/scripts/run-candidate-managed-fields.mjs "$PWD" dotnet "$RUNNER_TEMP/releases" "$GITHUB_WORKSPACE/dotnet"
+      - name: Retain dotnet field results
+        if: steps.dotnet.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-fields-dotnet-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: dotnet/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run installed php field client
+        id: php
+        continue-on-error: true
+        run: node ../verifier/scripts/run-candidate-managed-fields.mjs "$PWD" php "$RUNNER_TEMP/releases" "$GITHUB_WORKSPACE/php"
+      - name: Retain php field results
+        if: steps.php.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-fields-php-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run installed jvm field clients
+        id: jvm
+        continue-on-error: true
+        run: node ../verifier/scripts/run-candidate-managed-fields.mjs "$PWD" jvm "$RUNNER_TEMP/releases" "$GITHUB_WORKSPACE/jvm"
+      - name: Retain jvm field results
+        if: steps.jvm.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-fields-jvm-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require all four installed field clients
+        if: ${{ !cancelled() }}
+        run: |
+          test "${{ steps.dotnet.outcome }}" = success
+          test "${{ steps.php.outcome }}" = success
+          test "${{ steps.jvm.outcome }}" = success
