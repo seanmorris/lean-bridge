@@ -9,6 +9,7 @@ import {addWorkshopObjectCells} from "./lib/candidate-workshop-cells.mjs";
 import {addManagedExchangeCells} from "./lib/candidate-managed-exchange-cells.mjs";
 import {addPortableExchangeCells} from "./lib/candidate-portable-exchange-cells.mjs";
 import {addManagedFieldCells} from "./lib/candidate-managed-field-cells.mjs";
+import {addPortableFieldCells} from "./lib/candidate-portable-field-cells.mjs";
 import {addWorkshopDeliveryCells} from "./lib/candidate-workshop-delivery-cells.mjs";
 import {addLanguageFinCells} from "./lib/candidate-language-fin-cells.mjs";
 import {addOptionFinCells} from "./lib/candidate-option-fin-cells.mjs";
@@ -113,6 +114,7 @@ if(key==="226b7fe8")
 	addManagedExchangeCells(exact,ledger,read);
 	addPortableExchangeCells(exact,ledger,read);
 	addManagedFieldCells(exact,ledger,read);
+	addPortableFieldCells(exact,ledger,read);
 	addWorkshopDeliveryCells(exact,ledger,read);
 	addLanguageFinCells(exact,ledger,read);
 	addOptionFinCells(exact,ledger,read);

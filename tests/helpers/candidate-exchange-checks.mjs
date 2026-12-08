@@ -14,9 +14,41 @@ import {addManagedExchangeCells} from "../../scripts/lib/candidate-managed-excha
 import {addPortableExchangeCells} from "../../scripts/lib/candidate-portable-exchange-cells.mjs";
 import {checkManagedFieldCalls,fieldFiles,managedFieldSites} from "../../scripts/lib/candidate-managed-fields.mjs";
 import {addManagedFieldCells} from "../../scripts/lib/candidate-managed-field-cells.mjs";
+import {checkPortableFieldReport,portableFieldFiles,portableFieldSites} from "../../scripts/lib/candidate-portable-fields.mjs";
+import {addPortableFieldCells} from "../../scripts/lib/candidate-portable-field-cells.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("portable fields must pass across all installed floors and agree with the independent managed client",()=>{
+	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url));
+	const donor=JSON.parse(read("portable-exchange")),reference=JSON.parse(read("managed-fields")),r=JSON.parse(read("portable-fields"));
+	for(const [host,file] of Object.entries(portableFieldFiles))
+	{
+		const src=readFileSync(new URL("../../scripts/fixtures/candidate-portable-fields/"+file,import.meta.url),"utf8");
+		assert.equal(sha256(src),r.programs[host]);assert.deepEqual(portableFieldSites(host,src),r.positions[host]);assert.throws(()=>portableFieldSites(host,src.replaceAll("retain","drop")));
+		const validate=x=>checkPortableFieldReport(x,host,donor,r.programs,reference);validate(r.groups[host]);
+		const edits=[
+			f=>{f.floors[0].program=sha256("wrong caller");}
+			, f=>{f.floors[0].runs.pop();}
+			, f=>{f.floors[0].runs=f.floors[0].runs.map(s=>s.replace("42,43,44","42,43,804"));}
+			, f=>{f.receipt=r.groups[host].rows.ordinary.receipt+"0";}
+			, f=>{
+				if(host==="python") f.floors[1]=structuredClone(f.floors[0]);
+				else if(host==="ruby") f.floors[0].details.cache=sha256("wrong gem");
+				else f.floors[0].details.vendor=sha256("wrong dependency archive");
+			}
+		];
+		for(const edit of edits)
+{const rec=structuredClone(r.groups[host]);edit(rec.rows.reviewed);assert.throws(()=>validate(rec));}
+	}
+});
+test("portable fields add eighteen cases atomically and never replace previous evidence",()=>{
+	const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url)),ledger=JSON.parse(read("ledger")),cells=new Map();
+	assert.throws(()=>addPortableFieldCells(cells,ledger,read));assert.equal(cells.size,0);
+	addPortableExchangeCells(cells,ledger,read);const blocked=new Map(cells);blocked.set("rust/closure/reviewed-ir/callback-result",{evidence: "other"});const before=new Map(blocked);
+	assert.throws(()=>addPortableFieldCells(blocked,ledger,read));assert.deepEqual(blocked,before);
+	assert.equal(addPortableFieldCells(cells,ledger,read),18);assert.equal(cells.size,72);assert.equal(cells.get("python/closure/ordinary-source/field").evidence,"portable-exchange");
+});
 test("a new consumer job must reference the same managed releases and may not count C# fields twice",()=>{
 	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
 	const ledger=JSON.parse(read("ledger")),map=new Map(),raw=read("managed-fields");
