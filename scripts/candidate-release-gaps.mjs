@@ -8,6 +8,7 @@ import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
 import { nativePulseCells } from "./lib/candidate-native-pulse-cells.mjs";
 import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
+import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
 
 const args = process.argv.slice(2);
@@ -24,6 +25,7 @@ const slices = verify(ledger,read), exact = key==="226b7fe8" ? nativePulseCells(
 if(key==="226b7fe8")
 {
 	addDirectNpmSlices(slices,ledger,read); addNpmExportCells(exact,ledger,read);
+	addNpmFieldCells(exact,ledger,read);
 	addPartialJvmCells(exact,ledger,read);
 	addStructuredJvmCells(exact,ledger,read);
 }

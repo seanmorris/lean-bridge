@@ -9,6 +9,8 @@ import test from "node:test";
 import { generateJavaScriptPackage } from "../../src/backends/javascript/generate.mjs";
 import { checkFieldCalls,checkJsFieldComparisons,inspectFieldPositions } from "../../scripts/lib/candidate-npm-field-positions.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { addNpmFieldCells } from "../../scripts/lib/candidate-npm-field-ledger.mjs";
+import { sha256 } from "../../src/capsule/node.mjs";
 import { listReviewedIr } from "./list-fixture.mjs";
 import { compoundReviewedIr } from "./compound-fixture.mjs";
 import { aliasReviewedIr } from "./alias-fixture.mjs";
@@ -16,6 +18,24 @@ import { variantReviewedIr } from "./variant-fixture.mjs";
 import { recursiveReviewedIr } from "./recursive-fixture.mjs";
 
 const fixtures = {lists: listReviewedIr,compounds: compoundReviewedIr,aliases: aliasReviewedIr,variants: variantReviewedIr,recursive: recursiveReviewedIr};
+
+test("npm field ledger covers exactly seven fields per route per host and rejects a substituted strict observation",async()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url), raw=new Map();
+	for(const k of ["ledger","npm-field-corpus","npm-field-typescript","npm-field-reports"])
+		raw.set(k,await readFile(new URL(k+".json",dir)));
+	const read=k=>raw.get(k), ledger=JSON.parse(read("ledger")), exact=new Map();
+	addNpmFieldCells(exact,ledger,read); assert.equal(exact.size,70);
+	for(const host of ["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"])
+		for(const path of ["ordinary-source","reviewed-ir"])
+			for(const shape of ["list","option","result","tuple","alias","variant","recursive"])
+				assert.ok(exact.has([host,shape,path,"field"].join("/")));
+	const key="npm-field-typescript";
+	for(const edit of [t=>{t.results.lists[0].component=t.results.compounds[0].component;},t=>{t.results.variants[0].result[0].recovered=false;},t=>t.results.aliases.pop()])
+	{
+		const t=JSON.parse(read(key)); edit(t); const bytes=Buffer.from(JSON.stringify(t));
+		assert.throws(()=>addNpmFieldCells(new Map(),{...ledger,npmFields: {...ledger.npmFields,[key]: sha256(bytes)}},k=>k===key ? bytes : read(k)));
+	}
+});
 
 test("the original JS client must compare the field output; mentioning a type or passing a strict TS client is not sufficient",()=>{
 	for(const [pkg,caller,method] of [["lists","list","transform"],["compounds","compound","transform"],["aliases","alias","packet"],["variants","variant","nested"],["recursive","recursive","envelope"]])

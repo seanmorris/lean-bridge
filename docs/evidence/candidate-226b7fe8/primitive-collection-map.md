@@ -74,7 +74,7 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-npm-export-positions.mjs \
   build/npm-corpus-47994394749/artifact.zip build/npm-export-positions
 ```
 
-Each of the five npm profiles now has **266 of 280** primitive/collection cells. The remaining 14 per profile are **record fields** on two routes: list, option, result, tuple, alias, variant and recursive. Use the installed lists, compounds, aliases, variants and recursive consumer suites for those positions; a callback or export argument does not qualify a field.
+The first batch and export review reached **266 of 280** primitive/collection cells on each npm profile. The [installed field batch](https://github.com/seanmorris/lean-bridge/actions/runs/48003335612/job/147263486665) covered the remaining 14 per profile: list, option, result, tuple, alias, variant and recursive fields on both author routes. The [original JS and browser reports](npm-field-reports.json) and [strict TypeScript replay](npm-field-typescript.json) bring this slice to **1,400 of 1,400**. A callback or export argument does not qualify a field.
 
 The `npm-fields` batch groups those five suites on one runner with one engine/browser setup. It leaves the earlier three-fixture batch untouched. For a successful field run, use its verifier SHA and run ID:
 
@@ -83,6 +83,8 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-npm-corpus.mjs \
   "$VERIFIER_SHA" "$FIELD_RUN_ID" build/npm-fields-replay npm-fields
 TMPDIR="$PWD/build" node scripts/replay-candidate-npm-fields.mjs \
   "$VERIFIER_SHA" "$FIELD_RUN_ID" build/npm-fields-replay build/npm-fields-strict
+node scripts/collect-candidate-npm-field-reports.mjs \
+  build/npm-fields-replay build/npm-fields-replay/original-reports.json
 ```
 
 A successful batch authenticates the packages and installed tests. The second command reuses its ZIP and installs each of the ten handoffs offline. Strict TypeScript callers transform the list, option, result, tuple, alias, variant and recursive fields, check boundary values, reject malformed fields and call again after rejection. The verifier follows the compiled record and variant declarations to the actual member. Compiling a caller locally against reviewed declarations is a useful preflight but grants no runtime credit.
