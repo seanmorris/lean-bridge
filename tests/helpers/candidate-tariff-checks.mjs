@@ -42,6 +42,8 @@ test("the authentic Tariff replay cannot qualify the Ticket job, a missing engin
 	assert.equal(addFiveIdentityCells(exact,l,read,"npm-tariff"),40);
 	assert.throws(()=>addFiveIdentityCells(exact,l,read,"npm-tariff"));assert.equal(exact.size,40);
 	assert.throws(()=>addFiveIdentityCells(new Map(),{...l,npmTicket: l.npmTariff},()=>read("npm-tariff"),"npm-ticket"));
+	assert.equal(addFiveIdentityCells(new Map(),{...l,npmApplicationCallbacks: null},()=>assert.fail("unpinned suite"),"npm-application-callbacks"),0);
+	assert.throws(()=>addFiveIdentityCells(new Map(),{...l,npmApplicationCallbacks: l.npmTariff},()=>read("npm-tariff"),"npm-application-callbacks"));
 	const mutations=[
 		r=>{r.hosted.job=147636778355;}
 		, r=>{r.rows[0].contract.placements[0]="closure/callback-parameter";}
