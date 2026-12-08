@@ -186,3 +186,9 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-nuget-corpus.mjs \
   ee592eb81577e4f84cdcb2c844f31c853fb862fa 48009053988 \
   /path/to/checkout-at-226b7fe8 build/nuget-corpus-48009053988
 ```
+
+### C and C++ archive qualification
+
+The [native corpus producer](../../../scripts/run-candidate-c-family-corpus.mjs) runs the candidate's C and C++ primitive callbacks, structured callbacks and shared compound-value suites. One runner builds each author route twice in fresh directories. The copied candidate tests keep their original fault and negative callers. A separate observer compiles the same installed caller against the shipped headers, then runs its binary before and after moving it with only the packaged shared libraries. It checks the loader's actual library paths and records the caller, compiler and package identities.
+
+Five uploads keep the suites independent. A second build's archive can be deduplicated only after its bytes and observations match the first. No new position counts until its original upload and installed caller have been replayed and mapped to that position.
