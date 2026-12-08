@@ -4,6 +4,16 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [portable recursive receipt](portable-recursive.json) covers **24 positions**:
+a recursive tree as an argument, result, callback argument and callback result
+in Python, Ruby and Rust, on both author routes. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48183459269/job/147892225748)
+built each route twice. After installation and again after relocation, each
+caller received a tree containing zero or a natural number larger than 128
+bits and returned a different tree. The original clients also checked
+rejections and recovery. This receipt does not count a standalone field or
+the separate alias checks. To verify both uploads against the immutable author,
+run `node scripts/replay-candidate-portable-nested.mjs "$CANDIDATE_CHECKOUT" 48183459269 147892225748 build/recursive-replay.json --recursive` with a new output filename.
+
 The [portable nested-record receipt](portable-nested-records.json) adds **24
 cases**: checked records as arguments, results and fields, plus an erased
 proof field in each of Python, Ruby and Rust on both author routes. The

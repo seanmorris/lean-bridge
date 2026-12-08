@@ -14,6 +14,7 @@ import {addPortableFieldCells} from "./lib/candidate-portable-field-cells.mjs";
 import {addZendPriceCells} from "./lib/candidate-zend-price-cells.mjs";
 import {addPortableCheckedCells} from "./lib/candidate-portable-checked-cells.mjs";
 import {addPortableNestedCells} from "./lib/candidate-portable-nested-cells.mjs";
+import {addPortableRecursiveCells} from "./lib/candidate-portable-recursive-cells.mjs";
 import {addWorkshopDeliveryCells} from "./lib/candidate-workshop-delivery-cells.mjs";
 import {addLanguageFinCells} from "./lib/candidate-language-fin-cells.mjs";
 import {addOptionFinCells} from "./lib/candidate-option-fin-cells.mjs";
@@ -141,6 +142,7 @@ if(key==="226b7fe8")
 	addZendPriceCells(exact,ledger,read);
 	addPortableCheckedCells(exact,ledger,read);
 	addPortableNestedCells(exact,ledger,read);
+	addPortableRecursiveCells(exact,ledger,read);
 	addWitCorpusCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);
 }

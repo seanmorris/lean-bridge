@@ -7,11 +7,21 @@ import {addJvmNestedAliasCells,addJvmRecursiveCells} from "../../scripts/lib/can
 import {nestedAliasCallbacks} from "../../scripts/lib/candidate-nested-alias.mjs";
 import {checkPortableRecursiveResult,portableRecursiveContract,recursiveBoundary} from "../../scripts/lib/candidate-portable-recursive.mjs";
 import {checkRecursiveTrace,qualifyPortableRecursive} from "../../scripts/lib/candidate-portable-recursive-replay.mjs";
+import {addPortableRecursiveCells} from "../../scripts/lib/candidate-portable-recursive-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fixture.mjs";
 
 const source=p=>readFileSync(new URL("../fixtures/structured-callable-consumers/"+p+"-recursive."+(p==="java"?"java":"kt"),import.meta.url),"utf8");
 const review=nativeRecursiveCallableReviewedIr(),positions=["parameter","result","callback-parameter","callback-result"];
+test("portable recursive receipt adds only its installed tree positions, never its alias controls or a standalone field",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),l=JSON.parse(read("ledger")),name="portable-recursive",m=new Map();
+	assert.equal(addPortableRecursiveCells(m,l,read),24);assert.ok([...m.keys()].every(k=>k.split("/")[1]==="recursive" && !k.endsWith("/field")));assert.throws(()=>addPortableRecursiveCells(m,l,read));
+	for(const change of [r=>{r.routes[1].rows.python.runs[1].version="3.11.18";},r=>{r.routes[1].rows.ruby.runs[0].observations.pop();},r=>{r.routes[0].contract.recursive.push("field");},r=>{r.routes[0].rows.rust.vendor=r.routes[1].rows.ruby;},r=>{r.qualified.pop();}])
+	{
+		const r=JSON.parse(read(name));change(r);const b=canonicalJson(r),pin={...l.portableRecursive,sha256: sha256(b)},out=new Map();
+		assert.throws(()=>addPortableRecursiveCells(out,{...l,portableRecursive: pin},n=>n===name?b:read(n)));assert.equal(out.size,0);
+	}
+});
 test("recursive replay does not substitute a successful library build or a different placed caller",()=>{
 	const facts={archive: "pkg",source: "original",bounds: "bounds",support: {"ruby-values.rb": "support"}};
 	const obs=[false,true].map(relocated=>({relocated,outputs: ['{"checks":379}',recursiveBoundary]})),t={...facts,interpreter: "b".repeat(64),observations: obs};
