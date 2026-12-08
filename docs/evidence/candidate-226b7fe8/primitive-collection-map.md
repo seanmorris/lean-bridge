@@ -273,6 +273,17 @@ The [primitive callbacks](native-wit-callables.json) and [compound values](nativ
 
 The [structured-only retry](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292/job/147421685567) passed. Its [verified receipt](native-wit-structured-callables.json) adds **40 collection positions** from eight shapes. Each route produced 3,493 callbacks and 52 expected rejections; the verifier checked both the recorded path and SHA-256 of each loaded library. For `wit-structured-callables`, the replay command selects this job and requires the other two uploads to have been skipped.
 
+### Java and Kotlin: the array inside the record
+
+The [structured JVM run](https://github.com/seanmorris/lean-bridge/actions/runs/48004411333) used a record whose `rows` field is an array of optional strings. Both installed callers compare the array length and each element, including the empty array, and check that a nonempty array returned through a callback is a detached copy. The [receipt](jvm-array-field.json) ties these calls to the actual Java accessor and Kotlin field inside the shipped JARs. That adds one array field per host and authoring route, not a separate Option or String field.
+
+To reproduce it, pass the original structured JVM upload ZIP, not an extracted JAR:
+
+```sh
+node scripts/replay-candidate-jvm-array-field.mjs "$CANDIDATE_CHECKOUT" \
+  "$JVM_STRUCTURED_ZIP" build/jvm-array-field.json
+```
+
 ### PHP-Wasm handoff
 
 PHP-Wasm has three deliverables: a Composer API, an npm component, and a shared npm runtime. The [handoff check](../../../scripts/lib/candidate-php-wasm-handoff.mjs) cross-checks their names, dependencies and archive identities against the Wasm packager's receipt and selects its 32-bit model. No native PHP receipt applies here. The installed [primitive](php-wasm-callables.json), [compound](php-wasm-compounds.json) and [structured](php-wasm-structured-callables.json) callers passed in Node and Chromium, adding 228 distinct positions.

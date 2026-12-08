@@ -16,6 +16,7 @@ import { addPhpCorpusCells } from "./lib/candidate-php-cells.mjs";
 import { addPhpWasmCells } from "./lib/candidate-php-wasm-cells.mjs";
 import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
+import { addJvmArrayFieldCells } from "./lib/candidate-jvm-array-field.mjs";
 import { addNestedBrowserCells } from "./lib/candidate-nested-browser-cells.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
@@ -61,6 +62,7 @@ if(key==="226b7fe8")
 	addNpmContractCells(exact,ledger,read);
 	addNestedBrowserCells(exact,ledger,read);
 	addPayloadFieldCells(exact,ledger,read);
+	addJvmArrayFieldCells(exact,ledger,read);
 	addPhpCorpusCells(exact,ledger,read);
 	addPhpWasmCells(exact,ledger,read);
 	addWitCorpusCells(exact,ledger,read);

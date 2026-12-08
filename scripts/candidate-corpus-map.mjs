@@ -15,6 +15,7 @@ import { addPhpWasmCells } from "./lib/candidate-php-wasm-cells.mjs";
 import { addPerlCallableCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
+import { addJvmArrayFieldCells } from "./lib/candidate-jvm-array-field.mjs";
 import { addRubyCells } from "./lib/candidate-ruby-cells.mjs";
 import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
 import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.mjs";
@@ -38,6 +39,7 @@ addPythonCorpusCells(exact,ledger,read);
 addNugetCells(exact,ledger,read);
 addRustCells(exact,ledger,read);
 addPayloadFieldCells(exact,ledger,read);
+addJvmArrayFieldCells(exact,ledger,read);
 addPhpCorpusCells(exact,ledger,read);
 addPhpWasmCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
@@ -106,7 +108,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	{
 		const evidence=exact.get(row.id).evidence;
 		const group=evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
-			: evidence==="structured-payload-fields" ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
+			: ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
 	}

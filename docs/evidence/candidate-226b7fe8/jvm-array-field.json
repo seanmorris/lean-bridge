@@ -1,0 +1,72 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "field": {
+    "name": "rows",
+    "record": "lean:Structured.Payload",
+    "type": {
+      "arguments": [
+        {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ],
+          "constructor": "option",
+          "kind": "apply"
+        }
+      ],
+      "constructor": "array",
+      "kind": "apply"
+    }
+  },
+  "parent": "4e708b1e32b7d74b78d8f4b71a927f19a75d243572c17bf4cc1875649c241220",
+  "routes": [
+    {
+      "archive": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842",
+      "binding": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+      "callers": {
+        "java": {
+          "api": "public org.leanbridge.structured.Option<java.lang.String>[] rows();",
+          "checks": 257978,
+          "declaration": "db442f2f20827cca8ef26ca714d7ffecb235dd6d146244d86e4abda1e2133a5e",
+          "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+        },
+        "kotlin": {
+          "api": "public final org.leanbridge.structured.kotlin.Option<java.lang.String>[] rows;",
+          "checks": 177270,
+          "declaration": "2ec5afd8866f86ad2f4d8f15ba3880c752a075bacb1ff4395c4ac4cbff1cff2a",
+          "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+        }
+      },
+      "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+      "path": "ordinary-source",
+      "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830"
+    },
+    {
+      "archive": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb",
+      "binding": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+      "callers": {
+        "java": {
+          "api": "public org.leanbridge.structured.Option<java.lang.String>[] rows();",
+          "checks": 257978,
+          "declaration": "db442f2f20827cca8ef26ca714d7ffecb235dd6d146244d86e4abda1e2133a5e",
+          "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+        },
+        "kotlin": {
+          "api": "public final org.leanbridge.structured.kotlin.Option<java.lang.String>[] rows;",
+          "checks": 177270,
+          "declaration": "2ec5afd8866f86ad2f4d8f15ba3880c752a075bacb1ff4395c4ac4cbff1cff2a",
+          "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+        }
+      },
+      "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+      "path": "reviewed-ir",
+      "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-jvm-array-field",
+  "upload": 16142549173,
+  "zip": "91a7d9dca10d340972bf17d91831f75e6baccc9c00ff52bc053417a89fae2327"
+}
