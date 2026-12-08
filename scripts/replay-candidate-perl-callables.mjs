@@ -14,9 +14,10 @@ import { perlRecordTitle,perlRecordFields,verifyPerlRecordInstall } from "./lib/
 import { checkPerlCallableTap,checkPerlPrimitiveResult,perlPrimitivePositions } from "./lib/candidate-perl-callables.mjs";
 import { perlProofConfigs,perlProofModes } from "./lib/candidate-perl-proof.mjs";
 import { perlProofArchive,qualifyPerlTracePair } from "./lib/candidate-perl-proof-install-check.mjs";
+import {perlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 
 // Record mode: --records RUN JOB CHECKOUT OUTPUT [ZIP]. The original callback invocation is unchanged.
-const args=process.argv.slice(2),record=args[0]==="--records",lane=record ? perlFieldOrigin(Number(args[1]),Number(args[2])) : installedSuiteLanes.perl;
+const args=process.argv.slice(2),projectExports=args[0]==="--collection-exports",record=projectExports || args[0]==="--records",lane=record ? perlFieldOrigin(Number(args[1]),Number(args[2])) : installedSuiteLanes.perl;
 const [checkout,out,zip,...extra]=args.slice(record ? 3 : 0);assert.ok(out && !extra.length);
 const cwd=await realpath(checkout),output=resolve(out),suite=lane.only,component=record ? "LeanBridge::Collections" : "LeanBridge::Callables";
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
@@ -31,10 +32,12 @@ assert.ok(events.some(s=>s.startsWith("Lean (version 4.32.2,") && s.includes("f3
 await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	const read=(d,f)=>readFile(join(d,f)),json=async(d,f)=>JSON.parse(await read(d,f)),routes=["ordinary-source","reviewed-ir"];
 	const comparison=await read(root,"comparison.json"),originals={},evidence={},tools=new Map();let rows;
+	const projections=[];
 	assert.deepEqual(events.filter(e=>e.startsWith(suite+" checked: ")),[suite+" checked: "+sha256(comparison)]);
 	for(const pass of ["first","second"])
 	{
-		const dir=join(root,pass),t=await read(dir,"run.tap"),raw=await read(dir,"report.json");
+		const dir=join(root,pass),t=await read(dir,"run.tap"),raw=await read(dir,"report.json"),projected=[];
+		if(projectExports) projections.push({pass,routes: projected});
 		if(record) checkCorpusTap(t.toString(),perlRecordTitle);else checkPerlCallableTap(t.toString());
 		originals[pass]={tap: sha256(t),report: sha256(raw)};const {reports}=JSON.parse(raw);
 		assert.deepEqual(reports.map(r=>r.path),record ? routes.flatMap(p=>perlProofConfigs.map(()=>p)) : routes);const normalized=[];evidence[pass]={};
@@ -48,6 +51,7 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 			for(const ref of refs) for(const k of ["profile","packages","consumerSha256","bindingIrSha256","receiptSha256","modelSha256","sourceTreeSha256"]) assert.deepEqual(ref[k],r[k],k);
 			assert.deepEqual([r.bindingIrSha256,r.modelSha256,r.sourceTreeSha256],[hashBindingIr(ir),sha256(bytes),receipt.source.treeSha256]);
 			assert.equal(model.sourceIdentity.sourceTreeSha256,r.sourceTreeSha256);
+			if(projectExports) projected.push({path: r.path,binding: r.bindingIrSha256,model: r.modelSha256,receipt: r.receiptSha256,signatures: perlCollectionExports(ir,source)});
 			const cfg=await json(path,"lean-bridge.exports.json"),review=model.sourceIdentity.reviewedBindingIr;
 			assert.deepEqual(cfg.targets.cpan,{module: component,version: "1.000"});
 			assert.equal(Boolean(review),r.path==="reviewed-ir");
@@ -97,5 +101,12 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	const hosted={run: run.id,job: job.id,attempt: run.run_attempt,upload: a.id,digest: a.digest,bytes: a.size_in_bytes};
 	if(record) hosted.conclusion=job.conclusion;
 	const compact=canonicalJson({schemaVersion: 1,scope: lane.scope??"installed-four-abi-perl-primitive-callables",candidate,verifier,test,caller,originals,rows,evidence,hosted,log: sha256(log),comparison: sha256(comparison)});
-	await writeFile(output,compact,{flag: "wx"});console.log(suite+" replay: "+sha256(compact));
+	let result=compact;
+	if(projectExports)
+	{
+		const parent=await readFile(new URL("../docs/evidence/candidate-226b7fe8/perl-collections.json",import.meta.url));
+		assert.equal(compact,parent.toString(),"Export review requires the identical previously accepted four-ABI receipt");
+		result=canonicalJson({schemaVersion: 1,scope: "perl-collection-exports",candidate,parent: sha256(parent),caller,hosted,builds: projections});
+	}
+	await writeFile(output,result,{flag: "wx"});console.log(suite+" replay: "+sha256(result));
 });

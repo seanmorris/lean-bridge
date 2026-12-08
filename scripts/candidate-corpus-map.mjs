@@ -27,6 +27,7 @@ import { addComponentOracleCells } from "./lib/candidate-component-oracle-cells.
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 import {addNativeUnitCells} from "./lib/candidate-c-family-unit.mjs";
+import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import {addDotnetUnitCells} from "./lib/candidate-dotnet-unit.mjs";
 import {addJvmUnitCells} from "./lib/candidate-jvm-unit.mjs";
 
@@ -57,6 +58,7 @@ addPhpWasmCells(exact,ledger,read);
 addPhpWasmFieldCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
 addPerlRecordCells(exact,ledger,read);
+const perlDirectCollectionExports=addPerlCollectionExports(exact,ledger,read);
 addWitCorpusCells(exact,ledger,read);
 addNativeUnitCells(exact,ledger,read);addDotnetUnitCells(exact,ledger,read);addJvmUnitCells(exact,ledger,read);
 const unitCallbackSupplements={};
@@ -135,6 +137,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 		{
 			assert.equal(row.family,"primitive");unitCallbackSupplements[row.profile]=(unitCallbackSupplements[row.profile]??0)+1;
 		}
+		else if(evidence==="perl-collection-exports") assert.equal(row.family,"collection");
 		else {assert.ok(group,evidence); group[row.family]++;}
 	}
 	family[row.family] = (family[row.family]??0)+1;
@@ -182,6 +185,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, phpWasmCorpus: phpWasmAccepted
 	, perlPrimitiveCorpus: perlAccepted
 	, perlRecordFields: perlFields
+	, perlDirectCollectionExports
 	, witCorpus: witAccepted
 	, structuredPayloadFields: payloadFieldAccepted
 	, nativeRecordFields: nativeFieldAccepted

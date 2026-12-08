@@ -8,6 +8,14 @@ The map reads the inventory blob from the candidate commit. For each cell it int
 
 The [Perl record-field receipt](perl-collections.json) covers all 19 primitive fields, plus an array field and a record field, on both authoring routes. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/48086751041/job/147549203917) ran 32 installations: four Perl ABIs, prebuilt-only and XS-only installation, two authoring routes, and two clean builds. The [replay](../../../scripts/replay-candidate-perl-callables.mjs) checks the original packages, installation traces, and observed field changes. Those installations add **42 distinct fields across the two routes**, not 32 copies of each field.
 
+### Perl array and record parameters and results
+
+The [Perl export receipt](perl-collection-exports.json) covers eight additional cases in those same installations. The public caller checks inputs and outputs of nested array reversal and a record transformation that maps a maximum UInt64 field to zero. It rejects sparse arrays and malformed records, then makes a valid call after each rejection. The replay checks both exported signatures against the model from each build. These are direct parameter and result cases, not field or callback cases.
+
+```sh
+node scripts/replay-candidate-perl-callables.mjs --collection-exports 48086751041 147549203917 "$CANDIDATE_CHECKOUT" build/perl-collection-exports.json
+```
+
 ### Observing Unit in Java and Kotlin callbacks
 
 The original Maven callers invoked Unit callbacks but ignored the argument. The [new callers](../../../tests/fixtures/candidate-unit-consumers) compare the argument with the public `Unit.INSTANCE` singleton, including on a repeated invocation and after an exception. The [replay](../../../scripts/replay-candidate-jvm-unit.mjs) compiles them against the exact JARs from [the original upload](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237), then runs both languages before and after moving each installation. The consumer runs without a network or compiler on glibc 2.43, above the package's 2.38 minimum. The [receipt](jvm-unit-callback.json) proves four Unit callback-parameter cases: Java and Kotlin, each on both authoring routes.

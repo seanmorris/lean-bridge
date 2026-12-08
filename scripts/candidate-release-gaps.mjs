@@ -39,6 +39,7 @@ import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
 import {addJvmUnitCells} from "./lib/candidate-jvm-unit.mjs";
 import {addDotnetUnitCells} from "./lib/candidate-dotnet-unit.mjs";
 import {addNativeUnitCells} from "./lib/candidate-c-family-unit.mjs";
+import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
 
@@ -72,6 +73,7 @@ if(key==="226b7fe8")
 	addPerlProofCells(exact,ledger,read);
 	addPerlCallableCells(exact,ledger,read);
 	addPerlRecordCells(exact,ledger,read);
+	addPerlCollectionExports(exact,ledger,read);
 	addPerlIdentityCells(exact,ledger,read);
 	addNpmContractCells(exact,ledger,read);
 	addNpmCheckedCells(exact,ledger,read);
