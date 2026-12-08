@@ -4,6 +4,21 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [installed Ticket-field receipt](npm-ticket-field.json) adds **10 positions**:
+JavaScript, TypeScript, a browser page, React and a dedicated worker on both
+author routes. The [field job](https://github.com/seanmorris/lean-bridge/actions/runs/48190010093/job/147915047093)
+used the [original npm releases](npm-ticket.json). Swapping two Tickets in a
+record preserved their identities. Consumers rejected a lookalike and a
+released Ticket, then successfully passed a valid record without leaking a
+lease. Chromium, Firefox and WebKit ran all three browser callers. No Lean
+rebuild was needed. A Lean-owned Ticket is not a host object; that field
+requires separate evidence. Replay from the verifier checkout with a fresh
+output path:
+
+```sh
+node scripts/replay-candidate-ticket-field.mjs "$CANDIDATE_CHECKOUT" build/ticket-field-replay.json
+```
+
 The [Maven and NuGet specialization receipt](managed-specializations.json)
 adds **18 signatures**: finite generics, implicit arguments and Lean-selected
 instances in Java, Kotlin and C#, through both authoring routes. The

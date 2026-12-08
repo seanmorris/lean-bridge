@@ -18,6 +18,7 @@ import {addPortableNestedCells} from "./lib/candidate-portable-nested-cells.mjs"
 import {addPortableRecursiveCells} from "./lib/candidate-portable-recursive-cells.mjs";
 import {addPortableAliasCells} from "./lib/candidate-portable-alias-cells.mjs";
 import {addWorkshopDeliveryCells} from "./lib/candidate-workshop-delivery-cells.mjs";
+import {addTicketFieldCells} from "./lib/candidate-ticket-field-cells.mjs";
 import {addLanguageFinCells} from "./lib/candidate-language-fin-cells.mjs";
 import {addOptionFinCells} from "./lib/candidate-option-fin-cells.mjs";
 import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
@@ -126,6 +127,7 @@ if(key==="226b7fe8")
 	addManagedFieldCells(exact,ledger,read);
 	addPortableFieldCells(exact,ledger,read);
 	addWorkshopDeliveryCells(exact,ledger,read);
+	addTicketFieldCells(exact,ledger,read);
 	addLanguageFinCells(exact,ledger,read);
 	addOptionFinCells(exact,ledger,read);
 	addJvmUnitCells(exact,ledger,read);

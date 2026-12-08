@@ -9,6 +9,30 @@ import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkTicketReport,ticketContract,ticketFiles,ticketSuites} from "../../scripts/lib/candidate-ticket.mjs";
 import {ownedDotnetCallbacksReviewedIr} from "./owned-dotnet-callback-fixture.mjs";
 import {ticketFieldContract,ticketFieldResult,checkTicketFieldBrowser} from "../../scripts/lib/candidate-ticket-field.mjs";
+import {addTicketFieldCells} from "../../scripts/lib/candidate-ticket-field-cells.mjs";
+
+test("the supplementary field evidence cannot borrow a release, realm, route or refusal",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=k=>readFileSync(new URL(k+".json",dir));
+	const ledger=JSON.parse(read("ledger")),original=JSON.parse(read("npm-ticket-field")),out=new Map();
+	assert.equal(addTicketFieldCells(out,{...ledger,npmTicketField: null},()=>assert.fail("unselected evidence was read")),0);
+	assert.throws(()=>addTicketFieldCells(out,{...ledger,npmTicket: null},read));
+	assert.equal(addTicketFieldCells(out,ledger,read),10);assert.ok([...out.keys()].every(k=>k.includes("/resource/") && k.endsWith("/field")));
+	const collision=new Map([[Array.from(out.keys()).at(-1),{}]]);assert.throws(()=>addTicketFieldCells(collision,ledger,read));assert.equal(collision.size,1);
+	for(const change of [
+		r=>{r.hosted.upload.id=r.report.original.upload;}
+		, r=>{r.report.original.digest=r.hosted.upload.digest;}
+		, r=>{r.report.rows[0].binding=r.report.rows[1].binding;}
+		, r=>{r.report.rows[0].contract.field="spare";}
+		, r=>{r.local.rows[0].placed.relocated=false;}
+		, r=>{r.report.rows[1].engines.webkit.observations.worker.rejected.pop();}
+		, r=>{delete r.report.rows[0].engines.firefox;}
+		, r=>{r.report.rows[1].browser.page.recovery="0";}
+		, r=>{r.report.rows[0].wasm.pop();}
+	]){
+		const bad=structuredClone(original);change(bad);const bytes=Buffer.from(canonicalJson(bad)),map=new Map();
+		assert.throws(()=>addTicketFieldCells(map,{...ledger,npmTicketField: {...ledger.npmTicketField,sha256: sha256(bytes)}},k=>k==="npm-ticket-field"?bytes:read(k)));assert.equal(map.size,0);
+	}
+});
 
 test("a resource field requires the nominal Ticket on both sides of the echo and valid independent browser observations",()=>{
 	const ir=ownedDotnetCallbacksReviewedIr(),c=ticketFieldContract(ir);assert.deepEqual(c,{record: "lean:Owned.Bundle",field: "primary",resource: "lean:Owned.Ticket",echo: "lean:Owned.echoRecord"});
