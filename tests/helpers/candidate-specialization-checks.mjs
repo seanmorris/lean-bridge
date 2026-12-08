@@ -1,0 +1,43 @@
+/** @file Controls for closed specializations, erased binders and genuine Lean instance selection. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {createRequire} from "node:module";
+import {cp,mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import test from "node:test";
+import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
+import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
+
+test("the generated closed declarations compile the strict downstream client and expose no open implementation",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-specialization-types-"));t.after(()=>rm(root,{recursive: true}));
+	const dest=join(root,"node_modules/specialized");await mkdir(dest,{recursive: true});
+	const {expected}=specializationSelection("reviewed-ir"),dts=generateJavaScriptPackage(expected)["index.d.ts"];
+	assert.equal(Object.keys(specializedContract(expected,dts).applications).length,10);
+	await writeFile(join(dest,"package.json"),JSON.stringify({name: "specialized",type: "module",types: "./index.d.ts"}));await writeFile(join(dest,"index.d.ts"),dts);
+	await cp(new URL("../fixtures/candidate-npm-consumers/specialized.ts",import.meta.url),join(root,"client.mts"));
+	await writeFile(join(root,"tsconfig.json"),JSON.stringify({files: ["client.mts"],compilerOptions: {strict: true,noEmit: true,skipLibCheck: false,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2022","DOM","ESNext.Disposable"]}}));
+	execFileSync(process.execPath,[createRequire(import.meta.url).resolve("typescript/lib/tsc"),"-p","tsconfig.json"],{cwd: root,timeout: 60000});
+	assert.throws(()=>specializedContract(expected,dts+"\nexport declare function echo(t: unknown): unknown;"));
+	const ir=structuredClone(expected),fn=ir.declarations.find(d=>d.name==="chooseWord");
+	fn.source.extensions["lean-lang.org/specialization"].application="(@_root_.Specialized.choose.{0} UInt32 default)";
+	assert.throws(()=>specializedContract(ir,dts));
+});
+
+test("ordinary and reviewed configurations select the same closed contract through different inputs",()=>{
+	const ordinary=specializationSelection("ordinary-source"),reviewed=specializationSelection("reviewed-ir");
+	assert.equal(ordinary.configuration.specializations.length,10);assert.equal(ordinary.reviewed,false);
+	assert.deepEqual(reviewed.configuration,{schemaVersion: 1,modules: ["Specialized"]});assert.equal(reviewed.reviewed,true);
+	assert.deepEqual(ordinary.expected,reviewed.expected);assert.throws(()=>specializationSelection("unknown"));
+});
+
+test("a historical browser observation needs the actual route, realm and non-default instance",()=>{
+	const path="docs/evidence/signature-specializations-hosted-20261028/hosted/output/browser/browser.json";
+	const report=JSON.parse(execFileSync("git",["show","226b7fe8:"+path],{maxBuffer: 4<<20}));
+	for(const row of report.routes) for(const {profile,browser} of row.browsers.observations) for(const e of browser.browser.executions)
+	{
+		checkSpecializedBrowserResult(e.observation,profile,row.route);
+		const wrong=structuredClone(e.observation);wrong.results.instanceDefault=0;assert.throws(()=>checkSpecializedBrowserResult(wrong,profile,row.route));
+		assert.throws(()=>checkSpecializedBrowserResult(e.observation,profile,row.route==="ordinary"?"reviewed":"ordinary"));
+	}
+});

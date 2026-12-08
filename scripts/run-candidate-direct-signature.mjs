@@ -1,4 +1,4 @@
-/** @file Build an actual dependent two-argument package twice per author route, then exercise the installed handoff. */
+/** @file Build a selected public signature fixture twice per author route, then exercise the installed handoff. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {constants} from "node:fs";
@@ -11,27 +11,39 @@ import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {dependentPaths,engines} from "./lib/candidate-dependent-contract.mjs";
 import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {npmContractArchive} from "./lib/candidate-npm-contracts.mjs";
+import {specializationFixture,specializationSelection} from "./lib/candidate-specialization.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length);
+const [checkout,dest,mode,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length && (mode===undefined || mode==="specializations"));
+const specialized=mode==="specializations",suite=mode??"direct-dependent",leanFile=specialized?"Specialized.lean":"DependentSignatures.lean";
 const cwd=await realpath(checkout),out=resolve(dest),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 assert.equal(await realpath(process.cwd()),cwd);assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,engines.join(","));
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href);
-const {dependentSignatureFixture: fixture,dependentSignatureSelection: select}=await load("tests/helpers/dependent-signature-fixture.mjs");
+const {dependentSignatureFixture,dependentSignatureSelection}=await load("tests/helpers/dependent-signature-fixture.mjs");
+const fixture=specialized?specializationFixture:dependentSignatureFixture,select=specialized?specializationSelection:dependentSignatureSelection;
 const {lakeInputState,saveLakeFile: save}=await load("tests/helpers/lake-workspace.mjs");
 const {buildCanonicalProject}=await load("src/build/canonical-build.mjs");
 const {reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs");
 const {buildComponentNpmPackages}=await load("src/release/component-npm-package.mjs");
 const {refinementEngineTransport}=await load("tests/helpers/refinement-engine.mjs");
-const runtimeRoot=join(cwd,"build/lean-link-spike/lazy");assert.ok(process.env.LEAN_BRIDGE_LAKE_ENGINE);
-const externalEngine=await realpath(resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE));await access(externalEngine,constants.X_OK);
+const runtimeRoot=join(cwd,"build/lean-link-spike/lazy");
 const environment={...process.env,LEAN_BRIDGE_BUILD_BACKEND: "nix",LEAN_BRIDGE_RUNTIME_ROOT: runtimeRoot};
 const fixtureFiles=git("ls-tree","-r","--name-only",candidate,"--",fixture).toString().trim().split("\n");
-assert.ok(fixtureFiles.includes(fixture+"/DependentSignatures.lean"));const sources={};
+assert.ok(fixtureFiles.includes(fixture+"/"+leanFile));const sources={};
 for(const path of fixtureFiles)
 {
 	const b=git("show",candidate+":"+path);assert.deepEqual(await readFile(join(cwd,path)),b);sources[path.slice(fixture.length+1)]=sha256(b);
 }
+if(specialized)
+{
+	const file="tests/fixtures/specialization-consumers/javascript.mjs",original=git("show",candidate+":"+file);
+	assert.deepEqual(await readFile(join(cwd,file)),original);assert.deepEqual(await readFile(new URL("../"+file,import.meta.url)),original);
+	const {assertSignatureSpecializationIr}=await load("tests/helpers/signature-specialization-browser.mjs");
+	for(const route of dependentPaths) assertSignatureSpecializationIr(select(route).expected);
+}
+if(dest==="--preflight")
+{assert.ok(specialized);console.log("Verified candidate finite-specialization source, original browser client, author routes and helper imports");process.exit(0);}
+const externalEngine=await realpath(resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE));await access(externalEngine,constants.X_OK);
 await mkdir(out);const routes={};
 for(const route of dependentPaths)
 {
@@ -44,7 +56,7 @@ for(const route of dependentPaths)
 		const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-author-")),projectRoot=join(scratch,"project"),outputRoot=join(scratch,"release"),record=join(dir,pass);
 		try
 		{
-			console.log(route+" "+pass+": building dependent(bound, value)");await mkdir(projectRoot);
+			console.log(route+" "+pass+": building "+(specialized?"closed Lean specializations":"dependent(bound, value)"));await mkdir(projectRoot);
 			for(const path of Object.keys(sources)) await cp(join(cwd,fixture,path),join(projectRoot,path));
 			await cp(join(dir,"lean-bridge.exports.json"),join(projectRoot,"lean-bridge.exports.json"));
 			if(selected.reviewed) await cp(join(dir,"api.binding-ir.json"),join(projectRoot,"api.binding-ir.json"));
@@ -55,7 +67,7 @@ for(const route of dependentPaths)
 			const release=await buildComponentNpmPackages({bundleRoot,runtimeRoot,outputRoot: join(scratch,"npm")});
 			const handoff=join(record,"handoff");await mkdir(handoff,{recursive: true});
 			for(const name of [release.report.package.archive,release.report.runtime.archive,"component-package-receipt.json","verify-component-package-receipt.mjs"]) await cp(join(release.output,name),join(handoff,name));
-			const facts=await npmContractArchive(handoff,"direct-dependent",null,route);assert.equal(facts.ir,sha256(ir));
+			const facts=await npmContractArchive(handoff,suite,null,route);assert.equal(facts.ir,sha256(ir));
 			for(const name of ["binding/binding-ir.json","locks/compiler-adapters.json","locks/component-build-plan.json","metadata/provenance.json"]) await save(record,name,await readFile(join(bundleRoot,name)));
 			builds.push(facts);await save(record,"author-inputs.json",canonicalJson(before.map(({path,mode,sha256: digest})=>({path,mode,sha256: digest}))));
 		}
@@ -66,7 +78,7 @@ for(const route of dependentPaths)
 	const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-install-"));
 	try
 	{
-		const consumers=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts: builds[0]});
+		const consumers=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts: builds[0],specialized});
 		routes[route]={builds,consumers};await save(dir,"consumers.json",canonicalJson(consumers));
 	}
 	finally

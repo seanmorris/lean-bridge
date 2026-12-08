@@ -50,8 +50,9 @@ export function checkDependentBrowserResult(observed,profile)
  * @param report.browser - Network and lifecycle evidence for every requested engine.
  * @param report.phases - Results captured across each lifecycle transition.
  * @param facts - Verified archive identities.
+ * @param checkResult - Validator for the selected public signature.
  */
-export function checkDependentBrowserRun(profile,{browser,phases},facts)
+export function checkDependentBrowserRun(profile,{browser,phases},facts,checkResult=checkDependentBrowserResult)
 {
 	assert.deepEqual(browser.requestedEngines,engines);
 	assert.equal(browser.externalNetworkBlocked,true);assert.equal(browser.installedSourcesRemoved,true);
@@ -63,7 +64,7 @@ export function checkDependentBrowserRun(profile,{browser,phases},facts)
 	assert.deepEqual(phases.map(({engine,variant,phase})=>[engine,variant,phase]),expected.flatMap(({engine,variant})=>schedule.map(phase=>[engine,variant,phase])));
 	for(const [i,execution] of browser.executions.entries())
 	{
-		checkDependentBrowserResult(execution.observation,profile);
+		checkResult(execution.observation,profile);
 		for(const x of phases.slice(i*schedule.length,(i+1)*schedule.length)) assert.deepEqual(x.observation,execution.observation);
 		assert.deepEqual([...new Set(execution.assets.map(x=>x.sha256))].sort(),wasm);
 		assert.equal(execution.failedAssetRecovery,true);
