@@ -1,5 +1,6 @@
 /** @file Stream candidate ZIPs and cross-check relocated managed consumers against the handoff. */
 import assert from "node:assert/strict";
+import { candidateApiArgs } from "./candidate-gh-api.mjs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createWriteStream } from "node:fs";
@@ -44,9 +45,8 @@ export async function copyCandidateZip(source, output, expected)
  */
 export async function downloadOwnedCandidateZip(artifact, path)
 {
-	const child = spawn("gh", ["api", "--hostname", "github.com"
-		, "repos/seanmorris/lean-bridge/actions/artifacts/" + artifact.id + "/zip"],
-	{ stdio: ["ignore", "pipe", "inherit"], timeout: 300_000 });
+	const args = candidateApiArgs("artifacts/"+artifact.id+"/zip");
+	const child = spawn("gh",args,{ stdio: ["ignore", "pipe", "inherit"], timeout: 300_000 });
 	try
 	{
 		const [[code]] = await Promise.all([once(child, "close")

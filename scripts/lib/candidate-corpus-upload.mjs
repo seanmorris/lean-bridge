@@ -1,5 +1,6 @@
 /** @file Authenticate one scoped GitHub Actions upload before inspecting any of its records. */
 import assert from "node:assert/strict";
+import { candidateApiArgs } from "./candidate-gh-api.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdir,realpath,statfs,writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -25,7 +26,7 @@ const lanes = {
  *
  * @param path - Repository-relative Actions endpoint.
  */
-export const corpusApi = path=>execFileSync("gh",["api","--hostname","github.com","repos/seanmorris/lean-bridge/actions/"+path],{timeout: 90000,maxBuffer: 12<<20});
+export const corpusApi = path=>execFileSync("gh",candidateApiArgs(path),{timeout: 90000,maxBuffer: 12<<20});
 
 /**
  * Check the workflow, runner, tag, job, steps, upload identity, time bounds and digest.

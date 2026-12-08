@@ -17,6 +17,7 @@ import { addDirectProofCells } from "../../scripts/lib/candidate-proof-cells.mjs
 import { requireProofPerlVariants } from "../../scripts/lib/candidate-perl-proof.mjs";
 import { addPerlProofCells } from "../../scripts/lib/candidate-perl-proof-cells.mjs";
 import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python.mjs";
+import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -85,6 +86,16 @@ test("C# proof positions require the installed NuGet package, unary signature an
 	]){
 		const r=JSON.parse(receiptBytes(name)); change(r.routes[1].dotnet); assert.throws(()=>check(r,new Map()));
 	}
+});
+
+test("only captured logs and ZIPs opt in to raw output on a CLI which supports it",()=>{
+	const flag="--allow-escape-sequences";
+	for(const endpoint of ["jobs/12/logs","artifacts/34/zip"])
+	{
+		assert.ok(candidateApiArgs(endpoint,"  "+flag+"  Allow terminal formatting").includes(flag));
+		assert.ok(!candidateApiArgs(endpoint,"older gh api").includes(flag));
+	}
+	for(const endpoint of ["runs/12","jobs/12","artifacts/34","jobs/12/logs?query=1"]) assert.ok(!candidateApiArgs(endpoint,flag).includes(flag));
 });
 
 test("Python proof floors require two different interpreters, both relocations and arity recovery",()=>{
