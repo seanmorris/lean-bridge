@@ -61,7 +61,7 @@ import {addManagedNullCells} from "./lib/candidate-managed-null-cells.mjs";
 import {addSystemsNullCells} from "./lib/candidate-systems-null-cells.mjs";
 import {addScriptingNullCells} from "./lib/candidate-scripting-null-cells.mjs";
 import {addPhpNullCells} from "./lib/candidate-php-null-cells.mjs";
-import {addJvmRecursiveCells} from "./lib/candidate-jvm-recursive-cells.mjs";
+import {addJvmNestedAliasCells,addJvmRecursiveCells} from "./lib/candidate-jvm-recursive-cells.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -112,6 +112,7 @@ if(key==="226b7fe8")
 	addScriptingNullCells(exact,ledger,read);
 	addPhpNullCells(exact,ledger,read);
 	addJvmRecursiveCells(exact,ledger,read);
+	addJvmNestedAliasCells(exact,ledger,read);
 	addNativeSignatureCells(exact,ledger,read);
 	addPortableSignatureCells(exact,ledger,read);
 	addWorkshopObjectCells(exact,ledger,read);

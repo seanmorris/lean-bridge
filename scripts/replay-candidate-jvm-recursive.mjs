@@ -13,9 +13,10 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
 import {checkRecursiveJvmCaller,jvmRecursivePositions} from "./lib/candidate-jvm-recursive.mjs";
+import {jvmNestedAliasWitness} from "./lib/candidate-nested-alias.mjs";
 import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,dest,...other]=process.argv.slice(2);assert.ok(checkout && dest && !other.length);
+const [checkout,dest,selection,...other]=process.argv.slice(2);assert.ok(checkout && dest && !other.length && [undefined,"--nested-alias"].includes(selection));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
@@ -97,20 +98,21 @@ for(const route of routes)
 		assert.deepEqual(json(await read("lean-bridge.exports.json")),author[route].config);
 		if(route==="reviewed") assert.deepEqual(json(await read("structured.binding-ir.json")),review);
 		const facts={sourceTreeSha256: tree,receiptSha256: result.receiptSha256,modelSha256: sha256(raw),bindingIrSha256: model.bindingIrSha256,packages: receipt.packages};
-		assert.deepEqual(c.builds,[facts,facts]);const callers={};
+		assert.deepEqual(c.builds,[facts,facts]);const callers={},aliases={};
 		assert.deepEqual(Object.keys(c.observations).sort(),profiles);
 		for(const p of profiles)
 		{
 			const r=json(await read(p+".json"));assert.equal(hash(r),c.observations[p]);
 			callers[p]=checkRecursiveJvmCaller(r,p,original[p],{jar,pom,manifest: m,manifestSha,ir,review});
+			if(selection)aliases[p]=jvmNestedAliasWitness({profile: p,program: original[p].program,result: r,ir,review,files,caller: callers[p]});
 		}
 		const paths=["comparison.json","model.json","lean-bridge.exports.json",...profiles.map(p=>p+".json"),...route==="reviewed"?["structured.binding-ir.json"]:[],...["package-set-receipt.json","package-set-receipt.json.sha256",...expected].map(p=>"handoff/"+p)];
 		assert.deepEqual(await nativeArtifactPaths(dir),paths.sort());
-		return {route,tree,archive: jar.sha256,pom: pom.sha256,receipt: facts.receiptSha256,runtime: pkg.runtimeIdentity,manifest: manifestSha,model: facts.modelSha256,binding: facts.bindingIrSha256,comparison: hash(c),observations: c.observations,callers};
+		return {route,tree,archive: jar.sha256,pom: pom.sha256,receipt: facts.receiptSha256,runtime: pkg.runtimeIdentity,manifest: manifestSha,model: facts.modelSha256,binding: facts.bindingIrSha256,comparison: hash(c),observations: c.observations,callers,...selection?{aliases}:{}};
 	});
 	verified.push({...checked,upload: a.id,bytes: a.size_in_bytes,digest: a.digest});
 }
 for(const key of ["tree","archive","receipt","model","binding","upload","comparison"]) assert.notEqual(verified[0][key],verified[1][key],key);
 assert.equal(verified[0].runtime,verified[1].runtime);clean();
-const bytes=canonicalJson({schemaVersion: 1,scope: "installed-jvm-recursive",candidate,verifier,run: runId,job: jobId,attempt: 1,log: sha256(log),inputs,reviewSha: hash(review),routes: verified});
+const bytes=canonicalJson({schemaVersion: 1,scope: selection?"installed-jvm-nested-alias":"installed-jvm-recursive",candidate,verifier,run: runId,job: jobId,attempt: 1,log: sha256(log),inputs,reviewSha: hash(review),routes: verified});
 await writeFile(resolve(dest),bytes,{flag: "wx"});console.log("Verified original recursive Maven packages: "+sha256(bytes));

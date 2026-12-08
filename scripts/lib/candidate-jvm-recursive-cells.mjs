@@ -1,5 +1,8 @@
 /** @file Join independently qualified functions and callbacks without claiming an unexercised recursive field. */
 import assert from "node:assert/strict";
+import {nativeRecursiveCallableReviewedIr} from "../../tests/helpers/native-recursive-callable-fixture.mjs";
+import {jvmRecursiveCallableRejections} from "../../tests/helpers/jvm-recursive-callable-types.mjs";
+import {aliasPositions,nestedAliasCallbacks} from "./candidate-nested-alias.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 
@@ -47,4 +50,37 @@ export function addJvmRecursiveCells(exact,ledger,read)
 	}
 	assert.equal(new Set(keys).size,16);for(const k of keys) assert.ok(!exact.has(k),k);
 	for(const k of keys) exact.set(k,{evidence: name,voComment: pin.voComment});return keys.length;
+}
+
+/**
+ * Add only the nested callback alias (never its plain control, a field, or the recursive positions).
+ *
+ * @param exact - Coordinates already admitted by the candidate ledger.
+ * @param ledger - Pins for the original Maven receipt and the independent supplementary replay.
+ * @param read - Evidence file reader.
+ */
+export function addJvmNestedAliasCells(exact,ledger,read)
+{
+	const pin=ledger.jvmNestedAlias;if(!pin)return 0;const suite="jvm-nested-alias",raw=read(suite),r=JSON.parse(raw);
+	assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),pin.sha256);assert.ok(positive(pin.voComment));assert.equal(r.scope,"installed-jvm-nested-alias");
+	const {routes: bundle,...header}=r,original=read(name),donor=JSON.parse(original);assert.equal(sha256(original),ledger.jvmRecursive.sha256);
+	assert.deepEqual({...header,scope: "installed-jvm-recursive",routes: bundle.map(({aliases,...row})=>{assert.ok(aliases);return row;})},donor);
+	assert.equal(donor.candidate,corpusCandidate);assert.equal(ledger.candidate,corpusCandidate);assert.deepEqual(bundle.map(b=>b.route),routes);
+	const ids=nestedAliasCallbacks(nativeRecursiveCallableReviewedIr()),keys=[];
+	for(const [i,b] of bundle.entries())
+	{
+		const path=i===0?"ordinary-source":"reviewed-ir";assert.deepEqual(Object.keys(b.aliases),hosts);
+		for(const h of hosts)
+		{
+			const a=b.aliases[h],c=b.callers[h],java=h==="java",reject=jvmRecursiveCallableRejections(h).find(v=>v.id==="recursive/alias-callback");
+			assert.deepEqual([a.ids,a.positions,a.api,a.program,a.archive],[ids,aliasPositions,c.classes.Api,c.program,b.archive]);
+			assert.deepEqual([a.rejection,a.codes],[sha256(reject.source),[reject.expectation.diagnostic].flat()]);
+			assert.equal(a.stdout,JSON.stringify({profile: h,recursiveChecks: java?661:658})+"\n");
+			assert.deepEqual(Object.keys(a.interfaces),["Alias","Plain"]);assert.notEqual(a.interfaces.Alias,a.interfaces.Plain);Object.values(a.interfaces).forEach(hash);
+			assert.ok(exact.get([h,"recursive",path,"parameter"].join("/"))?.evidence===name);
+			for(const pos of aliasPositions)keys.push([h,"alias",path,pos].join("/"));
+		}
+	}
+	assert.equal(keys.length,8);for(const k of keys)assert.ok(!exact.has(k),k);
+	for(const k of keys)exact.set(k,{evidence: suite,voComment: pin.voComment});return keys.length;
 }

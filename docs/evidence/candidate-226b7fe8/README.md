@@ -4,6 +4,15 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [Java and Kotlin alias receipt](jvm-nested-alias.json) covers eight callback
+parameter and result positions. It reuses the [original Maven installations](jvm-recursive.json):
+the JARs expose distinct callbacks for arrays of optional aliases and arrays
+of optional plain records. Both clients ran both callbacks, and both compilers
+rejected a callback returning plain records instead of optional records.
+This does not establish an alias field. To replay the original uploads, run
+`node scripts/replay-candidate-jvm-recursive.mjs "$CANDIDATE_CHECKOUT" build/maven-alias-replay.json --nested-alias`
+with a new output filename.
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)

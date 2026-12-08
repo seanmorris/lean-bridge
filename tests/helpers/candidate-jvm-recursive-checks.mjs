@@ -3,12 +3,32 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {jvmRecursivePositions} from "../../scripts/lib/candidate-jvm-recursive.mjs";
-import {addJvmRecursiveCells} from "../../scripts/lib/candidate-jvm-recursive-cells.mjs";
+import {addJvmNestedAliasCells,addJvmRecursiveCells} from "../../scripts/lib/candidate-jvm-recursive-cells.mjs";
+import {nestedAliasCallbacks} from "../../scripts/lib/candidate-nested-alias.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fixture.mjs";
 
 const source=p=>readFileSync(new URL("../fixtures/structured-callable-consumers/"+p+"-recursive."+(p==="java"?"java":"kt"),import.meta.url),"utf8");
 const review=nativeRecursiveCallableReviewedIr(),positions=["parameter","result","callback-parameter","callback-result"];
+test("the alias and plain callback are not interchangeable, even inside Array (Option _)",()=>{
+	const ids=nestedAliasCallbacks(review);assert.notEqual(ids.Alias,ids.Plain);
+	for(const side of ["parameter","result"])
+	{
+		const ir=structuredClone(review),cb=ir.types.find(t=>t.id===ids.Alias).callable;
+		(side==="parameter"?cb.parameters[0]:cb.result).type.arguments[0].arguments[0].id="lean:Structured.Payload";
+		assert.throws(()=>nestedAliasCallbacks(ir));
+	}
+});
+test("eight Maven alias positions require the original archives, distinct interfaces and the wrong-return compiler control",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),l=JSON.parse(read("ledger")),suite="jvm-nested-alias",base=new Map();
+	addJvmRecursiveCells(base,l,read);const m=new Map(base);assert.equal(addJvmNestedAliasCells(m,l,read),8);assert.throws(()=>addJvmNestedAliasCells(m,l,read));
+	assert.throws(()=>addJvmNestedAliasCells(new Map(),l,read));assert.ok(![...m.keys()].some(k=>k.endsWith("/field")));
+	for(const change of [x=>{x.aliases.java.interfaces.Alias=x.aliases.java.interfaces.Plain;},x=>{x.aliases.kotlin.codes=[];},x=>{x.aliases.java.archive=x.pom;},x=>{x.aliases.java.positions.push("field");},x=>{x.receipt=x.runtime;}])
+	{
+		const r=JSON.parse(read(suite));change(r.routes[1]);const b=canonicalJson(r),pin={...l.jvmNestedAlias,sha256: sha256(b)},out=new Map(base);
+		assert.throws(()=>addJvmNestedAliasCells(out,{...l,jvmNestedAlias: pin},n=>n===suite?b:read(n)));assert.deepEqual(out,base);
+	}
+});
 test("the genuine Maven receipt counts sixteen positions and rejects duplicate or substituted evidence",()=>{
 	const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
 	const ledger=JSON.parse(read("ledger")),map=new Map();
