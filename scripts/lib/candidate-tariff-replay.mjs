@@ -1,9 +1,6 @@
 /** @file Independently inspect the compiled Tariff and execute JS and strict TypeScript from its local release. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
-import {copyFile,mkdir,mkdtemp,readFile,readdir,rename,rm,writeFile} from "node:fs/promises";
-import {createRequire} from "node:module";
-import {tmpdir} from "node:os";
+import {mkdir,readFile,readdir,writeFile} from "node:fs/promises";
 import {dirname,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {inspectLeanProject} from "../../src/analyze/lean-project.mjs";
@@ -12,8 +9,9 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {checkStagedQuoteIdentities,prepareStagedQuoteProject} from "../../tests/helpers/staged-quote-project.mjs";
 import {checkTariffBrowser,checkTariffReport,tariffContract,tariffFiles} from "./candidate-tariff.mjs";
+import {replayFiveConsumers} from "./candidate-five-replay.mjs";
 
-const json=async p=>JSON.parse(await readFile(p)),sum=async p=>sha256(await readFile(p)),engines=["chromium","firefox","webkit"];
+const json=async p=>JSON.parse(await readFile(p)),engines=["chromium","firefox","webkit"];
 /**
  * Verify each engine separately; a Chromium success is not a Firefox or WebKit run.
  *
@@ -88,34 +86,11 @@ export async function inspectTariffHandoff(handoff,report,route,sourceTreeSha256
 }
 
 /**
- * Reinstall from the exact first pass outside the publisher. Run the candidate's
- * original JS and emitted TS again after moving the entire offline installation.
+ * Reinstall Tariff with its immutable caller and run it again after moving the installation.
  *
- * @param handoff - Exact verified package set.
- * @param report - The original observations for those packages.
- * @param cwd - Pinned candidate checkout, with the locked downstream TypeScript tools.
- * @param toolchain - Original compiler digest.
+ * @param handoff - Archived package set.
+ * @param report - Original installed observations.
+ * @param cwd - Candidate checkout with locked tools.
+ * @param toolchain - Original TypeScript compiler identity.
  */
-export async function replayTariffConsumers(handoff,report,cwd,toolchain)
-{
-	const {receipt: {packages},result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
-	assert.equal(result.receiptSha256,report.receiptSha256);
-	const scratch=await mkdtemp(join(tmpdir(),"lb-tariff-replay-")),app=join(scratch,"installed"),moved=join(scratch,"relocated");
-	const req=createRequire(join(cwd,"package.json")),ts=req.resolve("typescript/bin/tsc");
-	assert.equal(await sum(req.resolve("typescript/lib/_tsc.js")),toolchain.compiler);assert.equal(req("typescript/package.json").version,toolchain.typescript);
-	try
-	{
-		await mkdir(app);await writeFile(join(app,"package.json"),'{"private":true,"type":"module"}');
-		execFileSync("npm",["install","--offline","--ignore-scripts","--no-fund","--no-audit","--cache",join(scratch,"empty-cache"),...packages.map(p=>join(handoff,p.artifacts[0].path))],{cwd: app,env: {...process.env,npm_config_offline: "true"}});
-		for(const [name,path] of Object.entries(tariffFiles)) if(!["page.mjs","worker.mjs"].includes(name)) await copyFile(join(cwd,"tests/fixtures",path),join(app,name));
-		await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));
-		const run=(path,...args)=>execFileSync(process.execPath,args,{cwd: path,env: {PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: scratch}}).toString();
-		run(app,ts,"-p","tsconfig.json");const emitted=await sum(join(app,"typed.mjs"));
-		const call=path=>{const node=JSON.parse(run(path,"--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'));
-			const typed=JSON.parse(run(path,"typed.mjs"));assert.deepEqual([node,typed],[report.node,report.typescript]);return {node,typed};};
-		const installed=call(app);await rename(app,moved);assert.deepEqual(call(moved),installed);
-		return {emitted,relocated: true,...installed};
-	}
-	finally
-	{await rm(scratch,{recursive: true});}
-}
+export const replayTariffConsumers=(handoff,report,cwd,toolchain)=>replayFiveConsumers(handoff,report,cwd,toolchain,tariffFiles);

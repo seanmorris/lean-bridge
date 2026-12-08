@@ -9,6 +9,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {checkTariffBrowser,checkTariffReport,tariffContract,tariffFiles} from "./lib/candidate-tariff.mjs";
+import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
 
 const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout && dest && !extra.length);
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[0-9a-f]{40}$/u);
@@ -76,27 +77,7 @@ for(const route of ["ordinary","reviewed"])
 			checkTariffReport(report,sources);assert.equal(report.receiptSha256,original.receiptSha256);assert.equal(report.route,route);
 			assert.deepEqual(report.archives,original.receipt.packages.map(p=>p.artifacts[0]));
 			await absent(join(work,route+"-app"));await absent(join(work,route+"-handoff"));
-			const site=await startSiteServer({root: join(work,route+"-site"),base: "/"}),engines={};
-			try
-			{
-				for(const name of ["chromium","firefox","webkit"])
-				{
-					const browser=await pw[name].launch({headless: true});
-					try
-					{
-						const context=await browser.newContext({serviceWorkers: "block"}),origin=new URL(site.url).origin;
-						await context.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-						const page=await context.newPage();await page.goto(site.url,{timeout: 90000});
-						await page.waitForFunction(()=>Boolean(globalThis.recordReady),null,{timeout: 30000});
-						let timer;const obs=await Promise.race([page.evaluate(async()=>(await globalThis.recordReady.promise)()),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(name+" Tariff execution timed out")),120000);})]).finally(()=>clearTimeout(timer));
-						checkTariffBrowser(obs);engines[name]={version: browser.version(),observations: obs};
-					}
-					finally
-					{await browser.close();}
-				}
-			}
-			finally
-			{await site.close();}
+			const engines=await runFiveBrowserEngines(join(work,route+"-site"),pw,startSiteServer,checkTariffBrowser);
 			const facts={report,contract,engines};await save(dir,"consumers.json",facts);passes.push(facts);
 		}
 		finally

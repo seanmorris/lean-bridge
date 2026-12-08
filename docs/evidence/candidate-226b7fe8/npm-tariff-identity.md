@@ -1,5 +1,7 @@
 # Checking borrowed and leased functions in the installed npm package
 
+For the separate Ticket and incoming Lean function cases, see [Ticket callback boundaries](npm-ticket-identity.md).
+
 The application can put its own JavaScript function in a tariff record. Lean can
 also return a tariff whose function the application can retain. They look alike
 at the call site but have different lifetimes: returning the application's
