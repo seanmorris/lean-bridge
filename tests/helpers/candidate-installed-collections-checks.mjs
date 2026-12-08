@@ -10,7 +10,7 @@ import { addInstalledFieldCells } from "../../scripts/lib/candidate-installed-fi
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { primitiveFields } from "./record-fixture.mjs";
 import { installedFieldWitness } from "../../scripts/lib/candidate-installed-fields-replay.mjs";
-import { checkInstalledFieldsOrigin,installedFieldsOrigin as lane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
+import { checkInstalledFieldsOrigin,installedFieldLane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 
@@ -64,7 +64,7 @@ for(const host of Object.keys(collectionHosts)) test(host+" requires the origina
 	}
 });
 test("a successful matrix sibling, setup-only run, rerun or expired archive cannot qualify Ruby",()=>{
-	const host="ruby",v=lane.verifier,id=lane.run,repo={full_name: "seanmorris/lean-bridge"};
+	const host="ruby",lane=installedFieldLane(host),v=lane.verifier,id=lane.run,repo={full_name: "seanmorris/lean-bridge"};
 	const run={id,run_attempt: 1,repository: repo,head_repository: repo,event: "create",path: ".github/workflows/candidate-installed-fields.yml",status: "in_progress",head_branch: "ci/vo1224-installed-fields/"+v,head_sha: v};
 	const steps=["Check out the verifier","Check out the immutable candidate","Install pinned Lean and native tooling","Select MRI Ruby 3.3.12","Build twice and run installed record callers","Retain installed record archives and observations"].map(name=>({name,status: "completed",conclusion: "success"}));
 	const job={id: lane.jobs.ruby,run_id: id,run_attempt: 1,head_sha: v,name: "Installed ruby record fields",status: "completed",conclusion: "success",labels: ["ubuntu-24.04"],started_at: "2026-12-08T12:00:00Z",completed_at: "2026-12-08T14:30:00Z",steps};
@@ -74,9 +74,12 @@ test("a successful matrix sibling, setup-only run, rerun or expired archive cann
 		assert.throws(()=>checkInstalledFieldsOrigin(host,run,j,a));
 	for(const bad of [{...a,expired: true},{...a,created_at: "2026-12-08T14:31:00Z"},{...a,workflow_run: {id,head_sha: corpusCandidate}}])
 		assert.throws(()=>checkInstalledFieldsOrigin(host,run,job,bad));
+	const recovery=installedFieldLane("python");assert.notEqual(recovery.run,id);
+	assert.throws(()=>checkInstalledFieldsOrigin("python",run,{...job,id: 147509634200,name: "Installed python record fields"},a));
+	assert.throws(()=>installedFieldLane("unknown"));
 });
 test("field projection counts routes once, preserves pre-qualified fields and rejects a tampered or incomplete receipt",()=>{
-	const host="rust",suite="rust-collections",digest=sha256("test control"),caller=collectionHosts.rust[3];
+	const host="rust",lane=installedFieldLane(host),suite="rust-collections",digest=sha256("test control"),caller=collectionHosts.rust[3];
 	const hosted={run: lane.run,job: lane.jobs.rust,attempt: 1,conclusion: "success",upload: 123,digest: "sha256:"+digest,bytes: 900};
 	const routes=["ordinary-source","reviewed-ir"].map(path=>({host,path,model: digest,binding: digest,sourceTree: digest,receipt: sha256(path),runtime: digest,inner: digest,facade: digest,fileSet: digest,archive: {path: "archives/collections-api-1.0.0.crate",bytes: 10,sha256: digest},fields: [...Object.values(primitiveFields),"array","record"],calls: [{source: caller,checks: 150000,calls: 3100,rejected: 12,installedReceipt: digest,version: "rustc 1.90.0 (test control)"}]}));
 	const r={schemaVersion: 1,scope: "installed-downstream-record-fields",candidate: corpusCandidate,verifier: lane.verifier,host,hosted,test: sha256(original("tests/"+suite+".test.mjs")),caller,routes,log: digest,comparison: digest,originals: {first: {tap: digest,report: digest},second: {tap: digest,report: digest}}};

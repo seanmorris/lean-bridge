@@ -2,6 +2,8 @@
 
 The [downstream field jobs](https://github.com/seanmorris/lean-bridge/actions/runs/48075604906) use the Collections package on .NET, Rust, Ruby and Python. Each job builds both ways: from ordinary Lean source and from a reviewed binding interface. It repeats both builds in new directories. Each installed caller inspects a record of 19 scalar fields, changes field values, and shuffles a second record containing arrays of records. The public caller must observe the expected values after relocation.
 
+The first Python job stopped before installation: its offline feed was missing a required typing backport. The [Python-only recovery](https://github.com/seanmorris/lean-bridge/actions/runs/48077780555) stages and checks both pinned wheels before running the same caller. The verifier rejects the original failed job’s upload.
+
 To replay a finished host, point the verifier at a clean checkout of `226b7fe8db2bfef130b0587bcfabd9b218e1f759` and supply a new output filename:
 
 ```sh

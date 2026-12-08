@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { primitiveFields } from "../../tests/helpers/record-fixture.mjs";
 import { collectionHosts } from "./candidate-installed-collections.mjs";
-import { installedFieldsOrigin as lane } from "./candidate-installed-fields-origin.mjs";
+import { installedFieldLane } from "./candidate-installed-fields-origin.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 const fields=[...Object.values(primitiveFields),"array","record"],paths=["ordinary-source","reviewed-ir"];
@@ -23,7 +23,7 @@ export function addInstalledFieldCells(exact,ledger,read)
 	for(const [suite,pin] of Object.entries(ledger.installedFieldCorpus??{}))
 	{
 		const host=suite.split("-")[0];assert.ok(Object.hasOwn(collectionHosts,host));assert.equal(suite,host+"-collections");
-		const raw=read(suite),r=JSON.parse(raw),h=r.hosted;assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),pin.sha256);assert.ok(positive(pin.voComment));
+		const lane=installedFieldLane(host),raw=read(suite),r=JSON.parse(raw),h=r.hosted;assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),pin.sha256);assert.ok(positive(pin.voComment));
 		assert.deepEqual([r.schemaVersion,r.scope,r.candidate,ledger.candidate,r.verifier,r.host,r.test,r.caller],[1,"installed-downstream-record-fields",corpusCandidate,corpusCandidate,lane.verifier,host,tests[host],collectionHosts[host][3]]);
 		assert.deepEqual([h.run,h.job,h.attempt,h.conclusion,h.upload,h.digest],[lane.run,lane.jobs[host],1,"success",pin.upload,pin.digest]);
 		assert.ok(positive(h.upload) && !seen.has(h.upload) && positive(h.bytes) && h.bytes<=256*1024**2);seen.add(h.upload);assert.match(h.digest,/^sha256:[a-f0-9]{64}$/u);
