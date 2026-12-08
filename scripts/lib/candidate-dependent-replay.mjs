@@ -7,7 +7,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
-import {dependentPaths,dependentBrowsers,checkDependentBrowserRun} from "./candidate-dependent-contract.mjs";
+import {dependentPaths,dependentBrowsers,checkDependentBrowserRun,directDependentContract} from "./candidate-dependent-contract.mjs";
 import {runDependentConsumers} from "./candidate-dependent-install.mjs";
 import {dependentVerifier} from "./candidate-dependent-origin.mjs";
 import {npmContractArchive} from "./candidate-npm-contracts.mjs";
@@ -48,7 +48,7 @@ export async function replayDependentPackages(root,cwd,comparison)
 	const rows=[];
 	for(const route of dependentPaths)
 	{
-		const dir=join(root,route),r=comparison.routes[route],config=select(route),inputs={...sources},builds=[];
+		const dir=join(root,route),r=comparison.routes[route],config=select(route),inputs={...sources},builds=[],contracts=[];
 		for(const [name,data] of [["lean-bridge.exports.json",config.configuration],...config.reviewed ? [["api.binding-ir.json",config.expected]] : []])
 		{const b=await readFile(join(dir,name));assert.equal(b.toString(),canonicalJson(data));inputs[name]=sha256(b);}
 		for(const pass of ["first","second"])
@@ -59,6 +59,7 @@ export async function replayDependentPackages(root,cwd,comparison)
 			{assert.equal(entry.sha256,inputs[entry.path]);assert.equal(entry.mode & 0o170000,0o100000);}
 			const facts=await npmContractArchive(handoff,"direct-dependent",null,route);builds.push(facts);
 			const rc=await original(handoff,"component-package-receipt.json"),app=readClosedPackageTarGz(await readFile(join(handoff,rc.package.archive)),{root: "package",maxInput: 16<<20,maxBytes: 64<<20});
+			contracts.push(directDependentContract(JSON.parse(app.get("metadata/binding-ir.json")),app.get("index.mjs").toString(),app.get("index.d.ts").toString()));
 			const mb=app.get("metadata/component-release-bundle.json");assert.equal(sha256(mb),rc.componentBundleSha256);
 			const manifest=JSON.parse(mb),items=new Map(manifest.files.map(x=>[x.path,x]));assert.equal(sha256(canonicalJson(manifest.files)),rc.componentIdentitySha256);
 			for(const file of ["binding/binding-ir.json","locks/compiler-adapters.json","locks/component-build-plan.json","metadata/provenance.json"])
@@ -67,7 +68,7 @@ export async function replayDependentPackages(root,cwd,comparison)
 				assert.equal(items.get("source/"+file)?.sha256,inputs[file],file);
 			const plan=await original(record,"locks/component-build-plan.json");checkDependentSourcePlan(plan.source,inputs,rc.source.treeSha256);
 		}
-		assert.deepEqual(builds[0],builds[1]);assert.deepEqual(builds,r.builds);
+		assert.deepEqual(builds[0],builds[1]);assert.deepEqual(builds,r.builds);assert.deepEqual(contracts[0],contracts[1]);
 		const c=await original(dir,"consumers.json");assert.deepEqual(c,r.consumers);assert.equal(c.source,caller);
 		assert.deepEqual(Object.keys(c.profiles).sort(),["node-javascript","node-typescript",...dependentBrowsers].sort());
 		const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-replay-"));const facts=builds[0];
@@ -89,7 +90,7 @@ export async function replayDependentPackages(root,cwd,comparison)
 			const host=c.profiles[profile];checkDependentBrowserRun(profile,host,facts);
 			browsers[profile]={digest: sha256(canonicalJson(host)),phases: host.phases.length,engines: Object.fromEntries(host.browser.executions.map(e=>[e.engine,e.observation.hostVersion]))};
 		}
-		rows.push({route,...facts,source: caller,typed,node: c.profiles["node-javascript"],browsers});
+		rows.push({route,...facts,contract: contracts[0],source: caller,typed,node: c.profiles["node-javascript"],browsers});
 	}
 	const [a,b]=rows;assert.equal(a.runtime,b.runtime);assert.notEqual(a.receipt,b.receipt);assert.notEqual(a.component,b.component);
 	return {sources,rows};

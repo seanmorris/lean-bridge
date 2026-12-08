@@ -32,10 +32,10 @@ For candidate acceptance, build the [two-argument Lean fixture](../../../tests/f
 
 The [focused npm producer](../../../scripts/run-candidate-direct-signature.mjs) makes two clean builds per route. It compares the archives, removes the author directories, then calls the installed package from Node, strict TypeScript, a browser page, React, and a worker. The [public caller](../../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs) tries zero, equality, a value above its bound, and a bound larger than 128 bits. A valid call must still work after each rejection. The three browser engines and repeat builds validate the same ten route/host cases; they do not multiply the count. The producer alone grants no inventory credit.
 
-After a successful hosted run, use the [archive replay](../../../scripts/replay-candidate-direct-signature.mjs) from the verification checkout. Supply the clean candidate checkout, the run number, and a new output path. The replay checks the uploaded archive against GitHub's digest and the comparison hash in the job log. It checks the recorded browser executions and reinstalls both authoring routes for fresh JavaScript and strict TypeScript calls.
+The [hosted dependent-signature run](https://github.com/seanmorris/lean-bridge/actions/runs/48094575898/job/147577076238) and its [independently replayed receipt](npm-direct-dependent.json) qualify all ten npm host/route pairs. Each package rejects an index equal to its bound, including a bound larger than 128 bits, and accepts a valid call after each rejection. The second parameter refers to the first in both packaged bindings; a one-argument record cannot substitute. The [archive replay](../../../scripts/replay-candidate-direct-signature.mjs) checks GitHub’s artifact digest against the original job log, verifies the recorded browser executions, and reinstalls both authoring routes for fresh JavaScript and strict TypeScript calls.
 
 ```sh
-node scripts/replay-candidate-direct-signature.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" build/npm-direct-dependent.json
+node scripts/replay-candidate-direct-signature.mjs "$CANDIDATE_CHECKOUT" 48094575898 build/npm-direct-dependent.json
 ```
 
 ### Checking an npm callback argument and reply
