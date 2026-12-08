@@ -12,6 +12,33 @@ export const corpusPackages = {
 	, records: ["records","installed npm records preserve primitive fields and nested nominal values"]
 };
 
+// Only these pinned tests exercise the outstanding npm collection field positions.
+export const fieldPackages = {
+	lists: ["lists","installed npm Lists preserve sequence order, exact leaves and nested copied values"]
+	, compounds: ["compounds","installed npm compounds preserve branches, product nesting and mixed fields"]
+	, aliases: ["aliases","installed npm aliases preserve names, targets and exact transparent values"]
+	, variants: ["variants","installed npm variants preserve constructor identity and typed copied payloads"]
+	, recursive: ["recursive","installed npm recursive copies preserve finite values and reject cycles and excess depth"]
+};
+export const npmBatches = {"npm-corpus": corpusPackages,"npm-fields": fieldPackages};
+
+/**
+ * Enforce the original fixture's distinct public outcomes before retaining either build.
+ *
+ * @param fixture - Installed field fixture.
+ * @param r - Result of the downstream public JS caller.
+ */
+export function checkFieldOutcome(fixture,r)
+{
+	assert.ok(Object.hasOwn(fieldPackages,fixture)); assert.equal(r.primitives,19);
+	if(fixture==="compounds")
+	{
+		assert.equal(r.constructors,3); assert.ok(r.checks>3000); return;
+	}
+	const min = {lists: 25000,variants: 2000,aliases: 1000,recursive: 1000};
+	assert.ok(r.checks>min[fixture]); assert.ok(r.rejections>=(fixture==="lists" ? 25 : 31));
+}
+
 /**
  * Check exactly the requested installed test passed, with no hidden skips, TODOs or failures.
  *
@@ -35,7 +62,7 @@ export function checkCorpusTap(tap,name)
  */
 export async function checkCorpusBuild(folder,fixture)
 {
-	const [pkg,name] = corpusPackages[fixture], tap = await readFile(join(folder,"run.tap"),"utf8");
+	const [pkg,name] = corpusPackages[fixture] ?? fieldPackages[fixture], tap = await readFile(join(folder,"run.tap"),"utf8");
 	checkCorpusTap(tap,name);
 	const report = JSON.parse(await readFile(join(folder,"npm/report.json")));
 	assert.equal(report.schemaVersion,1);
@@ -45,6 +72,7 @@ export async function checkCorpusBuild(folder,fixture)
 	{
 		assert.equal(row.offlineInstall,true); assert.equal(row.compilerFreePath,true);
 		assert.equal(row.sourceRelocatedBeforeInstallation,true);
+		if(Object.hasOwn(fieldPackages,fixture)) checkFieldOutcome(fixture,row.result);
 		assert.deepEqual(row.typescript,{strict: true,executed: true});
 		assert.match(row.consumerSha256,/^[a-f0-9]{64}$/u);
 		assert.match(row.sourceSha256,/^[a-f0-9]{64}$/u);

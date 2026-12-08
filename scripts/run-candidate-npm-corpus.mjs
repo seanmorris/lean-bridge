@@ -5,10 +5,11 @@ import { access,mkdir,mkdtemp,open,realpath,rename,rm,writeFile } from "node:fs/
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { canonicalJson } from "../src/capsule/node.mjs";
-import { checkCorpusBuild,corpusCandidate,corpusPackages } from "./lib/candidate-npm-corpus.mjs";
+import { checkCorpusBuild,corpusCandidate,npmBatches } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidateDir,dest,...extra] = process.argv.slice(2);
+const [candidateDir,dest,lane="npm-corpus",...extra] = process.argv.slice(2);
 assert.ok(candidateDir && dest && !extra.length);
+assert.ok(Object.hasOwn(npmBatches,lane)); const corpusPackages = npmBatches[lane];
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
 assert.equal(git("rev-parse","HEAD"),corpusCandidate);

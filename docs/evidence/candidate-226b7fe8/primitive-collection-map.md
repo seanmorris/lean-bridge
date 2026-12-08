@@ -76,6 +76,15 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-npm-export-positions.mjs \
 
 Each of the five npm profiles now has **266 of 280** primitive/collection cells. The remaining 14 per profile are **record fields** on two routes: list, option, result, tuple, alias, variant and recursive. Use the installed lists, compounds, aliases, variants and recursive consumer suites for those positions; a callback or export argument does not qualify a field.
 
+The `npm-fields` batch groups those five suites on one runner with one engine/browser setup. It leaves the earlier three-fixture batch untouched. For a successful field run, use its verifier SHA and run ID:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-npm-corpus.mjs \
+  "$VERIFIER_SHA" "$FIELD_RUN_ID" build/npm-fields-replay npm-fields
+```
+
+A successful batch authenticates the packages and installed tests. Award field positions only after matching the field declarations to the JS and executed strict TypeScript callers, with a supplemental installed caller wherever the original test lacks field-level assertions.
+
 ### JVM batch
 
 The [JVM batch](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237) runs original Java and Kotlin public callers for primitive callbacks, structured callbacks and compounds. One test helper copies the already-created package-set handoff before its consumer removes it. The candidate producer, test bodies and downstream callers remain unchanged. The hosted job and its independent archive replay must pass before it can add cells.

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { checkCorpusTap,corpusPackages } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { checkCorpusTap,checkFieldOutcome,corpusCandidate,corpusPackages,fieldPackages } from "../../scripts/lib/candidate-npm-corpus.mjs";
 import { addDirectNpmSlices } from "../../scripts/lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells,inspectExportPositions } from "../../scripts/lib/candidate-npm-export-positions.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
@@ -95,4 +95,20 @@ test("no scheduled matrix or silently skipped installed case can satisfy the foc
 	const raw = "TAP version 13\n# Subtest: "+name+"\nok 1 - "+name+"\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1.2\n";
 	checkCorpusTap(raw,name);
 	for(const bad of [raw+raw,raw.replace("# pass 1","# pass 0"),raw.replace("ok 1","not ok 1"),raw.replace("# skipped 0","# skipped 1")]) assert.throws(()=>checkCorpusTap(bad,name));
+});
+
+test("the five npm field fixtures select exact installed candidate tests, never older callback suites",()=>{
+	const workflow = readFileSync(".github/workflows/candidate-npm-corpus.yml","utf8");
+	assert.match(workflow,/github\.event\.ref_type == 'tag' && github\.event\.ref == format\('ci\/vo1224-npm-fields\/\{0\}', github\.sha\)/u);
+	assert.deepEqual(Object.keys(fieldPackages).sort(),["aliases","compounds","lists","recursive","variants"]);
+	for(const [fixture,[pkg,name]] of Object.entries(fieldPackages))
+	{
+		assert.ok(!Object.hasOwn(corpusPackages,fixture)); assert.equal(fixture,pkg);
+		const original = execFileSync("git",["show",corpusCandidate+":tests/component-"+fixture+".test.mjs"],{encoding: "utf8"});
+		assert.equal(original.split('test("'+name+'"').length,2);
+		assert.ok(original.includes('reportDir: "'+fixture+'/npm"'));
+		checkFieldOutcome(fixture,{primitives: 19,checks: 26000,rejections: 31,constructors: 3});
+		assert.throws(()=>checkFieldOutcome(fixture,{primitives: 19,checks: 0,rejections: 31,constructors: 3}));
+		assert.throws(()=>checkFieldOutcome(fixture,{primitives: 19,checks: 26000,rejections: 0,constructors: 2}));
+	}
 });
