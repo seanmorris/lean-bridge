@@ -14,9 +14,10 @@ The [application-callback job](npm-application-callbacks.md) checks the other
 direction of ownership: Lean forwards a function registered by the host. Those
 cases are separate from returning a Lean-created closure.
 
-The [finite specialization job](npm-specializations.md) checks polymorphic
-exports, implicit arguments and typeclass instances against the same installed
-packages. It tests a different contract from the [direct dependent signature](npm-direct-dependent.json).
+The [finite specialization receipt](npm-specializations.md) adds 30 positions
+for polymorphic exports, implicit arguments, and typeclass instances on five
+installed npm hosts and both authoring routes. These are distinct from the
+[direct dependent signature](npm-direct-dependent.json).
 
 The [four-ABI Perl run](https://github.com/seanmorris/lean-bridge/actions/runs/48101585950/job/147602034645)
 and its [replayed receipt](perl-structured-callables.json) add **52 collection

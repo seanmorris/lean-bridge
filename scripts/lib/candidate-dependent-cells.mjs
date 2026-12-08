@@ -26,7 +26,8 @@ export function addDependentSignatureCells(exact,ledger,read,specialized=false)
 	assert.deepEqual([ledger.candidate,r.candidate,r.verifier,r.scope,r.schemaVersion],[corpusCandidate,corpusCandidate,producer.verifier,"installed-"+name,1]);
 	const h=r.hosted;assert.deepEqual([h.run,h.job,h.attempt,h.upload,h.digest,h.conclusion],[producer.run,producer.job,1,pin.upload,pin.digest,"success"]);
 	assert.ok(Number.isSafeInteger(h.upload) && h.upload>0 && Number.isSafeInteger(h.bytes) && h.bytes>0 && h.bytes<=100*1024**2);assert.match(h.digest,/^sha256:[a-f0-9]{64}$/u);
-	hash(r.log);if(specialized) hash(r.comparison);else assert.equal(r.comparison,"7abc92b38c76ac9c5507f7792fdc9b9672bd1b51a5762bbc636ff631e87b5be8");
+	hash(r.log);if(specialized) assert.equal(r.log,"a72f9fa0b145c25b9f4574da8669d99043729cdfc544e15f3c3cfc1bd04e16ca");
+	assert.equal(r.comparison,specialized?"f126f0854484aa06331e2f2e78ce3d87323ee1ca1ada81aa9c3f1a7b773928c5":"7abc92b38c76ac9c5507f7792fdc9b9672bd1b51a5762bbc636ff631e87b5be8");
 	assert.equal(sha256(canonicalJson(r.sources)),specialized?"b3ac682955db22236d382cb2b5d5db9d4b39c9b7e120eda0ff8121a410666841":"c0446b5fad0d795d624d7f297318032af59bf79aadba87374e3d55865ca2e325");
 	assert.deepEqual(r.rows.map(x=>x.route),dependentPaths);const keys=[];
 	for(const [i,row] of r.rows.entries())

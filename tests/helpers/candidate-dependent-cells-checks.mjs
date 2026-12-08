@@ -16,6 +16,15 @@ test("proof of a bounded argument cannot substitute for a finite generic, implic
 	assert.throws(()=>addDependentSignatureCells(map,{...ledger,npmSpecializations: pin},()=>bytes,true));
 	assert.equal(map.size,0);
 });
+test("only real installed closed specializations across all five hosts qualify",()=>{
+	const ledger=JSON.parse(read("ledger")),name="npm-specializations",exact=new Map();
+	assert.equal(addDependentSignatureCells(exact,ledger,read,true),30);assert.throws(()=>addDependentSignatureCells(exact,ledger,read,true));
+	for(const alter of [r=>{r.rows[0].typed.result.selected=0;},r=>{delete r.rows[1].browsers["browser-worker"].engines.firefox;},r=>{r.rows[0].node.relocated=false;},r=>{r.comparison="0".repeat(64);},r=>{r.log="0".repeat(64);}])
+	{
+		const r=JSON.parse(read(name));alter(r);const b=canonicalJson(r),m=new Map(),pin={...ledger.npmSpecializations,sha256: sha256(b)};
+		assert.throws(()=>addDependentSignatureCells(m,{...ledger,npmSpecializations: pin},()=>b,true));assert.equal(m.size,0);
+	}
+});
 test("five installed consumers × two routes qualify ten direct dependent signatures and nothing else",()=>{
 	const ledger=JSON.parse(read("ledger")),m=new Map();assert.equal(addDependentSignatureCells(m,ledger,read),10);assert.throws(()=>addDependentSignatureCells(m,ledger,read));
 	assert.deepEqual([...m.keys()].sort(),["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"].flatMap(p=>["ordinary-source","reviewed-ir"].map(r=>p+"/dependent/"+r+"/signature")).sort());
