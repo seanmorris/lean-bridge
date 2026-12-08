@@ -20,6 +20,7 @@ import { checkProofPythonFloors } from "../../scripts/lib/candidate-proof-python
 import { candidateApiArgs } from "../../scripts/lib/candidate-gh-api.mjs";
 import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
+import { mergeRubyPositions } from "../../scripts/lib/candidate-ruby-cells.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 import { rustCallableSignatures } from "./rust-callable-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
@@ -113,6 +114,15 @@ test("Ruby primitive callback coverage requires an after-move public caller tied
 	assert.throws(()=>validate(row,{...extra,receiptSha256: "b".repeat(64)}));
 	assert.throws(()=>validate({...row,checks: 50911},extra));
 	assert.throws(()=>validate({...row,sourceRemovedBeforeInstallation: false},extra));
+});
+
+test("a repeated Ruby oracle position keeps its evidence; a conflicting batch adds nothing",()=>{
+	const old={evidence: "native-oracle-corpus"},witness={evidence: "rubygems-callables"};
+	const oldId="ruby/bool/ordinary-source/result",newId="ruby/bool/ordinary-source/callback-result";
+	const batch=new Map([[newId,witness],[oldId,witness]]),ok=new Map([[oldId,old]]);
+	assert.deepEqual(mergeRubyPositions(ok,batch),{previous: 1,added: 1}); assert.equal(ok.get(oldId),old);
+	assert.equal(ok.get(newId),witness); assert.throws(()=>mergeRubyPositions(ok,batch));
+	const bad=new Map([[oldId,{evidence: "unknown"}]]); assert.throws(()=>mergeRubyPositions(bad,batch)); assert.equal(bad.size,1);
 });
 
 test("only captured logs and ZIPs opt in to raw output on a CLI which supports it",()=>{
