@@ -1,0 +1,92 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "a3fdc53459caab7d9e6a17510b5c7bda90812da7efd8e83d0c84a8ebb0bad86d",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 102733798,
+    "conclusion": "failure",
+    "digest": "sha256:3ae685abc0e0b375d77b2d18a27e6dd5afa9ccb5f6036653e63ef9f51cacbc39",
+    "job": 147488683086,
+    "run": 48069626314,
+    "upload": 16172515263
+  },
+  "log": "58ae7b6fe2b9ead29bd7d68182cf45b47b00b1b400e7430c357cf45333c38fbc",
+  "observations": "b5c7706d8631f9b4346c32c08a427c67021144516050633555f4e873b81e78e5",
+  "originals": {
+    "first": {
+      "observations": "b5c7706d8631f9b4346c32c08a427c67021144516050633555f4e873b81e78e5"
+    },
+    "second": {
+      "observations": "b5c7706d8631f9b4346c32c08a427c67021144516050633555f4e873b81e78e5"
+    }
+  },
+  "packages": [
+    {
+      "archive": "989b4459e7fd9eb849238fb8d404212eae8d0f6508014d988a1dfc78c95ab042",
+      "component": "0b5c08f89c5a94fc4b84c81115be3daf6a625863290f12b372e272e601b03e23",
+      "elaboration": "9583961931cf90cfbd654618d00c4434f1e662df469462b028b436e6164cb453",
+      "manifest": "6d14297dc9e8a858d5324330e03b818c58fe240b91d7d4415c04834b7599475a",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "ordinary"
+    },
+    {
+      "archive": "bca3e914b1bac690ec07dca7bba261fd9418d6bb8dcbc7398bc728f65a8600c3",
+      "component": "94ae63d19487285e864f34f4e2701e94668a5e591a061bb792049a03747a46ba",
+      "elaboration": "8be29e4f957a4434d60638b4a0fb28d3404d765dea67826d1ec7269e4c3475ae",
+      "manifest": "0f532cb61393ee6b63c4abd84d3232a435789eabecdeb5868b033e02937fcad2",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed"
+    }
+  ],
+  "routes": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51316746,
+          "path": "archives/journal-1.0.0-c.tar.gz",
+          "sha256": "989b4459e7fd9eb849238fb8d404212eae8d0f6508014d988a1dfc78c95ab042"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "d902f98ddac7b492ea61fd2a40fbb8023ce4c73f3924d2a498b96ed93ac6c7ee",
+      "profile": "native-c-io-v1",
+      "receipt": "81835bdab0f42570b388ca1625eea8b6de5c58c62d2f64862539745df1c2b942",
+      "review": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51316752,
+          "path": "archives/journal-1.0.0-c.tar.gz",
+          "sha256": "bca3e914b1bac690ec07dca7bba261fd9418d6bb8dcbc7398bc728f65a8600c3"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "4cdd1919ab6b411b55dbf23f1ab76630646ccfce0a65405595da85367f01c39c",
+      "profile": "native-c-io-v1",
+      "receipt": "c91ae12187e00753722035690c0a00c993ef0ab743747e4fb55d13e5c7c81d8e",
+      "review": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-io",
+  "source": "15bbb0c9f1a7a7a1b1d407f3eb3e691a3acb794e53fdf736efc39859645b2969",
+  "suite": "journal-c",
+  "target": "c",
+  "toolchain": "0feadb6cd6530f4c14fcce54b7ba4829a825786c839e61278fe48a941f7358f1",
+  "verifier": "716ea0bbc64f69dae03ce7e48ab55356c4dfbcca",
+  "versions": {
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cmake": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "glibc": "glibc 2.39",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5"
+  }
+}

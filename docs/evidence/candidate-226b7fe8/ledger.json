@@ -1,6 +1,44 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "nativeIoCorpus": {
+    "journal-c": {
+      "sha256": "920b8a4dbdc40e59f4119b8c0fb6d53f32f364103013627758436cb00e8a08f1",
+      "upload": 16172515263,
+      "digest": "sha256:3ae685abc0e0b375d77b2d18a27e6dd5afa9ccb5f6036653e63ef9f51cacbc39",
+      "voComment": 6000
+    },
+    "journal-cpp": {
+      "sha256": "1980c386e767586d61ddb16a0eb9e5cfe6576f22b7d4bfc2b25b8b1bae5ad559",
+      "upload": 16171553365,
+      "digest": "sha256:a3c3721b9968410ed169eb8ba24bb1b3a8821c341b94a184b9a5aa6b4951454d",
+      "voComment": 6000
+    },
+    "journal-python311": {
+      "sha256": "82d191f8abd19ec89d9282fd1b05a1ce3da874d6ce2df71339bb25fa82dbf1ed",
+      "upload": 16171818201,
+      "digest": "sha256:adc578f5f3714bfae41394ff333824b87e6462ba19ddd6e50ec1a4ab196ab0c7",
+      "voComment": 6000
+    },
+    "journal-python312": {
+      "sha256": "3b9dc1361ef3273125c4db2cb05ca80961f863d933c92d837300b7bc5d2f6d39",
+      "upload": 16173060857,
+      "digest": "sha256:c4d609ff5ba3aa0c5d4324cd0aa863ffb8d288bf736ec137953cf74bbbe95921",
+      "voComment": 6000
+    },
+    "workshop-c": {
+      "sha256": "907aae1d392e6d5792912a7fe17c31244a6e3f5166ceb998224caf8abbebaf42",
+      "upload": 16172281377,
+      "digest": "sha256:16af5d25f44b24b23978ac1a67eff9192f4ec19f2714607870ce41535f4bd1da",
+      "voComment": 6000
+    },
+    "workshop-cpp": {
+      "sha256": "8d78ccfff8aea05cb4dfe4a63a9ad5b8cffcc50a13f450cbf1d2ace7bc1c56ee",
+      "upload": 16172665979,
+      "digest": "sha256:723d3ce4a73aa9cbc75ca95a622845f7b28418d5a8df58b2ac2c42c8c74cae11",
+      "voComment": 6000
+    }
+  },
   "jvmFieldCorpus": {
     "jvm-collections": {
       "sha256": "d60a6ccb95eff438844955fb42c7244256fbcd88f26fb3f3248c9547e3bfc299",
