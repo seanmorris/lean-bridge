@@ -6,7 +6,9 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkLedgerHosts,common,ledgerTyped,ledgerUI} from "../../scripts/lib/candidate-ledger-contract.mjs";
 import {checkLedgerCompiler,checkLedgerSchedule} from "../../scripts/lib/candidate-ledger-replay.mjs";
 import {addNpmBoundsEffects} from "../../scripts/lib/candidate-npm-bounds-effects-cells.mjs";
-import {checkLedgerFaults,faultOutcomes,reactFaults,typedFaults,workerFaults} from "../../scripts/lib/candidate-ledger-fault-contract.mjs";
+import {checkLedgerFaults,faultDigest,faultOutcomes,reactFaults,typedFaults,workerFaults} from "../../scripts/lib/candidate-ledger-fault-contract.mjs";
+import {addLedgerFaultCells} from "../../scripts/lib/candidate-ledger-fault-cells.mjs";
+import {checkLedgerPeerResults,faultClientSources,faultEntrySources} from "../../scripts/lib/candidate-ledger-fault-receipt.mjs";
 
 const sample=()=>{
 	const hash="a".repeat(64),facts={core: "b".repeat(64),wasm: "c".repeat(64)},assets=[facts.core,facts.wasm];
@@ -54,10 +56,41 @@ test("the compiler must identify each exact module and its reviewed author input
 });
 
 test("no Ledger or Fin case can be admitted from a preflight or an unpinned run",()=>{
+	assert.equal(addLedgerFaultCells(new Map(),{},()=>assert.fail("read unpinned fault report")),0);
 	for(const name of ["npm-ledger","npm-fin-callbacks"])
 	{
 		const exact=new Map();assert.equal(addNpmBoundsEffects(exact,{},()=>assert.fail("read unpinned "+name),name),0);
 		assert.equal(exact.size,0);
+	}
+});
+
+test("terminal evidence must come from the accepted peer bytes, not just two plausible program outputs",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url);
+	const parents=Object.fromEntries(["npm-ledger","npm-ticket"].map(k=>[k,JSON.parse(readFileSync(new URL(k+".json",dir)))]));
+	const expected=Object.fromEntries(Object.entries(parents).map(([k,p])=>[k,{receipt: sha256(canonicalJson(p)),hosted: p.hosted}]));
+	const sample={node: faultOutcomes,typescript: typedFaults},hash="b".repeat(64),verifier="a".repeat(40);
+	const host={first: sample,moved: sample,emitted: hash,compiler: hash,typescript: "Version 5.9.3",node: "v22.23.4"};
+	const browsers=Object.fromEntries(["chromium","firefox","webkit"].map(k=>[k,{version: "1.0",page: faultOutcomes,react: reactFaults,worker: workerFaults}]));
+	const rows=parents["npm-ledger"].rows.map(({route,facts},i)=>{
+		const t=parents["npm-ticket"].rows[i];
+		return {route,receipts: [facts.receipt,t.receipt],archives: [facts.component.sha256,t.component,t.runtime],runtimeIdentity: t.runtimeIdentity,sources: faultClientSources,host};
+	});
+	const common={parents: expected,schemaVersion: 1,candidate: parents["npm-ledger"].candidate,verifier};
+	const local={...common,scope: "npm-ledger-faults-node-only",rows};
+	const hostedRows=rows.map((r,i)=>{
+		const t=parents["npm-ticket"].rows[i],l=parents["npm-ledger"].rows[i].facts;
+		return {...r,browsers,entry: faultEntrySources,wasm: [l.wasm,t.core,t.main,faultDigest].sort()};
+	});
+	const hosted={...common,scope: "installed-npm-ledger-faults",rows: hostedRows};
+	checkLedgerPeerResults(hosted,local,parents,verifier);
+	for(const alter of [
+		r=>{r.rows[0].archives[1]="a".repeat(64);}
+		, r=>{r.rows[1].wasm[0]="a".repeat(64);}
+		, r=>{r.parents["npm-ticket"].hosted.upload++;}
+		, r=>delete r.rows[0].browsers.firefox
+		, r=>{r.rows[1].entry["ledger-fault-page.mjs"]=hash;}
+	]) {
+		const copy=JSON.parse(JSON.stringify(hosted));alter(copy);assert.throws(()=>checkLedgerPeerResults(copy,local,parents,verifier));
 	}
 });
 
