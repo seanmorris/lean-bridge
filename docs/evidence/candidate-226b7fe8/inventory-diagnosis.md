@@ -48,6 +48,20 @@ node scripts/replay-candidate-npm-contract.mjs "$CANDIDATE_CHECKOUT" 48098609159
 
 Use `callback-checked-record` and a fresh output filename for the other upload. The replay checks two builds of each authoring route, executes emitted TypeScript offline and verifies the Lean constructor in the packaged callback contract. Each suite can cover two callback positions on five hosts for each authoring route. Only receipts pinned in the ledger count.
 
+Once the checked-record receipt is accepted, the same upload can answer a
+different question: does `Interval.ordered` cross the callback boundary?
+The [erasure replay](../../../scripts/replay-candidate-npm-callback-proof.mjs)
+matches the original Lean field to the installed bundle, checks that the
+record has exactly two natural-number fields, and checks the hosted callbacks
+on all three browser engines. A fresh [strict TypeScript caller](../../../tests/fixtures/candidate-npm-consumers/callback-proof.ts)
+inspects the actual keys, sends a valid reply wider than 128 bits, and checks
+that Lean rejects a reversed interval and accepts the next reply. This covers
+the proof field in a callback argument and reply, not a function returning a proof.
+
+```sh
+node scripts/replay-candidate-npm-callback-proof.mjs build/npm-callback-proof.json
+```
+
 ### Reproduce
 
 From the verifier checkout with the cited Git revisions available:

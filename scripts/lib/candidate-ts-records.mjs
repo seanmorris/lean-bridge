@@ -47,6 +47,17 @@ export function runStrictFinFieldCaller(handoff)
 }
 
 /**
+ * Observe the keys of an actual proof-backed callback argument and returned record,
+ * and pass proof-free replies through the installed Lean constructor.
+ *
+ * @param handoff - Archived checked-record component and runtime.
+ */
+export function runStrictCallbackProofCaller(handoff)
+{
+	return runInstalledTsCaller(handoff,"callbackcheckedrecords",false,"callback-proof");
+}
+
+/**
  * Compile the selected downstream program and check its observed result before recording the package identity.
  *
  * @param handoff - Offline npm handoff directory.
@@ -66,7 +77,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
 	if(identity) assert.equal(pkg,"callables");
-	const fixture=nestedMode ? "nested-"+nestedMode : identity ? "callable-identity" : pkg;
+	const fixture=nestedMode==="callback-proof" ? nestedMode : nestedMode ? "nested-"+nestedMode : identity ? "callable-identity" : pkg;
 	const caller = await readFile(new URL(fixture+".ts",files));
 	const helperName = isField ? "field-check" : "callback-check";
 	const helper = pkg==="records" || isProof || contract || identity || nestedMode ? null : await readFile(new URL(helperName+".ts",files));
@@ -91,6 +102,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
 		if(pkg===dependentPackage) assert.deepEqual(result,dependentOutcome);
+		else if(nestedMode==="callback-proof")
+			assert.deepEqual(result,{argument: ["hi","lo"],result: ["hi","lo"],entries: 1,replyWidth: "7",rejected: true,recovery: "0"});
 		else if(pkg==="callbacksubtypes" || pkg==="callbackcheckedrecords")
 		{
 			const subtype=pkg==="callbacksubtypes";

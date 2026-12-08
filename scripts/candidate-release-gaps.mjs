@@ -36,6 +36,7 @@ import { addPerlCallableCells,addPerlRecordCells,addPerlStructuredCells } from "
 import { addPerlIdentityCells } from "./lib/candidate-perl-identity.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
+import {addCallbackProofCells} from "./lib/candidate-npm-callback-proof.mjs";
 import {addJvmUnitCells} from "./lib/candidate-jvm-unit.mjs";
 import {addDotnetUnitCells} from "./lib/candidate-dotnet-unit.mjs";
 import {addNativeUnitCells} from "./lib/candidate-c-family-unit.mjs";
@@ -79,6 +80,7 @@ if(key==="226b7fe8")
 	addPerlIdentityCells(exact,ledger,read);
 	addNpmContractCells(exact,ledger,read);
 	addNpmCheckedCells(exact,ledger,read);
+	addCallbackProofCells(exact,ledger,read);
 	addDependentSignatureCells(exact,ledger,read);
 	addJvmUnitCells(exact,ledger,read);
 	addDotnetUnitCells(exact,ledger,read);
