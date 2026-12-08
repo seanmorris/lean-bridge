@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { openCorpusUpload } from "./lib/candidate-corpus-upload.mjs";
 import { checkCorpusBuild,corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
-import { runStrictRecordCaller } from "./lib/candidate-ts-records.mjs";
+import { runStrictNpmCaller } from "./lib/candidate-ts-records.mjs";
 
 const [verifier,id,zip,output,...extra] = process.argv.slice(2);
 assert.ok(zip && output && !extra.length);
@@ -30,7 +30,7 @@ try
 	// The archives agree byte-for-byte across builds. Install each distinct route once.
 	for(const row of originals.first)
 	{
-		const r = await runStrictRecordCaller(join(extracted.root,"records","first","npm",row.path));
+		const r = await runStrictNpmCaller(join(extracted.root,"records","first","npm",row.path));
 		assert.deepEqual([r.receiptSha256,r.component,r.runtime],[row.receipt,row.component,row.runtime]);
 		routes.push({path: row.path,...r});
 	}

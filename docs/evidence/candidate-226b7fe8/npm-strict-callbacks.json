@@ -1,0 +1,442 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91",
+      "bytes": 20607906,
+      "createdAt": "2026-12-08T06:13:23Z",
+      "expiresAt": "2027-01-07T06:13:20Z",
+      "id": 16140352994,
+      "name": "candidate-npm-corpus-226b7fe8db2bfef130b0587bcfabd9b218e1f759-46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39",
+      "sha256": "a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91"
+    },
+    "createdAt": "2026-12-08T05:27:24Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T06:13:28Z",
+      "id": 147234100342,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed primitive callbacks, structured callbacks and record fields",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085642",
+      "startedAt": "2026-12-08T05:27:27Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47994394749,
+    "updatedAt": "2026-12-08T06:13:28Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47994394749",
+    "workflow": ".github/workflows/candidate-npm-corpus.yml"
+  },
+  "results": {
+    "callables": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+        "declarationsSha256": "30c5e367a23f513ff3ff7fcdbd1e3fa4359f237a03afcfc1cc08c13e470d746e",
+        "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+        "emittedSha256": "686db8c6ea8c030ac87fde6a04aed4158e73d8245dd0a8f0cd62f630bdbddd8f",
+        "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+        "result": [
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "unit",
+            "valid": 1
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "bool",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint8",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint16",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint32",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint64",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int8",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int16",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int32",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int64",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "nat",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "float32",
+            "valid": 5
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "float64",
+            "valid": 5
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "string",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "bytes",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "char",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "usize",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "isize",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+        "declarationsSha256": "2d2970c31e31afb61e158a58512b94bd276c292e31f8992c7e3df06a86d696d7",
+        "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+        "emittedSha256": "686db8c6ea8c030ac87fde6a04aed4158e73d8245dd0a8f0cd62f630bdbddd8f",
+        "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+        "result": [
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "unit",
+            "valid": 1
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "bool",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint8",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint16",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint32",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "uint64",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int8",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int16",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int32",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int64",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "nat",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "int",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "float32",
+            "valid": 5
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "float64",
+            "valid": 5
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "string",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "bytes",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "char",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "usize",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "isize",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64",
+        "tsc": "Version 5.9.3"
+      }
+    ],
+    "structured-callables": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+        "declarationsSha256": "75061da0c0eb30f97b45a9329bba557d45d5230da4092e9977be6f2b4403c601",
+        "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+        "emittedSha256": "4ee89687f0cdbbae6581ace530d30dbc2b2f52f589d76b950a0cc91cf1f44d5f",
+        "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "29b03b01315c1e4664f7ca1916e1ff1636191131cba8982e72c82e1085cfe4ee",
+        "result": [
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "array",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "list",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "option",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "result",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "tuple",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "record",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "alias",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "variant",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "recursive",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+        "declarationsSha256": "84f2c3d03e8de92f0ce4625b256e3a536bd4f2e1c1611f5c13a2b6611fb73e93",
+        "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+        "emittedSha256": "4ee89687f0cdbbae6581ace530d30dbc2b2f52f589d76b950a0cc91cf1f44d5f",
+        "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "970f4a89b4eaec32ae95cfdf5e58296bdbf495bc6b325fa17600c984c98b75cb",
+        "result": [
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "array",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "list",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "option",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "result",
+            "valid": 3
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "tuple",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "record",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "alias",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "variant",
+            "valid": 2
+          },
+          {
+            "invalidInput": true,
+            "invalidReply": true,
+            "name": "recursive",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc",
+        "tsc": "Version 5.9.3"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "installed-strict-typescript-callbacks",
+  "verifier": "46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39"
+}

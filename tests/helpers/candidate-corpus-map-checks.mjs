@@ -4,6 +4,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkCorpusTap,corpusPackages } from "../../scripts/lib/candidate-npm-corpus.mjs";
+import { addDirectNpmSlices } from "../../scripts/lib/candidate-direct-npm-cells.mjs";
+import { sha256 } from "../../src/capsule/node.mjs";
 
 const run = (...args)=>execFileSync(process.execPath,["scripts/candidate-corpus-map.mjs",...args],{encoding: "utf8"});
 test("historical join reconciles 4,760 distinct required cells across 17 consumers", () => {
@@ -15,17 +17,38 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.equal(s.distinctCandidateComponents,20);
 	assert.deepEqual(s.componentMatches,[]); assert.deepEqual(s.sharedRuntimeMatches,[]);
 	assert.deepEqual(s.firstNpmBatch.potentialCells,{primitive: 890,collection: 240});
+	assert.deepEqual(s.firstNpmBatch.acceptedCells,{primitive: 890,collection: 240});
 });
 
 test("map links type, author route and position to the original consumer commands and archives", () => {
 	const rows = run("--rows","node-typescript").trimEnd().split("\n").map(s=>JSON.parse(s));
 	assert.equal(new Set(rows.map(r=>r.cell)).size,280);
+	assert.equal(rows.filter(r=>r.candidateSlices.length).length,226);
+	assert.ok(!rows.find(r=>r.cell==="node-typescript/char/ordinary-source/parameter").candidateSlices.length);
 	const callbacks = rows.filter(r=>r.cell.endsWith("/callback-result") && r.references.includes("npm-callables-installed"));
 	assert.equal(callbacks.length,38);
 	assert.ok(callbacks.every(r=>r.firstNpmBatch));
 	const source = JSON.parse(run("--sources","npm-callables-installed"));
 	assert.ok(source.tests.includes("tests/component-callables.test.mjs"));
 	assert.ok(source.artifacts.some(a=>a.path==="reviewed-ir/callables-1.0.0.tgz"));
+});
+
+test("direct npm credit rejects swapped handoffs, absent compiler rejections, missing shapes and edited browser originals",()=>{
+	const dir = new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url);
+	const read = name=>readFileSync(new URL(name+".json",dir)), ledger = JSON.parse(read("ledger"));
+	const slices = ()=>new Map(["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"].map(k=>[k,[]]));
+	for(const [name,edit] of [
+		["npm-strict-records",r=>r.routes[0].result.rejectedFields.pop()]
+		, ["npm-strict-callbacks",r=>{r.results.callables[0].component = r.results.callables[1].component;}]
+		, ["npm-strict-callbacks",r=>r.results["structured-callables"][0].result.pop()]
+		, ["npm-strict-callbacks",r=>{r.results.callables[0].result[0].invalidReply = false;}]
+		, ["npm-direct-corpus",r=>{r.originals.records.second.report = r.originals.callables.second.report;}]
+	]) {
+		const r = JSON.parse(read(name)); edit(r); const raw = Buffer.from(JSON.stringify(r));
+		const pin = {...ledger.npmDirectCorpus,[name]: sha256(raw)};
+		assert.throws(()=>addDirectNpmSlices(slices(),{...ledger,npmDirectCorpus: pin},k=>k===name ? raw : read(k)));
+	}
+	assert.throws(()=>addDirectNpmSlices(slices(),ledger,k=>k==="npm-report-records" ? read("npm-report-callables") : read(k)));
 });
 
 test("no scheduled matrix or silently skipped installed case can satisfy the focused batch", () => {

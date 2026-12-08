@@ -13,14 +13,18 @@ import { verifyComponentPackageReceipt } from "../../src/release/component-packa
  * The TypeScript compiler is a downstream tool. Nothing elaborates or compiles Lean.
  *
  * @param handoff - Directory containing the original component and runtime tarballs.
+ * @param pkg - Reviewed fixture package.
  */
-export async function runStrictRecordCaller(handoff)
+export async function runStrictNpmCaller(handoff,pkg = "records")
 {
 	const dir = await realpath(handoff), receiptPath = join(dir,"component-package-receipt.json");
 	const checked = await verifyComponentPackageReceipt({receiptPath});
-	assert.equal(checked.package,"records@1.0.0");
+	assert.ok(["records","callables","structured"].includes(pkg));
+	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
-	const caller = await readFile(new URL("../../tests/fixtures/candidate-npm-consumers/records.ts",import.meta.url));
+	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
+	const caller = await readFile(new URL(pkg+".ts",files));
+	const helper = pkg==="records" ? null : await readFile(new URL("callback-check.ts",files));
 	const npm = await realpath(join(dirname(process.execPath),"npm")), tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc");
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
@@ -30,16 +34,39 @@ export async function runStrictRecordCaller(handoff)
 		const run = args=>execFileSync(process.execPath,args,{cwd: root,env,encoding: "utf8",timeout: 90000}).trim();
 		await writeFile(join(root,"package.json"),canonicalJson({private: true,type: "module"}));
 		await writeFile(join(root,"caller.ts"),caller);
+		if(helper) await writeFile(join(root,"callback-check.ts"),helper);
 		run([npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(root,"cache"),join(dir,receipt.runtime.archive),join(dir,receipt.package.archive)]);
-		run([tsc,"--strict","--skipLibCheck","false","--target","ES2022","--module","NodeNext","--lib","ES2022,DOM,ESNext.Disposable","caller.ts"]);
-		const result = JSON.parse(run(["caller.js"])), expected = ["unit","flag","u8","u16","u32","u64","i8","i16","i32","i64","natural","integer","f32","f64","text","bytes","char","usize","isize"];
-		assert.deepEqual(result,{fields: expected,rejectedFields: expected,emptyArray: true,nestedArrays: true,independentCopies: true});
-		const declaration = await readFile(join(root,"node_modules/records/index.d.ts"));
+		// Do not let the choice of scratch filesystem pull ambient @types from ancestor workspaces.
+		// Imported package declarations and the complete standard library are still type-checked.
+		await writeFile(join(root,"tsconfig.json"),canonicalJson({compilerOptions: {
+			strict: true,skipLibCheck: false,target: "ES2022",module: "NodeNext"
+			, lib: ["ES2022","DOM","ESNext.Disposable"],types: []
+		}
+		, files: ["caller.ts"]}));
+		run([tsc,"--project","tsconfig.json"]);
+		const result = JSON.parse(run(["caller.js"]));
+		if(pkg==="records")
+		{
+			const expected = ["unit","flag","u8","u16","u32","u64","i8","i16","i32","i64","natural","integer","f32","f64","text","bytes","char","usize","isize"];
+			assert.deepEqual(result,{fields: expected,rejectedFields: expected,emptyArray: true,nestedArrays: true,independentCopies: true});
+		}
+		else
+		{
+			const names = pkg==="callables" ? ["unit","bool","uint8","uint16","uint32","uint64","int8","int16","int32","int64","nat","int","float32","float64","string","bytes","char","usize","isize"] : ["array","list","option","result","tuple","record","alias","variant","recursive"];
+			assert.deepEqual(result.map(row=>row.name),names);
+			for(const row of result)
+			{
+				assert.ok(row.valid >= (row.name==="unit" ? 1 : 2));
+				assert.equal(row.invalidInput,true); assert.equal(row.invalidReply,true);
+			}
+		}
+		const declaration = await readFile(join(root,"node_modules",pkg,"index.d.ts"));
 		return {
 			receiptSha256: checked.receiptSha256
 			, component: receipt.package.sha256,runtime: receipt.runtime.sha256
 			, sourceSha256: sha256(caller),declarationsSha256: sha256(declaration)
 			, emittedSha256: sha256(await readFile(join(root,"caller.js")))
+			, ...helper ? {helper: sha256(helper),emittedHelper: sha256(await readFile(join(root,"callback-check.js")))} : {}
 			, compilerSha256: sha256(await readFile(join(dirname(tsc),"_tsc.js")))
 			, node: process.version,tsc: run([tsc,"--version"]),result
 		};

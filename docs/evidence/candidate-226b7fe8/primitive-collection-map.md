@@ -45,3 +45,23 @@ TMPDIR="$PWD/build" node scripts/replay-candidate-ts-records.mjs \
 ```
 
 The checker authenticates the ZIP against GitHub again, compares both clean builds, and records the source, declarations, emitted JavaScript and TypeScript compiler digests. It verifies `records` only, not the other npm packages or other languages.
+
+## Accepted scope
+
+The [hosted batch receipt](npm-direct-corpus.json), [strict records receipt](npm-strict-records.json), and [strict callbacks receipt](npm-strict-callbacks.json) qualify **1,130 distinct cells**. Each of the five npm profiles accounts for 226 cells, including both author routes. The [callables](npm-report-callables.json), [structured-callables](npm-report-structured-callables.json) and [records](npm-report-records.json) reports retain the browser versions, original package graph and host results. The reports were byte-identical between the two independent builds. The consumer and archive hashes are bound to the authenticated Actions upload.
+
+| Package | Positions exercised and matched to inventory | Cells |
+| --- | --- | ---: |
+| callables | Export arguments/results for 16 primitives; callback arguments/results for all 19 | 700 |
+| structured | Callback arguments/results for all nine collection shapes | 180 |
+| records | All 19 primitive record fields; array and record export arguments, results and fields | 250 |
+
+The same original JS checks ran in Node, three browser engines, mounted React, and workers. A separate strict TypeScript caller exercised boundary values, rejected malformed inputs and callback replies, and called the API again after rejection. Char and the platform-sized integers at **direct** parameter/result positions have different inventory witnesses, so they aren't counted here. To reproduce the callback supplement without downloading or compiling Lean again:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-ts-callbacks.mjs \
+  46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39 47994394749 \
+  build/npm-corpus-47994394749 build/ts-callbacks-47994394749
+```
+
+The [JVM batch](https://github.com/seanmorris/lean-bridge/actions/runs/48000637237) runs original Java and Kotlin public callers for primitive callbacks, structured callbacks and compounds. One test helper copies the already-created package-set handoff before its consumer removes it. The candidate producer, test bodies and downstream callers remain unchanged. The hosted job and its independent archive replay must pass before it can add cells.

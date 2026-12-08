@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { candidateGapRows, checkedCandidateSlices, nominalCandidateSlices } from "./lib/candidate-release-gaps.mjs";
 import { priorQualifications } from "./lib/candidate-prior-qualifications.mjs";
 import { nativePulseCells } from "./lib/candidate-native-pulse-cells.mjs";
+import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -18,6 +19,7 @@ assert.equal(ledger.candidate.slice(0,8),key);
 const verify = key==="95fcc027" ? checkedCandidateSlices : nominalCandidateSlices;
 const read = lane=>readFileSync(new URL(lane+".json",dir));
 const slices = verify(ledger,read), exact = key==="226b7fe8" ? nativePulseCells(ledger,read) : new Map();
+if(key==="226b7fe8") addDirectNpmSlices(slices,ledger,read);
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
