@@ -18,10 +18,11 @@ const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-depend
  * @param options.load - Import a helper from the pinned clean candidate.
  * @param options.route - Ordinary or reviewed author inputs.
  * @param options.facts - Verified archive identities.
+ * @param options.nodeOnly - Reinstall Node and TypeScript during offline replay; don't relaunch browsers.
  */
-export async function runDependentConsumers({handoff,scratch,load,route,facts})
+export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false})
 {
-	const {installedBrowserCorpus,browserFrameworkArchives}=await load("tests/helpers/type-corpus-browser.mjs");
+	const browsers=nodeOnly ? null : await load("tests/helpers/type-corpus-browser.mjs");
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
 	const receipt=JSON.parse(await readFile(join(handoff,"component-package-receipt.json"))),source=await readFile(caller);
 	const trees={};
@@ -41,11 +42,11 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts})
 	const clean=root=>({HOME: root,PATH: join(root,"bin"),NODE_PATH: "",LC_ALL: "C",npm_config_userconfig: "/dev/null",npm_config_update_notifier: "false",CC: "/unavailable/compiler",CXX: "/unavailable/compiler",LEAN_BRIDGE_LEAN: "/unavailable/lean",LEAN_BRIDGE_RUNTIME_ROOT: "/unavailable/runtime"});
 	const run=(root,args)=>execFileSync(process.execPath,args,{cwd: root,env: clean(root),encoding: "utf8",timeout: 120000}).trim();
 	const npm=await realpath(join(dirname(process.execPath),"npm")),profiles={};
-	for(const profile of ["node-javascript",...dependentBrowsers])
+	for(const profile of ["node-javascript",...nodeOnly ? [] : dependentBrowsers])
 	{
 		const root=join(scratch,profile);await mkdir(join(root,"bin"),{recursive: true});await symlink(process.execPath,join(root,"bin/node"));
 		await writeFile(join(root,"package.json"),canonicalJson({private: true,type: "module"}));
-		const framework=profile==="browser-react" ? await browserFrameworkArchives(root) : [];
+		const framework=profile==="browser-react" ? await browsers.browserFrameworkArchives(root) : [];
 		run(root,[npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(root,"empty-cache"),join(handoff,receipt.runtime.archive),join(handoff,receipt.package.archive),...framework.map(x=>join(root,x.archive))]);
 		await verifyTree(root);await writeFile(join(root,"javascript.mjs"),source);
 		const request={module: dependentPackage,profile,route};
@@ -62,7 +63,7 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts})
 			validateObservation: (observation,phase)=>{checkDependentBrowserResult(observation,profile);phases.push({...phase,observation});}
 			, beforeInstallRemoval: ()=>verifyTree(root)
 		};
-		const {browser}=await installedBrowserCorpus({library: {npmModule: dependentPackage},profile,root,framework,environment: clean(root),consumer});
+		const {browser}=await browsers.installedBrowserCorpus({library: {npmModule: dependentPackage},profile,root,framework,environment: clean(root),consumer});
 		profiles[profile]={browser,phases};
 		checkDependentBrowserRun(profile,profiles[profile],facts);
 	}
