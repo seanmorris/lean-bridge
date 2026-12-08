@@ -1,6 +1,20 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "installedFieldCorpus": {
+    "dotnet-collections": {
+      "sha256": "3b6dc1f7bbe396126d20248a58dd2588314199f5607d8e313dd830941b27505f",
+      "upload": 16173693373,
+      "digest": "sha256:9412349bed9e681f23428e10b2df1cb95f56653f207ed06aa3dcb7e58f862423",
+      "voComment": 6003
+    },
+    "rust-collections": {
+      "sha256": "9babbc83f31823f06929e81c29766eedc679ab9c8bcfda1bd6c558c4c711af6a",
+      "upload": 16173159250,
+      "digest": "sha256:50224d68e1113d267c7b301d41983edf02b932ad25a1900837609deae48b3642",
+      "voComment": 6003
+    }
+  },
   "nativeIoCorpus": {
     "journal-c": {
       "sha256": "920b8a4dbdc40e59f4119b8c0fb6d53f32f364103013627758436cb00e8a08f1",
