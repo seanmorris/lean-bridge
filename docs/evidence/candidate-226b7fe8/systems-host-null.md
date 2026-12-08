@@ -20,8 +20,30 @@ failing the final check. Results below apply to both authoring routes.
 The C and C++ packages include the library. Their pkg-config metadata tells
 the linker to record its installation directory; moving the directory leaves
 the executable pointing to its old location. The result is about finding the
-library, not the representation of null. It does not establish whether a
-different documented build or deployment route succeeds.
+library, not the representation of null.
+
+### What the linker recorded
+
+A [separate diagnostic job](https://github.com/seanmorris/lean-bridge/actions/runs/48152513061/job/147783104797)
+compared the shipped metadata without rewriting it. All 16 programs ran at the
+original location. Each executable was then moved with its package, without
+source, build cache, loader overrides, or the original directory.
+
+| Interface | After moving the program and package |
+| --- | --- |
+| Unmodified pkg-config: C, C++, WIT/WASI | Exit 127 on both author routes. The executable only searches the old installation path for the package libraries. |
+| Shipped CMake target: C, C++ | Exit 127 by default. With the ordinary CMake application option `CMAKE_BUILD_RPATH_USE_ORIGIN=ON`, the same target passes using an executable-relative path. |
+| CMake importing the WIT/WASI pkg-config target with that option | Passes. Its search path contains **both** the stale absolute path and a working executable-relative fallback. |
+
+The option is useful to application developers. It does not repair the default
+package metadata or add any matrix credit. The [diagnostic receipt](systems-link-audit.json)
+records the archive, pkg-config flags, executable, linker search paths, and exit
+status for each comparison. Reproduce the receipt with Actions read access:
+
+```sh
+node scripts/check-candidate-systems-link-audit.mjs linkage.json
+cmp linkage.json docs/evidence/candidate-226b7fe8/systems-link-audit.json
+```
 
 The [stored receipt](systems-host-null.json) includes all outcomes, the Cargo
 dependency lock, and the inspected archive and runtime hashes. To reproduce
