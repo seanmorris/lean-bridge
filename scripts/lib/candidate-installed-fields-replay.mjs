@@ -8,6 +8,7 @@ import { readClosedPackageZip } from "../../tests/helpers/closed-package-zip.mjs
 import { readOwnedPerlCallbackVariantTar as untar } from "../../tests/helpers/owned-perl-callback-result-variant-archives.mjs";
 import { checkNominalPrimitiveSubtypeRubyArchive as gemFiles } from "../../tests/helpers/nominal-primitive-subtype-ruby-archive.mjs";
 import { primitiveFields } from "../../tests/helpers/record-fixture.mjs";
+import { pythonTypingWheels } from "../../tests/helpers/python-wheel-install.mjs";
 import { checkInstalledCollections,collectionHosts } from "./candidate-installed-collections.mjs";
 import { inspectCorpusWheel } from "./candidate-python-corpus.mjs";
 import { checkRustVendor } from "./candidate-rust-corpus.mjs";
@@ -15,6 +16,24 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 const srcNames={python: "python.py",ruby: "ruby.rb",dotnet: "dotnet.cs",rust: "rust.rs"};
 const facade={python: "lean_collections/__init__.pyi",ruby: "lib/lean_bridge/collections.rb",dotnet: "lean-bridge/dotnet/src/LeanBridge.Collections/Api.cs",rust: "src/lib.rs"};
+/**
+ * Compare the relocated interpreter's installed dependency with the two offline wheel pins.
+ *
+ * @param o - One original installed caller record.
+ * @param i - Its ordered 3.11 minimum/current or 3.12 standard selection.
+ */
+export function checkInstalledPythonFeed(o,i)
+{
+	assert.equal(o.resolvedOffline,true);assert.equal(o.installedDependencyUnchanged,true);
+	assert.deepEqual(o.requires,['typing_extensions (<5,>=4.6); python_version < "3.12"']);
+	if(i===2)
+	{assert.deepEqual([o.dependency,o.installedDependency],[null,null]);return;}
+	assert.ok(i===0 || i===1);const version=i===0 ? "4.6.0" : "4.16.0",wheel=o.dependency;
+	assert.deepEqual([wheel.name,wheel.version,wheel.archive,wheel.sha256,o.installedDependency.version],["typing_extensions",version,"typing_extensions-"+version+"-py3-none-any.whl",pythonTypingWheels[version],version]);
+	assert.ok(wheel.bytes>0);const files=o.installedDependency.files;
+	for(const p of ["typing_extensions.py","typing_extensions-"+version+".dist-info/METADATA"])
+	{assert.ok(files[p].bytes>0);assert.match(files[p].sha256,/^[a-f0-9]{64}$/u);}
+}
 /**
  * Do not infer fields just because an array or a record exists. Check the
  * program that inspects the scalar record, changes its fields, and shuffles a nested record.
@@ -100,11 +119,12 @@ export async function replayInstalledFields(root,host,events,verifier,original)
 			if(review)
 			{assert.equal(review.path,"reviewed.binding-ir.json");assert.equal(sha256(await file(pass,p,review.path)),review.sourceSha256);}
 			else for(const d of ["Collections.recordInspect","Collections.recordShuffle"]) assert.ok(cfg.exports.includes(d),d);
-			for(const o of host==="python" ? r.installations : [r])
+			for(const [floor,o] of (host==="python" ? r.installations : [r]).entries())
 			{
 				assert.equal(o.installedReceiptSha256,inner);assert.deepEqual(o.installedFiles,m.files);
 				if(host==="python")
 				{
+					checkInstalledPythonFeed(o,floor);
 					assert.equal(o.python,o.name==="3.12-standard" ? "3.12.16" : "3.11.18");
 					assert.equal(new Set(o.public.loadedLibraries.map(l=>l.path)).size,4);
 					for(const {path,bytes,sha256: digest} of o.public.loadedLibraries) assert.deepEqual(m.files[path],{bytes,sha256: digest});

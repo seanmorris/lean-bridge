@@ -9,7 +9,7 @@ import { collectionHosts,installedCollectionCalls } from "../../scripts/lib/cand
 import { addInstalledFieldCells } from "../../scripts/lib/candidate-installed-fields-cells.mjs";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { primitiveFields } from "./record-fixture.mjs";
-import { installedFieldWitness } from "../../scripts/lib/candidate-installed-fields-replay.mjs";
+import { installedFieldWitness,checkInstalledPythonFeed } from "../../scripts/lib/candidate-installed-fields-replay.mjs";
 import { checkInstalledFieldsOrigin,installedFieldLane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
@@ -60,7 +60,12 @@ for(const host of Object.keys(collectionHosts)) test(host+" requires the origina
 		assert.throws(()=>installedCollectionCalls(caller,host));
 		const offline=structuredClone(row);(host==="python" ? offline.installations[1] : offline).offlineInstall=false;assert.throws(()=>installedCollectionCalls(offline,host));
 		if(host==="python")
-		{const wrong=structuredClone(row);wrong.installations[2]=wrong.installations[1];assert.throws(()=>installedCollectionCalls(wrong,host));}
+		{
+			const wrong=structuredClone(row);wrong.installations[2]=wrong.installations[1];assert.throws(()=>installedCollectionCalls(wrong,host));
+			row.installations.forEach(checkInstalledPythonFeed);
+			for(const edit of [x=>{x[2].installedDependency=x[0].installedDependency;},x=>{x[0].dependency.sha256=x[1].dependency.sha256;},x=>{x[1].resolvedOffline=false;}])
+			{const copy=structuredClone(row.installations);edit(copy);assert.throws(()=>copy.forEach(checkInstalledPythonFeed));}
+		}
 	}
 });
 test("a successful matrix sibling, setup-only run, rerun or expired archive cannot qualify Ruby",()=>{
