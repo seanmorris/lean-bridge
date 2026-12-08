@@ -18,6 +18,8 @@ The [finite specialization receipt](npm-specializations.md) adds 30 positions
 for polymorphic exports, implicit arguments, and typeclass instances on five
 installed npm hosts and both authoring routes. These are distinct from the
 [direct dependent signature](npm-direct-dependent.json).
+The [native specialization receipt](native-specializations.md) adds 12 more on
+C and C++ using four separately authenticated native release archives.
 
 The [four-ABI Perl run](https://github.com/seanmorris/lean-bridge/actions/runs/48101585950/job/147602034645)
 and its [replayed receipt](perl-structured-callables.json) add **52 collection

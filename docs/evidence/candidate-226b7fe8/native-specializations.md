@@ -20,17 +20,17 @@ concrete control must compile a second time. A missing or broken header fails
 the control; it cannot masquerade as the expected refusal.
 
 To [replay the original uploads](../../../scripts/replay-candidate-native-specializations.mjs)
-after a successful first attempt, use a clean candidate checkout, its locked
+from the [successful first attempt](https://github.com/seanmorris/lean-bridge/actions/runs/48121417082/job/147672714496), use a clean candidate checkout, its locked
 Node dependencies, GCC, G++ and Boost headers. Set `LEAN_BRIDGE_NATIVE_REPLAY_BOOST_INCLUDE`
 only if the system Boost headers are outside the compiler's search path.
 
 ```sh
-node scripts/replay-candidate-native-specializations.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" "$JOB_ID" build/native-specializations-replay.json
+node scripts/replay-candidate-native-specializations.mjs "$CANDIDATE_CHECKOUT" 48121417082 147672714496 build/native-specializations-replay.json
 ```
 
 Replay reads the two route uploads in sequence. It reconstructs the author
 inputs from candidate Git blobs, verifies every packaged file and the matching
 hosted executions, and repeats the positive and negative header compilations.
-The runtime traces belong to the hosted runner, not the local replay. These
-are 12 possible cases (three signature properties, two hosts, two authoring
-routes); an earlier report or a producer preflight does not count.
+The runtime traces belong to the hosted runner, not the local replay. The
+[accepted receipt](native-specializations.json) covers 12 cases: three signature
+properties, two hosts and two authoring routes.

@@ -10,6 +10,26 @@ import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.
 import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
 import {checkNativeSignatureTrace} from "../../scripts/lib/candidate-native-specialization-replay.mjs";
+import {readFileSync} from "node:fs";
+import {addNativeSignatureCells} from "../../scripts/lib/candidate-native-signature-cells.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+
+test("native signature credit requires both real placed packages, the original callers and restored compiler controls",()=>{
+	const name="native-specializations",read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const l=JSON.parse(read("ledger")),m=new Map();assert.equal(addNativeSignatureCells(m,l,read),12);
+	assert.throws(()=>addNativeSignatureCells(m,l,read));assert.equal(m.size,12);
+	for(const mutate of [
+		r=>{r.routes[0].rows[1].checks=2016;}
+		, r=>{r.routes[1].rows[0].probes.recovery=false;}
+		, r=>{delete r.routes[1].rows[1].probes.refused.choose;}
+		, r=>{r.routes[1].rows[0].source=r.routes[0].rows[1].source;}
+		, r=>{r.routes[0].archives.pop();}
+		, r=>{r.routes[0].comparison=r.routes[1].comparison;}
+	]){
+		const r=JSON.parse(read(name));mutate(r);const b=canonicalJson(r),out=new Map(),pin={...l.nativeSpecializations,sha256: sha256(b)};
+		assert.throws(()=>addNativeSignatureCells(out,{...l,nativeSpecializations: pin},()=>b));assert.equal(out.size,0);
+	}
+});
 
 test("native relocation checks both loaded libraries and the host-specific installed assertion count",()=>{
 	const historical=JSON.parse(execFileSync("git",["show","226b7fe8:docs/evidence/native-specialization-closure-20261010/c-family.json"]));
