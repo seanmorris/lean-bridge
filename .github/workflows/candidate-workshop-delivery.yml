@@ -1,0 +1,65 @@
+name: Installed Workshop task settlement from accepted archives
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  delivery:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-workshop-delivery/{0}', github.sha) }}
+    name: Settle installed Workshop tasks in five downstream hosts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the downstream verifier and callers
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/fixtures
+            tests/helpers
+      - name: Check out the pinned consumer installation helpers
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned clients and browser engines
+        timeout-minutes: 21
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Verify the original archives and execute the relocated clients
+        timeout-minutes: 12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ../verifier/scripts/run-candidate-workshop-delivery.mjs "$PWD" "$GITHUB_WORKSPACE/delivery.json"
+      - name: Retain the client observations and original archive identities
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-workshop-delivery-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: delivery.json
+          if-no-files-found: error
+          retention-days: 30
