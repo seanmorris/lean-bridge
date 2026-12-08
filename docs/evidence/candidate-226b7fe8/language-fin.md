@@ -34,6 +34,13 @@ one of the 34 expected proof refusals and does not count as installed evidence.
 Replies inside an `Option` have a possible fallback (`none`) and need their
 own installed tests.
 
+The [optional-reply compiler check](language-fin-option-preflight.json) passed
+on both authoring routes using the unmodified `FinReplies.lean`. The [downstream
+clients](../../../tests/fixtures/candidate-option-fin-consumers) check `none`,
+valid and invalid `some` values, and a later callback that must not run after
+an invalid reply. They exercise `Fin 0`, `Fin 5` and a bound wider than 64
+bits. Passing the compiler check alone adds no installed cases.
+
 To verify the original uploads and reproduce the separate compiler control,
 use a clean checkout of the pinned candidate and new output paths:
 

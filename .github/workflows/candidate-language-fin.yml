@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   languages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-language-fin/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-language-fin/{0}', github.sha) || github.event.ref == format('ci/vo1224-option-fin/{0}', github.sha)) }}
     name: Installed bounded callbacks on two CPythons, MRI and Rust
     runs-on: ubuntu-24.04
     timeout-minutes: 115
     env:
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_BRIDGE_FIN_SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-option-fin/') && 'option-fin' || 'language-fin' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -31,6 +32,8 @@ jobs:
             scripts
             src
             tests/fixtures/candidate-fin-consumers
+            tests/fixtures/candidate-option-fin-consumers
+            tests/helpers
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -89,7 +92,7 @@ jobs:
       - name: Retain ordinary Fin packages and installed clients
         uses: actions/upload-artifact@v7
         with:
-          name: candidate-language-fin-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: candidate-${{ env.LEAN_BRIDGE_FIN_SUITE }}-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
           path: fin/ordinary/
           compression-level: 0
           if-no-files-found: error
@@ -97,7 +100,7 @@ jobs:
       - name: Retain reviewed Fin packages and installed clients
         uses: actions/upload-artifact@v7
         with:
-          name: candidate-language-fin-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: candidate-${{ env.LEAN_BRIDGE_FIN_SUITE }}-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
           path: fin/reviewed/
           compression-level: 0
           if-no-files-found: error

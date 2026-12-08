@@ -6,10 +6,6 @@ import {basename,join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {finBoundaryOutput,finLanguages} from "./candidate-language-fin.mjs";
 
-const check=(profile,original,boundary)=>{
-	assert.deepEqual([original.stderr,original.stdout,boundary.stderr,boundary.stdout],["","callback-fin-language-ok:"+finLanguages[profile].checks+"\n","",finBoundaryOutput]);
-	return [original.stdout,boundary.stdout];
-};
 /**
  * Install an exact archive with no author in scope, then relocate the resulting deployment.
  *
@@ -18,6 +14,11 @@ const check=(profile,original,boundary)=>{
 export async function runLanguageFinClient(options)
 {
 	const {profile,load,handoff,pkg,source,bounds,env,python,deps}=options,{ext}=finLanguages[profile],[file]=pkg.artifacts;
+	const policy=options.policy??{success: "callback-fin-language-ok",checks: finLanguages[profile].checks,boundary: finBoundaryOutput,module: "lean_reviewedcallbacks"};
+	const check=(original,boundary)=>{
+		assert.deepEqual([original.stderr,original.stdout,boundary.stderr,boundary.stdout],["",policy.success+":"+policy.checks+"\n","",policy.boundary]);
+		return [original.stdout,boundary.stdout];
+	};
 	assert.equal(pkg.artifacts.length,1);const root=await mkdtemp(join(tmpdir(),"lb-fin-language-")),original=join(root,"install"),moved=join(root,"relocated");
 	const observations=[],extra={};try
 	{
@@ -26,7 +27,7 @@ export async function runLanguageFinClient(options)
 			const {installCopiedConsumer,runCopied,copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
 			await mkdir(join(original,"dependencies"),{recursive: true});
 			await copyFile(deps.path,join(original,"dependencies",deps.record.archive));
-			const got=await installCopiedConsumer({profile,consumer: original,handoff,packages: [pkg],environment: env,dependencies: deps.record,fixture: {source: ()=>source.toString(),success: "callback-fin-language-ok",expectedChecks: finLanguages.rust.checks}});
+			const got=await installCopiedConsumer({profile,consumer: original,handoff,packages: [pkg],environment: env,dependencies: deps.record,fixture: {source: ()=>source.toString(),success: policy.success,expectedChecks: policy.checks}});
 			assert.equal(got.consumerSha256,sha256(source));assert.ok(got.offlineInstall && got.compilerFreePath);
 			const app=join(original,"rust");await mkdir(join(app,"src/bin"),{recursive: true});await writeFile(join(app,"src/bin/bounds.rs"),bounds,{flag: "wx"});
 			const lock=sha256(await readFile(join(app,"Cargo.lock")));
@@ -40,7 +41,7 @@ export async function runLanguageFinClient(options)
 			{
 				if(relocated) await rename(bin,moved);
 				const loc=relocated?moved:bin,run=n=>runCopied(join(loc,n),[],loc,{...copiedCleanEnvironment,CARGO_HOME: "/unavailable",RUSTC: "/unavailable"});
-				observations.push({relocated,outputs: check(profile,await run("consumer"),await run("bounds"))});
+				observations.push({relocated,outputs: check(await run("consumer"),await run("bounds"))});
 			}
 			Object.assign(extra,{lock,executables: digest,registry: deps.record.sha256,sourceRemoved: true});
 		}
@@ -52,7 +53,7 @@ export async function runLanguageFinClient(options)
 			if(profile==="python")
 			{
 				const {installFinContainerEdgePython,runFinContainerEdgePython}=await load("tests/helpers/fin-container-edge-python-closure.mjs");
-				const {context}=await installFinContainerEdgePython({baseCommand: await realpath(python),root: original,archive,archiveSha256: file.sha256,receiptPath: "lean_reviewedcallbacks/lean_bridge/package-receipt.json"});
+				const {context}=await installFinContainerEdgePython({baseCommand: await realpath(python),root: original,archive,archiveSha256: file.sha256,receiptPath: policy.module+"/lean_bridge/package-receipt.json"});
 				execute=(loc,n)=>runFinContainerEdgePython({...context,venv: join(loc,"venv")},[n+".py"],loc);
 				Object.assign(extra,{version: context.python,interpreter: context.interpreter.sha256,inner: context.receiptSha256,baseline: context.baselineSha256});
 			}
@@ -67,7 +68,7 @@ export async function runLanguageFinClient(options)
 			{
 				if(relocated) await rename(original,moved);const loc=relocated?moved:original;
 				for(const [n,b] of [["original",source],["bounds",bounds]]) assert.deepEqual(await readFile(join(loc,n+"."+ext)),b);
-				observations.push({relocated,outputs: check(profile,await execute(loc,"original"),await execute(loc,"bounds"))});
+				observations.push({relocated,outputs: check(await execute(loc,"original"),await execute(loc,"bounds"))});
 			}
 		}
 		return {archive: file.sha256,source: sha256(source),bounds: sha256(bounds),observations,...extra};

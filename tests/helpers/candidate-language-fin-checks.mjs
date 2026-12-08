@@ -11,6 +11,7 @@ import {languageFinContract,finLanguageTrees,finBoundaryOutput} from "../../scri
 import {checkLanguageFinTrace} from "../../scripts/lib/candidate-language-fin-replay.mjs";
 import {checkFinVendor} from "../../scripts/lib/candidate-language-fin-archives.mjs";
 import {addLanguageFinCells} from "../../scripts/lib/candidate-language-fin-cells.mjs";
+import {optionRepliesReview,optionReplyContract,optionReplyTrees} from "../../scripts/lib/candidate-fin-option-replies.mjs";
 import {callbackFinReviewedIr} from "./callback-fin-fixture.mjs";
 import {reviewedCallbackFinReview} from "./reviewed-callback-fin-fixture.mjs";
 
@@ -81,4 +82,18 @@ test("the exact ledger admits 12 distinct arguments and fields and keeps all six
 		const edited={...ledger,languageFin: {...ledger.languageFin,sha256: sha256(raw)}};
 		assert.throws(()=>addLanguageFinCells(m,edited,n=>n==="language-fin"?raw:read(n)));assert.equal(m.size,0);
 	}
+});
+test("the independently reviewed application reply is optional, bounded and borrowed on both compiler routes",()=>{
+	const evidence=new URL("../../docs/evidence/candidate-226b7fe8/language-fin-option-preflight.json",import.meta.url);
+	const bytes=readFileSync(evidence),r=JSON.parse(bytes);assert.equal(sha256(bytes),"7e0c44d120a4431851f0499f5fc76bd1029e78740c21ffc8f00991fa07bc7ef9");
+	const ir=optionRepliesReview(),contract=optionReplyContract(ir);assert.equal(sha256(canonicalJson(ir)),r.review);assert.equal(contract.direction,"application-to-lean");
+	assert.deepEqual(r.routes.map(v=>[v.route,v.sourceTree]),Object.entries(optionReplyTrees));
+	for(const entry of r.routes) for(const [name,decision] of Object.entries(contract.calls))
+		assert.deepEqual(entry.checks["FinReplies."+name],{kind: "option",arguments: [{kind: "fin",bound: decision.bound}]});
+	for(const mutate of [
+		m=>{m.declarations[0].parameters[0].ownership="lease";}
+		, m=>{m.types.find(t=>t.id===contract.calls.none0.callback).source.extensions["lean-lang.org/refinements"].result.arguments[0].bound="1";}
+		, m=>{m.types.find(t=>t.id===contract.calls.wide.callback).callable.result.type={kind: "primitive",name: "nat"};}
+		, m=>{m.declarations.find(d=>d.name==="twice").parameters.pop();}
+	]){const m=structuredClone(ir);mutate(m);assert.throws(()=>optionReplyContract(m));}
 });
