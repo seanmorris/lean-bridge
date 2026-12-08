@@ -9,15 +9,15 @@ permissions:
 
 jobs:
   candidate-npm-corpus:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha))) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'Installed dependent two-argument signature in five npm hosts' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'Installed Subtype and checked-record callbacks in five npm hosts' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha))) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'Installed borrowed and leased Tariff functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'Installed dependent two-argument signature in five npm hosts' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'Installed Subtype and checked-record callbacks in five npm hosts' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       EMCC_CORES: "2"
       LEAN_NUM_THREADS: "1"
-      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'npm-direct-dependent' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'npm-checked' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
+      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'npm-tariff' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'npm-direct-dependent' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'npm-checked' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
     defaults:
       run:
         working-directory: candidate
@@ -62,6 +62,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
+          if [[ "$NPM_LANE" == npm-tariff ]]; then
+            node ../verifier/scripts/run-candidate-npm-tariff.mjs "$PWD" --preflight
+          fi
           if [[ "$NPM_LANE" == npm-checked ]]; then
             node ../verifier/scripts/preflight-candidate-checked-registration.mjs --prepare "$PWD"
           fi
@@ -75,12 +78,31 @@ jobs:
           set -euo pipefail
           mkdir -p build
           df -h "$PWD" /nix
-          nix build .#component-build-engine --out-link build/locked-lake-engine
+          if [[ "$NPM_LANE" != npm-tariff ]]; then
+            nix build .#component-build-engine --out-link build/locked-lake-engine
+            test -x build/locked-lake-engine/bin/lean-bridge-component-engine
+          fi
           bash scripts/build-lean-link-spike.sh
-          test -x build/locked-lake-engine/bin/lean-bridge-component-engine
           test -s build/lean-link-spike/lazy/main.wasm
+      - name: Build and execute installed Tariff functions on both routes
+        if: env.NPM_LANE == 'npm-tariff'
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-tariff.mjs "$PWD" "$GITHUB_WORKSPACE/tariff"
+      - name: Retain original Tariff handoffs and installed calls
+        if: always() && env.NPM_LANE == 'npm-tariff'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-tariff-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: tariff/
+          if-no-files-found: error
+          retention-days: 30
       - name: Run the unmodified candidate consumers twice in fresh directories
-        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent'
+        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-tariff'
         env:
           LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
           LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
@@ -89,7 +111,7 @@ jobs:
           source scripts/env.sh
           node ../verifier/scripts/run-candidate-npm-corpus.mjs "$PWD" "$GITHUB_WORKSPACE/npm-corpus" "$NPM_LANE"
       - name: Retain only original handoffs, TAP and installed reports
-        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent'
+        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-tariff'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-${{ env.NPM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
