@@ -8,6 +8,15 @@ import {join} from "node:path";
 import test from "node:test";
 import {generateJavaScriptPackage} from "../../src/backends/javascript/generate.mjs";
 import {checkManagedSignatureResults} from "../../scripts/lib/candidate-managed-specialization-clients.mjs";
+import {checkManagedSignatureTrace} from "../../scripts/lib/candidate-managed-specialization-replay.mjs";
+import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
+import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
+import {checkInstalledRustSpecializations} from "../../scripts/lib/candidate-specialization-portable.mjs";
+import {checkRustAliasRefusals,rustAliasProbe} from "../../scripts/lib/candidate-portable-alias-controls.mjs";
+import {checkNativeSignatureTrace} from "../../scripts/lib/candidate-native-specialization-replay.mjs";
+import {readFileSync} from "node:fs";
+import {addNativeSignatureCells} from "../../scripts/lib/candidate-native-signature-cells.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 
 test("managed specializations require original and relocated outputs, correct instance choice, closed names and a wide Nat",()=>{
 	const wide=(1n<<130n)+7n;
@@ -19,14 +28,16 @@ test("managed specializations require original and relocated outputs, correct in
 		assert.throws(()=>checkManagedSignatureResults(profile,[[original,original],[bounds,""]]));assert.throws(()=>checkManagedSignatureResults(profile,[["specialization-ok:1\n","specialization-ok:1\n"],[bounds,bounds]]));
 	}
 });
-import {specializationSelection,specializedContract,checkSpecializedBrowserResult} from "../../scripts/lib/candidate-specialization.mjs";
-import {nativeSpecializationProbes} from "../../scripts/lib/candidate-native-specialization-probes.mjs";
-import {checkInstalledRustSpecializations} from "../../scripts/lib/candidate-specialization-portable.mjs";
-import {checkRustAliasRefusals,rustAliasProbe} from "../../scripts/lib/candidate-portable-alias-controls.mjs";
-import {checkNativeSignatureTrace} from "../../scripts/lib/candidate-native-specialization-replay.mjs";
-import {readFileSync} from "node:fs";
-import {addNativeSignatureCells} from "../../scripts/lib/candidate-native-signature-cells.mjs";
-import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+test("NuGet specialization evidence cannot substitute another restore, deployment, caller or package",()=>{
+	const pkg={archive: sha256("package"),manifest: sha256("manifest"),fileSet: sha256("file set")},src=sha256("original"),boundary=sha256("boundary");
+	const sources={"tests/fixtures/specialization-consumers/dotnet.cs": src,"scripts/fixtures/candidate-specializations/managed.cs": boundary};
+	const wide=(1n<<130n)+7n,out="specialization-ok:2030\n",checks="15,4,37,0,0\n"+[15,4,37,wide,2n*wide].join(",")+"\n";
+	const closure={packageFileSetSha256: pkg.fileSet,receiptSha256: pkg.manifest,interpreterSha256: sha256("host"),cacheFilesSha256: sha256("cache"),buildInputsSha256: sha256("inputs")};
+	const t={archive: pkg.archive,checks: 2030,observations: [["original",src,out],["boundary",boundary,checks]].map(([id,source,stdout])=>({id,source,original: stdout,relocated: stdout,closure: {...closure,deployedFilesSha256: sha256(id)}}))};
+	checkManagedSignatureTrace("dotnet",t,pkg,sources);
+	for(const change of [x=>{x.archive=sha256("uninstalled");},x=>{x.observations[1].source=src;},x=>{x.observations[1].closure={...x.observations[0].closure};},x=>{x.observations[1].closure.receiptSha256=sha256("other");},x=>{delete x.observations[0].closure.buildInputsSha256;},x=>{delete x.observations[0].relocated;}])
+	{const changed=structuredClone(t);change(changed);assert.throws(()=>checkManagedSignatureTrace("dotnet",changed,pkg,sources));}
+});
 
 test("Rust alias controls reject a bare payload only at the designated installed argument or result",{
 	skip: !process.env.LEAN_BRIDGE_CARGO || !process.env.LEAN_BRIDGE_RUSTC

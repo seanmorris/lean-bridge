@@ -15,6 +15,8 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {finLanguages} from "./candidate-language-fin.mjs";
 import {portableSignatureSourceSet} from "./candidate-specialization-portable.mjs";
 import {portableSignatureVerifier,replayPortableSignatureClients,signaturePortableSources} from "./candidate-portable-specialization-replay.mjs";
+import {managedSignatureExt,managedSignatureSources} from "./candidate-managed-specialization-clients.mjs";
+import {managedSignatureTargets,managedSignatureVerifier,replayManagedSignatureClients,signatureManagedSources} from "./candidate-managed-specialization-replay.mjs";
 
 export const nativeSignatureVerifier="c4e6a803173565b79580cec16e1cbc33c9795755";
 export const nativeSignatureRoutes=["ordinary-source","reviewed-ir"];
@@ -77,26 +79,29 @@ const inspectArchive=async({root,route,h,pkg,obs,modelBytes,binding,source,blob,
  * @param blob - Original candidate Git blob reader.
  * @param events - Authenticated first-attempt job output.
  * @param verifierBlob - Optional pinned verifier source reader for the portable cohort.
+ * @param cohort - Package family whose sources and uploads must agree.
  */
-export async function replayNativeSignatureRoute(root,route,blob,events,verifierBlob)
+export async function replayNativeSignatureRoute(root,route,blob,events,verifierBlob,cohort=verifierBlob?"portable":"c-family")
 {
 	assert.ok(nativeSignatureRoutes.includes(route));const scratch=await mkdtemp(join(tmpdir(),"lb-native-signature-check-"));
 	try
 	{
 		const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(c));
-		const portable=Boolean(verifierBlob),profiles=portable?Object.keys(finLanguages):hosts,targets=profiles.map(h=>portable?finLanguages[h].target:h);
-		assert.deepEqual([c.candidate,c.verifier,c.route],[corpusCandidate,portable?portableSignatureVerifier:nativeSignatureVerifier,route]);exactly(events,route+" candidate native specialization receipt "+sha256(raw));
-		const config=specializationSelection(route),cfg={...config.configuration,targets: Object.fromEntries(targets.map(h=>[h,{name: "specialized",version: "1.0.0"}]))};
+		const portable=cohort==="portable",managed=cohort==="managed",split=portable || managed;assert.ok(split || cohort==="c-family");assert.equal(Boolean(verifierBlob),split);
+		const profiles=managed?Object.keys(managedSignatureExt):portable?Object.keys(finLanguages):hosts,targets=managed?Object.keys(managedSignatureTargets):profiles.map(h=>portable?finLanguages[h].target:h);
+		assert.deepEqual([c.candidate,c.verifier,c.route],[corpusCandidate,managed?managedSignatureVerifier:portable?portableSignatureVerifier:nativeSignatureVerifier,route]);exactly(events,route+" candidate native specialization receipt "+sha256(raw));
+		const config=specializationSelection(route),cfg={...config.configuration,targets: managed?managedSignatureTargets:Object.fromEntries(targets.map(h=>[h,{name: "specialized",version: "1.0.0"}]))};
 		const project=join(scratch,"author"),sources={};await mkdir(project);
 		for(const name of fixtureFiles)
 		{const p=specializationFixture+"/"+name,b=blob(p);sources[p]=sha256(b);await writeFile(join(project,name),b,{flag: "wx"});}
 		for(const h of profiles)
 		{
-			const file=portable?signaturePortableSources.client(h):caller(h);sources[file]=sha256(blob(file));
-			if(portable)
-			{const b=signaturePortableSources.boundary(h);sources[b]=sha256(verifierBlob(b));}
+			const clients=managed?signatureManagedSources:signaturePortableSources,file=split?clients.client(h):caller(h);sources[file]=sha256(blob(file));
+			if(split)
+			{const b=clients.boundary(h);sources[b]=sha256(verifierBlob(b));}
 		}
 		if(portable)assert.equal(sha256(canonicalJson(sources)),portableSignatureSourceSet);assert.deepEqual(sources,c.sources);
+		if(managed)assert.equal(sha256(canonicalJson(sources)),managedSignatureSources);
 		for(const [file,data] of [["lean-bridge.exports.json",cfg],...config.reviewed?[["api.binding-ir.json",config.expected]]:[]])
 		{const b=await readFile(join(root,file));assert.equal(b.toString(),canonicalJson(data));await writeFile(join(project,file),b,{flag: "wx"});}
 		const {sourceTreeSha256: sourceTree}=await inspectLeanProject(project);
@@ -105,10 +110,11 @@ export async function replayNativeSignatureRoute(root,route,blob,events,verifier
 		const review=model.sourceIdentity.reviewedBindingIr;assert.equal(Boolean(review),config.reviewed);
 		if(review) assert.deepEqual([review.path,review.sourceSha256],["api.binding-ir.json",sha256(canonicalJson(config.expected))]);
 		const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(root,"handoff/package-set-receipt.json")});
-		assert.equal(receipt.source.treeSha256,sourceTree);assert.deepEqual(Object.keys(c.runs).sort(),profiles.filter(h=>!portable || !c.unavailable.includes(h)));assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets.sort());
-		const identity={receipt: result.receiptSha256,sourceTree,binding,model: sha256(modelBytes),archives: receipt.packages.map(p=>p.artifacts[0])};
+		assert.equal(receipt.source.treeSha256,sourceTree);assert.deepEqual(Object.keys(c.runs).sort(),profiles.filter(h=>!split || !c.unavailable.includes(h)).sort());assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets.sort());
+		const identity={receipt: result.receiptSha256,sourceTree,binding,model: sha256(modelBytes),archives: receipt.packages.flatMap(p=>p.artifacts)};
 		assert.deepEqual(c.builds,[identity,identity]);for(const pass of ["first","second"]) exactly(events,route+" "+pass+" verified native handoff "+identity.receipt);
 		if(portable)return {route,comparison: sha256(raw),sources,...identity,...await replayPortableSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
+		if(managed)return {route,comparison: sha256(raw),sources,...identity,...await replayManagedSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
 		const rows=[];for(const h of hosts)
 		{
 			exactly(events,route+" "+h+" source-free and relocated checks "+counts[h]);
