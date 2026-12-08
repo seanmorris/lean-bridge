@@ -32,7 +32,7 @@ import { addCallableIdentityCells } from "./lib/candidate-callable-identity.mjs"
 import { addPythonIdentityCells } from "./lib/candidate-python-identity.mjs";
 import { addDirectProofCells } from "./lib/candidate-proof-cells.mjs";
 import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
-import { addPerlCallableCells } from "./lib/candidate-perl-callable-cells.mjs";
+import { addPerlCallableCells,addPerlRecordCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addPerlIdentityCells } from "./lib/candidate-perl-identity.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
@@ -67,6 +67,7 @@ if(key==="226b7fe8")
 	addDirectProofCells(exact,ledger,read);
 	addPerlProofCells(exact,ledger,read);
 	addPerlCallableCells(exact,ledger,read);
+	addPerlRecordCells(exact,ledger,read);
 	addPerlIdentityCells(exact,ledger,read);
 	addNpmContractCells(exact,ledger,read);
 	addNestedBrowserCells(exact,ledger,read);

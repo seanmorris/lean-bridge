@@ -34,6 +34,26 @@ export const phpWasmFieldOrigin={
 };
 
 /**
+ * Bind a single first-attempt Perl field run to its exact tag, producer and terminal job.
+ *
+ * @param run - Selected original run ID; not sufficient on its own to qualify an archive.
+ * @param job - Selected original job ID.
+ */
+export function perlFieldOrigin(run,job)
+{
+	assert.ok([run,job].every(n=>Number.isSafeInteger(n) && n>0));
+	return {...installedSuiteLanes.perl
+		, only: "perl-collections"
+		, tag: "perl-collections"
+		, scope: "installed-four-abi-perl-record-fields"
+		, requireSuccess: true
+		, verifier: "110922a99be8a124818b70c1ba61e5a18df1657b"
+		, title: "Installed CPAN record fields across four ABIs and two install modes"
+		, run
+		, job};
+}
+
+/**
  * Only the incomplete structured suite moves to a second producer; the two
  * completed selections keep their immutable first-job identities.
  *

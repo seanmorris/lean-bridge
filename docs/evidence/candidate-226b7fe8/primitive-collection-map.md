@@ -361,3 +361,23 @@ node scripts/replay-candidate-record-field.mjs "$CANDIDATE_CHECKOUT" jvm-nested-
 ```
 
 The other nested selections are `jvm-nested-ordinary-result-only`, `jvm-nested-reviewed-full` and `jvm-nested-reviewed-result-only`. Use a new output filename for each. A nested route qualifies only when both its full and result-only packages pass. A second witness for a field already accepted from another package does not increase coverage.
+
+### Installed record fields in PHP, WIT/WASI and Perl
+
+The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48080552279/job/147527114895) built the Composer package twice and ran its weak and strict callers on both authoring routes. The [receipt](php-collections.json) covers 21 field types per route: 19 primitives, an array and a nested record. The earlier Shop package already covered five per route. The remaining **32 cases** count once each.
+
+Run the replay from the verification checkout with `CANDIDATE_CHECKOUT` pointing to a clean checkout at `226b7fe8`. Use a fresh output path. A replay downloads one original Actions archive, checks it against the job log and the installed files, then removes its temporary copy.
+
+```sh
+node scripts/replay-candidate-installed-fields.mjs "$CANDIDATE_CHECKOUT" php-native build/php-fields.json
+```
+
+For WIT/WASI, select `wit-wasi` instead of `php-native`. The PHP-Wasm replay uses [a separate job](https://github.com/seanmorris/lean-bridge/actions/runs/48082857861) that exercises Node and Chromium with the wasm32 runtime. Its twelve loading arrangements check the same field positions; they do not add twelve copies of each case.
+
+For a completed CPAN record job, use the run and job IDs from the original Actions URL:
+
+```sh
+node scripts/replay-candidate-perl-callables.mjs --records "$RUN_ID" "$JOB_ID" "$CANDIDATE_CHECKOUT" build/perl-fields.json
+```
+
+The Perl replay verifies the original package pair under four Perl configurations. Each runs both prebuilt-only and XS-only installation before and after relocation. XS-only installation may rebuild the two XS wrappers. The three loaded Lean libraries must still match the shipped bytes.

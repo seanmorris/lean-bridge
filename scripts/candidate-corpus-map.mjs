@@ -12,7 +12,7 @@ import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
 import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addPhpCorpusCells } from "./lib/candidate-php-cells.mjs";
 import { addPhpWasmCells } from "./lib/candidate-php-wasm-cells.mjs";
-import { addPerlCallableCells } from "./lib/candidate-perl-callable-cells.mjs";
+import { addPerlCallableCells,addPerlRecordCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
 import { addJvmArrayFieldCells } from "./lib/candidate-jvm-array-field.mjs";
@@ -53,6 +53,7 @@ addPhpCorpusCells(exact,ledger,read);
 addPhpWasmCells(exact,ledger,read);
 addPhpWasmFieldCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
+addPerlRecordCells(exact,ledger,read);
 addWitCorpusCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
@@ -92,6 +93,7 @@ const cFamilyAccepted = {primitive: 0,collection: 0};
 const phpAccepted = {primitive: 0,collection: 0};
 const phpWasmAccepted = {primitive: 0,collection: 0};
 const perlAccepted = {primitive: 0,collection: 0};
+const perlFields = {primitive: 0,collection: 0};
 const witAccepted = {primitive: 0,collection: 0};
 const payloadFieldAccepted = {primitive: 0,collection: 0};
 const nativeFieldAccepted = {primitive: 0,collection: 0},jvmFieldAccepted = {primitive: 0,collection: 0};
@@ -121,7 +123,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	{
 		const evidence=exact.get(row.id).evidence;
 		const group=["php-collections","wit-collections","php-wasm-collections"].includes(evidence) ? componentFieldAccepted : ["dotnet-collections","rust-collections","python-collections","ruby-collections"].includes(evidence) ? installedFieldAccepted
-			: evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
+			: evidence==="perl-collections" ? perlFields : evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
 				: evidence==="jvm-collections" ? jvmFieldAccepted : evidence==="native-collections" ? nativeFieldAccepted : ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 					: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
@@ -169,6 +171,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, phpCorpus: phpAccepted
 	, phpWasmCorpus: phpWasmAccepted
 	, perlPrimitiveCorpus: perlAccepted
+	, perlRecordFields: perlFields
 	, witCorpus: witAccepted
 	, structuredPayloadFields: payloadFieldAccepted
 	, nativeRecordFields: nativeFieldAccepted

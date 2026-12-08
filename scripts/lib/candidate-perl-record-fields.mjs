@@ -52,6 +52,24 @@ export function checkPerlRecordObservation(row,result,configuration,mode)
 	return sha256(canonicalJson(expected));
 }
 /**
+ * Bind the public observations to the actual traced install, including locally generated XS.
+ *
+ * @param reference - Original candidate test result for precisely this ABI.
+ * @param row - Relocated supplemental caller and interpreter.
+ * @param files - Installed file manifest already authenticated against both CPAN package traces.
+ */
+export function verifyPerlRecordInstall(reference,row,files)
+{
+	const {configuration,mode,result}=row;
+	assert.deepEqual([row.relocated,row.interpreter.executableSha256],[true,reference.perlSha256]);
+	const semantic=checkPerlRecordObservation(reference,result,configuration,mode);
+	assert.equal(semantic,row.semantic);
+	assert.deepEqual(files["lib/perl5/"+result.api],reference.installedFiles[result.api]);
+	for(const [k,digest] of Object.entries(result.native_libraries)) assert.equal(files["lib/perl5/"+k]?.sha256,digest,k);
+	return semantic;
+}
+
+/**
  * Run the original consumer before and after moving the whole installation; compare every loaded file to disk.
  *
  * @param input - Exact interpreter, archive pair, recorded original result and install configuration.
