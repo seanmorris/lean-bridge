@@ -54,6 +54,19 @@ export function perlFieldOrigin(run,job)
 }
 
 /**
+ * Select the immutable four-ABI structured callback producer, never the fields or primitive run.
+ *
+ * @param run - Original first-attempt run.
+ * @param job - Single hosted producer.
+ */
+export function perlStructuredOrigin(run,job)
+{
+	assert.ok([run,job].every(n=>Number.isSafeInteger(n) && n>0));
+	return {...installedSuiteLanes.perl,only:"perl-structured-callables",tag:"perl-structured-callables",scope:"installed-four-abi-perl-structured-callbacks",requireSuccess:true,
+		verifier:"ee9a6c39aa81680853236c37fd47da0f0bbe63c7",title:"Installed CPAN structured callbacks across four ABIs and two install modes",run,job};
+}
+
+/**
  * Only the incomplete structured suite moves to a second producer; the two
  * completed selections keep their immutable first-job identities.
  *

@@ -12,7 +12,7 @@ import { addPythonCorpusCells } from "./lib/candidate-python-cells.mjs";
 import { addCFamilyCells } from "./lib/candidate-c-family-cells.mjs";
 import { addPhpCorpusCells } from "./lib/candidate-php-cells.mjs";
 import { addPhpWasmCells } from "./lib/candidate-php-wasm-cells.mjs";
-import { addPerlCallableCells,addPerlRecordCells } from "./lib/candidate-perl-callable-cells.mjs";
+import { addPerlCallableCells,addPerlRecordCells,addPerlStructuredCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addWitCorpusCells } from "./lib/candidate-wit-cells.mjs";
 import { addPayloadFieldCells } from "./lib/candidate-structured-payload-fields.mjs";
 import { addJvmArrayFieldCells } from "./lib/candidate-jvm-array-field.mjs";
@@ -59,6 +59,7 @@ addPhpWasmFieldCells(exact,ledger,read);
 addPerlCallableCells(exact,ledger,read);
 addPerlRecordCells(exact,ledger,read);
 const perlDirectCollectionExports=addPerlCollectionExports(exact,ledger,read);
+const perlStructuredCallbacks=addPerlStructuredCells(exact,ledger,read);
 addWitCorpusCells(exact,ledger,read);
 addNativeUnitCells(exact,ledger,read);addDotnetUnitCells(exact,ledger,read);addJvmUnitCells(exact,ledger,read);
 const unitCallbackSupplements={};
@@ -137,7 +138,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 		{
 			assert.equal(row.family,"primitive");unitCallbackSupplements[row.profile]=(unitCallbackSupplements[row.profile]??0)+1;
 		}
-		else if(evidence==="perl-collection-exports") assert.equal(row.family,"collection");
+		else if(["perl-collection-exports","perl-structured-callables"].includes(evidence)) assert.equal(row.family,"collection");
 		else {assert.ok(group,evidence); group[row.family]++;}
 	}
 	family[row.family] = (family[row.family]??0)+1;
@@ -186,6 +187,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, perlPrimitiveCorpus: perlAccepted
 	, perlRecordFields: perlFields
 	, perlDirectCollectionExports
+	, perlStructuredCallbacks
 	, witCorpus: witAccepted
 	, structuredPayloadFields: payloadFieldAccepted
 	, nativeRecordFields: nativeFieldAccepted
