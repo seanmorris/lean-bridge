@@ -22,6 +22,7 @@ import { rubyCallerFacts } from "../../scripts/lib/candidate-ruby-corpus.mjs";
 import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs";
 import { addPythonCorpusCells,assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
 import { addCallableIdentityCells,directIdentityContract } from "../../scripts/lib/candidate-callable-identity.mjs";
+import { addPythonIdentityCells } from "../../scripts/lib/candidate-python-identity.mjs";
 import { checkProofArchiveCells } from "../../scripts/lib/candidate-proof-archive-cells.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { pythonPositionFacts } from "../../scripts/lib/candidate-python-positions.mjs";
@@ -113,6 +114,23 @@ test("direct identity cannot count different positions, forged installed tools o
 	]){
 		const receipt=JSON.parse(receiptBytes(key)); mutate(receipt); const bytes=Buffer.from(JSON.stringify(receipt)),empty=new Map();
 		assert.throws(()=>addCallableIdentityCells(empty,{...l,callableIdentity: {...l.callableIdentity,sha256: sha256(bytes)}},k=>k===key ? bytes : receiptBytes(k)));
+		assert.equal(empty.size,0);
+	}
+});
+
+test("Python identity rejects a sibling wheel, missing build, or cross-route caller trace without partial credit",()=>{
+	const ledger=JSON.parse(receiptBytes("ledger")),name="direct-callable-identity-python";
+	const good=new Map(); addPythonIdentityCells(good,ledger,receiptBytes); assert.equal(good.size,4);
+	assert.ok(good.has("python/callback/ordinary-source/parameter") && good.has("python/closure/reviewed-ir/result"));
+	for(const change of [
+		r=>{r.routes[0].archive=r.routes[1].archive;}
+		, r=>{r.routes[1].passes.pop();}
+		, r=>{r.routes[1].passes[1].trace=r.routes[0].passes[1].trace;}
+		, r=>{r.routes[0].passes[1].contract.closure.position="parameter";}
+	]){
+		const receipt=JSON.parse(receiptBytes(name)); change(receipt);
+		const bytes=Buffer.from(JSON.stringify(receipt)),empty=new Map();
+		assert.throws(()=>addPythonIdentityCells(empty,{...ledger,pythonIdentity: {...ledger.pythonIdentity,sha256: sha256(bytes)}},k=>k===name ? bytes : receiptBytes(k)));
 		assert.equal(empty.size,0);
 	}
 });
@@ -565,9 +583,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.primitive.withCandidateSlice,2016);
 	assert.equal(families.collection.withCandidateSlice,874);
 	assert.equal(families.proof.withCandidateSlice,68);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),3070);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3662);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,40],[0,102,0],[0,136,12]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),3074);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),3658);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,44],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
 

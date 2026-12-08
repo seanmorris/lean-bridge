@@ -1,0 +1,97 @@
+{
+  "caller": "d0d2a54a230dac528999465904577b06fe3c5151476d376fd939c4463299d517",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "leanSource": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+  "routes": [
+    {
+      "archive": "a2dc770380f8d09d102a55bf84bc7bb2f29775e73fb3bc440a15418c3e0a21b4",
+      "passes": [
+        {
+          "binding": "f735ce00b5e28fd358635831493738e66060747991bc337caa86474645ffec41",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "bd567781f0c836a3a992a4bca13ccd4ac37f3bf1ecd51a487389dbb27503a9c8",
+          "pass": "first",
+          "trace": "1a7f8962663676cc05d31e8fcef0916c9242fc167eeaa7ca8da146f2e4843ce0"
+        },
+        {
+          "binding": "f735ce00b5e28fd358635831493738e66060747991bc337caa86474645ffec41",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "bd567781f0c836a3a992a4bca13ccd4ac37f3bf1ecd51a487389dbb27503a9c8",
+          "pass": "second",
+          "trace": "df7cf81f8debf6c868e197c0db83c57380b00d20cbfef8c3fb9fcfdaee7d7412"
+        }
+      ],
+      "path": "ordinary-source",
+      "receipt": "51550f8235ada1ed26ec751417e70e643579dc2159b30fc917be81fbdaee1363"
+    },
+    {
+      "archive": "35218100fdd3960c08b45d483bdcecce91c29c834a455f22d4b3d57186d8b23a",
+      "passes": [
+        {
+          "binding": "6bed1fdf3624d970c8a770e7da58035047494ea1a7183e69716dd234855b8d1f",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "1c88fdba8a89829ac779eb276d3e463432bb58e2a4af7dc5e9a5c496f02da630",
+          "pass": "first",
+          "trace": "51379739780e0b209f93493d743facad6548f196d7a5897f3ff0a97a2ed6abe5"
+        },
+        {
+          "binding": "6bed1fdf3624d970c8a770e7da58035047494ea1a7183e69716dd234855b8d1f",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "model": "1c88fdba8a89829ac779eb276d3e463432bb58e2a4af7dc5e9a5c496f02da630",
+          "pass": "second",
+          "trace": "0470f7ecd8646e904044bf831d01da2fdcc57dd52379d5a42a8fc312b5273c47"
+        }
+      ],
+      "path": "reviewed-ir",
+      "receipt": "7b27e13c4358348f8503b2c59154c963663ef9cab2ed0e26f275c152ec02c91c"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-python-direct-callable-identity",
+  "source": "f9541448e02c210bdce351af8d834d35a347d0c872b26853952efa6e4c81a4c1",
+  "zip": "9e8ac0c4f29db8e07a76d3e3e9df6b6b12b282588479df6297f3f35db7916852"
+}

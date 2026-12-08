@@ -10,6 +10,10 @@ export const identitySources={
 	, "rubygems-corpus": ["ruby"]
 };
 export const identityRoutes=["ordinary-source","reviewed-ir"];
+export const directIdentityPositions={
+	callback: {export: "lean:Callables.callUInt32",type: "bridge:Callbackc76efe1884eeff08ff2b",position: "parameter"}
+	, closure: {export: "lean:Callables.makeUInt32",type: "bridge:Callbackea2c714cebe6af1d7b38",position: "result"}
+};
 const one=a=>{assert.equal(a.length,1);return a[0];};
 const pins=(l,key)=>({
 	"npm-direct-corpus": l.npmDirectCorpus[key]
@@ -64,7 +68,8 @@ export function directIdentityContract(ir)
 // These are run-time operations in the original public clients, including
 // re-entry, loss of validity or double disposal. A declaration or printed test title is not a caller.
 const checks={
-	javascript: ["equal(api.callUInt32(41, value => value + 1), 42)","equal(calls, 1)","const closure = api.makeUInt32(i); equal(closure(true, 0), i); closure.dispose()","check(alias.disposed","throws(() => closure(true, value)"]
+	python: ["check(api.call_uint32(41, lambda value: value + 1) == 42)","rejects(api.LeanBridgeError, lambda: escaped(41))","with api.make_uint32(42) as choose:","check(api.call_uint32(0, lambda value: choose(True, value)) == 42)","check(closure.closed)","rejects(RuntimeError, lambda: closure(True, other))"]
+	, javascript: ["equal(api.callUInt32(41, value => value + 1), 42)","equal(calls, 1)","const closure = api.makeUInt32(i); equal(closure(true, 0), i); closure.dispose()","check(alias.disposed","throws(() => closure(true, value)"]
 	, ruby: ["API.call_uint32(3) { |n| API.call_uint32(n) { |m| m + 2 } } == 5","rejects(RangeError) { escaped.call(3) }","closure = API.make_uint32(42)","check(closure.call(true, 1) == 42)","check(closure.closed? && live == baseline)"]
 	, rust: ["api::call_uint32(41, |v| Ok(v + 1))? == 42","check(escaped.call(41).is_err())","let choose = api::make_uint32(42)?","check(choose.call(true, 0)? == 42)","choose.close()?; choose.close()?;","Err(Error::Closed)"]
 	, dotnet: ["Api.CallUint32(41, value => value + 1) == 42","Check(Reenter(12) == 42)","using (var closure = Api.MakeUint32(42))","closure.Invoke(true, 0) == 42","Reject<ObjectDisposedException>","closure.Dispose(); closure.Dispose();"]
@@ -99,10 +104,7 @@ export function addCallableIdentityCells(exact,ledger,read)
 	const key="direct-callable-identity",pin=ledger.callableIdentity,raw=read(key),r=JSON.parse(raw);
 	assert.equal(sha256(raw),pin.sha256); assert.equal(r.scope,"installed-direct-callable-identity");
 	assert.equal(r.candidate,ledger.candidate); assert.deepEqual(Object.keys(r.bases).sort(),Object.keys(identitySources).sort());
-	const expected={
-		callback: {export: "lean:Callables.callUInt32",type: "bridge:Callbackc76efe1884eeff08ff2b",position: "parameter"}
-		, closure: {export: "lean:Callables.makeUInt32",type: "bridge:Callbackea2c714cebe6af1d7b38",position: "result"}
-	};
+	const expected=directIdentityPositions;
 	const newCells=new Map();
 	for(const [source,hosts] of Object.entries(identitySources))
 	{
