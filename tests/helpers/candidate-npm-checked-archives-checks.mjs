@@ -65,6 +65,7 @@ test("a completed sibling suite or historical workflow cannot qualify the select
 	const job={id: npmCheckedJob,name: "Installed Subtype and checked-record callbacks in five npm hosts",run_id: run.id,head_sha: v,labels: ["ubuntu-24.04"],run_attempt: 1,status: "completed",conclusion: "failure",steps: names.map(name=>({name,conclusion: "success"})),started_at: "2026-12-08T00:00:00Z",completed_at: "2026-12-08T01:00:00Z"};
 	const a={id: 42,name: "candidate-npm-"+suite+"-"+corpusCandidate+"-"+v,workflow_run: {id: run.id,head_sha: v},expired: false,size_in_bytes: 1,digest: "sha256:"+sha256("example"),created_at: "2026-12-08T00:30:00Z"};
 	checkNpmContractOrigin(suite,run,job,a);
+	assert.throws(()=>checkNpmContractOrigin(suite,{...run,id:48087342811},{...job,id:147551311924},a));
 	assert.throws(()=>checkNpmContractOrigin("callback-checked-record",run,job,a));
 	assert.throws(()=>checkNpmContractOrigin(suite,run,{...job,steps: job.steps.filter(s=>s.name!==checkedSteps[suite])},a));
 	assert.throws(()=>checkNpmContractOrigin(suite,{...run,head_branch: "master"},job,a));

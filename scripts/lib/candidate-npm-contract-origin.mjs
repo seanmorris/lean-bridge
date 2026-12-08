@@ -4,8 +4,8 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 export const npmContractVerifier="2f8b353664d03976ae5acb7e64b24010db8589cb";
 export const contractSteps={"host-null": "Check installed HostNull on two clean builds","optional-parameter": "Check installed optional arguments on two clean builds"};
-export const npmCheckedVerifier="2cab4794d52040e95fbcb9f6f94e3da12ca60b22";
-export const npmCheckedRun=48087342811,npmCheckedJob=147551311924;
+export const npmCheckedVerifier="90517bab9fae5c43442c76291f044eab2675c3ce";
+export const npmCheckedRun=48098609159,npmCheckedJob=147591452587;
 export const checkedSteps={"callback-subtype": "Check callback-subtype in five installed npm hosts","callback-checked-record": "Check callback-checked-record in five installed npm hosts"};
 
 /**

@@ -40,10 +40,10 @@ node scripts/replay-candidate-direct-signature.mjs "$CANDIDATE_CHECKOUT" "$RUN_I
 
 ### Checking an npm callback argument and reply
 
-The [candidate callback job](https://github.com/seanmorris/lean-bridge/actions/runs/48087342811) produces separate uploads for Subtypes and checked records. To inspect an upload after the job finishes, run the replay from the verification checkout, with the locked TypeScript dependency installed:
+The [first callback job](https://github.com/seanmorris/lean-bridge/actions/runs/48087342811) stopped while registering its tests. Its uploads contain diagnostics, not passing calls. The [replacement job](https://github.com/seanmorris/lean-bridge/actions/runs/48098609159/job/147591452587) restores the 20 original source-history JSON files that both test modules read at import time. A registration check runs before the engine build; it does not qualify any positions. To inspect a successful suite's original upload after the job finishes, run the replay from the verification checkout, with the locked TypeScript dependency installed:
 
 ```sh
-node scripts/replay-candidate-npm-contract.mjs "$CANDIDATE_CHECKOUT" 48087342811 callback-subtype build/npm-callback-subtype.json
+node scripts/replay-candidate-npm-contract.mjs "$CANDIDATE_CHECKOUT" 48098609159 callback-subtype build/npm-callback-subtype.json
 ```
 
 Use `callback-checked-record` and a fresh output filename for the other upload. The replay checks two builds of each authoring route, executes emitted TypeScript offline and verifies the Lean constructor in the packaged callback contract. Each suite can cover two callback positions on five hosts for each authoring route. Only receipts pinned in the ledger count.
