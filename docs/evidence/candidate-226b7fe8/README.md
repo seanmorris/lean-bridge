@@ -4,14 +4,19 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [scripting nullable-value receipt](scripting-host-null.md) adds **30
+positions** across Python, Ruby and Perl. Both releases passed after moving
+their installations on both CPython versions, MRI, and all four Perl ABIs.
+
 The [Java, Kotlin and C# nullable-value receipt](managed-host-null.md) adds
 30 positions. Each language ran the same checks from both kinds of release
 package, before and after moving the installation.
 
 The [systems nullable-value receipt](systems-host-null.md) credits **10 Rust
 positions**. The moved C and C++ applications could not locate their packaged
-library without an override. The WIT/WASI application passed with linker flags
-adjusted by the fixture. Neither observation earns default-relocation credit.
+library without an override. The [linkage diagnostic](systems-host-null.md#what-the-linker-recorded)
+also reproduced the failure with unchanged WIT/WASI pkg-config flags. A CMake
+relative-path build worked for all three; their defaults remain uncredited.
 
 The [Ledger IO and fault receipts](npm-ledger-preflight.md) add 10 immediate
 IO cases and 20 typed-error cases. The second run checked the difference
