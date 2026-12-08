@@ -1,0 +1,1081 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "failures": [],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:bbfa5f38dcc83afd59b981c1aa5f6183a3fe486717277c0d6c0684786a6db271",
+      "bytes": 317757361,
+      "createdAt": "2026-12-08T07:29:54Z",
+      "expiresAt": "2027-01-07T07:29:51Z",
+      "id": 16145936459,
+      "name": "candidate-dotnet-corpus-226b7fe8db2bfef130b0587bcfabd9b218e1f759-ee592eb81577e4f84cdcb2c844f31c853fb862fa",
+      "sha256": "bbfa5f38dcc83afd59b981c1aa5f6183a3fe486717277c0d6c0684786a6db271"
+    },
+    "createdAt": "2026-12-08T07:15:24Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T07:29:58Z",
+      "id": 147282246174,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed NuGet primitive callbacks, structured callbacks and compounds",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085652",
+      "startedAt": "2026-12-08T07:15:27Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48009053988,
+    "updatedAt": "2026-12-08T07:29:59Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48009053988",
+    "workflow": ".github/workflows/candidate-native-delivery.yml"
+  },
+  "logSha256": "05d701212f8a75790b201b7b9a018b02334e6180b90d03ebe2585236b46df36a",
+  "originals": {
+    "callables": {
+      "first": {
+        "report": "80503b7d9c44544d203ee180ed5e1a0cf76710c3aee84f61c39effd3fccbda0c",
+        "tap": "0a70383de327fe96f3fa413886e25fade357882922fd20583fab21d8208b0c54",
+        "test": "ef27f15f9d517a8e008c1162f2fa934fde8adbdf2f7c2e7ff14a45afeaf33293"
+      },
+      "second": {
+        "report": "06189d867fd32981e9158e8dac5b262ede089550d71e6f4ef6911bd7bc3b1808",
+        "tap": "056dc5fe0fc257d459732391d70a9cb2437e9d603f786090eedcfd75e58ed85e",
+        "test": "ef27f15f9d517a8e008c1162f2fa934fde8adbdf2f7c2e7ff14a45afeaf33293"
+      }
+    },
+    "compounds": {
+      "first": {
+        "report": "f4b175d09bf81477af5700d1d936bfd493a4e9acbaca212aa26dfda7b171cb41",
+        "tap": "ff284fab5bdc7c010f3a9c56df755f9683814a4a17a5acfff7a2b8ccc7d611e2",
+        "test": "c160b79e8ebfec06d3b9efc4d23f112a045efabaa635a719878ef3e22ab29df4"
+      },
+      "second": {
+        "report": "4e67ff5be073776d2566d78b55e9a18f220518a9f2997860e3a407e2d9eb946d",
+        "tap": "6de3f428d5a73af68bd71ec2782ef28de4ec7ad483473b9722df7b07af5f233d",
+        "test": "c160b79e8ebfec06d3b9efc4d23f112a045efabaa635a719878ef3e22ab29df4"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "report": "35933a0fefa07f57a2a63036d3af08a4ff4dbae00b42f4242b3f770bc2783e91",
+        "tap": "3b52fe8a5d34bd27e85c5d874174b9c62c185b0901be516f5d5aa307b6d995bb",
+        "test": "9524d8276516226dfed58a4b908176f06046ec502a2f9e2fa083cd4e0a96ccf8"
+      },
+      "second": {
+        "report": "5a1db08c55e52c592a9f32afa508b94343ba688ba16b06d1d42ef324fb080891",
+        "tap": "d0f847292f62699373907a5ae8dbf08b1bccbaa0b4a26304abb72096a510ab2a",
+        "test": "9524d8276516226dfed58a4b908176f06046ec502a2f9e2fa083cd4e0a96ccf8"
+      }
+    }
+  },
+  "results": {
+    "callables": [
+      {
+        "archive": {
+          "bytes": 51534569,
+          "path": "archives/Lean.Callables.1.0.0.nupkg",
+          "sha256": "4ee9a6dc0698ee6bbb82d6b62b2a2e6f74b3070f7a260a2f8345f1be0133cf09"
+        },
+        "bindingIr": "4625a548b9c211ee419e1ba84526152b1c04ba032b802360b7c17d5dde72957d",
+        "facts": {
+          "assembly": "7a326953ae8f6dabbfe4974db53ac1c04c7a449afd0005181a65838c8f872b60",
+          "caller": "26b49c6b0729c74835d7f7479206bc0270c2ef6233cf96a1456d64d1e51f8420",
+          "checks": 128247,
+          "compiler": "c03868a05f4e66b6325004bed60804567212d3cf66681deda3bf00208c6d51c3",
+          "fxr": "8.0.30",
+          "inner": "317d9e79378ec2ce8f59263f440479d7e8b327d06f71377a49148c8bab95755c",
+          "negatives": [
+            {
+              "codes": [
+                "CS0266",
+                "CS1662"
+              ],
+              "name": "callback-result",
+              "sourceSha256": "8cf03baf50d0085caae894a7246135d9395b640ee2be20ccc82f88216f18d350"
+            },
+            {
+              "codes": [
+                "CS0031",
+                "CS1662",
+                "CS0221"
+              ],
+              "name": "callback-width",
+              "sourceSha256": "ce93c9cfe39aa246bb89dd2b56004406566f8d7f9e9270677e497acd652fc1e7"
+            },
+            {
+              "codes": [
+                "CS4010"
+              ],
+              "name": "async-result",
+              "sourceSha256": "780ffef3b40a7447644c930da8742e6db37b974ae8164d9a03fb1b77c5fecadb"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "unit-result",
+              "sourceSha256": "3b5b527d32ec909de91f5d2600f86a3408c80b262a7aa2c95d271f62318b9b0e"
+            },
+            {
+              "codes": [
+                "CS0029"
+              ],
+              "name": "closure-signature",
+              "sourceSha256": "9cfdd816449a3ca5851352778efddd8df859c24f5f8068760108202fcf3044f4"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "closure-argument",
+              "sourceSha256": "63de8332742a50ba0acd886680411d0f6ca01ec1b911160573586a6a76748eac"
+            },
+            {
+              "codes": [
+                "CS1729"
+              ],
+              "name": "closure-constructor",
+              "sourceSha256": "935544fe54ae2b57165ba200267983fc6b8617dd626ff408261e0e313e53d2a2"
+            }
+          ],
+          "runtime": "8.0.30",
+          "sdk": "8.0.424"
+        },
+        "model": "98c7741a1c0932c5d61cbb1287328fd1f0fa086a86698729a50400a68a2089dd",
+        "path": "ordinary-source",
+        "receipt": "e6b1eb930898b481f2da5a885a2219ceb41ababdced8c09ae278a5810c4c24f5",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "8178e526c8eb0f826f40c1c56709b163e0ab5a0c82096240c9aadc58e2b2fb8b"
+      },
+      {
+        "archive": {
+          "bytes": 51549187,
+          "path": "archives/Lean.Callables.1.0.0.nupkg",
+          "sha256": "5e26b27585f089dcf3ca6a9b8dfb2f91b66143c7e4aae82ec7ae49a99657f4f4"
+        },
+        "bindingIr": "87823312d73d2d765e30be8e7ec3f6175e6dd8b3ca52f9376ce112ee19c389a1",
+        "facts": {
+          "assembly": "8979e7b79e7620fb277e227a76baa7485227567cb3c391ff45bc04aa2b6e5870",
+          "caller": "26b49c6b0729c74835d7f7479206bc0270c2ef6233cf96a1456d64d1e51f8420",
+          "checks": 128247,
+          "compiler": "c03868a05f4e66b6325004bed60804567212d3cf66681deda3bf00208c6d51c3",
+          "fxr": "8.0.30",
+          "inner": "f3ea8eaa5adb3692eca898a5d6de98c7cf13634e69b6541456f6de052310086d",
+          "negatives": [
+            {
+              "codes": [
+                "CS0266",
+                "CS1662"
+              ],
+              "name": "callback-result",
+              "sourceSha256": "8cf03baf50d0085caae894a7246135d9395b640ee2be20ccc82f88216f18d350"
+            },
+            {
+              "codes": [
+                "CS0031",
+                "CS1662",
+                "CS0221"
+              ],
+              "name": "callback-width",
+              "sourceSha256": "ce93c9cfe39aa246bb89dd2b56004406566f8d7f9e9270677e497acd652fc1e7"
+            },
+            {
+              "codes": [
+                "CS4010"
+              ],
+              "name": "async-result",
+              "sourceSha256": "780ffef3b40a7447644c930da8742e6db37b974ae8164d9a03fb1b77c5fecadb"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "unit-result",
+              "sourceSha256": "3b5b527d32ec909de91f5d2600f86a3408c80b262a7aa2c95d271f62318b9b0e"
+            },
+            {
+              "codes": [
+                "CS0029"
+              ],
+              "name": "closure-signature",
+              "sourceSha256": "9cfdd816449a3ca5851352778efddd8df859c24f5f8068760108202fcf3044f4"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "closure-argument",
+              "sourceSha256": "63de8332742a50ba0acd886680411d0f6ca01ec1b911160573586a6a76748eac"
+            },
+            {
+              "codes": [
+                "CS1729"
+              ],
+              "name": "closure-constructor",
+              "sourceSha256": "935544fe54ae2b57165ba200267983fc6b8617dd626ff408261e0e313e53d2a2"
+            }
+          ],
+          "runtime": "8.0.30",
+          "sdk": "8.0.424"
+        },
+        "model": "8344eb5df68ed7bf667e011ff382364f4711a4be9ccb61b247a8debec67cea37",
+        "path": "reviewed-ir",
+        "receipt": "9fa3d740132f28057517b7cccfd15629457e805c906584b5f23a2312243a32e7",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "80cb1c3806b7b292f47a8f7c13de49bfbbbc935215fdbbb5121e109dc9ab110a"
+      }
+    ],
+    "compounds": [
+      {
+        "archive": {
+          "bytes": 51572436,
+          "path": "archives/Lean.Compounds.1.0.0.nupkg",
+          "sha256": "f30ec4f09a4d0d444b9c7ddd313ecd51c18f185d2479fa65cf1ae1c8ce233202"
+        },
+        "bindingIr": "08029eba67cc57f89b0d318c52a34252b410e4cfd95f654ba09d2779556e35d9",
+        "facts": {
+          "assembly": "c56d07db992b92478fa05488f03c63d7672ca26a73dce71bb49b4caccf3ddf01",
+          "caller": "b5a4c090e04d5c3786ea6e98b95e8f0b5bc57d6b5996bc822fcaedf24301bb02",
+          "checks": 41534,
+          "compiler": "c03868a05f4e66b6325004bed60804567212d3cf66681deda3bf00208c6d51c3",
+          "fxr": "8.0.30",
+          "inner": "4e22aff39d2e5a7fc62565808d2d1fefb86e3395035df5223f3c2189ef65613a",
+          "negatives": [
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "option-payload",
+              "sourceSha256": "4655db26b492ae55c876f540b6e39cc07fe9662e2d66e373d06d23216622699c"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "option-unit",
+              "sourceSha256": "f37d097165829a161a302abaf2b7f657beb7a702a1011b2d3245e8c1cfcc2b9c"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "result-payload",
+              "sourceSha256": "8bfc50036bcda3ef7cfaf3562ccc02f3b1fe30363ce5385de317445088cabe84"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "bare-payload",
+              "sourceSha256": "37948c417d0ba0ec0772c243b0f445993d0e7022c4393c2a9e932f8c6188dc70"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "nullable-option",
+              "sourceSha256": "bbf695a75468e2de09c5af31a46aa819e5e669b5b28646145d5c851fb7921ba1"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "product-arity",
+              "sourceSha256": "c7fe952e14e55456dd090dd68930bb7b8aba9a2ae9f1372b8e5655b955a3ba7e"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "product-array",
+              "sourceSha256": "5d600654ad5abd5133677f1c701c7c55000c4cf8c74032418265ad50faddcd61"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "nested-option",
+              "sourceSha256": "2172fe6d7e6759db3302b41ae9de3073f6b74fd752599fd9a1bb37d9d905d0e1"
+            },
+            {
+              "codes": [
+                "CS0029"
+              ],
+              "name": "bare-result",
+              "sourceSha256": "920e121b258fb71d4c4cb6b4eff9789b66915110987439026f09b0498c994d85"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "fixed-overflow",
+              "sourceSha256": "95ed2fe1b83c1f821faf3038b677a7b32c129d3257adcfb3e26aff7f6567bf97"
+            },
+            {
+              "codes": [
+                "CS0200"
+              ],
+              "name": "mutable-presence",
+              "sourceSha256": "057c9d431063310f9b96a65483483ee28e0436e2cec983b75bacb267b766955c"
+            },
+            {
+              "codes": [
+                "CS0200"
+              ],
+              "name": "mutable-branch",
+              "sourceSha256": "c9cab771c283ea93128583324c54eb536dedcb1a625c7990e93515786b8467eb"
+            }
+          ],
+          "runtime": "8.0.30",
+          "sdk": "8.0.424"
+        },
+        "model": "11dbd72da0832e3bf1264014fac4d911ac79e23266b454ca6482324dc871e52f",
+        "path": "ordinary-source",
+        "receipt": "dd6b4f8c1b2aed84e29dd38cc62344cf0355511c8c23ced91bee00b9b9b4aa0e",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "440afbdb49e7506dbbfcb80f5fd6196a7b83520f5919dbaee55bc756b7d74fa6"
+      },
+      {
+        "archive": {
+          "bytes": 51582841,
+          "path": "archives/Lean.Compounds.1.0.0.nupkg",
+          "sha256": "aff0f97adfad78b7f9db78b59765358f4137d87e1856d760134855223208d5c8"
+        },
+        "bindingIr": "004421a39c503ca23bedf1cbc0118f7aeb5317d3c4082383a9b3e332e908f6f5",
+        "facts": {
+          "assembly": "c8d378c3a8036f52a946baa8e32116286dcfbd8d06a7f748cc6d2c1d24b7ca5e",
+          "caller": "b5a4c090e04d5c3786ea6e98b95e8f0b5bc57d6b5996bc822fcaedf24301bb02",
+          "checks": 41534,
+          "compiler": "c03868a05f4e66b6325004bed60804567212d3cf66681deda3bf00208c6d51c3",
+          "fxr": "8.0.30",
+          "inner": "4d32b48678aaf83614f151e7a2894a919c221ce3c96f5286c5e1605a9ed849a5",
+          "negatives": [
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "option-payload",
+              "sourceSha256": "4655db26b492ae55c876f540b6e39cc07fe9662e2d66e373d06d23216622699c"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "option-unit",
+              "sourceSha256": "f37d097165829a161a302abaf2b7f657beb7a702a1011b2d3245e8c1cfcc2b9c"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "result-payload",
+              "sourceSha256": "8bfc50036bcda3ef7cfaf3562ccc02f3b1fe30363ce5385de317445088cabe84"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "bare-payload",
+              "sourceSha256": "37948c417d0ba0ec0772c243b0f445993d0e7022c4393c2a9e932f8c6188dc70"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "nullable-option",
+              "sourceSha256": "bbf695a75468e2de09c5af31a46aa819e5e669b5b28646145d5c851fb7921ba1"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "product-arity",
+              "sourceSha256": "c7fe952e14e55456dd090dd68930bb7b8aba9a2ae9f1372b8e5655b955a3ba7e"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "product-array",
+              "sourceSha256": "5d600654ad5abd5133677f1c701c7c55000c4cf8c74032418265ad50faddcd61"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "nested-option",
+              "sourceSha256": "2172fe6d7e6759db3302b41ae9de3073f6b74fd752599fd9a1bb37d9d905d0e1"
+            },
+            {
+              "codes": [
+                "CS0029"
+              ],
+              "name": "bare-result",
+              "sourceSha256": "920e121b258fb71d4c4cb6b4eff9789b66915110987439026f09b0498c994d85"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "fixed-overflow",
+              "sourceSha256": "95ed2fe1b83c1f821faf3038b677a7b32c129d3257adcfb3e26aff7f6567bf97"
+            },
+            {
+              "codes": [
+                "CS0200"
+              ],
+              "name": "mutable-presence",
+              "sourceSha256": "057c9d431063310f9b96a65483483ee28e0436e2cec983b75bacb267b766955c"
+            },
+            {
+              "codes": [
+                "CS0200"
+              ],
+              "name": "mutable-branch",
+              "sourceSha256": "c9cab771c283ea93128583324c54eb536dedcb1a625c7990e93515786b8467eb"
+            }
+          ],
+          "runtime": "8.0.30",
+          "sdk": "8.0.424"
+        },
+        "model": "3d62f6be05bf20443e1000aed99832e625a44fa2e9f377d6ec9b35e1da0bb03d",
+        "path": "reviewed-ir",
+        "receipt": "c967cd41e9aa857b8c85e0c402f63fbcbead02f852429db9bfa534fa9e44831c",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "6929469afb9b4c26fb8205000b46944ccbfa1e74e40bba0d15a00abe36dd61bc"
+      }
+    ],
+    "structured-callables": [
+      {
+        "archive": {
+          "bytes": 51495415,
+          "path": "archives/Lean.Structured.1.0.0.nupkg",
+          "sha256": "0ed54595b8e5ccfad73a03ac2f356b33004f6497fffcfda9fcf01472adbb0db3"
+        },
+        "bindingIr": "86b41b6db00f785d1566a27c38e2a578b03bfc4927dd74c398cafd7c327ff30a",
+        "facts": {
+          "assembly": "46472277728a3cc7dd10913344517440b545bcb00b93ed405f4e1a769179985e",
+          "caller": "bb192591e04adf62bb81deeffb969e44ebff534c7874ddb167e5557263afc8af",
+          "checks": 274237,
+          "compiler": "c03868a05f4e66b6325004bed60804567212d3cf66681deda3bf00208c6d51c3",
+          "example": "73041c96d6161316440f0f5a2a6417cb203b7a8e8e82a4e41dc3b50f6c9472ce",
+          "fxr": "8.0.30",
+          "inner": "d0c6303fd3c78a4b9b2d9fa89586b2777c216d13913caff1100b26c21e80b849",
+          "negatives": [
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "array-element",
+              "sourceSha256": "91ccd3c2e558360da3c5d96d8b68a449ed0fc030b9d7d3ddee278501b2c591b9"
+            },
+            {
+              "codes": [
+                "CS0029",
+                "CS1662"
+              ],
+              "name": "callback-result",
+              "sourceSha256": "2c2942e6d8ba2bcb1738aaa93603a68f1655f6a16769758a11af03dc15ae6461"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "list-collection",
+              "sourceSha256": "92b512c545b1588e23ae48ff9fdbe3b78e55653306a4bdcddd90ccf3447142bb"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "nested-option",
+              "sourceSha256": "6fd687951dd68a14a02e2a57e6b3f54cee089cbade27f3c4018e0b982258c73a"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "result-order",
+              "sourceSha256": "0f074956d53c9efad0e31759159d66a88aaad534a837a05c1664fdf679d65af1"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "tuple-nesting",
+              "sourceSha256": "81c0cadc9cc303a60e83f4f89089f66e455176137bd88c43d8ca1d52913099d3"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "record-identity",
+              "sourceSha256": "11ab54bfdf1d2a9a83e4a0019ccf073296ca8c7d475a9a501d990d10b64b26b8"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "variant-payload",
+              "sourceSha256": "5a78a26d786549d2d3a346584ae505126a82e64f023ca9c6d46957a18d4e4217"
+            },
+            {
+              "codes": [
+                "CS0246"
+              ],
+              "name": "alias-wrapper",
+              "sourceSha256": "f06a711b5f40384e5e10cc238915782f7b92875eb230b18cb3a6771257a0f577"
+            },
+            {
+              "codes": [
+                "CS8625"
+              ],
+              "name": "nullable-record",
+              "sourceSha256": "80a9653ab062984a0c1674ae418777866914be43c7ada2804eee9baffb8f6c63"
+            },
+            {
+              "codes": [
+                "CS8625"
+              ],
+              "name": "nullable-callback",
+              "sourceSha256": "e3ba816cf9373e9fcb3ab6418c23da815fc5d9ba73bdfc7945431a5bb0ef3271"
+            },
+            {
+              "codes": [
+                "CS4010"
+              ],
+              "name": "async-callback",
+              "sourceSha256": "f17ef8f33c198e1583de3b087a6dc9e5db4777580ce7af38accdb75cc8f1a938"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "closure-input",
+              "sourceSha256": "19b54ffdc82f79e58b49b6f878f357128681aa43ae837da01c4ab9525927748d"
+            },
+            {
+              "codes": [
+                "CS0029"
+              ],
+              "name": "closure-result",
+              "sourceSha256": "45b074c50394f0152a530f2337ed55fc51a63047bae70d3afc86e9b9993be752"
+            }
+          ],
+          "public": {
+            "calls": 3072,
+            "checks": 274237,
+            "rejected": 937,
+            "shapes": [
+              "array",
+              "list",
+              "option",
+              "result",
+              "tuple",
+              "record",
+              "variant",
+              "alias"
+            ]
+          },
+          "runtime": "8.0.30",
+          "sdk": "8.0.424",
+          "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+        },
+        "model": "11a3c66ba5ecc6217a4e0cc9be63c2f53ed23ef10db42fe6019ee418a5bb08a3",
+        "path": "ordinary-source",
+        "receipt": "7f570187de2993b55953cf74773150423a95d895c0fa365fde34b823b19a2083",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "b60d9f2b4ab37a17a8394d97690d7631a09d902a0c01a148800083aae07818bf"
+      },
+      {
+        "archive": {
+          "bytes": 51506266,
+          "path": "archives/Lean.Structured.1.0.0.nupkg",
+          "sha256": "376ffee7e74b66669f445c3ea7ded1bdb7af9e6f8bff2167cd25a81eeba5e80f"
+        },
+        "bindingIr": "398b36004089de2cee6b34fc1a215395a237bbfd2e407e71b02fa710bd30f512",
+        "facts": {
+          "assembly": "965855770a43c4fa6f006043b3057ef242134bf01504350c7c868fe6585ce379",
+          "caller": "bb192591e04adf62bb81deeffb969e44ebff534c7874ddb167e5557263afc8af",
+          "checks": 274237,
+          "compiler": "c03868a05f4e66b6325004bed60804567212d3cf66681deda3bf00208c6d51c3",
+          "example": "73041c96d6161316440f0f5a2a6417cb203b7a8e8e82a4e41dc3b50f6c9472ce",
+          "fxr": "8.0.30",
+          "inner": "5b0ae4e1846c68b8dc4bf90b6bb4d619f28d0d49e00d9b35fab54ddf4daccf05",
+          "negatives": [
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "array-element",
+              "sourceSha256": "91ccd3c2e558360da3c5d96d8b68a449ed0fc030b9d7d3ddee278501b2c591b9"
+            },
+            {
+              "codes": [
+                "CS0029",
+                "CS1662"
+              ],
+              "name": "callback-result",
+              "sourceSha256": "2c2942e6d8ba2bcb1738aaa93603a68f1655f6a16769758a11af03dc15ae6461"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "list-collection",
+              "sourceSha256": "92b512c545b1588e23ae48ff9fdbe3b78e55653306a4bdcddd90ccf3447142bb"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "nested-option",
+              "sourceSha256": "6fd687951dd68a14a02e2a57e6b3f54cee089cbade27f3c4018e0b982258c73a"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "result-order",
+              "sourceSha256": "0f074956d53c9efad0e31759159d66a88aaad534a837a05c1664fdf679d65af1"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "tuple-nesting",
+              "sourceSha256": "81c0cadc9cc303a60e83f4f89089f66e455176137bd88c43d8ca1d52913099d3"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "record-identity",
+              "sourceSha256": "11ab54bfdf1d2a9a83e4a0019ccf073296ca8c7d475a9a501d990d10b64b26b8"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "variant-payload",
+              "sourceSha256": "5a78a26d786549d2d3a346584ae505126a82e64f023ca9c6d46957a18d4e4217"
+            },
+            {
+              "codes": [
+                "CS0246"
+              ],
+              "name": "alias-wrapper",
+              "sourceSha256": "f06a711b5f40384e5e10cc238915782f7b92875eb230b18cb3a6771257a0f577"
+            },
+            {
+              "codes": [
+                "CS8625"
+              ],
+              "name": "nullable-record",
+              "sourceSha256": "80a9653ab062984a0c1674ae418777866914be43c7ada2804eee9baffb8f6c63"
+            },
+            {
+              "codes": [
+                "CS8625"
+              ],
+              "name": "nullable-callback",
+              "sourceSha256": "e3ba816cf9373e9fcb3ab6418c23da815fc5d9ba73bdfc7945431a5bb0ef3271"
+            },
+            {
+              "codes": [
+                "CS4010"
+              ],
+              "name": "async-callback",
+              "sourceSha256": "f17ef8f33c198e1583de3b087a6dc9e5db4777580ce7af38accdb75cc8f1a938"
+            },
+            {
+              "codes": [
+                "CS1503"
+              ],
+              "name": "closure-input",
+              "sourceSha256": "19b54ffdc82f79e58b49b6f878f357128681aa43ae837da01c4ab9525927748d"
+            },
+            {
+              "codes": [
+                "CS0029"
+              ],
+              "name": "closure-result",
+              "sourceSha256": "45b074c50394f0152a530f2337ed55fc51a63047bae70d3afc86e9b9993be752"
+            }
+          ],
+          "public": {
+            "calls": 3072,
+            "checks": 274237,
+            "rejected": 937,
+            "shapes": [
+              "array",
+              "list",
+              "option",
+              "result",
+              "tuple",
+              "record",
+              "variant",
+              "alias"
+            ]
+          },
+          "runtime": "8.0.30",
+          "sdk": "8.0.424",
+          "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+        },
+        "model": "2998be29056e4788c34fea25cf42c300a7916e4e25192e9242810dd64d1f832c",
+        "path": "reviewed-ir",
+        "receipt": "8b5b3c47129d20ad5939c6158a5c1a8caaea091dad01ea1d2c5954103d31e003",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "2fc461b46180ac36371c0edcaef847ecd80ee2f096944ce14e3ac73618be26c5"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "direct-nuget-corpus",
+  "scopes": {
+    "callables": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ],
+    "compounds": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ],
+    "structured-callables": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "verifier": "ee592eb81577e4f84cdcb2c844f31c853fb862fa"
+}

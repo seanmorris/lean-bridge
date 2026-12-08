@@ -7,10 +7,74 @@ import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "
 import { sha256 } from "../../src/capsule/node.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
+import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
+import { addNugetCells } from "../../scripts/lib/candidate-nuget-positions.mjs";
+import { candidateProofJob,proofControlTap } from "../../scripts/lib/candidate-proof-jobs.mjs";
+import { directProofErasureHostedLanes } from "./direct-proof-erasure-hosted-archive.mjs";
 
 const dir = new URL("../../docs/evidence/candidate-95fcc027/",import.meta.url);
 const read = name=>readFileSync(new URL(name+".json",dir));
 const ledger = JSON.parse(read("ledger"));
+
+const current=new URL("../candidate-226b7fe8/",dir);
+const receiptBytes=name=>readFileSync(new URL(name+".json",current));
+
+test("native oracle and NuGet joins reject unobserved claims, even if a changed receipt is repinned",()=>{
+	const config=JSON.parse(receiptBytes("ledger"));
+	for(const [file,key,join,total,mutations] of [
+		["native-oracle-corpus","nativeOracle",addOracleCells,328,[
+			r=>{r.accepted[1].oracle="different";}
+			, r=>{r.observations[0][1].pop();}
+			, r=>{r.observations.push(["c/unit/ordinary-source/callback-result",["shop/unit","telemetry/unit"]]);}
+			, r=>{r.observations.find(([id])=>id==="cpp/bool/ordinary-source/parameter")[1].push("shop/uint16-below");}
+		]]
+		, ["nuget-corpus","nugetCorpus",addNugetCells,218,[
+			r=>{r.scopes.callables[0].positions.push("callback-parameter");}
+			, r=>{r.scopes["structured-callables"].find(x=>x.shape==="alias").positions.push("callback-result");}
+			, r=>{r.results.compounds[1].path="ordinary-source";}
+			, r=>{r.failures.push("failed fixture");}
+		]]
+	]){
+		const map=new Map(); join(map,config,receiptBytes); assert.equal(map.size,total);
+		assert.throws(()=>join(map,config,receiptBytes));
+		for(const mutate of mutations)
+		{
+			const r=JSON.parse(receiptBytes(file)); mutate(r); const bytes=Buffer.from(JSON.stringify(r));
+			assert.throws(()=>join(new Map(),{...config,[key]: {...config[key],sha256: sha256(bytes)}},()=>bytes));
+		}
+	}
+});
+
+test("the proof control cannot substitute an echoed command, skipped test, failed sibling, or retried upload",()=>{
+	const r=JSON.parse(receiptBytes("proof-refusal-control")), h=r.hosted;
+	const repo={full_name: "seanmorris/lean-bridge"};
+	const run={
+		id: h.run, path: h.workflow, run_attempt: h.attempt
+		, repository: repo, head_repository: repo
+		, head_sha: r.candidate
+		, head_branch: "codex/vo1224-engine-inputs"
+		, event: "workflow_dispatch"};
+	const job={
+		id: h.job, run_id: h.run, run_attempt: h.attempt
+		, head_sha: r.candidate, name: h.name
+		, started_at: h.started, completed_at: h.completed
+		, status: "completed"
+		, conclusion: "success"
+		, labels: ["ubuntu-24.04"]
+		, steps: [{name: "Prove fresh Lean erases closed proofs and refuses proof-valued APIs",conclusion: "success"}]};
+	assert.deepEqual(candidateProofJob(run,job,"refusal"),h);
+	for(const override of [{name: "another test"},{run_attempt: 2},{head_sha: "000"},{conclusion: "failure"},{steps: []}])
+		assert.throws(()=>candidateProofJob(run,{...job,...override},"refusal"));
+	assert.throws(()=>candidateProofJob({...run,repository: {full_name: "unrelated/fork"}},job,"refusal"));
+	const lane=directProofErasureHostedLanes.find(l=>l.key==="npm");
+	const steps=[{name: lane.steps.acceptance,conclusion: "success"},{name: lane.steps.upload,conclusion: "success"},{name: lane.steps.enforce,conclusion: "skipped"}];
+	candidateProofJob(run,{...job,name: lane.job,steps},"npm");
+	assert.throws(()=>candidateProofJob(run,{...job,name: lane.job,steps: steps.slice(1)},"npm"));
+	const tap=readFileSync(new URL("proof-refusal-control.tap",current),"utf8");
+	const log=r.compiler+"\n"+tap; assert.equal(sha256(proofControlTap(Buffer.from(log)).tap),r.tapSha256);
+	for(const bad of [tap,r.compiler+"\n"+r.test,log+tap,log.replace("# skipped 0","# skipped 1"),log.replace("ok 1 - ","not ok 1 - ")])
+		assert.throws(()=>proofControlTap(Buffer.from(bad)));
+});
 
 test("JVM replay requires one exact copy of the uploaded report in the independent runner log", () => {
 	const obj = {version: "observed"}, raw = JSON.stringify(obj,null,2)+"\n";
@@ -135,10 +199,10 @@ test("the release gap report counts individual required positions, not browser e
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,60);
-	assert.equal(families.primitive.withCandidateSlice,1250);
-	assert.equal(families.collection.withCandidateSlice,582);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),1904);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4828);
+	assert.equal(families.primitive.withCandidateSlice,1688);
+	assert.equal(families.collection.withCandidateSlice,690);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),2450);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),4282);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,0],[0,102,0],[0,136,12]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

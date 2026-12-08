@@ -8,6 +8,8 @@ import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
 import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
+import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
+import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 
 const root = fileURLToPath(new URL("../",import.meta.url));
 const dir = new URL("../docs/evidence/candidate-226b7fe8/",import.meta.url);
@@ -18,6 +20,8 @@ const exact = new Map(); addNpmExportCells(exact,ledger,read);
 addNpmFieldCells(exact,ledger,read);
 addPartialJvmCells(exact,ledger,read);
 addStructuredJvmCells(exact,ledger,read);
+addOracleCells(exact,ledger,read);
+addNugetCells(exact,ledger,read);
 const git = (...args)=>execFileSync("git",args,{cwd: root,maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
 const doc = JSON.parse(git("cat-file","blob",ledger.inventoryBlob));
@@ -47,6 +51,8 @@ const accepted = {primitive: 0,collection: 0};
 const directExports = {primitive: 0,collection: 0};
 const directFields = {primitive: 0,collection: 0};
 const jvmAccepted = {primitive: 0,collection: 0};
+const oracleAccepted = {primitive: 0,collection: 0};
+const nugetAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
 for(const row of candidateGapRows(doc,slices,exact))
@@ -66,7 +72,14 @@ for(const row of candidateGapRows(doc,slices,exact))
 	const first = npm && references.some(id=>batches.npm.includes(id));
 	if(first) batch[row.family]++;
 	if(first && row.candidateSlices.length) accepted[row.family]++;
-	if(exact.has(row.id)) (npm ? row.position==="field" ? directFields : directExports : jvmAccepted)[row.family]++;
+	if(exact.has(row.id))
+	{
+		const evidence=exact.get(row.id).evidence;
+		const group=npm ? row.position==="field" ? directFields : directExports
+			: evidence==="native-oracle-corpus" ? oracleAccepted : row.profile==="dotnet" ? nugetAccepted
+				: ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
+		assert.ok(group,evidence); group[row.family]++;
+	}
 	family[row.family] = (family[row.family]??0)+1;
 	counts[row.profile] = (counts[row.profile]??0)+1;
 	if(mode==="--rows" && (!filter || filter===row.profile))
@@ -105,4 +118,6 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, supplementalNpmExports: directExports
 	, supplementalNpmFields: directFields
 	, completedJvmSuites: jvmAccepted
+	, nativeOracle: oracleAccepted
+	, nugetCorpus: nugetAccepted
 },null,2));

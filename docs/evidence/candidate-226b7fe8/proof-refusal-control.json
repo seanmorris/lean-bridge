@@ -1,0 +1,22 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "compiler": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T07:24:46Z",
+    "job": 147286094177,
+    "name": "Fresh Lean proof refusal",
+    "run": 48010228804,
+    "started": "2026-12-08T07:23:39Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "13e163167165cf1875208cb59f20782b421ae1f17878028ed448ba6a7c61ee36",
+  "key": "refusal",
+  "logSha256": "b6f220256c2fd106d2982cd0a9f338b5676b71eec0db2d75af080a6fe28cfba5",
+  "schemaVersion": 1,
+  "scope": "compiler-control-no-host-cells",
+  "tapSha256": "a49cde04b64c2c5c42323e7f7f735207f73c451ad6f9df57668e609728509b7c",
+  "test": "fresh Lean erases a closed proof binder and refuses conditional or proof-result APIs",
+  "testFile": "tests/elaborated-metadata.test.mjs",
+  "testFileSha256": "2571b2199c1c75788565db2a34a36096a70fa839f4b93d583d398226cf620d2e"
+}

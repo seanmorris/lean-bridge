@@ -4,6 +4,17 @@ All 4,760 required cells in these two families have historical installed passes:
 
 The map reads the inventory blob from the candidate commit. For each cell it intersects the packaging and installed-execution references, then resolves those IDs to the original command, revision, scope and artifact paths with SHA-256 digests. A multi-target evidence record lists its complete historical artifact set; consumers must still select the package and caller for their own host and author route.
 
+### Native oracle
+
+The [original run](https://github.com/seanmorris/lean-bridge/actions/runs/48007325332) compared the installed Shop and Telemetry libraries in C11, C++20, Python and Ruby against Lean. Both independent builds reproduced the archives on each authoring route. Each profile exercised 16 primitive and two collection types as arguments and results; records also exercised Bool, Int, Nat, String and Array fields. That gives 41 positions per profile and route, or 328 in all. No callbacks, compile-only rejections or historical inventory passes are counted. C and C++ represent Unit results by successful calls without a payload, not by returning a host object.
+
+To replay the original upload in a new directory, with space for its 832 MB ZIP and temporary extraction:
+
+```sh
+TMPDIR="$PWD/build" node scripts/replay-candidate-oracle-corpus.mjs \
+  9fd25c0e177a9419f8e14055729727ae9b9caf72 48007325332 build/native-oracle-replay
+```
+
 ```sh
 node scripts/candidate-corpus-map.mjs --summary
 node scripts/candidate-corpus-map.mjs --rows node-typescript

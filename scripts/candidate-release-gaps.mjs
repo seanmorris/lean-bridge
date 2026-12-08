@@ -10,6 +10,8 @@ import { addDirectNpmSlices } from "./lib/candidate-direct-npm-cells.mjs";
 import { addNpmExportCells } from "./lib/candidate-npm-export-positions.mjs";
 import { addNpmFieldCells } from "./lib/candidate-npm-field-ledger.mjs";
 import { addPartialJvmCells,addStructuredJvmCells } from "./lib/candidate-jvm-positions.mjs";
+import { addOracleCells } from "./lib/candidate-oracle-cells.mjs";
+import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 
 const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
@@ -28,6 +30,8 @@ if(key==="226b7fe8")
 	addNpmFieldCells(exact,ledger,read);
 	addPartialJvmCells(exact,ledger,read);
 	addStructuredJvmCells(exact,ledger,read);
+	addOracleCells(exact,ledger,read);
+	addNugetCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
 assert.equal(git("rev-parse",ledger.candidate+":docs/type-surface.v1.json").toString().trim(),ledger.inventoryBlob);
