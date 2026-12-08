@@ -21,10 +21,22 @@ import {addZendPriceCells} from "../../scripts/lib/candidate-zend-price-cells.mj
 import {addPortableCheckedCells} from "../../scripts/lib/candidate-portable-checked-cells.mjs";
 import {portableNestedAuthor,portableNestedContract,nestedPortableReviews} from "../../scripts/lib/candidate-portable-nested.mjs";
 import {nestedValuesOutput} from "../../scripts/lib/candidate-portable-nested-clients.mjs";
+import {qualifyNestedPortableHosts} from "../../scripts/lib/candidate-portable-nested-replay.mjs";
 import {checkPortableCheckedObservations,portableCheckedClient} from "../../scripts/lib/candidate-portable-checked.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("nested evidence requires the same host on all four separate installations",()=>{
+	const hosts=["python","ruby","rust"],fixture=()=>["full","result-only"].flatMap(mode=>["ordinary","reviewed"].map(route=>{
+		const id=route+"/"+mode,rows=Object.fromEntries(hosts.map(h=>[h,{runs: [h]}]));rows.rust.vendor="closure";
+		return {mode,route,tree: id,model: id,receipt: id,comparison: id,archives: hosts.map(h=>[{sha256: id+h}]),review: mode,contract: mode,sourceSet: "source",tools: {},rows,unavailable: []};
+	}));
+	const good=fixture();assert.deepEqual(qualifyNestedPortableHosts(good,"success"),hosts);assert.throws(()=>qualifyNestedPortableHosts(good.slice(1),"failure"));
+	const missing=fixture();delete missing[3].rows.rust.runs;missing[3].unavailable=["rust"];
+	assert.deepEqual(qualifyNestedPortableHosts(missing,"failure"),["python","ruby"]);assert.throws(()=>qualifyNestedPortableHosts(missing,"success"));
+	for(const mutate of [r=>{r[3]=r[2];},r=>{r[0].archives=r[1].archives;},r=>{r[2].contract="full";},r=>{r[1].unavailable=["python"];},r=>{r[3].rows.rust.vendor="other";}])
+	{const r=fixture();mutate(r);assert.throws(()=>qualifyNestedPortableHosts(r,"failure"));}
+});
 test("a nested output-only package cannot witness constructor rejection or an enclosing input field",()=>{
 	const lean=readFileSync(new URL("../fixtures/onboarding/nested-checked-records/NestedCheckedRecords.lean",import.meta.url));
 	for(const mode of ["full","result-only"])
