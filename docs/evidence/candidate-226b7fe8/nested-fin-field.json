@@ -1,0 +1,107 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "lean": "31351649eecd9d596696e32350059f672d0ee42cd7604237e0966c5b664279e8",
+  "parent": "ae5b955cbb3231ce4412efd79f8e7edfb73ed160e1edcb4e87d6d2bd79a73535",
+  "routes": [
+    {
+      "build": {
+        "authorInputsSha256": "7c506575f823cd623585903ae8f68e8b4e0f56f1d73648e4f8a39ac928d47a85",
+        "bindingIrFileSha256": "db03ca3eff64515a01235db771ad0e4b8ed5a6bde4c8cc147b7fc74c207548bc",
+        "bindingIrSha256": "f64dcf6ac6ccedda87cf5a8f0b5a6b39c077f4577abb53df7550e952c02ab5d6",
+        "componentArchiveSha256": "dac1574faa419312d117cb9081709d74aa9f0f475d064361b05c05102550ac14",
+        "receiptSha256": "d270c8d75eb2f2606daeee3d13dcd774fd2f18c659b973b7a7b76fa7c445248a",
+        "runtimeArchiveSha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+      },
+      "caller": "abf9e5b9f2e2fe6622cdd39e1f594e3d14ca9a345b0bed435a50bfe8f308c751",
+      "contract": {
+        "bound": "10",
+        "field": "digit",
+        "record": "lean:NestedCheckedRecords.Packet",
+        "site": "lean:NestedCheckedRecords.first"
+      },
+      "reports": {
+        "browser-javascript": "20d971d2c71bb0fb86d6fa0893916355d28a283143930a80918162150dd1e6e5",
+        "browser-react": "480f35f8d44f674a8ad3b0c4c2c1ca7b900d9e8a4e434363358899b9293e2ce9",
+        "browser-worker": "9768f750698c5f9ce04ebbfdf49513926d62e0487adb4c2a1f904dab904cc8ad",
+        "node-javascript": "cc829d35fdd3643c2a4411c2c20428cfc790221992cdff23211f6b1bc8f1838d"
+      },
+      "route": "ordinary-full",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "dac1574faa419312d117cb9081709d74aa9f0f475d064361b05c05102550ac14",
+        "declarationsSha256": "dd34dc471d15def708eb7f8ac9531e79e6882b63ff773d27801bd3b20d6151a7",
+        "emittedSha256": "ea9ca47d2f18380ed24b82c1b3f1efc94fd5c85df272f9156b48ba9c8e455521",
+        "node": "v22.23.5",
+        "receiptSha256": "d270c8d75eb2f2606daeee3d13dcd774fd2f18c659b973b7a7b76fa7c445248a",
+        "result": {
+          "accepted": 10,
+          "outputDigits": [
+            "0",
+            "0"
+          ],
+          "recovered": "11",
+          "refused": [
+            "-1",
+            "10"
+          ],
+          "unchanged": 10
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "779b2956a2700bd3689cd8881ca7c92f3b288b084c4d30d19469f3f4eab05295",
+        "tsc": "Version 5.9.3"
+      }
+    },
+    {
+      "build": {
+        "authorInputsSha256": "1bfd6b7f5e2505d3e4e4f79c3aa5aad539fef588ec97cf63f8b22221fb236dab",
+        "bindingIrFileSha256": "42c10872facdeba10a2f4525d7e2246038909b9765b3458439c9eaee32b51c1d",
+        "bindingIrSha256": "41a420f23d1438b3f08e44f4a6bd64aa3e2cddaf565830483b03e254cebfc7ee",
+        "componentArchiveSha256": "2be4fe0903d0ae77d12d310c5195b26ba3bc550833d0374e45d8d078576a5353",
+        "receiptSha256": "37686b0e0bd4ce8cd06ef9e3cecf3cb838ac787b629b2510eb32b8106723f5bd",
+        "runtimeArchiveSha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+      },
+      "caller": "abf9e5b9f2e2fe6622cdd39e1f594e3d14ca9a345b0bed435a50bfe8f308c751",
+      "contract": {
+        "bound": "10",
+        "field": "digit",
+        "record": "lean:NestedCheckedRecords.Packet",
+        "site": "lean:NestedCheckedRecords.first"
+      },
+      "reports": {
+        "browser-javascript": "271317763add8c9c1a8ad77cd4a61cb3c055df53894c9665895198d4eef90281",
+        "browser-react": "1fd4556f83ee7bd8c780ca7cd05f2878776a31bb5e9e175e5d423b48a2f43e46",
+        "browser-worker": "1101f5de6a1594e5720abbf1f3663ea66c547613babaf3725cfd478218f53be0",
+        "node-javascript": "6c7f246263bf3fc8563f58ae90aeffb32d7c624526db2b19b34536a6c6aa985d"
+      },
+      "route": "reviewed-full",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "2be4fe0903d0ae77d12d310c5195b26ba3bc550833d0374e45d8d078576a5353",
+        "declarationsSha256": "387f0de281c381f9b75bc71fe068aac0e801c308a1977b5795283c10a781533f",
+        "emittedSha256": "ea9ca47d2f18380ed24b82c1b3f1efc94fd5c85df272f9156b48ba9c8e455521",
+        "node": "v22.23.5",
+        "receiptSha256": "37686b0e0bd4ce8cd06ef9e3cecf3cb838ac787b629b2510eb32b8106723f5bd",
+        "result": {
+          "accepted": 10,
+          "outputDigits": [
+            "0",
+            "0"
+          ],
+          "recovered": "11",
+          "refused": [
+            "-1",
+            "10"
+          ],
+          "unchanged": 10
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "779b2956a2700bd3689cd8881ca7c92f3b288b084c4d30d19469f3f4eab05295",
+        "tsc": "Version 5.9.3"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-npm-nested-fin-field",
+  "upload": 16159522581,
+  "zip": "8b5a4ba18e4fff360e33634786090c8b3f613070286bf77856a7746e8d8c6946"
+}

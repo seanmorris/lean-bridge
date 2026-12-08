@@ -36,6 +36,16 @@ export function runStrictNestedCaller(handoff,mode)
 }
 
 /**
+ * Exercise all ten legal digits and the two adjacent illegal values in an installed Packet.
+ *
+ * @param handoff - Original full-API nested checked-record package pair.
+ */
+export function runStrictFinFieldCaller(handoff)
+{
+	return runInstalledTsCaller(handoff,"nestedcheckedrecords",false,"fin-field");
+}
+
+/**
  * Compile the selected downstream program and check its observed result before recording the package identity.
  *
  * @param handoff - Offline npm handoff directory.
@@ -79,7 +89,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		, files: ["caller.ts"]}));
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
-		if(nestedMode)
+		if(nestedMode==="fin-field") assert.deepEqual(result,{accepted: 10,unchanged: 10,refused: ["-1","10"],recovered: "11",outputDigits: ["0","0"]});
+		else if(nestedMode)
 		{
 			const expected={fields: ["digit","word"],digits: ["0","0"],words: ["5","6"]};
 			assert.deepEqual(result,nestedMode==="full" ? {...expected,rejected: ["proof","digit","word","relation"],recovered: "3",nested: "13"} : {...expected,noInput: true});
