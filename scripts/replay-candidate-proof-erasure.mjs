@@ -10,6 +10,7 @@ import { corpusApi } from "./lib/candidate-corpus-upload.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { candidateProofId,candidateProofJob,checkProofRouteTap,proofControlTap } from "./lib/candidate-proof-jobs.mjs";
 import { runStrictNpmCaller } from "./lib/candidate-ts-records.mjs";
+import { proofLanguageRecord } from "./lib/candidate-proof-languages.mjs";
 import { directProofErasureHostedLanes,directProofErasureHostedRefusal } from "../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
 import { callbackSubtypeHostedDigest,extractCallbackSubtypeHostedArtifact } from "../tests/helpers/callback-subtype-hosted-archive.mjs";
 import { downloadOwnedCandidateZip } from "./lib/owned-candidate-replay.mjs";
@@ -86,7 +87,8 @@ else
 				assert.deepEqual([typescript.component,typescript.runtime,typescript.declarationsSha256],[handoff.package.sha256,handoff.runtime.sha256,report.declarationsSha256]);
 				assert.equal(typescript.receiptSha256,sha256(meta));
 			}
-			routes.push({route,verified,report: sha256(raw),checker: sha256(git("show",corpusCandidate+":"+checker)),receipt: sha256(meta),build: report.builds[0],tap: sha256(tap),...typescript ? {typescript} : {}});
+			const language=["ruby","rust"].includes(lane.profile) ? proofLanguageRecord(lane.profile,report,log,records) : null;
+			routes.push({route,verified,report: sha256(raw),checker: sha256(git("show",corpusCandidate+":"+checker)),receipt: sha256(meta),build: report.builds[0],tap: sha256(tap),...typescript ? {typescript} : {},...language ? {language} : {}});
 		}
 		Object.assign(receipt,{scope: "installed-direct-proof-parameter-and-signature",profiles: lane.profiles,artifact: {id: a.id,name: a.name,bytes: a.size_in_bytes,digest: a.digest},routes});
 	}

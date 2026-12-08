@@ -1,0 +1,144 @@
+{
+  "artifact": {
+    "bytes": 99969298,
+    "digest": "sha256:108b4c2b24b8935f600704cda91e9146571412b8048b1ec7fae107792657cef4",
+    "id": 16148495357,
+    "name": "direct-proof-erasure-language-ruby-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:10:39Z",
+    "job": 147305159832,
+    "name": "Python, Ruby and Rust producers / Ordinary and reviewed generic Subtypes on Ruby 3.3",
+    "run": 48010228804,
+    "started": "2026-12-08T08:03:39Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "ea47385d6dba2bfa7e287abcddad3983b4100c80fed29313edb2280d8b4ea31a",
+  "key": "language-ruby",
+  "logSha256": "e7629c469e22d4d4f0aaaee40d0cf49c689bc30cb6e6f3b2b8799f51ef0d86a8",
+  "profiles": [
+    "ruby"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-x86_64-linux.gem": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+        },
+        "artifactsSha256": "0d8e0b4bcab36d980e5ded86229468b8954508b242d84d51e9733ece1b0218ec",
+        "bindingIrFileSha256": "a0c16e62bb9f2380cb7cd2bc0f93dc9a6b5ef66af81954773edad10d17c84953",
+        "bindingIrSha256": "d1fb44370dfc048c18507e36a87832a6d8bd683226311e822a2f2dd0406396e2",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "eac64a34ef53fa35715a65dfeee530abb42654df702218490db3ae8af7f40b15",
+        "nativeComponentReceiptSha256": "8cbc7a50369e58eca4de69356e1e7a51b3b873665fd06b7a8bbaddbf2307e9ee",
+        "packageSetReceiptSha256": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "language": {
+        "archive": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+        "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+        "closure": {
+          "environmentSha256": "13aab94d4263c7479fc187e84bcf8d886178c5c8047533a1df86e873828fa32b",
+          "gemspecSha256": "35dd80cb3c7aabff08df7775a8515764ddf91d66f9f41b447342638d39797bb6",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "2c48c66cb41c9fd795a8bbf82a04d3591dc90fccc72e5f9b89c4eb2e7a0187bf",
+          "receiptSha256": "a5c2f02d882a684960b9fbe84e792495e22fccce04ce576e44e2543e2f32cd72"
+        },
+        "executions": [
+          {
+            "checks": 1005,
+            "relocated": false
+          },
+          {
+            "checks": 1005,
+            "relocated": true
+          }
+        ],
+        "negative": {
+          "diagnostic": "<suite>/consumers/ruby-relocated/gems/gems/directprooferasure-1.0.0-x86_64-linux/lib/lean_bridge/directprooferasure.rb:8:in `keep': wrong number of arguments (given 3, expected 1) (ArgumentError)\n\tfrom -e:2:in `<main>'\n",
+          "rejected": true,
+          "relocated": true
+        },
+        "vendor": null,
+        "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+      },
+      "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+      "report": "2912b841514c91168bc36c051bc0f28599352378aa0e6bf4f13ebcb9a76bf995",
+      "route": "ordinary",
+      "tap": "93f3786c76c2f9b8031eb989bdaffd3da22deea3a5710f825a9b746b214bc2dc",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "ruby",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-x86_64-linux.gem": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+        },
+        "artifactsSha256": "75f259554cc521254a17d664686cb369247ad52de55e75b124ae11c9c6e50f55",
+        "bindingIrFileSha256": "39ff06fe3cdfda662320d78ba41f906c3fd911df4e4eab2aa9a132ef274edf33",
+        "bindingIrSha256": "a0d45f2dd51599c68d8dddb3ca29e98281d8c09c53848713172d579689653cb2",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "d596d20ee07247355e878f475c02d8bed900359054065f019ee881fb25822c52",
+        "nativeComponentReceiptSha256": "754a36c216b958d556c8adde8faff7c45459fd0baac83557ffb923203a3b78e9",
+        "packageSetReceiptSha256": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "language": {
+        "archive": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+        "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+        "closure": {
+          "environmentSha256": "3a08eb57425c75dd1060f4ab515b22624d07c3e89d182c4ab13fbf1c635ab551",
+          "gemspecSha256": "ecaec523827fa9d7d31332af83b9ae356b994f39ec17ab57636ac19330ebf11a",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "2c48c66cb41c9fd795a8bbf82a04d3591dc90fccc72e5f9b89c4eb2e7a0187bf",
+          "receiptSha256": "10c38b846c32655b64123ebde802a8f95e98ab24c720e6a22ae23ddafa9eac65"
+        },
+        "executions": [
+          {
+            "checks": 1005,
+            "relocated": false
+          },
+          {
+            "checks": 1005,
+            "relocated": true
+          }
+        ],
+        "negative": {
+          "diagnostic": "<suite>/consumers/ruby-relocated/gems/gems/directprooferasure-1.0.0-x86_64-linux/lib/lean_bridge/directprooferasure.rb:8:in `keep': wrong number of arguments (given 3, expected 1) (ArgumentError)\n\tfrom -e:2:in `<main>'\n",
+          "rejected": true,
+          "relocated": true
+        },
+        "vendor": null,
+        "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+      },
+      "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+      "report": "897220712ea103d73b339e5737cebaa6c66d6c78c50447f395ba18cb2caf0615",
+      "route": "reviewed",
+      "tap": "8c1d1ea3c9cea8ef7ec7ca293312b30034c78d81d41360d40db4e14b81444d89",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "ruby",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature"
+}
