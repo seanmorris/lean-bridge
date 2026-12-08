@@ -1,6 +1,38 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "jvmFieldCorpus": {
+    "jvm-collections": {
+      "sha256": "d60a6ccb95eff438844955fb42c7244256fbcd88f26fb3f3248c9547e3bfc299",
+      "upload": 16170661566,
+      "digest": "sha256:e2da68a390cd6468e2e4a940e44222c6c31abb29d277f5bf1efab1b29f6b3fca",
+      "voComment": 5999
+    },
+    "jvm-nested-ordinary-full": {
+      "sha256": "70b21f4911688276c6f5d94304d34ff092c74763e945240194365877c978698b",
+      "upload": 16170842165,
+      "digest": "sha256:fb53148b92e101b580220e518850d71a6a2ef879b11c87895f3a5e8a93470a0f",
+      "voComment": 5999
+    },
+    "jvm-nested-ordinary-result-only": {
+      "sha256": "e01015997837a184e3206a2d2b6e5e426f7338371a28b3537bbd3210b88f8e2d",
+      "upload": 16171930540,
+      "digest": "sha256:15cf1e3b481d04d8ab3d1ae35a5f9ce5178dececeb24c95aac7d2d787e11866a",
+      "voComment": 5999
+    },
+    "jvm-nested-reviewed-full": {
+      "sha256": "250a053f67dfffe968e193e6ba1dac464876975382eb0c7fc91bfce904ce9aca",
+      "upload": 16170029326,
+      "digest": "sha256:29c5a6197bdbbd5218ea0cde86504d5edd6ce258e7dc16b2ad6bb4673a19500e",
+      "voComment": 5999
+    },
+    "jvm-nested-reviewed-result-only": {
+      "sha256": "8ae1243acce8508bee1e4c04eb133ce542fc635a4798043cde05b6a49b838dad",
+      "upload": 16172205394,
+      "digest": "sha256:36b5a8a5e2274ca4d791df1686991a1bc9d47a6923ccd9425123c68eaf8cfd2f",
+      "voComment": 5999
+    }
+  },
   "nativeFieldCorpus": {
     "native-collections": {
       "sha256": "7fc379c2d5005c8fe0a98c7536f7bead9c9c71de395856a64ffdce2441c99c42",

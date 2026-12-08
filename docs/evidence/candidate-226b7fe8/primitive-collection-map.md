@@ -353,7 +353,7 @@ The [Java and Kotlin workflow](../../../.github/workflows/candidate-jvm-fields.y
 
 The other four selections build and check nested records on both routes, with a full API and a result-only API. Each has its own TAP, verified package report and upload. This workflow produces evidence; it does not add positions to the release ledger until the corresponding candidate archive has been independently replayed.
 
-After the [Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/48065594161/job/147474663349) finishes, replay one upload at a time with Node 22 and `javap` on the path:
+The [completed Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/48065594161/job/147474663349) added 72 copied-field and 20 nested-record positions after deduplication. To reproduce that result, replay one upload at a time with Node 22 and `javap` on the path:
 
 ```sh
 node scripts/replay-candidate-record-field.mjs "$CANDIDATE_CHECKOUT" jvm-collections build/jvm-collections.json

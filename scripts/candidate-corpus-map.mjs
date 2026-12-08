@@ -88,7 +88,7 @@ const phpWasmAccepted = {primitive: 0,collection: 0};
 const perlAccepted = {primitive: 0,collection: 0};
 const witAccepted = {primitive: 0,collection: 0};
 const payloadFieldAccepted = {primitive: 0,collection: 0};
-const nativeFieldAccepted = {primitive: 0,collection: 0};
+const nativeFieldAccepted = {primitive: 0,collection: 0},jvmFieldAccepted = {primitive: 0,collection: 0};
 const componentOracleAccepted = {primitive: 0,collection: 0};
 if(mode==="--rows" && filter) assert.ok(doc.profiles.some(p=>p.id===filter),"Unknown profile");
 if(mode==="--summary") assert.equal(filter,undefined);
@@ -113,7 +113,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 	{
 		const evidence=exact.get(row.id).evidence;
 		const group=evidence==="perl-callables" ? perlAccepted : evidence.startsWith("php-wasm-") ? phpWasmAccepted : evidence.startsWith("native-wit-") ? witAccepted : evidence.startsWith("native-php-") ? phpAccepted : npm ? row.position==="field" ? directFields : directExports
-			: evidence==="native-collections" ? nativeFieldAccepted : ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
+			: evidence==="jvm-collections" ? jvmFieldAccepted : evidence==="native-collections" ? nativeFieldAccepted : ["structured-payload-fields","jvm-array-field"].includes(evidence) ? payloadFieldAccepted : evidence==="native-oracle-corpus" ? oracleAccepted : evidence.startsWith("component-oracle-") ? componentOracleAccepted : evidence.startsWith("c-family-") ? cFamilyAccepted : row.profile==="dotnet" ? nugetAccepted
 				: row.profile==="rust" ? cargoAccepted : row.profile==="ruby" ? rubyAccepted : row.profile==="python" ? pythonAccepted : ["java","kotlin"].includes(row.profile) ? jvmAccepted : null;
 		assert.ok(group,evidence); group[row.family]++;
 	}
@@ -163,6 +163,7 @@ if(mode==="--summary") console.log(JSON.stringify({
 	, witCorpus: witAccepted
 	, structuredPayloadFields: payloadFieldAccepted
 	, nativeRecordFields: nativeFieldAccepted
+	, jvmRecordFields: jvmFieldAccepted
 	, componentOracle: componentOracleAccepted
 	, nugetCorpus: nugetAccepted
 	, cargoCorpus: cargoAccepted
