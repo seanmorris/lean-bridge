@@ -11,6 +11,7 @@ import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
 const lanes = {
 	"npm-corpus": ["Installed primitive callbacks, structured callbacks and record fields",128,256,"Run the unmodified candidate consumers twice in fresh directories","Retain only original handoffs, TAP and installed reports"]
+	, "nested-checked-record-browser": ["Four nested checked-record selections in Node and three browsers",100,180,"Build the locked component engine","Build the pinned shared Wasm runtime","Require both author routes and both API modes","Preserve complete and partial installed records"]
 	, "python-proof": ["Install the original proof wheels on CPython 3.11 and 3.12",1,2,"Install locked checker dependencies","Replay the original upload and run both installed callers","Retain the two-floor receipt and original route reports"]
 	, "proof-archives": ["Verify original Maven, WIT and PHP proof archives",2,4,"Install locked checker dependencies","Replay the three original uploads serially","Retain compact replays and original route records"]
 	, "python-corpus": ["Installed Python primitive callbacks, structured callbacks and compounds",460,500,"Select CPython 3.11","Select CPython 3.12","Prepare the isolated Python type checker","Build twice and replay with downstream tools only","Retain original archives and installed caller evidence"]
@@ -33,6 +34,28 @@ const lanes = {
 export const corpusApi = path=>execFileSync("gh",candidateApiArgs(path),{timeout: 90000,maxBuffer: 12<<20});
 
 /**
+ * Only the original nested-record workflow may be dispatched on the immutable
+ * evidence branch; the other verifiers must run from a tag naming their own SHA.
+ *
+ * @param lane - Reviewed archive lane.
+ * @param verifier - Pinned checkout revision.
+ * @param run - Original Actions run.
+ */
+export function checkCorpusProducer(lane,verifier,run)
+{
+	assert.ok(Object.hasOwn(lanes,lane)); assert.match(verifier,/^[a-f0-9]{40}$/u);
+	const original=lane==="nested-checked-record-browser",tag="ci/vo1224-"+lane+"/";
+	const suite=({"npm-fields": "npm-corpus","jvm-structured": "jvm-corpus","oracle-native": "native-delivery","dotnet-corpus": "native-delivery","rust-corpus": "native-delivery","ruby-corpus": "native-delivery","python-corpus": "native-delivery","perl-proof": "native-delivery"}[lane]??lane);
+	const workflow=".github/workflows/"+(original ? lane : "candidate-"+suite)+".yml";
+	if(original) assert.equal(verifier,corpusCandidate);
+	assert.deepEqual([run.event,run.head_sha,run.path,run.head_branch],[
+		original ? "workflow_dispatch" : "create",verifier,workflow
+		, original ? "codex/vo1224-engine-inputs" : tag+verifier
+	]);
+	return {original,tag,workflow,artifactPrefix: original ? lane : "candidate-"+lane+"-"+corpusCandidate};
+}
+
+/**
  * Check the workflow, runner, tag, job, steps, upload identity, time bounds and digest.
  * The caller owns the fresh temporary extraction. Keep the original ZIP beside the API records.
  *
@@ -50,11 +73,9 @@ export async function openCorpusUpload(lane,verifier,id,output,retainedZip = nul
 	const [jobName,zipMiB,unpackedMiB,...steps] = lanes[lane];
 	if(jvmDiagnostic) assert.deepEqual([lane,id,verifier],["jvm-corpus","48000637237","51db65b21469e44bde5e583cd50fbfbfb60e521f"]);
 	const conclusion = jvmDiagnostic ? "failure" : "success";
-	const workflow = ".github/workflows/candidate-"+({"npm-fields": "npm-corpus","jvm-structured": "jvm-corpus","oracle-native": "native-delivery","dotnet-corpus": "native-delivery","rust-corpus": "native-delivery","ruby-corpus": "native-delivery","python-corpus": "native-delivery","perl-proof": "native-delivery"}[lane]??lane)+".yml", tag = "ci/vo1224-"+lane+"/";
-	const artifactPrefix = "candidate-"+lane+"-"+corpusCandidate;
 	const runRaw = corpusApi("runs/"+id), run = JSON.parse(runRaw);
-	assert.equal(String(run.id),id); assert.equal(run.event,"create"); assert.equal(run.head_sha,verifier);
-	assert.equal(run.path,workflow); assert.equal(run.head_branch,tag+verifier); assert.equal(run.conclusion,conclusion);
+	const {original,tag,workflow,artifactPrefix}=checkCorpusProducer(lane,verifier,run);
+	assert.equal(String(run.id),id); assert.equal(run.conclusion,conclusion);
 	const jobs = JSON.parse(corpusApi("runs/"+id+"/attempts/"+run.run_attempt+"/jobs?per_page=100"));
 	const uploads = JSON.parse(corpusApi("runs/"+id+"/artifacts?per_page=100"));
 	assert.equal(jobs.total_count,1); assert.equal(uploads.total_count,1);
@@ -63,7 +84,7 @@ export async function openCorpusUpload(lane,verifier,id,output,retainedZip = nul
 	assert.equal(job.id,jobs.jobs[0].id); assert.equal(job.name,jobName); assert.equal(job.run_attempt,run.run_attempt);
 	assert.equal(job.run_id,run.id); assert.equal(job.conclusion,conclusion);
 	if(jvmDiagnostic) assert.deepEqual([job.id,artifact.id,artifact.digest],[147254619031,16141144461,"sha256:a7fdf81f4315d8a6a21fcfc7a309c7b09ea199ece5e58f1181a1362edd484071"]);
-	for(const step of ["Check out the immutable PR candidate separately",...steps])
+	for(const step of [original ? "Check out the exact revision and original evidence history" : "Check out the immutable PR candidate separately",...steps])
 		assert.deepEqual(job.steps.filter(s=>s.name===step).map(s=>s.conclusion),[jvmDiagnostic && step===steps[0] ? "failure" : "success"]);
 	assert.equal(artifact.id,uploads.artifacts[0].id); assert.equal(artifact.name,artifactPrefix+"-"+verifier);
 	assert.ok(artifact.size_in_bytes>0 && artifact.size_in_bytes<=zipMiB*1024**2);
@@ -79,7 +100,11 @@ export async function openCorpusUpload(lane,verifier,id,output,retainedZip = nul
 		const space = await statfs(root); assert.ok(space.bavail*space.bsize>artifact.size_in_bytes+128*1024**2);
 		await downloadOwnedCandidateZip(artifact,zip);
 	}
-	const {hostedRun} = await inspectCallbackSubtypeHostedArtifact(selected,{workflow,jobName,artifactPrefix,createTagPrefix: tag,...jvmDiagnostic ? {conclusions: {run: "failure",job: "failure"}} : {}});
+	const {hostedRun} = await inspectCallbackSubtypeHostedArtifact(selected,{
+		workflow,jobName,artifactPrefix
+		, ...original ? {} : {createTagPrefix: tag}
+		, ...jvmDiagnostic ? {conclusions: {run: "failure",job: "failure"}} : {}
+	});
 	const listing = execFileSync("/usr/bin/unzip",["-Z","-t",zip],{encoding: "utf8",env: {...process.env,LC_ALL: "C"}});
 	const bytes = Number(listing.match(/(\d+) bytes uncompressed/u)?.[1]), spaceTmp = await statfs(tmpdir());
 	assert.ok(bytes>0 && bytes<=unpackedMiB*1024**2 && spaceTmp.bavail*spaceTmp.bsize>bytes+128*1024**2,"Insufficient temporary disk or unexpected upload size");

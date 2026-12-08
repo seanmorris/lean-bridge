@@ -67,6 +67,13 @@ node scripts/replay-candidate-proof-archives.mjs \
   5060522d8670d6a2274dd15cdfe784982de11f83 48031484750 build/proof-archives-replay
 ```
 
+Nested record fields have a separate [candidate run](https://github.com/seanmorris/lean-bridge/actions/runs/48033211866). It builds the full and result-only packages twice on both routes. The original TypeScript example is compile-only. After a successful run, the replay checks the original package reports and executes emitted TypeScript against all four handoffs. These positions are not counted until the receipts are accepted.
+
+```sh
+node scripts/replay-candidate-nested-browser.mjs \
+  "$CANDIDATE_CHECKOUT" 48033211866 build/nested-browser-replay
+```
+
 The [Ruby](direct-proof-language-ruby.json) and [Rust](direct-proof-language-rust.json) callers establish another eight proof positions on those same two routes. Ruby 3.3.12 rejected the extra argument at runtime; Rust 1.90 rejected it at compilation. Both installed callers ran after relocation. The Rust replay also matched each locked registry dependency to its vendored checksum.
 
 The [Perl proof replay](direct-proof-perl-partial.json) adds **zero** positions. The [job](https://github.com/seanmorris/lean-bridge/actions/runs/48010228804/job/147299313013) installed four interpreters, but the proof fixture selected only one. On both routes the component and runtime manifests each contain one prebuilt ABI: threaded Perl 5.38. The installed caller passed before and after relocation and rejected an extra proof argument. To qualify Perl, build with all four interpreter paths and test both the prebuilt and XS-only install modes on each. Repeating the original job unchanged will not do that.

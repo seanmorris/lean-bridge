@@ -23,6 +23,7 @@ import { pythonCallerFacts } from "../../scripts/lib/candidate-python-corpus.mjs
 import { addPythonCorpusCells,assertPythonCorpusRoute } from "../../scripts/lib/candidate-python-cells.mjs";
 import { addCallableIdentityCells,directIdentityContract } from "../../scripts/lib/candidate-callable-identity.mjs";
 import { addPythonIdentityCells } from "../../scripts/lib/candidate-python-identity.mjs";
+import { checkCorpusProducer } from "../../scripts/lib/candidate-corpus-upload.mjs";
 import { checkProofArchiveCells } from "../../scripts/lib/candidate-proof-archive-cells.mjs";
 import { rubyPositionFacts } from "../../scripts/lib/candidate-ruby-positions.mjs";
 import { pythonPositionFacts } from "../../scripts/lib/candidate-python-positions.mjs";
@@ -116,6 +117,18 @@ test("direct identity cannot count different positions, forged installed tools o
 		assert.throws(()=>addCallableIdentityCells(empty,{...l,callableIdentity: {...l.callableIdentity,sha256: sha256(bytes)}},k=>k===key ? bytes : receiptBytes(k)));
 		assert.equal(empty.size,0);
 	}
+});
+
+test("an original candidate dispatch cannot stand in for a scoped verifier tag, or vice versa",()=>{
+	const ledger=JSON.parse(receiptBytes("ledger")),sha=ledger.candidate,lane="nested-checked-record-browser";
+	const run={event: "workflow_dispatch",head_sha: sha,path: ".github/workflows/"+lane+".yml",head_branch: "codex/vo1224-engine-inputs"};
+	assert.equal(checkCorpusProducer(lane,sha,run).artifactPrefix,lane);
+	for(const wrong of [{event: "create"},{head_branch: "master"},{head_sha: ledger.pythonCorpus.verifier},{path: ".github/workflows/consumer-matrix.yml"}])
+		assert.throws(()=>checkCorpusProducer(lane,sha,{...run,...wrong}));
+	assert.throws(()=>checkCorpusProducer(lane,ledger.pythonCorpus.verifier,{...run,head_sha: ledger.pythonCorpus.verifier}));
+	const v=ledger.pythonCorpus.verifier,prior={event: "create",head_sha: v,path: ".github/workflows/candidate-native-delivery.yml",head_branch: "ci/vo1224-python-corpus/"+v};
+	assert.equal(checkCorpusProducer("python-corpus",v,prior).original,false);
+	assert.throws(()=>checkCorpusProducer("python-corpus",v,{...prior,event: "workflow_dispatch"}));
 });
 
 test("Python identity rejects a sibling wheel, missing build, or cross-route caller trace without partial credit",()=>{

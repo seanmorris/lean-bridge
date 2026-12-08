@@ -20,18 +20,44 @@ import { checkFieldCalls } from "./candidate-npm-field-positions.mjs";
  */
 export async function runStrictNpmCaller(handoff,pkg = "records",identity = false)
 {
+	return runInstalledTsCaller(handoff,pkg,identity,null);
+}
+
+/**
+ * Execute strict TS for a full or result-only nested checked-record package.
+ *
+ * @param handoff - Original offline package pair.
+ * @param mode - Installed API selection.
+ */
+export function runStrictNestedCaller(handoff,mode)
+{
+	assert.ok(["full","result-only"].includes(mode));
+	return runInstalledTsCaller(handoff,"nestedcheckedrecords",false,mode);
+}
+
+/**
+ * Compile the selected downstream program and check its observed result before recording the package identity.
+ *
+ * @param handoff - Offline npm handoff directory.
+ * @param pkg - Package name.
+ * @param identity - Select the direct callable identity program.
+ * @param nestedMode - Nested record program, if selected.
+ */
+async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
+{
 	const dir = await realpath(handoff), receiptPath = join(dir,"component-package-receipt.json");
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
 	const isProof=pkg==="direct-proof-erasure";
-	assert.ok(isField || isProof || ["records","callables","structured"].includes(pkg));
+	assert.ok(nestedMode || isField || isProof || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
 	if(identity) assert.equal(pkg,"callables");
-	const caller = await readFile(new URL((identity ? "callable-identity" : pkg)+".ts",files));
+	const fixture=nestedMode ? "nested-"+nestedMode : identity ? "callable-identity" : pkg;
+	const caller = await readFile(new URL(fixture+".ts",files));
 	const helperName = isField ? "field-check" : "callback-check";
-	const helper = pkg==="records" || isProof || identity ? null : await readFile(new URL(helperName+".ts",files));
+	const helper = pkg==="records" || isProof || identity || nestedMode ? null : await readFile(new URL(helperName+".ts",files));
 	const npm = await realpath(join(dirname(process.execPath),"npm")), tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc");
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
@@ -52,7 +78,12 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
 		, files: ["caller.ts"]}));
 		run([tsc,"--project","tsconfig.json"]);
 		const result = JSON.parse(run(["caller.js"]));
-		if(identity) assert.deepEqual(result,{calls: 2,values: [4294967295,7,9],expired: true,disposed: true,recovered: 42});
+		if(nestedMode)
+		{
+			const expected={fields: ["digit","word"],digits: ["0","0"],words: ["5","6"]};
+			assert.deepEqual(result,nestedMode==="full" ? {...expected,rejected: ["proof","digit","word","relation"],recovered: "3",nested: "13"} : {...expected,noInput: true});
+		}
+		else if(identity) assert.deepEqual(result,{calls: 2,values: [4294967295,7,9],expired: true,disposed: true,recovered: 42});
 		else if(pkg==="records")
 		{
 			const expected = ["unit","flag","u8","u16","u32","u64","i8","i16","i32","i64","natural","integer","f32","f64","text","bytes","char","usize","isize"];
