@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "../../scripts/lib/candidate-release-gaps.mjs";
-import { sha256 } from "../../src/capsule/node.mjs";
+import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
+import {addPortableSignatureCells} from "../../scripts/lib/candidate-portable-signature-cells.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
@@ -575,6 +576,25 @@ test("the repaired candidate does not inherit predecessor evidence or credit inp
 	assert.equal(comparison.carriedForward,0);
 });
 
+test("portable specialization credit rejects swapped callers, lost relocation and untested instance choices",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),name="portable-specializations";
+	const ledger=JSON.parse(read("ledger")),m=new Map();assert.equal(addPortableSignatureCells(m,ledger,read),18);
+	assert.throws(()=>addPortableSignatureCells(m,ledger,read));assert.equal(m.size,18);
+	for(const mutate of [
+		x=>{x.rows.ruby.runs[0].source=x.rows.python.runs[0].source;}
+		, x=>{x.rows.ruby.runs[0].observations[1].relocated=false;}
+		, x=>{x.rows.python.runs[1].version=x.rows.python.runs[0].version;}
+		, x=>{x.rows.rust.runs[0].probes.recovery=false;}
+		, x=>{x.contract.applications.chooseWord=x.contract.applications.chooseText;}
+		, x=>{x.archives.pop();}
+	]){
+		const r=JSON.parse(read(name)),x=r.routes[1];mutate(x);
+		for(const [h,row] of Object.entries(x.rows))row.observation=sha256(canonicalJson(h==="python"?row.runs:row.runs[0]));
+		const b=canonicalJson(r),out=new Map(),pin={...ledger.portableSpecializations,sha256: sha256(b)};
+		assert.throws(()=>addPortableSignatureCells(out,{...ledger,portableSpecializations: pin},n=>n===name?b:read(n)));assert.equal(out.size,0);
+	}
+});
+
 test("Python credit requires the exact four wheel selections on both interpreter floors", () => {
 	const current = new URL("../candidate-226b7fe8/",dir);
 	const bytes = name=>readFileSync(new URL(name+".json",current));
@@ -598,13 +618,13 @@ test("the release gap report counts individual required positions, not browser e
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,394);
-	assert.equal(families.generic.withCandidateSlice,62);
+	assert.equal(families.generic.withCandidateSlice,80);
 	assert.equal(families.primitive.withCandidateSlice,3230);
 	assert.equal(families.collection.withCandidateSlice,1300);
 	assert.equal(families.proof.withCandidateSlice,118);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),5602);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),1130);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),5620);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),1112);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,420],[0,102,46],[0,136,32]]);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });

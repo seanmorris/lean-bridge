@@ -4,6 +4,16 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
+generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
+from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
+built each route twice. After offline install and again after relocation, the callers
+observed the selected UInt32 instance return `37` and doubled a natural number wider
+than 128 bits. Rust also rejected all four uninstantiated names between successful
+compiles of the concrete API. To independently recheck both original uploads, run
+`node scripts/replay-candidate-native-specializations.mjs "$CANDIDATE_CHECKOUT" 48178908106 147876255207 build/portable-signature-replay.json portable`
+from the verifier checkout, using a clean checkout of the named candidate and a new output path.
+
 The [scripting nullable-value receipt](scripting-host-null.md) adds **30
 positions** across Python, Ruby and Perl. Both releases passed after moving
 their installations on both CPython versions, MRI, and all four Perl ABIs.
