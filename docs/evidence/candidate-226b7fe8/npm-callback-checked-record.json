@@ -1,0 +1,115 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "eea15857a411978da4d14b2908b429c8cefa08ac1e00209a14a63ab8e5e625a1",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 6841112,
+    "conclusion": "success",
+    "digest": "sha256:cfd5ca42f35b148387addbea7fa8c4a53e93181a619f0dd62372d7ec74731f59",
+    "job": 147591452587,
+    "run": 48098609159,
+    "upload": 16187269108
+  },
+  "inputs": {
+    "scripts/check-callback-checked-record-browser-ci.mjs": "1365adc6479e30bd512269234822ffd36aaeb779357773b633ddb9dda70ea32f",
+    "scripts/run-callback-checked-record-browser-ci.sh": "90cab8b09ba27a90a5ed103a55cc4fca64267233e2e5a9c69cbc04afb7a662f0",
+    "tests/callback-checked-record-npm-browser.test.mjs": "c15f530a19fb297c8c6d7b6c4808590c900e481ea7db9865a44af279951c5a28",
+    "tests/fixtures/callback-checked-record-consumers/javascript.mjs": "a12c3baab79f6f58256f5e9d24d21d3acce1f5c476de7fb84ad4f1a532e3a4e3",
+    "tests/fixtures/callback-checked-record-consumers/types.mts": "dd055c5384c7ecf90479ff75c4c78de38b91508546af12fcc866cf69c5f5116b"
+  },
+  "log": "88dc449d7b97dd8b664a94a6237d540476ddc225a7dd633ac7edc7a1b59cd617",
+  "originals": {
+    "first": {
+      "checks": {
+        "report": "d54f5a952214678f02d8539f1acfb6218a0991d19da19b35eb0ffd4d4c83bc09",
+        "verified": "40f021e64e81b2768dcbf215b7ed6245881db20af5d912e32145a11e3709e019"
+      },
+      "tap": "c1a4a297cefea0f665b087b922c3f564171d32f5dd2a27d24c5c3336a576ef2f"
+    },
+    "second": {
+      "checks": {
+        "report": "d54f5a952214678f02d8539f1acfb6218a0991d19da19b35eb0ffd4d4c83bc09",
+        "verified": "40f021e64e81b2768dcbf215b7ed6245881db20af5d912e32145a11e3709e019"
+      },
+      "tap": "9f207c247620ace682ea5f3004b378ae4962e881ef0aa5465f26a1387c3d324b"
+    }
+  },
+  "rows": [
+    {
+      "binding": "940ba5ae86787adf3beeeb298fafee9070755b708b7e651dec12fbd4c2df4804",
+      "component": "7d120443ac9b4967ebfbec69ad006e12e1edb362155792faa28e2042da41afd4",
+      "contract": {
+        "constructor": "CallbackCheckedRecords.mkInterval",
+        "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "checked-record",
+        "sourceTree": "8052c48a0e07f87e1649d174ae782fd671a40a56cf8299cb7b9806011603ff24",
+        "wasm": "850e87f8c8fdc245f949197d0f76f1912f770be998743dc77ad3150f5e5bbd65"
+      },
+      "ir": "4b46c776220490194ee09aec77334c5717021e045847604962f5971f46fbc42a",
+      "receipt": "c1f755aaf7c0305496cc9d23a62fc1abe51e6f69fc10ed110fbc2e991bab65bd",
+      "route": "ordinary",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "7d120443ac9b4967ebfbec69ad006e12e1edb362155792faa28e2042da41afd4",
+        "declarationsSha256": "c164bcd2dcf662914007b825ac37be01f1afe2ccbb2e9d2b994504cf29f2bc4f",
+        "emittedSha256": "0c42538a3a408b93dde3a8abf4d0c7346215ad9f652ee05eaed4e0d9fdaf1782",
+        "receiptSha256": "c1f755aaf7c0305496cc9d23a62fc1abe51e6f69fc10ed110fbc2e991bab65bd",
+        "result": {
+          "argument": "1,3",
+          "badArgument": true,
+          "badReply": true,
+          "recovered": "4",
+          "reply": "4"
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "e1cb5d52945432bf702db49b19abae9ecabfa6aded01550560a21afa6954d618",
+        "tsc": "Version 5.9.3"
+      }
+    },
+    {
+      "binding": "d61e89ae37e56e1c5116d9fa06927b7e6677e6886bcaa4c5aa333d862862cb16",
+      "component": "18db4db68cfa452339a1d10b6016b232bb5e35be28b3c619bad0ca585d6a454f",
+      "contract": {
+        "constructor": "CallbackCheckedRecords.mkInterval",
+        "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "checked-record",
+        "sourceTree": "ddc7bbffa44ac3d829b68389bac11a0551138af79ed7c8e200f09b151b6fb95f",
+        "wasm": "850e87f8c8fdc245f949197d0f76f1912f770be998743dc77ad3150f5e5bbd65"
+      },
+      "ir": "1b760e0a819d3341ae2d6c175ee39d1fab1bd2eec10d4fa912c3a7f61647918e",
+      "receipt": "cb0a7fb6423d2b2f011e52728e84e5551aa28edab72a1fe64aa1fda28a81191f",
+      "route": "reviewed",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "18db4db68cfa452339a1d10b6016b232bb5e35be28b3c619bad0ca585d6a454f",
+        "declarationsSha256": "5c4d1792fff82815ea2d665fa2d2a06de9c7f1ab4dfd06f90cd15efee202c360",
+        "emittedSha256": "0c42538a3a408b93dde3a8abf4d0c7346215ad9f652ee05eaed4e0d9fdaf1782",
+        "receiptSha256": "cb0a7fb6423d2b2f011e52728e84e5551aa28edab72a1fe64aa1fda28a81191f",
+        "result": {
+          "argument": "1,3",
+          "badArgument": true,
+          "badReply": true,
+          "recovered": "4",
+          "reply": "4"
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "e1cb5d52945432bf702db49b19abae9ecabfa6aded01550560a21afa6954d618",
+        "tsc": "Version 5.9.3"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-npm-callback-checked-record",
+  "suite": "callback-checked-record",
+  "verifier": "90517bab9fae5c43442c76291f044eab2675c3ce"
+}

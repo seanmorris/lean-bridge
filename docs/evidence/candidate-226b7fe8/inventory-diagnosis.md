@@ -46,7 +46,7 @@ The [first callback job](https://github.com/seanmorris/lean-bridge/actions/runs/
 node scripts/replay-candidate-npm-contract.mjs "$CANDIDATE_CHECKOUT" 48098609159 callback-subtype build/npm-callback-subtype.json
 ```
 
-Use `callback-checked-record` and a fresh output filename for the other upload. The replay checks two builds of each authoring route, executes emitted TypeScript offline and verifies the Lean constructor in the packaged callback contract. Each suite can cover two callback positions on five hosts for each authoring route. Only receipts pinned in the ledger count.
+Use `callback-checked-record` and a fresh output filename for the other upload. Both uploads passed independent replay: [Subtype](npm-callback-subtype.json) and [checked record](npm-callback-checked-record.json). Each receipt covers the argument passed into the host callback and the reply returned to Lean, on five npm hosts and two authoring routes. Together they qualify 40 checked-value positions. The replay checks both builds of each route, executes emitted TypeScript offline and verifies the Lean constructor in the packaged callback contract.
 
 Once the checked-record receipt is accepted, the same upload can answer a
 different question: does `Interval.ordered` cross the callback boundary?

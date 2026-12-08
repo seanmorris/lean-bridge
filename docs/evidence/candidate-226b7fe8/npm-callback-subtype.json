@@ -1,0 +1,115 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "b12725b5267c724a92b126912288207205927d7ff6d4db94aac094efd85fdb73",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 6824716,
+    "conclusion": "success",
+    "digest": "sha256:45b1e492528c35ea07ac0f0162bb0e0b95b3838be41d58fa682d7af2f322aea6",
+    "job": 147591452587,
+    "run": 48098609159,
+    "upload": 16187233696
+  },
+  "inputs": {
+    "scripts/check-callback-subtype-browser-ci.mjs": "fc17a0dc3ae9aabd01f78662014a739f6246e792ec30baa176735cd748bea5a6",
+    "scripts/run-callback-subtype-browser-ci.sh": "6ac1f173e332a71c8495f37f63c05765c304d153581048a2ebaf8d54139bfc11",
+    "tests/callback-subtype-npm-browser.test.mjs": "02ee48837a6a8bda7d5624a13d32bb66f807591ed74a51a9289578c824a3c874",
+    "tests/fixtures/callback-subtype-consumers/javascript.mjs": "648780ecba3a45cb2138afa3cb6cb58bc577dae4b84c73607bf127e2ba482f34",
+    "tests/fixtures/callback-subtype-consumers/types.mts": "ba5144883c9356529efc72c883072b64bec754ff9044ee8ce36984652275ad83"
+  },
+  "log": "88dc449d7b97dd8b664a94a6237d540476ddc225a7dd633ac7edc7a1b59cd617",
+  "originals": {
+    "first": {
+      "checks": {
+        "report": "696bd7c9f5accc499a80c636fc4c42e0865917c4b2746933eb6ed0023eab7c1d",
+        "verified": "1daa2d5909cdde474d9a1a902e3e69963aa1748406b7924652f77c411ff82d07"
+      },
+      "tap": "64531eae4c035010f4e3fb27137c4a9b5418049099e4bc50c19d9d0fa762347b"
+    },
+    "second": {
+      "checks": {
+        "report": "696bd7c9f5accc499a80c636fc4c42e0865917c4b2746933eb6ed0023eab7c1d",
+        "verified": "1daa2d5909cdde474d9a1a902e3e69963aa1748406b7924652f77c411ff82d07"
+      },
+      "tap": "a2da324c6e995cf1165e324ec17fa69ba62ea0bdaecc7bd75d8dc1e81d9decaa"
+    }
+  },
+  "rows": [
+    {
+      "binding": "6376d15863ebb3ac100ee794a40a5f513b635b9831371b1a17b551600e2ca7a6",
+      "component": "140cab1ae86685d016ba041c074dd75c66d74b48b9b022d10df7bdc55c24e672",
+      "contract": {
+        "constructor": "CallbackSubtypes.checkedPositive",
+        "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "subtype",
+        "sourceTree": "df90a96a4a71a431a606e05f8fbd267b3a1c759a2cb17f98317790e5f74fbd33",
+        "wasm": "aa7604625e78ffedfd80f592551a55c30166242c659937eae9c17f8b01b1da1c"
+      },
+      "ir": "ff04ef66494e338f75967246251748ee9d812917f3b36b57b131f6dd26314d8c",
+      "receipt": "6b9a6ef1ca7e28b817ffa6b73988d1617b94c9a3462e1baff33198874ffbe91d",
+      "route": "ordinary",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "140cab1ae86685d016ba041c074dd75c66d74b48b9b022d10df7bdc55c24e672",
+        "declarationsSha256": "c0d5897c905ed48ea6e5d7ef05ca2ed8eaf086569af29f50c880c59d1c853e1b",
+        "emittedSha256": "d191cfde0f20ddab12589667e6d061b83414ca0735b76c7219111e73bc3bd5bd",
+        "receiptSha256": "6b9a6ef1ca7e28b817ffa6b73988d1617b94c9a3462e1baff33198874ffbe91d",
+        "result": {
+          "argument": "1",
+          "badArgument": true,
+          "badReply": true,
+          "recovered": "3",
+          "reply": "2"
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "edad7aa9b2cfd37fa5e65e0c5fc62b384b4e03741d1d33bc4e105d3e111b60c7",
+        "tsc": "Version 5.9.3"
+      }
+    },
+    {
+      "binding": "845d38fa65f554ed715e173dd92cad640d4f8f67c8291331290348303b33a127",
+      "component": "ce8619f5498c95b1d642d745c390c8f4a5d11d0171c3d58d765b78a4a99b86bc",
+      "contract": {
+        "constructor": "CallbackSubtypes.checkedPositive",
+        "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "subtype",
+        "sourceTree": "a8346b295b0a7a5af785e3deeae98800d38d2e9c097919a835dd6190cbb49a06",
+        "wasm": "aa7604625e78ffedfd80f592551a55c30166242c659937eae9c17f8b01b1da1c"
+      },
+      "ir": "3635ea7cd1d5f9f6d9bcd8e5fcd8120ed29db77be5187766d1d6732e513f84d4",
+      "receipt": "08108a1cba84c6b26939dcd94fdcf1f8f8e2ceba4e02be6117c964a80de05ed9",
+      "route": "reviewed",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "typed": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "ce8619f5498c95b1d642d745c390c8f4a5d11d0171c3d58d765b78a4a99b86bc",
+        "declarationsSha256": "d1ea5a800cc79e073cad22444049b3dc3ba814d97fafe4d64868d6b432238d00",
+        "emittedSha256": "d191cfde0f20ddab12589667e6d061b83414ca0735b76c7219111e73bc3bd5bd",
+        "receiptSha256": "08108a1cba84c6b26939dcd94fdcf1f8f8e2ceba4e02be6117c964a80de05ed9",
+        "result": {
+          "argument": "1",
+          "badArgument": true,
+          "badReply": true,
+          "recovered": "3",
+          "reply": "2"
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "edad7aa9b2cfd37fa5e65e0c5fc62b384b4e03741d1d33bc4e105d3e111b60c7",
+        "tsc": "Version 5.9.3"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-npm-callback-subtype",
+  "suite": "callback-subtype",
+  "verifier": "90517bab9fae5c43442c76291f044eab2675c3ce"
+}
