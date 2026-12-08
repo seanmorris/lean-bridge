@@ -15,7 +15,7 @@ export const componentRecordSuites={
  */
 export function componentRecordFields(suite,ir,source)
 {
-	assert.ok(Object.hasOwn(componentRecordSuites,suite));const terms=suite==="php-collections" ? [
+	assert.ok(Object.hasOwn(componentRecordSuites,suite) || suite==="php-wasm-collections");const terms=suite!=="wit-collections" ? [
 		"$scalar = new Primitives(...$arguments);"
 		, "check(callPublic('record_inspect', $scalar))"
 		, "for ($i = 1; $i < 19; ++$i)"

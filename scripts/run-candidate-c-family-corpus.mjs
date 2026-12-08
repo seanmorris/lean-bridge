@@ -11,7 +11,7 @@ import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
 const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
-assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections"),"Unsupported focused candidate suite");
+assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && only==="php-wasm-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
 if(installed)
@@ -42,8 +42,8 @@ if(profile==="wit-wasi")
 }
 if(profile==="php-wasm")
 {
-	const {phpWasmSuites,checkPhpWasmBuild}=await import("./lib/candidate-php-wasm-build.mjs");
-	suites=phpWasmSuites; checkBuild=checkPhpWasmBuild;
+	const {phpWasmSuites,wasmRecordSuite,checkPhpWasmBuild}=await import("./lib/candidate-php-wasm-build.mjs");
+	suites=only ? {[only]: wasmRecordSuite} : phpWasmSuites; checkBuild=checkPhpWasmBuild;
 }
 const cwd=await realpath(candidate),root=resolve(dest);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");

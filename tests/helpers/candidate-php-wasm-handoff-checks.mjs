@@ -8,7 +8,7 @@ import test from "node:test";
 import { observeJvmHandoff,stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { checkPhpWasmHandoff } from "../../scripts/lib/candidate-php-wasm-handoff.mjs";
 import { retainWasmCaller } from "../../scripts/lib/candidate-php-wasm-caller.mjs";
-import { phpWasmSuites } from "../../scripts/lib/candidate-php-wasm-build.mjs";
+import { phpWasmSuites,wasmRecordSuite } from "../../scripts/lib/candidate-php-wasm-build.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 
 test("both original compound handoffs agree on the PHP-Wasm package graph, not native PHP",async()=>{
@@ -30,14 +30,14 @@ test("both original compound handoffs agree on the PHP-Wasm package graph, not n
 test("PHP-Wasm copies the exact original test and keeps the host choice out of native staging",async t=>{
 	const root=fileURLToPath(new URL("../../",import.meta.url)),tmp=await mkdtemp(join(tmpdir(),"lb-php-wasm-stage-"));
 	t.after(()=>rm(tmp,{recursive: true,force: true}));
-	for(const suite of ["callables","structured-callables","compounds"])
+	for(const suite of ["callables","structured-callables","compounds","collections"])
 	{
 		const file="php-wasm-"+suite+".test.mjs",dir=join(tmp,suite),copy=await stageObservedPackageTest(root,file,dir,tmp,false,"php-wasm");
 		assert.deepEqual(await readFile(copy),await readFile(join(root,"tests",file)));
 		assert.ok((await readFile(join(dir,"tests/helpers/package-set.mjs"),"utf8")).includes('retain,"php-wasm"'));
-		const [,fixture,flag,title]=phpWasmSuites["php-wasm-"+suite],body=await readFile(copy,"utf8");
+		const [,fixture,flag,title]=suite==="collections" ? wasmRecordSuite : phpWasmSuites["php-wasm-"+suite],body=await readFile(copy,"utf8");
 		assert.equal(fixture,suite); assert.ok(body.includes("LEAN_BRIDGE_PHP_WASM_"+flag+"_TEST")); assert.ok(body.includes('test("'+title+'"'));
-		if(suite!=="compounds") assert.ok((await readFile(join(dir,"tests/helpers/copied-fixture-php-wasm.mjs"),"utf8")).includes("attestDeployment:true,removeHandoff:true"));
+		if(!["collections","compounds"].includes(suite)) assert.ok((await readFile(join(dir,"tests/helpers/copied-fixture-php-wasm.mjs"),"utf8")).includes("attestDeployment:true,removeHandoff:true"));
 		await assert.rejects(stageObservedPackageTest(root,file,dir,tmp));
 		await assert.rejects(stageObservedPackageTest(root,"php-"+suite+".test.mjs",dir,tmp,false,"php-wasm"));
 	}

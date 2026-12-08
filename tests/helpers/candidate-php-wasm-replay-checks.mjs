@@ -13,6 +13,9 @@ import { phpCallableSignatures } from "./php-callable-fixture.mjs";
 import { compoundReviewedIr } from "./compound-source-fixture.mjs";
 import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
 import { phpWasmStructuredCallableConsumer } from "./php-wasm-structured-callable-fixture.mjs";
+import { phpWasmCollectionConsumer,phpWasmCollectionDocumentation,phpWasmCollectionRequest } from "./php-wasm-collection-fixture.mjs";
+import { collectionReviewedIr } from "./collection-fixture.mjs";
+import { componentRecordFields } from "../../scripts/lib/candidate-component-record-fields.mjs";
 
 const read=f=>readFile(new URL("../../"+f,import.meta.url),"utf8");
 const legacy=async name=>JSON.parse(await read("docs/evidence/php-wasm-"+name+".json"));
@@ -30,6 +33,24 @@ test("wasm32 claims need the installed caller, 32-bit bounds and the actual Lean
 		assert.throws(()=>phpPositionFacts(suite,ir,source.replaceAll("PHP_INT_SIZE === 4","PHP_INT_SIZE === 8")));
 		assert.throws(()=>phpPositionFacts(suite,{...ir,declarations: []},source));
 		if(fixture==="callables") assert.throws(()=>phpPositionFacts(suite,ir,source.replace("$cases['usize'] = $cases['uint32']","$cases['usize'] = $cases['uint64']")));
+	}
+});
+
+test("wasm32 records require weak and strict source matches and the actual record checks in all twelve arrangements",async()=>{
+	const {executions}=await legacy("collections-20260922"),suite="php-wasm-collections";
+	for(const row of executions)
+	{
+		const e=row.phpWasm,set=e.packageSet,libs=Object.fromEntries(Object.entries(set.files).filter(([p])=>p.endsWith(".so")).map(([p,v])=>[p.split("/").at(-1),v]));
+		const check=r=>wasmInstallObservations(suite,r,set,libs);assert.ok(check(row).checks>190000);assert.deepEqual(row.documentation,phpWasmCollectionDocumentation());
+		for(const k of ["composer","embedded"]) assert.equal(e.requests[k],sha256(phpWasmCollectionRequest(k)));
+		for(const mode of ["weak","strict"])
+		{
+			const s=phpWasmCollectionConsumer(mode,row.path);assert.equal(e.consumerSources[mode],sha256(s));
+			assert.equal(componentRecordFields(suite,collectionReviewedIr(),s).length,21);
+			assert.throws(()=>componentRecordFields(suite,collectionReviewedIr(),s.replaceAll("!callPublic('record_inspect'","true || skipped(")));
+		}
+		for(const edit of [x=>x.executions.pop(),x=>{x.executions[7].observation.calls=0;},x=>{x.executions[2].observation.documentation="";},x=>{x.executions[3].observation.word_bits=64;}])
+		{const bad=structuredClone(row);edit(bad.phpWasm);assert.throws(()=>check(bad));}
 	}
 });
 

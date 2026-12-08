@@ -22,7 +22,7 @@ const modes=["weak","strict"];
  */
 export function wasmInstallObservations(suite,row,set,libs)
 {
-	const compound=suite==="php-wasm-compounds",structured=suite==="php-wasm-structured-callables",e=compound ? row.phpWasm : row,installed=e.deployment;
+	const record=suite==="php-wasm-collections",compound=suite==="php-wasm-compounds" || record,structured=suite==="php-wasm-structured-callables",e=compound ? row.phpWasm : row,installed=e.deployment;
 	assert.ok(compound || structured || suite==="php-wasm-callables"); assert.equal(row.sourceRemovedBeforeInstallation,true);
 	for(const k of compound ? phpWasmIsolationFlags : ["unchangedDeployment","handoffRemovedBeforeExecution","compilerFreePath","offlineInstall"]) assert.equal(e[k],true,k);
 	assert.deepEqual(Object.entries(installed).filter(([p])=>p.startsWith("bundled/assets/") && p.endsWith(".so")).map(([,v])=>v.sha256).sort(),Object.values(libs).map(v=>v.sha256).sort());
@@ -44,6 +44,8 @@ export function wasmInstallObservations(suite,row,set,libs)
 			const o=x.observation; assert.equal(o.word_bits,32); assert.equal(o.primitives.length,19); assert.equal(new Set(o.primitives.map(p=>p.name)).size,19);
 			assert.ok(o.primitives.every(p=>p.checks>0)); assert.equal(o.api,"/vendor/"+set.composerSettings.name+"/src/Api.php");
 			assert.ok(o.checks>40000); counts.add(o.checks);
+			if(record)
+			{assert.ok(o.checks>190000 && o.calls>4300 && o.rejections>=67);assert.equal(o.records,7);assert.equal(o.documentation,row.documentation.stdout);}
 		}
 		else
 		{

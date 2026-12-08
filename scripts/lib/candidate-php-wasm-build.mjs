@@ -7,12 +7,15 @@ import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { checkPhpWasmHandoff } from "./candidate-php-wasm-handoff.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
+import { componentRecordFields } from "./candidate-component-record-fields.mjs";
+import { replayWasmPackages } from "./candidate-php-wasm-installed.mjs";
 
 export const phpWasmSuites={
 	"php-wasm-callables": ["php-wasm","callables","CALLABLE","installed PHP-Wasm callables preserve nineteen primitives in Node and Chromium"]
 	, "php-wasm-compounds": ["php-wasm","compounds","COMPOUND","installed PHP-Wasm compounds preserve copied values in Node and Chromium"]
 	, "php-wasm-structured-callables": ["php-wasm","structured-callables","STRUCTURED_CALLABLE","installed PHP-Wasm structured callbacks preserve eight copied shapes in every loading arrangement"]
 };
+export const wasmRecordSuite=["php-wasm","collections","COLLECTION","installed PHP-Wasm arrays and records preserve copied values in Node and Chromium"];
 
 /**
  * Compare product identities and caller outcomes, not build-directory names or
@@ -23,7 +26,7 @@ export const phpWasmSuites={
  */
 export async function checkPhpWasmBuild(folder,suite)
 {
-	const [,fixture,,title]=phpWasmSuites[suite]; checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
+	const record=suite==="php-wasm-collections",[,fixture,,title]=record ? wasmRecordSuite : phpWasmSuites[suite]; checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
 	const {reports}=JSON.parse(await readFile(join(folder,"report.json"))); assert.deepEqual(reports.map(r=>r.path),["ordinary-source","reviewed-ir"]);
 	const rows=[];
 	for(const row of reports)
@@ -46,7 +49,20 @@ export async function checkPhpWasmBuild(folder,suite)
 		assert.equal(row.profile,"php-wasm"); assert.equal(row.sourceRemovedBeforeInstallation,true);
 		const e=row.phpWasm??row; assert.equal(e.executions.length,12);
 		const calls=e.executions.map(x=>[x.realm,x.arrangement,x.loading,x.mode,x.observation?.checks??x.checks]);
-		rows.push({path: row.path,packages: receipt.packages,receipt: result.receiptSha256,model: row.modelSha256,binding: row.bindingIrSha256,sourceTree: row.sourceTreeSha256,set: sha256(setBytes),runtime: set.runtimeIdentity,calls});
+		const facts={};
+		if(record)
+		{
+			const {phpWasmCollectionConsumer: caller,phpWasmCollectionRequest: request,phpWasmCollectionDocumentation: doc}=await import("../../tests/helpers/php-wasm-collection-fixture.mjs");
+			const verified=await replayWasmPackages(dir,suite,row);assert.deepEqual(row.documentation,doc());
+			for(const mode of ["weak","strict"])
+			{
+				const source=caller(mode,row.path),hash=sha256(source);assert.equal(e.consumerSources[mode],hash);assert.equal(e.deployment[mode+".php"].sha256,hash);
+				const fields=componentRecordFields(suite,model.bindingIr,source);if(facts.fields) assert.deepEqual(facts.fields,fields);else facts.fields=fields;
+			}
+			for(const k of ["composer","embedded"]) assert.equal(e.requests[k],sha256(request(k)));
+			facts.installed={...verified,sources: e.consumerSources,requests: e.requests,driver: e.driverSha256,node: e.nodeSha256,browser: e.browserSha256};
+		}
+		rows.push({path: row.path,packages: receipt.packages,receipt: result.receiptSha256,model: row.modelSha256,binding: row.bindingIrSha256,sourceTree: row.sourceTreeSha256,set: sha256(setBytes),runtime: set.runtimeIdentity,calls,...facts});
 	}
 	return rows;
 }

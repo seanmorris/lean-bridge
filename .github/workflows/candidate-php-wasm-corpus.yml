@@ -6,11 +6,12 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-wasm-corpus/{0}', github.sha) }}
-    name: Installed wasm32 PHP in Node and Chromium
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-php-wasm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha)) }}
+    name: ${{ github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha) && 'Installed wasm32 PHP record fields' || 'Installed wasm32 PHP in Node and Chromium' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
+      FIELDS_ONLY: ${{ github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha) && 'yes' || 'no' }}
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
@@ -105,9 +106,20 @@ jobs:
           emcc --version
           sha256sum "$(command -v node)" "$CHROMIUM_PATH" /usr/bin/php /usr/bin/composer build/php-wasm-host/package-lock.json build/candidate-runtime/php-wasm-runtime/runtime.json
           df -h .
-          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-wasm-corpus" php-wasm
+          selection=()
+          if [[ "$FIELDS_ONLY" == yes ]]; then selection=(php-wasm-collections); fi
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-wasm-corpus" php-wasm "${selection[@]}"
+      - name: Retain php-wasm-collections originals
+        if: always() && env.FIELDS_ONLY == 'yes'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-wasm-collections-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-wasm-corpus/php-wasm-collections/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
       - name: Retain php-wasm-callables originals
-        if: always()
+        if: always() && env.FIELDS_ONLY != 'yes'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-php-wasm-callables-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -115,7 +127,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Retain php-wasm-compounds originals
-        if: always()
+        if: always() && env.FIELDS_ONLY != 'yes'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-php-wasm-compounds-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -123,7 +135,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Retain php-wasm-structured-callables originals
-        if: always()
+        if: always() && env.FIELDS_ONLY != 'yes'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-php-wasm-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
