@@ -3,12 +3,26 @@ import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {perlEnvelopeObservation} from "../scripts/lib/candidate-perl-envelope.mjs";
 import {perlEnvelopeClient} from "../scripts/lib/candidate-perl-envelope-clients.mjs";
+import {checkEnvelopeLoadedFiles,perlEnvelopeSpec} from "../scripts/lib/candidate-perl-envelope-replay.mjs";
+import {checkTrialBuildOrder} from "../scripts/lib/candidate-trial-origin.mjs";
 import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
 const make=c=>{
 	const [perl,kind]=c.split("-"),threaded=kind==="threaded",arch=threaded?"x86_64-linux-thread-multi":"x86_64-linux";
 	return {result:{checks:threaded?213:212,exports:18,perl,threaded,wordBits:64,pointerBits:64,threadRejections:Number(threaded)},
 		boundary:{api:arch+"/LeanBridge/Recursive.pm",runtime:arch+"/LeanBridge/Runtime.pm",empty:0,nested:12,cycle:"rejected",recovered:0}};
 };
+test("both actually loaded CPAN modules must come from their checksummed distribution on this interpreter's ABI",()=>{
+	const arch="x86_64-linux-thread-multi",b=make("5.36.3-threaded").boundary,ds={api:sha256("api"),runtime:sha256("runtime")};
+	const files=Object.fromEntries(Object.entries(ds).map(([k,h])=>["lib/perl5/"+b[k],{sha256:h,bytes:13}]));
+	checkEnvelopeLoadedFiles(b,files,ds,arch);
+	for(const [change,mods,a] of [[{...b,api:b.runtime},files,arch],[b,{...files,["lib/perl5/"+b.runtime]:{bytes:13,sha256:ds.api}},arch],[b,files,"other-arch"]])
+		assert.throws(()=>checkEnvelopeLoadedFiles(change,mods,ds,a));
+});
+test("CPAN Envelope producer must complete both clean builds for both routes in order",()=>{
+	const {start,finish,groups}=perlEnvelopeSpec,events=groups.flatMap(r=>["first","second"].flatMap(p=>[r+"/"+p+": "+start,r+"/"+p+" verified "+sha256(r)]));
+	events.push(finish+sha256("comparison"));assert.equal(checkTrialBuildOrder(events,groups,start,finish).comparison,sha256("comparison"));
+	for(const e of [events.slice(1),events.toReversed(),[...events,events[3]]])assert.throws(()=>checkTrialBuildOrder(e,groups,start,finish));
+});
 test("CPAN recursive observations require the correct ABI, actual installed modules and field boundaries",()=>{
 	for(const cfg of perlProofConfigs){
 		const {result,boundary}=make(cfg);assert.deepEqual(perlEnvelopeObservation(cfg,result,boundary),{result,boundary});

@@ -49,11 +49,17 @@ export async function checkPacketRecords(suite,t,dir,opened,inputs,packages){
 	}
 }
 async function openHandoff(suite,handoff,dir,route,inputs,tools){
-	const reviewed=route==="reviewed-ir",tree=perlPacketPins[suite].trees[route],raw=await readFile(join(dir,"model.json")),m=JSON.parse(raw);
-	const contract=perlPacketSites(suite,m.bindingIr);assert.deepEqual(contract,inputs.sites);assert.equal(reviewedContractDifference(inputs.review,m.bindingIr),null);
-	const cp=inputs.settings.cpan;assert.equal(m.moduleName,cp.module);assert.equal(m.bindingIrSha256,hashBindingIr(m.bindingIr));
+	return openOriginalPerlHandoff(handoff,dir,route,inputs,tools,perlPacketPins[suite],inputs.settings.cpan,m=>{
+		const contract=perlPacketSites(suite,m.bindingIr);assert.deepEqual(contract,inputs.sites);return contract;
+	});
+}
+/** Reopen both exact CPAN archives and validate generated public code against the captured model. */
+export async function openOriginalPerlHandoff(handoff,dir,route,inputs,tools,pins,cp,checkContract){
+	const reviewed=route==="reviewed-ir",tree=pins.trees[route],raw=await readFile(join(dir,"model.json")),m=JSON.parse(raw);
+	const contract=checkContract(m);assert.equal(reviewedContractDifference(inputs.review,m.bindingIr),null);
+	assert.equal(m.moduleName,cp.module);assert.equal(m.bindingIrSha256,hashBindingIr(m.bindingIr));
 	assert.equal(m.sourceIdentity.sourceTreeSha256,tree);assert.equal(Boolean(m.sourceIdentity.reviewedBindingIr),reviewed);
-	if(reviewed)assert.deepEqual([m.sourceIdentity.reviewedBindingIr.source,m.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(inputs.review),perlPacketPins[suite].review]);
+	if(reviewed)assert.deepEqual([m.sourceIdentity.reviewedBindingIr.source,m.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(inputs.review),pins.review]);
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,name)}),archives=perlFinArchives(receipt.packages);
 	assert.equal(receipt.source.treeSha256,tree);await checkFinHandoffTree(handoff,[name,name+".sha256",archives.component.path,archives.runtime.path]);
 	for(const f of [name,name+".sha256"])assert.deepEqual(await readFile(join(dir,f)),await readFile(join(handoff,f)));
