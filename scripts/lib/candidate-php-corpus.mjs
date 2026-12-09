@@ -14,6 +14,7 @@ import { callablePrimitives } from "../../tests/helpers/callable-fixture.mjs";
 import { corpusShapes } from "./candidate-callable-positions.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
 import { componentRecordFields,componentRecordSuites } from "./candidate-component-record-fields.mjs";
+import {phpContainerFacts,phpContainerSuites} from "./candidate-php-container-fields.mjs";
 
 export const phpSuites={
 	"php-callables": ["CALLABLE","callables","installed native PHP callables preserve nineteen primitives on both source paths"]
@@ -22,7 +23,7 @@ export const phpSuites={
 };
 const embeddedPath="lean-bridge/package-receipt.json",routes=["ordinary-source","reviewed-ir"];
 const digest=s=>assert.match(s,/^[a-f0-9]{64}$/u);
-const definition=s=>s==="php-collections" ? ["COLLECTION","collections",componentRecordSuites[s][3]] : phpSuites[s];
+const definition=s=>Object.hasOwn(phpContainerSuites,s)?[phpContainerSuites[s][2],phpContainerSuites[s][1],phpContainerSuites[s][3]]:s==="php-collections" ? ["COLLECTION","collections",componentRecordSuites[s][3]] : phpSuites[s];
 
 /**
  * Compare the two lexical modes and the actual deployed files, not just the test exit code.
@@ -34,7 +35,7 @@ const definition=s=>s==="php-collections" ? ["COLLECTION","collections",componen
  * @param source - Unmodified structured caller (the other two have their own factories).
  * @param collection - Candidate collection caller, request and documentation factories when selected.
  */
-export function phpCorpusFacts(suite,row,inner,source="",collection)
+export function phpCorpusFacts(suite,row,inner,source="",collection,ir)
 {
 	const [,slug]=definition(suite),structured=slug==="structured",compound=slug==="compounds",record=slug==="collections",copied=compound || record;
 	const {path}=row,pkg=row.packages[0],i=structured ? row.installation : row,e=i.php;
@@ -50,6 +51,7 @@ export function phpCorpusFacts(suite,row,inner,source="",collection)
 	assert.deepEqual(Object.keys(e.deployment).filter(p=>p.startsWith(prefix)).map(p=>p.slice(prefix.length)).sort(),[embeddedPath,...Object.keys(inner.files)].sort());
 	for(const [f,id] of Object.entries(inner.files)) assert.deepEqual(e.deployment[prefix+f],id);
 	assert.equal(e.deployment[prefix+embeddedPath].sha256,e.packageReceiptSha256);
+	if(Object.hasOwn(phpContainerSuites,suite))return phpContainerFacts(suite,row,inner,ir);
 	const request=structured ? canonicalJson({schemaVersion: 1,sourcePath: path,shapes: corpusShapes}) : (record ? collection.phpCollectionRequest : compound ? phpCompoundRequest : phpCallableRequest)(path);
 	assert.equal(e.requestSha256,sha256(request)); assert.equal(e.deployment["request.json"].sha256,e.requestSha256);
 	assert.deepEqual(e.executions.map(x=>x.mode),["weak","strict"]); assert.deepEqual(i.observation,e.executions[0].observation);
@@ -151,7 +153,7 @@ export async function checkPhpBuild(folder,suite,shared)
 			assert.match(review.path,/^[a-z-]+\.binding-ir\.json$/u); assert.equal(review.sourceSha256,sha256(await readFile(join(dir,review.path))));
 		}
 		else assert.ok(cfg.exports.length);
-		const facts=phpCorpusFacts(suite,row,inner,src,collection);
+		const facts=phpCorpusFacts(suite,row,inner,src,collection,ir);
 		if(collection)
 		{
 			facts.fields=componentRecordFields(suite,ir,collection.phpCollectionConsumer("weak",path));
