@@ -1,0 +1,671 @@
+{
+  "aggregatePolicy": {
+    "cycles": "reject",
+    "disposal": "required",
+    "fallback": "none",
+    "ownership": "lease"
+  },
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "gauge@1.0.0",
+    "name": "gauge",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.choose."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.choose",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "choose",
+      "overloadKey": "Gauge.choose",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "pair",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "bridge:LeanClosure8bef4e35df4a4faef8d1",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.choose",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.createPair."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.createPair",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "create_pair",
+      "overloadKey": "Gauge.createPair",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Gauge.Pair",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.createPair",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.duplicateSample."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.duplicateSample",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "duplicate_sample",
+      "overloadKey": "Gauge.duplicateSample",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "bytes",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Gauge.Reading",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.duplicateSample",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.flip."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PerlHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.flip",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "flip",
+      "overloadKey": "Gauge.flip",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "pair",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Gauge.Pair",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.flip",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.sumRead."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PerlHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.sumRead",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "sum_read",
+      "overloadKey": "Gauge.sumRead",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "left",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "right",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.sumRead",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled host-object API for gauge."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "An exception raised by a bound Perl object and propagated through the original Lean IO error."
+      },
+      "id": "error:PerlHostException",
+      "name": "PerlHostException",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 4,
+  "types": [
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "nondeterministic"
+        ],
+        "failure": {
+          "errors": [
+            "error:IO.Error"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "value",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "bool"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A returned Lean function. Closing its creating host binding revokes it."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:LeanClosure8bef4e35df4a4faef8d1",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "LeanClosure8bef4e35df4a4faef8d1",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Gauge.choose",
+        "extensions": {
+          "lean-bridge.dev/closure-owner": "perl-host-binding",
+          "lean-bridge.dev/required-capabilities": []
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A Perl object with a read method."
+      },
+      "fields": [],
+      "host": {
+        "dynamic": false,
+        "identity": "weak-canonical",
+        "targets": [
+          "perl"
+        ]
+      },
+      "id": "host:meter.Box",
+      "kind": "resource",
+      "mutability": "write",
+      "name": "Box",
+      "representation": "identity",
+      "resource": {
+        "cycles": "explicit-cut",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "kindId": "resource:meter.Box"
+      },
+      "source": {
+        "declaration": "LeanBridge.Host.Perl.Box",
+        "extensions": {},
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "The application's original meter."
+          },
+          "mutability": "immutable",
+          "name": "lead",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Pair.sample."
+          },
+          "mutability": "immutable",
+          "name": "sample",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Pair.sequence."
+          },
+          "mutability": "immutable",
+          "name": "sequence",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Pair.spare."
+          },
+          "mutability": "immutable",
+          "name": "spare",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Gauge.Pair",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Pair",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Gauge.Pair",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Gauge.Pair.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Reading.held."
+          },
+          "mutability": "immutable",
+          "name": "held",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Reading.sourceMeter."
+          },
+          "mutability": "immutable",
+          "name": "source_meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Reading.spareBytes."
+          },
+          "mutability": "immutable",
+          "name": "spare_bytes",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Gauge.Reading",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Reading",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Gauge.Reading",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Gauge.Reading.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}
