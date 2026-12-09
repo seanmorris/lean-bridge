@@ -67,7 +67,7 @@ export function checkCandidateTrialOrigin(spec,ids,run,job,artifacts,log)
 	assert.equal(job.name,title);assert.ok(job.labels.includes("ubuntu-24.04"));
 	for(const name of steps) assert.deepEqual(job.steps.filter(s=>s.name===name).map(s=>s.conclusion),["success"],name);
 	const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
-	const {series,comparison}=spec.batches?checkTrialBatches(events,spec.groups,spec.batches):checkTrialBuildOrder(events,spec.groups??[group],start,finish);
+	const {series,comparison}=spec.checkOrder?spec.checkOrder(events):spec.batches?checkTrialBatches(events,spec.groups,spec.batches):checkTrialBuildOrder(events,spec.groups??[group],start,finish);
 	const builds=spec.groups?series:series[group];
 	assert.equal(artifacts.length,Object.keys(uploads).length);assert.equal(new Set(artifacts.map(a=>a.id)).size,artifacts.length);
 	const original={};

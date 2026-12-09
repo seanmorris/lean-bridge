@@ -1,6 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {dialsSites} from "../../scripts/lib/candidate-dials.mjs";
+import {rubyCursorBoundary,dialsRoutes} from "../../scripts/lib/candidate-dials.mjs";
+import {rubyDialsOrder,checkDialsInstall} from "../../scripts/lib/candidate-dials-replay.mjs";
+import {sha256} from "../../src/capsule/node.mjs";
+
+test("Dials archive replay requires four ordered independent builds and original terminal digests",()=>{
+	const lines=[];for(const r of dialsRoutes)for(const p of ["first","second"]){
+		lines.push("Starting independent Ruby Dials "+r+" "+p,"Installed independent Ruby Dials "+r+" "+p+" "+sha256(r));
+	}
+	lines.push("Verified installed Ruby Dials groups: "+sha256("comparison"));assert.equal(rubyDialsOrder(lines).comparison,sha256("comparison"));
+	for(const mutate of [l=>l.pop(),l=>l.splice(2,2),l=>l.push(l.at(-1)),l=>l.splice(5,1,l[7]),l=>{l[3]=l[3].replace(sha256(dialsRoutes[0]),sha256("different"));}]){
+		const bad=[...lines];mutate(bad);assert.throws(()=>rubyDialsOrder(bad));
+	}
+});
+test("Dials evidence distinguishes a projected Unit, normal exhaustion, close and failed pulls",()=>{
+	const expected=Object.fromEntries(["gem","embeddedReceipt","runtimeIdentity","publicApi","original","boundary"].map(k=>[k,sha256(k)]));
+	const {original,boundary,...pkg}=expected;
+	const obs={...pkg,tool:["ruby","3.3.12"],interpreter:sha256("ruby"),runs:{
+		original:{client:original,observed:"",stdout:sha256(""),state:"closed"},
+		boundary:{client:boundary,observed:structuredClone(rubyCursorBoundary),stdout:sha256(JSON.stringify(rubyCursorBoundary)+"\n"),state:"closed"}}};
+	checkDialsInstall(obs,expected);
+	for(const mutate of [x=>{x.runs.boundary.observed.units=[];},x=>{x.runs.boundary.observed.step=x.runs.boundary.observed.factory;},
+		x=>{x.runs.original.client=boundary;},x=>{x.runs.original.state="open";},x=>{x.gem=sha256("replacement");},x=>{x.runs.boundary.stdout=sha256("");}]){
+		const bad=structuredClone(obs);mutate(bad);assert.throws(()=>checkDialsInstall(bad,expected));
+	}
+});
 
 test("Dials requires three distinct immediate protocols, a typed pull failure and filesystem close",()=>{
 	const protocols=[["checked","checkedNext","EIO"],["sequence","next","BaseIO"],["units","nextUnit","IO"]];
