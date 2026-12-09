@@ -52,7 +52,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
 	assert.ok(["native","php-wasm"].includes(profile));
-	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:php|dotnet)-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|php-recursive-callables|perl-recursive-callables|wit-recursive-callable-package|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections|aliases|variants)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:php|dotnet)-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|php-recursive-callables|perl-recursive-callables|wit-recursive-callable-package|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -208,7 +208,7 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			, "}",""
 		].join("\n"),{flag: "wx"});
 	}
-	const wasmInstall="copied-fixture-php-wasm.mjs",wasm=profile==="php-wasm" && !["php-wasm-compounds.test.mjs","php-wasm-collections.test.mjs"].includes(relative);
+	const wasmInstall="copied-fixture-php-wasm.mjs",wasm=profile==="php-wasm" && !["php-wasm-compounds.test.mjs","php-wasm-collections.test.mjs","php-wasm-aliases.test.mjs","php-wasm-variants.test.mjs"].includes(relative);
 	if(wasm)
 	{
 		assert.ok(imports.includes(wasmInstall)); const uri=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",wasmInstall)).href);

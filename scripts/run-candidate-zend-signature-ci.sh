@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run one suite against the shared, pinned runtime of this same job.
 set -euo pipefail
-case "$1" in defaults|dependent|specializations) ;; *) exit 2 ;; esac
+case "$1" in defaults|dependent|specializations|aliases|variants) ;; *) exit 2 ;; esac
 export LEAN_WASM_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
 node_bin=$(dirname "$(command -v node)")
 source scripts/env.sh
@@ -19,4 +19,9 @@ node --version
 emcc --version
 sha256sum "$(command -v node)" "$CHROMIUM_PATH" /usr/bin/php /usr/bin/composer build/php-wasm-host/package-lock.json build/candidate-runtime/php-wasm-runtime/runtime.json
 df -h .
-node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/zend-signature-$1" "$1"
+case "$1" in
+  aliases|variants)
+    node ../verifier/scripts/run-candidate-c-family-corpus.mjs "$PWD" "$GITHUB_WORKSPACE/zend-packet-$1" php-wasm "php-wasm-$1" ;;
+  *)
+    node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/zend-signature-$1" "$1" ;;
+esac

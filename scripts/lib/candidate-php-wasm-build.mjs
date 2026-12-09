@@ -9,6 +9,7 @@ import { checkPhpWasmHandoff } from "./candidate-php-wasm-handoff.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
 import { componentRecordFields } from "./candidate-component-record-fields.mjs";
 import { replayWasmPackages } from "./candidate-php-wasm-installed.mjs";
+import {zendPacketSuites,zendPacketFacts} from "./candidate-zend-packet-fields.mjs";
 
 export const phpWasmSuites={
 	"php-wasm-callables": ["php-wasm","callables","CALLABLE","installed PHP-Wasm callables preserve nineteen primitives in Node and Chromium"]
@@ -26,7 +27,7 @@ export const wasmRecordSuite=["php-wasm","collections","COLLECTION","installed P
  */
 export async function checkPhpWasmBuild(folder,suite)
 {
-	const record=suite==="php-wasm-collections",[,fixture,,title]=record ? wasmRecordSuite : phpWasmSuites[suite]; checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
+	const record=suite==="php-wasm-collections",packet=Object.hasOwn(zendPacketSuites,suite),[,fixture,,title]=record ? wasmRecordSuite : (zendPacketSuites[suite]??phpWasmSuites[suite]); checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
 	const {reports}=JSON.parse(await readFile(join(folder,"report.json"))); assert.deepEqual(reports.map(r=>r.path),["ordinary-source","reviewed-ir"]);
 	const rows=[];
 	for(const row of reports)
@@ -50,6 +51,10 @@ export async function checkPhpWasmBuild(folder,suite)
 		const e=row.phpWasm??row; assert.equal(e.executions.length,12);
 		const calls=e.executions.map(x=>[x.realm,x.arrangement,x.loading,x.mode,x.observation?.checks??x.checks]);
 		const facts={};
+		if(packet){
+			facts.installed=await replayWasmPackages(dir,suite,row);
+			facts.packet=await zendPacketFacts(suite,model.bindingIr,row);
+		}
 		if(record)
 		{
 			const {phpWasmCollectionConsumer: caller,phpWasmCollectionRequest: request,phpWasmCollectionDocumentation: doc}=await import("../../tests/helpers/php-wasm-collection-fixture.mjs");

@@ -8,11 +8,11 @@ import {inspectLeanProject} from "../../src/analyze/lean-project.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 export async function checkContainerAuthor(fixture,route,dir,git,helper,host="native")
 {
-	const alias=fixture==="aliases",variant=fixture==="variants",php=host==="php-native";assert.ok(["native","php-native"].includes(host));
+	const alias=fixture==="aliases",variant=fixture==="variants",wasm=host==="php-wasm",php=host==="php-native"||wasm;assert.ok(["native","php-native","php-wasm"].includes(host));
 	assert.ok(alias||(php?variant:fixture==="lists"));assert.ok(["ordinary-source","reviewed-ir"].includes(route));
 	const name=alias?"Aliases":variant?"Variants":"Lists",base="tests/fixtures/onboarding/"+(alias?"native-aliases":variant?"native-variants":"npm-lists")+"/";
 	const h=await helper(alias?"native-alias-fixture":variant?"php-variant-fixture":"list-fixture"),review=(alias?h.nativeAliasReviewedIr:variant?h.phpVariantReviewedIr:h.listReviewedIr)(),signatures=alias?h.nativeAliasSignatures:variant?h.phpVariantSignatures:h.listSignatures;
-	const targets=php?{"php-native":{name:"lean-bridge-"+fixture+"/api",version:"1.0.0"}}:Object.fromEntries(["c","cpp"].map(k=>[k,{name:fixture,version:"1.0.0"}]));
+	const targets=wasm?{"php-wasm":{npm:{name:"lean-bridge-"+fixture+"-wasm",version:"1.0.0"},composer:{name:"lean-bridge-"+fixture+"/wasm",version:"1.0.0"}}}:php?{"php-native":{name:"lean-bridge-"+fixture+"/api",version:"1.0.0"}}:Object.fromEntries(["c","cpp"].map(k=>[k,{name:fixture,version:"1.0.0"}]));
 	const config={schemaVersion:1,modules:variant?[name,"Variants.Extra","PhpVariants"]:[name],targets,...route==="ordinary-source"?{exports:signatures.map(s=>s.name)}:{}};
 	const scratch=await mkdtemp(join(tmpdir(),"lb-container-author-"));
 	try {
