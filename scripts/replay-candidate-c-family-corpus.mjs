@@ -14,7 +14,7 @@ import { cFamilyPositionFacts } from "./lib/candidate-c-family-positions.mjs";
 import { directIdentityContract,directIdentityPositions,directIdentitySource } from "./lib/candidate-callable-identity.mjs";
 import { withBoundedCandidateArchive } from "./lib/candidate-bounded-archive.mjs";
 import {singleAttemptJob} from "./lib/candidate-actions-upload.mjs";
-import {containerOrigin,containerUpload,checkNativeContainerOrigin,checkNativeContainerComparison} from "./lib/candidate-native-container-origin.mjs";
+import {containerOrigin,containerUpload,checkContainerOrigin,checkContainerComparison} from "./lib/candidate-native-container-origin.mjs";
 import {nativeContainerField,nativeContainerFieldSuites} from "./lib/candidate-native-container-fields.mjs";
 import {checkContainerAuthor} from "./lib/candidate-native-container-author.mjs";
 
@@ -33,14 +33,14 @@ const chosen=list.artifacts.filter(a=>a.name===uploadName); assert.equal(chosen.
 const a=api("artifacts/"+chosen[0].id); assert.equal(a.id,chosen[0].id);
 const log=corpusApi("jobs/"+job.id+"/logs");
 const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
-if(member)checkNativeContainerOrigin(suite,run,job,a,events);
+if(member)checkContainerOrigin(suite,run,job,a,events);
 else{
 	checkCFamilyOrigin(suite,run,job,a);
 	assert.ok(events.some(s=>s.startsWith("Lean (version 4.32.2,") && s.includes("commit f3b06c705e6c85f5314019d5d3baab0fec5b580c")));
 }
 await withBoundedCandidateArchive(a,saved,member?280:330,async root=>{
 	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);
-	if(member){assert.equal(raw.toString(),canonicalJson(c));checkNativeContainerComparison(events,suite,sha256(raw));}
+	if(member){assert.equal(raw.toString(),canonicalJson(c));checkContainerComparison(events,suite,sha256(raw));}
 	else checkCFamilyComparisonLog(log,suite,sha256(raw));
 	assert.deepEqual(Object.keys(c).sort(),["candidate","rows","suite","test","verifier"]);
 	assert.deepEqual([c.verifier,c.candidate,c.suite,c.test],[lane.verifier,corpusCandidate,suite,sha256(git("show",corpusCandidate+":tests/"+suite+".test.mjs"))]);
