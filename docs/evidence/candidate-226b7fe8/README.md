@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,004 of 6,732 cases**. Of the 728 without an installed receipt, 694 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,008 of 6,732 cases**. Of the 724 without an installed receipt, 690 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [CPAN Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48232110923/job/148058238606) adds four direct Perl argument and return positions. It installed the component and runtime on threaded and unthreaded Perl 5.36.3 and 5.38.2, using both prebuilt XS and the XS-only fallback. Each installation ran the 2,024-check program and an independent boundary client before and after relocation. The [receipt](perl-direct-fin.json) covers all 32 installations across the two clean builds of both author routes. To check the original archives, generated XS, module documentation, installed file inventories and both modules’ install traces, run `node scripts/replay-candidate-perl-direct-fin.mjs 48232110923 148058238606 build/perl-direct-fin-replay.json` with a new output filename.
 
 The [native PHP Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48231290083/job/148055492044) adds four direct argument and return positions. Each clean build installed the exact Composer archive in PHP 8.3.6. The original 2,028 checks and the separate boundary program passed with weak and strict types, both before and after relocation. The [receipt](php-direct-fin.json) identifies the shipped function declarations, offline Brick Math dependency and four native libraries shared with C. C also ships a GMP projection; PHP uses Brick Math. To check both original uploads, run `node scripts/replay-candidate-php-direct-fin.mjs 48231290083 148055492044 build/php-direct-fin-replay.json` with a new output filename. PHP-Wasm is a separate profile.
 

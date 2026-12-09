@@ -15,7 +15,7 @@ import { perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-pe
  * @param build - Equal first and second build facts.
  * @param componentModule - Expected installed component namespace.
  */
-export async function perlProofArchive(records,pkg,build,componentModule="LeanBridge::DirectProofErasure")
+export async function perlProofArchive(records,pkg,build,componentModule="LeanBridge::DirectProofErasure",inspect)
 {
 	assert.equal(pkg.artifacts.length,1); const [a]=pkg.artifacts, root=pkg.name+"-"+pkg.version;
 	assert.equal(a.path,"archives/"+root+".tar.gz"); assert.equal(a.sha256,build.archives[a.path]);
@@ -30,6 +30,7 @@ export async function perlProofArchive(records,pkg,build,componentModule="LeanBr
 	if(pkg.role==="component")
 		assert.deepEqual([manifest.files["model.json"],manifest.files["binding-ir.json"]],[build.modelSha256,build.bindingIrFileSha256]);
 	else assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);
+	if(inspect)inspect(files,manifest);
 	return {manifest,archive: a.sha256};
 }
 

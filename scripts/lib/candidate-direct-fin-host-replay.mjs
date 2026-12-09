@@ -30,14 +30,14 @@ export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 	assert.equal(model.exports.length,7);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),directFinContract);
 	const rev=model.sourceIdentity.reviewedBindingIr;assert.equal(Boolean(rev),reviewed);if(reviewed)assert.deepEqual([rev.path,rev.sourceSha256,rev.source],["api.binding-ir.json",portableFinReview,canonicalJson(review)]);
 	const release={sourceTree: lane.trees[route],binding,model: sha256(modelBytes),receipt: result.receiptSha256,archives: artifacts};
-	const facts=await lane.open({root,handoff,artifacts,receipt,modelBytes,release,group,blob,route}),originals=[];
+	const {replayContext,...facts}=await lane.open({root,handoff,artifacts,receipt,modelBytes,release,group,blob,route}),originals=[];
 	for(const [i,pass] of passes.entries())
 	{
 		const dir=join(root,pass);await assertTrialNames(dir,[name,side,"model.json","lean-bridge.exports.json","trial.json",...reviewed?["api.binding-ir.json"]:[],...(lane.extraEntries??[])]);
 		for(const f of [name,side])assert.deepEqual(await readFile(join(dir,f)),await readFile(join(handoff,f)));
 		assert.deepEqual(await readFile(join(dir,"model.json")),modelBytes);
 		assert.deepEqual(await readTrialJson(join(dir,"lean-bridge.exports.json")),{schemaVersion: 1,modules: ["NativeFin"],targets: lane.settings});if(reviewed)assert.deepEqual(await readTrialJson(join(dir,"api.binding-ir.json")),review);
-		const t=await readTrialJson(join(dir,"trial.json")),row=await lane.trial(t,route,pass,release,facts,dir);
+		const t=await readTrialJson(join(dir,"trial.json")),row=await lane.trial(t,route,pass,release,facts,dir,replayContext);
 		assert.deepEqual(row,group.trials[i]);assert.equal(row.semantic,origin.builds[route][i]);originals.push(t);
 	}
 	assert.equal(group.trials.length,2);assert.equal(group.trials[0].semantic,group.trials[1].semantic);assert.notEqual(group.trials[0].original,group.trials[1].original);
