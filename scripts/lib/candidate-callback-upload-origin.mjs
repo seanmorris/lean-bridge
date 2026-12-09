@@ -5,11 +5,16 @@ import {corpusApi} from "./candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin,installedArtifactName} from "./candidate-installed-origin.mjs";
 
 export function callbackUploads(lane,stepName,{peer=false}={}) {
+	const keys=["control",...["first","second"].flatMap(pass=>(peer?["ordinary","peer","reviewed"]:["ordinary","reviewed"]).map(route=>pass+"-"+route))];
+	return namedCandidateUploads(lane,keys,stepName);
+}
+
+export function namedCandidateUploads(lane,keys,stepName){
+	assert.ok(keys.length>1 && keys[0]==="control" && new Set(keys).size===keys.length && keys.every(k=>/^[0-9a-z-]+$/u.test(k)));
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run);
 	assert.equal(run.head_sha,lane.verifier);assert.equal(run.path,".github/workflows/"+lane.workflow);
 	const job=singleAttemptJob(api,run);assert.equal(job.id,lane.job);assert.equal(job.runner_group_name,"GitHub Actions");
 	const list=api("runs/"+lane.run+"/artifacts?per_page=100");
-	const keys=["control",...["first","second"].flatMap(pass=>(peer?["ordinary","peer","reviewed"]:["ordinary","reviewed"]).map(route=>pass+"-"+route))];
 	assert.deepEqual([list.total_count,list.artifacts.length],[keys.length,keys.length]);
 	const log=corpusApi("jobs/"+job.id+"/logs");
 	const events=log.toString().split(/\r?\n/u).filter(l=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(l)).map(l=>l.slice(l.indexOf("Z ")+2)),uploads={},pins={};
