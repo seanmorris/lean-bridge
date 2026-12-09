@@ -17,12 +17,19 @@ export async function composerDependency(load){
 	}finally{await rm(dir,{recursive:true});}
 }
 export async function replayComposerPackage(root,settings,modelBytes,load,dependency,apiNamespace){
-	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs"),{inspectFinContainerEdgePhpArchive}=await load("tests/helpers/fin-container-edge-php-closure.mjs");
+	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 	const file="package-set-receipt.json",{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(root,file)});
 	const model=JSON.parse(modelBytes),tree=model.sourceIdentity.sourceTreeSha256;assert.equal(receipt.source.treeSha256,tree);assert.equal(receipt.packages.length,1);
-	const [p]=receipt.packages;assert.deepEqual([p.target,p.ecosystem,p.role,p.profile,p.runtimeDelivery,p.requires,p.name,p.version],[host,"composer","component","native-library-v1","embedded",[],settings.name,settings.version]);
+	const [p]=receipt.packages;assert.equal(p.artifacts.length,1);await checkFinHandoffTree(root,[file,file+".sha256",p.artifacts[0].path]);
+	return inspectComposerPackageEntry(root,p,result.receiptSha256,settings,modelBytes,load,dependency,apiNamespace);
+}
+/** The caller verifies the complete enclosing package set before selecting its Composer component. */
+export async function inspectComposerPackageEntry(root,p,receiptSha256,settings,modelBytes,load,dependency,apiNamespace){
+	const {inspectFinContainerEdgePhpArchive}=await load("tests/helpers/fin-container-edge-php-closure.mjs");
+	const model=JSON.parse(modelBytes),tree=model.sourceIdentity.sourceTreeSha256;
+	assert.deepEqual([p.target,p.ecosystem,p.role,p.profile,p.runtimeDelivery,p.requires,p.name,p.version],[host,"composer","component","native-library-v1","embedded",[],settings.name,settings.version]);
 	assert.equal(p.artifacts.length,1);const [a]=p.artifacts;assert.equal(a.path,"archives/"+p.name.replace("/","-")+"-"+p.version+"-linux-x86_64.zip");
-	await checkFinHandoffTree(root,[file,file+".sha256",a.path]);const bytes=await readFile(join(root,a.path));assert.equal(bytes.length,a.bytes);
+	const bytes=await readFile(join(root,a.path));assert.equal(bytes.length,a.bytes);
 	const {members,receipt:m,receiptBytes,packageFileSetSha256}=inspectFinContainerEdgePhpArchive(bytes,a.sha256);
 	assert.deepEqual([m.name,m.version,m.glibcMinimumVersion,m.namespace,m.component,m.bindingIrSha256,m.runtimeIdentity,m.sourceIdentity],[p.name,p.version,"2.38",apiNamespace,model.component,model.bindingIrSha256,p.runtimeIdentity,model.sourceIdentity]);
 	assert.deepEqual(members.get("lean-bridge/component/model.json"),modelBytes);assert.deepEqual(JSON.parse(members.get("lean-bridge/component/binding-ir.json")),model.bindingIr);
@@ -31,7 +38,7 @@ export async function replayComposerPackage(root,settings,modelBytes,load,depend
 	for(const k of ["libleanshared.so","liblean_bridge_native.so"])assert.ok(libs["native/linux-x64/"+k],k);
 	const feed={"component.zip":id(bytes),"brick-math-1.0.0.zip":dependency.archive,...Object.fromEntries(Object.entries(dependency.files).map(([p,v])=>["brick-math/"+p,v]))};
 	const compiler=Object.fromEntries(["artifacts.json","binding-ir.json","generated.lean","metadata.json","model.json","native-component.json"].map(f=>[f,sha256(members.get("lean-bridge/component/"+f))]));
-	return {receipt:result.receiptSha256,artifact:a,model:sha256(modelBytes),binding:model.bindingIrSha256,tree,runtime:p.runtimeIdentity,compiler,
+	return {receipt:receiptSha256,artifact:a,model:sha256(modelBytes),binding:model.bindingIrSha256,tree,runtime:p.runtimeIdentity,compiler,
 		manifest:sha256(receiptBytes),fileSet:packageFileSetSha256,api:sha256(api),libs,dependency:phpHash(dependency.files),dependencyZip:dependency.archive,feed:phpHash(feed)};
 }
 export function checkComposerInstallations(client,p,tools){
