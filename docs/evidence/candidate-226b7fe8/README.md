@@ -190,6 +190,12 @@ The same command writes `owned-proof.json` for `Claim.bounded`, Lean's proof tha
 
 For native PHP, .NET, and the JVM, the [single-host workflow](../../../.github/workflows/candidate-managed-owned-checks.yml) selects exactly one package ecosystem per tag. Each pass builds and installs four independently authored package variants, deletes producer inputs before running the installed clients, and tests the installations again after relocation. A second pass starts with a fresh home, package cache and working directory. The workflow compares the package receipts, archive digests and caller results, retains one copy of each byte-identical handoff, and saves both passes' reports and terminal TAP. Java and Kotlin are separate consumers of the Maven package. As with PHP-Wasm, preflight does not qualify installed behavior.
 
+After the selected job succeeds, replay its four package uploads and its observation upload from the verifier checkout. Use `php`, `jvm` or `dotnet` for the group; the IDs must refer to that group's original first attempt on verifier `627aff6b`. The replay downloads one archive at a time and requires both passes' receipts, consumer outputs and compilation logs to agree with the same four handoffs. It writes a new compact receipt only after all checks pass.
+
+```sh
+node scripts/replay-candidate-managed-owned-checks.mjs "$GROUP" "$RUN_ID" "$JOB_ID" "build/checked-$GROUP-$RUN_ID.json"
+```
+
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
 Run the [gap report](../../../scripts/candidate-release-gaps.mjs) from the verification checkout to see which of the **6,732 required cases** still lack an accepted receipt on this commit:
