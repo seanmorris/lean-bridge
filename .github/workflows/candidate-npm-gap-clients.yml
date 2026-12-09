@@ -1,0 +1,98 @@
+name: Installed npm cursor and application-field clients
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  clients:
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-all-gap-clients/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-sync-gap-clients/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-async-gap-clients/{0}', github.sha)) }}
+    name: Install exact releases in JS, strict TypeScript, a page, React and a worker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      GROUP: ${{ startsWith(github.event.ref,'ci/vo1224-npm-sync-gap-clients/') && 'sync' || startsWith(github.event.ref,'ci/vo1224-npm-async-gap-clients/') && 'async' || 'all' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /package.json
+            /tests/helpers/
+            /tests/fixtures/candidate-npm-gap-clients/
+            /tests/fixtures/candidate-npm-gap-reviews/
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned downstream tooling and all three browser engines
+        id: tools
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Execute Pulls iterators in five installed profiles
+        id: pulls
+        if: env.GROUP != 'async'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ../verifier/scripts/run-candidate-npm-gap-clients.mjs "$PWD" Pulls "$GITHUB_WORKSPACE/Pulls.json"
+      - name: Upload the Pulls observations
+        if: ${{ !cancelled() && steps.pulls.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: installed-npm-Pulls-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: Pulls.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Execute Gauge host fields in five installed profiles
+        id: gauge
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.GROUP != 'async' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ../verifier/scripts/run-candidate-npm-gap-clients.mjs "$PWD" Gauge "$GITHUB_WORKSPACE/Gauge.json"
+      - name: Upload the Gauge observations
+        if: ${{ !cancelled() && steps.gauge.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: installed-npm-Gauge-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: Gauge.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Execute Workshop async cursors in five installed profiles
+        id: workshop
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.GROUP != 'sync' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ../verifier/scripts/run-candidate-npm-gap-clients.mjs "$PWD" Workshop "$GITHUB_WORKSPACE/Workshop.json"
+      - name: Upload the Workshop observations
+        if: ${{ !cancelled() && steps.workshop.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: installed-npm-Workshop-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: Workshop.json
+          if-no-files-found: error
+          retention-days: 30

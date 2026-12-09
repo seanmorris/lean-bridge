@@ -29,3 +29,19 @@ browser page, mounted React component and dedicated worker. Reuse the
 unthreaded Wasm toolchain for Pulls and Gauge; Workshop needs the pthread
 toolchain. A source check or a Node-only result does not stand in for an
 installed browser client.
+
+The [synchronous producer](https://github.com/seanmorris/lean-bridge/actions/runs/48191923111)
+retains Pulls separately from Gauge and its Inspector peer. The
+[pthread producer](https://github.com/seanmorris/lean-bridge/actions/runs/48192257573)
+retains Workshop. After the selected producer finishes, replay an installation
+locally without a browser or compiler:
+
+```sh
+node scripts/run-candidate-npm-gap-clients.mjs "$CANDIDATE_CHECKOUT" Pulls build/pulls-local.json --node-only
+```
+
+Use `Gauge` or `Workshop` in place of `Pulls` and provide a fresh output
+filename. The runner authenticates the upload, compares both clean builds,
+then runs JS and emitted TypeScript before and after moving the offline
+installation. The hosted consumer job also compares the deployed Wasm bytes
+and runs page, React and worker callers in Chromium, Firefox and WebKit.
