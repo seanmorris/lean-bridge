@@ -1,0 +1,516 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "7ef90f1756d81c4f6882409412eb127ee46580ec890ce1fb09d2d0d2147efde3",
+  "floors": {
+    "311": {
+      "builds": [
+        {
+          "executions": {
+            "ordinary": "ad1457be362129429f13de2ebadc9511ad1a9e081f3450655e503af7e229eca8",
+            "reviewed": "982744fb467ded664e25cdfac17bb8c48e5de01567e0e4c44e0831badeecf36f"
+          },
+          "facts": "a5d1d5043adf700c14ee4a599fba650a813a71cfe526bd585eaffd508b89808f",
+          "installs": "7ff1bd853a9f7d140bb1e15b642f9bfca1d14d65f14d14418d24e81ceaa09eb9",
+          "pass": "first",
+          "tap": "c1a04a5abc8399ddba0a0271dd7613cf086d6e98520a21040a29c6cd973a9d03"
+        },
+        {
+          "executions": {
+            "ordinary": "ad1457be362129429f13de2ebadc9511ad1a9e081f3450655e503af7e229eca8",
+            "reviewed": "982744fb467ded664e25cdfac17bb8c48e5de01567e0e4c44e0831badeecf36f"
+          },
+          "facts": "a5d1d5043adf700c14ee4a599fba650a813a71cfe526bd585eaffd508b89808f",
+          "installs": "7ff1bd853a9f7d140bb1e15b642f9bfca1d14d65f14d14418d24e81ceaa09eb9",
+          "pass": "second",
+          "tap": "9c1028a26e26a4074e375b8be064a0c3218785d91771ec4724d069ac4e4a743f"
+        }
+      ],
+      "facts": {
+        "ordinary": {
+          "elaboration": "f6c525b479ddb9b8f4ce5a1e27abf5a88603ac14382142ad6c7a2923758320eb",
+          "packs": {
+            "component": {
+              "artifact": {
+                "bytes": 29049,
+                "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+                "sha256": "25292c1736646b6022340c906398827c9782a5aca737ea91221ec15f37cf6a7f"
+              },
+              "name": "lean-meter",
+              "payload": {
+                "lean_meter-2.0.1.dist-info/METADATA": "2de3f617d175efbe054fc48cf41c5f24f9e63e6bb47c2f54d3ee4e89e07cf0a9",
+                "lean_meter-2.0.1.dist-info/WHEEL": "2fb0d78a47d6fb921dcebe880dbfc1fdfcfe743d9194abd0997d8c61999be316",
+                "lean_meter-2.0.1.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter-2.0.1.dist-info/licenses/source/0/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter/__init__.py": "f8ec8d33113eaf4d79ccb2ccd91c40df31dfff94d72dcc23262405e001b7341e",
+                "lean_meter/__init__.pyi": "9766fb4791ca95a040ce09e6019afd6e7c77c6e7849b9c34c4f280cb9f164ec5",
+                "lean_meter/_native.cpython-311-x86_64-linux-gnu.so": "a177d9e088d091fae378d981ca9745a1b8bf87e44f4404a9e567b2417cc81d44",
+                "lean_meter/binding-ir.json": "0bf697f01a63996b9d4afe13c768fde1a79f6f710f88cad2f5c20da7e05ee7ac",
+                "lean_meter/elaboration.json": "f6c525b479ddb9b8f4ce5a1e27abf5a88603ac14382142ad6c7a2923758320eb",
+                "lean_meter/host-component.json": "a9f7860920051aad934e0acb785c74edb7146a5622f621f8d0360dc0b4813252",
+                "lean_meter/host-imports.json": "c080e132304d8fff5d8dc8fbdc923dfde089f42596c2f80440576e6a33846779",
+                "lean_meter/host_types.py": "464b947d3e4b8f1c31b195027d3fdd892b3dc6b8f3acfb0c3f55993da7a23592",
+                "lean_meter/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "record": "136c4188e57986ef3a580ba99a312773895c6e4ba705349770104d0ce224479c",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "2.0.1"
+            },
+            "runtime": {
+              "artifact": {
+                "bytes": 51310997,
+                "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+                "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+              },
+              "name": "lean-bridge-host-runtime",
+              "payload": {
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/METADATA": "9277183c8cf11e924adb6aefb8c845a5fe4debda2c300ebf479199cbbc51aece",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/WHEEL": "e28d20ddf42cf0df4633430c03660e8afbfba029aa425f0faa944c23b5cb14c1",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSE": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSES": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_bridge_host_runtime/__init__.py": "f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean_bridge_host_runtime/lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lean_bridge_host_runtime/lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "lean_bridge_host_runtime/runtime.json": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "record": "df84417c31c45dc072aab36da8fa1ce98a72da8cbadd250751c74ef666fdc3e4",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358"
+            }
+          },
+          "receipt": "3cd0316dabe3ace3536240653e0b37840cde1ace8a6ba27e0b72bafebc10acb1",
+          "review": "0bf697f01a63996b9d4afe13c768fde1a79f6f710f88cad2f5c20da7e05ee7ac",
+          "sites": {
+            "fields": [
+              "primary",
+              "backup"
+            ],
+            "operation": "lean:Workshop.reorder",
+            "record": "lean:Workshop.Rack",
+            "type": "host:meter.Box"
+          },
+          "tree": "0a501b2c02508614799fb728152bad02cb2922147982b370fca2be4b0b259de2"
+        },
+        "reviewed": {
+          "elaboration": "0fa250adc2804d5dffc486e535136ff2351e60efc338baf6dbee04945dfab3f9",
+          "packs": {
+            "component": {
+              "artifact": {
+                "bytes": 29114,
+                "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+                "sha256": "821edc87b3c5d19d4b822779acd1c82cee445dc142007a640b762cccb5488422"
+              },
+              "name": "lean-meter",
+              "payload": {
+                "lean_meter-2.0.1.dist-info/METADATA": "2de3f617d175efbe054fc48cf41c5f24f9e63e6bb47c2f54d3ee4e89e07cf0a9",
+                "lean_meter-2.0.1.dist-info/WHEEL": "2fb0d78a47d6fb921dcebe880dbfc1fdfcfe743d9194abd0997d8c61999be316",
+                "lean_meter-2.0.1.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter-2.0.1.dist-info/licenses/source/0/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter/__init__.py": "4fac417bfd223f483028f077e16b5bb862aa13df9206547f3616ea716072e772",
+                "lean_meter/__init__.pyi": "9766fb4791ca95a040ce09e6019afd6e7c77c6e7849b9c34c4f280cb9f164ec5",
+                "lean_meter/_native.cpython-311-x86_64-linux-gnu.so": "cb89f48559d4ce991a505653744778109d529944ee83edefd26e19f2f065d64b",
+                "lean_meter/binding-ir.json": "d8344e314c4a6b1d274a12c92bc6d244a2881c50cd45ecfe1eacff0dd6107d3c",
+                "lean_meter/elaboration.json": "0fa250adc2804d5dffc486e535136ff2351e60efc338baf6dbee04945dfab3f9",
+                "lean_meter/host-component.json": "1265e1d253692567667245218e9c8c09d1dc1feaa5d55f4ce92a37b4eb6d2648",
+                "lean_meter/host-imports.json": "c080e132304d8fff5d8dc8fbdc923dfde089f42596c2f80440576e6a33846779",
+                "lean_meter/host_types.py": "464b947d3e4b8f1c31b195027d3fdd892b3dc6b8f3acfb0c3f55993da7a23592",
+                "lean_meter/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "record": "aaf31c4f4642a7f5feb07ddb6a8d9c753f1cba8d50b660ab231138d0f5bcafcc",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "2.0.1"
+            },
+            "runtime": {
+              "artifact": {
+                "bytes": 51310997,
+                "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+                "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+              },
+              "name": "lean-bridge-host-runtime",
+              "payload": {
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/METADATA": "9277183c8cf11e924adb6aefb8c845a5fe4debda2c300ebf479199cbbc51aece",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/WHEEL": "e28d20ddf42cf0df4633430c03660e8afbfba029aa425f0faa944c23b5cb14c1",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSE": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSES": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_bridge_host_runtime/__init__.py": "f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean_bridge_host_runtime/lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lean_bridge_host_runtime/lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "lean_bridge_host_runtime/runtime.json": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "record": "df84417c31c45dc072aab36da8fa1ce98a72da8cbadd250751c74ef666fdc3e4",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358"
+            }
+          },
+          "receipt": "c045ec1f2ae27497274a5605a828fa4c4eee8b5e726fd1bc2b095a2cd20e8ff3",
+          "review": "d8344e314c4a6b1d274a12c92bc6d244a2881c50cd45ecfe1eacff0dd6107d3c",
+          "sites": {
+            "fields": [
+              "primary",
+              "backup"
+            ],
+            "operation": "lean:Workshop.reorder",
+            "record": "lean:Workshop.Rack",
+            "type": "host:meter.Box"
+          },
+          "tree": "de2b74ed6c46b94d9211d5d05e0b98d72d217093933f92f856ec4ea2b4c69290"
+        }
+      },
+      "installs": {
+        "ordinary": {
+          "cold": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "relocated": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "resolved": {
+            "component": {
+              "name": "lean-meter",
+              "requested": true,
+              "version": "2.0.1",
+              "wheel": "25292c1736646b6022340c906398827c9782a5aca737ea91221ec15f37cf6a7f"
+            },
+            "runtime": {
+              "name": "lean-bridge-host-runtime",
+              "requested": false,
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "wheel": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            }
+          },
+          "version": "3.11.18"
+        },
+        "reviewed": {
+          "cold": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "relocated": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "resolved": {
+            "component": {
+              "name": "lean-meter",
+              "requested": true,
+              "version": "2.0.1",
+              "wheel": "821edc87b3c5d19d4b822779acd1c82cee445dc142007a640b762cccb5488422"
+            },
+            "runtime": {
+              "name": "lean-bridge-host-runtime",
+              "requested": false,
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "wheel": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            }
+          },
+          "version": "3.11.18"
+        }
+      }
+    },
+    "312": {
+      "builds": [
+        {
+          "executions": {
+            "ordinary": "d6244a4b767043a937e3d872053a150c7f042c2be2b3b23bf0b3d7c3b6a1c52e",
+            "reviewed": "918caf14fd5b4e7bb695e02fa9878377919cd54dcc753aed118d1ec9f72176d5"
+          },
+          "facts": "c0d7f3cf3f418bf0649ed3ae1eb79ee5b1b00628af0e0649ddf927efe7059f94",
+          "installs": "3f9af62e2e22ef59a1d43c5f79d5e15b501c9f062b6a71d4e2e945c333578ed1",
+          "pass": "first",
+          "tap": "b0115b653e81aab569a8e5ae100e5f37ea13d5accf2bd17dd10803e71c520f11"
+        },
+        {
+          "executions": {
+            "ordinary": "d6244a4b767043a937e3d872053a150c7f042c2be2b3b23bf0b3d7c3b6a1c52e",
+            "reviewed": "918caf14fd5b4e7bb695e02fa9878377919cd54dcc753aed118d1ec9f72176d5"
+          },
+          "facts": "c0d7f3cf3f418bf0649ed3ae1eb79ee5b1b00628af0e0649ddf927efe7059f94",
+          "installs": "3f9af62e2e22ef59a1d43c5f79d5e15b501c9f062b6a71d4e2e945c333578ed1",
+          "pass": "second",
+          "tap": "da8e7874ac0031f6a26c1d03285b23794a6c37244696f21093653091228e7ab6"
+        }
+      ],
+      "facts": {
+        "ordinary": {
+          "elaboration": "f6c525b479ddb9b8f4ce5a1e27abf5a88603ac14382142ad6c7a2923758320eb",
+          "packs": {
+            "component": {
+              "artifact": {
+                "bytes": 29461,
+                "path": "archives/lean_meter-2.0.1-cp312-cp312-linux_x86_64.whl",
+                "sha256": "3e911290eeb6f54fccd8c27bb7b692a7d821406a6b30b64ffa191269b01aa58a"
+              },
+              "name": "lean-meter",
+              "payload": {
+                "lean_meter-2.0.1.dist-info/METADATA": "2de3f617d175efbe054fc48cf41c5f24f9e63e6bb47c2f54d3ee4e89e07cf0a9",
+                "lean_meter-2.0.1.dist-info/WHEEL": "639c747ba58a318c461a9870575d33d5541dc10bf68b0225c3d8b3a43b55ffe2",
+                "lean_meter-2.0.1.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter-2.0.1.dist-info/licenses/source/0/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter/__init__.py": "4095e5a5688174f79fdaef321cd7ba6ef98a5b3fb411471ad396410415e7e2e6",
+                "lean_meter/__init__.pyi": "9766fb4791ca95a040ce09e6019afd6e7c77c6e7849b9c34c4f280cb9f164ec5",
+                "lean_meter/_native.cpython-312-x86_64-linux-gnu.so": "d010231849b83331299fab4ca4c813a7968e89579ad47f663e52f1f058da7f8b",
+                "lean_meter/binding-ir.json": "0bf697f01a63996b9d4afe13c768fde1a79f6f710f88cad2f5c20da7e05ee7ac",
+                "lean_meter/elaboration.json": "f6c525b479ddb9b8f4ce5a1e27abf5a88603ac14382142ad6c7a2923758320eb",
+                "lean_meter/host-component.json": "5753400b15585078202ba43e56cf3d61443749634a6944709d0558eb5e2bdcf0",
+                "lean_meter/host-imports.json": "c080e132304d8fff5d8dc8fbdc923dfde089f42596c2f80440576e6a33846779",
+                "lean_meter/host_types.py": "464b947d3e4b8f1c31b195027d3fdd892b3dc6b8f3acfb0c3f55993da7a23592",
+                "lean_meter/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "record": "0db0a507b0ac6a92c1ec974de88e6dbc3f1317dd9f2a35b590c8b25cdbb7edc4",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "2.0.1"
+            },
+            "runtime": {
+              "artifact": {
+                "bytes": 51310997,
+                "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+                "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+              },
+              "name": "lean-bridge-host-runtime",
+              "payload": {
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/METADATA": "9277183c8cf11e924adb6aefb8c845a5fe4debda2c300ebf479199cbbc51aece",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/WHEEL": "e28d20ddf42cf0df4633430c03660e8afbfba029aa425f0faa944c23b5cb14c1",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSE": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSES": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_bridge_host_runtime/__init__.py": "f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean_bridge_host_runtime/lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lean_bridge_host_runtime/lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "lean_bridge_host_runtime/runtime.json": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "record": "df84417c31c45dc072aab36da8fa1ce98a72da8cbadd250751c74ef666fdc3e4",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358"
+            }
+          },
+          "receipt": "80b77b7394c397dc0accb72d59a12ad62180d072b7c270cc14be37c8562f123d",
+          "review": "0bf697f01a63996b9d4afe13c768fde1a79f6f710f88cad2f5c20da7e05ee7ac",
+          "sites": {
+            "fields": [
+              "primary",
+              "backup"
+            ],
+            "operation": "lean:Workshop.reorder",
+            "record": "lean:Workshop.Rack",
+            "type": "host:meter.Box"
+          },
+          "tree": "0a501b2c02508614799fb728152bad02cb2922147982b370fca2be4b0b259de2"
+        },
+        "reviewed": {
+          "elaboration": "0fa250adc2804d5dffc486e535136ff2351e60efc338baf6dbee04945dfab3f9",
+          "packs": {
+            "component": {
+              "artifact": {
+                "bytes": 29516,
+                "path": "archives/lean_meter-2.0.1-cp312-cp312-linux_x86_64.whl",
+                "sha256": "6b72132cecb6fde384ffa835beebdb054a782e64340f79716c64eccc60355fb8"
+              },
+              "name": "lean-meter",
+              "payload": {
+                "lean_meter-2.0.1.dist-info/METADATA": "2de3f617d175efbe054fc48cf41c5f24f9e63e6bb47c2f54d3ee4e89e07cf0a9",
+                "lean_meter-2.0.1.dist-info/WHEEL": "639c747ba58a318c461a9870575d33d5541dc10bf68b0225c3d8b3a43b55ffe2",
+                "lean_meter-2.0.1.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter-2.0.1.dist-info/licenses/source/0/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_meter/__init__.py": "a833efe30caf6667ab0b191718120720df11714430d085066fbd9a42ae7df901",
+                "lean_meter/__init__.pyi": "9766fb4791ca95a040ce09e6019afd6e7c77c6e7849b9c34c4f280cb9f164ec5",
+                "lean_meter/_native.cpython-312-x86_64-linux-gnu.so": "e9eb28ff79699429ff89d92437b9c0dcf43a9b9c7b9b8a37329a4f175d9b6869",
+                "lean_meter/binding-ir.json": "d8344e314c4a6b1d274a12c92bc6d244a2881c50cd45ecfe1eacff0dd6107d3c",
+                "lean_meter/elaboration.json": "0fa250adc2804d5dffc486e535136ff2351e60efc338baf6dbee04945dfab3f9",
+                "lean_meter/host-component.json": "0e0addef8894d4bf2cd857719294b3f0a2639f693a64f0b1d71b1f43554f625b",
+                "lean_meter/host-imports.json": "c080e132304d8fff5d8dc8fbdc923dfde089f42596c2f80440576e6a33846779",
+                "lean_meter/host_types.py": "464b947d3e4b8f1c31b195027d3fdd892b3dc6b8f3acfb0c3f55993da7a23592",
+                "lean_meter/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "record": "89f6a102d3a45b599a6e52263effd2390ff132b9d7101b6c1290ad9e7c6ea092",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "2.0.1"
+            },
+            "runtime": {
+              "artifact": {
+                "bytes": 51310997,
+                "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+                "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+              },
+              "name": "lean-bridge-host-runtime",
+              "payload": {
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/METADATA": "9277183c8cf11e924adb6aefb8c845a5fe4debda2c300ebf479199cbbc51aece",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/WHEEL": "e28d20ddf42cf0df4633430c03660e8afbfba029aa425f0faa944c23b5cb14c1",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSE": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/Lean-LICENSES": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce",
+                "lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358.dist-info/licenses/LeanBridge-LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+                "lean_bridge_host_runtime/__init__.py": "f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean_bridge_host_runtime/lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lean_bridge_host_runtime/lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "lean_bridge_host_runtime/runtime.json": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "record": "df84417c31c45dc072aab36da8fa1ce98a72da8cbadd250751c74ef666fdc3e4",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358"
+            }
+          },
+          "receipt": "ef4a66714a41c69d8bdd4fde4e9f8bb0463967989ca2631cc28962d2c086598f",
+          "review": "d8344e314c4a6b1d274a12c92bc6d244a2881c50cd45ecfe1eacff0dd6107d3c",
+          "sites": {
+            "fields": [
+              "primary",
+              "backup"
+            ],
+            "operation": "lean:Workshop.reorder",
+            "record": "lean:Workshop.Rack",
+            "type": "host:meter.Box"
+          },
+          "tree": "de2b74ed6c46b94d9211d5d05e0b98d72d217093933f92f856ec4ea2b4c69290"
+        }
+      },
+      "installs": {
+        "ordinary": {
+          "cold": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "relocated": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "resolved": {
+            "component": {
+              "name": "lean-meter",
+              "requested": true,
+              "version": "2.0.1",
+              "wheel": "3e911290eeb6f54fccd8c27bb7b692a7d821406a6b30b64ffa191269b01aa58a"
+            },
+            "runtime": {
+              "name": "lean-bridge-host-runtime",
+              "requested": false,
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "wheel": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            }
+          },
+          "version": "3.12.16"
+        },
+        "reviewed": {
+          "cold": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "relocated": {
+            "consumer.py": "installed Python record: identity, aliasing, input validation, exception identity, disposal\n"
+          },
+          "resolved": {
+            "component": {
+              "name": "lean-meter",
+              "requested": true,
+              "version": "2.0.1",
+              "wheel": "6b72132cecb6fde384ffa835beebdb054a782e64340f79716c64eccc60355fb8"
+            },
+            "runtime": {
+              "name": "lean-bridge-host-runtime",
+              "requested": false,
+              "version": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "wheel": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            }
+          },
+          "version": "3.12.16"
+        }
+      }
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148414678503,
+    "run": 48335329159,
+    "uploads": {
+      "311-first": {
+        "bytes": 102731566,
+        "digest": "sha256:12430e7198083df9c3783c30cfd662796f7b1b84625653c264dc1799123e0872",
+        "upload": 16301750727
+      },
+      "311-second": {
+        "bytes": 102731566,
+        "digest": "sha256:2be030164c2e89396f04d13964a51189c155f4ea6c2e027439160b73048f4e59",
+        "upload": 16302106337
+      },
+      "312-first": {
+        "bytes": 102732380,
+        "digest": "sha256:77e06e26bcf9057ac6884a149512cf7d4e03e730d65dda7d9cb4fc095dfc8d49",
+        "upload": 16301930665
+      },
+      "312-second": {
+        "bytes": 102732380,
+        "digest": "sha256:16e9bc7054d0c01f4b1606eed8c1e0cdac2eac0e47fdc6a89e3febe14bb560fb",
+        "upload": 16302165592
+      },
+      "control": {
+        "bytes": 17150,
+        "digest": "sha256:7d7e40936521d8038fbff951f3f8db26ef6e27a1f4c9106235a2d48ab3e1b948",
+        "upload": 16301936455
+      }
+    }
+  },
+  "inputs": {
+    "controls": {
+      "scripts/lean-bridge.mjs": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+      "tests/fixtures/python-host-meter/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "tests/fixtures/python-host-meter/Workshop.lean": "dadbd90cea964085be22c110162c7dd6bfb6c864af0bea55fff2533d31c7ceb7",
+      "tests/fixtures/python-host-meter/Workshop/Internal.lean": "17892ca1e5246b7052ffc9bf15d12a7dfb9b50e51a6d077896abe21ad7b0f65f",
+      "tests/fixtures/python-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+      "tests/fixtures/python-host-meter/lean-bridge.exports.json": "9e0ff6d5dd10c578142ccbdc714e16af390e36c9c86a4272b7faf9c1ea82f90c",
+      "tests/fixtures/python-host-meter/lean-bridge.hosts.json": "1d550a5f46b28dc8dd00938c4c584feb89db58a9875aa41291e7034550bc6519",
+      "tests/fixtures/python-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "tests/fixtures/python-host-record/Workshop.lean": "a8d6f59d5aa6c67c4f312ba0c21381f298d89d73e4475692c19cc88d22325ff0",
+      "tests/fixtures/python-host-record/consumer.py": "a59e82723004d26cd7c159abd90306fc2d1d2c0dbf394e0c13e1fefc41737eb8",
+      "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+      "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+      "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+      "tests/helpers/python-host-record-installed.mjs": "dcbccdd39251f32e0438b0cafcf9dbe6938bd674da5aba642a7b2d5b0d1e1e6a"
+    },
+    "original": {
+      "clients": {
+        "python": {
+          "path": "tests/fixtures/python-host-record/consumer.py",
+          "sha256": "a59e82723004d26cd7c159abd90306fc2d1d2c0dbf394e0c13e1fefc41737eb8"
+        }
+      },
+      "history": {
+        "cp311": {
+          "ordinary": {
+            "execution": "b7bd6d8d1072f8880f3e51423d324abe3d9b7dd1938869cf91a529a33959f00a",
+            "receipt": "59fde953ee07f4da25bb7bc3cd5823259c725063a43cf87965bf305b18cf805e",
+            "tree": "0a501b2c02508614799fb728152bad02cb2922147982b370fca2be4b0b259de2"
+          },
+          "reviewed": {
+            "execution": "3c000b1884a5f6f6456d5f80d41284c585c7131fe6cf9faca745e8dbbbfad60e",
+            "receipt": "0d897dac743ece58f244b18897c77859e0b8772974fe034f248b2072e2d8a08c",
+            "tree": "de2b74ed6c46b94d9211d5d05e0b98d72d217093933f92f856ec4ea2b4c69290"
+          }
+        },
+        "cp312": {
+          "ordinary": {
+            "execution": "c40d0fcdc1b2cc294babcdabb5ffabc79bdfb53b091c3e05fe8b4df7c1559c02",
+            "receipt": "f3fee1f22414da4898cc5bc85b7372141699fde0ad577c5aa4ac6012948c0a35",
+            "tree": "0a501b2c02508614799fb728152bad02cb2922147982b370fca2be4b0b259de2"
+          },
+          "reviewed": {
+            "execution": "120c0f645fcaf5a521cd45339117bcb35cc83d3f0867ff4db0220c4712577401",
+            "receipt": "6ea2e847bd858469c892e49c030e6a8644cb1af5b82012cc91f79e766f8cfff9",
+            "tree": "de2b74ed6c46b94d9211d5d05e0b98d72d217093933f92f856ec4ea2b4c69290"
+          }
+        }
+      },
+      "reviewedInput": "d8344e314c4a6b1d274a12c92bc6d244a2881c50cd45ecfe1eacff0dd6107d3c",
+      "target": "pypi",
+      "test": "tests/helpers/python-host-record-installed.mjs",
+      "testSha": "dcbccdd39251f32e0438b0cafcf9dbe6938bd674da5aba642a7b2d5b0d1e1e6a"
+    }
+  },
+  "log": "87eae36a4ffad3862a90fa7d91d6813c1b800fdb4d05f45bd1f26a705d7b8c08",
+  "schemaVersion": 1,
+  "scope": "installed-python-host-fields",
+  "tools": {
+    "311": {
+      "binary": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+      "version": "3.11.18"
+    },
+    "312": {
+      "binary": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+      "version": "3.12.16"
+    }
+  },
+  "verifier": "7405154520987abac87a964714250cc0452f7785"
+}

@@ -94,6 +94,7 @@ import {addClrCursorCells} from "./lib/candidate-clr-cursor-cells.mjs";
 import {addPerlSignatureCells} from "./lib/candidate-perl-signature-cells.mjs";
 import {addPhpWorkerCells} from "./lib/candidate-php-worker-cells.mjs";
 import {addImmediatePythonCells} from "./lib/candidate-python-immediate-cells.mjs";
+import {addPythonHostFieldCells} from "./lib/candidate-python-host-field-cells.mjs";
 import {addPerlWorkerCells} from "./lib/candidate-perl-worker-cells.mjs";
 import {addZendWorkerCells} from "./lib/candidate-zend-worker-cells.mjs";
 import {addPerlTariffCells} from "./lib/candidate-perl-tariff-cells.mjs";
@@ -228,6 +229,7 @@ if(key==="226b7fe8")
 	addPerlSignatureCells(exact,ledger,read);
 	addPhpWorkerCells(exact,ledger,read);
 	addImmediatePythonCells(exact,ledger,read);
+	addPythonHostFieldCells(exact,ledger,read);
 	addPerlWorkerCells(exact,ledger,read);
 	addZendWorkerCells(exact,ledger,read);
 	addPerlTariffCells(exact,ledger,read);
