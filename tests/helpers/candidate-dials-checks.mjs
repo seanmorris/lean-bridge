@@ -6,6 +6,24 @@ import {rubyDialsOrder,checkDialsInstall} from "../../scripts/lib/candidate-dial
 import {sha256} from "../../src/capsule/node.mjs";
 import {readFileSync} from "node:fs";
 import {rubyImmediateKeys,addRubyImmediateCells} from "../../scripts/lib/candidate-ruby-immediate-cells.mjs";
+import {checkDialsCargoGraph,dialsCratePair} from "../../scripts/lib/candidate-rust-immediate-install.mjs";
+
+test("a normal Dials consumer gets the exact runtime through Cargo without async features or direct wiring",()=>{
+	const runtime="lean-bridge-task-runtime",source="registry+https://github.com/rust-lang/crates.io-index",support="a".repeat(64);
+	const component={name:"dials",version:"1.0.0"},provider={name:runtime,version:"1.0.0-r"+support};
+	const pkgs=[{id:"user",name:"dials-user",dependencies:[{name:"dials"}]},...[[component.name,component.version],[runtime,provider.version],["num-bigint","0.4.6"],["sha2","0.10.9"]].map(([name,version])=>({id:name,name,version,source}))];
+	const graph={packages:pkgs,resolve:{root:"user",nodes:[{id:"user",deps:[{pkg:"dials"}]},{id:"dials",deps:[{pkg:"sha2"},{pkg:runtime},{pkg:"num-bigint"}]},{id:runtime,deps:[],features:[]}]}};
+	assert.deepEqual(checkDialsCargoGraph(graph,component,provider).componentDependencies,[runtime,"num-bigint","sha2"]);
+	for(const mutate of [g=>g.packages[0].dependencies.push({name:runtime}),g=>g.resolve.nodes[1].deps.shift(),g=>g.resolve.nodes[2].features.push("async"),g=>{g.packages[2].source=null;},g=>{g.packages[2].version="0.1.0";}]){
+		const bad=structuredClone(graph);mutate(bad);assert.throws(()=>checkDialsCargoGraph(bad,component,provider));
+	}
+	const packages=[component,provider].map((p,i)=>({...p,role:i?"runtime":"component",profile:"native-rust-io-v1",target:"cargo",ecosystem:"cargo",runtimeIdentity:support,
+		runtimeDelivery:i?"provided":"dependency",requires:i?[]:[{ecosystem:"cargo",...provider}],artifacts:[{path:"archives/"+p.name+"-"+p.version+".crate",bytes:42,sha256:support}]}));
+	assert.equal(dialsCratePair(packages).provider.name,runtime);
+	for(const mutate of [x=>x.pop(),x=>{x[0].requires=[];},x=>{x[1].runtimeIdentity="b".repeat(64);},x=>{x[1].artifacts[0].path=x[0].artifacts[0].path;}]){
+		const bad=structuredClone(packages);mutate(bad);assert.throws(()=>dialsCratePair(bad));
+	}
+});
 
 test("Ruby iterator cells require both installed applications, an independent reinstall, and both clean builds",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),r=JSON.parse(read("ruby-immediate")),ledger=JSON.parse(read("ledger"));

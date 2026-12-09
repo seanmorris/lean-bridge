@@ -1,0 +1,98 @@
+name: Exact installed Rust synchronous iterators
+on: create
+permissions:
+  contents: read
+jobs:
+  crates:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-rust-immediate/{0}', github.sha) }}
+    name: Rebuild Dials crates twice and exercise relocated Cargo clients
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      LEAN_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_CACHE: 'off'
+      CARGO_BUILD_JOBS: '1'
+      NODE_DISABLE_COMPILE_CACHE: '1'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures/candidate-rust-immediate
+      - name: Check out the immutable Rust producer
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify inputs and install the pinned Lean and Rust compilers
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-fund --no-audit
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/run-candidate-rust-immediate.mjs "$PWD" --preflight
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-rust-ci.sh
+          source scripts/env.sh
+          echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)" >> "$GITHUB_ENV"
+          echo "LEAN_BRIDGE_CARGO=$PWD/.toolchains/rust-1.90.0/bin/cargo" >> "$GITHUB_ENV"
+          echo "LEAN_BRIDGE_RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=$RUNNER_TEMP/rust-immediate-registry" >> "$GITHUB_ENV"
+      - name: Fetch the locked third-party Cargo graph
+        timeout-minutes: 8
+        run: node scripts/warm-rust-task-deps.mjs
+      - name: Exercise both author routes twice and run their registry-resolved clients
+        timeout-minutes: 130
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/run-candidate-rust-immediate.mjs "$PWD" "$GITHUB_WORKSPACE/rust-dials"
+      - name: Retain ordinary-source Dials crate pairs and observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-immediate-ordinary-source-${{ github.sha }}
+          path: rust-dials/ordinary-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain reviewed-ir Dials crate pairs and observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-immediate-reviewed-ir-${{ github.sha }}
+          path: rust-dials/reviewed-ir/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
