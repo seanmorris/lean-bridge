@@ -58,11 +58,12 @@ export async function directFinInputs(checkout)
 }
 
 /** Configure the exact original author project; the review is never generated from the producer's output. */
-export async function configureDirectFin(checkout,project,route,review)
+export async function configureDirectFin(checkout,project,route,review,targets=["c","cpp"])
 {
 	assert.ok(directFinRoutes.includes(route));await mkdir(project);
 	for(const f of files)await cp(join(checkout,fixture,f),join(project,f));
-	const pkg={name: "native-fin",version: "1.0.0"},cfg={schemaVersion: 1,modules: ["NativeFin"],targets: {c: pkg,cpp: pkg}};
+	assert.ok(targets.length && new Set(targets).size===targets.length);
+	const cfg={schemaVersion: 1,modules: ["NativeFin"],targets: Object.fromEntries(targets.map(t=>[t,{name: "native-fin",version: "1.0.0"}]))};
 	await writeFile(join(project,"lean-bridge.exports.json"),canonicalJson(cfg),{flag: "wx"});
 	if(route==="reviewed-ir")await writeFile(join(project,"api.binding-ir.json"),canonicalJson(review),{flag: "wx"});
 	return cfg;
