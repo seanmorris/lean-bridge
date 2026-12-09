@@ -1286,6 +1286,29 @@
     "voComment": 6283,
     "sha256": "10a794d90473e622b94ad11a9c93c22fc2d4bfd4a37ec440e4e0c903a872f23e"
   },
+  "zendDefaultsSignature": {
+    "sha256": "0fc35197d21266c73c59a082fdb060e3cb7e810c865692608175934a99591900",
+    "comparison": "5acd3039b7d969b98a5425ed2f4d85da4195ab14af6c16309b2a9ef841130128",
+    "hosted": {
+      "attempt": 1,
+      "job": 148294196127,
+      "run": 48301357971,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 4899430,
+          "digest": "sha256:88820854a00043d9eab216c1053fc010921e20d2fc1080a2f745b89852ab0562",
+          "id": 16285107536
+        },
+        "reviewed-ir": {
+          "bytes": 5037459,
+          "digest": "sha256:5208c2b48efe453fd8796f65d2331ad416324fe8ef8bb70d4666c2469a17f8f4",
+          "id": 16284702700
+        }
+      }
+    },
+    "log": "3b9b5e93708c72d3673fec73f18ac249dbf56f3d7bc67bc31adbb22408caef38",
+    "voComment": 6285
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

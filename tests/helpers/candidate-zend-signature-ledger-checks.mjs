@@ -5,11 +5,11 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addZendSignatureCells,zendSignatureKeys} from "../../scripts/lib/candidate-zend-signature-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 test("credit exactly the successful PHP-Wasm suites; overlap cannot partly alter the ledger",()=>{
-	const m=new Map(),want=["dependent","generic","implicit","instance"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"php-wasm/"+s+"/"+r+"/signature")).sort();
-	assert.equal(addZendSignatureCells(m,{},()=>assert.fail()),0);assert.equal(addZendSignatureCells(m,ledger,read),8);assert.deepEqual([...m.keys()].sort(),want);
+	const m=new Map(),want=["optional-parameter","dependent","generic","implicit","instance"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"php-wasm/"+s+"/"+r+"/signature")).sort();
+	assert.equal(addZendSignatureCells(m,{},()=>assert.fail()),0);assert.equal(addZendSignatureCells(m,ledger,read),10);assert.deepEqual([...m.keys()].sort(),want);
 	const existing=new Map([[want.at(-1),"prior"]]);assert.throws(()=>addZendSignatureCells(existing,ledger,read));assert.deepEqual([...existing],[[want.at(-1),"prior"]]);
 });
-for(const [id,pin] of [["dependent","zendDependentSignature"],["specializations","zendFiniteSignatures"]]){
+for(const [id,pin] of [["defaults","zendDefaultsSignature"],["dependent","zendDependentSignature"],["specializations","zendFiniteSignatures"]]){
 	test(id+" requires four original trials, matching coordinates, every launch and independently pinned evidence",()=>{
 		const name="zend-"+id;const edits=[
 			r=>{r.routes["ordinary-source"].trials.first.clients["php-wasm"].rows[1].executions.pop();},

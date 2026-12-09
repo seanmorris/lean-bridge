@@ -57,6 +57,7 @@ export function zendSignatureKeys(r,expected,producer=zendProducerFor(expected))
 	assert.deepEqual([new Set(uploads).size,originals.size,receipts.size,componentZips.size],[2,4,2,2]);assert.equal(r.comparison,hash(groups));return keys;
 }
 const accepted={
+	defaults:["zendDefaultsSignature","0fc35197d21266c73c59a082fdb060e3cb7e810c865692608175934a99591900"],
 	dependent:["zendDependentSignature","ecbd91d3c8c071d729cdcd9f781a2b8724a1f8e67ea65375504e2080d2f76079"],
 	specializations:["zendFiniteSignatures","10a794d90473e622b94ad11a9c93c22fc2d4bfd4a37ec440e4e0c903a872f23e"]
 };

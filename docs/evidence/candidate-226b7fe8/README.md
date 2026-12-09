@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,294 of 6,732 cases**. Of the 438 without an installed receipt, 404 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,296 of 6,732 cases**. Of the 436 without an installed receipt, 402 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [defaults-only PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48301357971/job/148294196127) added two [optional-parameter cases](zend-defaults.json). The installed callers exercised omitted arguments, explicit None and zero, and integers wider than the machine word. The verifier also matched all seven defaults to the shipped compiler records. Replay this suite with `node scripts/replay-candidate-zend-signatures.mjs "$CANDIDATE_CHECKOUT" defaults build/zend-defaults-replay.json`.
 
 The [wasm32 PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48297100282/job/148279315688) supplies two [dependent-signature cases](zend-dependent.json) and six [finite specialization cases](zend-specializations.json). Each source route produced two independent releases. PHP 8.4.1 ran the original and boundary callers in Node and Chromium, with strict and weak typing and both startup and lazy loading. The defaults step failed a verifier assertion about npm dependency order; it contributes none of these cases. To replay a successful suite against the original uploads, run `node scripts/replay-candidate-zend-signatures.mjs "$CANDIDATE_CHECKOUT" dependent build/zend-dependent-replay.json` with a fresh output path; use `specializations` for the other suite.
 
