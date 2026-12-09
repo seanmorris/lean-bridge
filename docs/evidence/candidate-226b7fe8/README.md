@@ -2,7 +2,7 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,042 of 6,732 cases**. Of the 690 without an installed receipt, 656 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,066 of 6,732 cases**. Of the 666 without an installed receipt, 632 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
 
 The [C/C++ and Composer packet checks](installed-record-fields.md#aliases-variants-and-lists-inside-packets) add 14 field cases. The installed programs inspect specific members of the returned packet, including an incremented alias and a list that remains unchanged when the caller mutates its input.
 
@@ -146,11 +146,14 @@ It requires both original uploads from the [targeted run](https://github.com/sea
 Use `--preflight` in place of the output path to check just the author inputs.
 Preflight does not qualify an installed package.
 
-The paired C11/GMP and C++20 [archive replay](../../../scripts/replay-candidate-native-recursive.mjs)
+The [paired C11/GMP and C++20 receipt](native-recursive.json) adds 24 cases: four recursive
+and two nested-alias positions per host on each authoring route. The C program passed
+10,207 checks and the C++ program passed 14,073. Both ran after moving their deployment.
+The [archive replay](../../../scripts/replay-candidate-native-recursive.mjs)
 checks each language's shipped header and shared libraries. It also checks the process
 that linked both packages: loading C first and loading C++ first must each initialize
 the runtime once. To check the [original paired run](https://github.com/seanmorris/lean-bridge/actions/runs/48242569201)
-after it uploads its packages:
+from its original upload:
 
 ```sh
 node scripts/replay-candidate-native-recursive.mjs "$CANDIDATE_CHECKOUT" build/native-recursive-replay.json

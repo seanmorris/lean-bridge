@@ -4,7 +4,23 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addNugetRecursiveCells} from "../../scripts/lib/candidate-nuget-recursive-cells.mjs";
+import {addNativeRecursiveCells} from "../../scripts/lib/candidate-native-recursive-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("paired native archive: two real hosts, two routes and no recursive record field",()=>{
+	const m=new Map();assert.equal(addNativeRecursiveCells(m,ledger,read),24);
+	for(const h of ["c","cpp"])for(const path of ["ordinary-source","reviewed-ir"]){
+		assert.ok(m.has(h+"/alias/"+path+"/callback-parameter"));assert.ok(m.has(h+"/recursive/"+path+"/result"));
+		assert.equal(m.has(h+"/recursive/"+path+"/field"),false);
+	}
+	assert.throws(()=>addNativeRecursiveCells(m,ledger,read));assert.equal(addNativeRecursiveCells(new Map(),{},read),0);
+});
+test("repinning the comparison does not validate substituted native programs, routes or outputs",()=>{
+	for(const change of [r=>{r.rows[1]=r.rows[0];},r=>{r.rows[0].stdout=r.rows[1].stdout;},r=>{r.rows[2].contract.recursive.push("field");},r=>{delete r.rows[0].libraries["libgmp.so.10"];},r=>{r.rows[0].archive=r.rows[2].archive;},r=>{delete r.originals.second;} ]){
+		const r=JSON.parse(read("native-recursive"));change(r);const {candidate,verifier,suite,test,rows}=r;r.comparison=sha256(canonicalJson({candidate,verifier,suite,test,rows}));
+		const raw=Buffer.from(canonicalJson(r)),pin={...ledger.nativeRecursive,sha256:sha256(raw),comparison:r.comparison,originals:sha256(canonicalJson(r.originals))},m=new Map();
+		assert.throws(()=>addNativeRecursiveCells(m,{...ledger,nativeRecursive:pin},()=>raw));assert.equal(m.size,0);
+	}
+});
 test("two verified NuGet uploads cover twelve different, non-field positions",()=>{
 	const m=new Map();assert.equal(addNugetRecursiveCells(m,ledger,read),12);assert.equal(m.size,12);
 	for(const route of ["ordinary-source","reviewed-ir"])for(const pos of ["parameter","result","callback-parameter","callback-result"])assert.ok(m.has("dotnet/recursive/"+route+"/"+pos));

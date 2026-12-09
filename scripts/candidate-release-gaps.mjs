@@ -86,6 +86,7 @@ import {addScriptingNullCells} from "./lib/candidate-scripting-null-cells.mjs";
 import {addPhpNullCells} from "./lib/candidate-php-null-cells.mjs";
 import {addJvmNestedAliasCells,addJvmRecursiveCells} from "./lib/candidate-jvm-recursive-cells.mjs";
 import {addNugetRecursiveCells} from "./lib/candidate-nuget-recursive-cells.mjs";
+import {addNativeRecursiveCells} from "./lib/candidate-native-recursive-cells.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -187,6 +188,7 @@ if(key==="226b7fe8")
 	addZendDirectFinCells(exact,ledger,read);
 	addContainerFieldCells(exact,ledger,read);
 	addNugetRecursiveCells(exact,ledger,read);
+	addNativeRecursiveCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addRubyWorkerCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);
