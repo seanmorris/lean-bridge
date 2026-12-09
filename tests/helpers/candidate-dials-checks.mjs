@@ -11,6 +11,16 @@ import {checkRustDialsInstall} from "../../scripts/lib/candidate-rust-dials-arch
 import {checkPhpDialsRuns,phpDialsBoundary,phpDialsPackage} from "../../scripts/lib/candidate-php-immediate-install.mjs";
 import {rustImmediateKeys,addRustImmediateCells} from "../../scripts/lib/candidate-rust-immediate-cells.mjs";
 import {checkPhpDialsInstall} from "../../scripts/lib/candidate-php-dials-archive.mjs";
+import {phpImmediateKeys,addPhpImmediateCells} from "../../scripts/lib/candidate-php-immediate-cells.mjs";
+
+test("native PHP credits each author route once and never credits the PHP-Wasm profile",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),r=JSON.parse(read("php-immediate")),l=JSON.parse(read("ledger"));
+	const keys=dialsRoutes.map(x=>"php-native/iterator/"+x+"/signature"),exact=new Map();assert.deepEqual(phpImmediateKeys(r),keys);
+	assert.equal(addPhpImmediateCells(exact,{},()=>assert.fail()),0);assert.equal(addPhpImmediateCells(exact,l,read),2);assert.deepEqual([...exact.keys()],keys);
+	for(const mutate of [v=>{v.reinstalled["ordinary-source"].observations.shutdown.state="open";},v=>{v.routes["reviewed-ir"].trials.reverse();},v=>{v.hosted.uploads["ordinary-source"].id=v.hosted.uploads["reviewed-ir"].id;}]){
+		const bad=structuredClone(r);mutate(bad);assert.throws(()=>phpImmediateKeys(bad));
+	}
+});
 
 test("Cargo credits only two signatures, after the ordered independent builds and a separate install",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));

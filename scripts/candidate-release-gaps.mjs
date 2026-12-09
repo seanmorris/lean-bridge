@@ -96,6 +96,7 @@ import {addPhpWorkerCells} from "./lib/candidate-php-worker-cells.mjs";
 import {addImmediatePythonCells} from "./lib/candidate-python-immediate-cells.mjs";
 import {addRubyImmediateCells} from "./lib/candidate-ruby-immediate-cells.mjs";
 import {addRustImmediateCells} from "./lib/candidate-rust-immediate-cells.mjs";
+import {addPhpImmediateCells} from "./lib/candidate-php-immediate-cells.mjs";
 import {addPythonHostFieldCells} from "./lib/candidate-python-host-field-cells.mjs";
 import {addPortableOwnedFieldCells} from "./lib/candidate-portable-owned-field-cells.mjs";
 import {addPerlWorkerCells} from "./lib/candidate-perl-worker-cells.mjs";
@@ -236,6 +237,7 @@ if(key==="226b7fe8")
 	addImmediatePythonCells(exact,ledger,read);
 	addRubyImmediateCells(exact,ledger,read);
 	addRustImmediateCells(exact,ledger,read);
+	addPhpImmediateCells(exact,ledger,read);
 	addPythonHostFieldCells(exact,ledger,read);
 	addPortableOwnedFieldCells(exact,ledger,read);
 	addPerlWorkerCells(exact,ledger,read);

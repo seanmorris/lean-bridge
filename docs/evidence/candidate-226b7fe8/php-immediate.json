@@ -1,0 +1,633 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "83edc51478ce5b861183efdd1b0534eb3839beada6c3acef7c3f4bfeaad45878",
+  "hosted": {
+    "attempt": 1,
+    "job": 148520567943,
+    "run": 48364745409,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 102742251,
+        "digest": "sha256:63e2d760ebaaf9da8f90db04ca49dbfd4d04f2c10069a14ca66ce3dc0063a9b4",
+        "id": 16313362784
+      },
+      "reviewed-ir": {
+        "bytes": 102759327,
+        "digest": "sha256:6b3628cc0b1c594d3d9f200b97144fc2715ec84afae2dab5115e07d7e235e892",
+        "id": 16312399103
+      }
+    }
+  },
+  "log": "f78338704829febc492005eb74761c75cca650d6259fc6417ea4770489f9ae2e",
+  "reinstalled": {
+    "ordinary-source": {
+      "archive": "cb20514d7c5355086ef2f6c3c8676c49b3ea2f497195f37b496aeff283ff94ae",
+      "inner": "8f1966af6c2da242a54fa313e1733c8a978e610c9f44a6ac4dcbcf51b60b3b04",
+      "observations": {
+        "boundary": {
+          "source": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c",
+          "state": "closed",
+          "stdout": "{\"counts\":[0,10000,10101,10101],\"factory\":[\"Dials.checked\",\"factory\"],\"items\":[0],\"step\":[\"Dials.checkedNext\",\"step\"],\"units\":[null,null],\"recovered\":[0,1]}\n"
+        },
+        "iterate": {
+          "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+          "state": "closed",
+          "stdout": ""
+        },
+        "shutdown": {
+          "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+          "state": "closed",
+          "stdout": ""
+        }
+      },
+      "publicApi": "1d2484c095a4ec42ce0e958030d63777b8b86683af82ec6e20aa8635185d76f9",
+      "resolved": [
+        {
+          "name": "brick/math",
+          "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+          "version": "1.0.0"
+        },
+        {
+          "name": "example/dials",
+          "shasum": "ddcfb4bb7327e4901d182a89b0258ded2fed35c3",
+          "version": "1.0.0"
+        }
+      ],
+      "tools": {
+        "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "version": "8.3.6"
+      }
+    },
+    "reviewed-ir": {
+      "archive": "16e034fb6e6f473d410529d478e0375b35a19636ff93d09edf0f0837efe97a6c",
+      "inner": "171265252e4d726c6f53844431bba049af520b7da3550ba5fe45f8e25560ad70",
+      "observations": {
+        "boundary": {
+          "source": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c",
+          "state": "closed",
+          "stdout": "{\"counts\":[0,10000,10101,10101],\"factory\":[\"Dials.checked\",\"factory\"],\"items\":[0],\"step\":[\"Dials.checkedNext\",\"step\"],\"units\":[null,null],\"recovered\":[0,1]}\n"
+        },
+        "iterate": {
+          "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+          "state": "closed",
+          "stdout": ""
+        },
+        "shutdown": {
+          "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+          "state": "closed",
+          "stdout": ""
+        }
+      },
+      "publicApi": "1d2484c095a4ec42ce0e958030d63777b8b86683af82ec6e20aa8635185d76f9",
+      "resolved": [
+        {
+          "name": "brick/math",
+          "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+          "version": "1.0.0"
+        },
+        {
+          "name": "example/dials",
+          "shasum": "8cfce2266db64fe8cf63987d1b090472d2f57e67",
+          "version": "1.0.0"
+        }
+      ],
+      "tools": {
+        "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "version": "8.3.6"
+      }
+    }
+  },
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "src/release/php-io-package.mjs": "03e21f67e37b49bdce4c72dd55e4f4cc87352557e492a9d57746952d72f25157",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+          "verifier:observations.php": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c"
+        },
+        "trials": [
+          {
+            "original": "3c11c17dd89913ddd8e68672007da982e1ba48ac64cf60ea57cc6f60bcdb4989",
+            "semantic": "4ed3c9eb057bf6bf004eddb51e19bc3db5c243d55689af3740060b6ec2605df1"
+          },
+          {
+            "original": "246421e7a69791a919c7b78c42e660be34dbcf4678e7144b716838327f104776",
+            "semantic": "4ed3c9eb057bf6bf004eddb51e19bc3db5c243d55689af3740060b6ec2605df1"
+          }
+        ],
+        "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "a5c11c2d00b656d79d4965aab1d66d37eed900fc33ee461ebd011153d0eae408",
+            "install": {
+              "archive": "cb20514d7c5355086ef2f6c3c8676c49b3ea2f497195f37b496aeff283ff94ae",
+              "inner": "8f1966af6c2da242a54fa313e1733c8a978e610c9f44a6ac4dcbcf51b60b3b04",
+              "observations": {
+                "boundary": {
+                  "source": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c",
+                  "state": "closed",
+                  "stdout": "{\"counts\":[0,10000,10101,10101],\"factory\":[\"Dials.checked\",\"factory\"],\"items\":[0],\"step\":[\"Dials.checkedNext\",\"step\"],\"units\":[null,null],\"recovered\":[0,1]}\n"
+                },
+                "iterate": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                },
+                "shutdown": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "publicApi": "1d2484c095a4ec42ce0e958030d63777b8b86683af82ec6e20aa8635185d76f9",
+              "resolved": [
+                {
+                  "name": "brick/math",
+                  "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                  "version": "1.0.0"
+                },
+                {
+                  "name": "example/dials",
+                  "shasum": "ddcfb4bb7327e4901d182a89b0258ded2fed35c3",
+                  "version": "1.0.0"
+                }
+              ],
+              "tools": {
+                "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+                "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "version": "8.3.6"
+              }
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51339379,
+                  "path": "archives/example-dials-1.0.0-linux-x86_64.zip",
+                  "sha256": "cb20514d7c5355086ef2f6c3c8676c49b3ea2f497195f37b496aeff283ff94ae"
+                }
+              ],
+              "ecosystem": "composer",
+              "name": "example/dials",
+              "profile": "native-php-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "php-native",
+              "version": "1.0.0"
+            },
+            "receipt": "b3a812d5b1e2228c3342da25437954a3c4e2940ac5bb8714a6619f8728b94e28",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "c331316a8c5711ba79fa8f858e58a203bc3f458adb57bd40a01ee788e1b85ed4"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/php-io-package.mjs": "03e21f67e37b49bdce4c72dd55e4f4cc87352557e492a9d57746952d72f25157",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+            "verifier:observations.php": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c"
+          },
+          "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "a5c11c2d00b656d79d4965aab1d66d37eed900fc33ee461ebd011153d0eae408",
+            "install": {
+              "archive": "cb20514d7c5355086ef2f6c3c8676c49b3ea2f497195f37b496aeff283ff94ae",
+              "inner": "8f1966af6c2da242a54fa313e1733c8a978e610c9f44a6ac4dcbcf51b60b3b04",
+              "observations": {
+                "boundary": {
+                  "source": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c",
+                  "state": "closed",
+                  "stdout": "{\"counts\":[0,10000,10101,10101],\"factory\":[\"Dials.checked\",\"factory\"],\"items\":[0],\"step\":[\"Dials.checkedNext\",\"step\"],\"units\":[null,null],\"recovered\":[0,1]}\n"
+                },
+                "iterate": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                },
+                "shutdown": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "publicApi": "1d2484c095a4ec42ce0e958030d63777b8b86683af82ec6e20aa8635185d76f9",
+              "resolved": [
+                {
+                  "name": "brick/math",
+                  "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                  "version": "1.0.0"
+                },
+                {
+                  "name": "example/dials",
+                  "shasum": "ddcfb4bb7327e4901d182a89b0258ded2fed35c3",
+                  "version": "1.0.0"
+                }
+              ],
+              "tools": {
+                "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+                "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "version": "8.3.6"
+              }
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51339379,
+                  "path": "archives/example-dials-1.0.0-linux-x86_64.zip",
+                  "sha256": "cb20514d7c5355086ef2f6c3c8676c49b3ea2f497195f37b496aeff283ff94ae"
+                }
+              ],
+              "ecosystem": "composer",
+              "name": "example/dials",
+              "profile": "native-php-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "php-native",
+              "version": "1.0.0"
+            },
+            "receipt": "b3a812d5b1e2228c3342da25437954a3c4e2940ac5bb8714a6619f8728b94e28",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "c331316a8c5711ba79fa8f858e58a203bc3f458adb57bd40a01ee788e1b85ed4"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/php-io-package.mjs": "03e21f67e37b49bdce4c72dd55e4f4cc87352557e492a9d57746952d72f25157",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+            "verifier:observations.php": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c"
+          },
+          "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+        }
+      ]
+    },
+    "reviewed-ir": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "src/release/php-io-package.mjs": "03e21f67e37b49bdce4c72dd55e4f4cc87352557e492a9d57746952d72f25157",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+          "verifier:observations.php": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c"
+        },
+        "trials": [
+          {
+            "original": "dbb4fd4bd76d4459b475fba43e2d7809b4ea8f772fd2e03e530edccf382df31f",
+            "semantic": "e0c7dd99de889dfe0039deba107c6c9bbfb651e5229b51cbb5ef17def6b4fa9b"
+          },
+          {
+            "original": "4661ba10f32a70abcc00aefb0ab5cea75aab0dab2a9dfbd203b45a07026a6fed",
+            "semantic": "e0c7dd99de889dfe0039deba107c6c9bbfb651e5229b51cbb5ef17def6b4fa9b"
+          }
+        ],
+        "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "5272de538728818772af27c42b5298b390c2a9fb588057ccf9d0dfa064facf7f",
+            "install": {
+              "archive": "16e034fb6e6f473d410529d478e0375b35a19636ff93d09edf0f0837efe97a6c",
+              "inner": "171265252e4d726c6f53844431bba049af520b7da3550ba5fe45f8e25560ad70",
+              "observations": {
+                "boundary": {
+                  "source": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c",
+                  "state": "closed",
+                  "stdout": "{\"counts\":[0,10000,10101,10101],\"factory\":[\"Dials.checked\",\"factory\"],\"items\":[0],\"step\":[\"Dials.checkedNext\",\"step\"],\"units\":[null,null],\"recovered\":[0,1]}\n"
+                },
+                "iterate": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                },
+                "shutdown": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "publicApi": "1d2484c095a4ec42ce0e958030d63777b8b86683af82ec6e20aa8635185d76f9",
+              "resolved": [
+                {
+                  "name": "brick/math",
+                  "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                  "version": "1.0.0"
+                },
+                {
+                  "name": "example/dials",
+                  "shasum": "8cfce2266db64fe8cf63987d1b090472d2f57e67",
+                  "version": "1.0.0"
+                }
+              ],
+              "tools": {
+                "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+                "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "version": "8.3.6"
+              }
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51339421,
+                  "path": "archives/example-dials-1.0.0-linux-x86_64.zip",
+                  "sha256": "16e034fb6e6f473d410529d478e0375b35a19636ff93d09edf0f0837efe97a6c"
+                }
+              ],
+              "ecosystem": "composer",
+              "name": "example/dials",
+              "profile": "native-php-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "php-native",
+              "version": "1.0.0"
+            },
+            "receipt": "303165147d40b9cce817d5a7d05dbdf5f39ffc686ca1da5e6aea6979a8af2a1f",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "a31a4c3bc9a9d694f600e7199b6b65e2c3e5b5fcd3474213b5d3eff714e549d5"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/php-io-package.mjs": "03e21f67e37b49bdce4c72dd55e4f4cc87352557e492a9d57746952d72f25157",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+            "verifier:observations.php": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c"
+          },
+          "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "5272de538728818772af27c42b5298b390c2a9fb588057ccf9d0dfa064facf7f",
+            "install": {
+              "archive": "16e034fb6e6f473d410529d478e0375b35a19636ff93d09edf0f0837efe97a6c",
+              "inner": "171265252e4d726c6f53844431bba049af520b7da3550ba5fe45f8e25560ad70",
+              "observations": {
+                "boundary": {
+                  "source": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c",
+                  "state": "closed",
+                  "stdout": "{\"counts\":[0,10000,10101,10101],\"factory\":[\"Dials.checked\",\"factory\"],\"items\":[0],\"step\":[\"Dials.checkedNext\",\"step\"],\"units\":[null,null],\"recovered\":[0,1]}\n"
+                },
+                "iterate": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                },
+                "shutdown": {
+                  "source": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "publicApi": "1d2484c095a4ec42ce0e958030d63777b8b86683af82ec6e20aa8635185d76f9",
+              "resolved": [
+                {
+                  "name": "brick/math",
+                  "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                  "version": "1.0.0"
+                },
+                {
+                  "name": "example/dials",
+                  "shasum": "8cfce2266db64fe8cf63987d1b090472d2f57e67",
+                  "version": "1.0.0"
+                }
+              ],
+              "tools": {
+                "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+                "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "version": "8.3.6"
+              }
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51339421,
+                  "path": "archives/example-dials-1.0.0-linux-x86_64.zip",
+                  "sha256": "16e034fb6e6f473d410529d478e0375b35a19636ff93d09edf0f0837efe97a6c"
+                }
+              ],
+              "ecosystem": "composer",
+              "name": "example/dials",
+              "profile": "native-php-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "php-native",
+              "version": "1.0.0"
+            },
+            "receipt": "303165147d40b9cce817d5a7d05dbdf5f39ffc686ca1da5e6aea6979a8af2a1f",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "a31a4c3bc9a9d694f600e7199b6b65e2c3e5b5fcd3474213b5d3eff714e549d5"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/php-io-package.mjs": "03e21f67e37b49bdce4c72dd55e4f4cc87352557e492a9d57746952d72f25157",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+            "verifier:observations.php": "8926b79570fa4e4aea3d82f4915a529f061f4e9f9826e551d40db5cd97bd618c"
+          },
+          "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-native-php-synchronous-iterator",
+  "verifier": "f570ede6c0a0cf53c68a08f3626e21628a2e7ec6"
+}
