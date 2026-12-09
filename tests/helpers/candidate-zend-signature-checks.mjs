@@ -9,7 +9,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {composerDeclarations,composerSignatures} from "../../scripts/lib/candidate-composer-signatures.mjs";
 import {zendFinTuples,zendFinArchives} from "../../scripts/lib/candidate-zend-direct-fin.mjs";
 import {wrapSignaturePhp,zendSignatureRequest,checkZendSignatureExecutions,zendSignatureInputs,zendSignaturePins,zendSignatureProjection} from "../../scripts/lib/candidate-zend-signatures.mjs";
-import {checkZendSignatureSteps} from "../../scripts/lib/candidate-zend-signature-origin.mjs";
+import {checkZendSignatureSteps,zendProducerFor} from "../../scripts/lib/candidate-zend-signature-origin.mjs";
 import {checkZendSignatureClient} from "../../scripts/lib/candidate-zend-signature-replay.mjs";
 test("scoped and unscoped components keep the packager's canonical dependency order",()=>{
 	const runtime={ecosystem:"npm",name:"@lean-bridge/php-wasm-copied-runtime",version:"1.0.0"};
@@ -35,6 +35,11 @@ test("red sibling is allowed only when the selected builds and both uploads succ
 		const bad=structuredClone(job);bad.steps.find(s=>s.name===n).conclusion="skipped";assert.throws(()=>checkZendSignatureSteps(bad,"dependent"));
 	}
 	assert.throws(()=>checkZendSignatureSteps({...job,steps:[...steps,{name:"Unexpected error",status:"completed",conclusion:"failure"}]},"dependent"));
+	const retry=structuredClone(job);retry.conclusion="success";
+	for(const step of retry.steps)if(step.name.startsWith("Run both clean ")||step.name.startsWith("Retain "))step.conclusion=step.name.includes(" defaults ")?"success":"skipped";
+	assert.deepEqual(checkZendSignatureSteps(retry,"defaults",zendProducerFor("defaults").attempted),["defaults"]);
+	assert.throws(()=>checkZendSignatureSteps(retry,"specializations",zendProducerFor("defaults").attempted));
+	assert.notEqual(zendProducerFor("defaults").verifier,zendProducerFor("dependent").verifier);
 });
 test("do not exchange the original and boundary caller or their evidence records",()=>{
 	const src=Buffer.from("first"),bounds=Buffer.from("second"),inputs={client:{"php-wasm":src},bounds:{"php-wasm":bounds}},archives={api:"A"};

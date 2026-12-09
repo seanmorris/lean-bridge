@@ -6,12 +6,12 @@ import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {directFinRoutes} from "./lib/candidate-direct-fin.mjs";
 import {zendSignatureInputs,zendSignaturePins} from "./lib/candidate-zend-signatures.mjs";
-import {fetchZendSignatureOrigin,zendSignatureProducer} from "./lib/candidate-zend-signature-origin.mjs";
+import {fetchZendSignatureOrigin,zendProducerFor} from "./lib/candidate-zend-signature-origin.mjs";
 import {replayZendSignatureRoute} from "./lib/candidate-zend-signature-replay.mjs";
 
 const [checkout,id,out,...zips]=process.argv.slice(2);
 assert.ok(checkout&&Object.hasOwn(zendSignaturePins,id)&&out&&[0,2].includes(zips.length),"Expected CHECKOUT SUITE NEW_RECEIPT [ORDINARY_ZIP REVIEWED_ZIP]");
-const origin=fetchZendSignatureOrigin(id),{verifier}=zendSignatureProducer,inputs=await zendSignatureInputs(await realpath(checkout),id);
+const origin=fetchZendSignatureOrigin(id),{verifier}=zendProducerFor(id),inputs=await zendSignatureInputs(await realpath(checkout),id);
 const routes={},groups={},uploads={},hash=x=>sha256(canonicalJson(x));
 for(const [i,route] of directFinRoutes.entries()){
 	const a=origin.uploads[route],{group,records}=await withBoundedCandidateArchive(a,zips[i],128,root=>replayZendSignatureRoute(root,id,route,verifier,origin,inputs));

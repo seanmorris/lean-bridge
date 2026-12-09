@@ -1240,6 +1240,52 @@
     },
     "voComment": 6280
   },
+  "zendDependentSignature": {
+    "comparison": "a862bd1235c3f09b688a178a24a0a8e8892f49381b5633942690a9788af102d8",
+    "hosted": {
+      "attempt": 1,
+      "job": 148279315688,
+      "run": 48297100282,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 4700362,
+          "digest": "sha256:70de8ae6d280b8e7ef8205d18bde4b4bf82bda6e642ac3a22bfeaefcf5e0fd01",
+          "id": 16282002328
+        },
+        "reviewed-ir": {
+          "bytes": 4748160,
+          "digest": "sha256:c39bc189e0ad8c45ba5301215ab78e96a8e2ce4edfbea63e616e19adec2d6065",
+          "id": 16282461766
+        }
+      }
+    },
+    "log": "ad5fca5b5d6d8a3014ad3eee0be6eabb2f831083fafb262422d727b407aeaff7",
+    "voComment": 6283,
+    "sha256": "ecbd91d3c8c071d729cdcd9f781a2b8724a1f8e67ea65375504e2080d2f76079"
+  },
+  "zendFiniteSignatures": {
+    "comparison": "a2f44f8fad256c7d008bd8b36a577620b61beb7fb8a568e722bea81230c2de09",
+    "hosted": {
+      "attempt": 1,
+      "job": 148279315688,
+      "run": 48297100282,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 4830538,
+          "digest": "sha256:4c2b96d7dc9d7f4ed607a85c9c4c33b599c3d3dd226913f7d761638760a58252",
+          "id": 16284155265
+        },
+        "reviewed-ir": {
+          "bytes": 4999668,
+          "digest": "sha256:a29904967faa733f75581c838fcb264db2f10316090c10fdb492a1bb58ea1c27",
+          "id": 16284110392
+        }
+      }
+    },
+    "log": "ad5fca5b5d6d8a3014ad3eee0be6eabb2f831083fafb262422d727b407aeaff7",
+    "voComment": 6283,
+    "sha256": "10a794d90473e622b94ad11a9c93c22fc2d4bfd4a37ec440e4e0c903a872f23e"
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

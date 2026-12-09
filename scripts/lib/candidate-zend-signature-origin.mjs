@@ -8,6 +8,8 @@ import {checkTrialBatches} from "./candidate-trial-origin.mjs";
 
 const repo="seanmorris/lean-bridge",all=["defaults","dependent","specializations"];
 export const zendSignatureProducer={run:48297100282,job:148279315688,verifier:"cd6351819d1f011740fff2c4401a685fa2821ea0"};
+const defaultsRetry={run:48301357971,job:148294196127,verifier:"35c665669265abff3f39d147b083405b53131bb4",tag:"ci/vo1224-zend-signatures-defaults/",attempted:["defaults"]};
+export const zendProducerFor=id=>{assert.ok(all.includes(id));return id==="defaults"?defaultsRetry:zendSignatureProducer;};
 const runStep=id=>"Run both clean "+id+" builds in Node and Chromium",uploadStep=(id,route)=>"Retain "+id+" "+route+" releases and both original installations";
 export function checkZendSignatureSteps(job,id,attempted=all){
 	assert.ok(attempted.includes(id));const outcome=name=>{const matching=job.steps.filter(s=>s.name===name);assert.equal(matching.length,1,name);assert.equal(matching[0].status,"completed");return matching[0].conclusion;};
@@ -22,9 +24,9 @@ export function checkZendSignatureSteps(job,id,attempted=all){
 	assert.deepEqual(job.steps.filter(s=>s.conclusion==="failure").map(s=>s.name),failures);
 	assert.equal(job.conclusion,failures.length?"failure":"success");return successes;
 }
-export function fetchZendSignatureOrigin(id,producer=zendSignatureProducer){
+export function fetchZendSignatureOrigin(id,producer=zendProducerFor(id)){
 	const {run:r,job:j,verifier}=producer,api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+r),job=singleAttemptJob(api,run);
-	assert.deepEqual([run.repository.full_name,run.head_repository.full_name,run.event,run.path,run.head_branch],[repo,repo,"create",".github/workflows/candidate-zend-signatures.yml","ci/vo1224-zend-signatures/"+verifier]);
+	assert.deepEqual([run.repository.full_name,run.head_repository.full_name,run.event,run.path,run.head_branch],[repo,repo,"create",".github/workflows/candidate-zend-signatures.yml",(producer.tag??"ci/vo1224-zend-signatures/")+verifier]);
 	assert.deepEqual([run.id,job.id,run.head_sha,job.head_sha,run.conclusion],[r,j,verifier,verifier,job.conclusion]);
 	assert.equal(job.name,"Install wasm32 PHP signature releases in Node and Chromium");assert.equal(job.runner_group_name,"GitHub Actions");assert.ok(job.runner_name&&job.labels.includes("ubuntu-24.04"));
 	const successes=checkZendSignatureSteps(job,id,producer.attempted);

@@ -91,6 +91,7 @@ import {addJvmWorkerCells} from "./lib/candidate-jvm-worker-cells.mjs";
 import {addClrWorkerCells} from "./lib/candidate-clr-worker-cells.mjs";
 import {addClrDeliveryCells} from "./lib/candidate-clr-delivery-cells.mjs";
 import {addComposerSignatureCells} from "./lib/candidate-composer-signature-cells.mjs";
+import {addZendSignatureCells} from "./lib/candidate-zend-signature-cells.mjs";
 import {addPhpRecursiveCells} from "./lib/candidate-php-recursive-cells.mjs";
 import {addWitRecursiveCells} from "./lib/candidate-wit-recursive-cells.mjs";
 import {addPerlRecursiveCells} from "./lib/candidate-perl-recursive-cells.mjs";
@@ -215,6 +216,7 @@ if(key==="226b7fe8")
 	addClrWorkerCells(exact,ledger,read);
 	addClrDeliveryCells(exact,ledger,read);
 	addComposerSignatureCells(exact,ledger,read);
+	addZendSignatureCells(exact,ledger,read);
 	addPhpRecursiveCells(exact,ledger,read);
 	addWitRecursiveCells(exact,ledger,read);
 	addPerlRecursiveCells(exact,ledger,read);

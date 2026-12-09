@@ -1,0 +1,1318 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "a862bd1235c3f09b688a178a24a0a8e8892f49381b5633942690a9788af102d8",
+  "hosted": {
+    "attempt": 1,
+    "job": 148279315688,
+    "run": 48297100282,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 4700362,
+        "digest": "sha256:70de8ae6d280b8e7ef8205d18bde4b4bf82bda6e642ac3a22bfeaefcf5e0fd01",
+        "id": 16282002328
+      },
+      "reviewed-ir": {
+        "bytes": 4748160,
+        "digest": "sha256:c39bc189e0ad8c45ba5301215ab78e96a8e2ce4edfbea63e616e19adec2d6065",
+        "id": 16282461766
+      }
+    }
+  },
+  "log": "ad5fca5b5d6d8a3014ad3eee0be6eabb2f831083fafb262422d727b407aeaff7",
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "bounds": {
+          "php-wasm": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "src/backends/php/brick-math.source.json": "d6e99c476f8d959a70f4548ff4a7d2a2500402a0046213a9836564a301d09b2e",
+          "tests/fixtures/dependent-fin-consumers/php-native.php": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de",
+          "tests/fixtures/onboarding/native-dependent-fin/DependentFin.lean": "2c178d2514e47200b63616e1a087c11cb17d1c19961b02eaa53ebf66a2e7d138",
+          "tests/fixtures/onboarding/native-dependent-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/native-dependent-fin/lakefile.toml": "92257064d9203d7f821f1416f01fc3935af99e9f1eaae1b5229a9bad3c82d39f",
+          "tests/fixtures/onboarding/native-dependent-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/native-dependent-fin/package.json": "2d88e73cdb24b5dbd86e85ac37cc140b2c82c85c8ebae9270676f7313528348d",
+          "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/closed-package-zip.mjs": "c0195e5c1145f1a9b8bdcbbd5f55a1477886714e1633fd2593687fdb6e45bdcf",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/managed-dependent-fin.mjs": "125e4c6e013c010c6df96a10fc4b397a147222bcfb4e2aa0766526b76367a0d1",
+          "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+          "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+          "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "verifier:candidate-php-signatures/dependent.php": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+        },
+        "tools": {
+          "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+          "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+          "node": "v22.23.5",
+          "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+        },
+        "trials": [
+          {
+            "original": "ca802b4943362312fd758e6ba0f167966b307bd56beb0d2f85e997529f1fad28",
+            "semantic": "9826f40a14fd0a8ff631b9658936644e8381662f328a2408c76651bd080e52e8"
+          },
+          {
+            "original": "d5006017b6cdb8b90d58f9913cd56bb8d7f9451d8f2a2177e503a10bb023d1f6",
+            "semantic": "9826f40a14fd0a8ff631b9658936644e8381662f328a2408c76651bd080e52e8"
+          }
+        ],
+        "verifier": "cd6351819d1f011740fff2c4401a685fa2821ea0"
+      },
+      "packages": {
+        "zend": {
+          "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+          "archives": {
+            "api": "598c4721de03b198dd02fddd254b54e51de936681e3ca5513a1496c31ebfa0a6",
+            "component": "a10201e36b07bf6aa09f07b074303f8eb3ccf8570d679c3dcfd50d49a2ebcd40",
+            "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+          },
+          "component": "aad7c4fd5c6725d84edb28450ab2d2d07cac9bdbbd5ef7471b19adac8379d5b5",
+          "coordinates": {
+            "api": {
+              "name": "example/dependentfin-wasm",
+              "version": "1.0.0"
+            },
+            "component": {
+              "name": "dependentfin-wasm",
+              "version": "1.0.0"
+            },
+            "runtime": {
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            }
+          },
+          "declarations": [
+            "lean:DependentFin.label",
+            "lean:DependentFin.mirror"
+          ],
+          "drivers": {
+            "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+            "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+            "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+          },
+          "fileSet": "f3cc239d8cf06cc6bdf31a927a45a6d038497183e9a0f4319b01824c0a1445da",
+          "libs": {
+            "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+              "bytes": 9045493,
+              "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+            },
+            "php8.4-lb_dependentfin_757158c638869b07.so": {
+              "bytes": 17432,
+              "sha256": "b0fa08a1b7584a23cac6d5c0b6d2734c70d8912fc734ed5bfc806279b4ff60be"
+            }
+          },
+          "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+          "locks": {
+            "api": "64303bb3ed9cc00f5bc971167b942f5cc0295168",
+            "component": "sha512-srjqsz2LZlIpWfrK2AneMo9hk59pyNT8njOZ5ojCvhSX46zENjTkSvnwFV/QHY4qIisYT7p64XcZz6e7TRMzWQ==",
+            "runtime": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA=="
+          },
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "tools": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+            "node": "v22.23.5",
+            "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+            "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+          }
+        }
+      },
+      "trials": {
+        "first": {
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "598c4721de03b198dd02fddd254b54e51de936681e3ca5513a1496c31ebfa0a6",
+                "component": "a10201e36b07bf6aa09f07b074303f8eb3ccf8570d679c3dcfd50d49a2ebcd40",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "c4be7d7cd67c770f15ad984aa0f1ccee7ca633c2042c827efd971d02f1e5daf7",
+                  "source": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "ddd1124f6faa470b4fd0d0f1c6e0c8e64b8d11d0faa3bf2176c87b0b2af00765",
+                  "source": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 76234,
+                "path": "packages/php-wasm/archives/example-dependentfin-wasm-1.0.0-php-wasm.zip",
+                "sha256": "598c4721de03b198dd02fddd254b54e51de936681e3ca5513a1496c31ebfa0a6"
+              },
+              "component": {
+                "bytes": 113387,
+                "path": "packages/php-wasm/archives/dependentfin-wasm-1.0.0.tgz",
+                "sha256": "a10201e36b07bf6aa09f07b074303f8eb3ccf8570d679c3dcfd50d49a2ebcd40"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "757158c638869b079d1dfe368683387c6ad42bacffcf16ebf5e247e4f518d54d",
+            "contract": {
+              "DependentFin.label": {
+                "parameters": [
+                  null,
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 1
+                  },
+                  null
+                ],
+                "result": null
+              },
+              "DependentFin.mirror": {
+                "parameters": [
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 0
+                  }
+                ],
+                "result": null
+              }
+            },
+            "model": "60b3bd79002ee15c6b134a919ddc5e7b71b34714f61def8f5a4ad9b153d439d6",
+            "receipt": "a6a2b5222e51b716fc291961f8029cd4b6ff822646be789d96aeb52dd07a604f",
+            "sourceTree": "b1a9e9031fbe70f3ca384b82385b1979a1de98f1b7ef206d0291b739fe8cf26e"
+          },
+          "route": "ordinary-source"
+        },
+        "second": {
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "598c4721de03b198dd02fddd254b54e51de936681e3ca5513a1496c31ebfa0a6",
+                "component": "a10201e36b07bf6aa09f07b074303f8eb3ccf8570d679c3dcfd50d49a2ebcd40",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "72aee889406f5c81565e0937173ad858b4bbaf2ccdb5db7f30e77baaaa3da5da",
+                  "source": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "6fb19ef7aba848af7135cd37eb3fdc16e9e179214958298f5275255dd914b5bf",
+                  "source": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 76234,
+                "path": "packages/php-wasm/archives/example-dependentfin-wasm-1.0.0-php-wasm.zip",
+                "sha256": "598c4721de03b198dd02fddd254b54e51de936681e3ca5513a1496c31ebfa0a6"
+              },
+              "component": {
+                "bytes": 113387,
+                "path": "packages/php-wasm/archives/dependentfin-wasm-1.0.0.tgz",
+                "sha256": "a10201e36b07bf6aa09f07b074303f8eb3ccf8570d679c3dcfd50d49a2ebcd40"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "757158c638869b079d1dfe368683387c6ad42bacffcf16ebf5e247e4f518d54d",
+            "contract": {
+              "DependentFin.label": {
+                "parameters": [
+                  null,
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 1
+                  },
+                  null
+                ],
+                "result": null
+              },
+              "DependentFin.mirror": {
+                "parameters": [
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 0
+                  }
+                ],
+                "result": null
+              }
+            },
+            "model": "60b3bd79002ee15c6b134a919ddc5e7b71b34714f61def8f5a4ad9b153d439d6",
+            "receipt": "a6a2b5222e51b716fc291961f8029cd4b6ff822646be789d96aeb52dd07a604f",
+            "sourceTree": "b1a9e9031fbe70f3ca384b82385b1979a1de98f1b7ef206d0291b739fe8cf26e"
+          },
+          "route": "ordinary-source"
+        }
+      }
+    },
+    "reviewed-ir": {
+      "group": {
+        "bounds": {
+          "php-wasm": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "src/backends/php/brick-math.source.json": "d6e99c476f8d959a70f4548ff4a7d2a2500402a0046213a9836564a301d09b2e",
+          "tests/fixtures/dependent-fin-consumers/php-native.php": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de",
+          "tests/fixtures/onboarding/native-dependent-fin/DependentFin.lean": "2c178d2514e47200b63616e1a087c11cb17d1c19961b02eaa53ebf66a2e7d138",
+          "tests/fixtures/onboarding/native-dependent-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/native-dependent-fin/lakefile.toml": "92257064d9203d7f821f1416f01fc3935af99e9f1eaae1b5229a9bad3c82d39f",
+          "tests/fixtures/onboarding/native-dependent-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/native-dependent-fin/package.json": "2d88e73cdb24b5dbd86e85ac37cc140b2c82c85c8ebae9270676f7313528348d",
+          "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/closed-package-zip.mjs": "c0195e5c1145f1a9b8bdcbbd5f55a1477886714e1633fd2593687fdb6e45bdcf",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/managed-dependent-fin.mjs": "125e4c6e013c010c6df96a10fc4b397a147222bcfb4e2aa0766526b76367a0d1",
+          "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+          "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+          "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "verifier:candidate-php-signatures/dependent.php": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+        },
+        "tools": {
+          "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+          "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+          "node": "v22.23.5",
+          "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+        },
+        "trials": [
+          {
+            "original": "a792bed330e0c0e976bcb43dee61065064273feccac96f84575436f5229ef885",
+            "semantic": "15461e2ce372bf3c0d8b21ff74047e60dea78d093e935cc27e9fa3b83dab723f"
+          },
+          {
+            "original": "9f92f43e659f933e80b7fd811c32f111537653f9efe64d336b39d896455632d8",
+            "semantic": "15461e2ce372bf3c0d8b21ff74047e60dea78d093e935cc27e9fa3b83dab723f"
+          }
+        ],
+        "verifier": "cd6351819d1f011740fff2c4401a685fa2821ea0"
+      },
+      "packages": {
+        "zend": {
+          "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+          "archives": {
+            "api": "e66bfa640e8fedaf01e71683a8cb1c426fca69d8fcaef45d22b69c66d20127f9",
+            "component": "6632edaf0e06427776f9137e6252f5ce9b92b80a872dea82487a73d1f5aec53b",
+            "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+          },
+          "component": "e53fca4cc130aa4b7857ab37e48e6924e4115f72b7b4730c50b6ccc04de693d2",
+          "coordinates": {
+            "api": {
+              "name": "example/dependentfin-wasm",
+              "version": "1.0.0"
+            },
+            "component": {
+              "name": "dependentfin-wasm",
+              "version": "1.0.0"
+            },
+            "runtime": {
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            }
+          },
+          "declarations": [
+            "lean:DependentFin.label",
+            "lean:DependentFin.mirror"
+          ],
+          "drivers": {
+            "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+            "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+            "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+          },
+          "fileSet": "87484c12ebaaa32e31207fd2d468917b5b93e9c3e586ac98adcaecd3640b3c80",
+          "libs": {
+            "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+              "bytes": 9045493,
+              "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+            },
+            "php8.4-lb_dependentfin_0eb0bd73efb7c527.so": {
+              "bytes": 17432,
+              "sha256": "ac32fe681273488bf551454bf36e10b062386f5b781e52488815555541c1efbb"
+            }
+          },
+          "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+          "locks": {
+            "api": "5169ed9102d6b1ca2d2259f9908bda4777ca36e6",
+            "component": "sha512-vO4RK6U7pAMwgpJ7UFPHihxyN0eEtG+1uNPvoXZXdMqlULIB/ARm1DMh+l6ouZoR6MxspgF/px/cwLEClt16Jg==",
+            "runtime": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA=="
+          },
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "tools": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+            "node": "v22.23.5",
+            "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+            "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+          }
+        }
+      },
+      "trials": {
+        "first": {
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "e66bfa640e8fedaf01e71683a8cb1c426fca69d8fcaef45d22b69c66d20127f9",
+                "component": "6632edaf0e06427776f9137e6252f5ce9b92b80a872dea82487a73d1f5aec53b",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "82d86685e0348fc909c28810f0d9811112e2089e77951896f7a33d2432f8ce33",
+                  "source": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "f4ca3831c061e865f4a4c03a11c1b199ccedcc6cbbef5a2e4f801a3bd2830666",
+                  "source": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 77100,
+                "path": "packages/php-wasm/archives/example-dependentfin-wasm-1.0.0-php-wasm.zip",
+                "sha256": "e66bfa640e8fedaf01e71683a8cb1c426fca69d8fcaef45d22b69c66d20127f9"
+              },
+              "component": {
+                "bytes": 114111,
+                "path": "packages/php-wasm/archives/dependentfin-wasm-1.0.0.tgz",
+                "sha256": "6632edaf0e06427776f9137e6252f5ce9b92b80a872dea82487a73d1f5aec53b"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "0eb0bd73efb7c5273c2eea5fc59b1fd93320a0f543067e131863325f5e3b626e",
+            "contract": {
+              "DependentFin.label": {
+                "parameters": [
+                  null,
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 1
+                  },
+                  null
+                ],
+                "result": null
+              },
+              "DependentFin.mirror": {
+                "parameters": [
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 0
+                  }
+                ],
+                "result": null
+              }
+            },
+            "model": "56fa167cbcfadde693113094994a6ea942775101b481b22770a54a709a2b7711",
+            "receipt": "4b09ab0d891f29503cfe63f33fe139120bc625b82fa4e1f3d3d3afb03fc7efbe",
+            "sourceTree": "d9f36e7f4d310b562d7a5faad6838e729f78eeea35fe1cbc9e7c45d018f0e06d"
+          },
+          "route": "reviewed-ir"
+        },
+        "second": {
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "e66bfa640e8fedaf01e71683a8cb1c426fca69d8fcaef45d22b69c66d20127f9",
+                "component": "6632edaf0e06427776f9137e6252f5ce9b92b80a872dea82487a73d1f5aec53b",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "dependent-fin-ok:2037\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "692fa3b5081b5d257cefafb49fb826e3831a430c1fb848a9222249759a72f7d3",
+                  "source": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "e3370dc8c415a31ee2968d72e3868f3f0f2eb6ce21e28a9a1cb75e417ef73417",
+                  "source": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 77100,
+                "path": "packages/php-wasm/archives/example-dependentfin-wasm-1.0.0-php-wasm.zip",
+                "sha256": "e66bfa640e8fedaf01e71683a8cb1c426fca69d8fcaef45d22b69c66d20127f9"
+              },
+              "component": {
+                "bytes": 114111,
+                "path": "packages/php-wasm/archives/dependentfin-wasm-1.0.0.tgz",
+                "sha256": "6632edaf0e06427776f9137e6252f5ce9b92b80a872dea82487a73d1f5aec53b"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "0eb0bd73efb7c5273c2eea5fc59b1fd93320a0f543067e131863325f5e3b626e",
+            "contract": {
+              "DependentFin.label": {
+                "parameters": [
+                  null,
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 1
+                  },
+                  null
+                ],
+                "result": null
+              },
+              "DependentFin.mirror": {
+                "parameters": [
+                  null,
+                  {
+                    "kind": "fin-parameter",
+                    "parameter": 0
+                  }
+                ],
+                "result": null
+              }
+            },
+            "model": "56fa167cbcfadde693113094994a6ea942775101b481b22770a54a709a2b7711",
+            "receipt": "4b09ab0d891f29503cfe63f33fe139120bc625b82fa4e1f3d3d3afb03fc7efbe",
+            "sourceTree": "d9f36e7f4d310b562d7a5faad6838e729f78eeea35fe1cbc9e7c45d018f0e06d"
+          },
+          "route": "reviewed-ir"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-php-wasm-signatures",
+  "suite": "dependent",
+  "verifier": "cd6351819d1f011740fff2c4401a685fa2821ea0"
+}
