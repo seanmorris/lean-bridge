@@ -9,6 +9,7 @@ import {addPortableSignatureCells} from "../../scripts/lib/candidate-portable-si
 import {addDirectSubtypeCells,directSubtypeKeys} from "../../scripts/lib/candidate-direct-subtype-receipts.mjs";
 import {addEnvelopeCells,envelopeReceiptKeys} from "../../scripts/lib/candidate-envelope-receipts.mjs";
 import {addPerlPacketCells,perlPacketReceiptKeys} from "../../scripts/lib/candidate-perl-packet-receipt.mjs";
+import {addStationCells,stationReceiptKeys} from "../../scripts/lib/candidate-station-receipt.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
@@ -667,6 +668,18 @@ test("CPAN packet fields require six authenticated originals and four ABIs in bo
 	const changed=structuredClone(l);changed.perlPacketFields.verification.artifact++;assert.throws(()=>addPerlPacketCells(new Map(),changed,receiptBytes));
 });
 
+test("Station counts one host-object field per host and route, with two identities and both original tests",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),r=JSON.parse(receiptBytes("station-fields")),m=new Map();
+	assert.equal(addStationCells(m,{},receiptBytes),0);assert.equal(addStationCells(m,l,receiptBytes),4);
+	assert.deepEqual([...m.keys()].sort(),["php-native","ruby"].flatMap(h=>["ordinary-source","reviewed-ir"].map(k=>h+"/host-object/"+k+"/field")).sort());
+	const collision=new Map([["ruby/host-object/reviewed-ir/field",42]]);assert.throws(()=>addStationCells(collision,l,receiptBytes));assert.equal(collision.size,1);
+	for(const edit of [x=>{x.upload.id++;},x=>{x.facts.reviewed.sites.members.pop();},x=>{x.originals[1].tap=x.originals[0].tap;},
+		x=>{x.fresh.ordinary.moved="not observed";},x=>{x.fresh.reviewed.client=x.fresh.reviewed.archive;},x=>{x.facts.ordinary.files=x.comparison;}]){
+		const bad=structuredClone(r);edit(bad.records.ruby);assert.throws(()=>stationReceiptKeys(bad));
+	}
+	const changed=structuredClone(l);changed.stationFields.verification.artifact++;assert.throws(()=>addStationCells(new Map(),changed,receiptBytes));
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
@@ -676,9 +689,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.collection.withCandidateSlice,1510);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6470);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),262);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,584],[0,102,96],[0,136,120]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6474);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),258);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,588],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
 	const [covered,required,missing]=totals,refused=families.proof.expectedCompilerRefusals;
