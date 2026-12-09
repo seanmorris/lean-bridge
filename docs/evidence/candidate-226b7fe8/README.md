@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,456 of 6,732 cases**. Of the 276 without an installed receipt, 242 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+The ledger records installed behavior for **6,460 of 6,732 cases**. Of the 272 without an installed receipt, 238 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+
+The installed NuGet and native Composer packages accepted an empty tree and a 12-level tree in `Envelope.tree`, rejected a cyclic input, and accepted a valid call immediately afterward. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/48395529271/job/148630762218) built both author routes twice. An [independent runner](https://github.com/seanmorris/lean-bridge/actions/runs/48400590648/job/148648887092) opened both original handoffs and reinstalled the second without Lean. The [receipt](recursive-envelope.json) covers the recursive field on those two hosts only.
 
 **Direct Subtype inputs.** A downstream caller passes a natural number to `StructuralSubtypes.scalar`, whose Lean parameter must be positive. The installed .NET, Ruby, Rust, native PHP and Perl packages returned `2^130 + 7` unchanged, rejected zero through the checked constructor, and accepted one immediately afterward. Both ordinary Lean and reviewed-IR packages passed after relocation. These are ten parameter cases; the result and callback positions do not get credit from this test.
 

@@ -7,6 +7,7 @@ import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import {addPortableSignatureCells} from "../../scripts/lib/candidate-portable-signature-cells.mjs";
 import {addDirectSubtypeCells,directSubtypeKeys} from "../../scripts/lib/candidate-direct-subtype-receipts.mjs";
+import {addEnvelopeCells,envelopeReceiptKeys} from "../../scripts/lib/candidate-envelope-receipts.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
@@ -638,17 +639,31 @@ test("direct Subtype credits only parameters, with two original builds and a fre
 	}
 });
 
+test("recursive Envelope credit requires both native packages, both originals and the downstream reinstall",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),r=JSON.parse(receiptBytes("recursive-envelope")),route="ordinary-source",m=new Map();
+	assert.equal(addEnvelopeCells(m,{},receiptBytes),0);assert.equal(addEnvelopeCells(m,l,receiptBytes),4);
+	assert.deepEqual([...m.keys()].sort(),["dotnet","php-native"].flatMap(h=>["ordinary-source","reviewed-ir"].map(k=>h+"/recursive/"+k+"/field")).sort());
+	const collision=new Map([["php-native/recursive/reviewed-ir/field",42]]);assert.throws(()=>addEnvelopeCells(collision,l,receiptBytes));assert.equal(collision.size,1);
+	for(const edit of [x=>{x.hosted.attempt++;},x=>{x.records[route].upload=x.records["reviewed-ir"].upload;},
+		x=>{x.records[route].release.contract.sites[0].member="other";},x=>{x.records[route].originals.second=x.records[route].originals.first;},
+		x=>{delete x.records[route].fresh.dotnet;},x=>{x.records[route].fresh["php-native"].observations[1].cold.strict="forged";},
+		x=>{x.records[route].packages.nuget.component=x.comparison;},x=>{x.records[route].release.receipt=x.comparison;}]){
+		const bad=structuredClone(r);edit(bad);assert.throws(()=>envelopeReceiptKeys(bad));
+	}
+	const changed=structuredClone(l);changed.recursiveEnvelope.verification.artifact++;assert.throws(()=>addEnvelopeCells(new Map(),changed,receiptBytes));
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,608);
 	assert.equal(families.generic.withCandidateSlice,152);
 	assert.equal(families.primitive.withCandidateSlice,3230);
-	assert.equal(families.collection.withCandidateSlice,1496);
+	assert.equal(families.collection.withCandidateSlice,1500);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6456);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),276);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6460);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),272);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,584],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
