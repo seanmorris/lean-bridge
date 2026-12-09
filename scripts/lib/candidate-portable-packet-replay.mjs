@@ -7,6 +7,9 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {reviewedContractDifference} from "../../src/analyze/reviewed-source.mjs";
+import {compileCopiedPythonGraphPackageModel} from "../../src/backends/python/copied-graph-package.mjs";
+import {compileCopiedRubyGraphPackageModel} from "../../src/backends/ruby/copied-graph-package.mjs";
+import {compileCopiedRustGraphPackageModel} from "../../src/backends/rust/copied-graph-package.mjs";
 import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
 import {portableDependentArchive} from "./candidate-portable-dependent-replay.mjs";
@@ -60,16 +63,27 @@ export async function packetControl(root,suite,inputs,verifier){
 	return {groups,staged,bounds};
 }
 
+/** Compare the review semantically, but derive binary layout from the compiler's actual declaration order. */
+export function installedRecursiveAdapter(review,shipped){
+	assert.equal(reviewedContractDifference(review,shipped),null);
+	assert.deepEqual(packetMemberSites("recursive",shipped),packetMemberSites("recursive",review));
+	const layouts=[compileCopiedPythonGraphPackageModel,compileCopiedRubyGraphPackageModel,compileCopiedRustGraphPackageModel].map(generate=>generate(shipped).layoutSha256);
+	assert.equal(new Set(layouts).size,1);
+	return {schemaVersion:1,layoutSha256:layouts[0]};
+}
 export async function packetArtifacts(root,suite,route,pass,state,inputs){
 	const {trials,vendor,registry,dependency}=state.staged[route],{receipt,t,modelBytes}=trials[pass];
 	const conf=await readVerifiedPackageSetReceipt({receiptPath:join(root,receiptName)});assert.deepEqual(conf.receipt,receipt);assert.equal(conf.result.receiptSha256,t.release.receipt);
 	assert.deepEqual(await nativeArtifactPaths(root),[receiptName,receiptName+".sha256",...Object.values(t.release.archives).map(a=>a.path)].sort());
 	const publication={hosts,name:suite+"-api",module:"lean_"+suite,library:"lib"+suite+".so",paths:{python:"lean_"+suite+"/__init__.pyi",ruby:"lib/lean_bridge/"+suite+".rb",rust:"src/lib.rs"},checkApi:(h,text)=>packetApi(suite,h,text)};
-	if(suite==="recursive")publication.checkPackage=(get,base)=>{
+	if(suite==="recursive"){
+		const expected=installedRecursiveAdapter(inputs.review,JSON.parse(modelBytes).bindingIr);
+		publication.checkPackage=(get,base)=>{
 		const adapter=JSON.parse(get(base+"native-c-adapter.json"));
-		assert.deepEqual(adapter.copiedGraph,{schemaVersion:1,layoutSha256:portablePacketPins.recursive.layout});
+		assert.deepEqual(adapter.copiedGraph,expected);
 		assert.equal(adapter.library,publication.library);
-	};
+		};
+	}
 	const packages=await portableDependentArchive(root,receipt,modelBytes,vendor,registry,dependency,publication);
 	const row=t.clients.rust[0].probes;assert.deepEqual([row.exit,row.source,row.sites],[101,sha256(inputs.invalid),packetRejections(suite,inputs.invalid,row.errors)]);
 	const hostsAndSources=Object.fromEntries(Object.entries(hosts).map(([h,s])=>[h,{...s,source:sha256(inputs.client[h])}]));

@@ -8,7 +8,15 @@ import {packetApi} from "../../scripts/lib/candidate-portable-packet-api.mjs";
 import {rubyAliasReviewedIr} from "./ruby-alias-fixture.mjs";
 import {rubyVariantReviewedIr} from "./ruby-variant-fixture.mjs";
 import {recursiveReviewedIr} from "./recursive-fixture.mjs";
-import {packetProducerSpec} from "../../scripts/lib/candidate-portable-packet-replay.mjs";
+import {installedRecursiveAdapter,packetProducerSpec} from "../../scripts/lib/candidate-portable-packet-replay.mjs";
+
+test("shipped recursive layouts follow compiler order without relaxing the review or allowing a substituted adapter",()=>{
+	const review=recursiveReviewedIr(),shipped=structuredClone(review);shipped.declarations.reverse();
+	const layout=installedRecursiveAdapter(review,shipped);
+	assert.notEqual(layout.layoutSha256,portablePacketPins.recursive.layout);
+	assert.equal(installedRecursiveAdapter(review,review).layoutSha256,portablePacketPins.recursive.layout);
+	shipped.declarations.pop();assert.throws(()=>installedRecursiveAdapter(review,shipped));
+});
 
 test("the recursive field replay cannot consume an alias or variant job or a sibling's archives",()=>{
 	const sha="0".repeat(40),only=packetProducerSpec(sha,true),older=packetProducerSpec(sha);
