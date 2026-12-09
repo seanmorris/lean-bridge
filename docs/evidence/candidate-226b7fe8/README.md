@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,318 of 6,732 cases**. Of the 414 without an installed receipt, 380 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,338 of 6,732 cases**. Of the 394 without an installed receipt, 360 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [native PHP worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48312941568/job/148334668406) adds twenty cases. One PHP callback received object A and returned B, the second received that same B, and the Amp future returned the original A. The caller also distinguished a returned error value from a thrown typed error, cancelled a task before its late reply, and released the last reference held by a cursor. Both routes passed all 43 checks in PHP 8.3.6 after offline Composer installation and again after relocation. The [receipt](php-workers.json) covers four object positions and six effect or delivery signatures per route; it does not cover a record field, a synchronous iterator, or PHP-Wasm. Replay the five original uploads with `node scripts/replay-candidate-php-workers.mjs "$CANDIDATE_CHECKOUT" build/php-workers-replay.json`.
 
 The [PHP-Wasm variants retry](https://github.com/seanmorris/lean-bridge/actions/runs/48309775409/job/148323541342) adds four [packet-field cases](zend-packet-variants.json). The PHP caller round-tripped a variant in `Packet.current` and a list of variants in `Packet.events`. The two authoring routes each passed 37,701 assertions per execution mode using the installed Node and Chromium clients before and after relocation. Replay with `node scripts/replay-candidate-zend-packets.mjs "$CANDIDATE_CHECKOUT" variants build/zend-packet-variants-replay.json`.
 

@@ -78,6 +78,9 @@ export function witSuiteLane(suite)
 	return suite===witStructuredRetry.only ? witStructuredRetry : installedSuiteLanes.wit;
 }
 
+/** Established lanes name both candidate and verifier; newer pinned producers may name the verifier alone. */
+export const installedArtifactName=(lane,suite)=>(lane.artifactPrefix??"candidate-")+suite+"-"+(lane.verifierNamedUpload===true?"":corpusCandidate+"-")+lane.verifier;
+
 /**
  * A sibling's successful comparison is not evidence for this suite.
  *
@@ -102,7 +105,7 @@ export function checkInstalledSuiteOrigin(lane,suite,run,job,a)
 	for(const name of [...lane.setup,lane.uploadStep??"Retain "+suite+" originals"]) assert.deepEqual(step(name),["success"]);
 	for(const other of lane.skippedUploads??[]) assert.deepEqual(step("Retain "+other+" originals"),["skipped"]);
 	assert.deepEqual(step(lane.execution),[run.conclusion]);
-	assert.equal(a.name,(lane.artifactPrefix??"candidate-")+suite+"-"+corpusCandidate+"-"+verifier);
+	assert.equal(a.name,installedArtifactName(lane,suite));
 	assert.deepEqual([a.workflow_run.id,a.workflow_run.head_sha,a.expired],[run.id,verifier,false]); assert.match(a.digest,/^sha256:[0-9a-f]{64}$/u);
 	assert.ok(Number.isSafeInteger(a.id) && a.id>0 && Number.isSafeInteger(a.size_in_bytes) && a.size_in_bytes>0 && a.size_in_bytes<=lane.maxMiB*1024**2);
 	assert.ok(Date.parse(job.started_at)<=Date.parse(a.created_at) && Date.parse(a.created_at)<=Date.parse(job.completed_at));

@@ -28,5 +28,9 @@ export async function phpWorkerArchive(dir,route){
 	for(const k of ["libleanshared.so","liblean_bridge_native.so"])assert.ok(Object.hasOwn(m.libraries,k));
 	assert.equal(Object.keys(m.libraries).filter(k=>/^liblb_task_resources_[a-f0-9]{64}\.so$/u.test(k)).length,1);
 	const hashes=Object.fromEntries(["src/Api.php","src/Internal/HostTaskObjects.php","src/Internal/HostTasks.php","src/Internal/Loader.php"].map(k=>[k,m.files[k].sha256]));
+	const facade=files.get("src/Api.php").toString();assert.ok(facade.includes("namespace LeanWorkshop;"));
+	for(const method of ["read(mixed $box): int","checked(mixed $box, ?\\Amp\\Cancellation $cancellation=null): \\Amp\\Future","relay(mixed $box, mixed $first, mixed $second, ?\\Amp\\Cancellation $cancellation=null): \\Amp\\Future","open_cursor(mixed $box, ?\\Amp\\Cancellation $cancellation=null): PullStream"]){
+		assert.ok(facade.includes("public function "+method+" {"),method);
+	}
 	return {archive,receipt:result.receiptSha256,tree:receipt.source.treeSha256,review:sha256(api),elaboration:sha256(ev),sites,runtime:pkg.runtimeIdentity,component:m.componentIdentity,libraries:m.libraries,hashes,fileSet:sha256(canonicalJson(m.files))};
 }

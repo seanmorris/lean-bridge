@@ -2,8 +2,7 @@
 import assert from "node:assert/strict";
 import {singleAttemptJob,checkUploadEvent} from "./candidate-actions-upload.mjs";
 import {corpusApi} from "./candidate-corpus-upload.mjs";
-import {checkInstalledSuiteOrigin} from "./candidate-installed-origin.mjs";
-import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {checkInstalledSuiteOrigin,installedArtifactName} from "./candidate-installed-origin.mjs";
 
 export function callbackUploads(lane,stepName,{peer=false}={}) {
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run);
@@ -15,7 +14,7 @@ export function callbackUploads(lane,stepName,{peer=false}={}) {
 	const log=corpusApi("jobs/"+job.id+"/logs");
 	const events=log.toString().split(/\r?\n/u).filter(l=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(l)).map(l=>l.slice(l.indexOf("Z ")+2)),uploads={},pins={};
 	for(const key of keys){
-		const only=lane.tag+"-"+key,name=only+"-"+corpusCandidate+"-"+lane.verifier,hits=list.artifacts.filter(a=>a.name===name);
+		const only=lane.tag+"-"+key,name=installedArtifactName({...lane,artifactPrefix:""},only),hits=list.artifacts.filter(a=>a.name===name);
 		assert.equal(hits.length,1,key);const a=api("artifacts/"+hits[0].id);assert.equal(a.id,hits[0].id);
 		checkInstalledSuiteOrigin({...lane,only,artifactPrefix:"",requireSuccess:true,uploadStep:stepName(key),maxMiB:key==="control"?16:220},only,run,job,a);
 		checkUploadEvent(events,a);uploads[key]=a;pins[key]={upload:a.id,bytes:a.size_in_bytes,digest:a.digest};

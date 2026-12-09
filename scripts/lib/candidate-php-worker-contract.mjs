@@ -9,6 +9,7 @@ export const phpWorkerSources=get=>{
 	const client=get(phpWorkerCaller);assert.equal(sha256(client),"c89e0f18bbcf5919b2f2b93c42b647eff448aa2f213a67b779da957832396f8d");
 	const text=client.toString();
 	for(const fragment of ["$x===$a && $peer->read($x)===11","return $b;","$x===$b","$f->await()===$a","$err->declaration==='Workshop.checked' && $err->payload===$a","$values===[$a] && $err->payload===$a","$early->close();","CancelledException::class","References::count()===0"])assert.ok(text.includes(fragment),fragment);
+	for(const fragment of ["$either instanceof Err && $either->value===$a","$cancelled->await()","Late reply invoked the second callback","$late===1 && $peer->read($b)===37","$cleaned","$weak->get()===null","$api->read($a)===11","$api->project(new stdClass()","fn($v)=>new stdClass()"])assert.ok(text.includes(fragment),fragment);
 	const paths=[phpWorkerTest,phpWorkerCaller,"tests/fixtures/php-host-tasks/Workshop.lean","tests/fixtures/php-host-tasks/lean-bridge.exports.json","tests/helpers/native-host-import-check.mjs","tests/helpers/php-io-install.mjs","tests/helpers/php-task-feed.mjs","tests/helpers/brick-math.mjs","tests/helpers/native-effect-consumers.mjs","src/release/package-set-receipt.mjs"];
 	return Object.fromEntries(paths.map(p=>[p,sha256(get(p))]));
 };
@@ -25,6 +26,10 @@ export function phpWorkerSites(ir,e){
 		assert.deepEqual([d.id,d.source.producer,d.resultMode,d.source.extensions["lean-lang.org/effect"]],["lean:"+key,"lean",mode,effect]);
 		sites[name]={id:d.id,mode,effect,errors:d.failure.errors};
 		if(name==="either")assert.equal(d.failure.mode,"none");else assert.equal(d.failure.mode,"declared");
+		if(name==="checked"||name==="openCursor"){
+			const error="error:"+(name==="checked"?"EIO.":"AsyncStep.")+key;
+			assert.deepEqual(d.failure.errors,[error]);assert.deepEqual(ir.errors.filter(v=>v.id===error).map(v=>v.payload),[box]);
+		}
 		if(name==="relay"){
 			const cb=named("bridge:Retained_host3_Box_to_host3_Box");assert.deepEqual(d.parameters.map(p=>p.type),[box,cb,cb]);assert.deepEqual(d.result.type,box);
 			const t=type(cb.id);assert.deepEqual([t.kind,t.representation,t.callable.invocation,t.callable.parameters.map(p=>p.type),t.callable.result.type],["callback","identity","many",[box],box]);

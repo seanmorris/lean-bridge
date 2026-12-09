@@ -92,6 +92,7 @@ import {addClrWorkerCells} from "./lib/candidate-clr-worker-cells.mjs";
 import {addClrDeliveryCells} from "./lib/candidate-clr-delivery-cells.mjs";
 import {addClrCursorCells} from "./lib/candidate-clr-cursor-cells.mjs";
 import {addPerlSignatureCells} from "./lib/candidate-perl-signature-cells.mjs";
+import {addPhpWorkerCells} from "./lib/candidate-php-worker-cells.mjs";
 import {addComposerSignatureCells} from "./lib/candidate-composer-signature-cells.mjs";
 import {addZendSignatureCells} from "./lib/candidate-zend-signature-cells.mjs";
 import {addZendPacketCells} from "./lib/candidate-zend-packet-cells.mjs";
@@ -221,6 +222,7 @@ if(key==="226b7fe8")
 	addClrDeliveryCells(exact,ledger,read);
 	addClrCursorCells(exact,ledger,read);
 	addPerlSignatureCells(exact,ledger,read);
+	addPhpWorkerCells(exact,ledger,read);
 	addComposerSignatureCells(exact,ledger,read);
 	addZendSignatureCells(exact,ledger,read);
 	addZendPacketCells(exact,ledger,read);
