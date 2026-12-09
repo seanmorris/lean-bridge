@@ -1,0 +1,186 @@
+name: Exact installed PHP-Wasm signature releases
+on: create
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  php-wasm:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) }}
+    name: Install wasm32 PHP signature releases in Node and Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_WASM_RUNTIME_PROFILE: browser
+      LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
+      LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+      EMCC_CORES: "2"
+      LEAN_NUM_THREADS: "2"
+      MAKEFLAGS: -j2
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check frozen signature inputs and install build prerequisites
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          df -h .
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake pkg-config php-cli php-dev php-common php-zip php-mbstring composer zstd ripgrep libgmp-dev libuv1-dev
+          if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          LEAN_BRIDGE_ZEND_SIGNATURE_INPUT="$PWD" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-signature-checks.mjs
+          for s in defaults dependent specializations; do node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" --preflight "$s"; done
+      - name: Install the locked PHP-Wasm SDK and Chromium
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          bash scripts/bootstrap-php-wasm-ci.sh
+          bash scripts/install-playwright-browsers.sh chromium
+      - name: Restore the authenticated shared runtime if its upload is available
+        id: runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/candidate-runtime
+          if gh api repos/seanmorris/lean-bridge/actions/artifacts/16179572744/zip > "$RUNNER_TEMP/prior-wasm-runtime.zip"; then
+            node ../verifier/scripts/restore-candidate-zend-runtime.mjs "$RUNNER_TEMP/prior-wasm-runtime.zip" build/candidate-runtime/php-wasm-runtime
+            echo 'prepared=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Original upload unavailable; building the shared runtime from its pinned sources.'
+            echo 'prepared=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out the exact Lean runtime sources for a cold build
+        if: steps.runtime.outputs.prepared == 'false'
+        uses: actions/checkout@v6
+        with:
+          repository: leanprover/lean4
+          ref: f3b06c705e6c85f5314019d5d3baab0fec5b580c
+          path: candidate/.toolchains/lean4-src
+          persist-credentials: false
+      - name: Build the pinned shared wasm32 runtime when not restored
+        if: steps.runtime.outputs.prepared == 'false'
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          export LEAN_WASM_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
+          df -h . "$RUNNER_TEMP"
+          bash scripts/build-lean-runtime.sh
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/candidate-runtime");'
+          test -s build/candidate-runtime/php-wasm-runtime/runtime.json
+          df -h . "$RUNNER_TEMP"
+      - name: Verify that the shared PHP-Wasm runtime is ready
+        id: ready
+        run: test -s build/candidate-runtime/php-wasm-runtime/runtime.json
+      - name: Run both clean defaults builds in Node and Chromium
+        id: defaults
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        timeout-minutes: 95
+        run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh defaults
+      - name: Retain defaults ordinary-source releases and both original installations
+        if: ${{ !cancelled() && steps.defaults.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-signature-defaults-ordinary-source-${{ github.sha }}
+          path: zend-signature-defaults/ordinary-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain defaults reviewed-ir releases and both original installations
+        if: ${{ !cancelled() && steps.defaults.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-signature-defaults-reviewed-ir-${{ github.sha }}
+          path: zend-signature-defaults/reviewed-ir/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Run both clean dependent builds in Node and Chromium
+        id: dependent
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        timeout-minutes: 95
+        run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh dependent
+      - name: Retain dependent ordinary-source releases and both original installations
+        if: ${{ !cancelled() && steps.dependent.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-signature-dependent-ordinary-source-${{ github.sha }}
+          path: zend-signature-dependent/ordinary-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain dependent reviewed-ir releases and both original installations
+        if: ${{ !cancelled() && steps.dependent.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-signature-dependent-reviewed-ir-${{ github.sha }}
+          path: zend-signature-dependent/reviewed-ir/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Run both clean specializations builds in Node and Chromium
+        id: specializations
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        timeout-minutes: 95
+        run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh specializations
+      - name: Retain specializations ordinary-source releases and both original installations
+        if: ${{ !cancelled() && steps.specializations.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-signature-specializations-ordinary-source-${{ github.sha }}
+          path: zend-signature-specializations/ordinary-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain specializations reviewed-ir releases and both original installations
+        if: ${{ !cancelled() && steps.specializations.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-signature-specializations-reviewed-ir-${{ github.sha }}
+          path: zend-signature-specializations/reviewed-ir/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

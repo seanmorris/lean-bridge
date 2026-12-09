@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run one suite against the shared, pinned runtime of this same job.
+set -euo pipefail
+case "$1" in defaults|dependent|specializations) ;; *) exit 2 ;; esac
+export LEAN_WASM_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
+node_bin=$(dirname "$(command -v node)")
+source scripts/env.sh
+export PATH="$node_bin:$PATH"
+LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+export LEAN_BRIDGE_LEAN_PREFIX CHROMIUM_PATH
+export LEAN_BRIDGE_PHP=/usr/bin/php LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+export LEAN_BRIDGE_PHP_EMSDK="$LEAN_WASM_EMSDK"
+export LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME="$PWD/build/candidate-runtime/php-wasm-runtime"
+export LEAN_BRIDGE_PHP_COPIED_RUNTIME="$LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME"
+lean --version
+node --version
+"$CHROMIUM_PATH" --version
+emcc --version
+sha256sum "$(command -v node)" "$CHROMIUM_PATH" /usr/bin/php /usr/bin/composer build/php-wasm-host/package-lock.json build/candidate-runtime/php-wasm-runtime/runtime.json
+df -h .
+node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/zend-signature-$1" "$1"

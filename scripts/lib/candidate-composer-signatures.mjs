@@ -43,10 +43,10 @@ export async function composerInputs(cwd,id){
 	const ordinary=id==="defaults"?{exports:[...a.optionalParameterExports]}:id==="specializations"?{exports:Object.keys(b.nativeSpecializationSignatures),specializations:b.nativeSpecializations}:{};
 	return {sources,load,review,ordinary,client:{[host]:original},bounds:{[host]:boundary}};
 }
-export async function configureComposer(cwd,root,id,route,review,ordinary){
+export async function configureComposer(cwd,root,id,route,review,ordinary,targets=composerSetting(composerSignatures[id])){
 	const s=composerSignatures[id],reviewed=route==="reviewed-ir";assert.ok(reviewed||route==="ordinary-source");await mkdir(root);
 	for(const f of s.files)await copyFile(join(cwd,prefix+s.fixture,f),join(root,f),constants.COPYFILE_EXCL);
-	const cfg={schemaVersion:1,modules:[s.module],...reviewed?{}:ordinary,targets:composerSetting(s)};
+	const cfg={schemaVersion:1,modules:[s.module],...reviewed?{}:ordinary,targets};
 	await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(cfg),{flag:"wx"});if(reviewed)await writeFile(join(root,"api.binding-ir.json"),canonicalJson(review),{flag:"wx"});return cfg;
 }
 export function composerDeclarations(id,ir){

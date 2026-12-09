@@ -29,11 +29,11 @@ export async function zendDirectFinInputs(checkout)
 	const bounds=await readFile(new URL("../../tests/fixtures/candidate-direct-fin/bounds-php-wasm.php",import.meta.url));assert.equal(sha256(bounds),zendFinBoundary);
 	return {load,sources,review,client: {[host]: source},bounds: {[host]: bounds}};
 }
-export function zendFinArchives(packages)
+export function zendFinArchives(packages,settings=zendFinSettings[host])
 {
 	assert.deepEqual(packages.map(p=>p.role).sort(),["api","component","runtime"]);const by=Object.fromEntries(packages.map(p=>[p.role,p]));
 	assert.deepEqual([by.api.ecosystem,by.component.ecosystem,by.runtime.ecosystem],["composer","npm","npm"]);
-	assert.deepEqual([by.api.name,by.component.name,by.runtime.name],["lean-bridge-native-fin/wasm","lean-bridge-native-fin-wasm","@lean-bridge/php-wasm-copied-runtime"]);
+	assert.deepEqual([by.api.name,by.component.name,by.runtime.name],[settings.composer.name,settings.npm.name,"@lean-bridge/php-wasm-copied-runtime"]);
 	const coord=p=>({ecosystem: p.ecosystem,name: p.name,version: p.version});assert.deepEqual(by.api.requires,[coord(by.runtime),coord(by.component)]);assert.deepEqual(by.component.requires,[coord(by.runtime)]);assert.deepEqual(by.runtime.requires,[]);
 	for(const p of packages){assert.equal(p.target,host);assert.equal(p.artifacts.length,1);}return Object.fromEntries(packages.map(p=>[p.role,p.artifacts[0]]));
 }
