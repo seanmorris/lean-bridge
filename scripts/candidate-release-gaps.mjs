@@ -88,6 +88,7 @@ import {addJvmNestedAliasCells,addJvmRecursiveCells} from "./lib/candidate-jvm-r
 import {addNugetRecursiveCells} from "./lib/candidate-nuget-recursive-cells.mjs";
 import {addNativeRecursiveCells} from "./lib/candidate-native-recursive-cells.mjs";
 import {addJvmWorkerCells} from "./lib/candidate-jvm-worker-cells.mjs";
+import {addClrWorkerCells} from "./lib/candidate-clr-worker-cells.mjs";
 import {addPhpRecursiveCells} from "./lib/candidate-php-recursive-cells.mjs";
 import {addWitRecursiveCells} from "./lib/candidate-wit-recursive-cells.mjs";
 import {addPerlRecursiveCells} from "./lib/candidate-perl-recursive-cells.mjs";
@@ -206,6 +207,7 @@ if(key==="226b7fe8")
 	addNugetRecursiveCells(exact,ledger,read);
 	addNativeRecursiveCells(exact,ledger,read);
 	addJvmWorkerCells(exact,ledger,read);
+	addClrWorkerCells(exact,ledger,read);
 	addPhpRecursiveCells(exact,ledger,read);
 	addWitRecursiveCells(exact,ledger,read);
 	addPerlRecursiveCells(exact,ledger,read);

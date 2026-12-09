@@ -1,16 +1,16 @@
-/** Authenticate the five original uploads before opening any artifact. */
+/** Authenticate every expected original upload before opening any artifact. */
 import assert from "node:assert/strict";
 import {singleAttemptJob,checkUploadEvent} from "./candidate-actions-upload.mjs";
 import {corpusApi} from "./candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin} from "./candidate-installed-origin.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 
-export function callbackUploads(lane,stepName) {
+export function callbackUploads(lane,stepName,{peer=false}={}) {
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run);
 	assert.equal(run.head_sha,lane.verifier);assert.equal(run.path,".github/workflows/"+lane.workflow);
 	const job=singleAttemptJob(api,run);assert.equal(job.id,lane.job);assert.equal(job.runner_group_name,"GitHub Actions");
 	const list=api("runs/"+lane.run+"/artifacts?per_page=100");
-	const keys=["control","first-ordinary","first-reviewed","second-ordinary","second-reviewed"];
+	const keys=["control",...["first","second"].flatMap(pass=>(peer?["ordinary","peer","reviewed"]:["ordinary","reviewed"]).map(route=>pass+"-"+route))];
 	assert.deepEqual([list.total_count,list.artifacts.length],[keys.length,keys.length]);
 	const log=corpusApi("jobs/"+job.id+"/logs");
 	const events=log.toString().split(/\r?\n/u).filter(l=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(l)).map(l=>l.slice(l.indexOf("Z ")+2)),uploads={},pins={};
