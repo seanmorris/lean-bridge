@@ -1,13 +1,41 @@
 /** @file Cross-wiring a Ruby peer, a route, a caller or an installed result must fail verification. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkRubyWorkerSources,checkRubyWorkerTap,checkRubyWorkerObservations} from "../../scripts/lib/candidate-ruby-worker-evidence.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {addRubyWorkerCells} from "../../scripts/lib/candidate-ruby-worker-cells.mjs";
+import {rubyWorkerClientResult} from "../../scripts/lib/candidate-ruby-worker-client.mjs";
 
 const read=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
 const identity="Ruby worker: export argument/result, callback argument/distinct result, peer mutation, invalid reply, zero host roots";
 const positions=["parameter","result","callback-parameter","callback-result"];
+test("the two candidate gem pairs cannot qualify a synchronous iterator, object field, or cross-wired client",()=>{
+	const load=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const ledger=JSON.parse(load("ledger")),raw=load("ruby-workers"),exact=new Map();
+	assert.equal(addRubyWorkerCells(exact,ledger,load),20);
+	for(const path of ["ordinary-source","reviewed-ir"])
+	{
+		assert.ok(exact.has("ruby/task/"+path+"/signature"));assert.ok(exact.has("ruby/host-object/"+path+"/callback-result"));
+		assert.ok(!exact.has("ruby/host-object/"+path+"/field"));assert.ok(!exact.has("ruby/iterator/"+path+"/signature"));
+	}
+	for(const change of [
+		r=>{r.publicCalls.ordinary.archives=r.publicCalls.reviewed.archives;}
+		, r=>{r.publicCalls.reviewed.result.mapped=[0,-1];}
+		, r=>{r.evidence.observations.reviewed.positions.observations=[];}
+		, r=>{r.evidence.passes[1]=r.evidence.passes[0];}
+		, r=>{r.hosted.uploads.peer=r.hosted.uploads.ordinary;}
+		, r=>{r.witness.ordinary.protocols.reverse();}
+		, r=>{r.evidence.inputs["tests/fixtures/ruby-host-workers/Workers.lean"]="different";}
+	]) {
+		const r=JSON.parse(raw);change(r);
+		const b=Buffer.from(canonicalJson(r)),pin={...ledger.rubyWorkers,receipt: sha256(b),uploads: r.hosted.uploads};
+		const empty=new Map();assert.throws(()=>addRubyWorkerCells(empty,{...ledger,rubyWorkers: pin},()=>b));assert.equal(empty.size,0);
+	}
+	assert.throws(()=>rubyWorkerClientResult(Buffer.from("pass\n")));
+});
 test("Ruby worker callers and authors are pinned independently of the checked-out verifier",async()=>{
 	const known=await checkRubyWorkerSources(read);assert.equal(Object.keys(known).length,14);
 	await assert.rejects(checkRubyWorkerSources(p=>p.endsWith("identity-positions.rb")?Buffer.from("puts 'pass'"):read(p)));
