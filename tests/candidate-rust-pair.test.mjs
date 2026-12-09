@@ -3,7 +3,15 @@ import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {rustPairRegistry,rustPairSites} from "../scripts/lib/candidate-rust-pair-archives.mjs";
 import {checkRustPairOrder} from "../scripts/lib/candidate-rust-pair-replay.mjs";
+import {rustPairReplaySpec} from "../scripts/lib/candidate-rust-pair-verification.mjs";
 const named=id=>({kind:"named",id});
+test("independent Rust receipt follows both relocated author routes exactly once",()=>{
+	const msg=r=>r+": authenticated both Rust Gauge builds and reinstalled both Cargo caller orders cold and relocated";
+	const events=[msg("ordinary"),msg("reviewed"),"Verified independent Rust Pair receipt "+sha256("receipt")];
+	assert.equal(rustPairReplaySpec.checkOrder(events).comparison,sha256("receipt"));
+	for(const bad of [events.slice(1),events.toReversed(),[...events,events[1]],events.with(1,msg("peer")),events.with(2,"Verified independent Rust Pair receipt bad")])
+		assert.throws(()=>rustPairReplaySpec.checkOrder(bad));
+});
 test("the hosted Rust replay requires both complete and matching clean build windows in order",()=>{
 	const events=["first","second"].flatMap(pass=>["Rust pair "+pass+" clean build started",
 		...["ordinary","reviewed"].map(r=>"Rust pair "+pass+"/"+r+" verified "+sha256(r))]);
