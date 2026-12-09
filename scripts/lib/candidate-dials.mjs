@@ -18,7 +18,7 @@ export const dialsOrdinaryRubyTree="a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a4
 export function dialsSites(ir,target){
 	assert.equal(ir.schemaVersion,3);
 	const byName=new Map(ir.declarations.map(d=>[d.source.declaration,d]));
-	const managed=target==="maven",names=["Dials.checked","Dials.counts","Dials.sequence","Dials.units",...managed?ticketExports:[]];
+	const managed=target==="maven"||target==="nuget",names=["Dials.checked","Dials.counts","Dials.sequence","Dials.units",...managed?ticketExports:[]];
 	assert.equal(ir.declarations.length,names.length);assert.deepEqual([...byName.keys()].sort(),names.sort());
 	assert.ok(byName.get("Dials.counts").resultMode!=="iterator");
 	for(const {protocol:p,effect} of protocols){
@@ -42,7 +42,7 @@ export function dialsSites(ir,target){
 export const rubyCursorBoundary={snapshots:[0,10000,10101,10101],first:0,factory:["Dials.checked","factory"],step:["Dials.checkedNext","step"],
 	units:[true,true],first_unit:true,io:["Dials.nextUnit","unit step"],recovered:[0,1],state:"closed"};
 export async function dialsInputs(cwd,target="rubygems"){
-	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"]};
+	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"],nuget:["clr",null,"dotnet-io-package","Acme.Dials"]};
 	assert.ok(Object.hasOwn(targets,target));const [language,ext,producer,name]=targets[target];
 	assert.equal(await realpath(process.cwd()),await realpath(cwd));
 	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
@@ -50,23 +50,29 @@ export async function dialsInputs(cwd,target="rubygems"){
 	const sources={},read=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,git("show","HEAD:"+p));sources[p]=sha256(b);return b;};
 	const files={};for(const n of projectFiles)files[n]=await read(base+n);
 	const config=JSON.parse(await read(base+"lean-bridge.exports.json"));
-	const client=target==="maven"?null:await read(base+"consumer."+ext);
+	const managed=target==="maven"||target==="nuget",client=managed?null:await read(base+"consumer."+ext);
 	for(const p of ["tests/helpers/native-immediate-cursor.mjs","tests/helpers/native-effect-consumers.mjs","tests/helpers/package-set.mjs","src/build/canonical-build.mjs","src/release/package-set-receipt.mjs","src/release/"+producer+".mjs","package-lock.json"])await read(p);
 	if(target==="cargo")await read("tests/helpers/rust-task-install.mjs");
 	if(target==="php-native")for(const p of ["tests/helpers/php-io-install.mjs","tests/helpers/brick-math.mjs"])await read(p);
 	assert.deepEqual(config.iterators,protocols.map(v=>v.protocol));assert.deepEqual(config.nativeEffects,["filesystem"]);
 	assert.deepEqual(config.exports,["Dials.sequence","Dials.checked","Dials.units","Dials.counts"]);
 	const clients={};let boundary;
-	if(target==="maven"){
+	if(managed){
 		files["TicketPulls.lean"]=await read(base+"TicketPulls.lean");
 		files["lakefile.toml"]=Buffer.concat([files["lakefile.toml"],Buffer.from('\n[[lean_lib]]\nname = "TicketPulls"\n')]);
 		config.modules.push("TicketPulls");config.resources=["TicketPulls.Ticket"];config.exports.push(...ticketExports);config.iterators.push(ticket.protocol);
+	}
+	if(target==="maven"){
 		for(const n of ["InstalledCursor.java","InstalledCursor.kt"])clients[n]=await read(base+n);
 		clients["Observe.java"]=await read("tests/fixtures/jvm-tasks/Observe.java");
 		for(const p of ["tests/helpers/native-immediate-jvm.mjs","tests/fixtures/jvm-sync-io/settings.xml","src/build/compile-jvm-sources.mjs"])await read(p);
 		for(const n of ["JavaCursorWitness.java","KotlinCursorWitness.kt"]){
 			clients[n]=await readFile(new URL("../../tests/fixtures/candidate-jvm-immediate/"+n,import.meta.url));sources["verifier:"+n]=sha256(clients[n]);
 		}
+	}else if(target==="nuget"){
+		clients["InstalledCursor.cs"]=await read(base+"InstalledCursor.cs");clients["Audit.cs"]=await read("tests/fixtures/dotnet-sync-io/Audit.cs");
+		await read("tests/helpers/native-immediate-dotnet.mjs");
+		clients["Boundary.cs"]=await readFile(new URL("../../tests/fixtures/candidate-clr-immediate/Boundary.cs",import.meta.url));sources["verifier:Boundary.cs"]=sha256(clients["Boundary.cs"]);
 	}else{
 		const file=language+"-immediate/observations."+ext;
 		boundary=await readFile(new URL("../../tests/fixtures/candidate-"+file,import.meta.url));sources["verifier:"+file.split("/")[1]]=sha256(boundary);
