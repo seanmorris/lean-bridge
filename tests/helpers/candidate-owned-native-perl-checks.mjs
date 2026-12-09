@@ -1,16 +1,51 @@
 /** @file Do not substitute another language's layout, a proof-bearing record, or an incorrectly typed callback. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {generateOwnedCppPackage} from "../../src/backends/cpp/owned-package.mjs";
 import {generateOwnedPerlXs} from "../../src/backends/perl/owned-xs.mjs";
 import {ownedCheckedRecordNativeSelection} from "./owned-checked-record-native-fixture.mjs";
 import {checkOwnedNativeC,checkOwnedNativeCpp,checkOwnedPerlRecords} from "../../scripts/lib/candidate-owned-native-perl-api.mjs";
-import {compareNativePerlRoute} from "../../scripts/lib/candidate-native-perl-build-pair.mjs";
+import {compareNativePerlRoute,nativePerlBuildPair} from "../../scripts/lib/candidate-native-perl-build-pair.mjs";
 import {perlAbis} from "../../scripts/lib/native-perl-candidate.mjs";
 import {addNativePerlPairCells,nativePerlNewPositions} from "../../scripts/lib/candidate-native-perl-pair-cells.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 
 const options={transferredInputs: true,anchoredResults: true,hostCallbacks: true};
+const receipt=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
+test("only independent, complete installed native and Perl pairs enter the candidate ledger",()=>{
+	const {candidate,ownedNativePerlPairs: pairs}=JSON.parse(receipt("ledger")),ledger={candidate,ownedNativePerlPairs: pairs};
+	const exact=new Map();
+	assert.equal(addNativePerlPairCells(exact,ledger,receipt),52);
+	assert.deepEqual([...exact.keys()].sort(),["native","perl"].flatMap(nativePerlNewPositions).sort());
+	for(const profile of ["native","perl"])
+	{
+		const lane="owned-"+profile+"-pair",second=lane+"-second-sites";
+		const first={acceptance: JSON.parse(receipt(lane+"-first")),replay: JSON.parse(receipt(lane+"-first-sites"))};
+		assert.throws(()=>nativePerlBuildPair(profile,candidate,[first,first]),/Not two independent builds/u);
+		const reject=(change,editPins)=>{
+			const pins=structuredClone(ledger),entry=pins.ownedNativePerlPairs[profile];
+			const sites=JSON.parse(receipt(second));if(change)change(sites);
+			const raw=Buffer.from(canonicalJson(sites));entry.builds[1].sites=sha256(raw);
+			if(editPins)editPins(entry);
+			const result=new Map();
+			assert.throws(()=>addNativePerlPairCells(result,pins,k=>k===second?raw:receipt(k)),{code: "ERR_ASSERTION"});
+			assert.equal(result.size,0,"Do not partially credit a mixed pair");
+		};
+		reject(null,p=>{p.builds[1]=p.builds[0];});
+		reject(null,p=>{p.builds[0].job=p.builds[1].job;});
+		reject(r=>{r.sites.rows[0].contract.fields.push("bounded");});
+		reject(r=>{r.sites.rows[1].contract.callback=r.sites.rows[0].contract.callback;});
+		reject(r=>{r.build.routes[0].archives[0].sha256="0".repeat(64);});
+		if(profile==="perl")
+		{
+			reject(r=>{delete r.sites.rows[0].clients.perl.xs.images[perlAbis[0]];});
+			reject(r=>{delete r.sites.rows[2].clients.perl.matrix[perlAbis[1]+"/build-xs"];});
+		}
+		else reject(r=>{r.sites.rows[0].clients.c.caller=r.sites.rows[0].clients.cpp.caller;});
+	}
+});
 test("no single build, foreign candidate, or nested resource can qualify a release position",()=>{
 	const native=nativePerlNewPositions("native"),perl=nativePerlNewPositions("perl");
 	assert.deepEqual([new Set(native).size,new Set(perl).size],[28,24]);

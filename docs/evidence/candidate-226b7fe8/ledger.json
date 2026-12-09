@@ -101,6 +101,48 @@
     },
     "voComment": 6174
   },
+  "ownedNativePerlPairs": {
+    "native": {
+      "voComment": 6181,
+      "comparison": "9cf91b283a12ea39fb0b51cf421f605efd3cde90c917622185155e276c3aec80",
+      "builds": [
+        {
+          "run": 48214588770,
+          "job": 147999064912,
+          "upload": 16243817228,
+          "acceptance": "4226c2d87686e5da648d4a0eed958b6d3c9da2aed25c924d42034c7307113f2f",
+          "sites": "24e4d54006f69de50d56b89bcef40c8c02532e82d2fd3698ddcefb12e4dec471"
+        },
+        {
+          "run": 48218417670,
+          "job": 148012068222,
+          "upload": 16245502574,
+          "acceptance": "161533f55920f9797862206e5373ffc53d3b63053efc6713ecbba35423cfc78f",
+          "sites": "205f19cbca5475817f2e874e210c089958d51550890a29903dd792d45fda3548"
+        }
+      ]
+    },
+    "perl": {
+      "voComment": 6182,
+      "comparison": "3bb205f65842d3c675ecdf5ed07421d605a476aea205d4fbb89a426e77215d61",
+      "builds": [
+        {
+          "run": 48214588770,
+          "job": 147999065174,
+          "upload": 16243544651,
+          "acceptance": "32c170ad865b0c59b81cf57b4ab816a29db87208f5e8d3f3b87252ef1feaccf2",
+          "sites": "f5e5817f8118fdffbc30200038a5044b313fc8eac07c71a8e7c2760e8f3bc0e7"
+        },
+        {
+          "run": 48218417670,
+          "job": 148012068597,
+          "upload": 16246020457,
+          "acceptance": "d6e4a14c3fabdffaba837765536022806b72a2dd52decdc6e77b16cfad6cb400",
+          "sites": "9269cb2742d5e8adc49efc4e49581138a89e738de5a3988ac3f80f7c0e0ea63c"
+        }
+      ]
+    }
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

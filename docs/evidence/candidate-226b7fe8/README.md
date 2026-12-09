@@ -2,6 +2,8 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
+The [C/C++](owned-native-pair.json) and [Perl](owned-perl-pair.json) comparisons add 52 installed cases. The [first clean build](https://github.com/seanmorris/lean-bridge/actions/runs/48214588770) and the [independent rebuild](https://github.com/seanmorris/lean-bridge/actions/runs/48218417670) produced identical release archives. The ledger now covers **5,932 of 6,732 cases**. Of the 800 without an installed receipt, 766 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
 The [Ruby worker run](https://github.com/seanmorris/lean-bridge/actions/runs/48210061491/job/147983697436) rebuilt the ordinary, reviewed and peer Linux gems twice, and installed each pair in a fresh, relocated prefix. A separate [Ruby application](../../../tests/fixtures/candidate-ruby-workers/public.rb) called those same gems with no compiler on its path. It checked typed success at both UInt32 boundaries, failure and recovery, distinct callback objects, cancellation and typed cursor failure. The [receipt](ruby-workers.json) covers four host-object positions and six signatures on each authoring route (20 positions). It does not cover a host-object field or a synchronous iterator.
 
 To reproduce, set `LEAN_BRIDGE_RUBY` to the absolute path to MRI 3.3.12 on a compatible x86-64 Linux host. Run `node scripts/replay-candidate-ruby-workers.mjs build/ruby-original-zips build/ruby-worker-replay.json`. The first directory caches the original GitHub ZIPs; use a new filename for the resulting receipt. Allow 400 MiB on the cache volume and 450 MiB on the temporary volume for the relocated installs (add the budgets if they share a volume).
@@ -180,7 +182,7 @@ installs before and after relocation.
 node scripts/replay-candidate-perl-callables.mjs --structured 48101585950 147602034645 "$CANDIDATE_CHECKOUT" build/perl-structured-replay.json
 ```
 
-### Collecting the remaining owned checked-record evidence
+### Reproducing the C/C++ and Perl owned checked-record comparisons
 
 The C/C++ and Perl gates require **two independent workflow dispatches** at the candidate commit. Each dispatch builds all four configurations: ordinary and reviewed, each with a full and a result-only API. The verifier compares the release archives themselves, not the outer Actions ZIPs. For Perl, every prebuilt shared object must match the object installed for that ABI. The XS fallback is compiled locally; each trial records its cold and warm hashes without requiring the two runners’ local linker outputs to be identical.
 
@@ -192,7 +194,7 @@ node scripts/compare-candidate-native-perl-sites.mjs "$lane" "$commit" \
   second/acceptance.json second-sites.json "$second_replay_sha256" comparison.json
 ```
 
-The native comparison supports 28 new C/C++ positions; the Perl comparison supports 24. Both cover the two authoring routes. Neither language group earns credit from its sibling. A callback taking a record that contains a resource does not count as a callback taking the resource directly. Historical controls, an upload by itself, or a single build do not change the candidate total.
+The native [first](owned-native-pair-first-sites.json) and [second](owned-native-pair-second-sites.json) replays agree on 28 new positions across C and C++. Each full client completed 928 C checks or 197 C++ checks. The Perl [first](owned-perl-pair-first-sites.json) and [second](owned-perl-pair-second-sites.json) replays add 24: the full Perl client completed 202 checks per ABI in each install mode. Both comparisons cover the two authoring routes. A callback taking a record that contains a resource does not count as a callback taking the resource directly.
 
 The [PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48194794341/job/147931636462) built and tested ordinary and reviewed packages in full and result-only modes. Its authenticated upload adds **24 cases**: 10 [checked-record cases](owned-php-wasm.json), 6 resource and 2 subtype [cases](owned-php-wasm-shapes.json), and 6 [proof-erasure cases](owned-php-wasm-proof.json). To reproduce them in a new directory:
 

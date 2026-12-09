@@ -1,0 +1,228 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": {
+    "builds": [
+      {
+        "acceptanceSha256": "32c170ad865b0c59b81cf57b4ab816a29db87208f5e8d3f3b87252ef1feaccf2",
+        "artifactId": 16243544651,
+        "attempt": 1,
+        "jobId": 147999065174,
+        "runId": 48214588770,
+        "runner": "GitHub Actions 1000085770",
+        "zipSha256": "e034675ba443dfbb84ab39d87d130e80543d88805a01303605ccded35d5710c2"
+      },
+      {
+        "acceptanceSha256": "d6e4a14c3fabdffaba837765536022806b72a2dd52decdc6e77b16cfad6cb400",
+        "artifactId": 16246020457,
+        "attempt": 1,
+        "jobId": 148012068597,
+        "runId": 48218417670,
+        "runner": "GitHub Actions 1000085772",
+        "zipSha256": "1867522ff25dbb857b96afd60bcb21ac0c8945ab7028b026e11660e624b12ca4"
+      }
+    ],
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "routes": [
+      {
+        "archives": [
+          {
+            "bytes": 3262364,
+            "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+            "sha256": "0963841e2addef2a8640cc8cee2fee90ee0f9123bc2bb1130c4773d623c50adc"
+          },
+          {
+            "bytes": 51423140,
+            "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+            "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+          }
+        ],
+        "checks": {
+          "5.36.3-threaded/bin/perl/build-xs": 202,
+          "5.36.3-threaded/bin/perl/prebuilt-only": 202,
+          "5.36.3-unthreaded/bin/perl/build-xs": 202,
+          "5.36.3-unthreaded/bin/perl/prebuilt-only": 202,
+          "5.38.2-threaded/bin/perl/build-xs": 202,
+          "5.38.2-threaded/bin/perl/prebuilt-only": 202,
+          "5.38.2-unthreaded/bin/perl/build-xs": 202,
+          "5.38.2-unthreaded/bin/perl/prebuilt-only": 202
+        },
+        "differences": [],
+        "receiptSha256": "62d112812e9c2fc1996b625ccf0f3a7a18b59d3a61491eb645c50d8fd30dca05",
+        "route": "ordinary-full"
+      },
+      {
+        "archives": [
+          {
+            "bytes": 3029774,
+            "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+            "sha256": "21b99b3a82309842ff3dce654f7328e93b75d9635c5f8e5ae464f702bc03cbae"
+          },
+          {
+            "bytes": 51423140,
+            "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+            "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+          }
+        ],
+        "checks": {
+          "5.36.3-threaded/bin/perl/build-xs": 9,
+          "5.36.3-threaded/bin/perl/prebuilt-only": 9,
+          "5.36.3-unthreaded/bin/perl/build-xs": 9,
+          "5.36.3-unthreaded/bin/perl/prebuilt-only": 9,
+          "5.38.2-threaded/bin/perl/build-xs": 9,
+          "5.38.2-threaded/bin/perl/prebuilt-only": 9,
+          "5.38.2-unthreaded/bin/perl/build-xs": 9,
+          "5.38.2-unthreaded/bin/perl/prebuilt-only": 9
+        },
+        "differences": [],
+        "receiptSha256": "90aa3fdd5dfc12553d0c102e99a65301f3973e38ad747baa4a52d5800320e18f",
+        "route": "ordinary-result-only"
+      },
+      {
+        "archives": [
+          {
+            "bytes": 3263849,
+            "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+            "sha256": "db115a67a44ae33ac4b1dbfc279a995e79ba458a24ecbf5e25ccbd8e0b9fc889"
+          },
+          {
+            "bytes": 51423140,
+            "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+            "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+          }
+        ],
+        "checks": {
+          "5.36.3-threaded/bin/perl/build-xs": 202,
+          "5.36.3-threaded/bin/perl/prebuilt-only": 202,
+          "5.36.3-unthreaded/bin/perl/build-xs": 202,
+          "5.36.3-unthreaded/bin/perl/prebuilt-only": 202,
+          "5.38.2-threaded/bin/perl/build-xs": 202,
+          "5.38.2-threaded/bin/perl/prebuilt-only": 202,
+          "5.38.2-unthreaded/bin/perl/build-xs": 202,
+          "5.38.2-unthreaded/bin/perl/prebuilt-only": 202
+        },
+        "differences": [],
+        "receiptSha256": "5cb34e451dcfcfd449ecddd962ac755a1c3192a5dfd93ffaa3e1d5df3fafc4d0",
+        "route": "reviewed-full"
+      },
+      {
+        "archives": [
+          {
+            "bytes": 3030915,
+            "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+            "sha256": "5130e348497096547b81679847eb5ee19f6401890f922a0454ce3f138285bfd8"
+          },
+          {
+            "bytes": 51423140,
+            "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+            "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+          }
+        ],
+        "checks": {
+          "5.36.3-threaded/bin/perl/build-xs": 9,
+          "5.36.3-threaded/bin/perl/prebuilt-only": 9,
+          "5.36.3-unthreaded/bin/perl/build-xs": 9,
+          "5.36.3-unthreaded/bin/perl/prebuilt-only": 9,
+          "5.38.2-threaded/bin/perl/build-xs": 9,
+          "5.38.2-threaded/bin/perl/prebuilt-only": 9,
+          "5.38.2-unthreaded/bin/perl/build-xs": 9,
+          "5.38.2-unthreaded/bin/perl/prebuilt-only": 9
+        },
+        "differences": [],
+        "receiptSha256": "82d8183c589916d0c30896eb4c7cffefce1fbf5bbbd662ba1a0102a6476c12e5",
+        "route": "reviewed-result-only"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "perl-owned-checked-records-clean-builds",
+    "status": "identical"
+  },
+  "profile": "perl",
+  "rows": [
+    {
+      "equivalentSites": "3b0fae96fe9b718f717bb787f461ea260e9e927a9ed1750a1c9ce039c7a6ed55",
+      "fallback": [
+        {
+          "5.36.3-threaded": "6e58ba405254385f5e550152b84df59d82d76e96c42998cf28bd47d61ff43593",
+          "5.36.3-unthreaded": "da1a75cfd6144b9b1b518a1b60475f13a0907e907a0c326ffed1f1fea8ac073b",
+          "5.38.2-threaded": "4c7e0ae0f4fde25d6b78b1670cf4ab8c797351fbc0d2f0ad7875bce9ddce00d8",
+          "5.38.2-unthreaded": "3010502729a3ea491b8ed15baa674d6d2ab0b126c171d2161ad6439b05a5d359"
+        },
+        {
+          "5.36.3-threaded": "6e58ba405254385f5e550152b84df59d82d76e96c42998cf28bd47d61ff43593",
+          "5.36.3-unthreaded": "da1a75cfd6144b9b1b518a1b60475f13a0907e907a0c326ffed1f1fea8ac073b",
+          "5.38.2-threaded": "4c7e0ae0f4fde25d6b78b1670cf4ab8c797351fbc0d2f0ad7875bce9ddce00d8",
+          "5.38.2-unthreaded": "3010502729a3ea491b8ed15baa674d6d2ab0b126c171d2161ad6439b05a5d359"
+        }
+      ],
+      "route": "ordinary-full"
+    },
+    {
+      "equivalentSites": "93e99f5940bab8ac048968e2ad9268ebbc698a53e1c280a703eb161ef8b0d358",
+      "fallback": [
+        {
+          "5.36.3-threaded": "148a4a86aaa47714b1d5130eefa80a51fab0cb1eeb6a63994d072d7d9f3a424e",
+          "5.36.3-unthreaded": "00c2a68abb7589c08eabb78db937cd7f70e137433e3514ff001355d0dd787159",
+          "5.38.2-threaded": "64711d53d3aaf148f94bc5043ab41214eb2775a839d444e150c2079cc926a040",
+          "5.38.2-unthreaded": "13b03cb4ec18d550eda305952a5355bd6999335cf96cb466ced14daf0747f4a9"
+        },
+        {
+          "5.36.3-threaded": "148a4a86aaa47714b1d5130eefa80a51fab0cb1eeb6a63994d072d7d9f3a424e",
+          "5.36.3-unthreaded": "00c2a68abb7589c08eabb78db937cd7f70e137433e3514ff001355d0dd787159",
+          "5.38.2-threaded": "64711d53d3aaf148f94bc5043ab41214eb2775a839d444e150c2079cc926a040",
+          "5.38.2-unthreaded": "13b03cb4ec18d550eda305952a5355bd6999335cf96cb466ced14daf0747f4a9"
+        }
+      ],
+      "route": "ordinary-result-only"
+    },
+    {
+      "equivalentSites": "ff75c1e341f7d1875afd51062a243764e3455a64f0bdcb18f74864941f90dda7",
+      "fallback": [
+        {
+          "5.36.3-threaded": "0d0c2477508556dd0f60f6f06f67803fd97eb379ee3d624100da0d759ea0dbf8",
+          "5.36.3-unthreaded": "e21f8d39f9ec5289f8cbf90a9411a7f838a868a9d0c11d5d41422e8d08e134b8",
+          "5.38.2-threaded": "320c7b4d8ca8d881b341a759bb2c5b30fe071ee6f44c537f896059c24af7ee00",
+          "5.38.2-unthreaded": "04c003d37f0e3e214f8645bdf5db7e94221807495af9b09acd3fc11083e27c50"
+        },
+        {
+          "5.36.3-threaded": "0d0c2477508556dd0f60f6f06f67803fd97eb379ee3d624100da0d759ea0dbf8",
+          "5.36.3-unthreaded": "e21f8d39f9ec5289f8cbf90a9411a7f838a868a9d0c11d5d41422e8d08e134b8",
+          "5.38.2-threaded": "320c7b4d8ca8d881b341a759bb2c5b30fe071ee6f44c537f896059c24af7ee00",
+          "5.38.2-unthreaded": "04c003d37f0e3e214f8645bdf5db7e94221807495af9b09acd3fc11083e27c50"
+        }
+      ],
+      "route": "reviewed-full"
+    },
+    {
+      "equivalentSites": "609e68e453f3286f4599e8bcfd3f8b8484d6466943c5db1eccae697c9c025817",
+      "fallback": [
+        {
+          "5.36.3-threaded": "4433dd40daf7b976d884a6958bd64ef1d7171dc528f094cf0f1efc3ea009e5c0",
+          "5.36.3-unthreaded": "074fb280098a19f9453f24b68916f768f765ed4b6c2ffb6bfabe84dd44f9033b",
+          "5.38.2-threaded": "6bdb29c87ac1ab2430b53a32a8fb211a0ce9845da5ad26ec923ef117e7e962f9",
+          "5.38.2-unthreaded": "221d36b3b16a469e72b1a4ccc24e34574d6affdacbcf4d0f92445f2862864f45"
+        },
+        {
+          "5.36.3-threaded": "4433dd40daf7b976d884a6958bd64ef1d7171dc528f094cf0f1efc3ea009e5c0",
+          "5.36.3-unthreaded": "074fb280098a19f9453f24b68916f768f765ed4b6c2ffb6bfabe84dd44f9033b",
+          "5.38.2-threaded": "6bdb29c87ac1ab2430b53a32a8fb211a0ce9845da5ad26ec923ef117e7e962f9",
+          "5.38.2-unthreaded": "221d36b3b16a469e72b1a4ccc24e34574d6affdacbcf4d0f92445f2862864f45"
+        }
+      ],
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "independent-installed-owned-native-perl",
+  "trials": [
+    {
+      "acceptance": "32c170ad865b0c59b81cf57b4ab816a29db87208f5e8d3f3b87252ef1feaccf2",
+      "replay": "f5e5817f8118fdffbc30200038a5044b313fc8eac07c71a8e7c2760e8f3bc0e7",
+      "report": "45b6f3f3ba602eda0b600c1a78dc95d24f941802be40399d9d775509be65e33b"
+    },
+    {
+      "acceptance": "d6e4a14c3fabdffaba837765536022806b72a2dd52decdc6e77b16cfad6cb400",
+      "replay": "9269cb2742d5e8adc49efc4e49581138a89e738de5a3988ac3f80f7c0e0ea63c",
+      "report": "45b6f3f3ba602eda0b600c1a78dc95d24f941802be40399d9d775509be65e33b"
+    }
+  ]
+}
