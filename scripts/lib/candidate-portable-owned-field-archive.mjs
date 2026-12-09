@@ -1,7 +1,7 @@
 /** Reconstruct the shipped adapters from the compiled layout, not the review document's declaration order. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
+import {compileOwnedAggregateModel} from "../../src/abi/owned-aggregate-model.mjs";
 import {reconcileReviewedOwnedSource} from "../../src/analyze/reviewed-owned-source.mjs";
 import {compiledPackageMetadata} from "../../src/analyze/package-metadata.mjs";
 import {generateOwnedPythonPackage} from "../../src/backends/python/owned-package.mjs";
@@ -10,6 +10,13 @@ import {generateOwnedRustPackage} from "../../src/backends/rust/owned-package.mj
 import {copiedRustLock} from "../../src/backends/rust/copied-values.mjs";
 import {openPortableRelease} from "./candidate-language-fin-archives.mjs";
 import {fieldTargets,portableOwnedFieldSites,ownedFieldDigest as hash} from "./candidate-portable-owned-fields.mjs";
+
+/** Match the owned (schema 4) compiler's identity, including validation of ownership and refinements. */
+export function verifyOwnedFieldBinding(ir,model,component,embedded){
+	const {bindingIrSha256:binding}=compileOwnedAggregateModel(ir);
+	assert.deepEqual([model.bindingIrSha256,component.bindingIrSha256,embedded.bindingIrSha256],[binding,binding,binding]);
+	return binding;
+}
 
 /** Validate the host's actual import directory as well as its embedded native loader inputs. */
 export function verifyOwnedFieldPayload(members,host,generated,libraries){
@@ -37,8 +44,7 @@ export async function inspectOwnedFieldArchive(dir,pkg,host,selected,authority,r
 	// Check both compilations against the real reviewed request; the ordinary build itself must not claim reviewed provenance.
 	reconcileReviewedOwnedSource(review,ir,reviewAuthority);
 	assert.deepEqual(portableOwnedFieldSites(ir,!selected.resultOnly),authority.sites);
-	const binding=hashBindingIr(ir),si=model.sourceIdentity;
-	assert.deepEqual([model.bindingIrSha256,component.bindingIrSha256,embedded.bindingIrSha256],[binding,binding,binding]);
+	const binding=verifyOwnedFieldBinding(ir,model,component,embedded),si=model.sourceIdentity;
 	assert.deepEqual([embedded.sourceIdentity,component.sourceIdentity],[si,si]);
 	assert.deepEqual([si.sourceTreeSha256,si.exportConfigurationSource,si.exportConfigurationSha256],[authority.tree,canonicalJson(selected.configuration),hash(selected.configuration)]);
 	if(selected.authorRoute==="reviewed"){

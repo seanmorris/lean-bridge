@@ -2,12 +2,26 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../../src/capsule/node.mjs";
-import {verifyOwnedFieldPayload} from "../../scripts/lib/candidate-portable-owned-field-archive.mjs";
+import {verifyOwnedFieldBinding,verifyOwnedFieldPayload} from "../../scripts/lib/candidate-portable-owned-field-archive.mjs";
+import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {ownedCheckedRecordLanguageSelection as select} from "./owned-checked-record-language-fixture.mjs";
 import {fieldHosts,fieldRoutes,portableOwnedCaller,portableOwnedFieldSites,portableOwnedTrees,checkPortableOwnedObservation,ownedFieldDigest as hash} from "../../scripts/lib/candidate-portable-owned-fields.mjs";
 import {portableOwnedFieldKeys} from "../../scripts/lib/candidate-portable-owned-field-cells.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 const get=p=>readFileSync(new URL("../../"+p,import.meta.url));
+test("field replay hashes the owned v4 binding and checks all three copies of the compiler identity",()=>{
+	for(const route of fieldRoutes){
+		const ir=select(route,fieldHosts).reviewedIr;
+		const binding=sha256(canonicalizeJsonValue(ir)),pin={bindingIrSha256:binding};
+		assert.equal(verifyOwnedFieldBinding(ir,pin,pin,pin),binding);
+		for(const i of [0,1,2]){
+			const pins=[pin,pin,pin];pins[i]={bindingIrSha256:hash("different binding")};
+			assert.throws(()=>verifyOwnedFieldBinding(ir,...pins));
+		}
+		for(const bad of [{...ir,schemaVersion:3},{...ir,aggregatePolicy:null}])
+			assert.throws(()=>verifyOwnedFieldBinding(bad,pin,pin,pin));
+	}
+});
 test("two complete field trials plan ten distinct cells; a receipt mismatch or missing relocation plans none",()=>{
 	// Synthetic archive identities exercise selection only. This data never enters the candidate ledger.
 	const candidate=corpusCandidate,verifier="c0ddd0d59afd8877a95768588cdcd1bba6131799";
