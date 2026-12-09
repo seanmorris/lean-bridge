@@ -34,7 +34,7 @@ export async function runDirectFinHosts(checkout,dest,lane)
 	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 	const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),base=nativeFixtureEnvironment(Object.keys(lane.hosts));
 	const env=lane.environment?await lane.environment(base,load):base,tools=await lane.tools(env);
-	const output=resolve(dest),groups={};await mkdir(output);
+	const output=resolve(dest),groups={},clientFailures=[];await mkdir(output);
 	for(const route of directFinRoutes)
 	{
 		const folder=join(output,route),trials=[],reviewed=route==="reviewed-ir";await mkdir(folder);
@@ -66,16 +66,27 @@ export async function runDirectFinHosts(checkout,dest,lane)
 				const clients={},observations={};for(const [h,{target}] of Object.entries(lane.hosts))
 				{
 					const set=receipt.packages.filter(p=>p.target===target),components=set.filter(p=>p.role==="component");assert.equal(components.length,1);
-					const client=await lane.run({profile: h,load,pkg: components[0],packages: set,receipt,extra,route,records: join(dir,"records"),handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
-					clients[h]=client;observations[h]=lane.observed(h,client);
+					try{
+						const client=await lane.run({profile: h,load,pkg: components[0],packages: set,receipt,extra,route,records: join(dir,"records"),handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
+						observations[h]=lane.observed(h,client);clients[h]=client;
+					}catch(e){
+						if(!lane.collectClientFailures)throw e;
+						const message=String(e.stack??e).slice(0,4000);
+						clientFailures.push({route,pass,host:h,message});console.error(route+"/"+pass+"/"+h+": "+message);
+					}
 				}
 				const trial={route,pass,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
-				trials.push({semantic,original: hash(trial)});console.log(route+"/"+pass+" verified "+semantic);
+				if(Object.keys(clients).length===Object.keys(lane.hosts).length){trials.push({semantic,original: hash(trial)});console.log(route+"/"+pass+" verified "+semantic);}
 			}finally{await rm(tmp,{recursive: true});}
 		}
+		if(lane.collectClientFailures && trials.length!==2)continue;
 		assert.equal(trials[0].semantic,trials[1].semantic);assert.notEqual(trials[0].original,trials[1].original);
 		const bounds=Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),group={candidate: corpusCandidate,verifier,route,sources,bounds,tools,trials};
 		await save(join(folder,"group.json"),group);groups[route]=hash(group);
+	}
+	if(clientFailures.length){
+		await save(join(output,"client-failures.json"),{candidate:corpusCandidate,verifier,clientFailures});
+		throw new Error(clientFailures.length+" failed installed client runs; incomplete comparisons cannot qualify");
 	}
 	assert.notEqual(...Object.values(groups));console.log("Verified "+lane.name+" "+kind+" routes: "+hash(groups));
 }
