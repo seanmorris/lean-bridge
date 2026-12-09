@@ -7,10 +7,20 @@ import {join} from "node:path";
 import {execFileSync} from "node:child_process";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {composerDeclarations,composerSignatures} from "../../scripts/lib/candidate-composer-signatures.mjs";
-import {zendFinTuples} from "../../scripts/lib/candidate-zend-direct-fin.mjs";
+import {zendFinTuples,zendFinArchives} from "../../scripts/lib/candidate-zend-direct-fin.mjs";
 import {wrapSignaturePhp,zendSignatureRequest,checkZendSignatureExecutions,zendSignatureInputs,zendSignaturePins,zendSignatureProjection} from "../../scripts/lib/candidate-zend-signatures.mjs";
 import {checkZendSignatureSteps} from "../../scripts/lib/candidate-zend-signature-origin.mjs";
 import {checkZendSignatureClient} from "../../scripts/lib/candidate-zend-signature-replay.mjs";
+test("scoped and unscoped components keep the packager's canonical dependency order",()=>{
+	const runtime={ecosystem:"npm",name:"@lean-bridge/php-wasm-copied-runtime",version:"1.0.0"};
+	for(const [name,runtimeFirst] of [["@example/optionalparameters-php-wasm",false],["dependentfin-wasm",true]]){
+		const component={ecosystem:"npm",name,version:"1.0.0"},api={ecosystem:"composer",name:"example/project",version:"1.0.0"};
+		const before=runtimeFirst?[runtime,component]:[component,runtime];
+		const rows=[[api,"api",before],[component,"component",[runtime]],[runtime,"runtime",[]]].map(([c,role,requires])=>({...c,target:"php-wasm",role,requires,artifacts:[{sha256:sha256(role)}]}));
+		const settings={npm:component,composer:api};zendFinArchives(rows,settings);
+		for(const wrong of [[...before].reverse(),[component],[runtime,runtime],[]])assert.throws(()=>zendFinArchives([{...rows[0],requires:wrong},...rows.slice(1)],settings));
+	}
+});
 test("red sibling is allowed only when the selected builds and both uploads succeeded",()=>{
 	const steps=[],step=(name,conclusion="success")=>steps.push({name,status:"completed",conclusion});
 	for(const n of ["Check out verifier","Check out the immutable candidate","Check frozen signature inputs and install build prerequisites","Install the locked PHP-Wasm SDK and Chromium","Restore the authenticated shared runtime if its upload is available","Verify that the shared PHP-Wasm runtime is ready"])step(n);

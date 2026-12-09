@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha)) }}
     name: Install wasm32 PHP signature releases in Node and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 340
@@ -140,7 +140,7 @@ jobs:
           retention-days: 30
       - name: Run both clean dependent builds in Node and Chromium
         id: dependent
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) }}
         timeout-minutes: 95
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh dependent
       - name: Retain dependent ordinary-source releases and both original installations
@@ -163,7 +163,7 @@ jobs:
           retention-days: 30
       - name: Run both clean specializations builds in Node and Chromium
         id: specializations
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) }}
         timeout-minutes: 95
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh specializations
       - name: Retain specializations ordinary-source releases and both original installations

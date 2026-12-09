@@ -34,7 +34,11 @@ export function zendFinArchives(packages,settings=zendFinSettings[host])
 	assert.deepEqual(packages.map(p=>p.role).sort(),["api","component","runtime"]);const by=Object.fromEntries(packages.map(p=>[p.role,p]));
 	assert.deepEqual([by.api.ecosystem,by.component.ecosystem,by.runtime.ecosystem],["composer","npm","npm"]);
 	assert.deepEqual([by.api.name,by.component.name,by.runtime.name],[settings.composer.name,settings.npm.name,"@lean-bridge/php-wasm-copied-runtime"]);
-	const coord=p=>({ecosystem: p.ecosystem,name: p.name,version: p.version});assert.deepEqual(by.api.requires,[coord(by.runtime),coord(by.component)]);assert.deepEqual(by.component.requires,[coord(by.runtime)]);assert.deepEqual(by.runtime.requires,[]);
+	const coord=p=>({ecosystem:p.ecosystem,name:p.name,version:p.version});
+	// The frozen receipt writer sorts npm coordinates, not their roles. Keep checking the original order.
+	const key=p=>p.ecosystem+":"+p.name.toLowerCase()+"@"+p.version;
+	const required=[coord(by.runtime),coord(by.component)].sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
+	assert.deepEqual(by.api.requires,required);assert.deepEqual(by.component.requires,[coord(by.runtime)]);assert.deepEqual(by.runtime.requires,[]);
 	for(const p of packages){assert.equal(p.target,host);assert.equal(p.artifacts.length,1);}return Object.fromEntries(packages.map(p=>[p.role,p.artifacts[0]]));
 }
 export function zendFinBoundarySource(bytes,mode)
