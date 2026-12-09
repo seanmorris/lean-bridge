@@ -27,20 +27,24 @@ export const phpSignaturePins={
 	specializations:{sources:"51f805445339f2ef1f00f86cfe0e7c46c3b66aca07307f1c931eb3f4b8835181",trees:{"ordinary-source":"29efc1ec8bbca2cab0ec16f7cbbaa445da78a519a5d6c643189ce48a0e70685f","reviewed-ir":"87b984ac12240f6d386f5444856587e4763592487c5122304137fc30a199c4ba"}}
 };
 export const phpHash=v=>sha256(canonicalJson(v));
-export async function composerInputs(cwd,id){
+export async function signatureAuthorInputs(cwd,id){
 	assert.ok(Object.hasOwn(composerSignatures,id));const s=composerSignatures[id];
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
 	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const dir=prefix+s.fixture,paths=s.files.map(f=>dir+"/"+f);
 	assert.deepEqual(git("ls-tree","-r","--name-only","HEAD","--",dir).toString().trimEnd().split("\n"),paths);
 	const sources={},get=async p=>{const b=git("show",corpusCandidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
-	for(const p of [...paths,...[...s.helpers,"fin-container-edge-php-closure","closed-package-zip","fin-container-edge-closure","brick-math","copied-fixture-install"].map(n=>"tests/helpers/"+n+".mjs"),"src/backends/php/brick-math.source.json"])await get(p);
-	const original=await get("tests/fixtures/"+s.client),boundary=await readFile(new URL("../../tests/fixtures/candidate-php-signatures/"+id+".php",import.meta.url));
-	sources["verifier:"+id+".php"]=sha256(boundary);
+	for(const p of [...paths,...s.helpers.map(n=>"tests/helpers/"+n+".mjs")])await get(p);
 	const [a,b]=await Promise.all(s.helpers.slice(0,2).map(n=>load("tests/helpers/"+n+".mjs")));
-	const [target,settings]=(a.optionalParameterTargets??a.dependentFinTargets??b.nativeSpecializationTargets)[host];assert.deepEqual({[target]:settings},composerSetting(s));
 	const review=(a.optionalParameterReview??a.dependentFinReviewedIr??a.reviewedNativeSpecializationIr)();
 	const ordinary=id==="defaults"?{exports:[...a.optionalParameterExports]}:id==="specializations"?{exports:Object.keys(b.nativeSpecializationSignatures),specializations:b.nativeSpecializations}:{};
+	return {sources,load,review,ordinary,get,targets:a.optionalParameterTargets??a.dependentFinTargets??b.nativeSpecializationTargets};
+}
+export async function composerInputs(cwd,id){
+	const {sources,load,review,ordinary,get,targets}=await signatureAuthorInputs(cwd,id),s=composerSignatures[id];
+	for(const p of [...["fin-container-edge-php-closure","closed-package-zip","fin-container-edge-closure","brick-math","copied-fixture-install"].map(n=>"tests/helpers/"+n+".mjs"),"src/backends/php/brick-math.source.json"])await get(p);
+	const original=await get("tests/fixtures/"+s.client),boundary=await readFile(new URL("../../tests/fixtures/candidate-php-signatures/"+id+".php",import.meta.url));
+	sources["verifier:"+id+".php"]=sha256(boundary);const [target,settings]=targets[host];assert.deepEqual({[target]:settings},composerSetting(s));
 	return {sources,load,review,ordinary,client:{[host]:original},bounds:{[host]:boundary}};
 }
 export async function configureComposer(cwd,root,id,route,review,ordinary,targets=composerSetting(composerSignatures[id])){
