@@ -28,17 +28,17 @@ export function adaptSubtypeCaller(b,route){
 	assert.ok(s.includes("arg0") && s.includes("checkedPositive"));
 	return Buffer.from(route==="ordinary-source"?s:s.replaceAll(/arg([01])/gu,"value$1"));
 }
-export async function subtypeInputs(cwd){
+export async function subtypeInputs(cwd,hosts=subtypeHosts,helpers=["structural-subtype-rust-fixture","structural-subtype-ruby-fixture","structural-subtype-dotnet-fixture","structural-subtype-php-fixture","type-corpus-rust","fin-container-edge-dotnet-closure","fin-container-edge-ruby-closure","fin-container-edge-php-closure"]){
 	const git=(...a)=>execFileSync("git",a,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
 	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	assert.deepEqual(git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n"),authorFiles.map(x=>fixture+"/"+x));
 	const sources={},client={},bounds={};
-	for(const p of [...authorFiles.map(s=>fixture+"/"+s),...Object.values(subtypeHosts).map(x=>native+x.caller),
-		...["structural-subtype-installed-fixture","structural-subtype-rust-fixture","structural-subtype-ruby-fixture","structural-subtype-dotnet-fixture","structural-subtype-php-fixture","type-corpus-reviewed-ir","type-corpus-rust","copied-fixture-install","fin-container-edge-dotnet-closure","fin-container-edge-ruby-closure","fin-container-edge-php-closure"].map(s=>"tests/helpers/"+s+".mjs")]){
+	for(const p of [...authorFiles.map(s=>fixture+"/"+s),...Object.values(hosts).map(x=>native+x.caller),
+		...["structural-subtype-installed-fixture","type-corpus-reviewed-ir","copied-fixture-install",...helpers].map(s=>"tests/helpers/"+s+".mjs")]){
 		const b=git("show","HEAD:"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);
 	}
 	const {structuralSubtypeReview}=await load("tests/helpers/structural-subtype-installed-fixture.mjs");
-	for(const [h,v] of Object.entries(subtypeHosts)){
+	for(const [h,v] of Object.entries(hosts)){
 		client[h]=await readFile(join(cwd,native+v.caller));
 		bounds[h]=await readFile(new URL("../../tests/fixtures/candidate-direct-subtype/"+v.boundary,import.meta.url));
 		sources["verifier:"+v.boundary]=sha256(bounds[h]);
