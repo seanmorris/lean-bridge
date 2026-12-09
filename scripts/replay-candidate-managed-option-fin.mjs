@@ -17,12 +17,12 @@ import {inspectManagedHandoff,checkManagedPackageTrace} from "./lib/candidate-ma
 import {callbackUploads} from "./lib/candidate-callback-upload-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 const [checkout,out,...rest]=process.argv.slice(2);assert.ok(checkout&&out&&!rest.length,"Expected frozen checkout and new compact receipt");
-const run=48345979472,job=148453067136,verifier="a03e606038c6797be0282b144ac614b2d92a75f2",tag="managed-option-fin";
+const run=48348670530,job=148462781233,verifier="c8fa7493a2de07b7c8973818879258d6974c614a",tag="managed-option-fin";
 const hash=v=>sha256(canonicalJson(v)),{sources,review,client,bounds,load}=await managedReplyInputs(await realpath(checkout));
 assert.equal(hash(sources),replyPins.sources);assert.equal(hash(review),replyPins.review);
 const contract=optionReplyContract(review),dependency=await composerDependency(load);
 const {uploads,pins,events,log}=callbackUploads({run,job,verifier,tag,workflow:"candidate-managed-option-fin.yml",title:"Verify callback replies in C#, Java, Kotlin and native PHP",
-	setup:["Check out the verifier and boundary clients","Check out the immutable candidate","Install pinned Lean and downstream managed and PHP tools"],execution:"Run both builds and the four relocated applications"},
+	setup:["Check out the verifier and boundary clients","Check out the immutable candidate","Install pinned Lean and downstream managed and PHP tools","Authenticate Maven prerequisites and resolve offline"],execution:"Run both builds and the four relocated applications"},
 	k=>k==="control"?"Retain managed callback caller reports and model comparisons":"Retain "+k.replace("-"," ")+" managed callback package set");
 const routes=["ordinary-source","reviewed-ir"],passes=["first","second"],json=async p=>{const b=await readFile(p),v=JSON.parse(b);assert.equal(b.toString(),canonicalJson(v));return v;};
 const scratch=await mkdtemp(join(tmpdir(),"lb-replay-managed-replies-"));
