@@ -7,6 +7,25 @@ import {checkPerlWorkerOutput,perlWorkerInputs,workerInstallerText} from "../../
 import {renderPerlIOBuild} from "../../src/backends/perl/sync-io.mjs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {perlWorkerDists} from "../../scripts/lib/candidate-perl-worker-deps.mjs";
+import {perlWorkerSealedEntry,observeWorkerPerlTrace} from "../../scripts/lib/candidate-perl-worker-seal.mjs";
+import {checkPerlWorkerSealOracle} from "./candidate-perl-worker-seal-oracle.mjs";
+test("host loader sealing agrees with the generated Perl installer and cannot excuse other installed changes",async()=>{
+	const get=p=>execFileSync("git",["show",corpusCandidate+":"+p]),base=workerInstallerText(get("src/backends/perl/Build.pm")),platform=get("src/backends/perl/Platform.pm");
+	const id="1".repeat(64),ledger={id,library:"liblb_task_resources_"+id+".so",sha256:"2".repeat(64)};
+	for(const role of ["Workshop","Peer"]){
+		const mod="LeanBridge::"+role,rel="LeanBridge/"+role,path=rel+".pm",xs="a".repeat(64),marker="__LEAN_BRIDGE_OWNED_XS_SHA256__";
+		const lib="liblbc_perl_"+sha256(mod)+".so",loader=Buffer.from("my $xs='"+marker+"';\n"),installed=Buffer.from("my $xs='"+xs+"';\n");
+		const other=rel+"/native/"+lib,manifest={module:mod,hostImports:{profile:"native-perl-task-v1"},files:{["lib/"+path]:sha256(loader),["lib/"+other]:id,"prebuilt/xs":xs},prebuilt:[{path:"prebuilt/xs"}]};
+		await checkPerlWorkerSealOracle({manifest,loader,installer:renderPerlIOBuild(base,mod,lib,true,ledger,true),platform});
+		const receipt={operation:"prebuilt-xs",outputSha256:xs},files={[path]:{sha256:sha256(installed)},[other]:{sha256:id},["auto/"+rel+"/"+role+".so"]:{sha256:xs}};
+		const trace=observeWorkerPerlTrace(manifest,receipt,files,"",loader);assert.deepEqual(trace.files[0],{path,sha256:sha256(installed),origin:"sealed-xs-loader",sourceSha256:sha256(loader)});
+		for(const bad of [Buffer.from("unsealed"),Buffer.from(marker+marker)]){
+			assert.throws(()=>perlWorkerSealedEntry({...manifest,files:{["lib/"+path]:sha256(bad)}},bad,xs));
+		}
+		for(const k of Object.keys(files)){const changed=structuredClone(files);changed[k].sha256="f".repeat(64);assert.throws(()=>observeWorkerPerlTrace(manifest,receipt,changed,"",loader));}
+		assert.throws(()=>perlWorkerSealedEntry({...manifest,hostImports:null},loader,xs));assert.throws(()=>perlWorkerSealedEntry(manifest,loader,xs+"\n"));
+	}
+});
 test("the frozen generator receives the exact UTF-8 installer template, not a binary buffer",()=>{
 	const raw=execFileSync("git",["show",corpusCandidate+":src/backends/perl/Build.pm"]),text=workerInstallerText(raw);
 	const id="a".repeat(64),ledger={id,library:"liblb_task_resources_"+id+".so",sha256:"b".repeat(64)};

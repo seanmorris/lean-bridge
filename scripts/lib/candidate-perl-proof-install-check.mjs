@@ -6,6 +6,7 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { assertCheckedRecordPerlIdentity } from "../../tests/helpers/checked-record-perl-install.mjs";
 import { readClosedPackageTarGz } from "../../tests/helpers/closed-package-tar.mjs";
 import { checkPerlEvidenceModule,perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-perl-proof.mjs";
+import {perlWorkerSealedEntry} from "./candidate-perl-worker-seal.mjs";
 
 /**
  * Authenticate the complete tar namespace and the model tied to the proof checker.
@@ -60,7 +61,8 @@ export function checkProofPerlTrace(input)
 	// retains the decoded receipt in canonical (indented) evidence JSON.
 	const encoded=JSON.stringify(JSON.parse(canonicalJson(installation)))+"\n";
 	assert.deepEqual(files[matches[0]],{bytes: Buffer.byteLength(encoded),sha256: sha256(encoded)});
-	const original=Object.entries(manifest.files).filter(([p])=>p.startsWith("lib/")).map(([p,sha256])=>({path: p.slice(4),sha256,origin: "prepared-payload"}));
+	const sealed=input.workerLoader===undefined?null:perlWorkerSealedEntry(manifest,input.workerLoader,installation.outputSha256);
+	const original=Object.entries(manifest.files).filter(([p])=>p.startsWith("lib/")).map(([p,sha256])=>sealed?.path===p.slice(4)?sealed:{path: p.slice(4),sha256,origin: "prepared-payload"});
 	assert.deepEqual(trace.files,[...original,{path: "auto/"+relative+"/"+stem+".so",sha256: installation.outputSha256,origin: operation}]);
 	for(const f of trace.files) assert.equal(files[base+f.path]?.sha256,f.sha256);
 	if(mode==="prebuilt-only") assert.equal(installation.outputSha256,manifest.files[variant.path]);

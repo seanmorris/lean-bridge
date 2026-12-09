@@ -48,10 +48,10 @@ if(destination==="--preflight"){
 					catch(err){console.error([err.message,err.details?.stderr,err.details?.stdout].filter(Boolean).join("\n").slice(-5000));throw err;}
 					await copyPackageSetHandoff(producer,pack);
 					for(const file of ["host-export-evidence.json","binding-ir.json"])await copyFile(join(producer,file),join(pack,file));
-					const {fact,manifests}=await inspectPerlWorkerPackage(pack,route,load,get);assert.equal(fact.tree,tree);
+					const {fact,manifests,loader}=await inspectPerlWorkerPackage(pack,route,load,get);assert.equal(fact.tree,tree);
 					if(route==="ordinary")review=JSON.parse(await readFile(join(pack,"binding-ir.json")));else if(route==="reviewed")assert.equal(fact.review,hash(review));
 					facts[route]=fact;packages[route]={};
-					for(const k of ["component","runtime"]){const a=fact.packs[k];packages[route][k]={archive:join(pack,a.artifact.path),sha:a.archive,manifest:manifests[k],packageRoot:join(producer,"packages",k)};}
+					for(const k of ["component","runtime"]){const a=fact.packs[k];packages[route][k]={archive:join(pack,a.artifact.path),sha:a.archive,manifest:manifests[k],loader:k==="component"?loader:undefined,packageRoot:join(producer,"packages",k)};}
 					await rm(dir,{recursive:true});await assert.rejects(lstat(dir),{code:"ENOENT"});console.log(pass+"/"+route+" verified CPAN worker release "+hash(fact));
 				}
 				assert.equal(new Set(modes.map(r=>facts[r].receipt)).size,3);assert.equal(new Set(modes.map(r=>facts[r].packs.component.archive)).size,3);

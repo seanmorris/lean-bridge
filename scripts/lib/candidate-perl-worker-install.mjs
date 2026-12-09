@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkProofPerlTrace} from "./candidate-perl-proof-install-check.mjs";
 import {checkPerlWorkerOutput} from "./candidate-perl-worker-contract.mjs";
+import {observeWorkerPerlTrace} from "./candidate-perl-worker-seal.mjs";
 const hash=v=>sha256(canonicalJson(v)),roles=["Runtime","Workshop","Peer"];
 export async function installPerlWorkerTrial({load,configuration,command,mode,library,components,clients,report}){
 	const {installCpanArchive}=await load("src/release/cpan-install.mjs"),{traceCpanInstall}=await load("src/release/cpan-install-trace.mjs");
@@ -23,13 +24,14 @@ export async function installPerlWorkerTrial({load,configuration,command,mode,li
 			const p=components[role];
 			await installCpanArchive({archive:p.archive,workingRoot:scratch,prefix,perl:command,mode,environment:env});
 			const dir=join(prefix,"lib/perl5",interpreter.identity.archname),installation=JSON.parse(await readFile(join(dir,"LeanBridge",role,"install-receipt.json")));
-			const trace=await traceCpanInstall({packageRoot:p.packageRoot,installRoot:dir});
+			const trace=role==="Runtime"?await traceCpanInstall({packageRoot:p.packageRoot,installRoot:dir}):null;
 			traces[role]={installation,trace};
 		}
 		const files=await checkedRecordPerlInstalledFiles(prefix);
 		const evidence={};for(const role of roles){
-			const {installation,trace}=traces[role],p=components[role];
-			checkProofPerlTrace({manifest:p.manifest,installation,trace,files,identity:interpreter.identity,mode});
+			const entry=traces[role],{installation}=entry,p=components[role];
+			const trace=entry.trace??=observeWorkerPerlTrace(p.manifest,installation,files,"lib/perl5/"+interpreter.identity.archname+"/",p.loader);
+			checkProofPerlTrace({manifest:p.manifest,installation,trace,files,identity:interpreter.identity,mode,workerLoader:p.loader});
 			evidence[role]={archive:p.sha,operation:trace.operation,receipt:hash(installation),trace:hash(trace),xs:installation.outputSha256};
 		}
 		for(const [name,b] of Object.entries(clients))await writeFile(join(app,name),b,{flag:"wx"});

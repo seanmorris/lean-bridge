@@ -36,10 +36,14 @@ export function perlWorkerSites(ir,e,peer){
 	const host=select(ir.types,box.id),callable=select(ir.types,cb.id);
 	assert.deepEqual([host.kind,host.representation,host.host.targets],["resource","identity",["perl"]]);
 	assert.deepEqual([callable.kind,callable.callable.parameters.map(p=>p.type),callable.callable.result.type],["callback",[box],box]);
+	const cbSpec=callable.callable;
+	assert.deepEqual([callable.representation,callable.source.extensions["lean-bridge.dev/callback-scheduler"],cbSpec.invocation,cbSpec.reentry,cbSpec.selfDisposal],["identity","owner-event-loop","many","same-agent","defer"]);
+	const leased=p=>assert.deepEqual([p.ownership,p.lifetime],["lease",{scope:"explicit",anchor:null}]);
+	leased(cbSpec.parameters[0]);leased(cbSpec.result);
 	const sites={};
 	for(const [key,mode,effect] of [["Workshop.read","value","IO"],[ns+".relay","promise","BaseIO"],[ns+".refuse","promise","EIO"],[ns+".outcome","promise","pure"],[ns+".boxes","async-iterator","BaseIO"],[ns+".ioBoxes","async-iterator","BaseIO"]]){
 		const d=select(ir.declarations,"lean:"+key);assert.deepEqual([d.source.declaration,d.source.producer,d.resultMode,d.source.extensions["lean-lang.org/effect"]],[key,"lean",mode,effect]);
-		if(key===ns+".relay"){assert.deepEqual(d.parameters.map(v=>v.type),[box,cb]);assert.deepEqual(d.result.type,box);}
+		if(key===ns+".relay"){assert.deepEqual(d.parameters.map(v=>v.type),[box,cb]);assert.deepEqual(d.result.type,box);d.parameters.forEach(leased);leased(d.result);}
 		if(key===ns+".refuse"){assert.deepEqual(d.failure.errors,["error:EIO."+key]);assert.deepEqual(select(ir.errors,d.failure.errors[0]).payload,box);}
 		if(key===ns+".outcome")assert.equal(d.failure.mode,"none");
 		const site=sites[key]={mode,effect,errors:d.failure.errors};
@@ -58,7 +62,7 @@ export async function inspectPerlWorkerPackage(dir,route,load,get){
 	assert.deepEqual(result.profiles,["native-perl-task-v1"]);assert.deepEqual(receipt.packages.map(p=>p.role).sort(),["component","runtime"]);
 	const ir=await readFile(join(dir,"binding-ir.json")),ev=await readFile(join(dir,"host-export-evidence.json")),e=JSON.parse(ev);
 	assert.equal(e.selection.perlTaskObjects,true);assert.equal(e.sourceTreeSha256,receipt.source.treeSha256);assert.equal(e.reviewedSourceSha256,route==="reviewed"?sha256(ir):null);
-	const packs={},manifests={};let ledger;
+	const packs={},manifests={};let ledger,loader;
 	for(const role of ["runtime","component"]){
 		const pkg=receipt.packages.find(p=>p.role===role);
 		assert.equal(pkg.target,"cpan");assert.equal(pkg.name,role==="runtime"?"LeanBridge-Runtime":mod.replaceAll("::","-"));
@@ -67,10 +71,11 @@ export async function inspectPerlWorkerPackage(dir,route,load,get){
 			if(role!=="component")return;
 			assert.deepEqual(files.get("binding-ir.json"),ir);assert.deepEqual(files.get("elaboration.json"),ev);
 			await verifyPerlHostFiles(m,files,workerInstallerText(get("src/backends/perl/Build.pm")));
+			loader=files.get("lib/"+mod.replaceAll("::","/")+".pm");assert.ok(Buffer.isBuffer(loader));
 			assert.equal(m.hostImports.profile,"native-perl-task-v1");ledger=m.hostImports.resourceLedger;assert.ok(ledger);
 		});
 		manifests[role]=m;packs[role]={archive,artifact:pkg.artifacts[0],name:pkg.name,version:pkg.version,module:m.module,runtime:m.runtimeIdentity,native:pkg.runtimeIdentity,manifest:hash(m),files:hash(m.files),variants:m.prebuilt.map(v=>({abi:v.abi,sha256:m.files[v.path]}))};
 	}
 	assert.equal(packs.component.runtime,packs.runtime.runtime);assert.equal(packs.component.native,packs.runtime.native);
-	return {fact:{receipt:result.receiptSha256,review:sha256(ir),elaboration:sha256(ev),tree:receipt.source.treeSha256,packs,ledger,sites:perlWorkerSites(JSON.parse(ir),e,peer)},manifests};
+	return {fact:{receipt:result.receiptSha256,review:sha256(ir),elaboration:sha256(ev),tree:receipt.source.treeSha256,packs,ledger,sites:perlWorkerSites(JSON.parse(ir),e,peer)},manifests,loader};
 }
