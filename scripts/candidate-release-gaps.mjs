@@ -88,6 +88,7 @@ import {addJvmNestedAliasCells,addJvmRecursiveCells} from "./lib/candidate-jvm-r
 import {addNugetRecursiveCells} from "./lib/candidate-nuget-recursive-cells.mjs";
 import {addNativeRecursiveCells} from "./lib/candidate-native-recursive-cells.mjs";
 import {addJvmWorkerCells} from "./lib/candidate-jvm-worker-cells.mjs";
+import {addPhpRecursiveCells} from "./lib/candidate-php-recursive-cells.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -191,6 +192,7 @@ if(key==="226b7fe8")
 	addNugetRecursiveCells(exact,ledger,read);
 	addNativeRecursiveCells(exact,ledger,read);
 	addJvmWorkerCells(exact,ledger,read);
+	addPhpRecursiveCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addRubyWorkerCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);

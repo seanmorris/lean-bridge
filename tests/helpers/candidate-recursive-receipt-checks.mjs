@@ -5,7 +5,20 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addNugetRecursiveCells} from "../../scripts/lib/candidate-nuget-recursive-cells.mjs";
 import {addNativeRecursiveCells} from "../../scripts/lib/candidate-native-recursive-cells.mjs";
+import {addPhpRecursiveCells} from "../../scripts/lib/candidate-php-recursive-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("two Composer modes prove twelve native PHP positions, not two ecosystems or twenty-four positions",()=>{
+	const m=new Map();assert.equal(addPhpRecursiveCells(m,ledger,read),12);assert.equal(m.size,12);
+	assert.ok([...m.keys()].every(k=>k.startsWith("php-native/")&&!k.endsWith("/field")));
+	assert.throws(()=>addPhpRecursiveCells(m,ledger,read));assert.equal(addPhpRecursiveCells(new Map(),{},read),0);
+});
+test("a substituted Linux probe, duplicated author, missing weak-mode caller or unrelated upload earns no PHP credit",()=>{
+	for(const change of [r=>{r.probeHeader.linux=r.probeHeader.portable;},r=>{r.rows[0].facts.sites.modes.weak=r.rows[0].facts.sites.modes.strict;},
+		r=>{r.rows[1]=r.rows[0];},r=>{r.originals.second=r.originals.first;},r=>{r.hosted.upload=16255713221;},r=>{r.rows[0].facts.faults[1]=0;}]){
+		const r=JSON.parse(read("php-recursive"));change(r);const raw=Buffer.from(canonicalJson(r)),pin={...ledger.phpRecursive,sha256:sha256(raw),hosted:r.hosted},m=new Map();
+		assert.throws(()=>addPhpRecursiveCells(m,{...ledger,phpRecursive:pin},()=>raw));assert.equal(m.size,0);
+	}
+});
 test("paired native archive: two real hosts, two routes and no recursive record field",()=>{
 	const m=new Map();assert.equal(addNativeRecursiveCells(m,ledger,read),24);
 	for(const h of ["c","cpp"])for(const path of ["ordinary-source","reviewed-ir"]){

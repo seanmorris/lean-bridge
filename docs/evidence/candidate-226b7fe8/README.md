@@ -2,7 +2,7 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,082 of 6,732 cases**. Of the 650 without an installed receipt, 616 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,094 of 6,732 cases**. Of the 638 without an installed receipt, 604 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
 
 The [Java and Kotlin worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48245180656/job/148101765747)
 adds 16 host-object cases. Both clients pass objects that compare equal but are not the
@@ -178,8 +178,10 @@ stopped after the ordinary installed callers ran. Its isolated fault probe recon
 a portable header (2,331 bytes); the package manifest identifies the Linux header (2,627 bytes).
 The [retry](https://github.com/seanmorris/lean-bridge/actions/runs/48245858334/job/148104035056)
 changes one import in that probe's scratch copy. The package, installed callers, and
-header checks are unchanged. The partial upload does not count; check the retry once
-both builds and the upload have succeeded:
+header checks are unchanged. The partial upload does not count. The retry's [verified
+receipt](php-recursive.json) adds 12 cases. Each PHP mode passed 1,130 checks and
+389 rejection cases. Both author routes also passed 65,884 host and 619 native
+allocation-fault cases. To replay the original upload:
 
 ```sh
 node scripts/replay-candidate-recursive-composer.mjs "$CANDIDATE_CHECKOUT" build/php-recursive-replay.json
