@@ -10,13 +10,16 @@ import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-c
 import {managedCallbackFinInputs,finHosts,finRoutes,checkManagedCallbackFinRoute} from "./lib/candidate-managed-callback-fin.mjs";
 import {callbackJvmLibraries,checkCallbackMavenMirror,localCallbackMavenTools} from "./lib/candidate-callback-maven-mirror.mjs";
 import {stageIndependentSubtypeHelper} from "./lib/candidate-independent-subtype.mjs";
+import {checkWitCallbackRoute} from "./lib/candidate-wit-checked-callbacks.mjs";
 
-const [checkout,dest,kind="fin",...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);const cwd=await realpath(checkout),source=await managedCallbackFinInputs(cwd,kind),root=resolve(dest),hash=v=>sha256(canonicalJson(v));
+const [checkout,dest,kind="fin",delivery="managed",...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);
+const cwd=await realpath(checkout),source=await managedCallbackFinInputs(cwd,kind,delivery),root=resolve(dest),hash=v=>sha256(canonicalJson(v));
+const wit=delivery==="wit",hosts=wit?["wit-wasi"]:finHosts,cohort=wit?"WIT":"Managed";
 const {test:finTest,title:finTitle,label,mapping}=source.spec,envKey="LEAN_BRIDGE_CALLBACK_"+kind.toUpperCase()+"_REMAINING_",sub=kind==="subtype";
 const {authors,inputs,callers,contract}=source,settings={candidate,authors,inputs,callers,contract};
 const testBytes=await readFile(join(cwd,finTest));assert.equal(sha256(testBytes),inputs[finTest]);
 const stage=async(scratch,record)=>{
-	const dir=join(scratch,"tests"),helpers=join(dir,"helpers"),target=join(dir,basename(finTest)),name="type-corpus-jvm-tools.mjs";
+	const dir=join(scratch,"tests"),helpers=join(dir,"helpers"),target=join(dir,basename(finTest)),name=wit?"callback-subtype-wit-install.mjs":"type-corpus-jvm-tools.mjs";
 	await mkdir(helpers,{recursive:true});await symlink(join(cwd,"src"),join(scratch,"src"),"dir");await writeFile(target,testBytes,{flag:"wx"});
 	const links=[...testBytes.toString().matchAll(/from ["']\.\/helpers\/([\w-]+\.mjs)["']/gu)].map(m=>m[1]);assert.equal(links.filter(f=>f===name).length,1);
 	const subHelper="callback-subtype-fixture.mjs";
@@ -24,6 +27,18 @@ const stage=async(scratch,record)=>{
 	if(sub){
 		assert.equal(links.filter(f=>f===subHelper).length,1);
 		await stageIndependentSubtypeHelper(cwd,join(helpers,subHelper),source.review);
+	}
+	if(wit){
+		const original=f=>JSON.stringify(pathToFileURL(join(cwd,"tests/helpers",f)).href);
+		await writeFile(join(helpers,name),[
+			"import {closeCallbackSubtypeWit as close} from "+original(name)+";",
+			"import {copiedCleanEnvironment,runCopied} from "+original("copied-fixture-install.mjs")+";",
+			"import {observeWitCallback} from "+JSON.stringify(new URL("./lib/candidate-wit-checked-callbacks.mjs",import.meta.url).href)+";",
+			"import {writeFile} from 'node:fs/promises';import {join} from 'node:path';",
+			"export async function closeCallbackSubtypeWit(o){const result=await close(o);const trace=await observeWitCallback(o,runCopied,copiedCleanEnvironment,"+JSON.stringify(kind)+");",
+			"await writeFile(join("+JSON.stringify(record)+",trace.route+'-runtime.json'),JSON.stringify(trace),{flag:'wx'});return result;}",""
+		].join("\n"),{flag:"wx"});
+		return target;
 	}
 	// Stage only the author-side resolver. All original consumer imports are
 	// real paths into the unmodified candidate, including their offline Maven helper.
@@ -60,13 +75,18 @@ try{
 		const trials=[];for(const pass of ["first","second"]){
 			const folder=join(root,pass),trial=join(scratch,pass);await mkdir(folder);await mkdir(trial);
 			const target=await stage(trial,folder),output=join(folder,"report.json"),tapPath=join(folder,"run.tap"),tap=await open(tapPath,"wx");
-			console.log("Managed callback "+label+" "+pass+" started");try{
-				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+finTitle+"$",target],{cwd,env:{...process.env,TMPDIR:trial,[envKey+"PROFILES"]:finHosts.join(","),[envKey+"OUTPUT"]:output},stdio:["ignore",tap.fd,tap.fd]});
+			console.log(cohort+" callback "+label+" "+pass+" started");try{
+				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+finTitle+"$",target],{cwd,env:{...process.env,TMPDIR:trial,[envKey+"PROFILES"]:hosts.join(","),[envKey+"OUTPUT"]:output},stdio:["ignore",tap.fd,tap.fd]});
 			}catch(err){console.error((await readFile(tapPath,"utf8")).slice(-6000));throw err;}finally{await tap.close();}
 			const raw=await readFile(output),report=JSON.parse(raw),tapBytes=await readFile(tapPath);assert.equal(raw.toString(),canonicalJson(report));checkCorpusTap(tapBytes.toString(),finTitle);
-			if(sub)checker.callbackSubtypeRemainingVerification(candidate,finHosts,tapBytes.toString(),report);else checker.checkCallbackFinRemainingReport(report,finHosts);
+			if(sub)checker.callbackSubtypeRemainingVerification(candidate,hosts,tapBytes.toString(),report);else checker.checkCallbackFinRemainingReport(report,hosts);
 			await retention["verifyCallback"+label+"RetainedPackages"](folder,report);
-			const packs={},closures={};for(const route of finRoutes){
+			const packs={},closures={},traces={};for(const route of finRoutes){
+				if(wit){
+					const bytes=await readFile(join(folder,route+"-runtime.json"));traces[route]=sha256(bytes);
+					packs[route]=await checkWitCallbackRoute(join(folder,"evidence",route,"handoff"),kind,route,report,JSON.parse(bytes),source);
+					console.log(pass+" "+route+" installed WIT "+label+" package "+hash(packs[route]));continue;
+				}
 				const d=JSON.parse(await readFile(join(folder,route+"-maven.json")));assert.equal(d.archive,"maven-plugin-closure.tar.gz");
 				assert.deepEqual(report.reports.filter(r=>r.route===route&&["java","kotlin"].includes(r.profile)).map(r=>r.dependencyClosureSha256),[d.sha256,d.sha256]);
 				for(const [p,h] of Object.entries(callbackJvmLibraries))assert.equal(d.files[p].sha256,h);
@@ -75,11 +95,11 @@ try{
 				console.log(pass+" "+route+" checked installed "+label+" packages "+hash(packs[route]));
 			}
 			assert.notEqual(packs.ordinary.tree,packs.reviewed.tree);assert.notEqual(packs.ordinary.receipt,packs.reviewed.receipt);
-			assert.equal(closures.ordinary,closures.reviewed,"Author routes resolved different third-party prerequisites");
-			if(trials.length){assert.deepEqual(packs,trials[0].packs,"The independent releases differ");assert.deepEqual(closures,trials[0].closures);}
-			trials.push({pass,packs,closures,tap:sha256(tapBytes),report:sha256(raw),retained:sha256(await readFile(join(folder,"retained-packages.json")))});
+			if(!wit)assert.equal(closures.ordinary,closures.reviewed,"Author routes resolved different third-party prerequisites");
+			if(trials.length){assert.deepEqual(packs,trials[0].packs,"The independent releases differ");if(!wit)assert.deepEqual(closures,trials[0].closures);}
+			trials.push({pass,packs,...wit?{traces}:{closures},tap:sha256(tapBytes),report:sha256(raw),retained:sha256(await readFile(join(folder,"retained-packages.json")))});
 			source.clean();
 		}
-		const comparison=canonicalJson({schemaVersion:1,...settings,verifier,trials});await writeFile(join(root,"comparison.json"),comparison,{flag:"wx"});console.log("Managed callback "+label+" verified "+sha256(comparison));
+		const comparison=canonicalJson({schemaVersion:1,...settings,verifier,trials});await writeFile(join(root,"comparison.json"),comparison,{flag:"wx"});console.log(cohort+" callback "+label+" verified "+sha256(comparison));
 	}
 }finally{await rm(scratch,{recursive:true});}

@@ -29,13 +29,15 @@ export function managedCallbackFinContract(ir){
 	assert.deepEqual([scaler,counter,visit],[{parameters:[fin(10)],result:null},{parameters:[null],result:fin(10)},{parameters:[fin(5)],result:null}]);
 	assert.ok(!ir.declarations.some(d=>d.id==="lean:ReviewedCallbacks.three"));return {scaler,counter,visit};
 }
-export async function managedCallbackFinInputs(cwd,kind="fin"){
-	assert.ok(Object.hasOwn(managedRefinements,kind));const spec=managedRefinements[kind],sub=kind==="subtype",fixture="tests/fixtures/onboarding/"+spec.fixture,coords=coordinates(spec);
-	const callers=Object.fromEntries(finHosts.map((h,i)=>[h,"tests/fixtures/callback-"+kind+"-consumers/"+h+"."+["cs","java","kt","php"][i]]));
+export async function managedCallbackFinInputs(cwd,kind="fin",delivery="managed"){
+	assert.ok(["managed","wit"].includes(delivery));assert.ok(Object.hasOwn(managedRefinements,kind));
+	const spec=managedRefinements[kind],sub=kind==="subtype",wit=delivery==="wit",fixture="tests/fixtures/onboarding/"+spec.fixture;
+	const coords=wit?{"wit-wasi":sub?"callback-subtypes":"reviewed-callbacks"}:coordinates(spec);
+	const callers=wit?{"wit-wasi":"tests/fixtures/callback-"+kind+"-consumers/wit-wasi.c"}:Object.fromEntries(finHosts.map((h,i)=>[h,"tests/fixtures/callback-"+kind+"-consumers/"+h+"."+["cs","java","kt","php"][i]]));
 	const git=(...a)=>execFileSync("git",a,{cwd}),load=p=>import(pathToFileURL(join(cwd,p))),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 	const inputs={},paths=git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n");
 	assert.deepEqual(paths.map(p=>p.slice(fixture.length+1)),["LICENSE",spec.module+".lean","lakefile.toml","lean-toolchain","package.json"].sort());
-	for(const p of [...paths,...Object.values(callers),spec.test,...["callback-"+kind+"-fixture",...sub?["callback-subtype-native-ci"]:["reviewed-callback-fin-fixture"],"callback-subtype-jvm-install","callback-"+kind+"-remaining-ci","callback-"+kind+"-retained-packages","copied-fixture-install","dotnet-copied-install","fin-container-edge-php-closure","type-corpus-jvm-tools"].map(k=>"tests/helpers/"+k+".mjs")]){
+	for(const p of [...paths,...Object.values(callers),spec.test,...["callback-"+kind+"-fixture",...sub?["callback-subtype-native-ci"]:["reviewed-callback-fin-fixture"],"callback-"+kind+"-remaining-ci","callback-"+kind+"-retained-packages","copied-fixture-install",...wit?["callback-subtype-wit-install"]:["callback-subtype-jvm-install","dotnet-copied-install","fin-container-edge-php-closure","type-corpus-jvm-tools"]].map(k=>"tests/helpers/"+k+".mjs")]){
 		const raw=git("show",corpusCandidate+":"+p);assert.deepEqual(raw,await readFile(join(cwd,p)));inputs[p]=sha256(raw);
 	}
 	const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),fixtureTools=await load("tests/helpers/callback-"+kind+"-fixture.mjs"),config=fixtureTools["callback"+spec.label+"Configuration"];
