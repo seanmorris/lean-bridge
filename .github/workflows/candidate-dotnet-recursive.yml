@@ -51,8 +51,21 @@ jobs:
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
       - uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/vo1224-recursive-dotnet
         with:
           dotnet-version: "8.0.424"
+      - name: Verify the isolated SDK before building either package
+        run: |
+          set -euo pipefail
+          test "$DOTNET_ROOT" = "$RUNNER_TEMP/vo1224-recursive-dotnet"
+          tool="$DOTNET_ROOT/dotnet"
+          test -x "$tool"
+          test "$(realpath "$(command -v dotnet)")" = "$tool"
+          "$tool" --list-sdks
+          test "$("$tool" --version)" = "8.0.424"
+          sha256sum "$tool"
+          echo "LEAN_BRIDGE_DOTNET=$tool" >> "$GITHUB_ENV"
       - name: Install the pinned Lean and .NET toolchains
         id: setup
         timeout-minutes: 25
@@ -66,8 +79,6 @@ jobs:
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           node ../verifier/scripts/run-candidate-dotnet-recursive.mjs "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh --lean-only
-          dotnet --version
-          sha256sum "$(realpath "$(command -v dotnet)")"
       - name: Check the recursive and alias controls
         run: node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-dotnet-recursive-checks.mjs
       - name: Build both author routes twice and execute the original installed C# consumers
@@ -76,8 +87,8 @@ jobs:
           set -euo pipefail
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
-          LEAN_BRIDGE_DOTNET=$(command -v dotnet)
-          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_DOTNET
+          export LEAN_BRIDGE_LEAN_PREFIX
+          test "$(realpath "$(command -v dotnet)")" = "$LEAN_BRIDGE_DOTNET"
           lean --version
           node ../verifier/scripts/run-candidate-dotnet-recursive.mjs "$PWD" "$GITHUB_WORKSPACE/nuget-recursive"
       - name: Retain ordinary-source package and original NuGet reports
