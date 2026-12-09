@@ -10,11 +10,16 @@ import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-c
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-php-recursive-header.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && only==="php-wasm-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
+if(profile==="wit-recursive"){
+	const {witRecursiveTitle,checkWitRecursiveBuild}=await import("./lib/candidate-wit-recursive-build.mjs");
+	suites={"wit-recursive-callable-package":["wit","recursive-callables","RECURSIVE_CALLABLE_INSTALLED"]};checkBuild=checkWitRecursiveBuild;
+	testFilter=["--test-name-pattern=^"+witRecursiveTitle+"$"];
+}
 if(profile==="php-recursive"){
 	const {recursiveComposerTitle,checkRecursiveComposerBuild}=await import("./lib/candidate-recursive-composer.mjs");
 	suites={"php-recursive-callables":["php","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkRecursiveComposerBuild;
@@ -80,7 +85,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 				assert.equal(observed,phpProbeHeaderWitness.staged);
 				console.log(suite,pass,"isolated Linux probe:",observed);
 			}
-			const original=join(cwd,"build",fixture,(profile==="php-recursive"?"php-recursive":target==="php"?"php-native":target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
+			const original=join(cwd,"build",fixture,(profile==="wit-recursive"?"wit-packages":profile==="php-recursive"?"php-recursive":target==="php"?"php-native":target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
 			try
 			{
