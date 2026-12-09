@@ -5,6 +5,7 @@ import {nativeAliasReviewedIr} from "./native-alias-fixture.mjs";
 import {cVariantReviewedIr} from "./c-variant-fixture.mjs";
 import {packetPrograms,jvmPacketMembers} from "../../scripts/lib/candidate-jvm-container-fields.mjs";
 import {packetRuntimeClosure} from "../../scripts/lib/candidate-jvm-packet-replay.mjs";
+import {lockedMavenRecord,readMavenLock} from "../../scripts/lib/candidate-jvm-maven-prerequisites.mjs";
 
 for(const host of ["java","kotlin"])for(const fixture of ["aliases","variants"]){
 	const alias=fixture==="aliases",ir=(alias?nativeAliasReviewedIr:cVariantReviewedIr)(),p=packetPrograms(fixture,host);
@@ -34,4 +35,13 @@ test("Maven replay binds the resolved dependency to the exact compiler-free depl
 	for(const change of [x=>{x.deployment[target].sha256="b".repeat(64);},x=>{x.deployment["private/extra.jar"]=pkg;},x=>{x.runtimeFiles["bin/javac"]={bytes:1};},x=>{delete x.deployment["classes/Consumer.class"];},x=>{x.deployment["package.jar"]=dep;}]){
 		const bad=structuredClone(j);change(bad);assert.throws(()=>packetRuntimeClosure(bad,pkg));
 	}
+});
+
+test("the Maven prerequisite lock matches all four independent donor records; no component is cached",async()=>{
+	const lock=await readMavenLock(),record=lockedMavenRecord(lock);
+	assert.equal(Object.values(record.files).reduce((n,f)=>n+f.bytes,0),20055194);
+	assert.ok(Object.keys(record.files).every(p=>!p.startsWith("org/leanbridge/")));
+	assert.throws(()=>lockedMavenRecord(lock.replace("com/","org/leanbridge/")));
+	assert.throws(()=>lockedMavenRecord(lock.slice(lock.indexOf("\n")+1)));
+	assert.throws(()=>lockedMavenRecord(lock.replace(/^[a-f\d]{64}/u,"0".repeat(64))));
 });

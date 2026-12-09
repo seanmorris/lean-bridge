@@ -71,6 +71,10 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			"export function installedJvmCorpus(options){const f=options.fixture;return run({...options,fixture:{...f,captureRuntimeExecutions:true,source:host=>extendPacketClient("+JSON.stringify(fixture)+",host,f.source(host))}});}",
 			""
 		].join("\n"),{flag:"wx"});
+		const tools="type-corpus-jvm-tools.mjs",exporter=new URL("./candidate-jvm-maven-prerequisites.mjs",import.meta.url).href;
+		assert.ok(src.includes('import { prepareJvmCorpusDependencies } from "./helpers/type-corpus-jvm-tools.mjs"'));
+		assert.equal(imports.filter(s=>s===tools).length,1);imports.splice(imports.indexOf(tools),1);
+		await writeFile(join(helpers,tools),"export {provideLockedMavenDependencies as prepareJvmCorpusDependencies} from "+JSON.stringify(exporter)+";\n",{flag:"wx"});
 	}
 	if(relative==="perl-recursive-callables.test.mjs"){
 		const acceptance="perl-recursive-callable-acceptance.mjs",probe="perl-recursive-callable-faults.mjs";

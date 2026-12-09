@@ -73,10 +73,20 @@ jobs:
             echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
             echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
             echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+            echo "LEAN_BRIDGE_PACKET_MAVEN_FEED=$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
           } >> "$GITHUB_ENV"
+      - name: Restore third-party Maven feed cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+      - name: Verify or reconstruct the pinned Maven feed once
+        id: feed
+        timeout-minutes: 10
+        run: node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$LEAN_BRIDGE_PACKET_MAVEN_FEED"
       - name: Execute both clean aliases builds
         id: aliases
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.feed.outcome == 'success' }}
         timeout-minutes: 85
         run: |
           set -euo pipefail
@@ -116,7 +126,7 @@ jobs:
           retention-days: 30
       - name: Execute both clean variants builds
         id: variants
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.feed.outcome == 'success' }}
         timeout-minutes: 85
         run: |
           set -euo pipefail

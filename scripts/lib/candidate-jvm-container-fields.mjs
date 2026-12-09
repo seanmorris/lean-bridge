@@ -1,6 +1,7 @@
 /** @file Identify the installed Java and Kotlin callers of aliased, variant and list packet members. */
 import assert from "node:assert/strict";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {mavenFeedRecordSha} from "./candidate-jvm-maven-prerequisites.mjs";
 import {jvmAliasConsumer,jvmAliasPublicChecks} from "../../tests/helpers/jvm-alias-fixture.mjs";
 import {jvmVariantConsumer,jvmVariantPublicChecks} from "../../tests/helpers/jvm-variant-fixture.mjs";
 import {jvmKotlinMetadataConsumer} from "../../tests/helpers/jvm-kotlin-metadata-fixture.mjs";
@@ -61,6 +62,7 @@ export function jvmPacketMembers(fixture,host,ir,{source,metadata}){
 
 export function jvmContainerObservations(fixture,row,ir){
 	const {profile,jvm,faults:f}=row,p=packetPrograms(fixture,profile),obs=row.observation;
+	assert.equal(sha256(canonicalJson(jvm.dependencies)),mavenFeedRecordSha,"Installed process must use the authenticated third-party prerequisites");
 	const matched=(o,id)=>Number(o.results.find(x=>x.id===id&&x.status==="matched")?.observed.integer);
 	assert.equal(jvm.consumerSourceSha256,sha256(p.source));assert.equal(jvm.signaturesSha256,sha256(p.signatures));
 	assert.ok(f.isolatedInstrumentedProjection===true&&f.releaseJarUnchanged===true&&f.normalExitCleanup===true);
