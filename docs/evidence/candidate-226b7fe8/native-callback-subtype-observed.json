@@ -1,0 +1,837 @@
+{
+  "authors": {
+    "ordinary": {
+      "configuration": "460b472e233f96f3bad93b8d1d8f8b34a5c1a8fc2abfe5017b53e5caa24244a5",
+      "review": null,
+      "source": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+      "tree": "494371166b151afb8ec0d179357675da358fb0b1708872c8c78bc7f20fe695f6"
+    },
+    "reviewed": {
+      "configuration": "fe246b6ae299bf4fe0018bcfb8c83fe9fa84d57aff2cee70fc17b9e004bebb31",
+      "review": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+      "source": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+      "tree": "64b3f7d23802e5ace3e3cd4a14afbcac41fd7656b12a2cd184f476864bc1aac3"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "571ae4658be9217370b7399b699dde39dcb8f420f3e19720bb7548ab785a828b",
+  "contract": {
+    "constructor": "CallbackSubtypes.checkedPositive",
+    "payload": [
+      "nat"
+    ],
+    "positions": [
+      "callback-parameter",
+      "callback-result"
+    ],
+    "shape": "subtype"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148138640041,
+    "run": 48256265884,
+    "uploads": {
+      "control": {
+        "bytes": 20457,
+        "digest": "sha256:0a301ec5a54b844b46663c4568bd4777b6c30b1bee3bff40b3b5f2c30f7aa06c",
+        "upload": 16262290448
+      },
+      "first-ordinary": {
+        "bytes": 105712978,
+        "digest": "sha256:8ee2268bc245b83f285687ef0ad34371e0c7876dfc03b82b23c25a06a6bc1f73",
+        "upload": 16260669467
+      },
+      "first-reviewed": {
+        "bytes": 105719310,
+        "digest": "sha256:2e853224c8c12bdcb3c175232022103a5e2acdb9179ce516f45a5e7552386a0e",
+        "upload": 16260669476
+      },
+      "second-ordinary": {
+        "bytes": 105712978,
+        "digest": "sha256:5b62ea7c59f4bf1794d18c0f278c8a11caf6b41abd73c661fa6a6e0e4398469f",
+        "upload": 16260464937
+      },
+      "second-reviewed": {
+        "bytes": 105719310,
+        "digest": "sha256:0237824a54d2380fb2e5df3fabd53383164d56fd9ef735f673b49c58d1eb1e74",
+        "upload": 16260909119
+      }
+    }
+  },
+  "inputs": {
+    "docs/evidence/php-wasm-entry-hosted-20261025/artifacts/0014/output/php-wasm-callback-entry-ci/callback-subtype/reviewed/api.binding-ir.json": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+    "tests/callback-subtype-native-installed.test.mjs": "ed5123a11c491af17e971ddbf5078e911b9b15fb284a907fcfcead294cc73cee",
+    "tests/fixtures/callback-subtype-consumers/c.c": "27a42d32a5206b3578a027821ce7cd6186dd5e405979aac06a3dcd20688f301d",
+    "tests/fixtures/callback-subtype-consumers/cpp.cpp": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+    "tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+    "tests/fixtures/onboarding/callback-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "tests/fixtures/onboarding/callback-subtypes/lakefile.toml": "01dcb994e647cefcb33b8dda43b2f6888ba720334c9ab97518f3058417a2ca4e",
+    "tests/fixtures/onboarding/callback-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/callback-subtypes/package.json": "626454d19c597b2bd3f5e9916e4925431c4bfde6c5094c60a0604bd5309c8e0f",
+    "tests/helpers/callback-subtype-fixture.mjs": "d779631c9c668f88870e0e172e2eba6ecbd0cb5f67b2e215244797f20e62c420",
+    "tests/helpers/callback-subtype-native-ci.mjs": "e821ab7988f29fdd7ff1bf1fda095a96630ba66101e950a9a3a4ca4a35253fe4",
+    "tests/helpers/callback-subtype-retained-packages.mjs": "76f88e9be5673055d657adf539047ce287a14d83f0f9844701fd16c02621a821",
+    "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+    "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082"
+  },
+  "log": "917b3e618b95254c213519e727a47527895a062ff27cf7e54f6e189d0c830285",
+  "observations": {
+    "first": {
+      "report": {
+        "reports": [
+          {
+            "bindingIrSha256": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "checks": 16,
+            "compilerFreePath": true,
+            "consumerSha256": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+            "offlineInstall": true,
+            "profile": "c",
+            "receiptSha256": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+            "route": "ordinary",
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "checks": 13,
+            "compilerFreePath": true,
+            "consumerSha256": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+            "offlineInstall": true,
+            "profile": "cpp",
+            "receiptSha256": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+            "route": "ordinary",
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "checks": 16,
+            "compilerFreePath": true,
+            "consumerSha256": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+            "offlineInstall": true,
+            "profile": "c",
+            "receiptSha256": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+            "route": "reviewed",
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "checks": 13,
+            "compilerFreePath": true,
+            "consumerSha256": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+            "offlineInstall": true,
+            "profile": "cpp",
+            "receiptSha256": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+            "route": "reviewed",
+            "sourceRemovedBeforeInstallation": true
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "retained": {
+        "routes": [
+          {
+            "archiveBytes": 105710535,
+            "archives": 2,
+            "files": [
+              "archives/callbacksubtypes-1.0.0-c.tar.gz",
+              "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/ordinary/handoff",
+            "receiptSha256": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+            "route": "ordinary"
+          },
+          {
+            "archiveBytes": 105716867,
+            "archives": 2,
+            "files": [
+              "archives/callbacksubtypes-1.0.0-c.tar.gz",
+              "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/reviewed/handoff",
+            "receiptSha256": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+            "route": "reviewed"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "traces": {
+        "ordinary": {
+          "c": {
+            "archive": "f7c2f5c63993e9407d4847331c83a0e1ede9c3e8b4cafe18cceca68ba56d0e08",
+            "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "compiler": {
+              "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "c3a5fe89e91f9f301c8fa2d0c3236519f8c4b108bddc8c402ac984d25d1b87c4",
+            "fileSet": "c61228db0ec2bc62b6c77b17cbc3f12dbe904c38a42c68ceaeb3cd0eba66ed99",
+            "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+            "manifest": "6c1db3b01daf3cfa88cfecbd23cae57207aaa67eac02eb1b7e7b0fa8c0f27af8",
+            "profile": "c",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:16\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:16\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298"
+          },
+          "cpp": {
+            "archive": "971e6580fb5241d47e565ec8b0c48f29b2552132589c1f9a7bc3eae29cd6979e",
+            "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "compiler": {
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "4f6cdfa6bad9be30f0c0f619dd0cc131877a3b5b68f58b21d8a00bb49b69968d",
+            "fileSet": "ea733dcf9c68e36b2a0d96d573ae7b4965ed72d0912a8e14982f17ab89810858",
+            "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+            "manifest": "221d6cd5b99e8304cdae663706ad5722cd763418c63ec9594e20f0473583c724",
+            "profile": "cpp",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:13\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:13\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec"
+          }
+        },
+        "reviewed": {
+          "c": {
+            "archive": "90cb97e994932c48d1abbeed6c82e5d14327e1aa180bd9a8655c94cc072a0ec9",
+            "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "compiler": {
+              "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "c3a5fe89e91f9f301c8fa2d0c3236519f8c4b108bddc8c402ac984d25d1b87c4",
+            "fileSet": "ff236ff450fc6d6e0e310384fadf73d0b06ec85365f4715ea861a83a6e0449ba",
+            "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+            "manifest": "ccf69a1612deff03ef67f0c334c287a06c579b24050c24740694a15be56b1e7a",
+            "profile": "c",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:16\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:16\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298"
+          },
+          "cpp": {
+            "archive": "9f3113fcbf5baf6d28e11b8930f67eb7282f2127627115587d38b113d2f8da5d",
+            "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "compiler": {
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "8b07899ee3d1f4c0e8986448d119c3143b8080f5a617692f9f5a3ad7ca63b658",
+            "fileSet": "eef0be8259638da1a38c8b6014801a781d9730718647a1b6872c225851660847",
+            "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+            "manifest": "bb7e87fa35d9ad03f390f3831e99120f460e34ff34151460703d5dfc06d0a87d",
+            "profile": "cpp",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:13\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:13\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec"
+          }
+        }
+      }
+    },
+    "second": {
+      "report": {
+        "reports": [
+          {
+            "bindingIrSha256": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "checks": 16,
+            "compilerFreePath": true,
+            "consumerSha256": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+            "offlineInstall": true,
+            "profile": "c",
+            "receiptSha256": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+            "route": "ordinary",
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "checks": 13,
+            "compilerFreePath": true,
+            "consumerSha256": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+            "offlineInstall": true,
+            "profile": "cpp",
+            "receiptSha256": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+            "route": "ordinary",
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "checks": 16,
+            "compilerFreePath": true,
+            "consumerSha256": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+            "offlineInstall": true,
+            "profile": "c",
+            "receiptSha256": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+            "route": "reviewed",
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "checks": 13,
+            "compilerFreePath": true,
+            "consumerSha256": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+            "offlineInstall": true,
+            "profile": "cpp",
+            "receiptSha256": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+            "route": "reviewed",
+            "sourceRemovedBeforeInstallation": true
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "retained": {
+        "routes": [
+          {
+            "archiveBytes": 105710535,
+            "archives": 2,
+            "files": [
+              "archives/callbacksubtypes-1.0.0-c.tar.gz",
+              "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/ordinary/handoff",
+            "receiptSha256": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+            "route": "ordinary"
+          },
+          {
+            "archiveBytes": 105716867,
+            "archives": 2,
+            "files": [
+              "archives/callbacksubtypes-1.0.0-c.tar.gz",
+              "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/reviewed/handoff",
+            "receiptSha256": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+            "route": "reviewed"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "traces": {
+        "ordinary": {
+          "c": {
+            "archive": "f7c2f5c63993e9407d4847331c83a0e1ede9c3e8b4cafe18cceca68ba56d0e08",
+            "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "compiler": {
+              "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "c3a5fe89e91f9f301c8fa2d0c3236519f8c4b108bddc8c402ac984d25d1b87c4",
+            "fileSet": "c61228db0ec2bc62b6c77b17cbc3f12dbe904c38a42c68ceaeb3cd0eba66ed99",
+            "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+            "manifest": "6c1db3b01daf3cfa88cfecbd23cae57207aaa67eac02eb1b7e7b0fa8c0f27af8",
+            "profile": "c",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:16\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:16\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298"
+          },
+          "cpp": {
+            "archive": "971e6580fb5241d47e565ec8b0c48f29b2552132589c1f9a7bc3eae29cd6979e",
+            "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+            "compiler": {
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "d6265178c262bcb5612d65bfa1a54c8e6e4db02422f341c9a919e555e5921d93",
+            "fileSet": "ea733dcf9c68e36b2a0d96d573ae7b4965ed72d0912a8e14982f17ab89810858",
+            "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+            "manifest": "221d6cd5b99e8304cdae663706ad5722cd763418c63ec9594e20f0473583c724",
+            "profile": "cpp",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:13\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:13\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec"
+          }
+        },
+        "reviewed": {
+          "c": {
+            "archive": "90cb97e994932c48d1abbeed6c82e5d14327e1aa180bd9a8655c94cc072a0ec9",
+            "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "compiler": {
+              "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "c3a5fe89e91f9f301c8fa2d0c3236519f8c4b108bddc8c402ac984d25d1b87c4",
+            "fileSet": "ff236ff450fc6d6e0e310384fadf73d0b06ec85365f4715ea861a83a6e0449ba",
+            "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+            "manifest": "ccf69a1612deff03ef67f0c334c287a06c579b24050c24740694a15be56b1e7a",
+            "profile": "c",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:16\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcallbacksubtypes_gmp.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "libgmp.so.10",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:16\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298"
+          },
+          "cpp": {
+            "archive": "9f3113fcbf5baf6d28e11b8930f67eb7282f2127627115587d38b113d2f8da5d",
+            "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+            "compiler": {
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "version": "13.3.0"
+            },
+            "compilerFreeExecution": true,
+            "executable": "1569921b3303d05877176c1a0a10143d0ef1895180c2c3481352ab68da6387bd",
+            "fileSet": "eef0be8259638da1a38c8b6014801a781d9730718647a1b6872c225851660847",
+            "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+            "manifest": "bb7e87fa35d9ad03f390f3831e99120f460e34ff34151460703d5dfc06d0a87d",
+            "profile": "cpp",
+            "runpath": "$ORIGIN/lib",
+            "runs": [
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": false,
+                "stdout": "callback-subtype-native-ok:13\n"
+              },
+              {
+                "libraries": [
+                  "libcallbacksubtypes.so",
+                  "libcomponent_730462696d8af341b48a.so",
+                  "liblean_bridge_native.so",
+                  "libleanshared.so"
+                ],
+                "relocated": true,
+                "stdout": "callback-subtype-native-ok:13\n"
+              }
+            ],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec"
+          }
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-c-family-callback-subtypes",
+  "trials": [
+    {
+      "packs": {
+        "ordinary": {
+          "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+          "packs": {
+            "c": {
+              "archive": {
+                "bytes": 53902436,
+                "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+                "sha256": "f7c2f5c63993e9407d4847331c83a0e1ede9c3e8b4cafe18cceca68ba56d0e08"
+              },
+              "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+              "checks": 16,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "6c1db3b01daf3cfa88cfecbd23cae57207aaa67eac02eb1b7e7b0fa8c0f27af8",
+              "model": "2a5a335e91d82cbfa7a0b3841f19bd65c5da72028a16f3354ca26185b9f40ec3"
+            },
+            "cpp": {
+              "archive": {
+                "bytes": 51808099,
+                "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+                "sha256": "971e6580fb5241d47e565ec8b0c48f29b2552132589c1f9a7bc3eae29cd6979e"
+              },
+              "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+              "checks": 13,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "221d6cd5b99e8304cdae663706ad5722cd763418c63ec9594e20f0473583c724",
+              "model": "2a5a335e91d82cbfa7a0b3841f19bd65c5da72028a16f3354ca26185b9f40ec3"
+            }
+          },
+          "receipt": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "494371166b151afb8ec0d179357675da358fb0b1708872c8c78bc7f20fe695f6"
+        },
+        "reviewed": {
+          "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+          "packs": {
+            "c": {
+              "archive": {
+                "bytes": 53905332,
+                "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+                "sha256": "90cb97e994932c48d1abbeed6c82e5d14327e1aa180bd9a8655c94cc072a0ec9"
+              },
+              "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+              "checks": 16,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "ccf69a1612deff03ef67f0c334c287a06c579b24050c24740694a15be56b1e7a",
+              "model": "eb5c738e043abb1ac61640129c21a9fbf2fb348664717c8282cfa659e9c52270"
+            },
+            "cpp": {
+              "archive": {
+                "bytes": 51811535,
+                "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+                "sha256": "9f3113fcbf5baf6d28e11b8930f67eb7282f2127627115587d38b113d2f8da5d"
+              },
+              "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+              "checks": 13,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "bb7e87fa35d9ad03f390f3831e99120f460e34ff34151460703d5dfc06d0a87d",
+              "model": "eb5c738e043abb1ac61640129c21a9fbf2fb348664717c8282cfa659e9c52270"
+            }
+          },
+          "receipt": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "64b3f7d23802e5ace3e3cd4a14afbcac41fd7656b12a2cd184f476864bc1aac3"
+        }
+      },
+      "pass": "first",
+      "report": "784e19949a6f9cba5fd33bfa1f2316392f45893088221bb8c54d61502cdd23dd",
+      "retained": "ab897f0c6032c0fe15cd634f362acdcbe9ddafa375616cc66a17b755bf473cf5",
+      "tap": "f891f3f65ee5d92e052a8cfee3897bfc229ff34f340c1c8bffb77c90ed638e22",
+      "traces": {
+        "ordinary/c": {
+          "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+          "trace": "fd042b8ed72014157eeb449b168ffa4443da138fe2980753a1fac30ebc48a429"
+        },
+        "ordinary/cpp": {
+          "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+          "trace": "318dcf613b3c1b0dff596af7e54e02034ff07d2c388a3130c57899007a0f0e66"
+        },
+        "reviewed/c": {
+          "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+          "trace": "c1bd20f9bf086cced40301922380f8a3402a2f9728ba2ca5afbe73e34ef619e6"
+        },
+        "reviewed/cpp": {
+          "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+          "trace": "40c5498c609c3e69674761f3075598f6d7f3188b3667594fd505b3a7aa9c447b"
+        }
+      }
+    },
+    {
+      "packs": {
+        "ordinary": {
+          "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+          "packs": {
+            "c": {
+              "archive": {
+                "bytes": 53902436,
+                "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+                "sha256": "f7c2f5c63993e9407d4847331c83a0e1ede9c3e8b4cafe18cceca68ba56d0e08"
+              },
+              "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+              "checks": 16,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "6c1db3b01daf3cfa88cfecbd23cae57207aaa67eac02eb1b7e7b0fa8c0f27af8",
+              "model": "2a5a335e91d82cbfa7a0b3841f19bd65c5da72028a16f3354ca26185b9f40ec3"
+            },
+            "cpp": {
+              "archive": {
+                "bytes": 51808099,
+                "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+                "sha256": "971e6580fb5241d47e565ec8b0c48f29b2552132589c1f9a7bc3eae29cd6979e"
+              },
+              "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+              "checks": 13,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "221d6cd5b99e8304cdae663706ad5722cd763418c63ec9594e20f0473583c724",
+              "model": "2a5a335e91d82cbfa7a0b3841f19bd65c5da72028a16f3354ca26185b9f40ec3"
+            }
+          },
+          "receipt": "16e65e8836730871206c83bf04dc4079dcb854fd61d531d73ce1f0f07cd18c94",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "494371166b151afb8ec0d179357675da358fb0b1708872c8c78bc7f20fe695f6"
+        },
+        "reviewed": {
+          "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+          "packs": {
+            "c": {
+              "archive": {
+                "bytes": 53905332,
+                "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+                "sha256": "90cb97e994932c48d1abbeed6c82e5d14327e1aa180bd9a8655c94cc072a0ec9"
+              },
+              "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+              "checks": 16,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "637f130e85bb074bd1894d0539b90d899154506e1846520a0a048902be3f3f37",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "ccf69a1612deff03ef67f0c334c287a06c579b24050c24740694a15be56b1e7a",
+              "model": "eb5c738e043abb1ac61640129c21a9fbf2fb348664717c8282cfa659e9c52270"
+            },
+            "cpp": {
+              "archive": {
+                "bytes": 51811535,
+                "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+                "sha256": "9f3113fcbf5baf6d28e11b8930f67eb7282f2127627115587d38b113d2f8da5d"
+              },
+              "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+              "checks": 13,
+              "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "header": "8dff12a4c8e97aa1d26b66272121f283007a317c4f5e26477b5b5827442bdd98",
+              "libraries": {
+                "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+                "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "manifest": "bb7e87fa35d9ad03f390f3831e99120f460e34ff34151460703d5dfc06d0a87d",
+              "model": "eb5c738e043abb1ac61640129c21a9fbf2fb348664717c8282cfa659e9c52270"
+            }
+          },
+          "receipt": "71f3342e9474165a80c1c85e2b71b71830160844540d9d752eeb46295719bb74",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "64b3f7d23802e5ace3e3cd4a14afbcac41fd7656b12a2cd184f476864bc1aac3"
+        }
+      },
+      "pass": "second",
+      "report": "784e19949a6f9cba5fd33bfa1f2316392f45893088221bb8c54d61502cdd23dd",
+      "retained": "ab897f0c6032c0fe15cd634f362acdcbe9ddafa375616cc66a17b755bf473cf5",
+      "tap": "1a468db83b93260f7a54e118ee6d519fef93669d95f44fb34a2a4c51043b5c3c",
+      "traces": {
+        "ordinary/c": {
+          "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+          "trace": "fd042b8ed72014157eeb449b168ffa4443da138fe2980753a1fac30ebc48a429"
+        },
+        "ordinary/cpp": {
+          "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+          "trace": "341b6cc9b4de503f22842f3c507e8e48bda9bd08a4f4af81c260dc1e51d33f1a"
+        },
+        "reviewed/c": {
+          "source": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+          "trace": "c1bd20f9bf086cced40301922380f8a3402a2f9728ba2ca5afbe73e34ef619e6"
+        },
+        "reviewed/cpp": {
+          "source": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+          "trace": "7807a508dd423eb7699ca15ffe7f06636efb6bcfa058427cb1f1e3cd5c8ba0e7"
+        }
+      }
+    }
+  ],
+  "verifier": "78799d418ec1fe7a985361f31006404a8f9c6193"
+}

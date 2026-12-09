@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,130 of 6,732 cases**. Of the 602 without an installed receipt, 568 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger records installed behavior for **6,162 of 6,732 cases**. Of the 570 without an installed receipt, 536 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [C/C++ callback Subtype run](https://github.com/seanmorris/lean-bridge/actions/runs/48256265884/job/148138640041) exercised callback inputs and results in both languages, on both authoring routes. Its [replayed receipt](native-callback-subtype-observed.json) preserves those observations but adds **zero** to the ledger: the relocation helper relinked the callers with a replacement library search path. The [unmodified package comparison](systems-host-null.md#what-the-linker-recorded) shows why this matters. With the default pkg-config metadata, C, C++ and WIT/WASI callers run at the original location but cannot find the shipped library after a move. Earlier receipts for these profiles establish only the behavior they exercised; do not infer default relocation from a passing caller.
 
 The [Java and Kotlin worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48245180656/job/148101765747)
 adds 16 host-object cases. Both clients pass objects that compare equal but are not the
