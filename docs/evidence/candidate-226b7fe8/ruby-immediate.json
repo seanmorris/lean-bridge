@@ -1,0 +1,711 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "fd48fafc8783c0d69b33e813f17b821174adc20afd9016a28c302e33f3883f31",
+  "hosted": {
+    "attempt": 1,
+    "job": 148497812847,
+    "run": 48358388342,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 100217308,
+        "digest": "sha256:231d202d3aeeac713df7b7003443c949cd0acbc8f56fee354f47c1ab0986a3bd",
+        "id": 16311692037
+      },
+      "reviewed-ir": {
+        "bytes": 100234300,
+        "digest": "sha256:8969b66b3f35604c35f5cb3922e1ffccdec4cad97b4198b6b7fd4547974a1e91",
+        "id": 16312132076
+      }
+    }
+  },
+  "log": "ea96139a5e12f9b760d14971d62b4300d503ccb3215f5334259d3b8e343b9596",
+  "reinstalled": {
+    "ordinary-source": {
+      "embeddedReceipt": "72769adf214ee4e117a8021593a554d934ea19cd061130b8ebd3169be8be0159",
+      "gem": "3d63a74524d1f9f301b79ce87274d9f32d40a4f8612a6f60e226ccd853e3969b",
+      "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+      "publicApi": "8d8ac527631752ad10420a637eac287235e9818bd43c0d93034a81a7df1b4dc8",
+      "runs": {
+        "boundary": {
+          "client": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab",
+          "observed": {
+            "factory": [
+              "Dials.checked",
+              "factory"
+            ],
+            "first": 0,
+            "first_unit": true,
+            "io": [
+              "Dials.nextUnit",
+              "unit step"
+            ],
+            "recovered": [
+              0,
+              1
+            ],
+            "snapshots": [
+              0,
+              10000,
+              10101,
+              10101
+            ],
+            "state": "closed",
+            "step": [
+              "Dials.checkedNext",
+              "step"
+            ],
+            "units": [
+              true,
+              true
+            ]
+          },
+          "state": "closed",
+          "stdout": "87888d38f042143451c5015d63a61c112dae7acd2f723abaeb5f191293f81b6d"
+        },
+        "original": {
+          "client": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+          "observed": "",
+          "state": "closed",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tool": [
+        "ruby",
+        "3.3.12"
+      ]
+    },
+    "reviewed-ir": {
+      "embeddedReceipt": "579a7c6e8e021c3ea128e50099180dab80216f22afaf1bbc49d5c6d0b41b9bd7",
+      "gem": "69801279bb2a8c5465142cf8134b50dbbb5c8b7ea783e73f47282cbe9ec9fb27",
+      "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+      "publicApi": "8d8ac527631752ad10420a637eac287235e9818bd43c0d93034a81a7df1b4dc8",
+      "runs": {
+        "boundary": {
+          "client": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab",
+          "observed": {
+            "factory": [
+              "Dials.checked",
+              "factory"
+            ],
+            "first": 0,
+            "first_unit": true,
+            "io": [
+              "Dials.nextUnit",
+              "unit step"
+            ],
+            "recovered": [
+              0,
+              1
+            ],
+            "snapshots": [
+              0,
+              10000,
+              10101,
+              10101
+            ],
+            "state": "closed",
+            "step": [
+              "Dials.checkedNext",
+              "step"
+            ],
+            "units": [
+              true,
+              true
+            ]
+          },
+          "state": "closed",
+          "stdout": "87888d38f042143451c5015d63a61c112dae7acd2f723abaeb5f191293f81b6d"
+        },
+        "original": {
+          "client": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+          "observed": "",
+          "state": "closed",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tool": [
+        "ruby",
+        "3.3.12"
+      ]
+    }
+  },
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "src/release/ruby-sync-package.mjs": "83053e2bd623cabfc1e99ec3982006e5ba4ff680ab68d603b9d9eb2bcaaf9a07",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "verifier:observations.rb": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab"
+        },
+        "trials": [
+          {
+            "original": "c454e8a705271125db35dd6f8052e50b75dddb4dfea36544104743d594c30e33",
+            "semantic": "3f851e4198cd5209511b4d9b33d9c5a9e9547612f447bca4a35d900c899cceeb"
+          },
+          {
+            "original": "9ef56d45c2adcdd058d6beafcc7a52c99b8658f7165bb2eba404d87f3dc5e4a4",
+            "semantic": "3f851e4198cd5209511b4d9b33d9c5a9e9547612f447bca4a35d900c899cceeb"
+          }
+        ],
+        "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "539257cf1fe95e5942e847c2a8af8ae3e3c5cef634eaf6117ddf32168b623ed2",
+            "install": {
+              "embeddedReceipt": "72769adf214ee4e117a8021593a554d934ea19cd061130b8ebd3169be8be0159",
+              "gem": "3d63a74524d1f9f301b79ce87274d9f32d40a4f8612a6f60e226ccd853e3969b",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "publicApi": "8d8ac527631752ad10420a637eac287235e9818bd43c0d93034a81a7df1b4dc8",
+              "runs": {
+                "boundary": {
+                  "client": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab",
+                  "observed": {
+                    "factory": [
+                      "Dials.checked",
+                      "factory"
+                    ],
+                    "first": 0,
+                    "first_unit": true,
+                    "io": [
+                      "Dials.nextUnit",
+                      "unit step"
+                    ],
+                    "recovered": [
+                      0,
+                      1
+                    ],
+                    "snapshots": [
+                      0,
+                      10000,
+                      10101,
+                      10101
+                    ],
+                    "state": "closed",
+                    "step": [
+                      "Dials.checkedNext",
+                      "step"
+                    ],
+                    "units": [
+                      true,
+                      true
+                    ]
+                  },
+                  "state": "closed",
+                  "stdout": "87888d38f042143451c5015d63a61c112dae7acd2f723abaeb5f191293f81b6d"
+                },
+                "original": {
+                  "client": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+                  "observed": "",
+                  "state": "closed",
+                  "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tool": [
+                "ruby",
+                "3.3.12"
+              ]
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 50077184,
+                  "path": "archives/dials-1.0.0-x86_64-linux.gem",
+                  "sha256": "3d63a74524d1f9f301b79ce87274d9f32d40a4f8612a6f60e226ccd853e3969b"
+                }
+              ],
+              "ecosystem": "rubygems",
+              "name": "dials",
+              "profile": "native-ruby-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "rubygems",
+              "version": "1.0.0"
+            },
+            "receipt": "3680e1eb4395a559407d93bb794d6e6a7b85a80164dc4d0d26d0883f13939a22",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a45f82795443f9caf70298"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/ruby-sync-package.mjs": "83053e2bd623cabfc1e99ec3982006e5ba4ff680ab68d603b9d9eb2bcaaf9a07",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:observations.rb": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab"
+          },
+          "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "539257cf1fe95e5942e847c2a8af8ae3e3c5cef634eaf6117ddf32168b623ed2",
+            "install": {
+              "embeddedReceipt": "72769adf214ee4e117a8021593a554d934ea19cd061130b8ebd3169be8be0159",
+              "gem": "3d63a74524d1f9f301b79ce87274d9f32d40a4f8612a6f60e226ccd853e3969b",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "publicApi": "8d8ac527631752ad10420a637eac287235e9818bd43c0d93034a81a7df1b4dc8",
+              "runs": {
+                "boundary": {
+                  "client": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab",
+                  "observed": {
+                    "factory": [
+                      "Dials.checked",
+                      "factory"
+                    ],
+                    "first": 0,
+                    "first_unit": true,
+                    "io": [
+                      "Dials.nextUnit",
+                      "unit step"
+                    ],
+                    "recovered": [
+                      0,
+                      1
+                    ],
+                    "snapshots": [
+                      0,
+                      10000,
+                      10101,
+                      10101
+                    ],
+                    "state": "closed",
+                    "step": [
+                      "Dials.checkedNext",
+                      "step"
+                    ],
+                    "units": [
+                      true,
+                      true
+                    ]
+                  },
+                  "state": "closed",
+                  "stdout": "87888d38f042143451c5015d63a61c112dae7acd2f723abaeb5f191293f81b6d"
+                },
+                "original": {
+                  "client": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+                  "observed": "",
+                  "state": "closed",
+                  "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tool": [
+                "ruby",
+                "3.3.12"
+              ]
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 50077184,
+                  "path": "archives/dials-1.0.0-x86_64-linux.gem",
+                  "sha256": "3d63a74524d1f9f301b79ce87274d9f32d40a4f8612a6f60e226ccd853e3969b"
+                }
+              ],
+              "ecosystem": "rubygems",
+              "name": "dials",
+              "profile": "native-ruby-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "rubygems",
+              "version": "1.0.0"
+            },
+            "receipt": "3680e1eb4395a559407d93bb794d6e6a7b85a80164dc4d0d26d0883f13939a22",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a45f82795443f9caf70298"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/ruby-sync-package.mjs": "83053e2bd623cabfc1e99ec3982006e5ba4ff680ab68d603b9d9eb2bcaaf9a07",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:observations.rb": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab"
+          },
+          "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+        }
+      ]
+    },
+    "reviewed-ir": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "src/release/ruby-sync-package.mjs": "83053e2bd623cabfc1e99ec3982006e5ba4ff680ab68d603b9d9eb2bcaaf9a07",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "verifier:observations.rb": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab"
+        },
+        "trials": [
+          {
+            "original": "a7f421ab9093ad49254b80419bacbc6c27f0c7b08c6708a0a0410328d2f5d459",
+            "semantic": "06fd83eb40b124f98019f261c9fd04d977a223bfb14ca1ae6c5c190f5b0f035d"
+          },
+          {
+            "original": "fb79afe4d89b3ff53c3fcab30d647fbd99157640d80ea7f7bfc7649d13ac7735",
+            "semantic": "06fd83eb40b124f98019f261c9fd04d977a223bfb14ca1ae6c5c190f5b0f035d"
+          }
+        ],
+        "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "abcf2504293886fd1fc941058f11449e957d6246b0944809be2f2b3c95e0b425",
+            "install": {
+              "embeddedReceipt": "579a7c6e8e021c3ea128e50099180dab80216f22afaf1bbc49d5c6d0b41b9bd7",
+              "gem": "69801279bb2a8c5465142cf8134b50dbbb5c8b7ea783e73f47282cbe9ec9fb27",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "publicApi": "8d8ac527631752ad10420a637eac287235e9818bd43c0d93034a81a7df1b4dc8",
+              "runs": {
+                "boundary": {
+                  "client": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab",
+                  "observed": {
+                    "factory": [
+                      "Dials.checked",
+                      "factory"
+                    ],
+                    "first": 0,
+                    "first_unit": true,
+                    "io": [
+                      "Dials.nextUnit",
+                      "unit step"
+                    ],
+                    "recovered": [
+                      0,
+                      1
+                    ],
+                    "snapshots": [
+                      0,
+                      10000,
+                      10101,
+                      10101
+                    ],
+                    "state": "closed",
+                    "step": [
+                      "Dials.checkedNext",
+                      "step"
+                    ],
+                    "units": [
+                      true,
+                      true
+                    ]
+                  },
+                  "state": "closed",
+                  "stdout": "87888d38f042143451c5015d63a61c112dae7acd2f723abaeb5f191293f81b6d"
+                },
+                "original": {
+                  "client": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+                  "observed": "",
+                  "state": "closed",
+                  "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tool": [
+                "ruby",
+                "3.3.12"
+              ]
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 50077184,
+                  "path": "archives/dials-1.0.0-x86_64-linux.gem",
+                  "sha256": "69801279bb2a8c5465142cf8134b50dbbb5c8b7ea783e73f47282cbe9ec9fb27"
+                }
+              ],
+              "ecosystem": "rubygems",
+              "name": "dials",
+              "profile": "native-ruby-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "rubygems",
+              "version": "1.0.0"
+            },
+            "receipt": "9a36ff4bc03f457e05d9191f64abc5fde2f7ab9bfabc14d1984caa21e6cf987a",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "40ff07e33b10a3f3f1f6d810fc1c4584cdef939cde22f86aa23b6ad30f067812"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/ruby-sync-package.mjs": "83053e2bd623cabfc1e99ec3982006e5ba4ff680ab68d603b9d9eb2bcaaf9a07",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:observations.rb": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab"
+          },
+          "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "abcf2504293886fd1fc941058f11449e957d6246b0944809be2f2b3c95e0b425",
+            "install": {
+              "embeddedReceipt": "579a7c6e8e021c3ea128e50099180dab80216f22afaf1bbc49d5c6d0b41b9bd7",
+              "gem": "69801279bb2a8c5465142cf8134b50dbbb5c8b7ea783e73f47282cbe9ec9fb27",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "publicApi": "8d8ac527631752ad10420a637eac287235e9818bd43c0d93034a81a7df1b4dc8",
+              "runs": {
+                "boundary": {
+                  "client": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab",
+                  "observed": {
+                    "factory": [
+                      "Dials.checked",
+                      "factory"
+                    ],
+                    "first": 0,
+                    "first_unit": true,
+                    "io": [
+                      "Dials.nextUnit",
+                      "unit step"
+                    ],
+                    "recovered": [
+                      0,
+                      1
+                    ],
+                    "snapshots": [
+                      0,
+                      10000,
+                      10101,
+                      10101
+                    ],
+                    "state": "closed",
+                    "step": [
+                      "Dials.checkedNext",
+                      "step"
+                    ],
+                    "units": [
+                      true,
+                      true
+                    ]
+                  },
+                  "state": "closed",
+                  "stdout": "87888d38f042143451c5015d63a61c112dae7acd2f723abaeb5f191293f81b6d"
+                },
+                "original": {
+                  "client": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+                  "observed": "",
+                  "state": "closed",
+                  "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tool": [
+                "ruby",
+                "3.3.12"
+              ]
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 50077184,
+                  "path": "archives/dials-1.0.0-x86_64-linux.gem",
+                  "sha256": "69801279bb2a8c5465142cf8134b50dbbb5c8b7ea783e73f47282cbe9ec9fb27"
+                }
+              ],
+              "ecosystem": "rubygems",
+              "name": "dials",
+              "profile": "native-ruby-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "rubygems",
+              "version": "1.0.0"
+            },
+            "receipt": "9a36ff4bc03f457e05d9191f64abc5fde2f7ab9bfabc14d1984caa21e6cf987a",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "40ff07e33b10a3f3f1f6d810fc1c4584cdef939cde22f86aa23b6ad30f067812"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/ruby-sync-package.mjs": "83053e2bd623cabfc1e99ec3982006e5ba4ff680ab68d603b9d9eb2bcaaf9a07",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:observations.rb": "c1c2a1826e1f93375977a7a6cb6d50cb80772f10be5b33fc6dea5a383b0e4fab"
+          },
+          "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-ruby-synchronous-iterator",
+  "verifier": "ba59c57f37fe2a231fa09aee85eaa2eacc417457"
+}

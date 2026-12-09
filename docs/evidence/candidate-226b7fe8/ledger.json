@@ -1819,6 +1819,34 @@
     },
     "voComment": 6325
   },
+  "rubyImmediate": {
+    "sha256": "03cbe5366b7de26d67cfe95b40eec76b8c4efb3e44d3bff7506bb0a10db11399",
+    "hosted": {
+      "attempt": 1,
+      "job": 148497812847,
+      "run": 48358388342,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 100217308,
+          "digest": "sha256:231d202d3aeeac713df7b7003443c949cd0acbc8f56fee354f47c1ab0986a3bd",
+          "id": 16311692037
+        },
+        "reviewed-ir": {
+          "bytes": 100234300,
+          "digest": "sha256:8969b66b3f35604c35f5cb3922e1ffccdec4cad97b4198b6b7fd4547974a1e91",
+          "id": 16312132076
+        }
+      }
+    },
+    "comparison": "fd48fafc8783c0d69b33e813f17b821174adc20afd9016a28c302e33f3883f31",
+    "log": "ea96139a5e12f9b760d14971d62b4300d503ccb3215f5334259d3b8e343b9596",
+    "verification": {
+      "run": 48359374591,
+      "job": 148501354596,
+      "artifact": 16312302362
+    },
+    "voComment": 6327
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

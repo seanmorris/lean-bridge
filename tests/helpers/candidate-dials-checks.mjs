@@ -4,6 +4,19 @@ import {dialsSites} from "../../scripts/lib/candidate-dials.mjs";
 import {rubyCursorBoundary,dialsRoutes} from "../../scripts/lib/candidate-dials.mjs";
 import {rubyDialsOrder,checkDialsInstall} from "../../scripts/lib/candidate-dials-replay.mjs";
 import {sha256} from "../../src/capsule/node.mjs";
+import {readFileSync} from "node:fs";
+import {rubyImmediateKeys,addRubyImmediateCells} from "../../scripts/lib/candidate-ruby-immediate-cells.mjs";
+
+test("Ruby iterator cells require both installed applications, an independent reinstall, and both clean builds",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),r=JSON.parse(read("ruby-immediate")),ledger=JSON.parse(read("ledger"));
+	const expected=dialsRoutes.map(k=>"ruby/iterator/"+k+"/signature");assert.deepEqual(rubyImmediateKeys(r),expected);
+	const map=new Map();assert.equal(addRubyImmediateCells(map,{},()=>assert.fail()),0);assert.equal(addRubyImmediateCells(map,ledger,read),2);assert.deepEqual([...map.keys()],expected);
+	const prior=new Map([[expected[1],"old"]]);assert.throws(()=>addRubyImmediateCells(prior,ledger,read));assert.equal(prior.size,1);
+	for(const mutate of [v=>{v.routes["reviewed-ir"].trials.pop();},v=>{v.reinstalled["ordinary-source"].runs.boundary.observed.recovered=[];},
+		v=>{v.routes["reviewed-ir"].trials[1].semantic.install.runs.original.state="open";},v=>{v.hosted.job=148501354596;}]){
+		const wrong=structuredClone(r);mutate(wrong);assert.throws(()=>rubyImmediateKeys(wrong));
+	}
+});
 
 test("Dials archive replay requires four ordered independent builds and original terminal digests",()=>{
 	const lines=[];for(const r of dialsRoutes)for(const p of ["first","second"]){
