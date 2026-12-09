@@ -626,6 +626,11 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6426);
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),306);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,584],[0,102,96],[0,136,108]]);
+	const readme=readFileSync(new URL("README.md",current),"utf8");
+	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
+	const [covered,required,missing]=totals,refused=families.proof.expectedCompilerRefusals;
+	assert.ok(readme.includes("**"+covered.toLocaleString("en-US")+" of "+required.toLocaleString("en-US")+" cases**"),"Update the published coverage total");
+	assert.ok(readme.includes("Of the "+missing+" without an installed receipt, "+(missing-refused)+" need consumer evidence; the other "+refused+" are proof-valued"),"Update the remaining cases");
 	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutHistoricalWitness,0),0);
 });
 
