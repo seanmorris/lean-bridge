@@ -4,8 +4,36 @@ import test from "node:test";
 import {sha256} from "../../src/capsule/node.mjs";
 import {verifyOwnedFieldPayload} from "../../scripts/lib/candidate-portable-owned-field-archive.mjs";
 import {ownedCheckedRecordLanguageSelection as select} from "./owned-checked-record-language-fixture.mjs";
-import {fieldHosts,fieldRoutes,portableOwnedCaller,portableOwnedFieldSites,checkPortableOwnedObservation} from "../../scripts/lib/candidate-portable-owned-fields.mjs";
+import {fieldHosts,fieldRoutes,portableOwnedCaller,portableOwnedFieldSites,portableOwnedTrees,checkPortableOwnedObservation,ownedFieldDigest as hash} from "../../scripts/lib/candidate-portable-owned-fields.mjs";
+import {portableOwnedFieldKeys} from "../../scripts/lib/candidate-portable-owned-field-cells.mjs";
+import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 const get=p=>readFileSync(new URL("../../"+p,import.meta.url));
+test("two complete field trials plan ten distinct cells; a receipt mismatch or missing relocation plans none",()=>{
+	// Synthetic archive identities exercise selection only. This data never enters the candidate ledger.
+	const candidate=corpusCandidate,verifier="c0ddd0d59afd8877a95768588cdcd1bba6131799";
+	const inputs={entry:sha256(get("tests/owned-checked-record-language-packaging.test.mjs")),source:sha256(get("tests/fixtures/onboarding/owned-checked-records/OwnedCheckedRecords.lean")),routes:{}};
+	const cases={},packages={};
+	for(const route of fieldRoutes){
+		const {reviewedIr,resultOnly}=select(route,fieldHosts),tree=portableOwnedTrees[route],binding=hash(route),hosts={},packs={};
+		const callers=Object.fromEntries(fieldHosts.map(h=>[h,portableOwnedCaller(get,h,!resultOnly)]));
+		inputs.routes[route]={tree,review:hash(reviewedIr),sites:portableOwnedFieldSites(reviewedIr,!resultOnly),callers};
+		for(const h of fieldHosts){
+			const n=h==="rust"?(resultOnly?3:218):(resultOnly?5:219),archive=hash([route,h]),model=hash(["model",route]),runtime=hash(h);
+			hosts[h]={archive,model,runtime,source:callers[h].sha256,checks:n,relocated:n};
+			packs[h]={archive,model,runtime,binding,sourceTree:tree,inner:hash(1),files:hash(2),contract:hash(3),publicFiles:hash(4),libraries:hash(5),...(h==="rust"?{lock:hash(6)}:{})};
+		}
+		cases[route]={receipt:hash([route]),tree,binding,hosts};packages[route]=packs;
+	}
+	const trials=["first","second"].map((pass,i)=>({pass,python:["3.11.18","3.12.16"][i],tap:hash(["tap",i]),report:hash(["report",i]),cases:structuredClone(cases)}));
+	const uploads=Object.fromEntries(["control",...fieldRoutes].map((k,i)=>[k,{upload:i+1,bytes:100,digest:"sha256:"+hash(k)}]));
+	const r={schemaVersion:1,scope:"installed-portable-owned-fields",candidate,verifier,inputs,trials,packages,comparison:hash({schemaVersion:1,candidate,verifier,inputs,trials}),
+		log:hash(7),hosted:{run:48341166603,job:148435700315,attempt:1,uploads}};
+	const result=portableOwnedFieldKeys(r);assert.equal(result.length,10);assert.ok(!result.some(x=>x.startsWith("python/subtype")));
+	for(const mutate of [s=>{s.trials[1].cases["ordinary-full"].hosts.ruby.relocated=0;},s=>{s.packages["ordinary-full"].rust.model=hash("unrelated");},
+		s=>{delete s.packages["ordinary-result-only"].python;},s=>{s.inputs.routes["ordinary-full"].sites.pop();},s=>{s.comparison=s.log;}]){
+		const bad=structuredClone(r);mutate(bad);assert.throws(()=>portableOwnedFieldKeys(bad));
+	}
+});
 test("a moved loader or swapped public field declaration cannot match the shipped adapter",()=>{
 	const module="lean_owned_checked_records";
 	for(const [host,entry,prefix] of [["python",module+"/__init__.py",module+"/"],["ruby","lib/owned.rb","lib/owned/"],["rust","src/lib.rs",""]]){
