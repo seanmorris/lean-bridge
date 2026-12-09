@@ -10,6 +10,7 @@ import {replayOwnedCheckedRecordHostedOutput} from "../tests/helpers/owned-check
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {fetchManagedOwnedOrigin,managedOwnedCounts,managedOwnedRoutes as routes,managedOwnedVerifier as verifier} from "./lib/candidate-managed-owned-origin.mjs";
 import {checkManagedOwnedPass,managedOwnedSelections} from "./lib/candidate-managed-owned-pass.mjs";
+import {ownedInstalledShapes} from "./lib/candidate-owned-installed-shapes.mjs";
 import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {assertCompileSteps} from "./lib/owned-clean-build-comparison.mjs";
 import {verifyManagedCandidateRoutes} from "./lib/owned-candidate-replay.mjs";
@@ -17,7 +18,7 @@ import {verifyManagedCandidateRoutes} from "./lib/owned-candidate-replay.mjs";
 const [group,run,job,file,...other]=process.argv.slice(2);
 assert.ok(Object.hasOwn(managedOwnedCounts,group) && /^\d+$/u.test(run) && /^\d+$/u.test(job) && file && !other.length,
 	"Expected: <php|jvm|dotnet> <run> <job> <new receipt path>");
-const origin=fetchManagedOwnedOrigin(group,{run:Number(run),job:Number(job)}),lane=ownedCheckedRecordHostedLanes[group];
+const origin=fetchManagedOwnedOrigin(group,{run: Number(run),job: Number(job)}),lane=ownedCheckedRecordHostedLanes[group];
 const hash=obj=>sha256(canonicalJson(obj)), json=async p=>{const b=await readFile(p),o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
 const output=resolve(file), lookup=p=>execFileSync("git",["show",candidate+":"+p]);
 const selections=await managedOwnedSelections(group,lookup);
@@ -27,15 +28,18 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 	assert.deepEqual([c.schemaVersion,c.verifier,c.candidate,c.group],[1,verifier,candidate,group]);
 	assert.deepEqual(c.builds.map(hash),origin.builds);assert.deepEqual(c.builds[0],c.builds[1]);
 	const work=await mkdtemp(join(tmpdir(),"managed-owned-checks-"));
-	try {
-		const root=join(work,lane.packaging),ci=join(work,lane.ci);await mkdir(ci,{recursive:true});
-		for(const route of routes) {
-			const h=join(root,lane.evidence,route,"handoff");await mkdir(dirname(h),{recursive:true});
+	try
+{
+		const root=join(work,lane.packaging),ci=join(work,lane.ci);await mkdir(ci,{recursive: true});
+		for(const route of routes)
+{
+			const h=join(root,lane.evidence,route,"handoff");await mkdir(dirname(h),{recursive: true});
 			// Keep one authenticated handoff per route, without copying or expanding it twice.
 			await withBoundedCandidateArchive(origin.uploads[route],null,96,dir=>rename(dir,h));
-		}
-		const observations=[];
-		for(const [i,pass] of ["first","second"].entries()) {
+}
+		const observations=[],shapeInputs=[];
+		for(const [i,pass] of ["first","second"].entries())
+{
 			const dir=join(meta,pass),files=["packages.json","run.tap","toolchain.log","replay.json",...routes.map(r=>r+"-receipt.json")];
 			assert.deepEqual((await readdir(dir)).sort(),files.sort());
 			for(const [from,to] of [["packages.json",join(root,lane.report)],["run.tap",join(ci,"acceptance.log")],["toolchain.log",join(ci,"toolchain.log")]])
@@ -48,11 +52,24 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 				await Promise.all(observed.routes.map(r=>json(join(root,r.path,"package-set-receipt.json")))),
 				await Promise.all(routes.map(r=>json(join(dir,r+"-receipt.json")))),selections);
 			observations.push(observed);
-		}
+			if(group==="php") shapeInputs.push({raw: await readFile(join(root,lane.report)),observed});
+}
 		assert.deepEqual(observations[0].routes,observations[1].routes);
-		const uploads=Object.fromEntries(Object.entries(origin.uploads).map(([k,a])=>[k,{id:a.id,bytes:a.size_in_bytes,digest:a.digest}]));
-		return {schemaVersion:1,scope:"managed-owned-checked-records",candidate,verifier,group,hosted:{...origin.hosted,uploads},
-			log:origin.log,comparison:origin.comparison,builds:origin.builds,routes:c.builds[0],observations};
-	} finally {await rm(work,{recursive:true});}
+		const uploads=Object.fromEntries(Object.entries(origin.uploads).map(([k,a])=>[k,{id: a.id,bytes: a.size_in_bytes,digest: a.digest}]));
+		return {
+			schemaVersion: 1
+			, scope: "managed-owned-checked-records"
+			, candidate
+			, verifier
+			, group
+			, hosted: {...origin.hosted,uploads}
+			, log: origin.log
+			, comparison: origin.comparison
+			, builds: origin.builds
+			, routes: c.builds[0]
+			, observations,
+			...(group==="php"?{sites: await ownedInstalledShapes(group,candidate,root,shapeInputs,lookup)}:{})};
+} finally
+{await rm(work,{recursive: true});}
 });
-const bytes=canonicalJson(compact);await writeFile(output,bytes,{flag:"wx"});console.log("Verified both "+group+" installed trials: "+sha256(bytes));
+const bytes=canonicalJson(compact);await writeFile(output,bytes,{flag: "wx"});console.log("Verified both "+group+" installed trials: "+sha256(bytes));
