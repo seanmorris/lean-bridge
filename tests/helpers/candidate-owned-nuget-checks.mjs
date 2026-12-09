@@ -38,6 +38,28 @@ test("full and result-only CLR observations require their own installed source c
 	assert.throws(()=>installedOwnedCaller("dotnet",false,p=>read(p.replace("result-only-dotnet.cs","dotnet.cs"))));
 });
 
+test("the four original NuGet archives qualify twenty positions and reject substituted installations",()=>{
+	const load=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const ledger=JSON.parse(load("ledger")),raw=load("owned-nuget"),m=new Map();
+	assert.equal(addOwnedManagedCells(m,ledger,load,"dotnet"),20);
+	for(const route of ["ordinary-source","reviewed-ir"])
+	{
+		assert.ok(m.has("dotnet/checked-record/"+route+"/field"));assert.ok(m.has("dotnet/proof/"+route+"/callback-result"));
+		assert.ok(!m.has("dotnet/resource/"+route+"/result"));
+	}
+	for(const mutate of [
+		r=>{r.sites.rows[0].api.layout="";}
+		, r=>{r.hosted.job++;}
+		, r=>{r.observations[1].routes[2]=r.observations[1].routes[0];}
+		, r=>{r.sites.rows[2].contract.callback=null;}
+	])
+	{
+		const r=JSON.parse(raw);mutate(r);
+		const changed=Buffer.from(canonicalJson(r)),pin={...ledger.ownedNuget,receipt: sha256(changed)},none=new Map();
+		assert.throws(()=>addOwnedManagedCells(none,{...ledger,ownedNuget: pin},()=>changed,"dotnet"));assert.equal(none.size,0);
+	}
+});
+
 test("a predecessor or another managed lane cannot qualify a NuGet installation",()=>{
 	const current="226b7fe8db2bfef130b0587bcfabd9b218e1f759",map=new Map();
 	const old=readFileSync(new URL("../../docs/evidence/candidate-95fcc027/dotnet.json",import.meta.url));
