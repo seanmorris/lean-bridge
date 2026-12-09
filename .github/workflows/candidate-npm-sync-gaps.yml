@@ -50,7 +50,7 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          for project in Pulls Gauge; do node ../verifier/scripts/build-candidate-npm-sync-gaps.mjs "$PWD" "$project" --preflight; done
+          for project in Pulls Gauge; do node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" "$project" --preflight; done
           bash scripts/bootstrap-toolchains.sh
       - name: Build the pinned ordinary Wasm runtime once
         id: sdk
@@ -73,7 +73,7 @@ jobs:
           node_bin=$(dirname "$(command -v node)")
           source scripts/env.sh
           export PATH="$node_bin:$PATH"
-          node ../verifier/scripts/build-candidate-npm-sync-gaps.mjs "$PWD" Pulls "$GITHUB_WORKSPACE/pulls"
+          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Pulls "$GITHUB_WORKSPACE/pulls"
       - name: Retain both pairs of exact Pulls archives
         if: ${{ !cancelled() && steps.pulls.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -89,7 +89,7 @@ jobs:
           node_bin=$(dirname "$(command -v node)")
           source scripts/env.sh
           export PATH="$node_bin:$PATH"
-          node ../verifier/scripts/build-candidate-npm-sync-gaps.mjs "$PWD" Gauge "$GITHUB_WORKSPACE/gauge"
+          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Gauge "$GITHUB_WORKSPACE/gauge"
       - name: Retain Gauge and peer archives
         if: ${{ !cancelled() && steps.gauge.outcome == 'success' }}
         uses: actions/upload-artifact@v7

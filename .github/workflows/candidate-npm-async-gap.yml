@@ -1,0 +1,91 @@
+name: Twice-built asynchronous cursor releases
+on: create
+permissions:
+  contents: read
+jobs:
+  releases:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-async-gap/{0}', github.sha) }}
+    name: Build both original asynchronous Workshop cursor releases twice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_WASM_RUNTIME_PROFILE: threaded-task
+      LEAN_WASM_RUNTIME_FACET: core
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LEAN_NUM_THREADS: '1'
+      EMCC_CORES: '1'
+      BINARYEN_CORES: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /package.json
+            /tests/helpers/
+            /tests/fixtures/candidate-npm-gap-reviews/
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify the independent cursor author inputs and install the pinned tooling
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Workshop --preflight
+          bash scripts/bootstrap-toolchains.sh
+      - name: Prepare the locked pthread compiler and shared runtime once
+        timeout-minutes: 75
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          source scripts/lean-runtime-config.sh
+          export PATH="$node_bin:$PATH"
+          bash scripts/build-lean-runtime.sh
+          export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_JS_THREAD_CORE="$PWD/build/lean-runtime/${LEAN_WASM_RUNTIME_BUILD_ID}+core"
+          node scripts/prepare-javascript-task-init.mjs "$PWD/.toolchains/lean4-src" "$LEAN_BRIDGE_JS_THREAD_CORE" "$LEAN_WASM_EMSDK" "$RUNNER_TEMP/verified-init"
+          export LEAN_BRIDGE_JS_THREAD_INIT="$RUNNER_TEMP/verified-init/libTaskInit.a"
+          node scripts/prepare-javascript-task-sdk.mjs "$RUNNER_TEMP/verified-task-sdk"
+      - name: Compile both cursor author routes twice
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_JS_TASK_INPUTS="$RUNNER_TEMP/verified-task-sdk"
+          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Workshop "$GITHUB_WORKSPACE/workshop"
+      - name: Retain both pairs of exact Workshop cursor archives
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-workshop-cursor-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: workshop/
+          if-no-files-found: error
+          retention-days: 30
