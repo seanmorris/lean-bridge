@@ -1,0 +1,34 @@
+/** @file A fixture, class of returns, or green CI job is not a substitute for these exact installed fields. */
+import assert from "node:assert/strict";
+import test from "node:test";
+import {readFileSync} from "node:fs";
+import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-nuget-packet-cells.mjs";
+import {addPortablePacketFields,portablePacketKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+const suites=[
+	["nuget-packet-fields","nugetPacketFields",addNugetPacketFields,nugetPacketKeys,["dotnet"],[
+		r=>{r.suites.aliases.originals.second.launches["reviewed-ir"].launches[1].stdout="";},
+		r=>{r.suites.variants.originals.first.launches["ordinary-source"].sdkList.stdout="installed SDK";},
+		r=>{r.suites.variants.originals.second.launches["ordinary-source"].receipt=r.suites.aliases.rows[0].receipt;},
+		r=>{delete r.hosted.uploads["aliases-first"];}
+	]],["portable-packet-fields","portablePacketFields",addPortablePacketFields,portablePacketKeys,["python","ruby","rust"],[
+		r=>{r.suites.variants.records["ordinary-source"].first.trial.clients.rust[0].probes.errors[0].code="E0432";},
+		r=>{r.suites.aliases.records["reviewed-ir"].second.trial.clients.python.pop();},
+		r=>{r.suites.variants.fields.pop();},
+		r=>{r.suites.aliases.records["ordinary-source"].second.trial.clients.ruby[0].observations[1].outputs[1]="";},
+		r=>{delete r.hosted.uploads["variants-second-ordinary-source"];}
+	]]
+];
+for(const [name,id,add,check,hosts,changes] of suites){
+	test(name+" grants only the exact expected field keys; duplicate ledger entries roll back",()=>{
+		const wanted=hosts.flatMap(h=>["alias","list","variant"].flatMap(s=>["ordinary-source","reviewed-ir"].map(p=>[h,s,p,"field"].join("/")))).sort();
+		const m=new Map();assert.equal(add(m,{},()=>assert.fail()),0);assert.equal(add(m,ledger,read),wanted.length);assert.deepEqual([...m.keys()].sort(),wanted);
+		const partial=new Map([[wanted.at(-1),"existing"]]);assert.throws(()=>add(partial,ledger,read));assert.deepEqual([...partial],[[wanted.at(-1),"existing"]]);
+	});
+	test(name+" rejects incomplete installs, unverifiable originals and repinned edits",()=>{
+		for(const change of changes){const r=JSON.parse(read(name));change(r);assert.throws(()=>check(r));}
+		const r=JSON.parse(read(name));r.log="e".repeat(64);const b=Buffer.from(canonicalJson(r));
+		const m=new Map();assert.throws(()=>add(m,{...ledger,[id]:{...ledger[id],log:r.log,sha256:sha256(b)}},()=>b));assert.equal(m.size,0);
+	});
+}

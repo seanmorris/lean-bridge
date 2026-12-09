@@ -1128,6 +1128,118 @@
     },
     "voComment": 6275
   },
+  "portablePacketFields": {
+    "sha256": "3800e7b5b264d3eacb127147b8523dadf1ae37fa2026650ed499d2c83e3f7fee",
+    "hosted": {
+      "attempt": 1,
+      "job": 148269058009,
+      "run": 48294163640,
+      "uploads": {
+        "aliases-control": {
+          "bytes": 3744232,
+          "digest": "sha256:147d1a1a48d4de03537c3007afb5cf11c063395e9e576f5ae5961efae835f889",
+          "upload": 16280071258
+        },
+        "aliases-first-ordinary-source": {
+          "bytes": 153002098,
+          "digest": "sha256:fde6611f21dbba038258690d2070b887e83119c79ae84368d66bab4995e8664e",
+          "upload": 16277679628
+        },
+        "aliases-first-reviewed-ir": {
+          "bytes": 153022571,
+          "digest": "sha256:5043c1f2097adf5242f2032ca456009349cc5ce62dad5eaa6b475a806b5a64ed",
+          "upload": 16277499814
+        },
+        "aliases-second-ordinary-source": {
+          "bytes": 153002098,
+          "digest": "sha256:765b461678d95e1bb6be58f0c3d13fef259c457fc94b4437925212d180a1dd0e",
+          "upload": 16277264926
+        },
+        "aliases-second-reviewed-ir": {
+          "bytes": 153022571,
+          "digest": "sha256:8c3a5b606b15f57c619c33feba1d3e4c3feb50f0265536bdc7d19fc3cb34db3e",
+          "upload": 16277419874
+        },
+        "variants-control": {
+          "bytes": 3784060,
+          "digest": "sha256:093bd5d7a79c82ea9a45bb82688aeaff8af13453b55d16e414b34becc27489d9",
+          "upload": 16280396216
+        },
+        "variants-first-ordinary-source": {
+          "bytes": 153026552,
+          "digest": "sha256:f1babb7626622ea6e0ead665051f11ee7b7c8c0239573a72af6d7e8af488944f",
+          "upload": 16281330461
+        },
+        "variants-first-reviewed-ir": {
+          "bytes": 153048312,
+          "digest": "sha256:e1de5dbdc9b82f598d24f2e0101dc5b3aa98256e3cb0aec02f21dbf2e1aec935",
+          "upload": 16281220613
+        },
+        "variants-second-ordinary-source": {
+          "bytes": 153026552,
+          "digest": "sha256:60fba9b611e59fb5fb845a78dba9d920216c77012ca437ff1d46ad30c2e2cafa",
+          "upload": 16280960991
+        },
+        "variants-second-reviewed-ir": {
+          "bytes": 153048312,
+          "digest": "sha256:f5fd50e66e7ea2accac2cce379ff332809384f8e7465c3980678fcaf01512667",
+          "upload": 16281155779
+        }
+      }
+    },
+    "log": "ff6082d0c6980cf2bd8e22d4c74ebea306243bcfef74cb859d836618cec8a844",
+    "comparison": {
+      "aliases": "7aeb297ded409cbc4b29cd97a2a3e4cc70365e5dc469b8457f5bd973a660e2fd",
+      "variants": "084a80ec9c609d31ad3eb95c71d798bc6ef03a298de15b09b1bf6bbccc8bc325"
+    },
+    "voComment": 6279
+  },
+  "nugetPacketFields": {
+    "sha256": "6ea07a6e48b75ab80e39b90e9d882163517e56824548d73a2e66fd20dd40702a",
+    "hosted": {
+      "attempt": 1,
+      "job": 148273055951,
+      "run": 48295316004,
+      "uploads": {
+        "aliases-control": {
+          "bytes": 3847,
+          "digest": "sha256:6f944c44d4a25e8702eeb4896d82b11fe61124d9b3f8f11712ca67b8dd72ab84",
+          "id": 16280626588
+        },
+        "aliases-first": {
+          "bytes": 103457555,
+          "digest": "sha256:b77a643de6ee4425110fc96364e0649cf0c5313b84bd61b967573d75eb1935a0",
+          "id": 16280676475
+        },
+        "aliases-second": {
+          "bytes": 103457555,
+          "digest": "sha256:8078f4380356f6f32511a9a1a79ccbd61710fb34322f759fc7178f21f0283209",
+          "id": 16278999533
+        },
+        "variants-control": {
+          "bytes": 3647,
+          "digest": "sha256:fe490aaab6ac60e1e339dcad5b3e2065d8281ba66c1b025cecbb1f855bb649b8",
+          "id": 16281960025
+        },
+        "variants-first": {
+          "bytes": 103500426,
+          "digest": "sha256:23b2e0b1a444865bd36bae4e52bbef18605ceed6dd1cb555523736993b2820bf",
+          "id": 16281720058
+        },
+        "variants-second": {
+          "bytes": 103500426,
+          "digest": "sha256:3282219184c4476862f2d692b55b2c2ab9d60919d5fc1a2a4efe9f251037f322",
+          "id": 16280992413
+        }
+      }
+    },
+    "log": "6b5f1baa97145b0f32b51f4a0acd59538cc7f4a1924e926e42514ab894d3d30e",
+    "comparison": {
+      "aliases": "1f7ef8731287ccd964ff3fe8ef0756cb633972a5ecc68de3bc7ee5c1e8b2d74c",
+      "variants": "fb42008b04a2c35fd35724c07733255561c777e3cb0f311633bd2e67ff04e40f"
+    },
+    "voComment": 6280
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

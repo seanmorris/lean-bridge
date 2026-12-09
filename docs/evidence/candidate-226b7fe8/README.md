@@ -2,7 +2,14 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,262 of 6,732 cases**. Of the 470 without an installed receipt, 436 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,286 of 6,732 cases**. Of the 446 without an installed receipt, 412 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [Python, Ruby and Rust job](https://github.com/seanmorris/lean-bridge/actions/runs/48294163640/job/148269058009) and the [C# job](https://github.com/seanmorris/lean-bridge/actions/runs/48295316004/job/148273055951) add 24 packet field cases across both authoring routes. Moving the wheel, gem or crate preserved the mutable list's copy and the aliased integer's 32-bit rollover; Rust rejected incorrect assignments at the named fields. The [portable receipt](portable-packet-fields.json) includes CPython 3.11 and 3.12. The [NuGet receipt](nuget-packet-fields.json) records C# reading the returned fields on a runtime with no SDK, as well as the compiler diagnostics from the package installation. To replay the original uploads, use new output paths:
+
+```sh
+node scripts/replay-candidate-portable-packets.mjs "$CANDIDATE_CHECKOUT" 589f6671038dbcc7f02097a06bbb576dbb33075a 48294163640 148269058009 build/replayed-portable-packets.json
+node scripts/replay-candidate-nuget-packet-fields.mjs "$CANDIDATE_CHECKOUT" build/replayed-nuget-packets.json
+```
 
 The [Java and Kotlin packet job](https://github.com/seanmorris/lean-bridge/actions/runs/48290197146/job/148255348498) adds 12 field cases. Each language observed an aliased count change from 41 to 42 and read the variant and list fields of a returned packet. Mutating the caller’s list did not change the copy. Kotlin also called its own public API instead of relying solely on Java interop. The [receipt](jvm-packet-fields.json) ties both clean builds on both authoring routes to their original JARs, POMs, compiler checks and relocated runtime-only launches. Replay it with `node scripts/replay-candidate-jvm-packet-fields.mjs "$CANDIDATE_CHECKOUT" build/replayed-jvm-packets.json` using a new output path.
 
