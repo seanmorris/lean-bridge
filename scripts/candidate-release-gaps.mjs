@@ -119,6 +119,7 @@ import {addPhpRecursiveCells} from "./lib/candidate-php-recursive-cells.mjs";
 import {addWitRecursiveCells} from "./lib/candidate-wit-recursive-cells.mjs";
 import {addPerlRecursiveCells} from "./lib/candidate-perl-recursive-cells.mjs";
 import {addZendRecursiveCells} from "./lib/candidate-zend-recursive-cells.mjs";
+import {addZendCallbackCells} from "./lib/candidate-zend-callback-cells.mjs";
 import {addManagedCheckedCells} from "./lib/candidate-managed-checked-cells.mjs";
 import {addManagedReplyCells} from "./lib/candidate-managed-reply-cells.mjs";
 import {addPerlCheckedCells} from "./lib/candidate-perl-checked-cells.mjs";
@@ -269,6 +270,7 @@ if(key==="226b7fe8")
 	addWitRecursiveCells(exact,ledger,read);
 	addPerlRecursiveCells(exact,ledger,read);
 	addZendRecursiveCells(exact,ledger,read);
+	addZendCallbackCells(exact,ledger,read);
 	addManagedCheckedCells(exact,ledger,read);
 	addManagedReplyCells(exact,ledger,read);
 	addPerlCheckedCells(exact,ledger,read);

@@ -12,6 +12,7 @@ import {addPerlPacketCells,perlPacketReceiptKeys} from "../../scripts/lib/candid
 import {addStationCells,stationReceiptKeys} from "../../scripts/lib/candidate-station-receipt.mjs";
 import {addRustPairCells,rustPairReceiptKeys} from "../../scripts/lib/candidate-rust-pair-receipt.mjs";
 import {addPerlEnvelopeCells,verifyPerlEnvelopeReceipt} from "../../scripts/lib/candidate-perl-envelope-receipt.mjs";
+import {addZendCallbackCells,verifyZendCallbackSuite} from "../../scripts/lib/candidate-zend-callback-cells.mjs";
 import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
@@ -711,17 +712,38 @@ test("CPAN recursive Envelope admits only the installed field on two independent
 	const changed=structuredClone(l);changed.perlRecursiveEnvelope.verification.job++;assert.throws(()=>addPerlEnvelopeCells(new Map(),changed,receiptBytes));
 });
 
+test("PHP-Wasm credits only callback parameters and results from both independently reinstalled refinements",()=>{
+	const ledger=JSON.parse(receiptBytes("ledger")),exact=new Map();
+	assert.equal(addZendCallbackCells(exact,{},receiptBytes),0);
+	assert.equal(addZendCallbackCells(exact,ledger,receiptBytes),8);
+	const keys=["fin","subtype"].flatMap(shape=>["ordinary-source","reviewed-ir"].flatMap(route=>
+		["callback-parameter","callback-result"].map(position=>["php-wasm",shape,route,position].join("/"))));
+	assert.deepEqual([...exact.keys()],keys);
+	const collided=new Map([[keys.at(-1),true]]);
+	assert.throws(()=>addZendCallbackCells(collided,ledger,receiptBytes));assert.equal(collided.size,1);
+	for(const mutate of [x=>x.fresh[0].sha256=x.fresh[0].original,
+		x=>x.routes["ordinary-source"].trials.first.clients["php-wasm"].rows[1].executions.pop(),
+		x=>x.routes["reviewed-ir"].trials.second.release.contract[0].direction="host",
+		x=>x.routes["reviewed-ir"].packages.zend.archives.runtime=x.routes["ordinary-source"].packages.zend.archives.api]){
+		const r=JSON.parse(receiptBytes("zend-callback-subtype"));mutate(r);assert.throws(()=>verifyZendCallbackSuite(r,"subtype"));
+	}
+	const failed=new Map(),altered=structuredClone(ledger);altered.zendRefinedCallbacks.sha256="0".repeat(64);
+	assert.throws(()=>addZendCallbackCells(failed,altered,receiptBytes));assert.equal(failed.size,0);
+	const switchSuite=n=>receiptBytes(n==="zend-callback-subtype"?"zend-callback-fin":n);
+	assert.throws(()=>addZendCallbackCells(failed,ledger,switchSuite));assert.equal(failed.size,0);
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
-	assert.equal(families["checked-value"].withCandidateSlice,608);
+	assert.equal(families["checked-value"].withCandidateSlice,616);
 	assert.equal(families.generic.withCandidateSlice,152);
 	assert.equal(families.primitive.withCandidateSlice,3230);
 	assert.equal(families.collection.withCandidateSlice,1512);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6478);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),254);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6486);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),246);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,590],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
