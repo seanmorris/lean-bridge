@@ -8,6 +8,16 @@ import {packetApi} from "../../scripts/lib/candidate-portable-packet-api.mjs";
 import {rubyAliasReviewedIr} from "./ruby-alias-fixture.mjs";
 import {rubyVariantReviewedIr} from "./ruby-variant-fixture.mjs";
 import {recursiveReviewedIr} from "./recursive-fixture.mjs";
+import {packetProducerSpec} from "../../scripts/lib/candidate-portable-packet-replay.mjs";
+
+test("the recursive field replay cannot consume an alias or variant job or a sibling's archives",()=>{
+	const sha="0".repeat(40),only=packetProducerSpec(sha,true),older=packetProducerSpec(sha);
+	assert.deepEqual(Object.keys(only.batches),["recursive"]);assert.deepEqual(Object.keys(older.batches),["aliases","variants"]);
+	assert.notEqual(only.tag,older.tag);
+	assert.deepEqual(Object.keys(only.uploads),["recursive-control","recursive-first-ordinary-source","recursive-first-reviewed-ir","recursive-second-ordinary-source","recursive-second-reviewed-ir"]);
+	assert.ok(only.steps.includes("Run both clean recursive builds and all portable packet callers"));
+	assert.ok(!Object.keys(older.uploads).some(k=>Object.hasOwn(only.uploads,k)));
+});
 
 for(const host of ["python","ruby","rust"])test(host+" exposes the recursive Envelope.tree member through its installed entry point",async()=>{
 	const name=host[0].toUpperCase()+host.slice(1),generator=await import("../../src/backends/"+host+"/copied-graph-package.mjs");

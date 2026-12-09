@@ -7,17 +7,19 @@ import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {portablePacketInputs,portablePacketRoutes as routes} from "./lib/candidate-portable-packet-inputs.mjs";
-import {packetArtifacts,packetBuilds,packetControl,packetProducerSpec,portableSuites} from "./lib/candidate-portable-packet-replay.mjs";
+import {packetArtifacts,packetBuilds,packetControl,packetProducerSpec} from "./lib/candidate-portable-packet-replay.mjs";
 
-const [checkout,verifier,r,j,out,...extra]=process.argv.slice(2);assert.ok(checkout&&out&&!extra.length);
-assert.match(verifier,/^[0-9a-f]{40}$/u);const ids={run:Number(r),job:Number(j)},spec=packetProducerSpec(verifier);
+const [checkout,verifier,r,j,out,...extra]=process.argv.slice(2),recursive=extra[0]==="--recursive-field";assert.ok(checkout&&out);assert.deepEqual(extra,recursive?["--recursive-field"]:[]);
+assert.match(verifier,/^[0-9a-f]{40}$/u);const ids={run:Number(r),job:Number(j)},spec=packetProducerSpec(verifier,recursive);
 const origin=fetchCandidateTrialOrigin(spec,ids),cwd=await realpath(checkout),uploads={},suites={};
+const sourceRepo=process.env.LEAN_BRIDGE_PACKET_PRODUCER_CHECKOUT?await realpath(process.env.LEAN_BRIDGE_PACKET_PRODUCER_CHECKOUT):cwd;
+if(sourceRepo!==cwd)assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd:sourceRepo,encoding:"utf8"}).trim(),verifier);
 const hash=v=>sha256(canonicalJson(v));
 const inspect=(key,fn)=>{const a=origin.uploads[key];uploads[key]={upload:a.id,bytes:a.size_in_bytes,digest:a.digest};return withBoundedCandidateArchive(a,null,spec.uploads[key][1],fn);};
-for(const suite of portableSuites){
+for(const suite of Object.keys(spec.batches)){
 	const inputs=await portablePacketInputs(cwd,suite);
 	for(const [p,d] of Object.entries(inputs.sources).filter(([p])=>p.startsWith("verifier:"))){
-		assert.equal(sha256(execFileSync("git",["show",verifier+":tests/fixtures/candidate-portable-packets/"+p.slice(9)],{cwd})),d);
+		assert.equal(sha256(execFileSync("git",["show",verifier+":tests/fixtures/candidate-portable-packets/"+p.slice(9)],{cwd:sourceRepo})),d);
 	}
 	const state=await inspect(suite+"-control",root=>packetControl(root,suite,inputs,verifier));
 	const records={};

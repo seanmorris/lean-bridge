@@ -16,11 +16,14 @@ import {packetApi} from "./candidate-portable-packet-api.mjs";
 import {readTrialJson} from "./candidate-trial-handoff.mjs";
 const hash=v=>sha256(canonicalJson(v)),receiptName="package-set-receipt.json";
 export const packetBuilds=["first","second"],portableSuites=["aliases","variants"];
-export const packetProducerSpec=(verifier)=>({verifier,workflow:"candidate-portable-packets.yml",tag:"ci/vo1224-portable-packets/",groups:routes,
+export function packetProducerSpec(verifier,recursive=false){
+	const selected=recursive?["recursive"]:portableSuites;
+	return {verifier,workflow:"candidate-portable-packets.yml",tag:recursive?"ci/vo1224-portable-recursive-field/":"ci/vo1224-portable-packets/",groups:routes,
 	title:"Installed packet members in Python Ruby and Rust",
-	steps:["Check out the verifier","Check out the immutable candidate","Check the exact inputs and install pinned Lean and Rust","Select pinned downstream tools","Prepare the locked Python support wheel",...portableSuites.flatMap(s=>["Run both clean "+s+" builds and all portable packet callers","Retain "+s+" packet control evidence",...packetBuilds.flatMap(p=>routes.map(r=>"Retain "+s+" "+p+" "+r+" packet archives"))])],
-	batches:Object.fromEntries(portableSuites.map(s=>[s,{start:"clean portable-packet-"+s+" build and installed packet callers",finish:"Verified portable-packet-"+s+" packet routes: "}])),
-	uploads:Object.fromEntries(portableSuites.flatMap(s=>["control",...packetBuilds.flatMap(p=>routes.map(r=>p+"-"+r))].map(k=>[s+"-"+k,["portable-packet-"+s+"-"+k+"-",k==="control"?24:220]])))});
+	steps:["Check out the verifier","Check out the immutable candidate","Check the exact inputs and install pinned Lean and Rust","Select pinned downstream tools","Prepare the locked Python support wheel",...selected.flatMap(s=>["Run both clean "+s+" builds and all portable packet callers","Retain "+s+" packet control evidence",...packetBuilds.flatMap(p=>routes.map(r=>"Retain "+s+" "+p+" "+r+" packet archives"))])],
+	batches:Object.fromEntries(selected.map(s=>[s,{start:"clean portable-packet-"+s+" build and installed packet callers",finish:"Verified portable-packet-"+s+" packet routes: "}])),
+	uploads:Object.fromEntries(selected.flatMap(s=>["control",...packetBuilds.flatMap(p=>routes.map(r=>p+"-"+r))].map(k=>[s+"-"+k,["portable-packet-"+s+"-"+k+"-",k==="control"?24:220]])))};
+}
 
 export async function packetControl(root,suite,inputs,verifier){
 	const lane=portablePacketPins[suite],groups={},staged={},want=[];
@@ -62,6 +65,11 @@ export async function packetArtifacts(root,suite,route,pass,state,inputs){
 	const conf=await readVerifiedPackageSetReceipt({receiptPath:join(root,receiptName)});assert.deepEqual(conf.receipt,receipt);assert.equal(conf.result.receiptSha256,t.release.receipt);
 	assert.deepEqual(await nativeArtifactPaths(root),[receiptName,receiptName+".sha256",...Object.values(t.release.archives).map(a=>a.path)].sort());
 	const publication={hosts,name:suite+"-api",module:"lean_"+suite,library:"lib"+suite+".so",paths:{python:"lean_"+suite+"/__init__.pyi",ruby:"lib/lean_bridge/"+suite+".rb",rust:"src/lib.rs"},checkApi:(h,text)=>packetApi(suite,h,text)};
+	if(suite==="recursive")publication.checkPackage=(get,base)=>{
+		const adapter=JSON.parse(get(base+"native-c-adapter.json"));
+		assert.deepEqual(adapter.copiedGraph,{schemaVersion:1,layoutSha256:portablePacketPins.recursive.layout});
+		assert.equal(adapter.library,publication.library);
+	};
 	const packages=await portableDependentArchive(root,receipt,modelBytes,vendor,registry,dependency,publication);
 	const row=t.clients.rust[0].probes;assert.deepEqual([row.exit,row.source,row.sites],[101,sha256(inputs.invalid),packetRejections(suite,inputs.invalid,row.errors)]);
 	const hostsAndSources=Object.fromEntries(Object.entries(hosts).map(([h,s])=>[h,{...s,source:sha256(inputs.client[h])}]));

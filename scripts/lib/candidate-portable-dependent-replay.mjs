@@ -23,6 +23,7 @@ export async function portableDependentArchive(dir,receipt,modelBytes,vendor,reg
 		assert.deepEqual(JSON.parse(get(base+"component/binding-ir.json")),m.bindingIr);
 		assert.deepEqual([embedded.name,embedded.version,embedded.sourceIdentity,embedded.bindingIrSha256,embedded.runtimeIdentity],[p.name,p.version,m.sourceIdentity,m.bindingIrSha256,p.runtimeIdentity]);
 		assert.equal(sha256(get(base+"runtime.json")),p.runtimeIdentity);
+		if(publication.checkPackage)await publication.checkPackage(get,base);
 		if(publication.checkComponent)await publication.checkComponent(get,base+"component/");
 		const text=get(publication.paths[h]),api=publication.checkApi(h,text.toString());
 		const libs=[...members].filter(([f])=>basename(f)===publication.library);assert.equal(libs.length,1);const [[,elf]]=libs;assert.deepEqual(elf.subarray(0,6),Buffer.from([127,69,76,70,2,1]));
