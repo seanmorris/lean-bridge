@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import test from "node:test";
+import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
+import {hostRecordInputs,recordFieldLanes} from "../../scripts/lib/candidate-host-record-inputs.mjs";
+import {checkClrFieldContract} from "../../scripts/lib/candidate-clr-field-archive.mjs";
+const read=p=>execFileSync("git",["show",corpusCandidate+":"+p],{cwd:process.env.LEAN_BRIDGE_FIELD_INPUT_CHECKOUT??new URL("../../",import.meta.url)});
+test("seven original field callers have independent review pins, including both supported CPython builds",()=>{
+	const hosts=[];for(const name of Object.keys(recordFieldLanes)){
+		const r=hostRecordInputs(name,read);hosts.push(...Object.keys(r.clients));assert.match(r.reviewedInput,/^[0-9a-f]{64}$/u);
+		assert.deepEqual(Object.keys(r.history),name==="python"?["cp311","cp312"]:["default"]);
+	}
+	assert.deepEqual(hosts.sort(),["dotnet","java","kotlin","php-native","python","ruby","rust"]);assert.equal(new Set(hosts).size,7);
+});
+test("an edited caller, substituted negative test or a review regenerated with a new hash is not an input match",()=>{
+	for(const mutate of [
+		(p,b)=>p.endsWith("Program.cs")?Buffer.concat([b,Buffer.from("\n// substituted")]):b,
+		(p,b)=>p.endsWith("WrongMeter.cs")?Buffer.from("not the original negative check"):b,
+		(p,b)=>p.endsWith("reviewed.execution.json")?Buffer.from(JSON.stringify({...JSON.parse(b),reviewedSourceSha256:"0".repeat(64)})):b
+	])assert.throws(()=>hostRecordInputs("dotnet",p=>mutate(p,read(p))));
+});
+test("a copied value, a field of the wrong host, or an unowned result cannot stand in for the CLR field",()=>{
+	const field=name=>({name,mutability:"immutable",type:{kind:"named",id:"host:meter.Box"}});
+	const model={schemaVersion:4,types:[{id:"lean:Gauge.Pair",kind:"record",representation:"owned",aggregate:{ownership:"lease"},fields:["lead","sample","sequence","spare"].map(field)},
+		{id:"host:meter.Box",kind:"resource",representation:"identity",host:{targets:["dotnet"]}}],
+		declarations:[{source:{declaration:"Gauge.flip"},parameters:[{ownership:"borrow"}],result:{ownership:"lease"}}]};
+	assert.deepEqual(checkClrFieldContract(model).fields,["lead","spare"]);
+	for(const change of [r=>{r.types[0].fields[0].type={kind:"primitive",name:"nat"};},r=>{r.types[0].fields[3].type.id="other";},
+		r=>{r.types[1].host.targets=["jvm"];},r=>{r.declarations[0].result.ownership="borrow";}]){
+		const r=structuredClone(model);change(r);assert.throws(()=>checkClrFieldContract(r));
+	}
+});
