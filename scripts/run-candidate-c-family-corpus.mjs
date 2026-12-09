@@ -9,11 +9,16 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && only==="php-wasm-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
+if(profile==="native-recursive"){
+	const {nativeRecursiveSuite,nativeRecursiveTitle,checkNativeRecursiveBuild}=await import("./lib/candidate-native-recursive-build.mjs");
+	suites={[nativeRecursiveSuite]:["cpp","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkNativeRecursiveBuild;
+	testFilter=["--test-name-pattern=^"+nativeRecursiveTitle.replaceAll("+","\\+")+"$"];
+}
 if(profile==="native-container-fields")({nativeContainerFieldSuites:suites}=await import("./lib/candidate-native-container-fields.mjs"));
 if(profile==="php-container-fields"){
 	({phpContainerSuites:suites}=await import("./lib/candidate-php-container-fields.mjs"));({checkPhpBuild:checkBuild}=await import("./lib/candidate-php-corpus.mjs"));
