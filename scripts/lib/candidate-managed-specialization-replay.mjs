@@ -74,6 +74,11 @@ export async function inspectRecursiveNugetPackage(root,receipt,identity,modelBy
 	const settings={nuget:{name:"Lean.Structured",version:"1.0.0"}};
 	return (await readManagedPackages({root,receipt,identity,modelBytes,settings})).nuget;
 }
+/** Inspect a NuGet entry after its complete, possibly multi-ecosystem handoff was authenticated. */
+export async function inspectNugetEntry(handoff,entry,identity,modelBytes,setting){
+	assert.equal(entry.target,"nuget");
+	return (await readManagedPackages({handoff,receipt:{packages:[entry]},identity,modelBytes,settings:{nuget:setting}})).nuget;
+}
 async function readManagedPackages({root,handoff=join(root,"handoff"),receipt,identity,modelBytes,settings,artifact,namespace,checkComponent})
 {
 	const packages={},model=JSON.parse(modelBytes);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(settings).sort());
