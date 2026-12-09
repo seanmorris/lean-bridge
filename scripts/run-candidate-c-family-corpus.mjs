@@ -10,11 +10,16 @@ import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-c
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-php-recursive-header.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","zend-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && only==="php-wasm-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
+if(profile==="zend-recursive"){
+	const {zendRecursiveTitle,checkZendRecursiveBuild}=await import("./lib/candidate-zend-recursive-build.mjs");
+	suites={"php-wasm-recursive-callable-packages":["php-wasm","recursive-callables","RECURSIVE_PACKAGE"]};checkBuild=checkZendRecursiveBuild;
+	testFilter=["--test-name-pattern=^"+zendRecursiveTitle+"$"];
+}
 if(profile==="perl-recursive"){
 	const {perlRecursiveTitle,checkPerlRecursiveBuild}=await import("./lib/candidate-perl-recursive-build.mjs");
 	suites={"perl-recursive-callables":["perl","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkPerlRecursiveBuild;
@@ -83,14 +88,14 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 		const folder=join(dir,pass),scratch=await mkdtemp(join(tmpdir(),"lb-native-build-")); await mkdir(folder);
 		try
 		{
-			const staged=await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
+			const staged=profile==="zend-recursive"?await (await import("./lib/candidate-zend-recursive-stage.mjs")).stageZendRecursiveTest(cwd,scratch,folder):await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
 			assert.deepEqual(await readFile(staged),input);
 			if(profile==="php-recursive"){
 				const observed=sha256(await readFile(join(scratch,"tests/helpers",phpRecursiveNativeProbe)));
 				assert.equal(observed,phpProbeHeaderWitness.staged);
 				console.log(suite,pass,"isolated Linux probe:",observed);
 			}
-			const original=join(cwd,"build",fixture,(profile==="wit-recursive"?"wit-packages":profile==="php-recursive"?"php-recursive":target==="php"?"php-native":target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
+			const original=join(cwd,"build",fixture,(profile==="zend-recursive"?"php-wasm-packages":profile==="wit-recursive"?"wit-packages":profile==="php-recursive"?"php-recursive":target==="php"?"php-native":target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
 			try
 			{
@@ -109,7 +114,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{
 				assert.deepEqual(rows,baseline,"Independent builds or installed observations disagree: "+suite);
 				// Drop only this fresh second build's identical archive after both bytes and execution match.
-				if(profile!=="php-wasm")
+				if(profile!=="php-wasm" && profile!=="zend-recursive")
 				{
 					for(const row of rows)for(const a of profile==="perl-recursive"?Object.values(row.packages).map(p=>p.archive):[row.archive])await unlink(join(folder,row.path,"handoff",a.path));
 					assert.deepEqual(await checkBuild(folder,suite,first),baseline);
