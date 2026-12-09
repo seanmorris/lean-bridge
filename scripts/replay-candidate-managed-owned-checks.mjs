@@ -52,7 +52,7 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 				await Promise.all(observed.routes.map(r=>json(join(root,r.path,"package-set-receipt.json")))),
 				await Promise.all(routes.map(r=>json(join(dir,r+"-receipt.json")))),selections);
 			observations.push(observed);
-			if(group==="php") shapeInputs.push({raw: await readFile(join(root,lane.report)),observed});
+			if(group!=="jvm") shapeInputs.push({raw: await readFile(join(root,lane.report)),observed});
 }
 		assert.deepEqual(observations[0].routes,observations[1].routes);
 		const uploads=Object.fromEntries(Object.entries(origin.uploads).map(([k,a])=>[k,{id: a.id,bytes: a.size_in_bytes,digest: a.digest}]));
@@ -68,7 +68,7 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 			, builds: origin.builds
 			, routes: c.builds[0]
 			, observations,
-			...(group==="php"?{sites: await ownedInstalledShapes(group,candidate,root,shapeInputs,lookup)}:{})};
+			...(shapeInputs.length?{sites: await ownedInstalledShapes(group,candidate,root,shapeInputs,lookup)}:{})};
 } finally
 {await rm(work,{recursive: true});}
 });

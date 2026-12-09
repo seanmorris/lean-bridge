@@ -1,6 +1,7 @@
 /** @file Do not admit missing/foreign uploads or replace the second install with a sibling receipt. */
 import assert from "node:assert/strict";
 import test from "node:test";
+import "./candidate-owned-nuget-checks.mjs";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkManagedOwnedOrigin,managedOwnedVerifier as verifier,managedOwnedRoutes as routes,managedOwnedCounts} from "../../scripts/lib/candidate-managed-owned-origin.mjs";

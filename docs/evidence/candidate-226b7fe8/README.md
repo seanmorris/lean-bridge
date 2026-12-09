@@ -196,6 +196,8 @@ After the selected job succeeds, replay its four package uploads and its observa
 node scripts/replay-candidate-managed-owned-checks.mjs "$GROUP" "$RUN_ID" "$JOB_ID" "build/checked-$GROUP-$RUN_ID.json"
 ```
 
+The .NET replay also reads the public properties, constructors and methods from the compiled DLL in each NuGet archive. It checks that the ordinary and reviewed full APIs expose the callback, that neither result-only API exposes it, and that the proof is absent from the public claim payload. The offline [metadata reader](../../../scripts/fixtures/candidate-managed-owned/RecordSurface.cs) uses the .NET 8 SDK; put `dotnet` on PATH or set `LEAN_BRIDGE_DOTNET` to its executable. The reader does not load the candidate assembly.
+
 The [first WIT build](https://github.com/seanmorris/lean-bridge/actions/runs/48199231377/job/147946938077) has a [verified installation receipt](owned-wit-first.json). Ordinary and reviewed packages each ran 928 checks for the full API and 14 for the result-only API. The [independent rebuild](https://github.com/seanmorris/lean-bridge/actions/runs/48201821241/job/147955784482) must produce the same four package receipts and archive hashes before those cases count. Compare the releases inside the two uploads, not the outer GitHub ZIPs.
 
 The [WIT field and callback observations](owned-wit-sites.json) tie those calls to the packaged binding IR, C header and WIT file. The Wasmtime caller reads the ticket serial, rejects a stale handle, distinguishes a zero grant weight from an excessive quota, and recovers after a bad callback reply. Its claim struct has exactly two fields: the holder and quota. The 14 positions represented here still require the independent build comparison. To reproduce the first build's observations:
