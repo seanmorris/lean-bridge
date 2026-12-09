@@ -59,6 +59,7 @@ import { addOwnedPhpWasmCells } from "./lib/candidate-owned-php-wasm-positions.m
 import { addOwnedWitCells } from "./lib/candidate-owned-wit-positions.mjs";
 import { addOwnedWitShapeCells, addOwnedManagedCells } from "./lib/candidate-owned-installed-cells.mjs";
 import {addNativePerlPairCells} from "./lib/candidate-native-perl-pair-cells.mjs";
+import {addPythonWorkerCells} from "./lib/candidate-python-worker-cells.mjs";
 import {addRubyWorkerCells} from "./lib/candidate-ruby-worker-cells.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
@@ -165,6 +166,7 @@ if(key==="226b7fe8")
 	addOwnedWitCells(exact,ledger,read);
 	addOwnedWitShapeCells(exact,ledger,read);
 	addNativePerlPairCells(exact,ledger,read);
+	addPythonWorkerCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addRubyWorkerCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);

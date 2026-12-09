@@ -6,6 +6,32 @@ import {corpusApi} from "./candidate-corpus-upload.mjs";
 
 const good=n=>Number.isSafeInteger(n) && n>0;
 /**
+ * Authenticate the ordered clean-build logs for one group or a serial list of ABIs.
+ *
+ * @param events - Timestamp-stripped original runner lines.
+ * @param groups - Ordered group names fixed by the verifier; never taken from the upload.
+ * @param start - Literal message emitted at the beginning of each build.
+ * @param finish - Prefix of the final comparison hash.
+ */
+export function checkTrialBuildOrder(events,groups,start,finish)
+{
+	assert.ok(groups.length>0);assert.equal(new Set(groups).size,groups.length);
+	const digest=prefix=>{
+		const found=events.filter(s=>s.startsWith(prefix));assert.equal(found.length,1,prefix);
+		const h=found[0].slice(prefix.length);assert.match(h,/^[a-f0-9]{64}$/u);return h;
+	};
+	const series={},order=[];
+	for(const group of groups)
+	{
+		const pair=["first","second"].map(p=>digest(group+"/"+p+" verified "));assert.equal(pair[0],pair[1]);
+		series[group]=pair;
+		order.push(...["first","second"].flatMap((p,i)=>[group+"/"+p+": "+start,group+"/"+p+" verified "+pair[i]]));
+	}
+	const comparison=digest(finish);order.push(finish+comparison);
+	assert.deepEqual(events.filter(e=>order.includes(e)),order);
+	return {series,comparison};
+}
+/**
  * Match a suite's exact tag, workflow, runner steps, ordered build results, and original upload events.
  *
  * @param spec - Verifier-controlled description for this suite, not metadata supplied by the runner.
@@ -26,14 +52,8 @@ export function checkCandidateTrialOrigin(spec,ids,run,job,artifacts,log)
 	assert.equal(job.name,title);assert.ok(job.labels.includes("ubuntu-24.04"));
 	for(const name of steps) assert.deepEqual(job.steps.filter(s=>s.name===name).map(s=>s.conclusion),["success"],name);
 	const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
-	const digest=prefix=>{
-		const found=events.filter(s=>s.startsWith(prefix));assert.equal(found.length,1,prefix);
-		const h=found[0].slice(prefix.length);assert.match(h,/^[a-f0-9]{64}$/u);return h;
-	};
-	const builds=["first","second"].map(p=>digest(group+"/"+p+" verified "));assert.equal(builds[0],builds[1]);
-	const comparison=digest(finish);
-	const order=["first","second"].flatMap((p,i)=>[group+"/"+p+": "+start,group+"/"+p+" verified "+builds[i]]);
-	order.push(finish+comparison);assert.deepEqual(events.filter(e=>order.includes(e)),order);
+	const {series,comparison}=checkTrialBuildOrder(events,spec.groups??[group],start,finish);
+	const builds=spec.groups?series:series[group];
 	assert.equal(artifacts.length,Object.keys(uploads).length);assert.equal(new Set(artifacts.map(a=>a.id)).size,artifacts.length);
 	const original={};
 	for(const [key,[prefix,mib]] of Object.entries(uploads))

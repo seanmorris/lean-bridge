@@ -419,6 +419,10 @@ node scripts/check-nominal-subtype-candidate.mjs --browser \
 
 ## Python wheel coverage
 
+The Python worker gate checks two independent builds on **each** supported ABI: CPython 3.11 and 3.12. On each build, pip installs the primary and peer package by name from a local wheel directory. Their own metadata pulls in the shared runtime. A separate [consumer](../../../tests/fixtures/candidate-python-workers/public.py) runs before and after relocation with no compiler on its path. It checks object identity at the argument, return and callback boundaries, public errors, recovery, task cancellation, and typed async iteration. It does not exercise a record field or synchronous iterator.
+
+To replay a completed worker run, set `PY311` and `PY312` to absolute paths to those interpreters with pip installed. From the verifier checkout, run `node scripts/replay-candidate-python-workers.mjs RUN_ID JOB_ID build/python-workers.json`. You can append the path of a previously downloaded original ZIP. Replay verifies the receipt sidecars, wheel tags, shared runtime dependency, native binary and source fingerprints before reinstalling. Both ABI floors are required; they do not double the count. Until both are authenticated and pinned in the ledger, the worker gate adds no cases.
+
 The [Python wheel job](https://github.com/seanmorris/lean-bridge/actions/runs/47818393102/job/146626324478) ran each caller on CPython 3.11 and 3.12, first after offline installation and again after moving the installation. [VO #1224 receipt 5928](nominal-subtype-python.json) records all four wheel digests and 16 executions. Each full caller ran 1,225 checks, including 283 rejections; each result-only caller ran 587 checks. Both Python versions exercise the same six cells.
 
 To replay the original upload, point `TMPDIR` at a filesystem with room for the extracted wheels. The checker retains the downloaded ZIP in the new evidence directory and removes its temporary extraction.

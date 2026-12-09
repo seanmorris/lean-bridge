@@ -5,14 +5,32 @@ import test from "node:test";
 import {sha256} from "../../src/capsule/node.mjs";
 import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
-import {pythonWorkerInputs,pythonWorkerRoutes} from "../../scripts/lib/candidate-python-worker-packages.mjs";
+import {expectedPythonWorkerSites,pythonWorkerInputs,pythonWorkerRoutes} from "../../scripts/lib/candidate-python-worker-packages.mjs";
 import {pythonWorkerBehavior} from "../../scripts/lib/candidate-python-worker-client.mjs";
 import {checkPythonWorkerTrials,pythonWorkerInstalled,pythonWorkerTap} from "../../scripts/lib/candidate-python-worker-trials.mjs";
+import {checkTrialBuildOrder} from "../../scripts/lib/candidate-trial-origin.mjs";
+import {addPythonWorkerCells,pythonWorkerPositions} from "../../scripts/lib/candidate-python-worker-cells.mjs";
 
 test("the worker preflight pins both actual callers, author routes and the builder",async()=>{
 	const read=p=>execFileSync("git",["show",corpusCandidate+":"+p]);
 	const inputs=await pythonWorkerInputs(read);assert.equal(Object.keys(inputs).length,15);
 	await assert.rejects(pythonWorkerInputs(p=>p.endsWith("/peers.py")?Buffer.from("another caller"):read(p)));
+});
+test("two builds on one ABI cannot fill in the second Python ABI",()=>{
+	const groups=["CPython 311","CPython 312"],start="new build",finish="both: ";
+	const lines=groups.flatMap(g=>["first","second"].flatMap(p=>[g+"/"+p+": "+start,g+"/"+p+" verified "+sha256(g)]));
+	const ordered=[...lines,finish+sha256("all")],result=checkTrialBuildOrder(ordered,groups,start,finish);
+	assert.deepEqual(result.series[groups[1]],[sha256(groups[1]),sha256(groups[1])]);
+	assert.throws(()=>checkTrialBuildOrder(ordered.slice(2),groups,start,finish));
+	assert.throws(()=>checkTrialBuildOrder([...lines.slice(4),...lines.slice(0,4),ordered.at(-1)],groups,start,finish));
+	assert.throws(()=>checkTrialBuildOrder(ordered.map(s=>s.replace("CPython 312/second verified "+sha256(groups[1]),"CPython 312/second verified "+sha256(groups[0]))),groups,start,finish));
+});
+test("the Python worker gate remains closed without an archived run",()=>{
+	const m=new Map(),keys=pythonWorkerPositions(),read=()=>Buffer.from("{}\n");
+	assert.equal(addPythonWorkerCells(m,{candidate: corpusCandidate},read),0);
+	assert.throws(()=>addPythonWorkerCells(m,{candidate: corpusCandidate,pythonWorkers: {receipt: sha256(read())}},read));
+	assert.equal(m.size,0);assert.equal(new Set(keys).size,18);
+	assert.ok(!keys.some(k=>k.endsWith("/field")||k.includes("/iterator/")||k.includes("/io/")));
 });
 const releases=Object.fromEntries(pythonWorkerRoutes.map((r,i)=>[r,{
 	source: sha256(r)
@@ -25,7 +43,7 @@ const releases=Object.fromEntries(pythonWorkerRoutes.map((r,i)=>[r,{
 	, compiler: "lean"
 	, binding: r==="peer"?"other":"primary"
 	, publicIr: sha256("ir"+i)
-	, sites: r==="peer"?null:{slots: 4}
+	, sites: r==="peer"?null:expectedPythonWorkerSites()
 	, manifest: sha256("manifest"+r)
 }]));
 test("both original worker and independent peer applications must run against both exact wheels",()=>{
@@ -50,4 +68,7 @@ test("wheel agreement is per ABI and the digest must describe the installed cons
 	assert.throws(()=>checkPythonWorkerTrials("311",[altered,altered]));assert.throws(()=>checkPythonWorkerTrials("311",[t,altered]));
 	const spoof=structuredClone(t);spoof.clients.ordinary.cold=spoof.clients.ordinary.relocated=sha256("unexecuted");
 	assert.throws(()=>checkPythonWorkerTrials("311",[spoof,spoof]));
+	const field=structuredClone(t);
+	for(const r of ["ordinary","reviewed"])field.releases[r].sites.slots[0]="record-with-box";
+	assert.throws(()=>checkPythonWorkerTrials("311",[field,field]));
 });

@@ -21,6 +21,8 @@ const signatures=[
 	, ["Workers.openCursor","open_cursor","BaseIO","async-iterator",null,["error:AsyncStep.Workers.openCursor"]]
 	, ["Workers.openErrorCursor","open_error_cursor","BaseIO","async-iterator",null,["error:AsyncStep.Workers.openErrorCursor"]]
 ];
+/** The four top-level object slots and exact methods—not the Box inside a record. */
+export const expectedPythonWorkerSites=()=>({signatures: structuredClone(signatures),slots: Array(4).fill("host:meter.Box"),callback: "bridge:Retained_host3_Box_to_host3_Box"});
 /**
  * Verify all authoring projects, the immutable package builder and both installed client sources.
  *

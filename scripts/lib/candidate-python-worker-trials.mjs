@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
 import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {pythonWorkerBehavior} from "./candidate-python-worker-client.mjs";
-import {pythonWorkerRoutes} from "./candidate-python-worker-packages.mjs";
+import {expectedPythonWorkerSites,pythonWorkerRoutes} from "./candidate-python-worker-packages.mjs";
 
 export const pythonWorkerVersions={"311": [3,11,18],"312": [3,12,16]};
 const diag=[
@@ -53,7 +53,7 @@ export function checkPythonWorkerTrials(floor,pair)
 	{
 		assert.deepEqual([r.runtime,r.broker,r.tag,r.compiler],[releases.ordinary.runtime,releases.ordinary.broker,"cp"+floor+"-cp"+floor+"-linux_x86_64",releases.ordinary.compiler]);
 	}
-	assert.deepEqual(releases.ordinary.sites,releases.reviewed.sites);assert.equal(releases.ordinary.binding,releases.reviewed.binding);
+	assert.deepEqual(releases.ordinary.sites,expectedPythonWorkerSites());assert.deepEqual(releases.ordinary.sites,releases.reviewed.sites);assert.equal(releases.ordinary.binding,releases.reviewed.binding);
 	assert.notEqual(releases.ordinary.binding,releases.peer.binding);assert.equal(releases.peer.sites,null);
 	assert.deepEqual(Object.keys(clients).sort(),["ordinary","reviewed"]);
 	for(const [route,c] of Object.entries(clients))
