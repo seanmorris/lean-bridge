@@ -10,7 +10,9 @@ import {managedCallbackFinInputs,finRoutes as routes} from "./lib/candidate-mana
 import {checkPerlCallbackRoute,perlCallbackInstallKeys,perlCallbackPins} from "./lib/candidate-perl-checked-callbacks.mjs";
 import {perlCheckedCallbackSites} from "./lib/candidate-perl-callback-sites.mjs";
 
-const origins={subtype:{verifier:"5c3986a1040b6bd33196d66181d4b41beb7b91d4",run:48261845236,job:148157415192}};
+const verifierCommit="5c3986a1040b6bd33196d66181d4b41beb7b91d4";
+const origins={subtype:{verifier:verifierCommit,run:48261845236,job:148157415192},
+	fin:{verifier:verifierCommit,run:48264298767,job:148165677273}};
 const [checkout,kind,out,...rest]=process.argv.slice(2);assert.ok(checkout&&Object.hasOwn(origins,kind)&&out&&!rest.length,"Expected CHECKOUT, recorded Perl suite, new output path");
 const {verifier,run,job}=origins[kind],hash=v=>sha256(canonicalJson(v)),source=await managedCallbackFinInputs(await realpath(checkout),kind,"perl");
 const {authors,inputs,callers,contract,spec}=source,{label}=spec;

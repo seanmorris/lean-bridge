@@ -93,6 +93,7 @@ import {addWitRecursiveCells} from "./lib/candidate-wit-recursive-cells.mjs";
 import {addPerlRecursiveCells} from "./lib/candidate-perl-recursive-cells.mjs";
 import {addZendRecursiveCells} from "./lib/candidate-zend-recursive-cells.mjs";
 import {addManagedCheckedCells} from "./lib/candidate-managed-checked-cells.mjs";
+import {addPerlCheckedCells} from "./lib/candidate-perl-checked-cells.mjs";
 import {defaultSystemDeployment,systemDeploymentAudit} from "./lib/candidate-system-deployment-audit.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
@@ -203,6 +204,7 @@ if(key==="226b7fe8")
 	addPerlRecursiveCells(exact,ledger,read);
 	addZendRecursiveCells(exact,ledger,read);
 	addManagedCheckedCells(exact,ledger,read);
+	addPerlCheckedCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addRubyWorkerCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);
