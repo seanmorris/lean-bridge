@@ -5,10 +5,18 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {perlProofConfigs,perlProofModes} from "../../scripts/lib/candidate-perl-proof.mjs";
+import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "../../scripts/lib/candidate-perl-proof.mjs";
 import {perlSignatureInputs,perlSignatureObserved,perlSignaturePins,perlSignatureSpec} from "../../scripts/lib/candidate-perl-signatures.mjs";
 import {composerDeclarations} from "../../scripts/lib/candidate-composer-signatures.mjs";
 const hash=x=>sha256(canonicalJson(x));
+test("all three frozen signature modules pass both real CPAN gates; unrelated modules still fail",()=>{
+	for(const id of Object.keys(perlSignaturePins)){
+		const module=perlSignatureSpec(id).module;
+		checkPerlEvidenceModule(module);checkPerlEvidenceModule(module,{archive:true});
+	}
+	for(const name of ["LeanBridge::Runtime","OptionalParameters","LeanBridge::Unknown","LeanBridge::DependentFin::Extra"])for(const archive of [false,true])assert.throws(()=>checkPerlEvidenceModule(name,{archive}));
+	assert.throws(()=>checkPerlEvidenceModule("LeanBridge::Recursive"));checkPerlEvidenceModule("LeanBridge::Recursive",{archive:true});
+});
 for(const [id,pins] of Object.entries(perlSignaturePins)){
 	test(id+" requires the original and relocated outputs for each ABI and CPAN installation mode",()=>{
 		const s=perlSignatureSpec(id),inputs={client:{perl:Buffer.from("client")},bounds:{perl:Buffer.from("boundary")}};

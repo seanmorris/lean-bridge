@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { assertCheckedRecordPerlIdentity } from "../../tests/helpers/checked-record-perl-install.mjs";
 import { readClosedPackageTarGz } from "../../tests/helpers/closed-package-tar.mjs";
-import { perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-perl-proof.mjs";
+import { checkPerlEvidenceModule,perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-perl-proof.mjs";
 
 /**
  * Authenticate the complete tar namespace and the model tied to the proof checker.
@@ -31,7 +31,7 @@ export async function verifiedPerlDistribution(handoff,pkg,componentModule,inspe
 	files.delete("lean-bridge-package.json"); assert.deepEqual([...files.keys()].sort(),Object.keys(manifest.files).sort());
 	for(const [p,data] of files) assert.equal(sha256(data),manifest.files[p],p);
 	assert.deepEqual([manifest.backend,manifest.ecosystem,manifest.distribution,manifest.version,manifest.nativeRuntimeIdentity],["perl","cpan",pkg.name,pkg.version,pkg.runtimeIdentity]);
-	assert.ok(["DirectProofErasure","Callables","Collections","Structured","HostNullDemo","NativeFin","Recursive","ReviewedCallbacks","CallbackSubtypes"].map(s=>"LeanBridge::"+s).includes(componentModule));
+	checkPerlEvidenceModule(componentModule,{archive:true});
 	assert.equal(manifest.module,pkg.role==="component" ? componentModule : "LeanBridge::Runtime");
 	requireProofPerlVariants(manifest);
 	if(pkg.role==="runtime")assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);

@@ -7,6 +7,12 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 
 export const perlProofConfigs=["5.36.3-threaded","5.36.3-unthreaded","5.38.2-threaded","5.38.2-unthreaded"];
 export const perlProofModes=["prebuilt-only","build-xs"];
+const installerModules=["DirectProofErasure","Callables","Collections","Structured","HostNullDemo","NativeFin","OptionalParameters","DependentFin","Specialized"];
+const archivedOnly=["Recursive","ReviewedCallbacks","CallbackSubtypes"];
+export function checkPerlEvidenceModule(name,{archive=false}={}){
+	const names=archive?[...installerModules,...archivedOnly]:installerModules;
+	assert.ok(names.some(n=>name==="LeanBridge::"+n),"Unexpected CPAN evidence module: "+name);
+}
 const abiKey=a=>[a.api_version,a.useithreads].join(":");
 const expectedAbi=c=>c.split(".")[1]+":"+(c.endsWith("-threaded") ? "define" : "");
 const boundary='use strict; use warnings; use LeanBridge::DirectProofErasure; my $f=\\&LeanBridge::DirectProofErasure::keep; for my $v (0,2147483647,4294967295) {die "value" unless $f->($v)==$v} eval {$f->(1,0,1)}; die "missing arity rejection" unless $@ =~ /expects 1 arguments|Usage:/i; die "recovery" unless $f->(42)==42; print "bounds:3,arity:1,recovery:42\\n";';
@@ -54,7 +60,7 @@ export async function runProofPerlInstall(input)
 export async function runVerifiedPerlInstall(input,componentModule,execute)
 {
 	const {load,configuration,command,mode,handoff,packages,caller,output}=input;
-	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables","LeanBridge::Collections","LeanBridge::Structured","LeanBridge::HostNullDemo","LeanBridge::NativeFin"].includes(componentModule));
+	checkPerlEvidenceModule(componentModule);
 	assert.ok(perlProofConfigs.includes(configuration) && perlProofModes.includes(mode));
 	const {installCpanArchive}=await load("src/release/cpan-install.mjs");
 	const {readVerifiedCpanPackage}=await load("src/release/cpan-package.mjs");

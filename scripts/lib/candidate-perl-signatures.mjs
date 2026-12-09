@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {sha256} from "../../src/capsule/node.mjs";
 import {composerSignatures,configureComposer,signatureAuthorInputs} from "./candidate-composer-signatures.mjs";
-import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
+import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 
 const programs={
 	defaults:["optional-parameter-consumers/perl.pl","OptionalParameters","optional-parameter-perl:23\n",23],
@@ -22,6 +22,7 @@ export function perlSignatureSpec(id){
 export async function perlSignatureInputs(cwd,id){
 	const {sources,load,review,ordinary,get,targets}=await signatureAuthorInputs(cwd,id),s=perlSignatureSpec(id);
 	assert.deepEqual(targets.perl,["cpan",s.settings.cpan]);
+	checkPerlEvidenceModule(s.module);checkPerlEvidenceModule(s.module,{archive:true});
 	for(const p of ["tests/helpers/checked-record-perl-install.mjs","tests/helpers/perl-relocated-consumer.mjs","tests/helpers/copied-fixture-install.mjs","scripts/build-perl-toolchains.mjs","src/release/cpan-install.mjs","src/release/cpan-install-trace.mjs","src/release/cpan-package.mjs"])await get(p);
 	const client=await get("tests/fixtures/"+s.client),file="candidate-perl-signatures/"+id+".pl",bounds=await readFile(new URL("../../tests/fixtures/"+file,import.meta.url));
 	for(const b of [client,bounds])assert.ok(b.toString().includes("use "+s.module+";"));
