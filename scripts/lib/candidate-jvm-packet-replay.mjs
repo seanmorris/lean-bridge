@@ -11,12 +11,12 @@ import {checkJvmCorpusBuild} from "./candidate-jvm-corpus.mjs";
 import {extendPacketClient,jvmPacketMembers} from "./candidate-jvm-container-fields.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 
-export const packetIds={run:48288106955,job:148248073967},packetVerifier="b74a9fd0e03b694cc284730299f39ffdce333003";
+export const packetIds={run:48290197146,job:148255348498},packetVerifier="d75a52a449f34188d04a3417d187bb0bd9683d7c";
 export const packetSuites=["aliases","variants"],packetPasses=["first","second"];
 export const packetOrigin={groups:["packet"],verifier:packetVerifier,workflow:"candidate-jvm-packets.yml",tag:"ci/vo1224-jvm-packets/",
 	title:"Installed Java and Kotlin alias, list and variant packet fields",
 	batches:Object.fromEntries(packetSuites.map(s=>[s,{start:"installed "+s+" callers",finish:"jvm-packet-"+s+" checked: "}])),
-	steps:["Check out the verifier","Check out the immutable candidate","Install the pinned Lean, Java and Kotlin toolchains",...packetSuites.flatMap(s=>["Execute both clean "+s+" builds",...packetPasses.map(p=>"Retain "+s+" "+p+" original handoffs"),"Retain "+s+" comparison and diagnostics"])],
+	steps:["Check out the verifier","Check out the immutable candidate","Install the pinned Lean, Java and Kotlin toolchains","Verify or reconstruct the pinned Maven feed once",...packetSuites.flatMap(s=>["Execute both clean "+s+" builds",...packetPasses.map(p=>"Retain "+s+" "+p+" original handoffs"),"Retain "+s+" comparison and diagnostics"])],
 	uploads:Object.fromEntries(packetSuites.flatMap(s=>[...packetPasses,"control"].map(p=>[s+"-"+p,["candidate-jvm-packet-"+s+"-"+p+"-",p==="control"?8:180]])))};
 
 export async function frozenPacketInputs(cwd,fixture){
