@@ -8,7 +8,18 @@ import {addNativeRecursiveCells} from "../../scripts/lib/candidate-native-recurs
 import {addPhpRecursiveCells} from "../../scripts/lib/candidate-php-recursive-cells.mjs";
 import {addWitRecursiveCells} from "../../scripts/lib/candidate-wit-recursive-cells.mjs";
 import {addPerlRecursiveCells} from "../../scripts/lib/candidate-perl-recursive-cells.mjs";
+import {addZendRecursiveCells} from "../../scripts/lib/candidate-zend-recursive-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("recursive Node and Chromium executions jointly earn twelve PHP-Wasm cells and no native or field cells",()=>{
+	const m=new Map();assert.equal(addZendRecursiveCells(m,ledger,read),12);assert.ok([...m.keys()].every(k=>k.startsWith("php-wasm/")&&!k.endsWith("/field")));
+	assert.throws(()=>addZendRecursiveCells(m,ledger,read));assert.equal(addZendRecursiveCells(new Map(),{},read),0);
+});
+test("a native-word PHP caller, missing browser mode, lost library or replaced deployment cannot qualify Zend",()=>{
+	for(const change of [r=>{r.rows[0].program.actualPhpBits=64;},r=>r.rows[1].calls.pop(),r=>{delete r.rows[1].libs[Object.keys(r.rows[1].libs)[0]];},r=>{delete r.originals.second.deployments["ordinary-source"];},r=>{r.tools.chromium=r.tools.node;}]){
+		const r=JSON.parse(read("zend-recursive"));change(r);const b=Buffer.from(canonicalJson(r)),m=new Map();
+		assert.throws(()=>addZendRecursiveCells(m,{...ledger,zendRecursive:{...ledger.zendRecursive,sha256:sha256(b)}},()=>b));assert.equal(m.size,0);
+	}
+});
 test("the 32 installed recursive CPAN selections cover twelve placements, not an independent field",()=>{
 	const m=new Map();assert.equal(addPerlRecursiveCells(m,ledger,read),12);
 	assert.ok([...m.keys()].every(k=>k.startsWith("perl/")&&!k.endsWith("/field")));assert.throws(()=>addPerlRecursiveCells(m,ledger,read));

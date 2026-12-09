@@ -2,7 +2,7 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,118 of 6,732 cases**. Of the 614 without an installed receipt, 580 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,130 of 6,732 cases**. Of the 602 without an installed receipt, 568 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
 
 The [Java and Kotlin worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48245180656/job/148101765747)
 adds 16 host-object cases. Both clients pass objects that compare equal but are not the
@@ -213,7 +213,9 @@ The [recursive PHP-Wasm run](https://github.com/seanmorris/lean-bridge/actions/r
 uses Node and Chromium to exercise the same installed PHP API. Its replay requires
 two independent builds of each author route, opens all three archives per build,
 regenerates the Zend adapter from the candidate, and matches the browser requests
-to the deployed files. Native PHP or Node alone cannot satisfy this check.
+to the deployed files. The [verified receipt](zend-recursive.json) adds 12 cases;
+each of the 16 arrangements per author ran 1,130 checks, including 388 rejections.
+Native PHP or Node alone cannot satisfy this check.
 
 ```sh
 node scripts/replay-candidate-zend-recursive.mjs "$CANDIDATE_CHECKOUT" build/zend-recursive-replay.json
