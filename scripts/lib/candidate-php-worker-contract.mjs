@@ -14,7 +14,11 @@ export const phpWorkerSources=get=>{
 	return Object.fromEntries(paths.map(p=>[p,sha256(get(p))]));
 };
 export function phpWorkerSites(ir,e){
-	assert.equal(e.selection.phpNativeTaskObjects,true);const named=id=>({kind:"named",id}),box=named("host:meter.Box");
+	assert.equal(e.selection.phpNativeTaskObjects,true);return phpWorkerInterfaceSites(ir,e);
+}
+/** These declaration and delivery checks apply after verifying the native or wasm host profile independently. */
+export function phpWorkerInterfaceSites(ir,e){
+	const named=id=>({kind:"named",id}),box=named("host:meter.Box");
 	const type=id=>{const t=ir.types.filter(t=>t.id===id);assert.equal(t.length,1);return t[0];};
 	const b=type(box.id);assert.deepEqual([b.kind,b.representation,b.host.targets],["resource","identity",["php"]]);
 	const sites={},task=[
