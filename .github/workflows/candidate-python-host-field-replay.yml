@@ -1,0 +1,68 @@
+name: Verify original CPython Rack wheel uploads
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-python-host-field-replay/{0}', github.sha) }}
+    name: Verify the original five Rack uploads without rebuilding
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures/type-corpus
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            config
+            scripts
+            tests/helpers
+            tests/fixtures/python-host-record
+            tests/fixtures/python-host-meter
+            docs/evidence/python-host-record-fields-20261126
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the verifier dependencies
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../candidate rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../candidate/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../candidate/node_modules
+      - name: Authenticate original job and wheel contents
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          node scripts/replay-candidate-python-host-fields.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/python-host-fields.json"
+          sha256sum "$RUNNER_TEMP/receipt/python-host-fields.json"
+      - name: Retain only the checked receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-rack-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt/python-host-fields.json
+          if-no-files-found: error
+          retention-days: 30
