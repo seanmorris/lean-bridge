@@ -1,0 +1,2098 @@
+{
+  "comparison": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "groups": {
+      "ordinary-source": [
+        {
+          "original": "4f8743f8a82bf35f7a93e1f4693aee8b4c83c521d0372a762fe874c16abbe19d",
+          "semantic": "6423c27a9f1536facdc9dc22ccac074fa2c410106f5b31c1e205c573e22d2648"
+        },
+        {
+          "original": "958631cca05dc98049a7ee7c46570dda8df1f895c9ffa8da6e7462e87a1343d6",
+          "semantic": "6423c27a9f1536facdc9dc22ccac074fa2c410106f5b31c1e205c573e22d2648"
+        }
+      ],
+      "reviewed-ir": [
+        {
+          "original": "36e6bceb7ab1a873be29336e069d0e6c522b3f7314120ca3f2b3175bcbd15e21",
+          "semantic": "024186fb0c3d06c582c6b37222b7836ecbb611edf671404293c2bc31c06be287"
+        },
+        {
+          "original": "236f243a09a67117cee7e4e7bbce365e4b8e9af79cc919968bb764303aefd7b0",
+          "semantic": "024186fb0c3d06c582c6b37222b7836ecbb611edf671404293c2bc31c06be287"
+        }
+      ]
+    },
+    "sources": {
+      "tests/fixtures/onboarding/native-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "tests/fixtures/onboarding/native-fin/NativeFin.lean": "7399d8119ceced0dca35994130e85636025cb2340d7265dff9dd9062e4e17c3b",
+      "tests/fixtures/onboarding/native-fin/lakefile.toml": "3e4ab246fa022e05e124c7d3e21d026b0a0b56ec74e1ab71071e648c2aba1389",
+      "tests/fixtures/onboarding/native-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "tests/fixtures/onboarding/native-fin/package.json": "f5a88aca2a417d5d5f56ed6c825dfec4267e3a66cced8e5f61a9e11e4dd778d0",
+      "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+      "tests/helpers/cpp-fin-dispatch.mjs": "f19610c6f710366a0ca458eed771810fe7c3f2168c2ced2aff57003e7a1950d3",
+      "tests/helpers/native-fin-consumers.mjs": "a0437bc542bfed6a765692cceff76f68b39d5f7e537263d1d1ab8a0d2de556fd",
+      "tests/helpers/native-fin-count-interposer.mjs": "4bbb43a5ed86ffeb001c764f32114c0104d0649cb94ec7e2d341aea4eca226c4",
+      "tests/helpers/native-fin-dispatch.mjs": "e1b7105b020665d1ff624baa09f0ab62101b3a3eaba5d9f79cc56895105fb0bc",
+      "tests/helpers/reviewed-fin-fixture.mjs": "92f3a2cbc3230bf54b591af49cfa4f1b07defd70073f648a0fd622b5c4aaebc1",
+      "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+      "tests/native-fin.test.mjs": "6641496c3a13b6bb0512c6c5757ebc8bb04be0f9545f67861812c25d4bf78b31"
+    },
+    "verifier": "66a7e113174987a08114c8aebc69e14ff3d8730c"
+  },
+  "hosted": {
+    "artifact": 16247728384,
+    "attempt": 1,
+    "bytes": 211416251,
+    "job": 148038881912,
+    "run": 48226344389,
+    "zip": "sha256:32687fcd8d23f4baea9e42679867f1d3731a39203ec56ed65af3763daf96b423"
+  },
+  "log": "b9c7ca521da7fa4ffc5d06bde3dd854d06721c34bd8919904b35c26cd450852c",
+  "routes": {
+    "ordinary-source": {
+      "originals": [
+        {
+          "clients": {
+            "c": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "executableSha256": "a3fe108dfba37cfa49216e5fe7ed3a3513b7db39dcf400dbcca62b25206abbbb",
+                "interposerSha256": "99a45924d37d7a2fada3713eaf87b5647bae3fd4ae3fe146379f9d753115941f",
+                "observed": [
+                  [
+                    "start",
+                    0,
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-mirror",
+                    0,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-label",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-label",
+                    0,
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-valid-mirror",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      3,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror-large",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      4,
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "probeSha256": "cba67d40d100df8a7f57cc5e5f71d93334e2bcc19d04a59efa3831f3167246d7"
+              },
+              "original": {
+                "checks": 2029,
+                "compilerFreePath": true,
+                "consumerSha256": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "67fa6ec834d3cfec37f7f6841fdf1cbbde2dc8a7304d3d1aa6943562744c8dfd",
+                "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+                "compiler": {
+                  "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "8cfb20d79e59f4dd651e82d5656af86d0cbd189c7e326dbdf066018fc5cba4ae",
+                "fileSet": "1cfd5b3154b1165806e37990e374d2e27dbbfae8d4ba2212016c53f661f02864",
+                "header": "6b4b5c1cbd42b5914ee11a2ca7fa7468183322a056df8e5287fe0751d6a3c84f",
+                "manifest": "38235d144c7e9df834e70c30b0337c290aad73051811a940e972e387de96deae",
+                "profile": "c",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2029\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2029\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a"
+              }
+            },
+            "cpp": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "definers": [
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so"
+                ],
+                "executableSha256": "05ff66b7c6c51fd652c9cb707d4de8ed394b9ab470d789357ccc9b6422067161",
+                "installedFilesUnchanged": true,
+                "instrument": "LD_PRELOAD",
+                "interposerSha256": "a6584dcb1a98f5d517680e475ad039e255d1ff15a1bfdb4e0ab49414651da710",
+                "kind": "cpp-public-fin-entry-v1",
+                "libraries": {
+                  "lib/libcomponent_3f006a55a2dafabb9196.so": {
+                    "bytes": 26824,
+                    "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                  },
+                  "lib/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "lib/libnative_fin.so": {
+                    "bytes": 30320,
+                    "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                  }
+                },
+                "missingInstrumentRejected": true,
+                "observed": [
+                  [
+                    "start",
+                    "ok",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-bound",
+                    "invalid:1:1:arg0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-huge",
+                    "invalid:1:1:arg0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-impossible-zero",
+                    "invalid:1:1:arg0:0",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-label-late",
+                    "invalid:1:1:arg1:4",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-mirror",
+                    "ok:6",
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-label",
+                    "ok:slot:8",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-mirror",
+                    "invalid:1:1:arg0:10",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-impossible",
+                    "invalid:1:1:arg0:0",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-label",
+                    "invalid:1:1:arg1:4",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-mirror",
+                    "ok:0",
+                    [
+                      2,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-label",
+                    "ok:slot:5",
+                    [
+                      2,
+                      0,
+                      2,
+                      2,
+                      0,
+                      2
+                    ]
+                  ]
+                ],
+                "packageReceiptSha256": "eeb1ecfb5a71926fb06c1f42d0e3a4eaecb68a54d602c210be73f71ad28de7ed",
+                "parameterNames": {
+                  "impossible": [
+                    "arg0"
+                  ],
+                  "label": [
+                    "arg0",
+                    "arg1",
+                    "arg2"
+                  ],
+                  "mirror": [
+                    "arg0"
+                  ]
+                },
+                "positiveControl": "valid public C++ calls increment source and adapter; invalid calls increment neither",
+                "probeSha256": "c56e759d1e92de3c7b4bf0089918cd9bc9dd384c12136423203cac194910bb8d",
+                "repeatedColdProcess": true,
+                "routes": "native_fin.hpp -> public C ABI -> checked runtime -> typed adapter -> Lean source",
+                "scope": "public C++ scalar Fin calls in two cold C++ processes; no raw-adapter caller in this observation"
+              },
+              "original": {
+                "checks": 2020,
+                "compilerFreePath": true,
+                "consumerSha256": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "d9816f772041d69e808aba1fe72eaa83e0889ad320850860f059030860f6e7ad",
+                "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+                "compiler": {
+                  "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "de86433fa8515b330e56c2781fa2c149b7590c20e0737afef8e44e30abb1df47",
+                "fileSet": "18e87ae5b8bbdf31fe90293b353abd0cadd135fbb12c5d580ce4d09d97aafb3f",
+                "header": "312067db1e2649e5e57b967df22bd8000502208432a12786e25d019bbcf489eb",
+                "manifest": "eeb1ecfb5a71926fb06c1f42d0e3a4eaecb68a54d602c210be73f71ad28de7ed",
+                "profile": "cpp",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2020\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2020\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e"
+              }
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "c": {
+                "bytes": 53828513,
+                "path": "archives/native-fin-1.0.0-c.tar.gz",
+                "sha256": "67fa6ec834d3cfec37f7f6841fdf1cbbde2dc8a7304d3d1aa6943562744c8dfd"
+              },
+              "cpp": {
+                "bytes": 51755180,
+                "path": "archives/native-fin-1.0.0-cpp.tar.gz",
+                "sha256": "d9816f772041d69e808aba1fe72eaa83e0889ad320850860f059030860f6e7ad"
+              }
+            },
+            "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+            "model": "41a0eb7ae3c587cf8ab5a0075843dca199ee92da2ce0500a3eb72615842acc60",
+            "receipt": "8d0e0e1c3c0913f1733464068200496d6ad21f13060ab7ff8b450025a8ffc1fe",
+            "sourceTree": "b08b0e0f76f66526f8f77e335e40cba144556dcca68760a57434dad90b52fcac"
+          },
+          "route": "ordinary-source"
+        },
+        {
+          "clients": {
+            "c": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "executableSha256": "841fee72bbd8f3c8e7ef06e0852c5815991057b5cf6d2ee56e1d1cc84be13eff",
+                "interposerSha256": "99a45924d37d7a2fada3713eaf87b5647bae3fd4ae3fe146379f9d753115941f",
+                "observed": [
+                  [
+                    "start",
+                    0,
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-mirror",
+                    0,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-label",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-label",
+                    0,
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-valid-mirror",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      3,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror-large",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      4,
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "probeSha256": "cba67d40d100df8a7f57cc5e5f71d93334e2bcc19d04a59efa3831f3167246d7"
+              },
+              "original": {
+                "checks": 2029,
+                "compilerFreePath": true,
+                "consumerSha256": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "67fa6ec834d3cfec37f7f6841fdf1cbbde2dc8a7304d3d1aa6943562744c8dfd",
+                "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+                "compiler": {
+                  "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "8cfb20d79e59f4dd651e82d5656af86d0cbd189c7e326dbdf066018fc5cba4ae",
+                "fileSet": "1cfd5b3154b1165806e37990e374d2e27dbbfae8d4ba2212016c53f661f02864",
+                "header": "6b4b5c1cbd42b5914ee11a2ca7fa7468183322a056df8e5287fe0751d6a3c84f",
+                "manifest": "38235d144c7e9df834e70c30b0337c290aad73051811a940e972e387de96deae",
+                "profile": "c",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2029\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2029\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a"
+              }
+            },
+            "cpp": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "definers": [
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so"
+                ],
+                "executableSha256": "f0f8eccd5f1f6981407a6c76de034acf24f72ab09af40ecd4e776400e152ef27",
+                "installedFilesUnchanged": true,
+                "instrument": "LD_PRELOAD",
+                "interposerSha256": "a6584dcb1a98f5d517680e475ad039e255d1ff15a1bfdb4e0ab49414651da710",
+                "kind": "cpp-public-fin-entry-v1",
+                "libraries": {
+                  "lib/libcomponent_3f006a55a2dafabb9196.so": {
+                    "bytes": 26824,
+                    "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                  },
+                  "lib/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "lib/libnative_fin.so": {
+                    "bytes": 30320,
+                    "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                  }
+                },
+                "missingInstrumentRejected": true,
+                "observed": [
+                  [
+                    "start",
+                    "ok",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-bound",
+                    "invalid:1:1:arg0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-huge",
+                    "invalid:1:1:arg0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-impossible-zero",
+                    "invalid:1:1:arg0:0",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-label-late",
+                    "invalid:1:1:arg1:4",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-mirror",
+                    "ok:6",
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-label",
+                    "ok:slot:8",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-mirror",
+                    "invalid:1:1:arg0:10",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-impossible",
+                    "invalid:1:1:arg0:0",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-label",
+                    "invalid:1:1:arg1:4",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-mirror",
+                    "ok:0",
+                    [
+                      2,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-label",
+                    "ok:slot:5",
+                    [
+                      2,
+                      0,
+                      2,
+                      2,
+                      0,
+                      2
+                    ]
+                  ]
+                ],
+                "packageReceiptSha256": "eeb1ecfb5a71926fb06c1f42d0e3a4eaecb68a54d602c210be73f71ad28de7ed",
+                "parameterNames": {
+                  "impossible": [
+                    "arg0"
+                  ],
+                  "label": [
+                    "arg0",
+                    "arg1",
+                    "arg2"
+                  ],
+                  "mirror": [
+                    "arg0"
+                  ]
+                },
+                "positiveControl": "valid public C++ calls increment source and adapter; invalid calls increment neither",
+                "probeSha256": "c56e759d1e92de3c7b4bf0089918cd9bc9dd384c12136423203cac194910bb8d",
+                "repeatedColdProcess": true,
+                "routes": "native_fin.hpp -> public C ABI -> checked runtime -> typed adapter -> Lean source",
+                "scope": "public C++ scalar Fin calls in two cold C++ processes; no raw-adapter caller in this observation"
+              },
+              "original": {
+                "checks": 2020,
+                "compilerFreePath": true,
+                "consumerSha256": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "d9816f772041d69e808aba1fe72eaa83e0889ad320850860f059030860f6e7ad",
+                "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+                "compiler": {
+                  "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "7a8b775e231e7b9f1c5097fdedd763e4a5600b281a7993b5b169f91750639f7e",
+                "fileSet": "18e87ae5b8bbdf31fe90293b353abd0cadd135fbb12c5d580ce4d09d97aafb3f",
+                "header": "312067db1e2649e5e57b967df22bd8000502208432a12786e25d019bbcf489eb",
+                "manifest": "eeb1ecfb5a71926fb06c1f42d0e3a4eaecb68a54d602c210be73f71ad28de7ed",
+                "profile": "cpp",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2020\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2020\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e"
+              }
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "c": {
+                "bytes": 53828513,
+                "path": "archives/native-fin-1.0.0-c.tar.gz",
+                "sha256": "67fa6ec834d3cfec37f7f6841fdf1cbbde2dc8a7304d3d1aa6943562744c8dfd"
+              },
+              "cpp": {
+                "bytes": 51755180,
+                "path": "archives/native-fin-1.0.0-cpp.tar.gz",
+                "sha256": "d9816f772041d69e808aba1fe72eaa83e0889ad320850860f059030860f6e7ad"
+              }
+            },
+            "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+            "model": "41a0eb7ae3c587cf8ab5a0075843dca199ee92da2ce0500a3eb72615842acc60",
+            "receipt": "8d0e0e1c3c0913f1733464068200496d6ad21f13060ab7ff8b450025a8ffc1fe",
+            "sourceTree": "b08b0e0f76f66526f8f77e335e40cba144556dcca68760a57434dad90b52fcac"
+          },
+          "route": "ordinary-source"
+        }
+      ],
+      "packages": {
+        "c": {
+          "fileSet": "1cfd5b3154b1165806e37990e374d2e27dbbfae8d4ba2212016c53f661f02864",
+          "header": "6b4b5c1cbd42b5914ee11a2ca7fa7468183322a056df8e5287fe0751d6a3c84f",
+          "libraries": {
+            "lib/libcomponent_3f006a55a2dafabb9196.so": {
+              "bytes": 26824,
+              "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+            },
+            "lib/libgmp.so.10": {
+              "bytes": 735208,
+              "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnative_fin.so": {
+              "bytes": 30320,
+              "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+            },
+            "lib/libnative_fin_gmp.so": {
+              "bytes": 25304,
+              "sha256": "44c17817e2922e1ef55012e95e7e512d9417f4f2295c17e3739d7055e5b19247"
+            }
+          },
+          "manifest": "38235d144c7e9df834e70c30b0337c290aad73051811a940e972e387de96deae",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "cpp": {
+          "fileSet": "18e87ae5b8bbdf31fe90293b353abd0cadd135fbb12c5d580ce4d09d97aafb3f",
+          "header": "312067db1e2649e5e57b967df22bd8000502208432a12786e25d019bbcf489eb",
+          "libraries": {
+            "lib/libcomponent_3f006a55a2dafabb9196.so": {
+              "bytes": 26824,
+              "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnative_fin.so": {
+              "bytes": 30320,
+              "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+            }
+          },
+          "manifest": "eeb1ecfb5a71926fb06c1f42d0e3a4eaecb68a54d602c210be73f71ad28de7ed",
+          "names": {
+            "impossible": [
+              "arg0"
+            ],
+            "label": [
+              "arg0",
+              "arg1",
+              "arg2"
+            ],
+            "mirror": [
+              "arg0"
+            ]
+          },
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "release": {
+        "archives": {
+          "c": {
+            "bytes": 53828513,
+            "path": "archives/native-fin-1.0.0-c.tar.gz",
+            "sha256": "67fa6ec834d3cfec37f7f6841fdf1cbbde2dc8a7304d3d1aa6943562744c8dfd"
+          },
+          "cpp": {
+            "bytes": 51755180,
+            "path": "archives/native-fin-1.0.0-cpp.tar.gz",
+            "sha256": "d9816f772041d69e808aba1fe72eaa83e0889ad320850860f059030860f6e7ad"
+          }
+        },
+        "binding": "3b3836ba7c65d0be2453346e4e3ff0d625636a8ec7fe4f0fc259233d4fe0e661",
+        "model": "41a0eb7ae3c587cf8ab5a0075843dca199ee92da2ce0500a3eb72615842acc60",
+        "receipt": "8d0e0e1c3c0913f1733464068200496d6ad21f13060ab7ff8b450025a8ffc1fe",
+        "sourceTree": "b08b0e0f76f66526f8f77e335e40cba144556dcca68760a57434dad90b52fcac"
+      }
+    },
+    "reviewed-ir": {
+      "originals": [
+        {
+          "clients": {
+            "c": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "executableSha256": "78e840b0b51a21d11403d9d63fffe0142481bffdedd9f612a7ebc50181b35313",
+                "interposerSha256": "99a45924d37d7a2fada3713eaf87b5647bae3fd4ae3fe146379f9d753115941f",
+                "observed": [
+                  [
+                    "start",
+                    0,
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-mirror",
+                    0,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-label",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-label",
+                    0,
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-valid-mirror",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      3,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror-large",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      4,
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "probeSha256": "cba67d40d100df8a7f57cc5e5f71d93334e2bcc19d04a59efa3831f3167246d7"
+              },
+              "original": {
+                "checks": 2029,
+                "compilerFreePath": true,
+                "consumerSha256": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "d7d7dc479e32058d3caa9f1cabd9f4954be5e7420ec4e549eddd27809b7b2719",
+                "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+                "compiler": {
+                  "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "8cfb20d79e59f4dd651e82d5656af86d0cbd189c7e326dbdf066018fc5cba4ae",
+                "fileSet": "a50969f4ff39c44712dc92b6ac01a719469de72ecf7162a30d8384373c50b6dd",
+                "header": "6b4b5c1cbd42b5914ee11a2ca7fa7468183322a056df8e5287fe0751d6a3c84f",
+                "manifest": "b73cbb4547edc0406256ddcb0b8862b97646121121e63aaa5bd9e1a1d4728878",
+                "profile": "c",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2029\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2029\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a"
+              }
+            },
+            "cpp": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "definers": [
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so"
+                ],
+                "executableSha256": "c065a0dfc8eba99867113acd594f8687cd43b001a38167ec4a5679a323cd8aa8",
+                "installedFilesUnchanged": true,
+                "instrument": "LD_PRELOAD",
+                "interposerSha256": "a6584dcb1a98f5d517680e475ad039e255d1ff15a1bfdb4e0ab49414651da710",
+                "kind": "cpp-public-fin-entry-v1",
+                "libraries": {
+                  "lib/libcomponent_3f006a55a2dafabb9196.so": {
+                    "bytes": 26824,
+                    "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                  },
+                  "lib/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "lib/libnative_fin.so": {
+                    "bytes": 30320,
+                    "sha256": "8d2b67a65a63b4636ec2a49c06ce578eaab6bedf90a884c0de703fe6eed1ac20"
+                  }
+                },
+                "missingInstrumentRejected": true,
+                "observed": [
+                  [
+                    "start",
+                    "ok",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-bound",
+                    "invalid:1:1:value0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-huge",
+                    "invalid:1:1:value0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-impossible-zero",
+                    "invalid:1:1:value0:0",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-label-late",
+                    "invalid:1:1:value1:4",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-mirror",
+                    "ok:6",
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-label",
+                    "ok:slot:8",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-mirror",
+                    "invalid:1:1:value0:10",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-impossible",
+                    "invalid:1:1:value0:0",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-label",
+                    "invalid:1:1:value1:4",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-mirror",
+                    "ok:0",
+                    [
+                      2,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-label",
+                    "ok:slot:5",
+                    [
+                      2,
+                      0,
+                      2,
+                      2,
+                      0,
+                      2
+                    ]
+                  ]
+                ],
+                "packageReceiptSha256": "a9e28447f270b0e7dd3f1721c39c6e30aa700458eaa3378e40e0eddade4e6375",
+                "parameterNames": {
+                  "impossible": [
+                    "value0"
+                  ],
+                  "label": [
+                    "value0",
+                    "value1",
+                    "value2"
+                  ],
+                  "mirror": [
+                    "value0"
+                  ]
+                },
+                "positiveControl": "valid public C++ calls increment source and adapter; invalid calls increment neither",
+                "probeSha256": "b6527f5e9593b38cfa86500330e9df73f3eff1a49bd04e86ec8457a546c5bf9c",
+                "repeatedColdProcess": true,
+                "routes": "native_fin.hpp -> public C ABI -> checked runtime -> typed adapter -> Lean source",
+                "scope": "public C++ scalar Fin calls in two cold C++ processes; no raw-adapter caller in this observation"
+              },
+              "original": {
+                "checks": 2020,
+                "compilerFreePath": true,
+                "consumerSha256": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "2d309c9d8288e1317e7a9b5442b18dea22beb7e123ca42146d53eb58be85ec92",
+                "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+                "compiler": {
+                  "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "b01997d939bcb462c1de48bfc132fb189a73056a6e5bd2d1497c57a7fef8e008",
+                "fileSet": "ee03750ad9e3d28ccdd223bc46ff2dd2b10a3c5ecf325484063c58005f9e2520",
+                "header": "7c2f0ffee0f42e6edb7548189ebf860b10ff00e08bebc24969e7850964f4cae5",
+                "manifest": "a9e28447f270b0e7dd3f1721c39c6e30aa700458eaa3378e40e0eddade4e6375",
+                "profile": "cpp",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2020\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2020\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e"
+              }
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "c": {
+                "bytes": 53829643,
+                "path": "archives/native-fin-1.0.0-c.tar.gz",
+                "sha256": "d7d7dc479e32058d3caa9f1cabd9f4954be5e7420ec4e549eddd27809b7b2719"
+              },
+              "cpp": {
+                "bytes": 51756419,
+                "path": "archives/native-fin-1.0.0-cpp.tar.gz",
+                "sha256": "2d309c9d8288e1317e7a9b5442b18dea22beb7e123ca42146d53eb58be85ec92"
+              }
+            },
+            "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+            "model": "23697ec6121de2c12a5786d052370bd549f6a3673356ea1304e328a8106f905c",
+            "receipt": "4674f6584932ab1d04d8a8d783f0ccc42e583c95704bd82cc4a5cd884bf4fcb4",
+            "sourceTree": "2ef1c093c259ee29ce00a0dbf824b36ee352ca602f1792b80e9fb2b5acd90aeb"
+          },
+          "route": "reviewed-ir"
+        },
+        {
+          "clients": {
+            "c": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "executableSha256": "a12d9b04a75eced162cb0e29b7767fc1848c9f0dfb658737cab826b9f4f2150e",
+                "interposerSha256": "99a45924d37d7a2fada3713eaf87b5647bae3fd4ae3fe146379f9d753115941f",
+                "observed": [
+                  [
+                    "start",
+                    0,
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-mirror",
+                    0,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-invalid-label",
+                    1,
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "public-valid-label",
+                    0,
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-impossible",
+                    1,
+                    [
+                      1,
+                      0,
+                      1,
+                      2,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-valid-mirror",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      3,
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    "raw-invalid-mirror-large",
+                    1,
+                    [
+                      2,
+                      0,
+                      1,
+                      4,
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "probeSha256": "cba67d40d100df8a7f57cc5e5f71d93334e2bcc19d04a59efa3831f3167246d7"
+              },
+              "original": {
+                "checks": 2029,
+                "compilerFreePath": true,
+                "consumerSha256": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "d7d7dc479e32058d3caa9f1cabd9f4954be5e7420ec4e549eddd27809b7b2719",
+                "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+                "compiler": {
+                  "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "8cfb20d79e59f4dd651e82d5656af86d0cbd189c7e326dbdf066018fc5cba4ae",
+                "fileSet": "a50969f4ff39c44712dc92b6ac01a719469de72ecf7162a30d8384373c50b6dd",
+                "header": "6b4b5c1cbd42b5914ee11a2ca7fa7468183322a056df8e5287fe0751d6a3c84f",
+                "manifest": "b73cbb4547edc0406256ddcb0b8862b97646121121e63aaa5bd9e1a1d4728878",
+                "profile": "c",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2029\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "libgmp.so.10",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so",
+                      "libnative_fin_gmp.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2029\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a"
+              }
+            },
+            "cpp": {
+              "dispatch": {
+                "columns": [
+                  "l_NativeFin_mirror",
+                  "l_NativeFin_impossible",
+                  "l_NativeFin_label",
+                  "lb_b703515a10173a97c2e27e46",
+                  "lb_1d7e0c72a4d6e1cde32466e4",
+                  "lb_9afacce322a81504ba9eb75b"
+                ],
+                "definers": [
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so",
+                  "lib/libcomponent_3f006a55a2dafabb9196.so"
+                ],
+                "executableSha256": "07b1be83ca1ca67a1be1020e3b4fd84e2bb9729c64cc3063d02bd2eacb303f89",
+                "installedFilesUnchanged": true,
+                "instrument": "LD_PRELOAD",
+                "interposerSha256": "a6584dcb1a98f5d517680e475ad039e255d1ff15a1bfdb4e0ab49414651da710",
+                "kind": "cpp-public-fin-entry-v1",
+                "libraries": {
+                  "lib/libcomponent_3f006a55a2dafabb9196.so": {
+                    "bytes": 26824,
+                    "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                  },
+                  "lib/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "lib/libnative_fin.so": {
+                    "bytes": 30320,
+                    "sha256": "8d2b67a65a63b4636ec2a49c06ce578eaab6bedf90a884c0de703fe6eed1ac20"
+                  }
+                },
+                "missingInstrumentRejected": true,
+                "observed": [
+                  [
+                    "start",
+                    "ok",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-bound",
+                    "invalid:1:1:value0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-mirror-huge",
+                    "invalid:1:1:value0:10",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-impossible-zero",
+                    "invalid:1:1:value0:0",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "invalid-label-late",
+                    "invalid:1:1:value1:4",
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-mirror",
+                    "ok:6",
+                    [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    "valid-label",
+                    "ok:slot:8",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-mirror",
+                    "invalid:1:1:value0:10",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-impossible",
+                    "invalid:1:1:value0:0",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-invalid-label",
+                    "invalid:1:1:value1:4",
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-mirror",
+                    "ok:0",
+                    [
+                      2,
+                      0,
+                      1,
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "recovery-valid-label",
+                    "ok:slot:5",
+                    [
+                      2,
+                      0,
+                      2,
+                      2,
+                      0,
+                      2
+                    ]
+                  ]
+                ],
+                "packageReceiptSha256": "a9e28447f270b0e7dd3f1721c39c6e30aa700458eaa3378e40e0eddade4e6375",
+                "parameterNames": {
+                  "impossible": [
+                    "value0"
+                  ],
+                  "label": [
+                    "value0",
+                    "value1",
+                    "value2"
+                  ],
+                  "mirror": [
+                    "value0"
+                  ]
+                },
+                "positiveControl": "valid public C++ calls increment source and adapter; invalid calls increment neither",
+                "probeSha256": "b6527f5e9593b38cfa86500330e9df73f3eff1a49bd04e86ec8457a546c5bf9c",
+                "repeatedColdProcess": true,
+                "routes": "native_fin.hpp -> public C ABI -> checked runtime -> typed adapter -> Lean source",
+                "scope": "public C++ scalar Fin calls in two cold C++ processes; no raw-adapter caller in this observation"
+              },
+              "original": {
+                "checks": 2020,
+                "compilerFreePath": true,
+                "consumerSha256": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e",
+                "offlineInstall": true
+              },
+              "relocation": {
+                "archive": "2d309c9d8288e1317e7a9b5442b18dea22beb7e123ca42146d53eb58be85ec92",
+                "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+                "compiler": {
+                  "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+                  "version": "13.3.0"
+                },
+                "compilerFreeExecution": true,
+                "executable": "f63219db4f1a58fa4cbff9281c2cb79dc76ebf2deac652e400c9b3d0e026093f",
+                "fileSet": "ee03750ad9e3d28ccdd223bc46ff2dd2b10a3c5ecf325484063c58005f9e2520",
+                "header": "7c2f0ffee0f42e6edb7548189ebf860b10ff00e08bebc24969e7850964f4cae5",
+                "manifest": "a9e28447f270b0e7dd3f1721c39c6e30aa700458eaa3378e40e0eddade4e6375",
+                "profile": "cpp",
+                "runpath": "$ORIGIN/lib",
+                "runs": [
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": false,
+                    "stdout": "fin-ok:2020\n"
+                  },
+                  {
+                    "libraries": [
+                      "libcomponent_3f006a55a2dafabb9196.so",
+                      "liblean_bridge_native.so",
+                      "libleanshared.so",
+                      "libnative_fin.so"
+                    ],
+                    "relocated": true,
+                    "stdout": "fin-ok:2020\n"
+                  }
+                ],
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "source": "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e"
+              }
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "c": {
+                "bytes": 53829643,
+                "path": "archives/native-fin-1.0.0-c.tar.gz",
+                "sha256": "d7d7dc479e32058d3caa9f1cabd9f4954be5e7420ec4e549eddd27809b7b2719"
+              },
+              "cpp": {
+                "bytes": 51756419,
+                "path": "archives/native-fin-1.0.0-cpp.tar.gz",
+                "sha256": "2d309c9d8288e1317e7a9b5442b18dea22beb7e123ca42146d53eb58be85ec92"
+              }
+            },
+            "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+            "model": "23697ec6121de2c12a5786d052370bd549f6a3673356ea1304e328a8106f905c",
+            "receipt": "4674f6584932ab1d04d8a8d783f0ccc42e583c95704bd82cc4a5cd884bf4fcb4",
+            "sourceTree": "2ef1c093c259ee29ce00a0dbf824b36ee352ca602f1792b80e9fb2b5acd90aeb"
+          },
+          "route": "reviewed-ir"
+        }
+      ],
+      "packages": {
+        "c": {
+          "fileSet": "a50969f4ff39c44712dc92b6ac01a719469de72ecf7162a30d8384373c50b6dd",
+          "header": "6b4b5c1cbd42b5914ee11a2ca7fa7468183322a056df8e5287fe0751d6a3c84f",
+          "libraries": {
+            "lib/libcomponent_3f006a55a2dafabb9196.so": {
+              "bytes": 26824,
+              "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+            },
+            "lib/libgmp.so.10": {
+              "bytes": 735208,
+              "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnative_fin.so": {
+              "bytes": 30320,
+              "sha256": "8d2b67a65a63b4636ec2a49c06ce578eaab6bedf90a884c0de703fe6eed1ac20"
+            },
+            "lib/libnative_fin_gmp.so": {
+              "bytes": 25304,
+              "sha256": "44c17817e2922e1ef55012e95e7e512d9417f4f2295c17e3739d7055e5b19247"
+            }
+          },
+          "manifest": "b73cbb4547edc0406256ddcb0b8862b97646121121e63aaa5bd9e1a1d4728878",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "cpp": {
+          "fileSet": "ee03750ad9e3d28ccdd223bc46ff2dd2b10a3c5ecf325484063c58005f9e2520",
+          "header": "7c2f0ffee0f42e6edb7548189ebf860b10ff00e08bebc24969e7850964f4cae5",
+          "libraries": {
+            "lib/libcomponent_3f006a55a2dafabb9196.so": {
+              "bytes": 26824,
+              "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnative_fin.so": {
+              "bytes": 30320,
+              "sha256": "8d2b67a65a63b4636ec2a49c06ce578eaab6bedf90a884c0de703fe6eed1ac20"
+            }
+          },
+          "manifest": "a9e28447f270b0e7dd3f1721c39c6e30aa700458eaa3378e40e0eddade4e6375",
+          "names": {
+            "impossible": [
+              "value0"
+            ],
+            "label": [
+              "value0",
+              "value1",
+              "value2"
+            ],
+            "mirror": [
+              "value0"
+            ]
+          },
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "release": {
+        "archives": {
+          "c": {
+            "bytes": 53829643,
+            "path": "archives/native-fin-1.0.0-c.tar.gz",
+            "sha256": "d7d7dc479e32058d3caa9f1cabd9f4954be5e7420ec4e549eddd27809b7b2719"
+          },
+          "cpp": {
+            "bytes": 51756419,
+            "path": "archives/native-fin-1.0.0-cpp.tar.gz",
+            "sha256": "2d309c9d8288e1317e7a9b5442b18dea22beb7e123ca42146d53eb58be85ec92"
+          }
+        },
+        "binding": "cf79fd77a7c020cab196e633ac1ab0994297f928e3c24195b732c0451a0e33b1",
+        "model": "23697ec6121de2c12a5786d052370bd549f6a3673356ea1304e328a8106f905c",
+        "receipt": "4674f6584932ab1d04d8a8d783f0ccc42e583c95704bd82cc4a5cd884bf4fcb4",
+        "sourceTree": "2ef1c093c259ee29ce00a0dbf824b36ee352ca602f1792b80e9fb2b5acd90aeb"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "replayed-installed-direct-fin"
+}

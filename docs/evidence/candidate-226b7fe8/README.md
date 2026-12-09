@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **5,968 of 6,732 cases**. Of the 764 without an installed receipt, 730 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **5,976 of 6,732 cases**. Of the 756 without an installed receipt, 722 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [C/C++ Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48226344389/job/148038881912) built, installed and relocated both copies of each release on both authoring routes. The applications rejected every input to `Fin 0`, enforced bounds up to `2^70`, and successfully called the package again after rejection. The [receipt](direct-fin.json) covers eight positions: a direct parameter and result in each language and route. To check the original package contents and caller records, run `node scripts/replay-candidate-direct-fin.mjs 48226344389 148038881912 build/direct-fin-replay.json` with a new output file. The hosted runner executes the compiled clients; the local replay verifies the archives and observations without running a compiler.
 
 The [Rust worker run](https://github.com/seanmorris/lean-bridge/actions/runs/48223698143/job/148030006311) produced the same four Cargo archives twice: ordinary, reviewed and peer components plus their shared runtime. The [downstream application](../../../tests/fixtures/candidate-rust-workers/main.rs) took a `Box` and returned a distinct `Dial` through a callback, exercised typed failure and recovery, and checked task and stream behavior. Each executable ran without source, registry or compiler and then ran again from a different directory. The [receipt](rust-workers.json) adds 18 direct positions. Its local replay checked the package contents and both original build logs; it did not run a local Rust compiler.
 
