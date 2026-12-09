@@ -107,6 +107,7 @@ import {addManagedDependentCells} from "./lib/candidate-managed-dependent-cells.
 import {addManagedDefaultCells} from "./lib/candidate-managed-defaults-cells.mjs";
 import {addPortableDefaultCells} from "./lib/candidate-portable-defaults-cells.mjs";
 import {addJvmDeliveryCells} from "./lib/candidate-jvm-worker-delivery-cells.mjs";
+import {addJvmCursorCells} from "./lib/candidate-jvm-cursor-cells.mjs";
 import {addPortableDependentCells} from "./lib/candidate-portable-dependent-cells.mjs";
 import {defaultSystemDeployment,systemDeploymentAudit} from "./lib/candidate-system-deployment-audit.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
@@ -232,6 +233,7 @@ if(key==="226b7fe8")
 	addManagedDefaultCells(exact,ledger,read);
 	addPortableDefaultCells(exact,ledger,read);
 	addJvmDeliveryCells(exact,ledger,read);
+	addJvmCursorCells(exact,ledger,read);
 	addPortableDependentCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addRubyWorkerCells(exact,ledger,read);

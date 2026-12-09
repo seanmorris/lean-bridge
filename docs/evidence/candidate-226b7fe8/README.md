@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,296 of 6,732 cases**. Of the 436 without an installed receipt, 402 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,300 of 6,732 cases**. Of the 432 without an installed receipt, 398 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [Java and Kotlin async-iterator receipt](jvm-async-iterators.json) covers four cases from the [installed Maven runs](https://github.com/seanmorris/lean-bridge/actions/runs/48272087269/job/148192240287). Java requested one item at a time and checked exhaustion and typed pull failures. Kotlin collected the same Lean cursor as a Flow, stopped early, and checked that a closed publisher failed. Both applications ran before and after relocation with either package loaded first. Replay the original releases with `node scripts/replay-candidate-jvm-worker-delivery.mjs "$CANDIDATE_CHECKOUT" build/jvm-cursors-replay.json --async-iterator`. This receipt does not cover synchronous iteration.
 
 The [defaults-only PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48301357971/job/148294196127) added two [optional-parameter cases](zend-defaults.json). The installed callers exercised omitted arguments, explicit None and zero, and integers wider than the machine word. The verifier also matched all seven defaults to the shipped compiler records. Replay this suite with `node scripts/replay-candidate-zend-signatures.mjs "$CANDIDATE_CHECKOUT" defaults build/zend-defaults-replay.json`.
 

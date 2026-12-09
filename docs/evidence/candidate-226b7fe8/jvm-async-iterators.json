@@ -1,0 +1,230 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "e41fcba6a13343dc809562197eb467d2d447e1c14c8baf2fbc1dc9da51238bb6",
+  "delivery": "535e822b312448b9c26bd53089a380be2cac3989fac08dac449395a96b8b8e66",
+  "donor": "a53d19dc8906f01b5b97b33e49410dcff267a54c13ac74b6bdc5e6a3de2b9567",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 2597,
+    "digest": "sha256:02082fbe7c369094fccd8aebbcc18fd998edefadd9f2b654a50cecd59f64fa7e",
+    "job": 148192240287,
+    "run": 48272087269,
+    "upload": 16268795156
+  },
+  "inputs": {
+    "Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+    "InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e",
+    "Jobs.lean": "08c6473bc8e6aa49af5ef1be5be93c020f5987548ced5dcdc0f0fd0575948570"
+  },
+  "log": "26d3978504dbbf93e315172cc14de64913712676bdac74c4ec65f522ca30beb5",
+  "routes": {
+    "ordinary": {
+      "binding": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+      "facades": {
+        "java": "3d61d95780963350fb0cfb692df717ee17844c6a3173b925508710b21cdfd7c0",
+        "kotlin": "9b44aa9702ecab40b3dc263411ca4072fb306f0fd938e93dbda6841a50dea95a"
+      },
+      "interfaces": {
+        "java": "43910e0474838ad099c1af2ea61c00572efe025281bd28a2c8cf6089ef2edd93",
+        "kotlin": "15ce890779bd9afeaeb34de67dfbb3ebba9e04317e3630dcbc4486bd4122478d"
+      },
+      "jar": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407",
+      "pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f",
+      "receipt": "8d4d00c7a4ff0baf543715fd1f866a6cd288aaf4a9e20dd0fc7246ebf6da6da3",
+      "sites": [
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.boxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.close",
+            "next": "Jobs.next",
+            "open": "Jobs.boxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        },
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.ioBoxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.ioClose",
+            "next": "Jobs.ioNext",
+            "open": "Jobs.ioBoxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        }
+      ],
+      "tree": "c71625bf0e8649fc5bffda2509cef1ad75b1282ee433600732e754eb35c37f7d",
+      "trials": [
+        {
+          "clients": {
+            "java": {
+              "entryClass": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "outputs": "bb18e050217d203df98073865173d98cf52827a8172f8f43a4eb849542d4eab7",
+              "source": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f"
+            },
+            "kotlin": {
+              "entryClass": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "outputs": "4ad19a18e878753cbeb51aee3ef207d8c430458bbf03b5ab9cdc6bbe3f3d93c5",
+              "source": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+            }
+          },
+          "pass": "first",
+          "semantic": "8cbc2a5f5a455a40760db53f505fc9f84b34adc6853f0159ae6ffb5acf7bd525"
+        },
+        {
+          "clients": {
+            "java": {
+              "entryClass": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "outputs": "bb18e050217d203df98073865173d98cf52827a8172f8f43a4eb849542d4eab7",
+              "source": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f"
+            },
+            "kotlin": {
+              "entryClass": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "outputs": "4ad19a18e878753cbeb51aee3ef207d8c430458bbf03b5ab9cdc6bbe3f3d93c5",
+              "source": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+            }
+          },
+          "pass": "second",
+          "semantic": "8cbc2a5f5a455a40760db53f505fc9f84b34adc6853f0159ae6ffb5acf7bd525"
+        }
+      ]
+    },
+    "reviewed": {
+      "binding": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+      "facades": {
+        "java": "3d61d95780963350fb0cfb692df717ee17844c6a3173b925508710b21cdfd7c0",
+        "kotlin": "9b44aa9702ecab40b3dc263411ca4072fb306f0fd938e93dbda6841a50dea95a"
+      },
+      "interfaces": {
+        "java": "43910e0474838ad099c1af2ea61c00572efe025281bd28a2c8cf6089ef2edd93",
+        "kotlin": "15ce890779bd9afeaeb34de67dfbb3ebba9e04317e3630dcbc4486bd4122478d"
+      },
+      "jar": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4",
+      "pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f",
+      "receipt": "aecef43bfae51f4e126d5beeb2606d2241f95bd7af61e6d2a717a59d6655a803",
+      "sites": [
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.boxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.close",
+            "next": "Jobs.next",
+            "open": "Jobs.boxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        },
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.ioBoxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.ioClose",
+            "next": "Jobs.ioNext",
+            "open": "Jobs.ioBoxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        }
+      ],
+      "tree": "e1e50965ea56c46e826d9781dce47118010d73d25ea4b0691242a2e28f6cc48c",
+      "trials": [
+        {
+          "clients": {
+            "java": {
+              "entryClass": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "outputs": "bb18e050217d203df98073865173d98cf52827a8172f8f43a4eb849542d4eab7",
+              "source": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f"
+            },
+            "kotlin": {
+              "entryClass": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "outputs": "4ad19a18e878753cbeb51aee3ef207d8c430458bbf03b5ab9cdc6bbe3f3d93c5",
+              "source": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+            }
+          },
+          "pass": "first",
+          "semantic": "85335e752ff06cdb6234c6a7fe2c6e038e5cb3e848d10e70bc0e08b3b307116d"
+        },
+        {
+          "clients": {
+            "java": {
+              "entryClass": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "outputs": "bb18e050217d203df98073865173d98cf52827a8172f8f43a4eb849542d4eab7",
+              "source": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f"
+            },
+            "kotlin": {
+              "entryClass": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "outputs": "4ad19a18e878753cbeb51aee3ef207d8c430458bbf03b5ab9cdc6bbe3f3d93c5",
+              "source": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+            }
+          },
+          "pass": "second",
+          "semantic": "85335e752ff06cdb6234c6a7fe2c6e038e5cb3e848d10e70bc0e08b3b307116d"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-java-kotlin-async-iterator"
+}

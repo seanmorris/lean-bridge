@@ -30,7 +30,7 @@ export function checkJvmWorkerCalls(report,route,packs,sources){
 	assert.ok(["ordinary","reviewed"].includes(route));assert.deepEqual([report.route,report.publicIr,report.positions,report.sources,report.consumers],[route,packs[route].ir,workerPositions,sources,expectedOutputs]);
 	assert.deepEqual(report.packages,[route,"peer"].map(r=>({name:r==="peer"?"workshop-peer":"workshop",receipt:packs[r].receipt,artifacts:packs[r].artifacts})));
 }
-export async function readJvmWorkerHandoff(dir,route){
+export async function readJvmWorkerHandoff(dir,route,inspect){
 	assert.ok(jvmWorkerRoutes.includes(route));const file=p=>readFile(join(dir,p)),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(dir,"package-set-receipt.json")});
 	assert.equal(receipt.packages.length,1);const [pkg]=receipt.packages,artifact=route==="peer"?"workshop-peer":"workshop",name="org.leanbridge:"+artifact;
 	assert.deepEqual([pkg.name,pkg.version,pkg.profile,pkg.target,pkg.role,pkg.ecosystem,pkg.runtimeDelivery,pkg.requires],[name,"1.0.0","native-jvm-task-v1","maven","component","maven","embedded",[]]);
@@ -43,6 +43,7 @@ export async function readJvmWorkerHandoff(dir,route){
 	assert.deepEqual([m.kind,m.profile,m.name,m.version,m.runtimeIdentity,m.bindingIrSha256,m.glibcMinimumVersion],["lean-bridge-jvm-host-package",pkg.profile,name,pkg.version,pkg.runtimeIdentity,hostPublicHash(ir),"2.38"]);
 	assert.equal(sha256(get(meta+"runtime.json")),m.runtimeIdentity);assert.equal(e.sourceTreeSha256,receipt.source.treeSha256);assert.equal(e.selection.jvmTaskObjects,true);
 	assert.equal(e.reviewedSourceSha256,route==="reviewed"?sha256(canonicalJson(ir)):null);
+	inspect?.({ir,evidence:e,entries,manifest:m});
 	const pom=await file(prefix+".pom");assert.deepEqual(get("META-INF/maven/org.leanbridge/"+artifact+"/pom.xml"),pom);assert.ok(pom.includes("<artifactId>kotlinx-coroutines-core-jvm</artifactId><version>1.8.0</version>"));
 	assert.equal(JSON.parse(get(meta+"generated/binding-manifest.json")).generator,"jvm-host-tasks-v1");
 	const cls=m.namespace.replaceAll(".","/")+"/",classes={};for(const [h,k] of [["java","Api.class"],["kotlin","kotlin/Api.class"]]){const b=get(cls+k);assert.equal(b.readUInt32BE(0),0xcafebabe);classes[h]=sha256(b);}
