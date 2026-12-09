@@ -3,9 +3,28 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addManagedCheckedCells,managedCheckedKeys} from "../../scripts/lib/candidate-managed-checked-cells.mjs";
+import {managedReplyParent,managedReplyKeys} from "../../scripts/lib/candidate-managed-reply-cells.mjs";
+import {addPortableOwnedFieldCells} from "../../scripts/lib/candidate-portable-owned-field-cells.mjs";
 
 const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url));
 const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("managed-callback-subtype"));
+test("portable field accounting requires the real replay and never partially adds duplicate cells",()=>{
+	const none={...ledger};delete none.portableOwnedFields;
+	assert.equal(addPortableOwnedFieldCells(new Map(),none,read),0);
+	const cells=new Map();assert.equal(addPortableOwnedFieldCells(cells,ledger,read),10);
+	const duplicate=new Map([[Array.from(cells.keys()).at(-1),{}]]);
+	assert.throws(()=>addPortableOwnedFieldCells(duplicate,ledger,read));assert.equal(duplicate.size,1);
+	assert.throws(()=>addPortableOwnedFieldCells(new Map(),ledger,()=>read("python-host-fields")));
+	const wrong=structuredClone(ledger);wrong.portableOwnedFields.verification.job++;
+	assert.throws(()=>addPortableOwnedFieldCells(new Map(),wrong,read));
+});
+test("the reverse callback direction requires its own previously verified four-host archive",()=>{
+	const bytes=read("managed-callback-fin"),parent=managedReplyParent(bytes);
+	assert.ok(parent.finPositions.positions.includes("callback-result"));
+	assert.throws(()=>managedReplyParent(read("managed-callback-subtype")));
+	assert.throws(()=>managedReplyParent(Buffer.concat([bytes,Buffer.from("\n")])));
+	assert.throws(()=>managedReplyKeys(bytes,parent)); // A leased result alone is not a host-produced reply.
+});
 test("four installed managed hosts qualify only the observed subtype positions",()=>{
 	const cells=new Map();addManagedCheckedCells(cells,ledger,read);
 	const keys=[...cells.keys()].filter(k=>k.includes("/subtype/"));

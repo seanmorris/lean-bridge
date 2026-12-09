@@ -1704,6 +1704,49 @@
     },
     "log": "635c2327ec686e8c7fd5700e4525f3ee43818149a7c8987db7caae3935adaa4e"
   },
+  "portableOwnedFields": {
+    "sha256": "f57841e32c4f411a9b0e98e3ccb25f2cfa10b31f252ba501c8b2b4eddc53ef90",
+    "comparison": "39ca4bf3ad92aaa80a95f25eb2cbe75937765372f81f0458e4113298b7c41c54",
+    "log": "f454e63a493e50340f9ab947fb8b4565364f801726945689f6cf5b95e1d92a91",
+    "hosted": {
+      "attempt": 1,
+      "job": 148435700315,
+      "run": 48341166603,
+      "uploads": {
+        "control": {
+          "bytes": 85953,
+          "digest": "sha256:f1e692e1e0712de715417c208979c918dc84521b4380639dd7e0dcda9d9a410f",
+          "upload": 16307255064
+        },
+        "ordinary-full": {
+          "bytes": 321156460,
+          "digest": "sha256:ba22919b25541afa06bbe212bd407b61304aa80524c1d24d07ed1b4f7e2d78a9",
+          "upload": 16306352119
+        },
+        "ordinary-result-only": {
+          "bytes": 320644704,
+          "digest": "sha256:5584dc46d08c685861dcffcf9c039233f2628d85690bcf0801de4081ca3ad8d7",
+          "upload": 16306851691
+        },
+        "reviewed-full": {
+          "bytes": 321182576,
+          "digest": "sha256:9fe9183040d0cbdc93a1d5bc2b34dd33128e6b1d22144b5b8a3633681c3eb3f5",
+          "upload": 16306122357
+        },
+        "reviewed-result-only": {
+          "bytes": 320656958,
+          "digest": "sha256:2b730214f364f254dda079bbba6c67de6a828291a6d4731962cc37e277c751ab",
+          "upload": 16305867441
+        }
+      }
+    },
+    "verification": {
+      "run": 48349529923,
+      "job": 148465899213,
+      "artifact": 16308786173
+    },
+    "voComment": 6322
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

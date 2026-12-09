@@ -1,6 +1,7 @@
 /** Map a verified pair of installations to positions; do not count result-only runs or Python's existing subtype cell twice. */
 import assert from "node:assert/strict";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {fieldHosts,fieldRoutes,portableOwnedTrees,ownedFieldDigest as hash} from "./candidate-portable-owned-fields.mjs";
 
 const hex=x=>assert.match(x,/^[a-f0-9]{64}$/u);
@@ -41,4 +42,14 @@ export function portableOwnedFieldKeys(r){
 		}
 	}
 	assert.equal(receipts.size,4);assert.equal(archives.size,12);assert.equal(new Set(cells).size,10);return cells;
+}
+
+export function addPortableOwnedFieldCells(exact,ledger,read){
+	const pin=ledger.portableOwnedFields;if(!pin)return 0;assert.equal(ledger.candidate,corpusCandidate);
+	const name="portable-owned-fields",raw=read(name),r=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(r));
+	assert.equal(pin.sha256,"f57841e32c4f411a9b0e98e3ccb25f2cfa10b31f252ba501c8b2b4eddc53ef90");assert.equal(sha256(raw),pin.sha256);
+	assert.deepEqual([pin.hosted,pin.log,pin.comparison,pin.voComment],[r.hosted,r.log,r.comparison,6322]);
+	assert.deepEqual(pin.verification,{run:48349529923,job:148465899213,artifact:16308786173});
+	const keys=portableOwnedFieldKeys(r);for(const k of keys)assert.ok(!exact.has(k),k);
+	for(const k of keys)exact.set(k,{evidence:name,voComment:pin.voComment});return keys.length;
 }
