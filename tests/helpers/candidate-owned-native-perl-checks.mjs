@@ -1,0 +1,46 @@
+/** @file Do not substitute another language's layout, a proof-bearing record, or an incorrectly typed callback. */
+import assert from "node:assert/strict";
+import test from "node:test";
+import {generateOwnedCppPackage} from "../../src/backends/cpp/owned-package.mjs";
+import {generateOwnedPerlXs} from "../../src/backends/perl/owned-xs.mjs";
+import {ownedCheckedRecordNativeSelection} from "./owned-checked-record-native-fixture.mjs";
+import {checkOwnedNativeC,checkOwnedNativeCpp,checkOwnedPerlRecords} from "../../scripts/lib/candidate-owned-native-perl-api.mjs";
+
+const options={transferredInputs: true,anchoredResults: true,hostCallbacks: true};
+const changed=(raw,from,to)=>{
+	const s=raw.toString();assert.ok(s.includes(from),"test did not match "+from);
+	return Buffer.from(s.replace(from,to));
+};
+test("native record layout and both callback types come from the public C and C++ headers",()=>{
+	for(const full of [true,false])
+	{
+		const route=full?"reviewed-full":"reviewed-result-only",selection=ownedCheckedRecordNativeSelection(route,["c","cpp"]);
+		const gen=generateOwnedCppPackage(selection.reviewedIr,full?options:{}),c=Buffer.from(gen.c.header);
+		const header=s=>Buffer.from(gen.files["include/owned_checked_records"+s+".hpp"]);
+		const cpp={api: header(""),values: header("-values"),conversions: header("-conversions")};
+		assert.equal(checkOwnedNativeC(c,full).claim.length,2);checkOwnedNativeCpp(cpp,full);
+		assert.throws(()=>checkOwnedNativeC(changed(c,"mpz_srcptr quota;","mpz_srcptr quota; bool bounded;"),full));
+		assert.throws(()=>checkOwnedNativeCpp({...cpp,values: changed(cpp.values,"Nat quota{};","Nat quota{}; bool bounded{};")},full));
+		assert.throws(()=>checkOwnedNativeCpp({...cpp,api: changed(cpp.api,"inline Nat serial(const Ticket& a0)","inline Nat serial(const Claim& a0)")},full));
+		if(!full) continue;
+		assert.throws(()=>checkOwnedNativeC(changed(c,"owned_checked_records_with_claim_callback(","owned_checked_records_fake("),true));
+		const ret="-> std::same_as<Claim>;",label="template<class F> concept OwnedCallback3 = ";
+		const [before,after]=cpp.api.toString().split(label);
+		const altered=Buffer.concat([Buffer.from(before+label),changed(after,ret,"-> std::same_as<Nat>;")]);
+		assert.throws(()=>checkOwnedNativeCpp({...cpp,api: altered},true));
+		assert.throws(()=>checkOwnedNativeC(c,false));assert.throws(()=>checkOwnedNativeCpp(cpp,false));
+	}
+});
+test("the CPAN class must check and expose exactly the proof-free constructor fields",()=>{
+	for(const full of [true,false])
+	{
+		const selection=ownedCheckedRecordNativeSelection(full?"reviewed-full":"reviewed-result-only",["cpan"]);
+		const gen=generateOwnedPerlXs(selection.reviewedIr,"LeanBridge::OwnedCheckedRecords",full?options:{});
+		const pm=Buffer.from(gen.valuesSource);
+		assert.deepEqual(checkOwnedPerlRecords(pm,full).claim,["holder","quota"]);
+		assert.throws(()=>checkOwnedPerlRecords(changed(pm,"qw(holder quota)","qw(holder quota bounded)"),full));
+		assert.throws(()=>checkOwnedPerlRecords(changed(pm,"sub quota { $_[0]->{quota} }","sub quota { $_[0]->{holder} }"),full));
+		assert.throws(()=>checkOwnedPerlRecords(changed(pm,"package LeanBridge::OwnedCheckedRecords::Claim;","package Other::Claim;"),full));
+		if(full) assert.throws(()=>checkOwnedPerlRecords(pm,false));
+	}
+});

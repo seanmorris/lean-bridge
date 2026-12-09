@@ -46,8 +46,9 @@ export function assertCompileSteps(profile, log, digest)
  * @param candidate - Requested full Git commit.
  * @param directory - Output from the lane's candidate verifier.
  * @param pin - SHA-256 of the previously accepted receipt, from the evidence ledger.
+ * @param inspect - Optional additional inspection of the verified package tree before cleanup.
  */
-export async function readOwnedBuild(profile, candidate, directory, pin)
+export async function readOwnedBuild(profile, candidate, directory, pin, inspect)
 {
 	requireProfile(profile);
 	const lane = ownedCheckedRecordHostedLanes[profile];
@@ -105,6 +106,7 @@ export async function readOwnedBuild(profile, candidate, directory, pin)
 			, runner: job.runner_name, artifactId: artifact.id
 			, zipSha256: hosted.hostedRun.artifact.sha256, acceptanceSha256: pin
 		};
+		if(inspect) await inspect(join(zip.root,lane.packaging),acceptance);
 		return {profile, candidate, source, routes};
 	}
 	finally
