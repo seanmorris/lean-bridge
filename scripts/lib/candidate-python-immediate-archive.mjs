@@ -24,8 +24,8 @@ export async function inspectPythonHostWheels(dir,route,floor,expected){
 		const raw=await readFile(join(dir,a.path));assert.deepEqual([raw.length,sha256(raw)],[a.bytes,a.sha256]);const files=readClosedPackageZip(raw),dist=mod+"-"+p.version+".dist-info";
 		const text=n=>{assert.ok(files.has(n),n);return files.get(n).toString();},meta=text(dist+"/METADATA");
 		assert.deepEqual(meta.split("\n").filter(s=>s.startsWith("Requires-Dist: ")),main?["Requires-Dist: lean-bridge-host-runtime (=="+runtime.version+")"]:[]);
-		const record=text(dist+"/RECORD").split(/\r?\n/u).filter(Boolean),expected=Array.from(files,([n,b])=>n===dist+"/RECORD"?n+",,":n+",sha256="+Buffer.from(sha256(b),"hex").toString("base64url")+","+b.length);
-		assert.deepEqual(record.sort(),expected.sort());assert.ok(text(dist+"/WHEEL").includes("Tag: "+tag));
+		const record=text(dist+"/RECORD").split(/\r?\n/u).filter(Boolean),recordEntries=Array.from(files,([n,b])=>n===dist+"/RECORD"?n+",,":n+",sha256="+Buffer.from(sha256(b),"hex").toString("base64url")+","+b.length);
+		assert.deepEqual(record.sort(),recordEntries.sort());assert.ok(text(dist+"/WHEEL").includes("Tag: "+tag));
 		if(main){
 			assert.equal(p.version,expected.version);const api=await readFile(join(dir,"binding-ir.json")),ev=await readFile(join(dir,"host-export-evidence.json"));
 			assert.deepEqual(files.get(mod+"/binding-ir.json"),api);assert.deepEqual(files.get(mod+"/elaboration.json"),ev);
