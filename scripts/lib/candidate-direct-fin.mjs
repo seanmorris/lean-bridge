@@ -37,6 +37,16 @@ export function checkDirectFinDeclarations(ir)
 	assert.deepEqual(Object.fromEntries(ir.declarations.map(d=>[d.source.declaration,d.source.extensions["lean-lang.org/refinements"]])),directFinContract);
 }
 
+/** Extract an immutable inline PHP or Perl caller without executing its JavaScript test module. */
+export function readDirectFinScript(host,source,expected)
+{
+	assert.ok(["php","perl"].includes(host));const tick=String.fromCharCode(96),head="const "+host+"FinConsumer = () => "+tick;
+	const bodies=source.split(head);assert.equal(bodies.length,2);const end=bodies[1].indexOf(tick);
+	assert.ok(end>0 && bodies[1].slice(end,end+2)===tick+";");const raw=bodies[1].slice(0,end);
+	assert.ok(raw.endsWith("\n")&&!raw.includes("${"));assert.deepEqual([...new Set(raw.match(/\\./gu))],["\\\\"]);
+	const bytes=Buffer.from(raw.replaceAll("\\\\","\\"));assert.equal(sha256(bytes),expected);return bytes;
+}
+
 /** Read the immutable fixture, the independent review and the executable public callers. */
 export async function directFinInputs(checkout)
 {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {checkDirectFinDeclarations,directFinInputs} from "./candidate-direct-fin.mjs";
+import {checkDirectFinDeclarations,directFinInputs,readDirectFinScript} from "./candidate-direct-fin.mjs";
 import {portableFinReview,portableFinOutput} from "./candidate-direct-fin-portable.mjs";
 
 const host="php-native",hash=v=>sha256(canonicalJson(v));
@@ -15,9 +15,7 @@ export const phpFinSources="23507f39d233fc2d5aed0210fddf92f127ed87ea0a37efe96272
 /** Decode only the one escape used in this immutable test literal; never evaluate a test module. */
 export function readPhpFinCaller(source)
 {
-	const match=[...source.matchAll(/^const phpFinConsumer = \(\) => `([^`]+\n)`;/gmu)];assert.equal(match.length,1);
-	const raw=match[0][1];assert.ok(!raw.includes("${"));assert.deepEqual([...new Set(raw.match(/\\./gu))],["\\\\"]);
-	const bytes=Buffer.from(raw.replaceAll("\\\\","\\"));assert.equal(sha256(bytes),phpFinOriginal);return bytes;
+	return readDirectFinScript("php",source,phpFinOriginal);
 }
 export function strictFinPhp(bytes)
 {

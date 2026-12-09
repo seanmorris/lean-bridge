@@ -29,7 +29,8 @@ export async function runDirectFinHosts(checkout,dest,lane)
 	const {buildCanonicalProject}=await load("src/build/canonical-build.mjs"),{reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs");
 	const {copyPackageSetHandoff,retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
-	const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),env=nativeFixtureEnvironment(Object.keys(lane.hosts)),tools=await lane.tools(env);
+	const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),base=nativeFixtureEnvironment(Object.keys(lane.hosts));
+	const env=lane.environment?await lane.environment(base,load):base,tools=await lane.tools(env);
 	const output=resolve(dest),groups={};await mkdir(output);
 	for(const route of directFinRoutes)
 	{
@@ -50,15 +51,17 @@ export async function runDirectFinHosts(checkout,dest,lane)
 				if(reviewed)assert.deepEqual([model.sourceIdentity.reviewedBindingIr.source,model.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(review),portableFinReview]);
 				await copyPackageSetHandoff(outputRoot,handoff);await rm(author,{recursive: true});await assert.rejects(lstat(author),{code: "ENOENT"});
 				const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
-				assert.equal(receipt.source.treeSha256,lane.trees[route]);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets);
+				assert.equal(receipt.source.treeSha256,lane.trees[route]);
+				const archives=lane.archives?lane.archives(receipt.packages):Object.fromEntries(receipt.packages.map(p=>[p.target,p.artifacts]));
+				assert.deepEqual((lane.archives?[...new Set(receipt.packages.map(p=>p.target))]:receipt.packages.map(p=>p.target)).sort(),targets);
 				if(pass==="first")await retainPackageSetEvidence(handoff,join(folder,"handoff"));
 				for(const f of ["package-set-receipt.json","package-set-receipt.json.sha256"])await copyFile(join(handoff,f),join(dir,f),constants.COPYFILE_EXCL);
 				await writeFile(join(dir,"model.json"),modelBytes,{flag: "wx"});await save(join(dir,"lean-bridge.exports.json"),cfg);if(reviewed)await save(join(dir,"api.binding-ir.json"),review);
-				const release={sourceTree: lane.trees[route],binding: built.bindingIrSha256,model: sha256(modelBytes),receipt: result.receiptSha256,archives: Object.fromEntries(receipt.packages.map(p=>[p.target,p.artifacts]))};
+				const release={sourceTree: lane.trees[route],binding: built.bindingIrSha256,model: sha256(modelBytes),receipt: result.receiptSha256,archives};
 				const clients={},observations={};for(const [h,{target}] of Object.entries(lane.hosts))
 				{
-					const pkg=receipt.packages.find(p=>p.target===target);assert.equal(pkg.role,"component");
-					const client=await lane.run({profile: h,load,pkg,handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
+					const set=receipt.packages.filter(p=>p.target===target),components=set.filter(p=>p.role==="component");assert.equal(components.length,1);
+					const client=await lane.run({profile: h,load,pkg: components[0],packages: set,records: join(dir,"records"),handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
 					clients[h]=client;observations[h]=lane.observed(h,client);
 				}
 				const trial={route,pass,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
