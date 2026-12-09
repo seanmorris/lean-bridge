@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {assertCheckedRecordPerlIdentity} from "../../tests/helpers/checked-record-perl-install.mjs";
+import {checkPerlInstallBindings} from "./candidate-perl-install-bindings.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {assertTrialNames} from "./candidate-trial-handoff.mjs";
 import {directFinContract,directFinRoutes,readDirectFinScript} from "./candidate-direct-fin.mjs";
@@ -68,11 +68,7 @@ export function perlDirectFinTrial(t,route,pass,release,packages)
 	assert.deepEqual([t.route,t.pass,t.release,Object.keys(t.clients)],[route,pass,release,["perl"]]);const client=t.clients.perl;
 	assert.deepEqual([client.component,client.runtime],[packages.component.archive,packages.runtime.archive]);
 	const observed=perlDirectFinObserved("perl",client);
-	for(const i of client.installs)
-	{
-		assert.equal(i.configuration,i.interpreter.configuration);assertCheckedRecordPerlIdentity(i.configuration,i.interpreter.identity);
-		assert.equal(i.interpreter.executableSha256,packages.interpreters[i.configuration]);digest(i.files);for(const role of ["component","runtime"]){digest(i.traces[role].receipt);digest(i.traces[role].trace);}
-	}
+	checkPerlInstallBindings(client,packages,packages.interpreters);
 	return {original: hash(t),semantic: hash({release,observations: {perl: observed}})};
 }
 export async function checkPerlTrialRecords(t,dir,opened,caller)

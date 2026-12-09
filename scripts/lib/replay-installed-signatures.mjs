@@ -18,5 +18,6 @@ export async function replayInstalledSignatures(args,lane){
 	}
 	assert.equal(hash(groups),origin.comparison[id]);assert.notEqual(routes["ordinary-source"].trials.first.release.receipt,routes["reviewed-ir"].trials.first.release.receipt);
 	const compact={schemaVersion:1,scope:lane.scope,suite:id,candidate:corpusCandidate,verifier,routes,hosted:{...origin.hosted,uploads},comparison:origin.comparison[id],log:origin.log};
+	lane.checkCompact?.(compact,id);
 	await writeFile(out,canonicalJson(compact),{flag:"wx"});console.log("Verified "+id+" "+lane.label+" receipt: "+hash(compact));
 }
