@@ -26,7 +26,8 @@ test("all three frozen signature modules pass both real CPAN gates; unrelated mo
 		checkPerlEvidenceModule(module);checkPerlEvidenceModule(module,{archive:true});
 	}
 	for(const name of ["LeanBridge::Runtime","OptionalParameters","LeanBridge::Unknown","LeanBridge::DependentFin::Extra"])for(const archive of [false,true])assert.throws(()=>checkPerlEvidenceModule(name,{archive}));
-	assert.throws(()=>checkPerlEvidenceModule("LeanBridge::Recursive"));checkPerlEvidenceModule("LeanBridge::Recursive",{archive:true});
+	checkPerlEvidenceModule("LeanBridge::Recursive");checkPerlEvidenceModule("LeanBridge::Recursive",{archive:true});
+	assert.throws(()=>checkPerlEvidenceModule("LeanBridge::ReviewedCallbacks"));checkPerlEvidenceModule("LeanBridge::ReviewedCallbacks",{archive:true});
 });
 for(const [id,pins] of Object.entries(perlSignaturePins)){
 	test(id+" requires the original and relocated outputs for each ABI and CPAN installation mode",()=>{

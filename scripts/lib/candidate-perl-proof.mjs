@@ -7,8 +7,8 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 
 export const perlProofConfigs=["5.36.3-threaded","5.36.3-unthreaded","5.38.2-threaded","5.38.2-unthreaded"];
 export const perlProofModes=["prebuilt-only","build-xs"];
-const installerModules=["DirectProofErasure","Callables","Collections","Structured","HostNullDemo","NativeFin","OptionalParameters","DependentFin","Specialized","TariffQuotes","StructuralSubtypes","Aliases","Compounds","Variants"];
-const archivedOnly=["Recursive","ReviewedCallbacks","CallbackSubtypes","Workshop","Peer"];
+const installerModules=["DirectProofErasure","Callables","Collections","Structured","HostNullDemo","NativeFin","OptionalParameters","DependentFin","Specialized","TariffQuotes","StructuralSubtypes","Aliases","Compounds","Variants","Recursive"];
+const archivedOnly=["ReviewedCallbacks","CallbackSubtypes","Workshop","Peer"];
 export function checkPerlEvidenceModule(name,{archive=false}={}){
 	const names=archive?[...installerModules,...archivedOnly]:installerModules;
 	assert.ok(names.some(n=>name==="LeanBridge::"+n),"Unexpected CPAN evidence module: "+name);
