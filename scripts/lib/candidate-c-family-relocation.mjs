@@ -26,9 +26,8 @@ export async function observeCFamilyConsumer(options,observed,folder)
 {
 	const {profile,consumer,handoff,packages}=options; assert.ok(["c","cpp"].includes(profile));
 	const [pkg]=packages; assert.equal(packages.length,1); assert.equal(pkg.target,profile); assert.equal(pkg.artifacts.length,1);
-	const root=join(consumer,profile),installed=join(root,pkg.name+"-"+pkg.version+"-"+profile);
-	const sourceFile="consumer."+profile,bytes=await readFile(join(root,sourceFile)),source=sha256(bytes);
-	assert.equal(source,observed.consumerSha256); assert.equal(observed.command,join(root,"consumer"));
+	const root=join(consumer,profile);
+	const bytes=await readFile(join(root,"consumer."+profile));
 	const receipt=await readFile(join(handoff,"package-set-receipt.json")),dirs=[];
 	for(const route of ["ordinary-source","reviewed-ir"])
 	{
@@ -36,11 +35,30 @@ export async function observeCFamilyConsumer(options,observed,folder)
 		if(existing?.equals(receipt)) dirs.push(d);
 	}
 	assert.equal(dirs.length,1); const [dir]=dirs;
+	const prefix=pkg.name==="callables-api" ? "callables" : pkg.name;
+	const trace=await captureCFamilyDeployment(options,observed,await readFile(join(dir,"model.json")),prefix);
+	await writeFile(join(dir,profile+"-caller."+profile),bytes,{flag: "wx"});
+	await writeFile(join(dir,profile+"-relocation.json"),canonicalJson(trace),{flag: "wx"});
+}
+/**
+ * Verify the package tree and resolve the shipped libraries from both autonomous installations.
+ *
+ * @param options - Original source-free consumer and selected component package.
+ * @param observed - Original installed caller receipt.
+ * @param model - Compiler model retained from this release.
+ * @param prefix - Public header and ELF library stem expected by the source.
+ */
+export async function captureCFamilyDeployment(options,observed,model,prefix)
+{
+	const {profile,consumer,packages}=options;assert.ok(["c","cpp"].includes(profile));assert.equal(packages.length,1);
+	const [pkg]=packages;assert.equal(pkg.target,profile);assert.equal(pkg.artifacts.length,1);assert.match(prefix,/^[A-Za-z0-9_-]+$/u);
+	const root=join(consumer,profile),installed=join(root,pkg.name+"-"+pkg.version+"-"+profile);
+	const sourceFile="consumer."+profile,source=sha256(await readFile(join(root,sourceFile)));
+	assert.equal(source,observed.consumerSha256);assert.equal(observed.command,join(root,"consumer"));
 	const manifest=await readFile(join(installed,"lean-bridge-package.json")),m=JSON.parse(manifest);
 	assert.deepEqual(await nativeArtifactPaths(installed),[...Object.keys(m.files),"lean-bridge-package.json"].sort());
 	await verifyNativeFiles(installed,m.files); assert.equal(m.runtimeIdentity,pkg.runtimeIdentity);
-	assert.deepEqual(await readFile(join(installed,"share/lean-bridge/component/model.json")),await readFile(join(dir,"model.json")));
-	const prefix=pkg.name==="callables-api" ? "callables" : pkg.name;
+	assert.deepEqual(await readFile(join(installed,"share/lean-bridge/component/model.json")),model);
 	const header=m.files["include/"+prefix+(profile==="c" ? ".h" : ".hpp")].sha256;
 	const compiler=profile==="c" ? "/usr/bin/cc" : "/usr/bin/c++",pcdir=join(installed,"lib/pkgconfig");
 	const compile={...env,PATH: join(root,"tools"),PKG_CONFIG_LIBDIR: pcdir,PKG_CONFIG_PATH: ""};
@@ -81,8 +99,7 @@ export async function observeCFamilyConsumer(options,observed,folder)
 			, compilerFreeExecution: true
 			, compiler: {sha256: sha256(await readFile(compiler)),version: invoke(compiler,["-dumpfullversion","-dumpversion"],root).trim()}
 		};
-		await writeFile(join(dir,profile+"-caller."+profile),bytes,{flag: "wx"});
-		await writeFile(join(dir,profile+"-relocation.json"),canonicalJson(trace),{flag: "wx"});
+		return trace;
 	}
 	finally
 	{ await rm(scratch,{recursive: true,force: true}); }

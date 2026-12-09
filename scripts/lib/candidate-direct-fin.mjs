@@ -1,0 +1,69 @@
+/** @file Exact candidate inputs for functions with fixed Fin parameters and results. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {cp,mkdir,readFile,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {pathToFileURL} from "node:url";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+
+export const directFinRoutes=["ordinary-source","reviewed-ir"];
+export const directFinTrees={
+	"ordinary-source": "b08b0e0f76f66526f8f77e335e40cba144556dcca68760a57434dad90b52fcac"
+	, "reviewed-ir": "2ef1c093c259ee29ce00a0dbf824b36ee352ca602f1792b80e9fb2b5acd90aeb"
+};
+export const directFinChecks={c: 2029,cpp: 2020};
+export const directFinCallers={
+	c: "0fb1fef7950dd2786e5f26e4bdbe33790af3af530236fced2819f150b0cad12a"
+	, cpp: "a0ec788a8ab053eeb116d774492a139a36460fce9fb32577cabeb378fcbc123e"
+};
+const fixture="tests/fixtures/onboarding/native-fin";
+const files=["LICENSE","NativeFin.lean","lakefile.toml","lean-toolchain","package.json"];
+const helpers=["copied-fixture-install","cpp-fin-dispatch","native-fin-consumers","native-fin-count-interposer","native-fin-dispatch","reviewed-fin-fixture","type-corpus-reviewed-ir"];
+const paths=[...files.map(f=>fixture+"/"+f),...helpers.map(h=>"tests/helpers/"+h+".mjs"),"tests/native-fin.test.mjs"];
+export const directFinSources="6a775f29d68696015fe634c9f0a91a77feca63cd9bbc2b6f4ee19461f73b1371";
+export const directFinReview="8625ab1359092d863c03b62879905ad7a83db8c5af69d8f5a9ad2d306c3c3d1f";
+const bound=n=>n===null?null:{kind: "fin",bound: String(n)};
+const wide=(2n**70n).toString();
+export const directFinContract=Object.fromEntries([
+	["impossible",[0],null],["label",[null,4,null],null],["mirror",[10],10],["only",[1],null]
+	, ["succHuge",[wide],wide],["twice",[300],null],["wrap",[null],7]
+].map(([name,args,result])=>["NativeFin."+name,{parameters: args.map(bound),result: bound(result)}]));
+
+/** Validate the actual declaration set, not just the bounds of the exports that happened to survive. */
+export function checkDirectFinDeclarations(ir)
+{
+	assert.equal(ir.declarations.length,Object.keys(directFinContract).length);
+	assert.deepEqual(Object.fromEntries(ir.declarations.map(d=>[d.source.declaration,d.source.extensions["lean-lang.org/refinements"]])),directFinContract);
+}
+
+/** Read the immutable fixture, the independent review and the executable public callers. */
+export async function directFinInputs(checkout)
+{
+	const git=(...args)=>execFileSync("git",args,{cwd: checkout}),load=p=>import(pathToFileURL(join(checkout,p)).href);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.deepEqual(git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n"),files.map(f=>fixture+"/"+f));
+	const sources={};
+	for(const p of paths)
+	{
+		const bytes=git("show",corpusCandidate+":"+p);assert.deepEqual(bytes,await readFile(join(checkout,p)));sources[p]=sha256(bytes);
+	}
+	assert.equal(sha256(canonicalJson(sources)),directFinSources);
+	const {nativeFinReviewedIr}=await load("tests/helpers/reviewed-fin-fixture.mjs"),review=nativeFinReviewedIr();
+	assert.equal(sha256(canonicalJson(review)),directFinReview);checkDirectFinDeclarations(review);
+	const {nativeFinConsumer}=await load("tests/helpers/native-fin-consumers.mjs");
+	for(const profile of Object.keys(directFinCallers))assert.equal(sha256(nativeFinConsumer(profile)),directFinCallers[profile]);
+	return {load,sources,review,nativeFinConsumer};
+}
+
+/** Configure the exact original author project; the review is never generated from the producer's output. */
+export async function configureDirectFin(checkout,project,route,review)
+{
+	assert.ok(directFinRoutes.includes(route));await mkdir(project);
+	for(const f of files)await cp(join(checkout,fixture,f),join(project,f));
+	const pkg={name: "native-fin",version: "1.0.0"},cfg={schemaVersion: 1,modules: ["NativeFin"],targets: {c: pkg,cpp: pkg}};
+	await writeFile(join(project,"lean-bridge.exports.json"),canonicalJson(cfg),{flag: "wx"});
+	if(route==="reviewed-ir")await writeFile(join(project,"api.binding-ir.json"),canonicalJson(review),{flag: "wx"});
+	return cfg;
+}
