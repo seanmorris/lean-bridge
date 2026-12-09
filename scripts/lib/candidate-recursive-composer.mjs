@@ -5,6 +5,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
+import {phpProbeHeaderWitness} from "./candidate-php-recursive-header.mjs";
 import {validateBrickMathInstall} from "../../tests/helpers/brick-math.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 import {phpIsolationFlags} from "../../tests/helpers/type-corpus-php.mjs";
@@ -62,6 +63,7 @@ export async function checkRecursiveComposerBuild(folder,suite,shared){
 		const tree=receipt.source.treeSha256;assert.equal(tree,model.sourceIdentity.sourceTreeSha256);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),index===1);
 		assert.deepEqual([inner.kind,inner.glibcMinimumVersion,inner.bindingIrSha256,inner.runtimeIdentity],["lean-bridge-ordinary-php-package","2.38",model.bindingIrSha256,r.package.runtimeIdentity]);
 		assert.equal(sha256(files.get("lean-bridge/runtime.json")),inner.runtimeIdentity);
+		assert.deepEqual(JSON.parse(files.get("lean-bridge/runtime.json")).files["include/lean_bridge_native_runtime.h"],phpProbeHeaderWitness.linux);
 		const facts=recursiveComposerFacts(r,path,recursiveComposerSites(r.bindingIr,src),docs);
 		rows.push({path,archive,tree,model:sha256(mb),receipt:result.receiptSha256,binding:inner.bindingIrSha256,runtime:inner.runtimeIdentity,facts});
 	}

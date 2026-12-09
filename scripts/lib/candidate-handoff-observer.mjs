@@ -5,6 +5,7 @@ import { copyFile,mkdir,readFile,readdir,symlink,writeFile } from "node:fs/promi
 import { dirname,join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkPhpWasmHandoff } from "./candidate-php-wasm-handoff.mjs";
+import { phpRecursiveNativeProbe,stagePhpRecursiveProbe } from "./candidate-php-recursive-header.mjs";
 
 /**
  * Called after the original copy and before the candidate test sees its return value.
@@ -38,7 +39,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 
 /**
  * Copy the test file byte-for-byte into scratch. All relative imports still resolve
- * to candidate files except the one test helper which also retains the handoff.
+ * to candidate files except the explicitly staged test helpers below.
  * The candidate checkout is never written by the observer.
  *
  * @param candidate - Immutable source checkout.
@@ -60,9 +61,13 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
 	if(relative==="php-recursive-callables.test.mjs"){
-		const helper="php-recursive-callable-acceptance.mjs";assert.equal(imports.filter(s=>s===helper).length,1);
-		imports.splice(imports.indexOf(helper),1);await copyFile(join(candidate,"tests/helpers",helper),join(helpers,helper),constants.COPYFILE_EXCL);
-		const body=await readFile(join(helpers,helper),"utf8");imports.push(...[...body.matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
+		// Copy the importing chain so Node resolves the staged leaf, not the candidate's realpath.
+		for(const helper of ["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe]){
+			assert.equal(imports.filter(s=>s===helper).length,1);imports.splice(imports.indexOf(helper),1);
+			const bytes=await readFile(join(candidate,"tests/helpers",helper)),body=helper===phpRecursiveNativeProbe?stagePhpRecursiveProbe(bytes):bytes;
+			await writeFile(join(helpers,helper),body,{flag:"wx"});
+			imports.push(...[...body.toString("utf8").matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
+		}
 	}
 	// This candidate delegates retention and installation to two helpers. Stage their exact
 	// bytes so we can observe the package-set copy and select the labeled documentation example.

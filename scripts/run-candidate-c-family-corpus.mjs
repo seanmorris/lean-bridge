@@ -8,6 +8,7 @@ import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
+import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-php-recursive-header.mjs";
 
 const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
@@ -74,6 +75,11 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 		{
 			const staged=await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
 			assert.deepEqual(await readFile(staged),input);
+			if(profile==="php-recursive"){
+				const observed=sha256(await readFile(join(scratch,"tests/helpers",phpRecursiveNativeProbe)));
+				assert.equal(observed,phpProbeHeaderWitness.staged);
+				console.log(suite,pass,"isolated Linux probe:",observed);
+			}
 			const original=join(cwd,"build",fixture,(profile==="php-recursive"?"php-recursive":target==="php"?"php-native":target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
 			try
@@ -100,7 +106,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 				}
 				clean(); const comparison=canonicalJson({
 					candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,suite
-					, test: sha256(input),rows
+					, test: sha256(input),rows,...profile==="php-recursive"?{probeHeader:phpProbeHeaderWitness}:{}
 				});
 				await writeFile(join(dir,"comparison.json"),comparison,{flag: "wx"});
 				console.log(suite+" checked: "+sha256(comparison));
