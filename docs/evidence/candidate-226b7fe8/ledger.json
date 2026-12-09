@@ -1560,6 +1560,34 @@
     "log": "65a97a23f2de5b11a3bd7e2b1bcaf00a343264f8df817ffd0163c06ef6a40f7b",
     "voComment": 6301
   },
+  "zendWorkers": {
+    "sha256": "e3c9b8ac504aaabb75957859a63838693cb14b109683506cd91ea50a59519043",
+    "hosted": {
+      "attempt": 1,
+      "job": 148377163382,
+      "run": 48324889526,
+      "uploads": {
+        "control": {
+          "bytes": 8600,
+          "digest": "sha256:01703612b933d9f1c1561dd0409fb8a9361c2b457ec9ff488b0f219fab625b52",
+          "upload": 16295997961
+        },
+        "first": {
+          "bytes": 2774339,
+          "digest": "sha256:3f2cccfa7a7a2a65baf5a89892030fdc55e1e1bd332e53d794b306f2903660f3",
+          "upload": 16296909134
+        },
+        "second": {
+          "bytes": 2774339,
+          "digest": "sha256:dfef3c2f78e0e31c2431367cfbd3b71fd8a1866991f145ae7c55ffcce0de79b5",
+          "upload": 16297023973
+        }
+      }
+    },
+    "comparison": "9bccc30288420e19e803138bc58eeebf08d3b7590338bd3b5105282215cdbfb9",
+    "log": "583ee7064d5b363558b2dbca67698faa1bc57b4f97063bdbfa08573630b0a4da",
+    "voComment": 6304
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
