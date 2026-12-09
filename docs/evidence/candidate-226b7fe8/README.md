@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,302 of 6,732 cases**. Of the 430 without an installed receipt, 396 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,304 of 6,732 cases**. Of the 428 without an installed receipt, 394 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [C# async-iterator receipt](clr-async-iterator.json) covers the primary enumerator on both author routes in the [installed NuGet runs](https://github.com/seanmorris/lean-bridge/actions/runs/48285054632/job/148237378570). Each caller received the original object, caught a typed pull error, and checked that the next pull returned no item. It also stopped an enumeration early and rejected a pull after disposal. The caller ran before and after relocation with either package loaded first. Replay the original packages with `node scripts/replay-candidate-clr-worker-delivery.mjs "$CANDIDATE_CHECKOUT" build/clr-cursors-replay.json --async-iterator`. The peer’s separate IO enumerator and synchronous iteration are not counted.
 
 The [wasm32 PHP alias job](https://github.com/seanmorris/lean-bridge/actions/runs/48306895716/job/148313525601) supplies two [alias-field cases](zend-packet-aliases.json). Its installed PHP clients passed a packet into Lean and checked that its count increased without changing the original. Both author routes were built twice; the applications ran in Node and Chromium using the shipped npm and Composer packages. Replay with `node scripts/replay-candidate-zend-packets.mjs "$CANDIDATE_CHECKOUT" aliases build/zend-packet-aliases-replay.json`. The variant step in this job failed a verifier check and does not count.
 

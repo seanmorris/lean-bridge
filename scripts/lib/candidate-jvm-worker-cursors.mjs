@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {workerReview,checkWorkerDeliveryTrial,workerDonor} from "./candidate-jvm-worker-delivery.mjs";
+import {checkedWorkerCursorContract} from "./candidate-worker-cursor-contract.mjs";
 
 const hash=v=>sha256(canonicalJson(v));
 export const deliveryReceipt="535e822b312448b9c26bd53089a380be2cac3989fac08dac449395a96b8b8e66";
@@ -20,20 +21,8 @@ export function jvmCursorSources(get){
 	assert.deepEqual(inputs,expectedInputs);return inputs;
 }
 export function jvmCursorContract(ir,evidence){
-	const box={kind:"named",id:"host:meter.Box"},leased={type:box,ownership:"lease",lifetime:{anchor:null,scope:"explicit"}};
-	const specs=[["boxes","next","close"],["ioBoxes","ioNext","ioClose"]].map(names=>Object.fromEntries(names.map((n,i)=>[["open","next","close"][i],"Jobs."+n])));
-	assert.deepEqual(evidence.selection.asyncIterators,specs);
-	const sites=specs.map((protocol,i)=>{
-		const name=protocol.open,m=ir.declarations.filter(d=>d.source.declaration===name);assert.equal(m.length,1);
-		const [d]=m,x=d.source.extensions,err="error:AsyncStep."+name;
-		assert.deepEqual([d.id,d.source.producer,d.resultMode,x["lean-lang.org/effect"],x["lean-bridge.dev/pull-protocol"]],["lean:"+name,"lean","async-iterator","BaseIO",protocol]);
-		assert.deepEqual(d.parameters.map(p=>p.type),i?[box]:[box,{kind:"primitive",name:"bool"}]);assert.deepEqual(d.result,leased);
-		assert.deepEqual(d.failure,{errors:[err],mode:"declared",unexpected:"poison-runtime"});
-		assert.deepEqual(ir.errors.filter(e=>e.id===err).map(e=>e.payload),[i?null:box]);
-		if(i)assert.equal(x["lean-bridge.dev/step-failure"],"IO.Error");else assert.deepEqual(x["lean-bridge.dev/step-error-payload-site"],leased);
-		return {protocol,mode:d.resultMode,result:d.result,failure:d.failure};
-	});
-	assert.equal(hash(ir),workerReview);return sites;
+	const specs=[{open:"Jobs.boxes",next:"Jobs.next",close:"Jobs.close"},{open:"Jobs.ioBoxes",next:"Jobs.ioNext",close:"Jobs.ioClose"}];
+	return checkedWorkerCursorContract(ir,evidence,{specs,flagArgument:true,review:workerReview});
 }
 export function jvmCursorPackage({ir,evidence,entries,manifest}){
 	const sites=jvmCursorContract(ir,evidence),ns="org/leanbridge/workshop",base="META-INF/lean-bridge/generated/src/main/";

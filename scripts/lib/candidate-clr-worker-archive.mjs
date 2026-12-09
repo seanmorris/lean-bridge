@@ -7,7 +7,7 @@ import {hostPublicHash} from "../../src/analyze/host-records.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 import {clrWorkerPublicContract,clrWorkerReview} from "./candidate-clr-worker-witness.mjs";
-export async function clrWorkerArchive(root,route){
+export async function clrWorkerArchive(root,route,inspect){
 	assert.ok(["ordinary","peer","reviewed"].includes(route));const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(root,"package-set-receipt.json")});
 	const name=route==="peer"?"Acme.Peer":"Acme.Workshop";assert.equal(receipt.packages.length,1);const [p]=receipt.packages;
 	assert.deepEqual([p.name,p.version,p.profile,p.role,p.target,p.ecosystem,p.runtimeDelivery,p.requires],[name,"1.0.0","native-dotnet-task-v1","component","nuget","nuget","embedded",[]]);
@@ -22,6 +22,7 @@ export async function clrWorkerArchive(root,route){
 	assert.equal(sha256(get(inside+"runtime.json")),p.runtimeIdentity);assert.equal(e.sourceTreeSha256,m.sourceTreeSha256);assert.equal(e.selection.dotnetTaskObjects,true);
 	assert.equal(e.reviewedSourceSha256,route==="reviewed"?clrWorkerReview:null);if(route!=="peer")assert.equal(sha256(ir),clrWorkerReview);
 	const dll="lib/net8.0/"+m.assembly+".dll";assert.deepEqual(get(dll).subarray(0,2),Buffer.from("MZ"));
+	inspect?.({api,evidence:e,files,manifest:m});
 	for(const x of [m.hostDomain,m.resourceLedger]){const b=get("runtimes/linux-x64/native/"+x.library);assert.equal(sha256(b),x.sha256);assert.equal(b.readUInt32BE(0),0x7f454c46);}
 	return {route,receipt:result.receiptSha256,archive:a,tree:m.sourceTreeSha256,binding:m.bindingIrSha256,publicIr:sha256(ir),elaboration:sha256(evidence),manifest:sha256(manifest),runtime:m.runtimeIdentity,component:m.componentIdentity,dll:sha256(get(dll)),domain:m.hostDomain,ledger:m.resourceLedger,contract:clrWorkerPublicContract(api)};
 }

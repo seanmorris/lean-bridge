@@ -15,9 +15,11 @@ import {clrWorkerArchive} from "./lib/candidate-clr-worker-archive.mjs";
 import {readClosedPackageZip} from "../tests/helpers/closed-package-zip.mjs";
 import {clrDeliveryInputs,clrDeliverySites,clrDonor} from "./lib/candidate-clr-worker-delivery.mjs";
 import {clrDeliveryLane as lane,checkClrDeliveryReport} from "./lib/candidate-clr-delivery-observations.mjs";
-const [checkout,target,...rest]=process.argv.slice(2);assert.ok(checkout&&target&&!rest.length);const root=dirname(dirname(fileURLToPath(import.meta.url))),cwd=await realpath(checkout);
+import {clrCursorPackage,clrCursorSources,deriveClrCursors} from "./lib/candidate-clr-worker-cursors.mjs";
+const [checkout,target,option,...rest]=process.argv.slice(2);assert.ok(checkout&&target&&!rest.length&&(option===undefined||option==="--async-iterator"));const root=dirname(dirname(fileURLToPath(import.meta.url))),cwd=await realpath(checkout);
 const git=(cwd,...args)=>execFileSync("git",args,{cwd});assert.equal(git(cwd,"rev-parse","HEAD").toString().trim(),candidate);
 const raw=await readFile(join(root,"docs/evidence/candidate-226b7fe8/clr-workers.json"));assert.equal(sha256(raw),clrDonor);const donor=JSON.parse(raw);
+const cursorSources=option&&clrCursorSources(f=>git(cwd,"show",candidate+":tests/fixtures/dotnet-host-workers/"+f)),cursorPackages={};
 const {paths,sources}=await clrDeliveryInputs(cwd,root,donor);for(const [key,p] of Object.entries(paths)){
 	const app=key==="Delivery.cs",base=app?root:cwd;assert.equal(sha256(git(base,"show",(app?lane.verifier:candidate)+":"+p.slice(base.length+1))),sources[key]);
 }
@@ -31,7 +33,10 @@ const closure={};for(const pass of ["first","second"])for(const route of ["ordin
 	const pin=donor.hosted.uploads[pass+"-"+route],m=api("artifacts/"+pin.upload);
 	assert.deepEqual([m.id,m.digest,m.size_in_bytes,m.workflow_run.id,m.expired],[pin.upload,pin.digest,pin.bytes,donor.hosted.run,false]);
 	await withBoundedCandidateArchive(m,null,220,async dir=>{
-		const p=await clrWorkerArchive(dir,route);assert.deepEqual(p,donor.passes[pass].packs[route]);
+		const inspect=option&&route!=="peer"?x=>{
+			const p=clrCursorPackage(x);if(pass==="first")cursorPackages[route]=p;else assert.deepEqual(p,cursorPackages[route]);
+		}:undefined;
+		const p=await clrWorkerArchive(dir,route,inspect);assert.deepEqual(p,donor.passes[pass].packs[route]);
 		if(route!=="peer")assert.deepEqual(clrDeliverySites(await readTrialJson(join(dir,"binding-ir.json"))),report.site[route]);
 		const zip=readClosedPackageZip(await readFile(join(dir,p.archive.path))),files={};
 		for(const [path,bytes] of zip){
@@ -44,4 +49,5 @@ const closure={};for(const pass of ["first","second"])for(const route of ["ordin
 const expected=checkClrDeliveryReport(report,donor,closure);
 assert.deepEqual(events.filter(e=>/^(?:(?:first|second)\/(?:ordinary|reviewed)(?:: restore the exact| verified standalone CLR delivery )|Verified installed CLR delivery )/u.test(e)),expected);
 const compact=canonicalJson({schemaVersion:1,scope:"installed-clr-worker-delivery",candidate,verifier:lane.verifier,comparison:sha256(canonicalJson(report)),report,closure,log:sha256(log),hosted:{run:run.id,job:job.id,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest}});
-await writeFile(target,compact,{flag:"wx"});console.log("Verified CLR delivery receipt "+sha256(compact));
+const result=option?canonicalJson(deriveClrCursors(JSON.parse(compact),donor,cursorPackages,cursorSources)):compact;
+await writeFile(target,result,{flag:"wx"});console.log("Verified CLR "+(option?"async iterator":"delivery")+" receipt "+sha256(result));

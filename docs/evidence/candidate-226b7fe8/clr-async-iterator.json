@@ -1,0 +1,123 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "c5da7e8bb4c56f4cd3550308e9efb6c41a6342ffc0c4ac3842af2a7d0b983e37",
+  "delivery": "2ef66ba55a3078cc15fc45a6facec47780072a23462419edf5045af8f4cb1fb4",
+  "donor": "b135049419f9035eacc75b94d4b41a1679527ce13dd5de22b89a0364ec51c1de",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 2813,
+    "digest": "sha256:6935af19fad426d6ee822ce78e0cc2165c57c7901d2038e245afa74c3b967818",
+    "job": 148237378570,
+    "run": 48285054632,
+    "upload": 16272898555
+  },
+  "inputs": {
+    "Installed.cs": "4bb58774589bdda1c793c23c2efd43741f536afe8d6326eb3f6fce337f127fd1",
+    "Workers.lean": "4949009a437faa0a484cdc50272476b2bc56d05457b06ca22910ce657fd46efb"
+  },
+  "log": "0e7f2f7fcd791ce43acf84ad7487410341d33c5c87db03d52b11258107659cb9",
+  "routes": {
+    "ordinary": {
+      "assembly": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+      "facade": "8bf8158df06d7f931acf90a52c5d0f8de5c4c41ce5ed2bec3deb214554ff6550",
+      "site": {
+        "failure": {
+          "errors": [
+            "error:AsyncStep.Workers.series"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "mode": "async-iterator",
+        "protocol": {
+          "close": "Workers.close",
+          "next": "Workers.next",
+          "open": "Workers.series"
+        },
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      },
+      "trials": [
+        {
+          "app": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+          "installed": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "pass": "first",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "relocated": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "restored": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        {
+          "app": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+          "installed": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "pass": "second",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "relocated": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "restored": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        }
+      ]
+    },
+    "reviewed": {
+      "assembly": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+      "facade": "8bf8158df06d7f931acf90a52c5d0f8de5c4c41ce5ed2bec3deb214554ff6550",
+      "site": {
+        "failure": {
+          "errors": [
+            "error:AsyncStep.Workers.series"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "mode": "async-iterator",
+        "protocol": {
+          "close": "Workers.close",
+          "next": "Workers.next",
+          "open": "Workers.series"
+        },
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      },
+      "trials": [
+        {
+          "app": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+          "installed": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "pass": "first",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "relocated": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "restored": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae",
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        },
+        {
+          "app": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+          "installed": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "pass": "second",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "relocated": "56bc7e7d68afd0e4c87c275c7bfa850d5ea1c76f7452cd09df0ae4a6acbae7f3",
+          "restored": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae",
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-csharp-async-iterator"
+}

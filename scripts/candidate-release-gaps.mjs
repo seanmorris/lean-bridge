@@ -90,6 +90,7 @@ import {addNativeRecursiveCells} from "./lib/candidate-native-recursive-cells.mj
 import {addJvmWorkerCells} from "./lib/candidate-jvm-worker-cells.mjs";
 import {addClrWorkerCells} from "./lib/candidate-clr-worker-cells.mjs";
 import {addClrDeliveryCells} from "./lib/candidate-clr-delivery-cells.mjs";
+import {addClrCursorCells} from "./lib/candidate-clr-cursor-cells.mjs";
 import {addComposerSignatureCells} from "./lib/candidate-composer-signature-cells.mjs";
 import {addZendSignatureCells} from "./lib/candidate-zend-signature-cells.mjs";
 import {addZendPacketCells} from "./lib/candidate-zend-packet-cells.mjs";
@@ -217,6 +218,7 @@ if(key==="226b7fe8")
 	addJvmWorkerCells(exact,ledger,read);
 	addClrWorkerCells(exact,ledger,read);
 	addClrDeliveryCells(exact,ledger,read);
+	addClrCursorCells(exact,ledger,read);
 	addComposerSignatureCells(exact,ledger,read);
 	addZendSignatureCells(exact,ledger,read);
 	addZendPacketCells(exact,ledger,read);
