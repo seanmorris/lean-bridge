@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   packet-fields:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-packets/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-portable-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-portable-recursive-field/{0}', github.sha)) }}
     name: Installed packet members in Python Ruby and Rust
     runs-on: ubuntu-24.04
     timeout-minutes: 245
@@ -13,6 +13,7 @@ jobs:
         working-directory: candidate
         shell: bash
     env:
+      FIRST_SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-portable-recursive-field/') && 'recursive' || 'aliases' }}
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
@@ -72,7 +73,8 @@ jobs:
           npm ci --ignore-scripts --no-fund --no-audit
           ln -s "$PWD/node_modules" ../verifier/node_modules
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-portable-packet-checks.mjs
-          for suite in aliases variants; do node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" --preflight "--packet-$suite"; done
+          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" --preflight "--packet-$FIRST_SUITE"
+          if [[ "$FIRST_SUITE" == aliases ]]; then node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" --preflight --packet-variants; fi
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -99,68 +101,68 @@ jobs:
         run: |
           "$LEAN_BRIDGE_PYTHON" -m pip download --no-deps --only-binary=:all: --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
           echo '481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  build/python-typing-wheels/4.16.0/typing_extensions-4.16.0-py3-none-any.whl' | sha256sum -c -
-      - name: Run both clean aliases builds and all portable packet callers
-        id: aliases
+      - name: Run both clean ${{ env.FIRST_SUITE }} builds and all portable packet callers
+        id: first_suite
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         timeout-minutes: 100
         run: |
           set -euo pipefail
           source scripts/env.sh
           export LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)"
-          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/portable-packet-aliases" --packet-aliases
-      - name: Retain aliases packet control evidence
-        if: ${{ !cancelled() && (steps.aliases.outcome == 'success' || steps.aliases.outcome == 'failure') }}
+          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/portable-packet-$FIRST_SUITE" "--packet-$FIRST_SUITE"
+      - name: Retain ${{ env.FIRST_SUITE }} packet control evidence
+        if: ${{ !cancelled() && (steps.first_suite.outcome == 'success' || steps.first_suite.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
         with:
-          name: portable-packet-aliases-control-${{ github.sha }}
+          name: portable-packet-${{ env.FIRST_SUITE }}-control-${{ github.sha }}
           path: |
-            portable-packet-aliases/*/group.json
-            portable-packet-aliases/*/first/
-            portable-packet-aliases/*/second/
-            portable-packet-aliases/*/vendor/
-            portable-packet-aliases/*/*.whl
+            portable-packet-${{ env.FIRST_SUITE }}/*/group.json
+            portable-packet-${{ env.FIRST_SUITE }}/*/first/
+            portable-packet-${{ env.FIRST_SUITE }}/*/second/
+            portable-packet-${{ env.FIRST_SUITE }}/*/vendor/
+            portable-packet-${{ env.FIRST_SUITE }}/*/*.whl
           retention-days: 30
           compression-level: 0
           if-no-files-found: warn
-      - name: Retain aliases first ordinary-source packet archives
-        if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
+      - name: Retain ${{ env.FIRST_SUITE }} first ordinary-source packet archives
+        if: ${{ !cancelled() && steps.first_suite.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: portable-packet-aliases-first-ordinary-source-${{ github.sha }}
-          path: portable-packet-aliases/ordinary-source/handoff/
+          name: portable-packet-${{ env.FIRST_SUITE }}-first-ordinary-source-${{ github.sha }}
+          path: portable-packet-${{ env.FIRST_SUITE }}/ordinary-source/handoff/
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Retain aliases first reviewed-ir packet archives
-        if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
+      - name: Retain ${{ env.FIRST_SUITE }} first reviewed-ir packet archives
+        if: ${{ !cancelled() && steps.first_suite.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: portable-packet-aliases-first-reviewed-ir-${{ github.sha }}
-          path: portable-packet-aliases/reviewed-ir/handoff/
+          name: portable-packet-${{ env.FIRST_SUITE }}-first-reviewed-ir-${{ github.sha }}
+          path: portable-packet-${{ env.FIRST_SUITE }}/reviewed-ir/handoff/
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Retain aliases second ordinary-source packet archives
-        if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
+      - name: Retain ${{ env.FIRST_SUITE }} second ordinary-source packet archives
+        if: ${{ !cancelled() && steps.first_suite.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: portable-packet-aliases-second-ordinary-source-${{ github.sha }}
-          path: portable-packet-aliases/ordinary-source/second-handoff/
+          name: portable-packet-${{ env.FIRST_SUITE }}-second-ordinary-source-${{ github.sha }}
+          path: portable-packet-${{ env.FIRST_SUITE }}/ordinary-source/second-handoff/
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Retain aliases second reviewed-ir packet archives
-        if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
+      - name: Retain ${{ env.FIRST_SUITE }} second reviewed-ir packet archives
+        if: ${{ !cancelled() && steps.first_suite.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: portable-packet-aliases-second-reviewed-ir-${{ github.sha }}
-          path: portable-packet-aliases/reviewed-ir/second-handoff/
+          name: portable-packet-${{ env.FIRST_SUITE }}-second-reviewed-ir-${{ github.sha }}
+          path: portable-packet-${{ env.FIRST_SUITE }}/reviewed-ir/second-handoff/
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
       - name: Run both clean variants builds and all portable packet callers
         id: variants
-        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        if: ${{ !cancelled() && env.FIRST_SUITE == 'aliases' && steps.tools.outcome == 'success' }}
         timeout-minutes: 100
         run: |
           set -euo pipefail

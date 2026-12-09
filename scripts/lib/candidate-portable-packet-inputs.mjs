@@ -8,25 +8,22 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {containerMemberContract} from "./candidate-native-container-fields.mjs";
 import {variantPacketFields} from "./candidate-variant-packet-fields.mjs";
+import {recursiveFieldAuthor,recursiveFieldSites} from "./candidate-portable-recursive-field.mjs";
 
 export const portablePacketHosts={python:{target:"pypi",ext:"py",checks:2},ruby:{target:"rubygems",ext:"rb",checks:2},rust:{target:"cargo",ext:"rs",checks:2}};
 export const portablePacketRoutes=["ordinary-source","reviewed-ir"];
 export const portablePacketPins={
+	recursive:{trees:{"ordinary-source":"9dcd9ecbcaf49bf0aa4e1b19d0c208cc9fbabbc6d13f52c3353bf74d7fce0eab","reviewed-ir":"f31b07aa324170db6fb4fefec228dfcc18ecab374e8999201b8e2b5f7ef4a75d"},review:"7e9a6b7e08de56aa8921798e0170af918c341d36d2bf74f293025de6485596c5",author:"e94c408fb1ab578c6aa8849bc2900a845490b3ca54fe99797558ff3f62d2d906",layout:"4ae1e2b1f06c5613554d0ee5e3b320e956b3c211eef4d0c945b1757017bfb00d",output:"envelope-tree:0,12;recovered:0\n"},
 	aliases:{trees:{"ordinary-source":"06c98bc0b6ca385cfc8eb98c59ccc898d7568494f48958f1a27f9173d4aa4961","reviewed-ir":"e3fa1d2bc366305c94bf994f33b4eef1f45840bd0632500ad06421b35929cb57"},review:"0a8f0cfc124a40b08605bcadcdafd82e913574fac03d3512c7ab7f0b0c9ac964",author:"d3188a920993c5caa7982006b8d8aa1429bd350810b09bc4df874c41b59f51bd",output:"alias-count:1,4294967295,0;recovered:42\n"},
 	variants:{trees:{"ordinary-source":"7213a29923ccd6b68e508e42c3e1b5610c5abf47979b9d0cbacfd7de1a0d0ced","reviewed-ir":"f2217a8e5cda9a985688d33f9f4f4b225db84c87edf22956784783703b596e73"},review:"7fac2d65bdfe63c20af47ff6e5007b7a9444cdee0745fcfae78549786365014f",author:"d0fec631ef56f139bd783613bc3579c6a001d96e7f42bd2ea49753c25a64485d",output:"packet-events:0,1,3;current:4294967295;recovered:42\n"}
 };
 export const packetMemberSites=(suite,ir)=>{
+	if(suite==="recursive")return recursiveFieldSites(ir);
 	assert.ok(["aliases","variants"].includes(suite));return suite==="aliases"?[containerMemberContract(ir,"aliases")]:variantPacketFields(ir);
 };
 
-export async function portablePacketInputs(cwd,suite){
+async function flatPacketAuthor(cwd,suite,load,frozen,git,targets){
 	assert.ok(["aliases","variants"].includes(suite));const alias=suite==="aliases",ns=alias?"Aliases":"Variants",short=alias?"Alias":"Variant";
-	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href),sources={};
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
-	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
-	async function frozen(p){
-		const b=git("show",corpusCandidate+":"+p);assert.deepEqual(await readFile(join(cwd,p)),b);sources[p]=sha256(b);return b;
-	}
 	const fixture="tests/fixtures/onboarding/native-"+suite,base="tests/fixtures/"+(alias?"alias":"variant")+"-consumers/";
 	const files=git("ls-tree","-r","--name-only",corpusCandidate,"--",fixture).toString().trimEnd().split("\n");
 	for(const p of files)await frozen(p);
@@ -37,7 +34,6 @@ export async function portablePacketInputs(cwd,suite){
 	const api=await load(helper),review=api["ruby"+short+"ReviewedIr"](),exports=api["ruby"+short+"Signatures"].map(x=>x.name);
 	assert.equal(exports.length,alias?31:14);assert.ok(exports.includes(ns+".inspect_scalars")&&!exports.includes(ns+".inspect"));
 	const sites=packetMemberSites(suite,review);assert.deepEqual(sites.map(s=>s.member),alias?["count"]:["current","events"]);
-	const targets=Object.fromEntries(Object.values(portablePacketHosts).map(({target})=>[target,{name:suite+"-api",version:"1.0.0"}]));
 	async function configure(root,route){
 		assert.ok(portablePacketRoutes.includes(route));const reviewed=route==="reviewed-ir";
 		await cp(join(cwd,fixture),root,{recursive:true,errorOnExist:true,force:false});
@@ -49,13 +45,32 @@ export async function portablePacketInputs(cwd,suite){
 		if(reviewed)await writeFile(join(root,"reviewed.binding-ir.json"),canonicalJson(review),{flag:"wx"});
 		return cfg;
 	}
+	return {review,exports,sites,modules,configure};
+}
+
+export async function portablePacketInputs(cwd,suite){
+	assert.ok(Object.hasOwn(portablePacketPins,suite));
+	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href),sources={};
+	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	async function frozen(p){
+		const b=git("show",corpusCandidate+":"+p);assert.deepEqual(await readFile(join(cwd,p)),b);sources[p]=sha256(b);return b;
+	}
+	const targets=Object.fromEntries(Object.values(portablePacketHosts).map(({target})=>[target,{name:suite+"-api",version:"1.0.0"}]));
+	const {review,exports,sites,modules,configure}=suite==="recursive"?await recursiveFieldAuthor(load,frozen,targets):await flatPacketAuthor(cwd,suite,load,frozen,git,targets);
 	const pins=portablePacketPins[suite];assert.equal(sha256(canonicalJson(sources)),pins.author);assert.equal(sha256(canonicalJson(review)),pins.review);
 	const client={},bounds={};
 	for(const [host,{ext}] of Object.entries(portablePacketHosts)){
 		const text=await readFile(new URL("../../tests/fixtures/candidate-portable-packets/"+suite+"."+ext,import.meta.url),"utf8");assert.equal(text.split("__EDGE__").length,2);
 		client[host]=Buffer.from(text.replace("__EDGE__",host==="python"?"False":"false"));bounds[host]=Buffer.from(text.replace("__EDGE__",host==="python"?"True":"true"));
 		sources["verifier:"+suite+"."+ext]=sha256(text);
-		const f="compile"+host[0].toUpperCase()+host.slice(1)+"PackageModel";const projection=(await load("src/backends/"+host+"/generate.mjs"))[f](review);assert.ok(projection.copied);
+		const title=host[0].toUpperCase()+host.slice(1);
+		if(suite==="recursive"){
+			const backend=await load("src/backends/"+host+"/copied-graph-package.mjs");
+			assert.equal(backend["compileCopied"+title+"GraphPackageModel"](review).layoutSha256,pins.layout);
+		}else{
+			const backend=await load("src/backends/"+host+"/generate.mjs");assert.ok(backend["compile"+title+"PackageModel"](review).copied);
+		}
 	}
 	const invalid=await readFile(new URL("../../tests/fixtures/candidate-portable-packets/"+suite+"-invalid.rs",import.meta.url));sources["verifier:"+suite+"-invalid.rs"]=sha256(invalid);
 	return {load,sources,review,exports,targets,modules,sites,configure,client,bounds,invalid};
@@ -64,7 +79,7 @@ export async function portablePacketInputs(cwd,suite){
 export function packetRejections(suite,source,messages){
 	const lines=source.toString().trimEnd().split("\n"),expected=lines.flatMap((line,i)=>line.includes("// reject:")?[i+1]:[]);
 	assert.deepEqual(expected,[3,4]);assert.equal(messages.length,2);
-	const fields=suite==="aliases"?["count","count"]:["current","events"];assert.ok(["aliases","variants"].includes(suite));
+	const fields={aliases:["count","count"],variants:["current","events"],recursive:["tree","tree"]}[suite];assert.ok(fields);
 	const sites=messages.map(e=>{
 		assert.deepEqual([e.code,e.level,e.message],["E0308","error","mismatched types"]);assert.equal(e.primary.length,1);
 		const [s]=e.primary;assert.equal(s.file_name,"src/bin/invalid_packet.rs");assert.equal(s.line_start,s.line_end);assert.equal(s.text[0].text,lines[s.line_start-1]);return s.line_start;

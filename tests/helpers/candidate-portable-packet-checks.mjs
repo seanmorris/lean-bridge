@@ -7,6 +7,27 @@ import {packetMemberSites,packetRejections,portablePacketPins} from "../../scrip
 import {packetApi} from "../../scripts/lib/candidate-portable-packet-api.mjs";
 import {rubyAliasReviewedIr} from "./ruby-alias-fixture.mjs";
 import {rubyVariantReviewedIr} from "./ruby-variant-fixture.mjs";
+import {recursiveReviewedIr} from "./recursive-fixture.mjs";
+
+for(const host of ["python","ruby","rust"])test(host+" exposes the recursive Envelope.tree member through its installed entry point",async()=>{
+	const name=host[0].toUpperCase()+host.slice(1),generator=await import("../../src/backends/"+host+"/copied-graph-package.mjs");
+	const files=generator["generateCopied"+name+"GraphPackage"](recursiveReviewedIr());
+	const paths={python:["lean_recursive/__init__.py","lean_recursive/__init__.pyi"],ruby:["lib/lean_bridge/recursive.rb"],rust:["src/lib.rs"]}[host];
+	const hashes=paths.map(p=>{
+		const code=files[p],hash=packetApi("recursive",host,code);
+		for(const from of ["envelope(","tree:","TreeAlias"])assert.throws(()=>packetApi("recursive",host,code.replaceAll(from,"wrong_member")));
+		return hash;
+	});assert.equal(new Set(hashes).size,1);
+});
+test("only the recursive field reached through the public Envelope operation qualifies",()=>{
+	const ir=recursiveReviewedIr(),[site]=packetMemberSites("recursive",ir);
+	assert.deepEqual(site,{shape:"recursive",member:"tree",position:"field",record:"lean:Recursive.Envelope",declaration:"lean:Recursive.envelope"});
+	for(const mutate of [
+		x=>{x.types.find(t=>t.name==="Envelope").fields[0].type={kind:"primitive",name:"uint32"};},
+		x=>{x.types.find(t=>t.name==="TreeAlias").target={kind:"primitive",name:"uint32"};},
+		x=>{x.declarations=x.declarations.filter(d=>d.id!==site.declaration);}
+	]){const bad=structuredClone(ir);mutate(bad);assert.throws(()=>packetMemberSites("recursive",bad));}
+});
 
 for(const [suite,mk] of [["aliases",rubyAliasReviewedIr],["variants",rubyVariantReviewedIr]]){
 	for(const host of ["python","rust","ruby"])test(host+" "+suite+" public packet has the expected field and callable",async()=>{

@@ -16,7 +16,7 @@ import {portableDefaultHosts,portableDefaultInputs,portableDefaultTrees,portable
 import {managedDefaultPins,checkDefaultSites} from "./lib/candidate-managed-defaults.mjs";
 import {portablePacketHosts,portablePacketPins,portablePacketInputs,packetMemberSites,rejectRustPacket} from "./lib/candidate-portable-packet-inputs.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2),live=rest[0]==="--dependent",defaults=rest[0]==="--defaults",packet=/^--packet-(aliases|variants)$/u.exec(rest[0]??"")?.[1],kind=packet?"packet":defaults?"defaults":"Fin";
+const [checkout,dest,...rest]=process.argv.slice(2),live=rest[0]==="--dependent",defaults=rest[0]==="--defaults",packet=/^--packet-(aliases|variants|recursive)$/u.exec(rest[0]??"")?.[1],kind=packet?"packet":defaults?"defaults":"Fin";
 assert.ok(checkout&&dest);assert.deepEqual(rest,packet?["--packet-"+packet]:live?["--dependent"]:defaults?["--defaults"]:[]);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
 const inputs=packet?await portablePacketInputs(cwd,packet):await (defaults?portableDefaultInputs:live?portableLiveInputs:directPortableInputs)(cwd);
 const lane=packet?{hosts:portablePacketHosts,...portablePacketPins[packet],bounds:Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),label:"portable-packet-"+packet}:

@@ -3,9 +3,26 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 
 export function packetApi(suite,host,text){
-	assert.ok(["aliases","variants"].includes(suite)&&["python","ruby","rust"].includes(host));
+	assert.ok(["aliases","variants","recursive"].includes(suite)&&["python","ruby","rust"].includes(host));
 	const alias=suite==="aliases",method=alias?"change_packet":"echo_nested",record=alias?"PacketView":"Nested";
 	const unique=(re,s=text)=>{const matches=[...s.matchAll(re)];assert.equal(matches.length,1,host+" missing or ambiguous "+re);return matches[0];};
+	if(suite==="recursive"){
+		if(host==="python"){
+			const block=unique(/^class Envelope:\n((?:    [^\n]+\n)+)/gm)[1];
+			unique(/^    tree: TreeAlias$/gm,block);unique(/^TreeAlias: _TypeAlias = Tree$/gm);
+			unique(/^def envelope\(\w+: Envelope\) -> Envelope:$/gm);
+		}else if(host==="ruby"){
+			const block=unique(/^    class Envelope\n([\s\S]+?)^    end$/gm)[1];
+			unique(/^      # tree: TreeAlias$/gm,block);unique(/^      attr_reader :tree, :alternatives, :fallback, :outcome, :marker$/gm,block);
+			unique(/^      def initialize\(tree:, alternatives:, fallback:, outcome:, marker:\)$/gm,block);
+			unique(/^    def envelope\(arg0\)$/gm);
+		}else{
+			const block=unique(/^pub struct Envelope \{\n([^}]+)\}/gm)[1];
+			unique(/^    pub tree: Tree,$/gm,block);unique(/^pub type TreeAlias = Tree;$/gm);
+			unique(/^pub fn envelope\(arg0: &Envelope\) -> Result<Envelope, Error> \{$/gm);
+		}
+		return sha256(canonicalJson({suite,host,record:"Envelope",method:"envelope",fields:["tree:Tree"]}));
+	}
 	let fields;
 	if(host==="python"){
 		const packet=unique(/^class Packet:\n((?:    [^\n]+\n)+)/gm)[1];
