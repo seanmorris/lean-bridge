@@ -10,6 +10,7 @@ const base="tests/fixtures/native-immediate-cursor/",projectFiles=["Dials.lean",
 const protocols=[["sequence","next","BaseIO"],["checked","checkedNext","EIO"],["units","nextUnit","IO"]]
 	.map(([factory,next,effect])=>({protocol:{open:"Dials."+factory,next:"Dials."+next,close:"Dials.finish"},effect}));
 export const dialsRoutes=["ordinary-source","reviewed-ir"];
+export function checkDialsProtocols(observed){assert.deepEqual(observed,protocols);}
 export const dialsOrdinaryRubyTree="a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a45f82795443f9caf70298";
 export function dialsSites(ir){
 	assert.equal(ir.schemaVersion,3);
@@ -27,19 +28,22 @@ export function dialsSites(ir){
 }
 export const rubyCursorBoundary={snapshots:[0,10000,10101,10101],first:0,factory:["Dials.checked","factory"],step:["Dials.checkedNext","step"],
 	units:[true,true],first_unit:true,io:["Dials.nextUnit","unit step"],recovered:[0,1],state:"closed"};
-export async function dialsInputs(cwd){
+export async function dialsInputs(cwd,target="rubygems"){
+	assert.ok(["rubygems","cargo"].includes(target));const ruby=target==="rubygems";
 	assert.equal(await realpath(process.cwd()),await realpath(cwd));
 	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},read=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,git("show","HEAD:"+p));sources[p]=sha256(b);return b;};
 	const files={};for(const n of projectFiles)files[n]=await read(base+n);
-	const config=JSON.parse(await read(base+"lean-bridge.exports.json")),client=await read(base+"consumer.rb");
-	for(const p of ["tests/helpers/native-immediate-cursor.mjs","tests/helpers/native-effect-consumers.mjs","tests/helpers/package-set.mjs","src/build/canonical-build.mjs","src/release/package-set-receipt.mjs","src/release/ruby-sync-package.mjs","package-lock.json"])await read(p);
+	const config=JSON.parse(await read(base+"lean-bridge.exports.json")),client=await read(base+(ruby?"consumer.rb":"consumer.rs"));
+	for(const p of ["tests/helpers/native-immediate-cursor.mjs","tests/helpers/native-effect-consumers.mjs","tests/helpers/package-set.mjs","src/build/canonical-build.mjs","src/release/package-set-receipt.mjs",ruby?"src/release/ruby-sync-package.mjs":"src/release/rust-task-package.mjs","package-lock.json"])await read(p);
+	if(!ruby)await read("tests/helpers/rust-task-install.mjs");
 	assert.deepEqual(config.iterators,protocols.map(v=>v.protocol));assert.deepEqual(config.nativeEffects,["filesystem"]);
 	assert.deepEqual(config.exports,["Dials.sequence","Dials.checked","Dials.units","Dials.counts"]);
-	const boundary=await readFile(new URL("../../tests/fixtures/candidate-ruby-immediate/observations.rb",import.meta.url));sources["verifier:observations.rb"]=sha256(boundary);
+	const file=ruby?"ruby-immediate/observations.rb":"rust-immediate/observations.rs";
+	const boundary=await readFile(new URL("../../tests/fixtures/candidate-"+file,import.meta.url));sources["verifier:"+file.split("/")[1]]=sha256(boundary);
 	return {sources,client,boundary,load:p=>import(pathToFileURL(join(cwd,p))),async configure(root,route,review){
-		assert.ok(dialsRoutes.includes(route));const cfg={...config,targets:{rubygems:{name:"dials",version:"1.0.0"}}};
+		assert.ok(dialsRoutes.includes(route));const cfg={...config,targets:{[target]:{name:"dials",version:"1.0.0"}}};
 		await mkdir(root);for(const [name,b] of Object.entries(files))await writeFile(join(root,name),b,{flag:"wx"});
 		if(route==="reviewed-ir"){dialsSites(review);delete cfg.exports;await writeFile(join(root,"dials.binding-ir.json"),canonicalJson(review),{flag:"wx"});}
 		else assert.equal(review,undefined);
