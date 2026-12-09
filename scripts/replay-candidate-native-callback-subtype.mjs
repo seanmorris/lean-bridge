@@ -1,0 +1,56 @@
+/** Independently bind both C/C++ executions and exact package sets to the immutable candidate and original hosted job. */
+import assert from "node:assert/strict";
+import {readFile,realpath,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {callbackUploads} from "./lib/candidate-callback-upload-origin.mjs";
+import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
+import {nativeSubtypeInputs,nativeSubtypeTitle as title,profiles,routes,checkNativeSubtypeHandoff} from "./lib/candidate-native-callback-subtype.mjs";
+
+const [checkout,runId,jobId,out,...rest]=process.argv.slice(2);
+assert.ok(checkout&&out&&!rest.length);assert.deepEqual([runId,jobId],["48256265884","148138640041"],"Wrong native Subtype source run");
+const verifier="78799d418ec1fe7a985361f31006404a8f9c6193",hash=v=>sha256(canonicalJson(v));
+const source=await nativeSubtypeInputs(await realpath(checkout)),{authors,inputs,contract}=source;
+assert.equal(hash(inputs),"9114e8bf9babe4ea76c2140854373f33f7aeef428f91a599400e2b62d9483246");
+assert.deepEqual(routes.map(r=>authors[r].tree),["494371166b151afb8ec0d179357675da358fb0b1708872c8c78bc7f20fe695f6","64b3f7d23802e5ace3e3cd4a14afbcac41fd7656b12a2cd184f476864bc1aac3"]);
+const {uploads,pins,events,log}=callbackUploads({run:Number(runId),job:Number(jobId),verifier,tag:"native-callback-subtype",workflow:"candidate-native-callback-subtype.yml",
+	title:"Installed C11 and C++20 callback Subtypes",setup:["Check out the verifier","Check out the immutable candidate","Install pinned Lean and inspect both native author inputs"],
+	execution:"Run both independent builds and both relocated native callers"},key=>key==="control"?"Retain the native comparison, original callers and relocation logs":"Retain "+key.replace("-"," ")+" native package set");
+const {nativeArtifactPaths}=await source.load("src/build/native-artifacts.mjs"),checker=await source.load("tests/helpers/callback-subtype-native-ci.mjs");
+const {c,observations,comparison}=await withBoundedCandidateArchive(uploads.control,null,16,async root=>{
+	const read=p=>readFile(join(root,p)),raw=await read("comparison.json"),c=JSON.parse(raw);
+	assert.equal(raw.toString(),canonicalJson(c));assert.deepEqual(c,{schemaVersion:1,candidate,verifier,authors,inputs,contract,trials:c.trials});
+	assert.deepEqual(c.trials.map(t=>t.pass),["first","second"]);assert.deepEqual(c.trials[0].packs,c.trials[1].packs);
+	const expected=["comparison.json"],observations={},order=[];
+	for(const t of c.trials){
+		const p=t.pass+"/",tap=await read(p+"run.tap"),report=JSON.parse(await read(p+"report.json")),retained=JSON.parse(await read(p+"retained-packages.json"));
+		assert.deepEqual([sha256(tap),hash(report),hash(retained)],[t.tap,t.report,t.retained]);checkCorpusTap(tap.toString(),title);
+		checker.callbackSubtypeNativeVerification("native",candidate,tap.toString(),report);assert.deepEqual(report.reports.map(o=>[o.route,o.profile]),routes.flatMap(r=>profiles.map(h=>[r,h])));
+		assert.deepEqual(Object.keys(retained),["routes","schemaVersion"]);assert.equal(retained.schemaVersion,1);assert.deepEqual(retained.routes.map(r=>r.route),routes);
+		expected.push(...["run.tap","report.json","retained-packages.json"].map(n=>p+n));order.push("Native callback Subtype "+t.pass+" started");
+		const traces={};for(const route of routes){
+			traces[route]={};for(const h of profiles){
+				const pre=p+route+"-"+h,tf=pre+"-trace.json",cf=pre+"-caller."+h;expected.push(tf,cf);
+				const bytes=await read(tf),caller=await read(cf);assert.equal(caller.toString(),source.callerBytes(source.review,h));traces[route][h]=JSON.parse(bytes);
+				assert.deepEqual(t.traces[route+"/"+h],{source:sha256(caller),trace:sha256(bytes)});
+			}
+			order.push(t.pass+" "+route+" native subtype packages "+hash(t.packs[route]));
+		}
+		observations[t.pass]={report,retained,traces};
+	}
+	const comparison=sha256(raw);order.push("Native callback Subtype verified "+comparison);
+	assert.deepEqual(events.filter(e=>/^Native callback Subtype (first started|second started|verified )|^(first|second) (ordinary|reviewed) native subtype packages /u.test(e)),order);
+	assert.deepEqual(await nativeArtifactPaths(root),expected.sort());return {c,observations,comparison};
+});
+for(const t of c.trials)for(const route of routes){
+	const o=observations[t.pass],key=t.pass+"-"+route;
+	await withBoundedCandidateArchive(uploads[key],null,220,async root=>{
+		const actual=await checkNativeSubtypeHandoff(root,source,route,o.report,o.traces[route]);assert.deepEqual(actual,t.packs[route]);
+		const ars=profiles.map(h=>actual.packs[h].archive),files=["package-set-receipt.json","package-set-receipt.json.sha256",...ars.map(a=>a.path)].sort();
+		assert.deepEqual(o.retained.routes.find(r=>r.route===route),{route,path:"evidence/"+route+"/handoff",receiptSha256:actual.receipt,archives:2,archiveBytes:ars.reduce((n,a)=>n+a.bytes,0),files});
+		console.log("Replayed installed native Subtype "+key+" "+actual.receipt);
+	});
+}
+source.clean();const raw=canonicalJson({...c,scope:"installed-c-family-callback-subtypes",comparison,hosted:{run:Number(runId),job:Number(jobId),attempt:1,uploads:pins},log:sha256(log),observations});
+await writeFile(out,raw,{flag:"wx"});console.log("Verified native Subtype receipt "+sha256(raw));

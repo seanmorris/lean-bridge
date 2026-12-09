@@ -23,3 +23,10 @@ test("rehashed reports cannot substitute a different JAR, omit the offline insta
 		assert.throws(()=>managedCheckedKeys("subtype",r));
 	}
 });
+test("leased Fin returns do not count as bounded host replies, and existing JVM fields aren't counted twice",()=>{
+	const r=JSON.parse(read("managed-callback-fin")),keys=managedCheckedKeys("fin",r);
+	assert.equal(keys.length,12);assert.equal(keys.filter(k=>k.endsWith("/callback-parameter")).length,8);
+	assert.ok(keys.every(k=>!k.endsWith("/callback-result")));assert.equal(keys.filter(k=>k.endsWith("/field")).length,4);
+	assert.ok(keys.filter(k=>k.endsWith("/field")).every(k=>/^(dotnet|php-native)\//u.test(k)));
+	r.finPositions.bounds.tileDigit=10;assert.throws(()=>managedCheckedKeys("fin",r));
+});

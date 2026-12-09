@@ -3,10 +3,15 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-import {finHosts,finRoutes,managedRefinements} from "./candidate-managed-callback-fin.mjs";
+import {finHosts,finRoutes,managedCallbackFinContract,managedRefinements} from "./candidate-managed-callback-fin.mjs";
+import {callbackFinReviewedIr} from "../../tests/helpers/callback-fin-fixture.mjs";
+import {languageFinContract} from "./candidate-language-fin.mjs";
 
 const hash=o=>sha256(canonicalJson(o)),hex=d=>assert.match(d,/^[0-9a-f]{64}$/u);
 const accepted={
+	fin:{pin:"managedCallbackFin",name:"managed-callback-fin",scope:"installed-four-host-bounded-callbacks",verifier:"65793169e005bb61ee671e032877633131965f0a",
+		run:48254946272,job:148134235791,receipt:"a041100461605dec0194a4b02bd1487a12cf7cc206bbdec1a15d9ba526c817e8",
+		inputs:"8fc5cecfc92a19dcaf0beef20f298bc68902629965a098a8ec2a6cfbe6783b5b"},
 	subtype:{pin:"managedCallbackSubtype",name:"managed-callback-subtype",scope:"installed-four-host-subtype-callbacks",verifier:"81b4cc2542ad357e48e152665609d45698fdbc65",
 		run:48253492183,job:148129395101,receipt:"c8a8903f11e344c02e30bdc005a57fb7ab6d2092827af2ae716e058d9e873e7f",
 		inputs:"bea84d1bfeb6177fbf71c07bb198c68ed3bc615daef883a559bb1b91d52919bd"}
@@ -24,6 +29,9 @@ export function managedCheckedKeys(kind,r) {
 	if(kind==="subtype"){
 		assert.deepEqual(contract.callback,{constructor:"CallbackSubtypes.checkedPositive",payload:["nat"],positions:["callback-parameter","callback-result"],shape:"subtype"});
 		assert.deepEqual(contract.exportResult,{carrier:{kind:"primitive",name:"nat"},declaration:"lean:CallbackSubtypes.callHost",position:"result",refinement:{kind:"subtype",constructor:null}});
+	}else{
+		const review=callbackFinReviewedIr();assert.deepEqual(contract,managedCallbackFinContract(review));
+		assert.deepEqual(r.finPositions,languageFinContract(review));assert.equal(r.finPositions.bounds.tileDigit,5);
 	}
 	for(const [i,h] of finHosts.entries()){
 		const source="tests/fixtures/callback-"+kind+"-consumers/"+h+"."+["cs","java","kt","php"][i];
@@ -50,7 +58,10 @@ export function managedCheckedKeys(kind,r) {
 	for(const [i,route] of finRoutes.entries())for(const h of finHosts){
 		// CallHost's direct positive result is new only for C# and native PHP.
 		// The callback itself is NOT a direct Subtype parameter.
-		const positions=["callback-parameter","callback-result",...kind==="subtype"&&["dotnet","php-native"].includes(h)?["result"]:[]];
+		// A leased Fin return does not prove that a HOST can supply a bounded
+		// reply. Follow the existing language-fin/option-fin split.
+		const missing=["dotnet","php-native"].includes(h);
+		const positions=kind==="subtype"?["callback-parameter","callback-result",...missing?["result"]:[]]:["callback-parameter",...missing?["field"]:[]];
 		for(const pos of positions)keys.push([h,kind,["ordinary-source","reviewed-ir"][i],pos].join("/"));
 	}
 	return keys;

@@ -3,12 +3,11 @@ import assert from "node:assert/strict";
 import {readFile,realpath,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {singleAttemptJob,checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
+import {callbackUploads} from "./lib/candidate-callback-upload-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
-import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
-import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
 import {managedCallbackFinInputs,finHosts,finRoutes,checkManagedCallbackFinRoute} from "./lib/candidate-managed-callback-fin.mjs";
 import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {languageFinContract} from "./lib/candidate-language-fin.mjs";
 const [checkout,runId,jobId,out,kind="fin",...rest]=process.argv.slice(2);assert.ok(checkout&&/^\d+$/u.test(runId)&&/^\d+$/u.test(jobId)&&out&&!rest.length,"Expected <frozen checkout> <run> <job> <new receipt> [fin|subtype]");
 const source=await managedCallbackFinInputs(await realpath(checkout),kind),{authors,contract,callers,inputs}=source,hash=v=>sha256(canonicalJson(v)),sub=kind==="subtype",{label,title}=source.spec;
 assert.equal(hash(inputs),sub?"bea84d1bfeb6177fbf71c07bb198c68ed3bc615daef883a559bb1b91d52919bd":"8fc5cecfc92a19dcaf0beef20f298bc68902629965a098a8ec2a6cfbe6783b5b");
@@ -16,20 +15,10 @@ assert.deepEqual(finRoutes.map(r=>authors[r].tree),sub?["79e9c2b3d50bcadb7aa2fca
 const {nativeArtifactPaths}=await source.load("src/build/native-artifacts.mjs"),checker=await source.load("tests/helpers/callback-"+kind+"-remaining-ci.mjs");
 const original=sub?[48253492183,148129395101,"81b4cc2542ad357e48e152665609d45698fdbc65"]:[48254946272,148134235791,"65793169e005bb61ee671e032877633131965f0a"];
 assert.deepEqual([Number(runId),Number(jobId)],original.slice(0,2),"Wrong original hosted callback run/job");
-const verifier=original[2],passes=["first","second"],keys=["control",...passes.flatMap(p=>finRoutes.map(r=>p+"-"+r))],lane={run:Number(runId),job:Number(jobId),verifier,tag:"managed-callback-"+kind,artifactPrefix:"",
+const verifier=original[2],passes=["first","second"],lane={run:Number(runId),job:Number(jobId),verifier,tag:"managed-callback-"+kind,artifactPrefix:"",
 	workflow:"candidate-managed-callback-fin.yml",title:"Installed checked callbacks in C#, Java, Kotlin and native PHP",setup:["Check out the verifier","Check out the immutable candidate","Install pinned tools and verify the original acceptance source",...sub?[]:["Fetch pinned third-party Maven prerequisites once"]],
 	execution:"Run both independent builds and the four installed consumers",requireSuccess:true};
-const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+runId);assert.equal(run.head_sha,verifier,"Wrong callback-"+label+" verifier");assert.equal(run.path,".github/workflows/"+lane.workflow,"Wrong callback-"+label+" workflow");
-const job=singleAttemptJob(api,run);assert.equal(job.id,lane.job);assert.equal(job.runner_group_name,"GitHub Actions");
-const list=api("runs/"+runId+"/artifacts?per_page=100");assert.deepEqual([list.total_count,list.artifacts.length],[keys.length,keys.length]);
-const log=corpusApi("jobs/"+jobId+"/logs"),events=log.toString().split(/\r?\n/u).filter(l=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(l)).map(l=>l.slice(l.indexOf("Z ")+2)),uploads={},pins={};
-for(const key of keys){
-	const only=lane.tag+"-"+key,[short]=list.artifacts.filter(a=>a.name===only+"-"+candidate+"-"+verifier);
-	assert.ok(short,key);const a=api("artifacts/"+short.id);assert.equal(a.id,short.id);
-	const uploadStep=key==="control"?"Retain the comparison, test output and Maven resolution evidence":"Retain "+key.replace("-"," ")+" installed package set";
-	checkInstalledSuiteOrigin({...lane,only,uploadStep,maxMiB:key==="control"?16:220},only,run,job,a);checkUploadEvent(events,a);
-	uploads[key]=a;pins[key]={upload:a.id,bytes:a.size_in_bytes,digest:a.digest};
-}
+const {uploads,pins,events,log,run,job}=callbackUploads(lane,key=>key==="control"?"Retain the comparison, test output and Maven resolution evidence":"Retain "+key.replace("-"," ")+" installed package set");
 const {comparison,c,trials}=await withBoundedCandidateArchive(uploads.control,null,16,async root=>{
 	const read=f=>readFile(join(root,f)),raw=await read("comparison.json"),c=JSON.parse(raw),trials={};assert.equal(raw.toString(),canonicalJson(c));
 	assert.deepEqual(c,{schemaVersion:1,candidate,verifier,authors,inputs,callers,contract,trials:c.trials});assert.deepEqual(c.trials.map(t=>t.pass),passes);
@@ -63,5 +52,5 @@ for(const [i,pass] of passes.entries())for(const route of finRoutes){
 		assert.deepEqual(await nativeArtifactPaths(root),files);console.log("Checked original package set "+key+" "+packed.receipt);
 	});
 }
-source.clean();const bytes=canonicalJson({...c,scope:sub?"installed-four-host-subtype-callbacks":"installed-four-host-bounded-callbacks",comparison,log:sha256(log),reports:Object.fromEntries(passes.map(p=>[p,trials[p].report])),hosted:{run:run.id,job:job.id,attempt:1,uploads:pins}});
-await writeFile(out,bytes,{flag:"wx"});console.log("Verified both installed "+label+" callback directions: "+sha256(bytes));
+source.clean();const bytes=canonicalJson({...c,scope:sub?"installed-four-host-subtype-callbacks":"installed-four-host-bounded-callbacks",...sub?{}:{finPositions:languageFinContract(source.review)},comparison,log:sha256(log),reports:Object.fromEntries(passes.map(p=>[p,trials[p].report])),hosted:{run:run.id,job:job.id,attempt:1,uploads:pins}});
+await writeFile(out,bytes,{flag:"wx"});console.log("Verified installed "+label+" contracts in all four original package sets: "+sha256(bytes));

@@ -11,6 +11,7 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {portableCheckedContract} from "./candidate-portable-checked.mjs";
 import {independentSubtypeReview,reviewPath} from "./candidate-independent-subtype.mjs";
 import {positiveExportResult} from "./candidate-portable-subtype-result.mjs";
+import {languageFinContract} from "./candidate-language-fin.mjs";
 
 export const finHosts=["dotnet","java","kotlin","php-native"],finRoutes=["ordinary","reviewed"];
 export const finTest="tests/callback-fin-remaining-installed.test.mjs",finTitle="ordinary and reviewed remaining callback Fin packages install offline";
@@ -72,6 +73,7 @@ export async function checkManagedCallbackFinRoute(dir,route,report,source){
 		const id=model.sourceIdentity;assert.deepEqual([id.sourceTreeSha256,sha256(id.exportConfigurationSource),id.reviewedBindingIr?sha256(id.reviewedBindingIr.source):null],[author.tree,author.configuration,author.review]);
 		assert.deepEqual(id.modules.filter(x=>x.module===spec.module).map(x=>x.source.sha256),[author.source]);
 		assert.deepEqual(JSON.parse(get(prefix+"component/binding-ir.json")),model.bindingIr);assert.deepEqual(source.checkContract(model.bindingIr),source.contract);
+		if(spec.label==="Fin")assert.deepEqual(languageFinContract(model.bindingIr),languageFinContract(source.review),"Installed nominal Fin field or callback ownership differs from review");
 		const native=JSON.parse(get(prefix+"component/native-component.json")),libs=php?"native/linux-x64/":jvm?prefix+"native/linux-x64/":"runtimes/linux-x64/native/";
 		const so=get(libs+native.library);assert.deepEqual(so.subarray(0,4),Buffer.from([127,69,76,70]));assert.equal(sha256(so),native.nativeLibrary.sha256);
 		const p={artifacts:pkg.artifacts,model:sha256(modelRaw),component:sha256(so),manifest:sha256(inner),fileSet:hash([...members.keys()].sort())};
