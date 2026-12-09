@@ -6,8 +6,19 @@ import {mkdtemp,mkdir,writeFile,rm} from "node:fs/promises";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {checkFinHandoffTree} from "../scripts/lib/candidate-direct-fin-host-replay.mjs";
+import {zendFinPhases} from "../scripts/lib/candidate-zend-direct-fin-replay.mjs";
 import {portableFinOutput} from "../scripts/lib/candidate-direct-fin-portable.mjs";
 import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinOriginal,zendFinTuples} from "../scripts/lib/candidate-zend-direct-fin.mjs";
+test("wasm32 libraries must load in the recorded phase and their browser requests must match deployed bytes",()=>{
+	const libs={"runtime.so":{bytes:8,sha256:"a".repeat(64)},"component.so":{bytes:9,sha256:"b".repeat(64)}};
+	const paths=["browser.mjs","driver.mjs","bundled/consumer.mjs","node_modules/php-wasm/PhpWeb.mjs","request-embedded.json","weak.php","node_modules/php-wasm/php.wasm"];
+	const deployment={...Object.fromEntries(paths.map((s,i)=>[s,{bytes:i+1,sha256:String(i).repeat(64)}])),...libs};
+	const row={realm:"chromium",loading:"lazy",mode:"weak",phases:["ready","autoload","invalid","complete"].map(stage=>({stage,libraries:stage==="complete"?Object.keys(libs):[]})),requests:Object.entries(deployment).map(([path,v])=>({path,...v}))};
+	zendFinPhases(row,libs,deployment);
+	for(const edit of [v=>{v.loading="startup";},v=>{v.phases[0].libraries.push("runtime.so");},v=>{v.requests.pop();},v=>{v.requests[0].bytes++;}]){
+		const changed=structuredClone(row);edit(changed);assert.throws(()=>zendFinPhases(changed,libs,deployment));
+	}
+});
 test("the Fin replay walks every level of PHP-Wasm's nested archive tree",async t=>{
 	const dir=await mkdtemp(join(tmpdir(),"fin-handoff-"));t.after(()=>rm(dir,{recursive:true}));
 	const prefix="packages/php-wasm/archives/",paths=["package-set-receipt.json","package-set-receipt.json.sha256",...["component.tgz","runtime.tgz","api.zip"].map(s=>prefix+s)];
