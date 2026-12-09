@@ -33,12 +33,15 @@ export function checkRecursiveNugetEvents(route,events,trials,comparison,tools)
 }
 
 /** Reconstruct all ten negative translation units, not just their labels or a count. */
-export function checkRecursiveNugetNegatives(source,reported,assembly)
+export function recursiveNugetNegativeSources(source)
 {
 	const cases=[...source.matchAll(/\['([\w-]+)', '([^'\n]+)', \[('CS\d+'(?:, 'CS\d+')*)\]\]/gu)];
 	assert.equal(cases.length,10);assert.equal(new Set(cases.map(c=>c[1])).size,10);
-	const expected=cases.map(([,name,statement,codes])=>({name,codes:[...codes.matchAll(/CS\d+/gu)].map(m=>m[0]),
+	return cases.map(([,name,statement,codes])=>({name,codes:[...codes.matchAll(/CS\d+/gu)].map(m=>m[0]),
 		sourceSha256:sha256("using LeanBridge.Structured; static class Invalid { static void Test() { "+statement+" } }\n")}));
-	assert.deepEqual(reported.rejected,expected);
+}
+export function checkRecursiveNugetNegatives(source,reported,assembly)
+{
+	assert.deepEqual(reported.rejected,recursiveNugetNegativeSources(source));
 	assert.deepEqual([reported.sdk,reported.namedArgumentsCompile,reported.assemblySha256],["8.0.424",true,assembly]);
 }

@@ -2,7 +2,7 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,030 of 6,732 cases**. Of the 702 without an installed receipt, 668 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,042 of 6,732 cases**. Of the 690 without an installed receipt, 656 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
 
 The [C/C++ and Composer packet checks](installed-record-fields.md#aliases-variants-and-lists-inside-packets) add 14 field cases. The installed programs inspect specific members of the returned packet, including an incremented alias and a list that remains unchanged when the caller mutates its input.
 
@@ -129,7 +129,11 @@ This does not establish an alias field. To replay the original uploads, run
 `node scripts/replay-candidate-jvm-recursive.mjs "$CANDIDATE_CHECKOUT" build/maven-alias-replay.json --nested-alias`
 with a new output filename.
 
-For C#, the [NuGet replay](../../../scripts/replay-candidate-dotnet-recursive.mjs) reconstructs
+The [C# NuGet receipt](nuget-recursive.json) adds 12 cases. On each author route, the
+installed assembly passed recursive trees as function inputs, function outputs,
+callback inputs and callback outputs. The separate alias and plain-record callbacks
+establish two more positions per route. Neither caller tests a recursive record field.
+The [NuGet replay](../../../scripts/replay-candidate-dotnet-recursive.mjs) reconstructs
 both Lean authors and checks the installed DLL against the package contents, the
 relocated C# programs, and ten rejected C# callers. Run it against the immutable
 candidate with a new output filename:

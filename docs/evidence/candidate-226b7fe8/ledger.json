@@ -448,6 +448,33 @@
       "voComment": 6210
     }
   },
+  "nugetRecursive": {
+    "sha256": "38a8be3acc59119e54f4fcf823366d76a19a581cd7c9e70d157d84ddc3b2b63f",
+    "voComment": 6216,
+    "log": "8c147e2fa2846ce456f6fef6bb8971440a23e8fd165978de727389a221489ecb",
+    "uploads": {
+      "ordinary-source": {
+        "upload": 16256015299,
+        "bytes": 52886453,
+        "digest": "sha256:2cc3b4d8b28ebd96c2932ec716588a2afca051bc07e69c2209b5d089568ea18b",
+        "comparison": "4fce9225e32f2368be1a4cbcf9518254c313b39889df7322b62b2fbde38d8003",
+        "trials": [
+          "36b74f82cd9bd602147c4e9642a8e66d3fb7c97752eddfcce2d31d5a011b3b25",
+          "ae6fbbf3a3ca846de0be4fff2a64a975e0c073d02d7a3a9bbc94cacb15473471"
+        ]
+      },
+      "reviewed-ir": {
+        "upload": 16254687405,
+        "bytes": 53649296,
+        "digest": "sha256:1a2935f6a3e04e6fc4633843ff9717080854ac1b861ade60465d0c525b781ee9",
+        "comparison": "beaba8f0c1761b4eef22ca8124a38e3643d6aa92de9f5a6055686db1a9347fcb",
+        "trials": [
+          "75d2b9c35d7eddda7bd59a1c31ca3326b785a0e8f0f4f2299942c4084e6476da",
+          "ae2c960a60d4097f282eed10d80f62adb3f84419408a873b199531098ffe9d27"
+        ]
+      }
+    }
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
