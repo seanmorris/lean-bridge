@@ -94,7 +94,12 @@ export async function inspectLanguageFinPackage(dir,pkg,route,suite="language-fi
 export async function checkFinVendor(dir,lock,description)
 {
 	const desc=description??JSON.parse(await readFile(join(dir,"dependencies.json")));assert.equal(desc.archive,"rust-dependencies.tar.gz");
-	assert.equal(desc.lockSha256,sha256(lock));const bytes=await readFile(join(dir,desc.archive));assert.equal(sha256(bytes),desc.sha256);
+	return checkFinVendorBytes(await readFile(join(dir,desc.archive)),lock,desc);
+}
+/** Match a separately retained dependency archive to the Cargo.lock inside the installed crate. */
+export function checkFinVendorBytes(bytes,lock,desc)
+{
+	assert.equal(desc.archive,"rust-dependencies.tar.gz");assert.equal(desc.lockSha256,sha256(lock));assert.equal(sha256(bytes),desc.sha256);
 	const members=openTar(bytes,"dependencies"),seen=[];
 	checkRustVendor(lock,desc,p=>members.get(p+"/.cargo-checksum.json"));
 	for(const {directory} of desc.packages)
