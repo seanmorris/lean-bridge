@@ -1,0 +1,85 @@
+name: Independently reinstall Station.Panel field packages
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-station-fields-replay/{0}', github.sha) }}
+    runs-on: ubuntu-24.04
+    name: Reopen both Station handoffs and rerun the relocated PHP and Ruby applications
+    timeout-minutes: 45
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_BRIDGE_LEAN_PREFIX: /unavailable/candidate-lean
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out original public callers
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify frozen callers and install consumer tools without Lean
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e "$LEAN_BRIDGE_LEAN_PREFIX"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y php8.3-cli php8.3-common php8.3-zip php8.3-mbstring composer unzip
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/replay-candidate-station-fields.mjs "$PWD" --preflight
+          node --test --test-concurrency=1 ../verifier/tests/candidate-station-fields.test.mjs ../verifier/tests/candidate-station-originals.test.mjs
+          {
+            echo "LEAN_BRIDGE_RUBY=$(command -v ruby)"
+            echo "LEAN_BRIDGE_GEM=$(command -v gem)"
+            echo "LEAN_BRIDGE_PHP=/usr/bin/php8.3"
+            echo "LEAN_BRIDGE_COMPOSER=/usr/bin/composer"
+          } >> "$GITHUB_ENV"
+      - name: Reinstall original archives and run both isolated callers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/verified-station"
+          node ../verifier/scripts/replay-candidate-station-fields.mjs "$PWD" "$RUNNER_TEMP/verified-station/receipt.json"
+          sha256sum "$RUNNER_TEMP/verified-station/receipt.json"
+      - name: Retain checked Station receipt only
+        uses: actions/upload-artifact@v7
+        with:
+          name: station-fields-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/verified-station/receipt.json
+          if-no-files-found: error
+          retention-days: 30
