@@ -1,0 +1,262 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "2c13b709192d4bc1cb3d6e05ac44fbc90637c484722485722f252612af0a2d3a",
+  "controls": {
+    "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+    "tests/fixtures/dotnet-host-record/Program.cs": "d74d35a92f51349638eb4d35afedd459cdd64dd4c8a427a32bd65a5af6c7c49c",
+    "tests/fixtures/dotnet-host-record/Workshop.lean": "b99bfa355b6cdc6c4c982ec75380faf864a8c2e8529ebaf6dc4be3d83629ac86",
+    "tests/fixtures/dotnet-host-record/WrongMeter.cs": "5fd373961fd19087263e8aeb0fe624d7863948fbf122aeae5ab429666b8e9ed9",
+    "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+    "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+    "tests/helpers/offline-author-cli.mjs": "c7c4779378b64c832878dc83dc7188fc5a19c753746a88c370f052bdac37b1b7",
+    "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148170407564,
+    "run": 48265693332,
+    "uploads": {
+      "control": {
+        "bytes": 22233,
+        "digest": "sha256:0177308712c3c73caa0118a56b32c759aecf837fb5d3bf74485816f3b7ab3d79",
+        "upload": 16265237103
+      },
+      "first-ordinary": {
+        "bytes": 51384488,
+        "digest": "sha256:e8172f58408262a7d4a4420136cade45b0c7a8bf54a8331ebd479a9dabc9a866",
+        "upload": 16265287113
+      },
+      "first-reviewed": {
+        "bytes": 51384530,
+        "digest": "sha256:724a71bc56dc5b2387fe2c048819a06140669e3cbd0ebb14bf9f00af25270746",
+        "upload": 16265331981
+      },
+      "second-ordinary": {
+        "bytes": 51384488,
+        "digest": "sha256:95bde0aaee0da4347d3155bcd45f74612d30e8b8cb55f4cd969b16eab10655e1",
+        "upload": 16265117444
+      },
+      "second-reviewed": {
+        "bytes": 51384530,
+        "digest": "sha256:9dde48e59216ddba0cd8272692d42d14d13469cf43f99beb7b0b489303ba9be0",
+        "upload": 16264219885
+      }
+    }
+  },
+  "inputs": {
+    "clients": {
+      "dotnet": {
+        "path": "tests/fixtures/dotnet-host-record/Program.cs",
+        "sha256": "d74d35a92f51349638eb4d35afedd459cdd64dd4c8a427a32bd65a5af6c7c49c"
+      }
+    },
+    "history": {
+      "default": {
+        "ordinary": {
+          "execution": "9a6c575f3bea143c7ead154fea44360058d25a17810304999da73a722a341e1c",
+          "receipt": "7c28ff232bc9867f885d2bb0ec58b1754d39e9b84268f6f56fb5663c3796374b",
+          "tree": "7dc6c68159838591ee2189c2bd1969a3b22b87242bec0280c3547f6863dc892b"
+        },
+        "reviewed": {
+          "execution": "d49d113e734cf165d8cac0baac6d995819aa0908c7aa81a178268d9d9c029868",
+          "receipt": "4852d7fd1cbbc567d04529dbdf39ad087f7029a4eaac6bec6cc61710cbe9ce32",
+          "tree": "d72fcacb0615c0857cc1d042e4ffe2ae52102d2f6764e8bb897f8c0c16aba946"
+        }
+      }
+    },
+    "reviewedInput": "814186ab7b9ad53279dd681f2470a61e8c08145bf42b4cf37d8c32396de6dc21",
+    "target": "nuget",
+    "test": "tests/helpers/dotnet-host-record-installed.mjs",
+    "testSha": "e1034120b6e856d98eac5aa12bd76aacfd9faaa597f928a7efc73b4d3c016a9c"
+  },
+  "log": "77901bc6ac1ffd4324ba1f61acba86dac9de87fe02b151ca1246fb7efb2e0c7e",
+  "schemaVersion": 1,
+  "scope": "installed-clr-host-object-fields",
+  "tools": {
+    "binary": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+    "sdk": "8.0.424",
+    "versions": {
+      "host/fxr": "8.0.30",
+      "shared/Microsoft.NETCore.App": "8.0.30"
+    }
+  },
+  "trials": [
+    {
+      "observations": {
+        "ordinary": {
+          "client": "87cd35cf5ccebd636d9acdb7c5748a5c941827586e9dcd303d7b17d418a1cc83",
+          "report": "d1cfcc9f35ead6b8d5a89821ac0e9f5436ca75d7821a4062c827312b26139ea7"
+        },
+        "reviewed": {
+          "client": "05914ec19440652fba746925063bbb3ffd38751f66ff68495c1ac920f36fa153",
+          "report": "7a6a291e97edc2ec7921406924e832da03d910e76e69040296ab7292a70f6762"
+        }
+      },
+      "packs": {
+        "ordinary": {
+          "archive": "29c2c00e459b1531956698f082b23ea596d7bdf92d5d39458d0a06bc0122c254",
+          "archiveBytes": 51381065,
+          "archiveContents": {
+            "bindings": "f5f56d568d22e1ba18f7d518b1a17df1a0c30373b019a1974652abb14f75a27f",
+            "fileSet": "349e80d2b27377b1becaa9ea62a0d1caf7126b326093450a3393b130bd7c4a2c",
+            "floor": "2.38",
+            "manifest": "e95c817f2088d1b5a2931c7af50a8994c2d2253b0f498409ce9a41b1b3202d3c",
+            "sites": {
+              "fields": [
+                "lead",
+                "spare"
+              ],
+              "operation": "Gauge.flip",
+              "type": "lean:Gauge.Pair"
+            }
+          },
+          "assemblies": {
+            "LeanBridge.Workshop.dll": "e2cd12c5d7886920892d51570ed1a0e0c31a74137deb246fdc8fb41f8e9951d0"
+          },
+          "binding": "e6ed40c626cbd9017f44df7ab889315d4b46fe5a686166e7ef97f607f1a83ed1",
+          "closedFeed": true,
+          "native": {
+            "runtimes/linux-x64/native/liblb_dotnet_host_3966708fee02f16849532e383ba90f0d638ad223b5e10676c87a77d9354dda9d.so": "9090a5af121e7ce47eb174e3334a12538c53f1d21e2ffcd3280c79a7abab83dd",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "observed": "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release",
+          "receipt": "a609954ad7c56552a40db37e000d09050516f59f8e27069ecd9f79c4a474dd5b",
+          "restored": "29c2c00e459b1531956698f082b23ea596d7bdf92d5d39458d0a06bc0122c254",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sdkFree": true,
+          "secondMove": true,
+          "tree": "7dc6c68159838591ee2189c2bd1969a3b22b87242bec0280c3547f6863dc892b"
+        },
+        "reviewed": {
+          "archive": "24cbd350092eb75e7b4d41f77698bf52402f5ca4452d503152ae7b52769f8272",
+          "archiveBytes": 51381107,
+          "archiveContents": {
+            "bindings": "814186ab7b9ad53279dd681f2470a61e8c08145bf42b4cf37d8c32396de6dc21",
+            "fileSet": "5def7b14b4215a2c85f02f13c9ecbcb23f994239922ab1f89d0a73e00757e967",
+            "floor": "2.38",
+            "manifest": "296a914408c84eebb89586a4e2b87f79067ce7234fbae7d6c749cee894317351",
+            "sites": {
+              "fields": [
+                "lead",
+                "spare"
+              ],
+              "operation": "Gauge.flip",
+              "type": "lean:Gauge.Pair"
+            }
+          },
+          "assemblies": {
+            "LeanBridge.Workshop.dll": "e543da9cc903eb3d276854e4278d0c9fa72e2d9318763cb795be275fd4ba8634"
+          },
+          "binding": "d5751751ed5936408a0c908e63a8d4f46bb6d6258d3f348d31dff71e88fc71eb",
+          "closedFeed": true,
+          "native": {
+            "runtimes/linux-x64/native/liblb_dotnet_host_d22af6974b6339f709ba61f501e4c02abcb939043de9d4be95ace70b00c6ca4c.so": "ed45243fc6e9a5a6cb33d7fa6495067b44f6e94f3ca6231aa5e4a488aac6d877",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "observed": "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release",
+          "receipt": "d994ccbd014115970db5eb6665a568e999e3d7a4e234a4c580a54b804d8963d3",
+          "restored": "24cbd350092eb75e7b4d41f77698bf52402f5ca4452d503152ae7b52769f8272",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sdkFree": true,
+          "secondMove": true,
+          "tree": "d72fcacb0615c0857cc1d042e4ffe2ae52102d2f6764e8bb897f8c0c16aba946"
+        }
+      },
+      "pass": "first",
+      "tap": "0cd0188e70d0b38ced9477eb2f0c91f4aafc7aa4ee10693fd30c718c09d2a1d0"
+    },
+    {
+      "observations": {
+        "ordinary": {
+          "client": "df75b561ecb6da3c28339d7d085943ce3531b52c2ae7e855b40f7ee12eb80238",
+          "report": "d1cfcc9f35ead6b8d5a89821ac0e9f5436ca75d7821a4062c827312b26139ea7"
+        },
+        "reviewed": {
+          "client": "4f621cc67b090b8f8242ad7943cf5a88f19fd37869cff9c211ae3d63fee9384e",
+          "report": "7a6a291e97edc2ec7921406924e832da03d910e76e69040296ab7292a70f6762"
+        }
+      },
+      "packs": {
+        "ordinary": {
+          "archive": "29c2c00e459b1531956698f082b23ea596d7bdf92d5d39458d0a06bc0122c254",
+          "archiveBytes": 51381065,
+          "archiveContents": {
+            "bindings": "f5f56d568d22e1ba18f7d518b1a17df1a0c30373b019a1974652abb14f75a27f",
+            "fileSet": "349e80d2b27377b1becaa9ea62a0d1caf7126b326093450a3393b130bd7c4a2c",
+            "floor": "2.38",
+            "manifest": "e95c817f2088d1b5a2931c7af50a8994c2d2253b0f498409ce9a41b1b3202d3c",
+            "sites": {
+              "fields": [
+                "lead",
+                "spare"
+              ],
+              "operation": "Gauge.flip",
+              "type": "lean:Gauge.Pair"
+            }
+          },
+          "assemblies": {
+            "LeanBridge.Workshop.dll": "e2cd12c5d7886920892d51570ed1a0e0c31a74137deb246fdc8fb41f8e9951d0"
+          },
+          "binding": "e6ed40c626cbd9017f44df7ab889315d4b46fe5a686166e7ef97f607f1a83ed1",
+          "closedFeed": true,
+          "native": {
+            "runtimes/linux-x64/native/liblb_dotnet_host_3966708fee02f16849532e383ba90f0d638ad223b5e10676c87a77d9354dda9d.so": "9090a5af121e7ce47eb174e3334a12538c53f1d21e2ffcd3280c79a7abab83dd",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "observed": "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release",
+          "receipt": "a609954ad7c56552a40db37e000d09050516f59f8e27069ecd9f79c4a474dd5b",
+          "restored": "29c2c00e459b1531956698f082b23ea596d7bdf92d5d39458d0a06bc0122c254",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sdkFree": true,
+          "secondMove": true,
+          "tree": "7dc6c68159838591ee2189c2bd1969a3b22b87242bec0280c3547f6863dc892b"
+        },
+        "reviewed": {
+          "archive": "24cbd350092eb75e7b4d41f77698bf52402f5ca4452d503152ae7b52769f8272",
+          "archiveBytes": 51381107,
+          "archiveContents": {
+            "bindings": "814186ab7b9ad53279dd681f2470a61e8c08145bf42b4cf37d8c32396de6dc21",
+            "fileSet": "5def7b14b4215a2c85f02f13c9ecbcb23f994239922ab1f89d0a73e00757e967",
+            "floor": "2.38",
+            "manifest": "296a914408c84eebb89586a4e2b87f79067ce7234fbae7d6c749cee894317351",
+            "sites": {
+              "fields": [
+                "lead",
+                "spare"
+              ],
+              "operation": "Gauge.flip",
+              "type": "lean:Gauge.Pair"
+            }
+          },
+          "assemblies": {
+            "LeanBridge.Workshop.dll": "e543da9cc903eb3d276854e4278d0c9fa72e2d9318763cb795be275fd4ba8634"
+          },
+          "binding": "d5751751ed5936408a0c908e63a8d4f46bb6d6258d3f348d31dff71e88fc71eb",
+          "closedFeed": true,
+          "native": {
+            "runtimes/linux-x64/native/liblb_dotnet_host_d22af6974b6339f709ba61f501e4c02abcb939043de9d4be95ace70b00c6ca4c.so": "ed45243fc6e9a5a6cb33d7fa6495067b44f6e94f3ca6231aa5e4a488aac6d877",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "observed": "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release",
+          "receipt": "d994ccbd014115970db5eb6665a568e999e3d7a4e234a4c580a54b804d8963d3",
+          "restored": "24cbd350092eb75e7b4d41f77698bf52402f5ca4452d503152ae7b52769f8272",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sdkFree": true,
+          "secondMove": true,
+          "tree": "d72fcacb0615c0857cc1d042e4ffe2ae52102d2f6764e8bb897f8c0c16aba946"
+        }
+      },
+      "pass": "second",
+      "tap": "295a8aeb04e6f1f93fc0d7a1f7440e92d68bc4bb5604d1310ed08332fbec6859"
+    }
+  ],
+  "verifier": "24374ef12adbd49f61b98cf22e2fffa92218e7ba"
+}

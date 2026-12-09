@@ -53,6 +53,8 @@ export function checkedPerlReceiptKeys(kind,r,origin){
 }
 
 const accepted={
+	fin:{key:"perlCallbackFin",name:"perl-callback-fin",verifier:"5c3986a1040b6bd33196d66181d4b41beb7b91d4",
+		run:48264298767,job:148165677273,receipt:"e1bc00e6fe91647d250d42d31b71e5e26ec4343a7b620c99b2bd8b1922b36250"},
 	subtype:{key:"perlCallbackSubtype",name:"perl-callback-subtype",verifier:"5c3986a1040b6bd33196d66181d4b41beb7b91d4",
 		run:48261845236,job:148157415192,receipt:"a852512a1d58f4ae611b13b3b8c9e5d2155655080cc8ce35b2e347227e203efb"}
 };
