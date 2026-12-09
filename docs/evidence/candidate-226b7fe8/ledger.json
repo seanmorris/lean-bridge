@@ -1,6 +1,39 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "ownedNativePhp": {
+    "receipt": "c1a8cc34bd9f6d763a34160af652ed4cc72d7b76e34c0bd72b52567815cd8293",
+    "log": "c92dab2f8fdda8bca305619e9b53e6fd408c1bbd67a79b62bb5525ec4ce38fc5",
+    "comparison": "c059d111d66e06769f7278c4792d3d0424780493215864d4bef4420950081484",
+    "uploads": {
+      "observations": {
+        "bytes": 13972,
+        "digest": "sha256:3993a66ae17857d862357676584f32d76755f685ab4104eb8f589a0d8469f028",
+        "id": 16239490815
+      },
+      "ordinary-full": {
+        "bytes": 53996944,
+        "digest": "sha256:968acf36af57f940a11467655d526f2a10441c1632c116cb0538c2f7455b49b0",
+        "id": 16239360259
+      },
+      "ordinary-result-only": {
+        "bytes": 53900075,
+        "digest": "sha256:8ab1cf7195a1649cb0a49a45b5bf91db7a0da788b7d6a92b20de48e8fcb48c3e",
+        "id": 16238696470
+      },
+      "reviewed-full": {
+        "bytes": 54000736,
+        "digest": "sha256:2fc28d92c6cb7cafdbafa3cdd2688abee0611b3ad61f05faf543c002cc02f32f",
+        "id": 16238656429
+      },
+      "reviewed-result-only": {
+        "bytes": 53903232,
+        "digest": "sha256:05abcb75d5cc48686bd5fdf2f6e7c828bf94d822f2409f253a49b532e13625cc",
+        "id": 16238796539
+      }
+    },
+    "voComment": 6165
+  },
   "ownedPhpWasm": {
     "origin": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

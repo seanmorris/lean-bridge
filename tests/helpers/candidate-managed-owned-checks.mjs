@@ -2,10 +2,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import "./candidate-owned-nuget-checks.mjs";
+import {addOwnedSingleManagedCells} from "../../scripts/lib/candidate-owned-installed-cells.mjs";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkManagedOwnedOrigin,managedOwnedVerifier as verifier,managedOwnedRoutes as routes,managedOwnedCounts} from "../../scripts/lib/candidate-managed-owned-origin.mjs";
 import {checkManagedOwnedPass,managedOwnedSelections} from "../../scripts/lib/candidate-managed-owned-pass.mjs";
+
+test("the exact native PHP receipt adds twenty distinct cases and rejects cross-wired installations",()=>{
+	const load=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const ledger=JSON.parse(load("ledger")),raw=load("owned-native-php"),m=new Map();
+	assert.equal(addOwnedSingleManagedCells(m,ledger,load,"php"),20);
+	assert.ok(m.has("php-native/proof/reviewed-ir/callback-result"));assert.ok(!m.has("php-native/resource/reviewed-ir/result"));
+	for(const mutate of [
+		r=>{r.group="dotnet";}
+		, r=>{r.hosted.job++;}
+		, r=>{r.observations[1].routes[2]=r.observations[1].routes[0];}
+		, r=>{r.sites.rows[0].api.layout="";}
+		, r=>{r.sites.rows[2].contract.callback.reply=null;}
+	]){
+		const r=JSON.parse(raw);mutate(r);
+		const changed=Buffer.from(canonicalJson(r)),pin={...ledger.ownedNativePhp,receipt:sha256(changed)},none=new Map();
+		assert.throws(()=>addOwnedSingleManagedCells(none,{...ledger,ownedNativePhp:pin},()=>changed,"php"));assert.equal(none.size,0);
+	}
+});
 
 function fixture() {
 	const group="jvm",repo={full_name:"seanmorris/lean-bridge"}, ids={run:100,job:200};

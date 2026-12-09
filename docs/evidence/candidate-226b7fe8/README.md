@@ -192,6 +192,8 @@ For native PHP, .NET, and the JVM, the [single-host workflow](../../../.github/w
 
 After the selected job succeeds, replay its four package uploads and its observation upload from the verifier checkout. Use `php`, `jvm` or `dotnet` for the group; the IDs must refer to that group's original first attempt on verifier `627aff6b`. The replay downloads one archive at a time and requires both passes' receipts, consumer outputs and compilation logs to agree with the same four handoffs. It writes a new compact receipt only after all checks pass.
 
+The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48202729974/job/147958887095) reproduced all four Composer archives. The [receipt](owned-native-php.json) records 180 checks on each full API and four on each result-only API, repeated after relocation. The field and callback checks qualify 20 previously unverified positions across both author routes.
+
 ```sh
 node scripts/replay-candidate-managed-owned-checks.mjs "$GROUP" "$RUN_ID" "$JOB_ID" "build/checked-$GROUP-$RUN_ID.json"
 ```

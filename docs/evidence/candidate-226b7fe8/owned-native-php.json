@@ -1,0 +1,513 @@
+{
+  "builds": [
+    "978f835c00d7ca8d37f6a4df1b07e8da8e88ca7bf276834c3bad6add62a59728",
+    "978f835c00d7ca8d37f6a4df1b07e8da8e88ca7bf276834c3bad6add62a59728"
+  ],
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "c059d111d66e06769f7278c4792d3d0424780493215864d4bef4420950081484",
+  "group": "php",
+  "hosted": {
+    "attempt": 1,
+    "job": 147958887095,
+    "run": 48202729974,
+    "uploads": {
+      "observations": {
+        "bytes": 13972,
+        "digest": "sha256:3993a66ae17857d862357676584f32d76755f685ab4104eb8f589a0d8469f028",
+        "id": 16239490815
+      },
+      "ordinary-full": {
+        "bytes": 53996944,
+        "digest": "sha256:968acf36af57f940a11467655d526f2a10441c1632c116cb0538c2f7455b49b0",
+        "id": 16239360259
+      },
+      "ordinary-result-only": {
+        "bytes": 53900075,
+        "digest": "sha256:8ab1cf7195a1649cb0a49a45b5bf91db7a0da788b7d6a92b20de48e8fcb48c3e",
+        "id": 16238696470
+      },
+      "reviewed-full": {
+        "bytes": 54000736,
+        "digest": "sha256:2fc28d92c6cb7cafdbafa3cdd2688abee0611b3ad61f05faf543c002cc02f32f",
+        "id": 16238656429
+      },
+      "reviewed-result-only": {
+        "bytes": 53903232,
+        "digest": "sha256:05abcb75d5cc48686bd5fdf2f6e7c828bf94d822f2409f253a49b532e13625cc",
+        "id": 16238796539
+      }
+    }
+  },
+  "log": "c92dab2f8fdda8bca305619e9b53e6fd408c1bbd67a79b62bb5525ec4ce38fc5",
+  "observations": [
+    {
+      "acceptanceLogSha256": "44f1b5d263623ee4e7a0d795084fd4315bd3d34d319b695ea306a419b5f5edb6",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "php",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "reportSha256": "cd814e548b1cfd042a682d1d039d0b3db074d4ecf0aafc2a9525f5eb617ab802",
+      "routes": [
+        {
+          "archiveBytes": 53995131,
+          "archives": 1,
+          "checks": {
+            "php-native": 180
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/ordinary-full/handoff",
+          "receiptSha256": "1b48b625bc9525ea7671823dcf240fc1a744e8d358d464c778a2d01180b2d5fa",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 53898214,
+          "archives": 1,
+          "checks": {
+            "php-native": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records-result-only",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/ordinary-result-only/handoff",
+          "receiptSha256": "726faef920d74335fd3227b8939f1d80f2960cd2747b38e3c8686bda2df1df4f",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 53998923,
+          "archives": 1,
+          "checks": {
+            "php-native": 180
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/reviewed-full/handoff",
+          "receiptSha256": "e24e9baedabdbfe91e49373c7ead9b6d974a778c7d62c5eea5b64bbf48b54ae0",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 53901371,
+          "archives": 1,
+          "checks": {
+            "php-native": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records-result-only",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/reviewed-result-only/handoff",
+          "receiptSha256": "b8a1083fb4c7a425ab790d64b29064d407f2274685a53644edc3813be96dbf1c",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 6
+    },
+    {
+      "acceptanceLogSha256": "e93f6e510ca700f2e08bfac3a996299274ab659272ffb6767677d7e3216e884f",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "php",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "reportSha256": "cd814e548b1cfd042a682d1d039d0b3db074d4ecf0aafc2a9525f5eb617ab802",
+      "routes": [
+        {
+          "archiveBytes": 53995131,
+          "archives": 1,
+          "checks": {
+            "php-native": 180
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/ordinary-full/handoff",
+          "receiptSha256": "1b48b625bc9525ea7671823dcf240fc1a744e8d358d464c778a2d01180b2d5fa",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 53898214,
+          "archives": 1,
+          "checks": {
+            "php-native": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records-result-only",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/ordinary-result-only/handoff",
+          "receiptSha256": "726faef920d74335fd3227b8939f1d80f2960cd2747b38e3c8686bda2df1df4f",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 53998923,
+          "archives": 1,
+          "checks": {
+            "php-native": 180
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/reviewed-full/handoff",
+          "receiptSha256": "e24e9baedabdbfe91e49373c7ead9b6d974a778c7d62c5eea5b64bbf48b54ae0",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 53901371,
+          "archives": 1,
+          "checks": {
+            "php-native": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "leanbridge/owned-checked-records-result-only",
+              "target": "php-native",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/php/reviewed-result-only/handoff",
+          "receiptSha256": "b8a1083fb4c7a425ab790d64b29064d407f2274685a53644edc3813be96dbf1c",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 6
+    }
+  ],
+  "routes": [
+    {
+      "checks": {
+        "php-native": 180
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53995131,
+              "path": "archives/leanbridge-owned-checked-records-1.0.0-linux-x86_64.zip",
+              "sha256": "a20335705ffa9111e0df13bffaef8a86e504d50cee6eadaf68b4cd46631e1a71"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "leanbridge/owned-checked-records",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "php-native",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "1b48b625bc9525ea7671823dcf240fc1a744e8d358d464c778a2d01180b2d5fa",
+      "route": "ordinary-full",
+      "selection": {
+        "config": "bc8c74a10ac0dc77bdf93dc81bc7660d21ffccdddf8a9b54fcff16b766524c65",
+        "ir": "8f6bb1d448ee28e42376f72d162acb25cb7e0f7e37e3a16ea1a50eaa73b8cae2",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "bfe1e0a4148a29bd5e6c06703a896a967ff852a447b0fe564156aa25ee19fb69"
+      },
+      "tree": "bfe1e0a4148a29bd5e6c06703a896a967ff852a447b0fe564156aa25ee19fb69"
+    },
+    {
+      "checks": {
+        "php-native": 4
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53898214,
+              "path": "archives/leanbridge-owned-checked-records-result-only-1.0.0-linux-x86_64.zip",
+              "sha256": "005fd13443338f028b915af310db449380ff38e8e41e92cd0b6211477ef6bdd3"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "leanbridge/owned-checked-records-result-only",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "php-native",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "726faef920d74335fd3227b8939f1d80f2960cd2747b38e3c8686bda2df1df4f",
+      "route": "ordinary-result-only",
+      "selection": {
+        "config": "4d1d07069242c0569f7865aed224a1fbb4a43223d47c5a4f626e498670c3a8de",
+        "ir": "2b788dc047c67a7d13bbefffe9d507356bc83263544d832f59a88c66bad5f832",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "90ad6724c057c218c988c4ce073e6a105b2c6183a54655b979ab64a0e0ebea93"
+      },
+      "tree": "90ad6724c057c218c988c4ce073e6a105b2c6183a54655b979ab64a0e0ebea93"
+    },
+    {
+      "checks": {
+        "php-native": 180
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53998923,
+              "path": "archives/leanbridge-owned-checked-records-1.0.0-linux-x86_64.zip",
+              "sha256": "9459eab730bcb25920b22bedd7d51edcedddf7da4f16062b8b5d353d2f05dfd5"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "leanbridge/owned-checked-records",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "php-native",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "e24e9baedabdbfe91e49373c7ead9b6d974a778c7d62c5eea5b64bbf48b54ae0",
+      "route": "reviewed-full",
+      "selection": {
+        "config": "28ef5bda9f051c6467f269f95793213c1c2139c01d44b6c03955138ab9fcf7e9",
+        "ir": "8f6bb1d448ee28e42376f72d162acb25cb7e0f7e37e3a16ea1a50eaa73b8cae2",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "a99a18bc1ee543c1d01bbf8122ef10c1cab402c1e824a88f740455d1eb0e9046"
+      },
+      "tree": "a99a18bc1ee543c1d01bbf8122ef10c1cab402c1e824a88f740455d1eb0e9046"
+    },
+    {
+      "checks": {
+        "php-native": 4
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53901371,
+              "path": "archives/leanbridge-owned-checked-records-result-only-1.0.0-linux-x86_64.zip",
+              "sha256": "8484f1ba69b7427a811c820eef8ce8a77887c5a7aa34ec3aefe299b5eee074c1"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "leanbridge/owned-checked-records-result-only",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "php-native",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "b8a1083fb4c7a425ab790d64b29064d407f2274685a53644edc3813be96dbf1c",
+      "route": "reviewed-result-only",
+      "selection": {
+        "config": "ad1358d8b43549258cb2be619588c662fd54cbe60b0dada3fbe0d2a2c3104159",
+        "ir": "2b788dc047c67a7d13bbefffe9d507356bc83263544d832f59a88c66bad5f832",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "7f0e8833696db820fd0bcdf321edc5bee3cb04255be7f0617ddee463c38066a1"
+      },
+      "tree": "7f0e8833696db820fd0bcdf321edc5bee3cb04255be7f0617ddee463c38066a1"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "managed-owned-checked-records",
+  "sites": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "group": "php",
+    "reports": [
+      "cd814e548b1cfd042a682d1d039d0b3db074d4ecf0aafc2a9525f5eb617ab802",
+      "cd814e548b1cfd042a682d1d039d0b3db074d4ecf0aafc2a9525f5eb617ab802"
+    ],
+    "rows": [
+      {
+        "api": {
+          "interface": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+          "layout": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        },
+        "archive": "a20335705ffa9111e0df13bffaef8a86e504d50cee6eadaf68b4cd46631e1a71",
+        "archiveBytes": 53995131,
+        "binding": "c3c37a5f02a388006b52805297d73c5e67251fa7bdf1db1b50afb2de3437fd6d",
+        "caller": {
+          "installed": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b",
+          "source": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b"
+        },
+        "checks": 180,
+        "contract": {
+          "callback": {
+            "argument": "proved Claim",
+            "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+            "export": "lean:OwnedCheckedRecords.withClaimCallback",
+            "reply": "OwnedCheckedRecords.mkClaim"
+          },
+          "constructor": "OwnedCheckedRecords.mkClaim",
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "1a84412ca43e9b00a237aafa1fea364ac9fd7b9f0e507bcc15edc54578870bc2",
+        "receipt": "1b48b625bc9525ea7671823dcf240fc1a744e8d358d464c778a2d01180b2d5fa",
+        "route": "ordinary-full",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "bfe1e0a4148a29bd5e6c06703a896a967ff852a447b0fe564156aa25ee19fb69"
+      },
+      {
+        "api": {
+          "interface": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+          "layout": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        },
+        "archive": "005fd13443338f028b915af310db449380ff38e8e41e92cd0b6211477ef6bdd3",
+        "archiveBytes": 53898214,
+        "binding": "d5f9a2cfe7dd88fb8379ae4e878aa3200392fe4847c2275b05900baae3f0499b",
+        "caller": {
+          "installed": "4f7d9e2170138cc2edcced6498174af61e1d1cc1942da8d37e4434d23b4a8bdb",
+          "source": "4f7d9e2170138cc2edcced6498174af61e1d1cc1942da8d37e4434d23b4a8bdb"
+        },
+        "checks": 4,
+        "contract": {
+          "callback": null,
+          "constructor": null,
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "12c1ff7dc65e2a2c3f70a0bfcc71c55921feb006e17e0e70b80f3740dff0c7f2",
+        "receipt": "726faef920d74335fd3227b8939f1d80f2960cd2747b38e3c8686bda2df1df4f",
+        "route": "ordinary-result-only",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "90ad6724c057c218c988c4ce073e6a105b2c6183a54655b979ab64a0e0ebea93"
+      },
+      {
+        "api": {
+          "interface": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+          "layout": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        },
+        "archive": "9459eab730bcb25920b22bedd7d51edcedddf7da4f16062b8b5d353d2f05dfd5",
+        "archiveBytes": 53998923,
+        "binding": "c908b330e0b8fbf4ec9104f96be04319fc23ec750822b1db58f94bd4474c0436",
+        "caller": {
+          "installed": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b",
+          "source": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b"
+        },
+        "checks": 180,
+        "contract": {
+          "callback": {
+            "argument": "proved Claim",
+            "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+            "export": "lean:OwnedCheckedRecords.withClaimCallback",
+            "reply": "OwnedCheckedRecords.mkClaim"
+          },
+          "constructor": "OwnedCheckedRecords.mkClaim",
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "84f6efceccfc5450ae51b0e8042d5ffbde98963e356d8643506c98763da5891f",
+        "receipt": "e24e9baedabdbfe91e49373c7ead9b6d974a778c7d62c5eea5b64bbf48b54ae0",
+        "route": "reviewed-full",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "a99a18bc1ee543c1d01bbf8122ef10c1cab402c1e824a88f740455d1eb0e9046"
+      },
+      {
+        "api": {
+          "interface": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+          "layout": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        },
+        "archive": "8484f1ba69b7427a811c820eef8ce8a77887c5a7aa34ec3aefe299b5eee074c1",
+        "archiveBytes": 53901371,
+        "binding": "a1a69f8c9d0208ec46d962a6f0187e50c01b19a6237693f9b64b7eb20f06ad9d",
+        "caller": {
+          "installed": "4f7d9e2170138cc2edcced6498174af61e1d1cc1942da8d37e4434d23b4a8bdb",
+          "source": "4f7d9e2170138cc2edcced6498174af61e1d1cc1942da8d37e4434d23b4a8bdb"
+        },
+        "checks": 4,
+        "contract": {
+          "callback": null,
+          "constructor": null,
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "cd094d113cca78f60dfc5f7de1ee39ebd2ce65302c54f6206a2d26f381562295",
+        "receipt": "b8a1083fb4c7a425ab790d64b29064d407f2274685a53644edc3813be96dbf1c",
+        "route": "reviewed-result-only",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "7f0e8833696db820fd0bcdf321edc5bee3cb04255be7f0617ddee463c38066a1"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "owned-installed-sites"
+  },
+  "verifier": "627aff6b1e0685fd1d442bdfa433eaf71ac919ac"
+}
