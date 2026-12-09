@@ -51,7 +51,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
 	assert.ok(["native","php-wasm"].includes(profile));
-	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|php-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|php-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|php-recursive-callables|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -59,6 +59,11 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 	await copyFile(original,target,constants.COPYFILE_EXCL);
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
+	if(relative==="php-recursive-callables.test.mjs"){
+		const helper="php-recursive-callable-acceptance.mjs";assert.equal(imports.filter(s=>s===helper).length,1);
+		imports.splice(imports.indexOf(helper),1);await copyFile(join(candidate,"tests/helpers",helper),join(helpers,helper),constants.COPYFILE_EXCL);
+		const body=await readFile(join(helpers,helper),"utf8");imports.push(...[...body.matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
+	}
 	// This candidate delegates retention and installation to two helpers. Stage their exact
 	// bytes so we can observe the package-set copy and select the labeled documentation example.
 	if(relative==="perl-structured-callables.test.mjs")

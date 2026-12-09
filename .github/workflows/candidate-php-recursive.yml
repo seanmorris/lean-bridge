@@ -1,0 +1,87 @@
+name: Exact candidate recursive Composer callbacks
+on: create
+permissions:
+  contents: read
+jobs:
+  recursive:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-recursive/{0}', github.sha) }}
+    name: Installed weak and strict PHP recursive and nested alias callbacks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned Lean toolchain and downstream Composer tools
+        id: setup
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y php8.3-cli php8.3-common php8.3-zip php8.3-mbstring composer build-essential clang cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          /usr/bin/php8.3 --version
+          /usr/bin/composer --version
+          sha256sum /usr/bin/php8.3 /usr/bin/composer
+      - name: Verify the recursive callback sources and original test selection
+        run: |
+          node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-php-recursive-checks.mjs
+      - name: Build both recursive Composer authors twice and run the original PHP consumers
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+          export LEAN_BRIDGE_PHP=/usr/bin/php8.3 LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+          lean --version
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-recursive" php-recursive
+      - name: Retain original recursive Composer archives and both installed reports
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-recursive-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-recursive/php-recursive-callables/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

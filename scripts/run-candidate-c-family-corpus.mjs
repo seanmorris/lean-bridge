@@ -9,11 +9,16 @@ import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-corpus.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && only==="php-wasm-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
+if(profile==="php-recursive"){
+	const {recursiveComposerTitle,checkRecursiveComposerBuild}=await import("./lib/candidate-recursive-composer.mjs");
+	suites={"php-recursive-callables":["php","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkRecursiveComposerBuild;
+	testFilter=["--test-name-pattern=^"+recursiveComposerTitle+"$"];
+}
 if(profile==="native-recursive"){
 	const {nativeRecursiveSuite,nativeRecursiveTitle,checkNativeRecursiveBuild}=await import("./lib/candidate-native-recursive-build.mjs");
 	suites={[nativeRecursiveSuite]:["cpp","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkNativeRecursiveBuild;
@@ -69,7 +74,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 		{
 			const staged=await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
 			assert.deepEqual(await readFile(staged),input);
-			const original=join(cwd,"build",fixture,(target==="php" ? "php-native" : target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
+			const original=join(cwd,"build",fixture,(profile==="php-recursive"?"php-recursive":target==="php"?"php-native":target)+".json"); await assert.rejects(access(original),{code: "ENOENT"});
 			console.log(suite,pass,"started"); const tap=await open(join(folder,"run.tap"),"wx");
 			try
 			{
