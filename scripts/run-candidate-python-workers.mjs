@@ -20,11 +20,13 @@ if(dest==="--preflight")
 {console.log("Verified all 15 candidate Python worker project, builder and installed caller inputs.");process.exit(0);}
 const out=resolve(dest);assert.ok(relative(cwd,out).startsWith("../")&&relative(out,cwd).startsWith("../"));
 assert.equal(process.env.GITHUB_ACTIONS,"true");const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
-await mkdir(out);const wheels=join(out,"wheels");await mkdir(wheels);const retained=new Map(),floors={};
+await mkdir(out);const wheels=join(out,"wheels");await mkdir(wheels);const retained=new Map(),floors={},interpreters={};
+const clientSha256=sha256(await readFile(new URL("../tests/fixtures/candidate-python-workers/public.py",import.meta.url)));
 const write=(p,v)=>writeFile(p,canonicalJson(v),{flag: "wx"});
 for(const [floor,version] of Object.entries(pythonWorkerVersions))
 {
 	const py=await realpath(process.env["PY"+floor]);assert.equal(execFileSync(py,["-I","-c","import platform;print(platform.python_version())"]).toString().trim(),version.join("."));
+	interpreters[floor]={version: version.join("."),binary: sha256(await readFile(py))};
 	const trials=[],base=join(out,floor);await mkdir(base);
 	for(const pass of ["first","second"])
 	{
@@ -51,6 +53,7 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 			{
 				const dir=release(route),r=await readPythonWorkerPackage(dir,floor,route,inputs);releases[route]=r;
 				await copyFile(join(dir,"package-set-receipt.json"),join(folder,route+"-receipt.json"),constants.COPYFILE_EXCL);
+				await copyFile(join(dir,"package-set-receipt.json.sha256"),join(folder,route+"-receipt.sha256"),constants.COPYFILE_EXCL);
 				for(const artifact of [r.wheel,r.broker])
 				{
 					const key=artifact.sha256+".whl",file={name: basename(artifact.path),bytes: artifact.bytes};
@@ -74,5 +77,5 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 	}
 	checkPythonWorkerTrials(floor,trials);floors[floor]=trials.map(v=>sha256(canonicalJson(v)));
 }
-clean();const comparison={schemaVersion: 1,scope: "installed-python-worker-wheels",candidate: corpusCandidate,verifier,inputs,floors,wheels: Object.fromEntries(retained)};
+clean();const comparison={schemaVersion: 1,scope: "installed-python-worker-wheels",candidate: corpusCandidate,verifier,inputs,floors,interpreters,clientSha256,wheels: Object.fromEntries(retained)};
 await write(join(out,"comparison.json"),comparison);console.log("Verified both independent CPython worker builds on each ABI: "+sha256(canonicalJson(comparison)));
