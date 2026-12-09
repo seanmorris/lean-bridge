@@ -220,6 +220,20 @@ node scripts/replay-candidate-zend-recursive.mjs "$CANDIDATE_CHECKOUT" build/zen
 Pass `--preflight` instead of the output filename to reconstruct the author trees
 and caller without downloading anything. A passing preflight does not count as installed evidence.
 
+The managed callback-Fin acceptance uses the candidate's Java, Kotlin, C# and
+native PHP callers. They test bounds on callback arguments, a bounded return
+value from a Lean closure, rejection of invalid inputs, and closure disposal.
+This is distinct from passing a bounded integer directly to a function. To
+check the author trees and the original test wiring without compiling:
+
+```sh
+node scripts/run-candidate-managed-callback-fin.mjs "$CANDIDATE_CHECKOUT" --preflight
+```
+
+The hosted run builds both author routes twice and retains a complete Maven,
+NuGet and Composer package set for each of the four builds. This lane does not
+test a bounded reply *produced by* a host callback.
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
