@@ -1,4 +1,5 @@
 /** @file The wasm32 harness must execute the public PHP body and check every deployment arrangement. */
+import "./candidate-zend-subtype-checks.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {mkdtemp,rm} from "node:fs/promises";

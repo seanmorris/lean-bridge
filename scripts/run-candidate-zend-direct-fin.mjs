@@ -7,9 +7,12 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {runDirectFinHosts} from "./lib/run-direct-fin-hosts.mjs";
 import {prepareZendFinAuthor,zendDirectFinInputs,zendDirectFinObserved,zendFinArchives,zendFinBoundarySource,zendFinHosts,zendFinSettings,zendFinSources,zendFinTrees} from "./lib/candidate-zend-direct-fin.mjs";
 const [checkout,dest,suite,...extraArgs]=process.argv.slice(2);assert.ok(checkout&&dest&&!extraArgs.length);
-const sig=suite?await import("./lib/candidate-zend-signatures.mjs"):null;
+const sub=suite==="subtype"?await import("./lib/candidate-zend-subtype.mjs"):null;
+const sig=suite&&!sub?await import("./lib/candidate-zend-signatures.mjs"):null;
 if(sig)assert.ok(Object.hasOwn(sig.zendSignaturePins,suite));
-const inputs=sig?await sig.zendSignatureInputs(checkout,suite):null,settings=sig?sig.zendSignatureSettings(suite):zendFinSettings;
+const inputs=sub?await sub.zendSubtypeInputs(checkout):sig?await sig.zendSignatureInputs(checkout,suite):null;
+const settings=sub?sub.zendSubtypeSettings:sig?sig.zendSignatureSettings(suite):zendFinSettings;
+const wrap=suite?(await import("./lib/candidate-zend-signatures.mjs")).wrapSignaturePhp:null;
 const hash=x=>sha256(canonicalJson(x)),digest=async p=>sha256(await readFile(p));
 const tools=async env=>({node: process.version,nodeSha: await digest(process.execPath),chromium: await digest(env.CHROMIUM_PATH),lock: await digest("build/php-wasm-host/package-lock.json"),runtime: await digest(join(env.LEAN_BRIDGE_PHP_COPIED_RUNTIME,"runtime.json"))});
 const packageSet=async(output,model)=>{
@@ -19,7 +22,7 @@ const packageSet=async(output,model)=>{
 const run=async({profile,load,receipt,extra: set,packages,records,handoff,environment,source,bounds,route})=>{
 	const {copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),{installedPhpWasmCorpus}=await load("tests/helpers/type-corpus-php-wasm-install.mjs");
 	const {retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
-	const caller=sig?{source:m=>sig.wrapSignaturePhp(source,m),request:a=>sig.zendSignatureRequest(suite,a)}:
+	const caller=wrap?{source:m=>wrap(source,m),request:sub?inputs.request:a=>sig.zendSignatureRequest(suite,a)}:
 		await (await load("tests/helpers/php-wasm-fin-fixtures.mjs")).phpWasmFinCaller((await load("tests/helpers/php-wasm-fin-direct-fixtures.mjs")).phpWasmDirectScalar);
 	const clean={...copiedCleanEnvironment,LEAN_BRIDGE_PHP_SOURCE: "/unavailable/php",LEAN_BRIDGE_PHP_EMSDK: "/unavailable/compiler",LEAN_BRIDGE_PHP_COPIED_RUNTIME: "/unavailable/runtime"};
 	const archives=zendFinArchives(packages,settings[profile]),scratch=await mkdtemp(join(tmpdir(),"lb-direct-fin-zend-")),second=join(scratch,"boundary-handoff"),rows=[];await mkdir(records);
@@ -29,7 +32,7 @@ const run=async({profile,load,receipt,extra: set,packages,records,handoff,enviro
 		for(const [id,bytes] of [["original",source],["boundary",bounds]])
 		{
 			const consumer=join(scratch,id),path=id==="original"?handoff:second;
-			const fixture={settings: settings[profile],request: caller.request,source: id==="original"?caller.source:m=>sig?sig.wrapSignaturePhp(bytes,m):zendFinBoundarySource(bytes,m),removeHandoff: true};
+			const fixture={settings: settings[profile],request: caller.request,source: id==="original"?caller.source:m=>wrap?wrap(bytes,m):zendFinBoundarySource(bytes,m),removeHandoff: true};
 			const result=await installedPhpWasmCorpus({t: {diagnostic: console.log},library: {id: (suite??"direct-fin")+"-"+id},consumer,handoff: path,receipt,packageSet: set,environment,clean,sourcePath: route==="reviewed-ir"?"reviewed-source":route,fixture});
 			const {phpWasm:e}=result;for(const k of ["offlineInstall","emptyCaches","lockedInstall","relocated","publicApiOnly","repeatExecution","unchangedDeployment","compilerFreeExecution"])assert.equal(e[k],true);
 			assert.deepEqual(e.consumerSources,Object.fromEntries(["weak","strict"].map(m=>[m,sha256(fixture.source(m))])));
@@ -41,13 +44,16 @@ const run=async({profile,load,receipt,extra: set,packages,records,handoff,enviro
 		const client={archives: Object.fromEntries(Object.entries(archives).map(([k,a])=>[k,a.sha256])),rows};observed(profile,client);return client;
 	}finally{await rm(scratch,{recursive: true});}
 };
-const observed=sig?(profile,c)=>{
+const observed=suite?(profile,c)=>{
 	assert.deepEqual(c.rows.map(r=>[r.id,r.source]),[["original",sha256(inputs.client[profile])],["boundary",sha256(inputs.bounds[profile])]]);
-	for(const r of c.rows){assert.match(r.record,/^[a-f0-9]{64}$/u);sig.checkZendSignatureExecutions(suite,r.id,r.executions);}
+	for(const r of c.rows){assert.match(r.record,/^[a-f0-9]{64}$/u);if(sub)sub.checkZendSubtypeExecutions(r.id,r.executions);else sig.checkZendSignatureExecutions(suite,r.id,r.executions);}
 	return {archives:c.archives,observations:c.rows.map(({id,source,executions})=>({id,source,executions}))};
 }:zendDirectFinObserved;
 const composer=sig?await import("./lib/candidate-composer-signatures.mjs"):null;
-const lane=sig?{name:"Zend "+suite,kind:"signature",...sig.zendSignaturePins[suite],inputs:async()=>inputs,configure:(_cwd,root,route)=>inputs.configure(root,route),
+const lane=sub?{name:"Zend direct Subtype",kind:"constructor and projected result",...sub.zendSubtypePins,inputs:async()=>inputs,configure:(_cwd,root,route)=>inputs.configure(root,route),
+	checkDeclarations:ir=>sub.zendSubtypeDeclarations(ir,inputs.refinements),retainSecond:true,checkModel:model=>{
+		const actual=Object.fromEntries(model.exports.map(e=>[e.name,e.refinements]));assert.equal(model.exports.length,12);assert.deepEqual(actual,inputs.refinements);return actual;
+	}}:sig?{name:"Zend "+suite,kind:"signature",...sig.zendSignaturePins[suite],inputs:async()=>inputs,configure:(_cwd,root,route)=>inputs.configure(root,route),
 	checkDeclarations:ir=>composer.composerDeclarations(suite,ir),checkModel:(...args)=>sig.zendSignatureModel(suite,...args),retainSecond:true}:
 	{name:"Zend WASM",sources:zendFinSources,trees:zendFinTrees,inputs:zendDirectFinInputs,prepareAuthor:prepareZendFinAuthor};
 await runDirectFinHosts(checkout,dest,{...lane,hosts:zendFinHosts,settings,archives:ps=>zendFinArchives(ps,settings["php-wasm"]),modelPath:"php-wasm/component/model.json",packageSet,tools,run,observed});
