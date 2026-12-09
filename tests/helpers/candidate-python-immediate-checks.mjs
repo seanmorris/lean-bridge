@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import "./candidate-dials-checks.mjs";
 import {execFileSync} from "node:child_process";
 import test from "node:test";
 import {checkImmediatePipReport,checkImmediatePythonSites,immediatePythonInputs} from "../../scripts/lib/candidate-python-immediate.mjs";
