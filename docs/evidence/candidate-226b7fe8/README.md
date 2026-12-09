@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **5,976 of 6,732 cases**. Of the 756 without an installed receipt, 722 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **5,988 of 6,732 cases**. Of the 744 without an installed receipt, 710 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [portable Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48228000672/job/148044428201) exercised direct function arguments and returns in Python, Ruby and Rust. Each independent build installed the wheel on CPython 3.11 and 3.12, the gem on MRI 3.3, and the crate with Cargo 1.90, then ran the callers again after relocation. The [receipt](portable-direct-fin.json) counts 12 positions; the two Python interpreters qualify the same four Python positions. To verify the original uploads, run `node scripts/replay-candidate-portable-direct-fin.mjs 48228000672 148044428201 build/portable-direct-fin-replay.json` with a new output filename. The replay checks the distributed interfaces, libraries, Cargo dependency closure and both build records without compiling the clients again.
 
 The [C/C++ Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48226344389/job/148038881912) built, installed and relocated both copies of each release on both authoring routes. The applications rejected every input to `Fin 0`, enforced bounds up to `2^70`, and successfully called the package again after rejection. The [receipt](direct-fin.json) covers eight positions: a direct parameter and result in each language and route. To check the original package contents and caller records, run `node scripts/replay-candidate-direct-fin.mjs 48226344389 148038881912 build/direct-fin-replay.json` with a new output file. The hosted runner executes the compiled clients; the local replay verifies the archives and observations without running a compiler.
 

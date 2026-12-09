@@ -62,6 +62,7 @@ import {addNativePerlPairCells} from "./lib/candidate-native-perl-pair-cells.mjs
 import {addPythonWorkerCells} from "./lib/candidate-python-worker-cells.mjs";
 import {addRustWorkerCells} from "./lib/candidate-rust-worker-cells.mjs";
 import {addDirectFinCells} from "./lib/candidate-direct-fin-cells.mjs";
+import {addPortableDirectFinCells} from "./lib/candidate-portable-direct-fin-cells.mjs";
 import {addRubyWorkerCells} from "./lib/candidate-ruby-worker-cells.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
@@ -171,6 +172,7 @@ if(key==="226b7fe8")
 	addPythonWorkerCells(exact,ledger,read);
 	addRustWorkerCells(exact,ledger,read);
 	addDirectFinCells(exact,ledger,read);
+	addPortableDirectFinCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addRubyWorkerCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);
