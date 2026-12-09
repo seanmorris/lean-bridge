@@ -1,0 +1,119 @@
+name: Exact installed PHP-Wasm worker objects and delivery
+on: create
+permissions:
+  contents: read
+jobs:
+  zend-workers:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-workers/{0}', github.sha) }}
+    name: Run the Zend worker pair in Node and Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 220
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_WASM_RUNTIME_PROFILE: threaded-task
+      LEAN_WASM_RUNTIME_FACET: core
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+      LEAN_NUM_THREADS: "1"
+      EMCC_CORES: "1"
+      BINARYEN_CORES: "1"
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check author sources and install the exact PHP interpreter
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake composer git jq libgmp-dev libuv1-dev php-cli php-mbstring php-zip pkg-config ripgrep unzip xz-utils zstd
+          if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --test ../verifier/tests/helpers/candidate-zend-npm-install-checks.mjs
+          node ../verifier/scripts/run-candidate-zend-workers.mjs "$PWD" --preflight
+          mkdir "$RUNNER_TEMP/zend-host"
+          npm install --prefix "$RUNNER_TEMP/zend-host" --ignore-scripts --no-fund --no-audit --save-exact php-wasm@0.1.0
+          jq -e '.packages["node_modules/php-wasm"].integrity == "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw=="' "$RUNNER_TEMP/zend-host/package-lock.json"
+          bash scripts/bootstrap-toolchains.sh
+          bash scripts/install-playwright-browsers.sh chromium
+      - name: Build the pinned pthread SDK
+        timeout-minutes: 80
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          source scripts/lean-runtime-config.sh
+          export PATH="$node_bin:$PATH"
+          bash scripts/build-lean-runtime.sh
+          export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_JS_THREAD_CORE="$PWD/build/lean-runtime/${LEAN_WASM_RUNTIME_BUILD_ID}+core"
+          node scripts/prepare-javascript-task-init.mjs "$PWD/.toolchains/lean4-src" "$LEAN_BRIDGE_JS_THREAD_CORE" "$LEAN_WASM_EMSDK" "$RUNNER_TEMP/zend-init"
+          export LEAN_BRIDGE_JS_THREAD_INIT="$RUNNER_TEMP/zend-init/libTaskInit.a"
+          node scripts/prepare-javascript-task-sdk.mjs "$RUNNER_TEMP/zend-task-sdk"
+      - name: Build independently twice and run the original and by-name installed PHP callers
+        timeout-minutes: 80
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_TEST_TASK_INPUTS="$RUNNER_TEMP/zend-task-sdk"
+          export LEAN_BRIDGE_PHP_WASM_HOST="$RUNNER_TEMP/zend-host/node_modules/php-wasm"
+          node ../verifier/scripts/run-candidate-zend-workers.mjs "$PWD" "$GITHUB_WORKSPACE/zend-workers"
+      - name: Retain first Zend worker release handoffs
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-workers-first-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: zend-workers/first/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain second Zend worker release handoffs
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-workers-second-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: zend-workers/second/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain Zend worker control and application observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-workers-control-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: zend-workers/control/
+          if-no-files-found: error
+          retention-days: 30
