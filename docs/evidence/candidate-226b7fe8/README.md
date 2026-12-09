@@ -162,7 +162,13 @@ node scripts/replay-candidate-native-recursive.mjs "$CANDIDATE_CHECKOUT" build/n
 For native PHP, the [Composer replay](../../../scripts/replay-candidate-recursive-composer.mjs)
 checks both weak and strict programs, the documented Lean author, the four
 libraries loaded by PHP, and the installed files before and after the fault checks.
-It uses the packages from the [recursive Composer run](https://github.com/seanmorris/lean-bridge/actions/runs/48243678913):
+The [first run](https://github.com/seanmorris/lean-bridge/actions/runs/48243678913/job/148096733811)
+stopped after the ordinary installed callers ran. Its isolated fault probe reconstructed
+a portable header (2,331 bytes); the package manifest identifies the Linux header (2,627 bytes).
+The [retry](https://github.com/seanmorris/lean-bridge/actions/runs/48245858334/job/148104035056)
+changes one import in that probe's scratch copy. The package, installed callers, and
+header checks are unchanged. The partial upload does not count; check the retry once
+both builds and the upload have succeeded:
 
 ```sh
 node scripts/replay-candidate-recursive-composer.mjs "$CANDIDATE_CHECKOUT" build/php-recursive-replay.json
