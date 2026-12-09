@@ -57,3 +57,13 @@ node scripts/replay-candidate-language-fin.mjs "$CANDIDATE_CHECKOUT" build/fin-r
 node scripts/replay-candidate-language-fin.mjs "$CANDIDATE_CHECKOUT" build/fin-option-replay.json option-fin
 LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)" node scripts/check-candidate-language-fin-refusal.mjs "$CANDIDATE_CHECKOUT" build/fin-refusal.json
 ```
+
+### Direct scalar bounds on WIT/WASI
+
+The [Wasmtime job](https://github.com/seanmorris/lean-bridge/actions/runs/48233867431/job/148064057290) built both `nativefin` authoring routes twice. The original caller made 2,027 checks, including 1,013 rejected calls. A second caller checked 14 boundary results, including the largest value below 2⁷⁰. Both callers ran from the installed files and again after their deployment directory moved.
+
+The [independent receipt](wit-direct-fin.json) compares the shipped WIT declarations with the actual WebAssembly component, and the six loaded shared libraries with the exact package files. This covers the parameter and result positions on each authoring route: four WIT/WASI cases. To replay the original uploads, point `LEAN_BRIDGE_WASM_TOOLS` at the pinned wasm-tools 1.245.1 binary and run:
+
+```sh
+node scripts/replay-candidate-wit-direct-fin.mjs 48233867431 148064057290 build/wit-fin-replay.json
+```

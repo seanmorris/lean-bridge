@@ -338,6 +338,40 @@
       "reviewed-ir": "654ea0846c8f3c2c562b6aaa9384d675e932afd308e72d23db1a132aceae0030"
     }
   },
+  "witDirectFin": {
+    "run": 48233867431,
+    "job": 148064057290,
+    "voComment": 6203,
+    "receipt": "3f40631133aaca3298c4b0dcfac7f1920d669588b00e7a6cb500f2ace7a87d5f",
+    "log": "5b5ab83a45a0bf8f0f67f84214cf77f340052f52d9180df2d02c458d210d9cb6",
+    "comparison": "17cb1a4f91843899ccfed7845498768c9ebe57328a2a6f9bcd44ebbb483799ef",
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 113341597,
+        "id": 16251392514,
+        "zip": "sha256:c6e6dbda445b07948390ee37dd97c7e21641f0c5d4da53a54930a3ea17c47f94"
+      },
+      "reviewed-ir": {
+        "bytes": 113500741,
+        "id": 16250903215,
+        "zip": "sha256:37595202d3dae518128b5d2ca08fa8483bc00b9b3a3c1aedfec98b36f1426760"
+      }
+    },
+    "originals": {
+      "ordinary-source": [
+        "c386acb6417462804c1d6fc2983067faf2264af82a04ca1cca116f2ac6c27aa0",
+        "26cf0319197bd22d96717b5e091c7e5eb6986b4fafcf81b345c4351079f69da6"
+      ],
+      "reviewed-ir": [
+        "83d33e7ea60883503c5f394a1c1affb429537332097e1b2064d68de2306d0afa",
+        "8831e62a1ba60b7c7d74dd0547d6b12f315808dfe7679abd33111488c96f86d7"
+      ]
+    },
+    "packageFacts": {
+      "ordinary-source": "6973ef8522e0b4da63357ba763d3ee2729f35e692e76fef7b0502bd3457d5603",
+      "reviewed-ir": "48481c72af3442cccc6ff65e7779fd9c1844159f3906c1e1618c3b55d636ccb0"
+    }
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

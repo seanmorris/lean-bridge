@@ -1,0 +1,593 @@
+{
+  "comparison": "17cb1a4f91843899ccfed7845498768c9ebe57328a2a6f9bcd44ebbb483799ef",
+  "hosted": {
+    "attempt": 1,
+    "job": 148064057290,
+    "run": 48233867431,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 113341597,
+        "id": 16251392514,
+        "zip": "sha256:c6e6dbda445b07948390ee37dd97c7e21641f0c5d4da53a54930a3ea17c47f94"
+      },
+      "reviewed-ir": {
+        "bytes": 113500741,
+        "id": 16250903215,
+        "zip": "sha256:37595202d3dae518128b5d2ca08fa8483bc00b9b3a3c1aedfec98b36f1426760"
+      }
+    }
+  },
+  "log": "5b5ab83a45a0bf8f0f67f84214cf77f340052f52d9180df2d02c458d210d9cb6",
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "bounds": {
+          "wit-wasi": "9c5cecc37e685804d197ffc6c54da4071452d16b4e19a3a2f2368b6f0b171579"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "scripts/download-pinned-release-asset.sh": "f0a65dacb3baf9a394189cb3fb390026a56bfbd04986b4be1178125f4ba9b7ba",
+          "tests/fixtures/onboarding/native-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/native-fin/NativeFin.lean": "7399d8119ceced0dca35994130e85636025cb2340d7265dff9dd9062e4e17c3b",
+          "tests/fixtures/onboarding/native-fin/lakefile.toml": "3e4ab246fa022e05e124c7d3e21d026b0a0b56ec74e1ab71071e648c2aba1389",
+          "tests/fixtures/onboarding/native-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/native-fin/package.json": "f5a88aca2a417d5d5f56ed6c825dfec4267e3a66cced8e5f61a9e11e4dd778d0",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/cpp-fin-dispatch.mjs": "f19610c6f710366a0ca458eed771810fe7c3f2168c2ced2aff57003e7a1950d3",
+          "tests/helpers/native-fin-consumers.mjs": "a0437bc542bfed6a765692cceff76f68b39d5f7e537263d1d1ab8a0d2de556fd",
+          "tests/helpers/native-fin-count-interposer.mjs": "4bbb43a5ed86ffeb001c764f32114c0104d0649cb94ec7e2d341aea4eca226c4",
+          "tests/helpers/native-fin-dispatch.mjs": "e1b7105b020665d1ff624baa09f0ab62101b3a3eaba5d9f79cc56895105fb0bc",
+          "tests/helpers/reviewed-fin-fixture.mjs": "92f3a2cbc3230bf54b591af49cfa4f1b07defd70073f648a0fd622b5c4aaebc1",
+          "tests/helpers/reviewed-scalar-host-fixture.mjs": "88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "tests/helpers/type-corpus-wit-evidence.mjs": "0f936adbb0df8e6e4bb4b3dde96d4987539a069981101de19dac2fc70133a2f0",
+          "tests/helpers/type-corpus-wit-source.mjs": "05c62e6c06ab043be573593bc27b387133084eead8a436a3a88bdd92f3434d18",
+          "tests/helpers/type-corpus-wit.mjs": "2cf8c27c2401bb5aea78a9a172cdb5044f4f1a1e023d0efc6a02891d84aff378",
+          "tests/native-fin.test.mjs": "6641496c3a13b6bb0512c6c5757ebc8bb04be0f9545f67861812c25d4bf78b31",
+          "tests/wit-fin.test.mjs": "002505d7e71e398484a0c2d82ad7a12935fcd8e51e79535e73afc48f895a1199"
+        },
+        "tools": {
+          "wasm": "ab280f26f95e2769d36a2f0bd8d5fa46f35a2b699010c00dd0214118cf7dc30f",
+          "wasmVersion": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)",
+          "wasmtime": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "trials": [
+          {
+            "original": "c386acb6417462804c1d6fc2983067faf2264af82a04ca1cca116f2ac6c27aa0",
+            "semantic": "c1b25de37ff6ededd16721b00c5f1e74d1a692648e01135529bd689381632028"
+          },
+          {
+            "original": "26cf0319197bd22d96717b5e091c7e5eb6986b4fafcf81b345c4351079f69da6",
+            "semantic": "c1b25de37ff6ededd16721b00c5f1e74d1a692648e01135529bd689381632028"
+          }
+        ],
+        "verifier": "0f0dbaa08099d37eedfd67dc75c24a94a2b2676b"
+      },
+      "originals": [
+        {
+          "clients": {
+            "wit-wasi": {
+              "archive": "b06bf1d9bdffbfc7b5f0d6c85bf06a9b281f0f2b5034d8a3bb6ae9e31a5fed1c",
+              "rows": [
+                {
+                  "cold": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "coldRuns": 2,
+                  "id": "original",
+                  "record": "022ef220857ce074b93a935197b9ca88cbe082c35e60135a2f6f927106f7f912",
+                  "relocated": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "source": "f73d7d497e9c3649cf8db213c80992fcf49ecab1ba04655175d324d6c327532a"
+                },
+                {
+                  "cold": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "coldRuns": 2,
+                  "id": "boundary",
+                  "record": "17a452ffb038aabbd40fbff0774b7be2069546ea38417bbfc47b6b862fce3d5e",
+                  "relocated": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "source": "9c5cecc37e685804d197ffc6c54da4071452d16b4e19a3a2f2368b6f0b171579"
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "c": [
+                {
+                  "bytes": 53817442,
+                  "path": "archives/nativefin-1.0.0-c.tar.gz",
+                  "sha256": "533957dd21aed5017d1716e2c297350efc9ed47a53993bf295c556faad119e65"
+                }
+              ],
+              "wit-wasi": [
+                {
+                  "bytes": 59209210,
+                  "path": "archives/nativefin-1.0.0-wit-wasi.tar.gz",
+                  "sha256": "b06bf1d9bdffbfc7b5f0d6c85bf06a9b281f0f2b5034d8a3bb6ae9e31a5fed1c"
+                }
+              ]
+            },
+            "binding": "e864eea663b6c73a83e53d32e89640bf6ced18dc8b383bf9395e4a12372c0eb1",
+            "model": "bf8a85013db273078c1f1b84ebac955dbcc06b7e3e671d2a75208239dd24e6c6",
+            "receipt": "6947486dd0517be2655043a7b9c0e46b1429c1bde3000d4c594e6631042e290e",
+            "sourceTree": "d9377465752de9cbf24bbd8c7c640f9da4618c1a14e9bc0aae963cc117f721ef"
+          },
+          "route": "ordinary-source"
+        },
+        {
+          "clients": {
+            "wit-wasi": {
+              "archive": "b06bf1d9bdffbfc7b5f0d6c85bf06a9b281f0f2b5034d8a3bb6ae9e31a5fed1c",
+              "rows": [
+                {
+                  "cold": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "coldRuns": 2,
+                  "id": "original",
+                  "record": "194aaca11fe63b10129f9f168f046319c4e470c3f51b187d2c0eaf0f7febe4b6",
+                  "relocated": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "source": "f73d7d497e9c3649cf8db213c80992fcf49ecab1ba04655175d324d6c327532a"
+                },
+                {
+                  "cold": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "coldRuns": 2,
+                  "id": "boundary",
+                  "record": "60b862336523293872385f1fc11be23653631cbf3f95f3a4daf1cb30658e479b",
+                  "relocated": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "source": "9c5cecc37e685804d197ffc6c54da4071452d16b4e19a3a2f2368b6f0b171579"
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "c": [
+                {
+                  "bytes": 53817442,
+                  "path": "archives/nativefin-1.0.0-c.tar.gz",
+                  "sha256": "533957dd21aed5017d1716e2c297350efc9ed47a53993bf295c556faad119e65"
+                }
+              ],
+              "wit-wasi": [
+                {
+                  "bytes": 59209210,
+                  "path": "archives/nativefin-1.0.0-wit-wasi.tar.gz",
+                  "sha256": "b06bf1d9bdffbfc7b5f0d6c85bf06a9b281f0f2b5034d8a3bb6ae9e31a5fed1c"
+                }
+              ]
+            },
+            "binding": "e864eea663b6c73a83e53d32e89640bf6ced18dc8b383bf9395e4a12372c0eb1",
+            "model": "bf8a85013db273078c1f1b84ebac955dbcc06b7e3e671d2a75208239dd24e6c6",
+            "receipt": "6947486dd0517be2655043a7b9c0e46b1429c1bde3000d4c594e6631042e290e",
+            "sourceTree": "d9377465752de9cbf24bbd8c7c640f9da4618c1a14e9bc0aae963cc117f721ef"
+          },
+          "route": "ordinary-source"
+        }
+      ],
+      "packages": {
+        "c": {
+          "fileSet": "d7f37fcacbdc5e1f2b8f71cdc19d702ce8e20e4955a1d60a06635eaf572d6814",
+          "header": "4755cf528836216c3ce5ec53de09515c26080c506375569a171a60463ca41895",
+          "libraries": {
+            "lib/libcomponent_99195fdf01f3cf211961.so": {
+              "bytes": 26824,
+              "sha256": "195ad714d364f20241aa8798891f6efdb815e2575ce62d5afa954eb67b829692"
+            },
+            "lib/libgmp.so.10": {
+              "bytes": 735208,
+              "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnativefin.so": {
+              "bytes": 30304,
+              "sha256": "fb80389b030ccc2cfa338151291cadb39bba67d076b1fbc324b64303bb380a65"
+            },
+            "lib/libnativefin_gmp.so": {
+              "bytes": 25280,
+              "sha256": "0430c9595d3a44c1ab82bddd16bdf579f800333b970e9c351e2376876e449c94"
+            }
+          },
+          "manifest": "24d555e30c4570d34167aed1ece4fd69430750d3a7e1cf340250480989681989",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "wit": {
+          "api": "7f3cce0980b25cc82a905043d0837981bf2f2a2c869042656b6e310ed0750915",
+          "archive": "b06bf1d9bdffbfc7b5f0d6c85bf06a9b281f0f2b5034d8a3bb6ae9e31a5fed1c",
+          "component": "7e42e55eaafe0c97242dc76d9da399d32224c50a0b10f5dc9a4196b5d40cf4d5",
+          "fileSet": "0948a8015e78614c7dd98134d72e02acb1030dadb3a4643888a9a776e36437b5",
+          "libraries": {
+            "lib/libcomponent_99195fdf01f3cf211961.so": {
+              "bytes": 26824,
+              "sha256": "195ad714d364f20241aa8798891f6efdb815e2575ce62d5afa954eb67b829692"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnativefin.so": {
+              "bytes": 30304,
+              "sha256": "fb80389b030ccc2cfa338151291cadb39bba67d076b1fbc324b64303bb380a65"
+            },
+            "lib/libnativefin_wasmtime.so": {
+              "bytes": 39424,
+              "sha256": "46cc5e08fc554fd5b69c4bc3cb7fd9a4ed07e0a3834fd8e997a7e979d3e0f353"
+            },
+            "lib/libwasmtime.so": {
+              "bytes": 22277728,
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "manifest": "3f1ee2aef9307b20b8291bde758074a4e09d6c1f8476ac52ad05440b68fabacc",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "release": {
+        "archives": {
+          "c": [
+            {
+              "bytes": 53817442,
+              "path": "archives/nativefin-1.0.0-c.tar.gz",
+              "sha256": "533957dd21aed5017d1716e2c297350efc9ed47a53993bf295c556faad119e65"
+            }
+          ],
+          "wit-wasi": [
+            {
+              "bytes": 59209210,
+              "path": "archives/nativefin-1.0.0-wit-wasi.tar.gz",
+              "sha256": "b06bf1d9bdffbfc7b5f0d6c85bf06a9b281f0f2b5034d8a3bb6ae9e31a5fed1c"
+            }
+          ]
+        },
+        "binding": "e864eea663b6c73a83e53d32e89640bf6ced18dc8b383bf9395e4a12372c0eb1",
+        "model": "bf8a85013db273078c1f1b84ebac955dbcc06b7e3e671d2a75208239dd24e6c6",
+        "receipt": "6947486dd0517be2655043a7b9c0e46b1429c1bde3000d4c594e6631042e290e",
+        "sourceTree": "d9377465752de9cbf24bbd8c7c640f9da4618c1a14e9bc0aae963cc117f721ef"
+      }
+    },
+    "reviewed-ir": {
+      "group": {
+        "bounds": {
+          "wit-wasi": "9c5cecc37e685804d197ffc6c54da4071452d16b4e19a3a2f2368b6f0b171579"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "scripts/download-pinned-release-asset.sh": "f0a65dacb3baf9a394189cb3fb390026a56bfbd04986b4be1178125f4ba9b7ba",
+          "tests/fixtures/onboarding/native-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/native-fin/NativeFin.lean": "7399d8119ceced0dca35994130e85636025cb2340d7265dff9dd9062e4e17c3b",
+          "tests/fixtures/onboarding/native-fin/lakefile.toml": "3e4ab246fa022e05e124c7d3e21d026b0a0b56ec74e1ab71071e648c2aba1389",
+          "tests/fixtures/onboarding/native-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/native-fin/package.json": "f5a88aca2a417d5d5f56ed6c825dfec4267e3a66cced8e5f61a9e11e4dd778d0",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/cpp-fin-dispatch.mjs": "f19610c6f710366a0ca458eed771810fe7c3f2168c2ced2aff57003e7a1950d3",
+          "tests/helpers/native-fin-consumers.mjs": "a0437bc542bfed6a765692cceff76f68b39d5f7e537263d1d1ab8a0d2de556fd",
+          "tests/helpers/native-fin-count-interposer.mjs": "4bbb43a5ed86ffeb001c764f32114c0104d0649cb94ec7e2d341aea4eca226c4",
+          "tests/helpers/native-fin-dispatch.mjs": "e1b7105b020665d1ff624baa09f0ab62101b3a3eaba5d9f79cc56895105fb0bc",
+          "tests/helpers/reviewed-fin-fixture.mjs": "92f3a2cbc3230bf54b591af49cfa4f1b07defd70073f648a0fd622b5c4aaebc1",
+          "tests/helpers/reviewed-scalar-host-fixture.mjs": "88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "tests/helpers/type-corpus-wit-evidence.mjs": "0f936adbb0df8e6e4bb4b3dde96d4987539a069981101de19dac2fc70133a2f0",
+          "tests/helpers/type-corpus-wit-source.mjs": "05c62e6c06ab043be573593bc27b387133084eead8a436a3a88bdd92f3434d18",
+          "tests/helpers/type-corpus-wit.mjs": "2cf8c27c2401bb5aea78a9a172cdb5044f4f1a1e023d0efc6a02891d84aff378",
+          "tests/native-fin.test.mjs": "6641496c3a13b6bb0512c6c5757ebc8bb04be0f9545f67861812c25d4bf78b31",
+          "tests/wit-fin.test.mjs": "002505d7e71e398484a0c2d82ad7a12935fcd8e51e79535e73afc48f895a1199"
+        },
+        "tools": {
+          "wasm": "ab280f26f95e2769d36a2f0bd8d5fa46f35a2b699010c00dd0214118cf7dc30f",
+          "wasmVersion": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)",
+          "wasmtime": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "trials": [
+          {
+            "original": "83d33e7ea60883503c5f394a1c1affb429537332097e1b2064d68de2306d0afa",
+            "semantic": "60aa912877cbb76367ae41c7718960326a504517c5f8bb2bac9d5c8130a21927"
+          },
+          {
+            "original": "8831e62a1ba60b7c7d74dd0547d6b12f315808dfe7679abd33111488c96f86d7",
+            "semantic": "60aa912877cbb76367ae41c7718960326a504517c5f8bb2bac9d5c8130a21927"
+          }
+        ],
+        "verifier": "0f0dbaa08099d37eedfd67dc75c24a94a2b2676b"
+      },
+      "originals": [
+        {
+          "clients": {
+            "wit-wasi": {
+              "archive": "db0b0c588805fbe031ce99d1680fe33858ea059320ab4d6dfd97ef144d9894af",
+              "rows": [
+                {
+                  "cold": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "coldRuns": 2,
+                  "id": "original",
+                  "record": "9856a2ddb5bf9ac9c589fb9b6a8fdf2a0b9d8327c506d161e507df1fcb81aeab",
+                  "relocated": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "source": "f73d7d497e9c3649cf8db213c80992fcf49ecab1ba04655175d324d6c327532a"
+                },
+                {
+                  "cold": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "coldRuns": 2,
+                  "id": "boundary",
+                  "record": "fcd24893b4f022a5f75cbf7f7847be256566dcd69989a8bf10ef8376eb41e58b",
+                  "relocated": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "source": "9c5cecc37e685804d197ffc6c54da4071452d16b4e19a3a2f2368b6f0b171579"
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "c": [
+                {
+                  "bytes": 53818467,
+                  "path": "archives/nativefin-1.0.0-c.tar.gz",
+                  "sha256": "e28aa9cf5df977cb09423ace9c942bd340c4d9b969c6634f4f0caf7a22067189"
+                }
+              ],
+              "wit-wasi": [
+                {
+                  "bytes": 59211927,
+                  "path": "archives/nativefin-1.0.0-wit-wasi.tar.gz",
+                  "sha256": "db0b0c588805fbe031ce99d1680fe33858ea059320ab4d6dfd97ef144d9894af"
+                }
+              ]
+            },
+            "binding": "dedf76b1a6095e88b28b0de99bacae309984bc3ec4afcf82fb724d0bc71bbac2",
+            "model": "ae5ccdfbd73699bfded3b1599ead58ae9278a434844b05438c335feed8860957",
+            "receipt": "d736572791c9a1a84aa0f262b65bf9c695ad54b61d91a46143bae12042e3c4e6",
+            "sourceTree": "0bef2cecb92c61b958a1c3ba620318711e1c824af800d95fb71b186df386370f"
+          },
+          "route": "reviewed-ir"
+        },
+        {
+          "clients": {
+            "wit-wasi": {
+              "archive": "db0b0c588805fbe031ce99d1680fe33858ea059320ab4d6dfd97ef144d9894af",
+              "rows": [
+                {
+                  "cold": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "coldRuns": 2,
+                  "id": "original",
+                  "record": "56f73aeac59129acc21e4f17cdbc73fcbf5990d83c17a96f26f6e73152d6c5bb",
+                  "relocated": {
+                    "checks": 2027,
+                    "hostVersion": "42.0.1",
+                    "rejections": 1013,
+                    "results": []
+                  },
+                  "source": "f73d7d497e9c3649cf8db213c80992fcf49ecab1ba04655175d324d6c327532a"
+                },
+                {
+                  "cold": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "coldRuns": 2,
+                  "id": "boundary",
+                  "record": "41f1a288ad5cccf5467de270b0a19a959228eaa2db699ddaf11d2fd93dce5495",
+                  "relocated": {
+                    "checks": 14,
+                    "hostVersion": "42.0.1",
+                    "rejections": 0,
+                    "results": [
+                      "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                    ]
+                  },
+                  "source": "9c5cecc37e685804d197ffc6c54da4071452d16b4e19a3a2f2368b6f0b171579"
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "c": [
+                {
+                  "bytes": 53818467,
+                  "path": "archives/nativefin-1.0.0-c.tar.gz",
+                  "sha256": "e28aa9cf5df977cb09423ace9c942bd340c4d9b969c6634f4f0caf7a22067189"
+                }
+              ],
+              "wit-wasi": [
+                {
+                  "bytes": 59211927,
+                  "path": "archives/nativefin-1.0.0-wit-wasi.tar.gz",
+                  "sha256": "db0b0c588805fbe031ce99d1680fe33858ea059320ab4d6dfd97ef144d9894af"
+                }
+              ]
+            },
+            "binding": "dedf76b1a6095e88b28b0de99bacae309984bc3ec4afcf82fb724d0bc71bbac2",
+            "model": "ae5ccdfbd73699bfded3b1599ead58ae9278a434844b05438c335feed8860957",
+            "receipt": "d736572791c9a1a84aa0f262b65bf9c695ad54b61d91a46143bae12042e3c4e6",
+            "sourceTree": "0bef2cecb92c61b958a1c3ba620318711e1c824af800d95fb71b186df386370f"
+          },
+          "route": "reviewed-ir"
+        }
+      ],
+      "packages": {
+        "c": {
+          "fileSet": "237fcddd28b674e6786ca4d928671b2af078139fc1ab2ea15a1e6c1af9de1d44",
+          "header": "4755cf528836216c3ce5ec53de09515c26080c506375569a171a60463ca41895",
+          "libraries": {
+            "lib/libcomponent_99195fdf01f3cf211961.so": {
+              "bytes": 26824,
+              "sha256": "195ad714d364f20241aa8798891f6efdb815e2575ce62d5afa954eb67b829692"
+            },
+            "lib/libgmp.so.10": {
+              "bytes": 735208,
+              "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnativefin.so": {
+              "bytes": 30304,
+              "sha256": "fb80389b030ccc2cfa338151291cadb39bba67d076b1fbc324b64303bb380a65"
+            },
+            "lib/libnativefin_gmp.so": {
+              "bytes": 25280,
+              "sha256": "0430c9595d3a44c1ab82bddd16bdf579f800333b970e9c351e2376876e449c94"
+            }
+          },
+          "manifest": "ae25c58f21061d4dd434f86f304e363f6fd7e26fafe1e82a05432cb5f030ef93",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "wit": {
+          "api": "7f3cce0980b25cc82a905043d0837981bf2f2a2c869042656b6e310ed0750915",
+          "archive": "db0b0c588805fbe031ce99d1680fe33858ea059320ab4d6dfd97ef144d9894af",
+          "component": "7e42e55eaafe0c97242dc76d9da399d32224c50a0b10f5dc9a4196b5d40cf4d5",
+          "fileSet": "4ed038b2d196b0a46f506330171852499bf9fd06cf14933a0d286199f0c423fb",
+          "libraries": {
+            "lib/libcomponent_99195fdf01f3cf211961.so": {
+              "bytes": 26824,
+              "sha256": "195ad714d364f20241aa8798891f6efdb815e2575ce62d5afa954eb67b829692"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libnativefin.so": {
+              "bytes": 30304,
+              "sha256": "fb80389b030ccc2cfa338151291cadb39bba67d076b1fbc324b64303bb380a65"
+            },
+            "lib/libnativefin_wasmtime.so": {
+              "bytes": 39424,
+              "sha256": "46cc5e08fc554fd5b69c4bc3cb7fd9a4ed07e0a3834fd8e997a7e979d3e0f353"
+            },
+            "lib/libwasmtime.so": {
+              "bytes": 22277728,
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "manifest": "ca6f28ae85524ffd45f7c16a097f258622201845ed1230786f63642a5a600569",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "release": {
+        "archives": {
+          "c": [
+            {
+              "bytes": 53818467,
+              "path": "archives/nativefin-1.0.0-c.tar.gz",
+              "sha256": "e28aa9cf5df977cb09423ace9c942bd340c4d9b969c6634f4f0caf7a22067189"
+            }
+          ],
+          "wit-wasi": [
+            {
+              "bytes": 59211927,
+              "path": "archives/nativefin-1.0.0-wit-wasi.tar.gz",
+              "sha256": "db0b0c588805fbe031ce99d1680fe33858ea059320ab4d6dfd97ef144d9894af"
+            }
+          ]
+        },
+        "binding": "dedf76b1a6095e88b28b0de99bacae309984bc3ec4afcf82fb724d0bc71bbac2",
+        "model": "ae5ccdfbd73699bfded3b1599ead58ae9278a434844b05438c335feed8860957",
+        "receipt": "d736572791c9a1a84aa0f262b65bf9c695ad54b61d91a46143bae12042e3c4e6",
+        "sourceTree": "0bef2cecb92c61b958a1c3ba620318711e1c824af800d95fb71b186df386370f"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "replayed-wit-direct-fin"
+}
