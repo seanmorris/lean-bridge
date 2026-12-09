@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,008 of 6,732 cases**. Of the 724 without an installed receipt, 690 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,016 of 6,732 cases**. Of the 716 without an installed receipt, 682 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [Wasmtime](wit-direct-fin.json) and [PHP-Wasm](zend-direct-fin.json) receipts cover the last eight direct non-npm `Fin` parameter and result cases. See [language Fin evidence](language-fin.md) for the hosted jobs and replay commands.
 
 The [CPAN Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48232110923/job/148058238606) adds four direct Perl argument and return positions. It installed the component and runtime on threaded and unthreaded Perl 5.36.3 and 5.38.2, using both prebuilt XS and the XS-only fallback. Each installation ran the 2,024-check program and an independent boundary client before and after relocation. The [receipt](perl-direct-fin.json) covers all 32 installations across the two clean builds of both author routes. To check the original archives, generated XS, module documentation, installed file inventories and both modules’ install traces, run `node scripts/replay-candidate-perl-direct-fin.mjs 48232110923 148058238606 build/perl-direct-fin-replay.json` with a new output filename.
 

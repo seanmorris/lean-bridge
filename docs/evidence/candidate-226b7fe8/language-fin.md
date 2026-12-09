@@ -67,3 +67,13 @@ The [independent receipt](wit-direct-fin.json) compares the shipped WIT declarat
 ```sh
 node scripts/replay-candidate-wit-direct-fin.mjs 48233867431 148064057290 build/wit-fin-replay.json
 ```
+
+### Direct scalar bounds on PHP-Wasm
+
+The [PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48236108086/job/148071486548) built and installed each author route twice. In each build the original PHP caller made 2,028 checks and a separate caller checked 14 boundary results. Both ran in Node with Composer, Node with the embedded autoloader, and Chromium with the bundled application. Each installation exercised weak and strict PHP types with startup and lazy library loading.
+
+The [replay receipt](zend-direct-fin.json) connects the actual wasm32 libraries and downloads to the three distributed packages, Composer and npm lockfiles, and the original caller observations. These are four cases: parameter and result on the ordinary and reviewed author routes. Replay the original uploads with:
+
+```sh
+node scripts/replay-candidate-zend-direct-fin.mjs 48236108086 148071486548 build/zend-fin-replay.json
+```
