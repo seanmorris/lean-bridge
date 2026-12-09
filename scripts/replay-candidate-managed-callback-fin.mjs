@@ -14,8 +14,10 @@ const source=await managedCallbackFinInputs(await realpath(checkout),kind),{auth
 assert.equal(hash(inputs),sub?"bea84d1bfeb6177fbf71c07bb198c68ed3bc615daef883a559bb1b91d52919bd":"8fc5cecfc92a19dcaf0beef20f298bc68902629965a098a8ec2a6cfbe6783b5b");
 assert.deepEqual(finRoutes.map(r=>authors[r].tree),sub?["79e9c2b3d50bcadb7aa2fcada7abfec41f131b71bae493273ca1aa1a396b6533","9c86a132516adc88b3eb428aaebae2d801384e299ea207d51f61df7617ebd410"]:["dd204ecf11c6fc68cac745b5df027e4466e4e56a581face16902e39baa19840f","d47d7532b775d4645201ec04e3656c76dd493aa4a723c06f5195d0d9727c1762"]);
 const {nativeArtifactPaths}=await source.load("src/build/native-artifacts.mjs"),checker=await source.load("tests/helpers/callback-"+kind+"-remaining-ci.mjs");
-const verifier=sub?"81b4cc2542ad357e48e152665609d45698fdbc65":"0a7503d0170deb7a7f89d584629b39813715109d",passes=["first","second"],keys=["control",...passes.flatMap(p=>finRoutes.map(r=>p+"-"+r))],lane={run:Number(runId),job:Number(jobId),verifier,tag:"managed-callback-"+kind,artifactPrefix:"",
-	workflow:"candidate-managed-callback-fin.yml",title:"Installed "+(sub?"checked":"bounded")+" callbacks in C#, Java, Kotlin and native PHP",setup:["Check out the verifier","Check out the immutable candidate","Install pinned tools and verify the original acceptance source"],
+const original=sub?[48253492183,148129395101,"81b4cc2542ad357e48e152665609d45698fdbc65"]:[48254946272,148134235791,"65793169e005bb61ee671e032877633131965f0a"];
+assert.deepEqual([Number(runId),Number(jobId)],original.slice(0,2),"Wrong original hosted callback run/job");
+const verifier=original[2],passes=["first","second"],keys=["control",...passes.flatMap(p=>finRoutes.map(r=>p+"-"+r))],lane={run:Number(runId),job:Number(jobId),verifier,tag:"managed-callback-"+kind,artifactPrefix:"",
+	workflow:"candidate-managed-callback-fin.yml",title:"Installed checked callbacks in C#, Java, Kotlin and native PHP",setup:["Check out the verifier","Check out the immutable candidate","Install pinned tools and verify the original acceptance source",...sub?[]:["Fetch pinned third-party Maven prerequisites once"]],
 	execution:"Run both independent builds and the four installed consumers",requireSuccess:true};
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+runId);assert.equal(run.head_sha,verifier,"Wrong callback-"+label+" verifier");assert.equal(run.path,".github/workflows/"+lane.workflow,"Wrong callback-"+label+" workflow");
 const job=singleAttemptJob(api,run);assert.equal(job.id,lane.job);assert.equal(job.runner_group_name,"GitHub Actions");
@@ -41,12 +43,14 @@ const {comparison,c,trials}=await withBoundedCandidateArchive(uploads.control,nu
 		order.push("Managed callback "+label+" "+t.pass+" started");expected.push(...["report.json","run.tap","retained-packages.json"].map(f=>pre+f));
 		for(const route of finRoutes){
 			const f=pre+route+"-maven.json",d=JSON.parse(await read(f));assert.equal(hash(d),t.closures[route]);assert.equal(d.archive,"maven-plugin-closure.tar.gz");expected.push(f);
+			assert.ok(!Object.keys(d.files).some(p=>p.startsWith("org/leanbridge/")));
 			const jvm=report.reports.filter(r=>r.route===route&&["java","kotlin"].includes(r.profile));assert.deepEqual(jvm.map(r=>r.dependencyClosureSha256),[d.sha256,d.sha256]);
 			for(const [p,h] of Object.entries({"org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar":"65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca","org/jetbrains/annotations/13.0/annotations-13.0.jar":"ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"}))assert.equal(d.files[p].sha256,h);
 			order.push(t.pass+" "+route+" checked installed "+label+" packages "+hash(t.packs[route]));
 		}
 		trials[t.pass]={report,retained};
 	}
+	assert.equal(new Set(c.trials.flatMap(t=>Object.values(t.closures))).size,1,"Third-party installations differ across author routes or builds");
 	const comparison=sha256(raw);order.push("Managed callback "+label+" verified "+comparison);
 	assert.deepEqual(events.filter(e=>/^Managed callback (?:Fin|Subtype) (?:first started|second started|verified )|^(?:first|second) (?:ordinary|reviewed) checked installed (?:Fin|Subtype) packages /u.test(e)),order);
 	assert.deepEqual(await nativeArtifactPaths(root),expected.sort());return {comparison,c,trials};
