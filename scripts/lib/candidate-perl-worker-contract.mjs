@@ -5,6 +5,10 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {verifiedPerlDistribution} from "./candidate-perl-proof-install-check.mjs";
 const hash=x=>sha256(canonicalJson(x));
+export function workerInstallerText(bytes){
+	assert.equal(sha256(bytes),"f918100b124156391555ee3d1011fc1ff5c6550b250039255845ef29bde0cf3c");
+	const text=bytes.toString("utf8");assert.deepEqual(Buffer.from(text),bytes);return text;
+}
 export const workerPerlFiles=["public.pl","installed-pair.pl","error-policy.pl"];
 export function perlWorkerInputs(get){
 	const clients=Object.fromEntries(workerPerlFiles.map(f=>[f,get("tests/fixtures/perl-host-workers/"+f)]));
@@ -62,7 +66,7 @@ export async function inspectPerlWorkerPackage(dir,route,load,get){
 		const {manifest:m,archive}=await verifiedPerlDistribution(dir,pkg,mod,async(files,m)=>{
 			if(role!=="component")return;
 			assert.deepEqual(files.get("binding-ir.json"),ir);assert.deepEqual(files.get("elaboration.json"),ev);
-			await verifyPerlHostFiles(m,files,get("src/backends/perl/Build.pm"));
+			await verifyPerlHostFiles(m,files,workerInstallerText(get("src/backends/perl/Build.pm")));
 			assert.equal(m.hostImports.profile,"native-perl-task-v1");ledger=m.hostImports.resourceLedger;assert.ok(ledger);
 		});
 		manifests[role]=m;packs[role]={archive,artifact:pkg.artifacts[0],name:pkg.name,version:pkg.version,module:m.module,runtime:m.runtimeIdentity,native:pkg.runtimeIdentity,manifest:hash(m),files:hash(m.files),variants:m.prebuilt.map(v=>({abi:v.abi,sha256:m.files[v.path]}))};

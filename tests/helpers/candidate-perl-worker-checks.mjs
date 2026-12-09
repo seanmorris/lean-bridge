@@ -3,8 +3,19 @@ import {execFileSync} from "node:child_process";
 import test from "node:test";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkPerlEvidenceModule} from "../../scripts/lib/candidate-perl-proof.mjs";
-import {checkPerlWorkerOutput,perlWorkerInputs} from "../../scripts/lib/candidate-perl-worker-contract.mjs";
+import {checkPerlWorkerOutput,perlWorkerInputs,workerInstallerText} from "../../scripts/lib/candidate-perl-worker-contract.mjs";
+import {renderPerlIOBuild} from "../../src/backends/perl/sync-io.mjs";
+import {sha256} from "../../src/capsule/node.mjs";
 import {perlWorkerDists} from "../../scripts/lib/candidate-perl-worker-deps.mjs";
+test("the frozen generator receives the exact UTF-8 installer template, not a binary buffer",()=>{
+	const raw=execFileSync("git",["show",corpusCandidate+":src/backends/perl/Build.pm"]),text=workerInstallerText(raw);
+	const id="a".repeat(64),ledger={id,library:"liblb_task_resources_"+id+".so",sha256:"b".repeat(64)};
+	for(const name of ["LeanBridge::Workshop","LeanBridge::Peer"]){
+		const lib="liblbc_perl_"+sha256(name)+".so",render=x=>renderPerlIOBuild(x,name,lib,true,ledger,true);
+		assert.throws(()=>render(raw),/split/u);assert.ok(render(text).includes(lib));assert.ok(render(text).includes("IO::Async::Loop"));
+	}
+	assert.throws(()=>workerInstallerText(Buffer.concat([raw,Buffer.from("\n")])));
+});
 test("the independent CPAN worker must observe the primary object, callback reply, error payload and sibling shutdown",()=>{
 	const get=f=>execFileSync("git",["show",corpusCandidate+":"+f]);assert.equal(Object.keys(perlWorkerInputs(get).clients).length,3);
 	for(const [file,term] of [["public.pl","refaddr($got)==refaddr($copy)"],["installed-pair.pl","consumer did not use the relocated package"],["error-policy.pl","wrong mismatch diagnostic"]]){

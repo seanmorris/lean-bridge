@@ -77,6 +77,7 @@ jobs:
             done
           done
       - name: Run both clean builds and the installed Perl worker callers
+        id: exercise
         timeout-minutes: 150
         run: |
           set -euo pipefail
@@ -85,6 +86,17 @@ jobs:
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
           node ../verifier/scripts/run-candidate-perl-workers.mjs "$PWD" "$GITHUB_WORKSPACE/perl-workers"
+      - name: Retain first ordinary package for diagnosis if execution fails
+        if: ${{ failure() && steps.exercise.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: diagnostic-only-perl-worker-${{ github.sha }}
+          path: |
+            perl-workers/first/ordinary/
+            perl-workers/control/
+          if-no-files-found: ignore
+          retention-days: 2
+          compression-level: 0
       - name: Retain CPAN installation traces and comparison
         uses: actions/upload-artifact@v7
         with:
