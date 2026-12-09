@@ -28,7 +28,7 @@ export async function runLanguageFinClient(options)
 			const {installCopiedConsumer,runCopied,copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
 			await mkdir(join(original,"dependencies"),{recursive: true});
 			await copyFile(deps.path,join(original,"dependencies",deps.record.archive));
-			const got=await installCopiedConsumer({profile,consumer: original,handoff,packages: [pkg],environment: env,dependencies: deps.record,fixture: {source: ()=>source.toString(),success: policy.success,expectedChecks: policy.checks}});
+			const got=await installCopiedConsumer({profile,consumer: original,handoff,packages: [pkg],environment: env,dependencies: deps.record,fixture: {source: ()=>source.toString(),success: policy.success,expectedChecks: policy.checks,...policy.installParseResult?{parseResult:policy.installParseResult}:{}}});
 			assert.equal(got.consumerSha256,sha256(source));assert.ok(got.offlineInstall && got.compilerFreePath);
 			const app=join(original,"rust");await mkdir(join(app,"src/bin"),{recursive: true});await writeFile(join(app,"src/bin/bounds.rs"),bounds,{flag: "wx"});
 			const lock=sha256(await readFile(join(app,"Cargo.lock")));
