@@ -31,6 +31,7 @@ jobs:
             schema
             config
             tests/helpers
+            tests/fixtures/type-corpus
       - name: Check out the immutable Python producer
         uses: actions/checkout@v6
         with:
