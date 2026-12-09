@@ -198,6 +198,8 @@ After the selected job succeeds, replay its four package uploads and its observa
 node scripts/replay-candidate-managed-owned-checks.mjs "$GROUP" "$RUN_ID" "$JOB_ID" "build/checked-$GROUP-$RUN_ID.json"
 ```
 
+The [first WIT build](https://github.com/seanmorris/lean-bridge/actions/runs/48199231377/job/147946938077) has a [verified installation receipt](owned-wit-first.json). Ordinary and reviewed packages each ran 928 checks for the full API and 14 for the result-only API. The [independent rebuild](https://github.com/seanmorris/lean-bridge/actions/runs/48201821241/job/147955784482) must produce the same four package receipts and archive hashes before those cases count. Compare the releases inside the two uploads, not the outer GitHub ZIPs.
+
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
 Run the [gap report](../../../scripts/candidate-release-gaps.mjs) from the verification checkout to see which of the **6,732 required cases** still lack an accepted receipt on this commit:
