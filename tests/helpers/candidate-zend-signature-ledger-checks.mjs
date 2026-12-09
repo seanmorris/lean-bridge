@@ -3,8 +3,26 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addZendSignatureCells,zendSignatureKeys} from "../../scripts/lib/candidate-zend-signature-cells.mjs";
+import {addZendSubtypeCells,zendSubtypeKeys} from "../../scripts/lib/candidate-zend-subtype-cells.mjs";
 import {addZendPacketCells,zendPacketKeys} from "../../scripts/lib/candidate-zend-packet-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("direct PHP-Wasm Subtype receipts count only the public parameter and result for each author route",()=>{
+	const expected=["ordinary-source","reviewed-ir"].flatMap(route=>["parameter","result"].map(pos=>["php-wasm","subtype",route,pos].join("/")));
+	const receipt=JSON.parse(read("zend-subtype"));assert.deepEqual(zendSubtypeKeys(receipt),expected);
+	const map=new Map();assert.equal(addZendSubtypeCells(map,{},()=>assert.fail()),0);
+	assert.equal(addZendSubtypeCells(map,ledger,read),4);assert.deepEqual([...map.keys()],expected);
+	const occupied=new Map([[expected.at(-1),"existing"]]);assert.throws(()=>addZendSubtypeCells(occupied,ledger,read));assert.equal(occupied.size,1);
+	for(const edit of [
+		r=>{r.routes["reviewed-ir"].trials.second.release.contract["Subtypes.pad"].result.constructor="Subtypes.checkedEven";},
+		r=>{r.routes["ordinary-source"].trials.first.clients["php-wasm"].rows[1].executions.pop();},
+		r=>{r.routes["reviewed-ir"].trials.first.clients["php-wasm"].rows[0].source=r.routes["ordinary-source"].group.bounds["php-wasm"];},
+		r=>{r.scope="installed-php-wasm-signatures";},r=>{r.hosted.job=148489919433;}
+	]){
+		const broken=structuredClone(receipt);edit(broken);assert.throws(()=>zendSubtypeKeys(broken));
+	}
+	const wrong=structuredClone(ledger);wrong.zendDirectSubtype.verification.artifact=16310253526;
+	assert.throws(()=>addZendSubtypeCells(new Map(),wrong,read));
+});
 test("each successful Zend packet field counts once per author, never once per launch or retry",()=>{
 	const m=new Map(),expected=["alias","list","variant"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"php-wasm/"+s+"/"+r+"/field"));
 	assert.equal(addZendPacketCells(m,{},()=>assert.fail()),0);assert.equal(addZendPacketCells(m,ledger,read),6);assert.deepEqual([...m.keys()].sort(),expected);

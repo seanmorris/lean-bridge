@@ -11,8 +11,11 @@ import {checkZendSignatureExecutions,verifyZendDefaultDocuments,wrapSignaturePhp
 import {replaySignatureRoute} from "./candidate-serial-signature-replay.mjs";
 import {zendSubtypeSettings,zendSubtypePins,zendSubtypeDeclarations,checkZendSubtypeExecutions,checkShippedZendSubtypeModel} from "./candidate-zend-subtype.mjs";
 export function checkZendSignatureClient(id,inputs,client,archives){
+	return checkZendSignatureClientHashes(id,[sha256(inputs.client[host]),sha256(inputs.bounds[host])],client,archives);
+}
+export function checkZendSignatureClientHashes(id,[original,boundary],client,archives){
 	assert.deepEqual(client.archives,archives);
-	assert.deepEqual(client.rows.map(r=>[r.id,r.source]),[["original",sha256(inputs.client[host])],["boundary",sha256(inputs.bounds[host])]]);
+	assert.deepEqual(client.rows.map(r=>[r.id,r.source]),[["original",original],["boundary",boundary]]);
 	assert.notEqual(client.rows[0].record,client.rows[1].record);
 	for(const row of client.rows){
 		assert.match(row.record,/^[a-f0-9]{64}$/u);
