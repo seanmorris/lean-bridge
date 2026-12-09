@@ -1,6 +1,14 @@
 /** The frozen .NET worker review is an author input, not an installed candidate receipt. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {checkCorpusTap} from "./candidate-npm-corpus.mjs";
+export const clrWorkerTestTitle="published CLR host contracts carry live C# objects through Lean tasks and streams";
+/** A literal # is escaped by node:test in the TAP name. Keep raw TAP bytes intact for authentication. */
+export function clrWorkerTapResults(bytes){
+	const tap=bytes.toString();checkCorpusTap(tap,clrWorkerTestTitle.replaceAll("#","\\#"));
+	const found=tap.split("\n").filter(l=>l.startsWith("# {")).map(l=>JSON.parse(l.slice(2)));
+	assert.equal(found.length,2);return found;
+}
 export const clrWorkerReview="8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8";
 export const clrWorkerClient="4bb58774589bdda1c793c23c2efd43741f536afe8d6326eb3f6fce337f127fd1";
 export const clrWorkerPositions=["parameter","result","callback-parameter","callback-result"];
