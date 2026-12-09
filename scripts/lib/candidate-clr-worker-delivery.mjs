@@ -5,6 +5,17 @@ import {join} from "node:path";
 import {sha256,canonicalJson} from "../../src/capsule/node.mjs";
 import {clrWorkerReview,clrWorkerClient,checkClrWorkerRuns} from "./candidate-clr-worker-witness.mjs";
 export const clrDonor="b135049419f9035eacc75b94d4b41a1679527ce13dd5de22b89a0364ec51c1de";
+/** The NuGet cache projection used in tests/helpers/fin-container-edge-dotnet-closure.mjs. The ZIP is verified separately. */
+export function clrNugetCacheMembers(name,inventory){
+	const out={};assert.match(name,/^[A-Za-z][A-Za-z0-9_.-]*$/u);
+	for(const required of ["[Content_Types].xml","_rels/.rels",name+".nuspec"])assert.ok(Object.hasOwn(inventory,required),required);
+	for(const [path,entry] of Object.entries(inventory)){
+		if(path==="[Content_Types].xml"||path==="_rels/.rels")continue;
+		const cachePath=path===name+".nuspec"?name.toLowerCase()+".nuspec":path;
+		assert.ok(!Object.hasOwn(out,cachePath),cachePath);out[cachePath]=entry;
+	}
+	return out;
+}
 export const deliveryMessage="C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback";
 export const deliverySourcePins={"Delivery.cs":"4dd97c0a4ac36e3df563effe20df0eba9f7dc6ebc00c3dc46e5651beb2f65c59","Installed.cs":clrWorkerClient,"Audit.cs":"aa5bb1391377472075d9ba816fdbf75f65973edac8ba7df44d80da38451a74f9"};
 export const clrProject='<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><StartupObject>DeliveryProof</StartupObject><Nullable>enable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks><UseAppHost>false</UseAppHost><DebugType>none</DebugType><Deterministic>true</Deterministic><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup><PackageReference Include="Acme.Workshop" Version="[1.0.0]"/><PackageReference Include="Acme.Peer" Version="[1.0.0]"/></ItemGroup></Project>';

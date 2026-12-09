@@ -14,7 +14,7 @@ import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {clrWorkerArchive} from "./lib/candidate-clr-worker-archive.mjs";
 import {sdkFreeDotnet} from "./lib/candidate-clr-field-observer.mjs";
-import {clrDonor,clrDeliveryInputs,clrProject,clrDeliverySites,clrDeliveryOutput} from "./lib/candidate-clr-worker-delivery.mjs";
+import {clrDonor,clrDeliveryInputs,clrProject,clrDeliverySites,clrDeliveryOutput,clrNugetCacheMembers} from "./lib/candidate-clr-worker-delivery.mjs";
 const [arg,dest,...rest]=process.argv.slice(2);assert.ok(arg&&dest&&!rest.length);
 const checkout=await realpath(arg),verifier=dirname(dirname(fileURLToPath(import.meta.url))),hash=v=>sha256(canonicalJson(v));
 const git=(cwd,...args)=>execFileSync("git",args,{cwd,encoding:"utf8"}).trim();
@@ -59,10 +59,14 @@ try{
 			assert.deepEqual(Object.keys(graph.libraries).sort(),["Acme.Peer/1.0.0","Acme.Workshop/1.0.0"]);
 			for(const r of selected){
 				const n=r==="peer"?"Acme.Peer":"Acme.Workshop",dir=join(cache,n.toLowerCase(),"1.0.0"),original=await readFile(join(dir,feedInputs[r].name.toLowerCase()));
-				const digest=sha256(original);assert.equal(digest,feedInputs[r].sha);assert.equal(graph.libraries[n+"/1.0.0"].sha512,createHash("sha512").update(original).digest("base64"));restored[r]=digest;
+				const digest=sha256(original),sha512=createHash("sha512").update(original).digest("base64");assert.equal(digest,feedInputs[r].sha);assert.equal(graph.libraries[n+"/1.0.0"].sha512,sha512);restored[r]=digest;
 				const m=await readFile(join(dir,"lean-bridge/package-receipt.json")),pack=donor.passes[pass].packs[r];assert.equal(sha256(m),pack.manifest);
-				for(const [p,rec] of Object.entries(JSON.parse(m).files)){
-					assert.equal(sha256(await readFile(join(dir,p))),rec.sha256,p);
+				const inner="lean-bridge/package-receipt.json",cacheZip=feedInputs[r].name.toLowerCase(),members=clrNugetCacheMembers(n,JSON.parse(m).files);
+				assert.deepEqual(await nativeArtifactPaths(dir),[...Object.keys(members),inner,cacheZip,cacheZip+".sha512",".nupkg.metadata"].sort());
+				assert.equal(await readFile(join(dir,cacheZip+".sha512"),"utf8"),sha512);
+				assert.deepEqual(await json(join(dir,".nupkg.metadata")),{version:2,contentHash:sha512,source:feed});
+				for(const [p,rec] of Object.entries(members)){
+					const bytes=await readFile(join(dir,p));assert.deepEqual({bytes:bytes.length,sha256:sha256(bytes)},rec,p);
 					const deployed=p.startsWith("lib/net8.0/")&&p.endsWith(".dll")?basename(p):p.startsWith("runtimes/linux-x64/native/")?p:null;
 					if(deployed){if(Object.hasOwn(expectedFiles,deployed))assert.equal(expectedFiles[deployed],rec.sha256);expectedFiles[deployed]=rec.sha256;}
 				}
