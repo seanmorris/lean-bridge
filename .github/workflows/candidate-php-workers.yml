@@ -1,0 +1,125 @@
+name: Exact installed native PHP worker contracts
+on: create
+permissions:
+  contents: read
+jobs:
+  native-php-workers:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-workers/{0}', github.sha) }}
+    name: Installed PHP workers in offline Composer applications
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      LEAN_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      OMP_NUM_THREADS: '1'
+      NODE_DISABLE_COMPILE_CACHE: '1'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+      LEAN_BRIDGE_PHP_HOST_INTERPRETERS: /usr/bin/php8.3
+      LEAN_BRIDGE_COMPOSER: /usr/bin/composer
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify native PHP inputs and prepare the pinned compiler
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq php8.3-cli php8.3-common php8.3-zip php8.3-mbstring composer libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          php8.3 -l tests/fixtures/php-host-tasks/installed.php
+          node ../verifier/scripts/run-candidate-php-workers.mjs "$PWD" --preflight
+          node --test ../verifier/tests/helpers/candidate-php-worker-checks.mjs
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Verify the two offline scheduler distributions
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/php-worker-scheduler"
+          mkdir -p "$cache/files/amphp/amp" "$cache/files/revolt/event-loop"
+          cd "$cache"
+          curl --fail --location --retry 3 --silent --show-error https://api.github.com/repos/amphp/amp/zipball/73c38b323ff8d790abf0f76c56fcc892bda4111a -o files/amphp/amp/pkg.zip
+          curl --fail --location --retry 3 --silent --show-error https://api.github.com/repos/revoltphp/event-loop/zipball/93999a4ffca70aaa3890c553001e9f8313a1895c -o files/revolt/event-loop/pkg.zip
+          echo '6b9051b59037d5a763a43bed0c44571671ce8dc8d45be4cd256c9afa1fe3cd51  files/amphp/amp/pkg.zip' | sha256sum -c -
+          echo 'a316f5d942d896aeae5826db5331738585fe4d8ebb603cbefc01ae4f6e18e4cf  files/revolt/event-loop/pkg.zip' | sha256sum -c -
+          echo "LEAN_BRIDGE_PHP_SCHEDULER_CACHE=$cache" >> "$GITHUB_ENV"
+      - name: Run both independent builds and relocate both Composer callers
+        timeout-minutes: 52
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-php-workers.mjs "$PWD" "$GITHUB_WORKSPACE/php-workers"
+      - name: Retain original test reports and installation comparisons
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-workers-control-${{ github.sha }}
+          path: php-workers/control/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain first ordinary Composer handoff
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-workers-first-ordinary-${{ github.sha }}
+          path: php-workers/first/ordinary/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain first reviewed Composer handoff
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-workers-first-reviewed-${{ github.sha }}
+          path: php-workers/first/reviewed/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain second ordinary Composer handoff
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-workers-second-ordinary-${{ github.sha }}
+          path: php-workers/second/ordinary/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain second reviewed Composer handoff
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-workers-second-reviewed-${{ github.sha }}
+          path: php-workers/second/reviewed/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
