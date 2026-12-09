@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import test from "node:test";
+import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
+import {checkPerlEvidenceModule} from "../../scripts/lib/candidate-perl-proof.mjs";
+import {checkPerlWorkerOutput,perlWorkerInputs} from "../../scripts/lib/candidate-perl-worker-contract.mjs";
+import {perlWorkerDists} from "../../scripts/lib/candidate-perl-worker-deps.mjs";
+test("the independent CPAN worker must observe the primary object, callback reply, error payload and sibling shutdown",()=>{
+	const get=f=>execFileSync("git",["show",corpusCandidate+":"+f]);assert.equal(Object.keys(perlWorkerInputs(get).clients).length,3);
+	for(const [file,term] of [["public.pl","refaddr($got)==refaddr($copy)"],["installed-pair.pl","consumer did not use the relocated package"],["error-policy.pl","wrong mismatch diagnostic"]]){
+		assert.throws(()=>perlWorkerInputs(f=>f.endsWith("/"+file)?Buffer.from(get(f).toString().replace(term,"not checked")):get(f)));
+	}
+	assert.deepEqual(Object.keys(perlWorkerDists),["Future-0.54","IO-Async-0.805","Struct-Dumb-0.14"]);
+	for(const mod of ["LeanBridge::Workshop","LeanBridge::Peer"]){checkPerlEvidenceModule(mod,{archive:true});assert.throws(()=>checkPerlEvidenceModule(mod));}
+	assert.throws(()=>checkPerlEvidenceModule("LeanBridge::Runtime",{archive:true}));
+});
+test("require both load orders, exact public output and balanced worker policy in each",()=>{
+	const publicText="Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n",pair="Independent Perl worker objects, reentry, load order and sibling shutdown passed\n";
+	const sample={public:publicText,orders:[["Workshop","Peer"],["Peer","Workshop"]].map(order=>({order,pair,policy:{outer:order[0],worker:order[1],before:23,after:42,destructions:1,nativeFailureId:1,injectedFailureId:2,caught:1,reads:1,workerCalls:1,liveIdentities:0}}))};
+	checkPerlWorkerOutput(sample);
+	for(const mutate of [x=>x.orders.pop(),x=>{x.orders[1]=x.orders[0];},x=>{x.orders[0].policy.before=42;},x=>{x.orders[1].policy.liveIdentities=1;},x=>{x.public=pair;}]){
+		const x=structuredClone(sample);mutate(x);assert.throws(()=>checkPerlWorkerOutput(x));
+	}
+});

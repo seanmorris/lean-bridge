@@ -35,7 +35,7 @@ export async function verifiedPerlDistribution(handoff,pkg,componentModule,inspe
 	assert.equal(manifest.module,pkg.role==="component" ? componentModule : "LeanBridge::Runtime");
 	requireProofPerlVariants(manifest);
 	if(pkg.role==="runtime")assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);
-	if(inspect)inspect(files,manifest);
+	if(inspect)await inspect(files,manifest);
 	return {manifest,archive: a.sha256};
 }
 
