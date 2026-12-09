@@ -12,6 +12,21 @@ import {checkPhpDialsRuns,phpDialsBoundary,phpDialsPackage} from "../../scripts/
 import {rustImmediateKeys,addRustImmediateCells} from "../../scripts/lib/candidate-rust-immediate-cells.mjs";
 import {checkPhpDialsInstall} from "../../scripts/lib/candidate-php-dials-archive.mjs";
 import {phpImmediateKeys,addPhpImmediateCells} from "../../scripts/lib/candidate-php-immediate-cells.mjs";
+import {jvmImmediateKeys,addJvmImmediateCells} from "../../scripts/lib/candidate-jvm-immediate-cells.mjs";
+
+test("Maven credits only the Java and Kotlin signatures witnessed by both author routes",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),r=JSON.parse(read("jvm-immediate")),ledger=JSON.parse(read("ledger"));
+	const keys=dialsRoutes.flatMap(route=>["java","kotlin"].map(lang=>[lang,"iterator",route,"signature"].join("/")));
+	assert.deepEqual(jvmImmediateKeys(r),keys);
+	const exact=new Map();assert.equal(addJvmImmediateCells(exact,{},()=>assert.fail()),0);
+	assert.equal(addJvmImmediateCells(exact,ledger,read),4);assert.deepEqual([...exact.keys()],keys);
+	const collision=new Map([[keys.at(-1),"existing"]]);assert.throws(()=>addJvmImmediateCells(collision,ledger,read));assert.deepEqual([...collision],[[keys.at(-1),"existing"]]);
+	for(const change of [v=>{delete v.reinstalled["ordinary-source"].observations.Kotlin;},v=>{v.reinstalled["reviewed-ir"].observations.Java.shutdown.state="open";},
+		v=>{v.routes["ordinary-source"].trials[1].semantic.sites[3].protocol.next="Dials.next";},v=>{v.hosted.job=ledger.jvmImmediate.verification.job;},
+		...[".jar",".pom"].map(ext=>v=>{v.routes["reviewed-ir"].trials[0].semantic.package.artifacts.find(a=>a.path.endsWith(ext)).sha256="a".repeat(64);})]){
+		const bad=structuredClone(r);change(bad);assert.throws(()=>jvmImmediateKeys(bad));
+	}
+});
 
 test("native PHP credits each author route once and never credits the PHP-Wasm profile",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),r=JSON.parse(read("php-immediate")),l=JSON.parse(read("ledger"));

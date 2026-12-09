@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,436 of 6,732 cases**. Of the 296 without an installed receipt, 262 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+The ledger records installed behavior for **6,440 of 6,732 cases**. Of the 292 without an installed receipt, 258 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+
+The [Maven iterator run](https://github.com/seanmorris/lean-bridge/actions/runs/48369584487/job/148537809517) built both author routes twice. Separate Java and Kotlin callers read items, caught typed pull errors, and verified that shutting down with an open cursor closed it. A [fresh runner](https://github.com/seanmorris/lean-bridge/actions/runs/48370794352/job/148542167122) authenticated all four builds and ran both callers against offline Maven installations without Lean. The [receipt](jvm-immediate.json) covers four synchronous iterator signatures. A tree passed inside a record field is a separate case.
 
 The [native PHP iterator run](https://github.com/seanmorris/lean-bridge/actions/runs/48364745409/job/148520567943) ran a Composer application that stops with a live cursor. Its close handler wrote the expected marker on process exit. A second caller distinguished an empty iterator from two yielded null values and recovered after a typed pull error. A [fresh PHP runner](https://github.com/seanmorris/lean-bridge/actions/runs/48365674587/job/148523851324) checked all four original ZIPs and reproduced both author routes. The [receipt](php-immediate.json) covers the two native PHP iterator signatures.
 
