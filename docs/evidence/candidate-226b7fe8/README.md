@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,380 of 6,732 cases**. Of the 352 without an installed receipt, 318 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,400 of 6,732 cases**. Of the 332 without an installed receipt, 298 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [Perl Tariff run](https://github.com/seanmorris/lean-bridge/actions/runs/48329192092/job/148392605689) adds 20 cases. A Perl caller stored a callable in a record, invoked a closure from Lean, forwarded a Perl callback, and exchanged distinct Ticket objects. Four applications ran before and after relocation on four Perl ABIs, with both prebuilt XS and the XS-only fallback. The [receipt](perl-tariff.json) covers 32 installations across two builds of each author route. To reproduce the check, run `node scripts/replay-candidate-perl-tariff.mjs <frozen-checkout> <new-receipt.json>`.
 
 The [PHP-Wasm worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48324889526/job/148377163382) adds [20 cases](zend-workers.json). Installing Workshop and Sidekick by name brought in their shared runtime without listing it as an application dependency. The same installed app ran before and after a move in Node (embedded and Composer-loaded PHP) and Chromium. The callers checked that a callback received and returned the original PHP objects, that errors preserved their payloads, and that closing one binding left the other usable. Replay the six original handoffs and their observations with `node scripts/replay-candidate-zend-workers.mjs "$CANDIDATE_CHECKOUT" build/zend-workers-replay.json`. This receipt covers the threaded worker, not a standalone synchronous iterator or a record field.
 

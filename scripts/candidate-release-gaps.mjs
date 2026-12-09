@@ -96,6 +96,7 @@ import {addPhpWorkerCells} from "./lib/candidate-php-worker-cells.mjs";
 import {addImmediatePythonCells} from "./lib/candidate-python-immediate-cells.mjs";
 import {addPerlWorkerCells} from "./lib/candidate-perl-worker-cells.mjs";
 import {addZendWorkerCells} from "./lib/candidate-zend-worker-cells.mjs";
+import {addPerlTariffCells} from "./lib/candidate-perl-tariff-cells.mjs";
 import {addComposerSignatureCells} from "./lib/candidate-composer-signature-cells.mjs";
 import {addZendSignatureCells} from "./lib/candidate-zend-signature-cells.mjs";
 import {addZendPacketCells} from "./lib/candidate-zend-packet-cells.mjs";
@@ -229,6 +230,7 @@ if(key==="226b7fe8")
 	addImmediatePythonCells(exact,ledger,read);
 	addPerlWorkerCells(exact,ledger,read);
 	addZendWorkerCells(exact,ledger,read);
+	addPerlTariffCells(exact,ledger,read);
 	addComposerSignatureCells(exact,ledger,read);
 	addZendSignatureCells(exact,ledger,read);
 	addZendPacketCells(exact,ledger,read);
