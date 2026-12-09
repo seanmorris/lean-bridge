@@ -158,6 +158,20 @@ installs before and after relocation.
 node scripts/replay-candidate-perl-callables.mjs --structured 48101585950 147602034645 "$CANDIDATE_CHECKOUT" build/perl-structured-replay.json
 ```
 
+### Collecting the remaining owned checked-record evidence
+
+The [PHP-Wasm original run](https://github.com/seanmorris/lean-bridge/actions/runs/48194794341) builds
+ordinary and reviewed packages in full and result-only modes. After it succeeds, authenticate and
+replay the original upload in a new directory:
+
+```sh
+node scripts/check-php-wasm-candidate.mjs 226b7fe8db2bfef130b0587bcfabd9b218e1f759 48194794341 build/checked-php-wasm-48194794341
+```
+
+The replay checks Composer and npm archives, both CLI builds, the compiled Lean source, and the installed PHP callers in Node and Chromium. The [position check](../../../scripts/lib/candidate-owned-php-wasm-positions.mjs) binds the resulting compact receipt to its original job and upload. It covers checked records only: parameter, result, field and both callback directions. A historical receipt or a successful CI step without the verified upload adds no cases.
+
+For native PHP, .NET, and the JVM, the [single-host workflow](../../../.github/workflows/candidate-managed-owned-checks.yml) selects exactly one package ecosystem per tag. Each pass builds and installs four independently authored package variants, deletes producer inputs before running the installed clients, and tests the installations again after relocation. A second pass starts with a fresh home, package cache and working directory. The workflow compares the package receipts, archive digests and caller results, retains one copy of each byte-identical handoff, and saves both passes' reports and terminal TAP. Java and Kotlin are separate consumers of the Maven package. As with PHP-Wasm, preflight does not qualify installed behavior.
+
 The [inventory diagnosis](inventory-diagnosis.md) separates two release blockers: six missing schema target names, and 99 live files that do not match their cited evidence digests. Neither changes the installed-archive count below.
 
 Run the [gap report](../../../scripts/candidate-release-gaps.mjs) from the verification checkout to see which of the **6,732 required cases** still lack an accepted receipt on this commit:
