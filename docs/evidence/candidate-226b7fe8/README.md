@@ -207,6 +207,19 @@ threaded and unthreaded Perl 5.36.3 and 5.38.2, on both author routes in both tr
 node scripts/replay-candidate-perl-recursive.mjs "$CANDIDATE_CHECKOUT" build/perl-recursive-replay.json
 ```
 
+The [recursive PHP-Wasm run](https://github.com/seanmorris/lean-bridge/actions/runs/48249962889/job/148117630959)
+uses Node and Chromium to exercise the same installed PHP API. Its replay requires
+two independent builds of each author route, opens all three archives per build,
+regenerates the Zend adapter from the candidate, and matches the browser requests
+to the deployed files. Native PHP or Node alone cannot satisfy this check.
+
+```sh
+node scripts/replay-candidate-zend-recursive.mjs "$CANDIDATE_CHECKOUT" build/zend-recursive-replay.json
+```
+
+Pass `--preflight` instead of the output filename to reconstruct the author trees
+and caller without downloading anything. A passing preflight does not count as installed evidence.
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
