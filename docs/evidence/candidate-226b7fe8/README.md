@@ -197,6 +197,16 @@ and six shared libraries. To check both trial reports against the original uploa
 node scripts/replay-candidate-wit-recursive.mjs "$CANDIDATE_CHECKOUT" build/wit-recursive-replay.json
 ```
 
+The [recursive CPAN run](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043)
+retains each installation's runtime and component receipts. Its replay checks the
+installed native payload against the archives and distinguishes a prebuilt XS library
+from one compiled from the package's generated XS source. It requires both modes on
+threaded and unthreaded Perl 5.36.3 and 5.38.2, on both author routes in both trials:
+
+```sh
+node scripts/replay-candidate-perl-recursive.mjs "$CANDIDATE_CHECKOUT" build/perl-recursive-replay.json
+```
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
