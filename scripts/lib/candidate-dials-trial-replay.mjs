@@ -32,7 +32,7 @@ export async function replayDials({target,treePin,sourcesPin,producer,scope,titl
 					await assertTrialNames(folder,["binding-ir.json","host-export-evidence.json","handoff","trial.json","lean-bridge.exports.json",...reviewed?["dials.binding-ir.json"]:[]]);
 					assert.deepEqual(await readTrialJson(join(folder,"lean-bridge.exports.json")),cfg);
 					const ir=await readTrialJson(join(folder,"binding-ir.json")),ev=await readTrialJson(join(folder,"host-export-evidence.json"));
-					const rawIr=Buffer.from(canonicalJson(ir)),rawEv=Buffer.from(canonicalJson(ev)),sites=dialsSites(ir);
+					const rawIr=Buffer.from(canonicalJson(ir)),rawEv=Buffer.from(canonicalJson(ev)),sites=dialsSites(ir,target);
 					if(publicReview)assert.deepEqual(ir,publicReview);else publicReview=ir;
 					if(reviewed)assert.deepEqual(await readTrialJson(join(folder,"dials.binding-ir.json")),publicReview);
 					assert.deepEqual([ev.sourceTreeSha256,ev.reviewedSourceSha256,ev.selection.synchronousIO,ev.selection.asyncIterators,ev.selection.taskExports],[tree,reviewed?hash(publicReview):null,true,[],[]]);

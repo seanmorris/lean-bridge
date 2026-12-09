@@ -10,12 +10,15 @@ const base="tests/fixtures/native-immediate-cursor/",projectFiles=["Dials.lean",
 const protocols=[["sequence","next","BaseIO"],["checked","checkedNext","EIO"],["units","nextUnit","IO"]]
 	.map(([factory,next,effect])=>({protocol:{open:"Dials."+factory,next:"Dials."+next,close:"Dials.finish"},effect}));
 export const dialsRoutes=["ordinary-source","reviewed-ir"];
+const ticket={protocol:{open:"TicketPulls.tickets",next:"TicketPulls.nextTicket",close:"TicketPulls.closeTicket"},effect:"EIO"};
+const ticketExports=["TicketPulls.issue","TicketPulls.readTicket","TicketPulls.tickets","TicketPulls.closedTickets"];
 export function checkDialsProtocols(observed){assert.deepEqual(observed,protocols);}
 export const dialsOrdinaryRubyTree="a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a45f82795443f9caf70298";
-export function dialsSites(ir){
+export function dialsSites(ir,target){
 	assert.equal(ir.schemaVersion,3);
 	const byName=new Map(ir.declarations.map(d=>[d.source.declaration,d]));
-	assert.equal(ir.declarations.length,4);assert.deepEqual([...byName.keys()].sort(),["Dials.checked","Dials.counts","Dials.sequence","Dials.units"]);
+	const managed=target==="maven",names=["Dials.checked","Dials.counts","Dials.sequence","Dials.units",...managed?ticketExports:[]];
+	assert.equal(ir.declarations.length,names.length);assert.deepEqual([...byName.keys()].sort(),names.sort());
 	assert.ok(byName.get("Dials.counts").resultMode!=="iterator");
 	for(const {protocol:p,effect} of protocols){
 		const d=byName.get(p.open),x=d.source.extensions;
@@ -24,30 +27,53 @@ export function dialsSites(ir){
 		assert.deepEqual(x["lean-bridge.dev/native-effects-v1"],{close:["capability:native.filesystem"]});
 	}
 	const error="error:Step.Dials.checked";assert.ok(byName.get("Dials.checked").failure.errors.includes(error)&&ir.errors.some(e=>e.id===error));
+	if(managed){
+		const d=byName.get(ticket.protocol.open),x=d.source.extensions,id="error:Step.TicketPulls.tickets";
+		assert.deepEqual([d.id,d.resultMode,d.source.producer,d.effects.includes("async"),d.result.ownership],["lean:"+ticket.protocol.open,"iterator","lean",false,"lease"]);
+		assert.deepEqual(x["lean-bridge.dev/pull-protocol"],ticket.protocol);assert.equal(x["lean-bridge.dev/pull-effect"],ticket.effect);
+		assert.equal(x["lean-bridge.dev/native-effects-v1"],undefined);assert.ok(d.failure.errors.includes(id));
+		const step=ir.errors.filter(e=>e.id===id);assert.equal(step.length,1);assert.deepEqual(step[0].payload,d.result.type);
+		assert.deepEqual(ir.declarations.filter(d=>d.resultMode==="iterator").map(d=>d.source.declaration).sort(),[...protocols,ticket].map(p=>p.protocol.open).sort());
+		return [...protocols,ticket];
+	}
 	return protocols;
 }
 export const rubyCursorBoundary={snapshots:[0,10000,10101,10101],first:0,factory:["Dials.checked","factory"],step:["Dials.checkedNext","step"],
 	units:[true,true],first_unit:true,io:["Dials.nextUnit","unit step"],recovered:[0,1],state:"closed"};
 export async function dialsInputs(cwd,target="rubygems"){
-	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"]};
+	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"]};
 	assert.ok(Object.hasOwn(targets,target));const [language,ext,producer,name]=targets[target];
 	assert.equal(await realpath(process.cwd()),await realpath(cwd));
 	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},read=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,git("show","HEAD:"+p));sources[p]=sha256(b);return b;};
 	const files={};for(const n of projectFiles)files[n]=await read(base+n);
-	const config=JSON.parse(await read(base+"lean-bridge.exports.json")),client=await read(base+"consumer."+ext);
+	const config=JSON.parse(await read(base+"lean-bridge.exports.json"));
+	const client=target==="maven"?null:await read(base+"consumer."+ext);
 	for(const p of ["tests/helpers/native-immediate-cursor.mjs","tests/helpers/native-effect-consumers.mjs","tests/helpers/package-set.mjs","src/build/canonical-build.mjs","src/release/package-set-receipt.mjs","src/release/"+producer+".mjs","package-lock.json"])await read(p);
 	if(target==="cargo")await read("tests/helpers/rust-task-install.mjs");
 	if(target==="php-native")for(const p of ["tests/helpers/php-io-install.mjs","tests/helpers/brick-math.mjs"])await read(p);
 	assert.deepEqual(config.iterators,protocols.map(v=>v.protocol));assert.deepEqual(config.nativeEffects,["filesystem"]);
 	assert.deepEqual(config.exports,["Dials.sequence","Dials.checked","Dials.units","Dials.counts"]);
-	const file=language+"-immediate/observations."+ext;
-	const boundary=await readFile(new URL("../../tests/fixtures/candidate-"+file,import.meta.url));sources["verifier:"+file.split("/")[1]]=sha256(boundary);
-	return {sources,client,boundary,load:p=>import(pathToFileURL(join(cwd,p))),async configure(root,route,review){
+	const clients={};let boundary;
+	if(target==="maven"){
+		files["TicketPulls.lean"]=await read(base+"TicketPulls.lean");
+		files["lakefile.toml"]=Buffer.concat([files["lakefile.toml"],Buffer.from('\n[[lean_lib]]\nname = "TicketPulls"\n')]);
+		config.modules.push("TicketPulls");config.resources=["TicketPulls.Ticket"];config.exports.push(...ticketExports);config.iterators.push(ticket.protocol);
+		for(const n of ["InstalledCursor.java","InstalledCursor.kt"])clients[n]=await read(base+n);
+		clients["Observe.java"]=await read("tests/fixtures/jvm-tasks/Observe.java");
+		for(const p of ["tests/helpers/native-immediate-jvm.mjs","tests/fixtures/jvm-sync-io/settings.xml","src/build/compile-jvm-sources.mjs"])await read(p);
+		for(const n of ["JavaCursorWitness.java","KotlinCursorWitness.kt"]){
+			clients[n]=await readFile(new URL("../../tests/fixtures/candidate-jvm-immediate/"+n,import.meta.url));sources["verifier:"+n]=sha256(clients[n]);
+		}
+	}else{
+		const file=language+"-immediate/observations."+ext;
+		boundary=await readFile(new URL("../../tests/fixtures/candidate-"+file,import.meta.url));sources["verifier:"+file.split("/")[1]]=sha256(boundary);
+	}
+	return {sources,client,clients,boundary,load:p=>import(pathToFileURL(join(cwd,p))),async configure(root,route,review){
 		assert.ok(dialsRoutes.includes(route));const cfg={...config,targets:{[target]:{name,version:"1.0.0"}}};
 		await mkdir(root);for(const [name,b] of Object.entries(files))await writeFile(join(root,name),b,{flag:"wx"});
-		if(route==="reviewed-ir"){dialsSites(review);delete cfg.exports;await writeFile(join(root,"dials.binding-ir.json"),canonicalJson(review),{flag:"wx"});}
+		if(route==="reviewed-ir"){dialsSites(review,target);delete cfg.exports;await writeFile(join(root,"dials.binding-ir.json"),canonicalJson(review),{flag:"wx"});}
 		else assert.equal(review,undefined);
 		await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(cfg),{flag:"wx"});return cfg;
 	}};

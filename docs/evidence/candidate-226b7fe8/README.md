@@ -678,6 +678,8 @@ TMPDIR="$PWD/build" node scripts/check-nominal-subtype-candidate.mjs --native \
 
 ## Java and Kotlin Maven coverage
 
+The [synchronous iterator gate](../../../.github/workflows/candidate-jvm-immediate.yml) builds the Dials Maven release twice per authoring route. A Java application and a separate Kotlin application compile against the offline-installed JAR. After relocation each runs in its own JVM with no build tools on its path. The observations distinguish a delivered item from exhaustion, a typed step failure from a factory failure, and explicit close from process shutdown. A passing preflight or producer run alone adds no installed positions.
+
 The [JVM job](https://github.com/seanmorris/lean-bridge/actions/runs/47842789995/job/146710558219) checked Java and Kotlin callers after offline installation, relocation and removal of the consumer sources. [VO #1224 receipt 5932](nominal-subtype-jvm.json) records the verified Maven JAR and POM for each of four selections (24 executions total). Java 22.0.2 and Kotlin 2.2.0 compiler and interpreter measurements are bound to the authenticated job log. Each language earns six nominal-Subtype cells; result-only evidence applies only to output.
 
 ```sh

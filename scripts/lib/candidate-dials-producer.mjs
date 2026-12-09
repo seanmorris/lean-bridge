@@ -35,7 +35,7 @@ try{
 				assert.equal(receipt.source.treeSha256,tree);const packageInfo=inspect(receipt.packages);
 				for(const n of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(output,n),join(evidence,n));
 				const irBytes=await readFile(join(evidence,"binding-ir.json")),evBytes=await readFile(join(evidence,"host-export-evidence.json")),ir=JSON.parse(irBytes),ev=JSON.parse(evBytes);
-				const sites=dialsSites(ir);assert.equal(irBytes.toString(),canonicalJson(ir));assert.equal(evBytes.toString(),canonicalJson(ev));
+				const sites=dialsSites(ir,target);assert.equal(irBytes.toString(),canonicalJson(ir));assert.equal(evBytes.toString(),canonicalJson(ev));
 				assert.deepEqual([ev.selection.synchronousIO,ev.selection.taskExports,ev.selection.asyncIterators],[true,[],[]]);
 				assert.deepEqual([ev.sourceTreeSha256,ev.reviewedSourceSha256],[tree,reviewed?hash(acceptedReview):null]);
 				if(acceptedReview)assert.deepEqual(ir,acceptedReview);else acceptedReview=ir;
