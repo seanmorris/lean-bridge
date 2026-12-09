@@ -8,7 +8,7 @@ import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmContainerFixtures,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
-import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs";
+import { checkNugetBuild,nugetFixtures,nugetPacketFixtures } from "./lib/candidate-nuget-corpus.mjs";
 import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
 import { checkRubyBuild,rubyFixtures } from "./lib/candidate-ruby-corpus.mjs";
 import { runRubyCallableRelocation } from "./lib/candidate-ruby-relocation.mjs";
@@ -23,12 +23,15 @@ const suites={
 	, "jvm-packet-variants": ["jvm",{variants:jvmContainerFixtures.variants},checkJvmCorpusBuild]
 	, "jvm-structured": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
+	, "clr-packet-aliases":["dotnet",{aliases:nugetPacketFixtures.aliases},checkNugetBuild]
+	, "clr-packet-variants":["dotnet",{variants:nugetPacketFixtures.variants},checkNugetBuild]
 	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
 	, "ruby-corpus": ["ruby",rubyFixtures,checkRubyBuild]
 	, "python-corpus": ["python",pythonFixtures,checkPythonBuild]
 };
 assert.ok(candidateDir && dest && !extra.length && Object.hasOwn(suites,lane));
 const [target,fixtures,checkBuild]=suites[lane];
+const packets=/^(?:jvm|clr)-packet-/u.test(lane);
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd});
 const clean = ()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
@@ -54,7 +57,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			try
 			{
 				console.log(fixture,pass,"started");
-				if(lane.startsWith("jvm-packet-")) console.log("packet/"+pass+": installed "+fixture+" callers");
+				if(packets) console.log("packet/"+pass+": installed "+fixture+" callers");
 				execFileSync(process.execPath,["--test","--test-reporter=tap","--test-concurrency=1",test],{
 					cwd
 					, env: {...process.env,TMPDIR: tmp,["LEAN_BRIDGE_"+target.toUpperCase()+"_"+flag+"_TEST"]: "1"}
@@ -69,14 +72,14 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			if(target==="ruby" && fixture==="callables") await runRubyCallableRelocation(cwd,folder);
 			if(target==="python" && fixture!=="structured-callables") await runPythonCorpusRelocation(cwd,folder,fixture);
 			const rows = await checkBuild(folder,fixture);
-			if(lane.startsWith("jvm-packet-")) console.log("packet/"+pass+" verified "+sha256(canonicalJson(rows)));
+			if(packets) console.log("packet/"+pass+" verified "+sha256(canonicalJson(rows)));
 			if(pass==="first") results[fixture] = rows;
 			else
 			{
 				assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
 				// Keep both receipts and reports. Only collapse already verified, identical
 				// archives in this job's own second evidence directory.
-				if(target!=="jvm") for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
+				if(target!=="jvm"&&!packets) for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
 			}
 		}
 		catch(error)
@@ -97,4 +100,4 @@ const comparison=canonicalJson({candidate: corpusCandidate,verifier: process.env
 await writeFile(join(output,"comparison.json"),comparison,{flag: "wx"});
 if(failures.length) throw Error(failures.join("\n"));
 if(lane==="jvm-fields") console.log("jvm-collections checked: "+sha256(comparison));
-if(lane.startsWith("jvm-packet-")) console.log(lane+" checked: "+sha256(comparison));
+if(packets) console.log(lane+" checked: "+sha256(comparison));

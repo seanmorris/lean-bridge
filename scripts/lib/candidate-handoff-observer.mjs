@@ -52,7 +52,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
 	assert.ok(["native","php-wasm"].includes(profile));
-	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|php-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|php-recursive-callables|perl-recursive-callables|wit-recursive-callable-package|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:php|dotnet)-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|php-recursive-callables|perl-recursive-callables|wit-recursive-callable-package|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -60,6 +60,17 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 	await copyFile(original,target,constants.COPYFILE_EXCL);
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
+	if(["dotnet-aliases.test.mjs","dotnet-variants.test.mjs"].includes(relative)){
+		const alias=relative==="dotnet-aliases.test.mjs",name=alias?"dotnet-alias-install.mjs":"dotnet-copied-install.mjs",fn=alias?"checkInstalledDotnetAliases":"checkInstalledDotnetValues";
+		assert.equal(imports.filter(s=>s===name).length,1);imports.splice(imports.indexOf(name),1);
+		const uri=f=>JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",f)).href);
+		await writeFile(join(helpers,name),[
+			"import {"+fn+" as original} from "+uri(name)+";",
+			"import {copiedCleanEnvironment,runCopied} from "+uri("copied-fixture-install.mjs")+";",
+			"import {observeClrPacket} from "+JSON.stringify(new URL("./candidate-clr-packet-observer.mjs",import.meta.url).href)+";",
+			"export const "+fn+"=options=>observeClrPacket(options,"+JSON.stringify(folder)+",original,runCopied,copiedCleanEnvironment);",""
+		].join("\n"),{flag:"wx"});
+	}
 	if(["jvm-aliases.test.mjs","jvm-variants.test.mjs"].includes(relative)){
 		const name="type-corpus-jvm.mjs",fixture=relative.split("-")[1].split(".")[0];
 		assert.equal(imports.filter(s=>s===name).length,1);imports.splice(imports.indexOf(name),1);

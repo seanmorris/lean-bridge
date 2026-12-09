@@ -7,6 +7,10 @@ import { sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
+export const nugetPacketFixtures={
+	aliases:["ALIAS","Aliases",12,"installed .NET aliases preserve named contracts and transparent relocated values"],
+	variants:["VARIANT","Variants",8,"installed .NET variants preserve named constructors and runtime-only deployment"]
+};
 
 export const nugetFixtures = {
 	callables: ["CALLABLE","Callables",7,"installed .NET callables preserve all nineteen primitives on both source paths"]
@@ -24,7 +28,7 @@ export const nugetFixtures = {
  */
 export function nugetCallerFacts(fixture,row,inner,assembly)
 {
-	const [,slug,negativeCount]=nugetFixtures[fixture], structured=fixture==="structured-callables";
+	const [,slug,negativeCount]=nugetFixtures[fixture]??nugetPacketFixtures[fixture], structured=fixture==="structured-callables";
 	assert.equal(row.profile,"dotnet"); assert.equal(row.sourceRemovedBeforeInstallation,true);
 	const installation=structured ? row.installation : row.installed, types=structured ? installation.publicTypes : installation;
 	assert.equal(installation.onlyPreparedDependency,true);
@@ -40,7 +44,7 @@ export function nugetCallerFacts(fixture,row,inner,assembly)
 		assert.ok(n.codes.length && n.codes.every(c=>/^CS[0-9]{4}$/u.test(c)));
 	}
 	const checks=structured ? installation.public.checks : row.checks;
-	assert.ok(Number.isSafeInteger(checks) && checks>10000);
+	assert.ok(Number.isSafeInteger(checks) && checks>(fixture==="aliases"?3000:10000));
 	if(structured)
 	{
 		assert.equal(installation.installedReceiptSha256,inner); assert.equal(row.relocatedBeforeInstallation,true);
@@ -70,7 +74,7 @@ export function nugetCallerFacts(fixture,row,inner,assembly)
  */
 export async function checkNugetBuild(folder,fixture,shared)
 {
-	const [,slug,,title]=nugetFixtures[fixture];
+	const [,slug,,title]=nugetFixtures[fixture]??nugetPacketFixtures[fixture];
 	checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
 	const report=JSON.parse(await readFile(join(folder,"report.json"))); assert.equal(report.schemaVersion,1);
 	assert.deepEqual(report.reports.map(r=>r.path),["ordinary-source","reviewed-ir"]); const rows=[];
@@ -98,6 +102,10 @@ export async function checkNugetBuild(folder,fixture,shared)
 		else assert.ok(cfg.exports.length);
 		const inner=sha256(member("lean-bridge/package-receipt.json")), assembly=sha256(member("lib/net8.0/LeanBridge."+slug+".dll"));
 		const facts=nugetCallerFacts(fixture,row,inner,assembly);
+		if(Object.hasOwn(nugetPacketFixtures,fixture)){
+			const {nugetPacketFacts}=await import("./candidate-nuget-packet-fields.mjs");
+			facts.packet=await nugetPacketFacts(fixture,folder,join(artifactRoot,archive.path),model,row,cfg,reviewed);
+		}
 		rows.push({path,archive,runtime: pkg.runtimeIdentity,receipt: result.receiptSha256,model: row.modelSha256,bindingIr: row.bindingIrSha256,sourceTree: row.sourceTreeSha256,facts});
 	}
 	return rows;
