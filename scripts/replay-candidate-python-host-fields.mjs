@@ -16,7 +16,7 @@ const [checkout,destination,...rest]=process.argv.slice(2);assert.ok(checkout&&d
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",corpusCandidate+":"+p);
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const {inspectLeanProject}=await import(pathToFileURL(join(cwd,"src/analyze/lean-project.mjs")));
-const lane={tag:"python-host-fields",run:48331620211,job:148401382452,verifier:"84d88cd8031de1ad17768793d28198abee38a186",workflow:"candidate-python-host-fields.yml",
+const lane={tag:"python-host-fields",run:48335329159,job:148414678503,verifier:"7405154520987abac87a964714250cc0452f7785",workflow:"candidate-python-host-fields.yml",
 	title:"Install Rack host-object fields twice on both CPython ABIs",setup:["Check out the verifier","Check out the immutable Python producer","Verify immutable sources and prepare the producer"],execution:"Exercise both independent builds on CPython 3.11 and 3.12"};
 const {uploads,pins,events,log}=namedCandidateUploads(lane,keys,k=>"Retain "+k+" CPython host-record field evidence"),inputs=pythonHostFieldInputs(get);
 const hash=x=>sha256(canonicalJson(x)),json=async file=>{const b=await readFile(file),x=JSON.parse(b);assert.equal(b.toString(),canonicalJson(x),file);return x;};
