@@ -8,6 +8,20 @@ import {readFileSync} from "node:fs";
 import {rubyImmediateKeys,addRubyImmediateCells} from "../../scripts/lib/candidate-ruby-immediate-cells.mjs";
 import {checkDialsCargoGraph,dialsCratePair,rustCursorLine} from "../../scripts/lib/candidate-rust-immediate-install.mjs";
 import {checkRustDialsInstall} from "../../scripts/lib/candidate-rust-dials-archive.mjs";
+import {checkPhpDialsRuns,phpDialsBoundary,phpDialsPackage} from "../../scripts/lib/candidate-php-immediate-install.mjs";
+
+test("native PHP immediate observations include process shutdown and distinguish two Unit items from exhaustion",()=>{
+	const inputs={client:"original",boundary:"boundary"},original={source:sha256(inputs.client),stdout:"",state:"closed"};
+	const result={iterate:{...original},shutdown:{...original},boundary:{source:sha256(inputs.boundary),stdout:JSON.stringify(phpDialsBoundary)+"\n",state:"closed"}};
+	checkPhpDialsRuns(result,inputs);
+	for(const mutate of [x=>{delete x.shutdown;},x=>{x.shutdown.state="open";},x=>{x.boundary.stdout=x.boundary.stdout.replace("[null,null]","[]");},
+		x=>{x.boundary.source=x.iterate.source;},x=>{x.boundary.stdout=x.boundary.stdout.replace("checkedNext","checked");}]){
+		const bad=structuredClone(result);mutate(bad);assert.throws(()=>checkPhpDialsRuns(bad,inputs));
+	}
+	const pkg={role:"component",target:"php-native",ecosystem:"composer",profile:"native-php-io-v1",name:"example/dials",version:"1.0.0",runtimeDelivery:"embedded",requires:[],
+		artifacts:[{path:"archives/example-dials-1.0.0-linux-x86_64.zip",sha256:sha256("zip"),bytes:100}]};
+	assert.deepEqual(phpDialsPackage([pkg]),{package:pkg});assert.throws(()=>phpDialsPackage([{...pkg,target:"php-wasm"}]));
+});
 
 test("a Cargo iterator observation binds both consumers, public API bytes, and every locked registry input",()=>{
 	const source="registry+https://github.com/rust-lang/crates.io-index",runtime="lean-bridge-task-runtime",provider={name:runtime,version:"1.0.0-r"+sha256("support")};
