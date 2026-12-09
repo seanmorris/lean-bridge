@@ -4,6 +4,7 @@ import test from "node:test";
 import {nativeAliasReviewedIr} from "./native-alias-fixture.mjs";
 import {cVariantReviewedIr} from "./c-variant-fixture.mjs";
 import {packetPrograms,jvmPacketMembers} from "../../scripts/lib/candidate-jvm-container-fields.mjs";
+import {packetRuntimeClosure} from "../../scripts/lib/candidate-jvm-packet-replay.mjs";
 
 for(const host of ["java","kotlin"])for(const fixture of ["aliases","variants"]){
 	const alias=fixture==="aliases",ir=(alias?nativeAliasReviewedIr:cVariantReviewedIr)(),p=packetPrograms(fixture,host);
@@ -23,3 +24,14 @@ for(const host of ["java","kotlin"])for(const fixture of ["aliases","variants"])
 		assert.throws(()=>jvmPacketMembers(fixture,host,ir,{...p,[key]:p[key].replace(term,"true")}));
 	});
 }
+
+test("Maven replay binds the resolved dependency to the exact compiler-free deployment",()=>{
+	const p="org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",target="dependencies/kotlin-stdlib-2.2.0.jar";
+	const dep={bytes:71,sha256:"f".repeat(64)},pkg={bytes:82,sha256:"a".repeat(64)};
+	const j={dependencies:{files:{[p]:dep}},resolvedDependencies:[{mavenPath:p,sha256:dep.sha256}],runtimeFiles:{"bin/java":{bytes:7}},
+		deployment:{"classes/Consumer.class":{bytes:4},"package.jar":pkg,[target]:dep}};
+	assert.deepEqual(packetRuntimeClosure(j,pkg),{[target]:dep});
+	for(const change of [x=>{x.deployment[target].sha256="b".repeat(64);},x=>{x.deployment["private/extra.jar"]=pkg;},x=>{x.runtimeFiles["bin/javac"]={bytes:1};},x=>{delete x.deployment["classes/Consumer.class"];},x=>{x.deployment["package.jar"]=dep;}]){
+		const bad=structuredClone(j);change(bad);assert.throws(()=>packetRuntimeClosure(bad,pkg));
+	}
+});
