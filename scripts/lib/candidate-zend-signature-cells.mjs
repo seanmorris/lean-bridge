@@ -28,21 +28,22 @@ export function zendSignatureKeys(r,expected,producer=zendProducerFor(expected))
 		review,contract,clientKey:"tests/fixtures/"+client,boundKey:"verifier:"+bound,original:sha256(fixture(client)),boundary:sha256(fixture(bound)),
 		positions:shapes[id].map(shape=>[shape,"signature"])});
 }
-export function checkedZendPackageKeys(r,{id,scope,producer,pins,settings,review,contract,original,boundary,clientKey,boundKey,positions}){
+export function checkedZendPackageKeys(r,{id,scope,producer,pins,settings,review,contract,original,boundary,clientKey,boundKey,positions,
+	checkPublic,checkClient=checkZendSignatureClientHashes,maxMiB=128}){
 	const {run,job,verifier}=producer,keys=[],groups={};assert.equal(hash(review),pins.reviewSha);
 	assert.equal(r.suite,id);assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier],[1,scope,corpusCandidate,verifier]);
 	assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.attempt],[run,job,1]);hex(r.log);
 	const roleKeys=["api","component","runtime"],uploads=[],originals=new Set(),receipts=new Set(),componentZips=new Set();
 	assert.deepEqual(Object.keys(r.routes).sort(),routes);assert.deepEqual(Object.keys(r.hosted.uploads).sort(),routes);
 	for(const route of routes){
-		const a=r.hosted.uploads[route];pos(a.id);pos(a.bytes);assert.ok(a.bytes<=128*2**20);assert.match(a.digest,/^sha256:[a-f0-9]{64}$/u);uploads.push(a.id);
+		const a=r.hosted.uploads[route];pos(a.id);pos(a.bytes);assert.ok(a.bytes<=maxMiB*2**20);assert.match(a.digest,/^sha256:[a-f0-9]{64}$/u);uploads.push(a.id);
 		const {group:g,packages,trials}=r.routes[route],p=packages.zend;groups[route]=hash(g);
 		assert.deepEqual([g.route,g.candidate,g.verifier,hash(g.sources),g.bounds],[route,corpusCandidate,verifier,pins.sources,{[host]:boundary}]);
 		assert.equal(g.sources[clientKey],original);assert.equal(g.sources[boundKey],boundary);
 		assert.deepEqual(p.tools,g.tools);assert.deepEqual(p.drivers,phpWasmDriverHashes);assert.equal(p.runtime,g.tools.runtime);assert.match(g.tools.node,/^v22\./u);
 		for(const h of [g.tools.nodeSha,g.tools.chromium,g.tools.lock,p.api,p.component,p.loader,p.runtime,p.fileSet])hex(h);
 		assert.deepEqual(p.coordinates,{api:settings.composer,component:settings.npm,runtime:{name:"@lean-bridge/php-wasm-copied-runtime",version:"0.0.0-copied1."+p.loader}});
-		assert.deepEqual([...p.declarations].sort(),review.declarations.map(d=>d.id).sort());
+		if(checkPublic)checkPublic(p.declarations);else assert.deepEqual([...p.declarations].sort(),review.declarations.map(d=>d.id).sort());
 		for(const obj of [p.archives,p.locks,p.coordinates])assert.deepEqual(Object.keys(obj).sort(),roleKeys);
 		for(const k of roleKeys){hex(p.archives[k]);assert.match(p.locks[k],k==="api"?/^[a-f0-9]{40}$/u:/^sha512-[A-Za-z0-9+/]{86}==$/u);}
 		const libs=Object.keys(p.libs).sort();assert.equal(libs.length,2);assert.match(libs[0],/^liblean_bridge_php_wasm_copied_[a-f0-9]{20}\.so$/u);
@@ -54,7 +55,7 @@ export function checkedZendPackageKeys(r,{id,scope,producer,pins,settings,review
 			if(id==="defaults"){assert.equal(rel.contract.fields,contract);assert.deepEqual(Object.keys(rel.contract.records).sort(),["artifacts.json","binding-ir.json","generated.lean","metadata.json","model.json","php-wasm-component.json"]);Object.values(rel.contract.records).forEach(hex);assert.equal(rel.contract.records["model.json"],rel.model);}
 			else assert.deepEqual(rel.contract,contract);
 			assert.deepEqual(Object.keys(rel.archives).sort(),roleKeys);for(const k of roleKeys){const a=rel.archives[k];pos(a.bytes);assert.equal(a.sha256,p.archives[k]);assert.match(a.path,/^packages\/php-wasm\/archives\/[a-z0-9._+-]+\.(?:zip|tgz)$/u);}
-			receipts.add(rel.receipt);componentZips.add(p.archives.component);const obs=checkZendSignatureClientHashes(id,[original,boundary],t.clients[host],p.archives);
+			receipts.add(rel.receipt);componentZips.add(p.archives.component);const obs=checkClient(id,[original,boundary],t.clients[host],p.archives);
 			const trialHash=hash(t);originals.add(trialHash);pair.push({original:trialHash,semantic:hash({release:rel,observations:{[host]:obs}})});
 		}
 		assert.deepEqual(g.trials,pair);assert.equal(pair[0].semantic,pair[1].semantic);

@@ -7,8 +7,27 @@ import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkZendCallbackPhp,callbackClientSummary,callbackToolLog} from "../../scripts/lib/candidate-zend-callback-replay.mjs";
 import {zendCallbackInputs} from "../../scripts/lib/candidate-zend-refined-callbacks.mjs";
 import {zendCallbackExpected} from "../../scripts/lib/candidate-zend-callback-clients.mjs";
+import {checkFreshCallbackBindings} from "../../scripts/lib/candidate-zend-callback-receipt.mjs";
 const cwd=process.env.LEAN_BRIDGE_ZEND_CALLBACK_INPUT;
 const git=(...args)=>execFileSync("git",args,{cwd,maxBuffer:32*2**20});
+test("fresh records must match each producer pass, route, application and receipt",()=>{
+	const r={routes:{},fresh:[]},suite="fin";
+	for(const route of ["ordinary-source","reviewed-ir"]){
+		const trials={};r.routes[route]={trials};
+		for(const pass of ["first","second"]){
+			const rows=[],receipt=sha256(route);trials[pass]={clients:{"php-wasm":{rows}},release:{receipt}};
+			for(const id of ["original","boundary"]){
+				const file=[suite,route,pass,id].join("-")+".json",record=sha256("producer/"+file);
+				rows.push({id,record});r.fresh.push({file,sha256:sha256("fresh/"+file),original:record,receipt});
+			}
+		}
+	}
+	checkFreshCallbackBindings(r,suite);
+	for(const change of [f=>f.pop(),f=>f.reverse(),f=>{f[0].sha256=f[0].original;},f=>{f[0].sha256=f[1].sha256;},
+		f=>{f[0].file=f[4].file;},f=>{f[0].original=f[2].original;},f=>{f[0].receipt=f[4].receipt;}]){
+		const bad=structuredClone(r);change(bad.fresh);assert.throws(()=>checkFreshCallbackBindings(bad,suite));
+	}
+});
 test("a missing runner fingerprint cannot borrow the previous suite's tool inventory",()=>{
 	const paths=["/opt/node/bin/node","/browser/bin/chrome","/usr/bin/php","/usr/bin/composer","build/php-wasm-host/package-lock.json","build/candidate-runtime/php-wasm-runtime/runtime.json"];
 	const logs=paths.map(p=>sha256(p)+"  "+p);
