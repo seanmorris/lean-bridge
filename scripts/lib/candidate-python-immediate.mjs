@@ -1,0 +1,63 @@
+/** Independent downstream install for the frozen Counting cursor fixture; no compiler, user site or index. */
+import assert from "node:assert/strict";
+import {execFileSync,spawnSync} from "node:child_process";
+import {mkdir,mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {sha256} from "../../src/capsule/node.mjs";
+const base="tests/fixtures/python-sync-iterator/",protocols=[
+	["numbers","next","finish","BaseIO"],["checked","checkedNext","finish","EIO"],["units","nextUnit","writes","IO"]
+];
+export const immediatePythonEntry="tests/helpers/python-sync-iterator.mjs";
+export const immediatePythonTitle="synchronous iterators publish and run without a task or event loop";
+export function immediatePythonInputs(get){
+	const files=[immediatePythonEntry,...["Counting.lean","client.py","fork.py"].map(n=>base+n),"src/build/canonical-build.mjs","src/release/host-pypi.mjs","tests/helpers/package-set.mjs","LICENSE"];
+	return Object.fromEntries(files.map(f=>[f,sha256(get(f))]));
+}
+export function checkImmediatePythonSites(ir,e){
+	assert.equal(ir.schemaVersion,3);assert.equal(e.selection.synchronousIO,true);
+	assert.deepEqual([e.selection.taskExports,e.selection.asyncIterators],[[],[]]);
+	const sites=ir.declarations.filter(d=>d.resultMode==="iterator");assert.equal(sites.length,3);
+	return Object.fromEntries(protocols.map(([open,next,close,effect])=>{
+		const protocol={open:"Counting."+open,next:"Counting."+next,close:"Counting."+close},hits=sites.filter(d=>d.id==="lean:"+protocol.open);
+		assert.equal(hits.length,1);const [d]=hits,x=d.source.extensions;
+		assert.deepEqual([d.source.producer,d.source.declaration,x["lean-bridge.dev/pull-protocol"],x["lean-bridge.dev/pull-effect"]],["lean",protocol.open,protocol,effect]);
+		assert.ok(!d.effects.includes("async"));assert.ok(e.selection.iterators.some(s=>s.open===protocol.open&&s.next===protocol.next&&s.close===protocol.close));
+		if(open==="checked"){assert.ok(d.failure.errors.includes("error:Step.Counting.checked"));assert.ok(ir.errors.some(v=>v.id==="error:Step.Counting.checked"));}
+		return [open,{protocol,effect}];
+	}));
+}
+export function checkImmediatePipReport(report,packages,feed){
+	assert.equal(report.version,"1");assert.equal(report.install.length,2);
+	const out={};for(const [role,requested,name] of [["runtime",false,"lean-bridge-host-runtime"],["component",true,"lean-counting"]]){
+		const p=packages.find(p=>p.role===role),matches=report.install.filter(x=>x.metadata.name===name);assert.equal(matches.length,1);
+		const x=matches[0],a=p.artifacts[0];assert.deepEqual([p.name,x.metadata.version,x.requested,x.is_direct],[name,p.version,requested,false]);
+		assert.equal(x.download_info.archive_info.hashes.sha256,a.sha256);
+		assert.equal(fileURLToPath(x.download_info.url),join(feed,a.path));out[role]={name,version:p.version,wheel:a.sha256,requested};
+	}return out;
+}
+export async function runImmediatePythonInstall(python,version,get,dir,packages,packs){
+	const root=await mkdtemp(join(tmpdir(),"lb-installed-python-iterator-")),py=await realpath(python);
+	try{
+		const app=join(root,"application"),home=join(root,"home");await mkdir(app);await mkdir(home);
+		for(const f of ["client.py","fork.py"])await writeFile(join(app,f),get(base+f),{flag:"wx"});
+		const env={LANG:"C.UTF-8",PATH:"/no-compilers",HOME:home,TMPDIR:root,LEAN_NUM_THREADS:"1",PIP_CONFIG_FILE:"/dev/null"};
+		const run=(args,cwd)=>execFileSync(py,["-I","-B",...args],{cwd,env,encoding:"utf8",timeout:120000,maxBuffer:2<<20,stdio:["ignore","pipe","pipe"]});
+		run(["-m","pip","--isolated","install","--disable-pip-version-check","--no-cache-dir","--no-index","--only-binary=:all:","--ignore-installed","--no-compile","--find-links",join(dir,"archives"),"--report",join(root,"resolved.json"),"--target",join(app,"site"),"lean-counting==1.0.0"],app);
+		const resolved=checkImmediatePipReport(JSON.parse(await readFile(join(root,"resolved.json"))),packages,dir);
+		const preamble='import pathlib,runpy,sys; site=pathlib.Path("site").resolve(); sys.path.insert(0,str(site)); assert sys.version.split()[0]==sys.argv[2]; ';
+		// Do not import the package before client.py registers its shutdown observer.
+		const exercise=async dir=>{
+			for(const p of Object.values(packs))for(const [path,pin] of Object.entries(p.payload))
+				assert.equal(sha256(await readFile(join(dir,"site",path))),pin,"changed installed "+path);
+			const result={};for(const f of ["client.py","fork.py"]){
+				const proc=spawnSync(py,["-I","-B","-S","-c",preamble+'runpy.run_path(sys.argv[1],run_name="__main__"); import lean_counting,lean_bridge_host_runtime; assert all(pathlib.Path(m.__file__).resolve().is_relative_to(site) for m in (lean_counting,lean_bridge_host_runtime))',f,version],{cwd:dir,env,encoding:"utf8",timeout:120000,maxBuffer:2<<20});
+				if(proc.error)throw proc.error;assert.equal(proc.status,0,proc.stderr);assert.equal(proc.stderr,"");const text=proc.stdout;
+				assert.equal(text,f==="client.py"?"immediate native pulls, both failure phases, affinity and seven finalizers passed\nshutdown closed the final live cursor exactly once\n":"child exit left the owner cursor usable\n");result[f]=text;
+			}return result;
+		};
+		const cold=await exercise(app),moved=join(root,"relocated application");await rename(app,moved);const relocated=await exercise(moved);assert.deepEqual(relocated,cold);
+		return {version,resolved,cold,relocated};
+	}finally{await rm(root,{recursive:true});}
+}
