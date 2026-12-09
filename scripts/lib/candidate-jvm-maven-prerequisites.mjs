@@ -7,6 +7,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {createDeterministicTarGzFromFiles} from "../../src/release/deterministic-archive.mjs";
 import {callbackJvmLibraries} from "./candidate-callback-maven-mirror.mjs";
+import {readOwnedPerlCallbackVariantTar as openTar} from "../../tests/helpers/owned-perl-callback-result-variant-archives.mjs";
 
 // Both routes and both clean builds in run 48254946272 used this identical feed.
 export const mavenFeedSha="66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e";
@@ -27,6 +28,13 @@ export function lockedMavenRecord(lock){
 	return record;
 }
 function checkFile(p,v,b){assert.equal(b.length,v.bytes,p);assert.equal(sha256(b),v.sha256,p);return b;}
+/** Validate the whole compressed archive before opening it and every allowed member before staging the seed. */
+export function verifyMavenSeedMembers(bytes,record){
+	assert.equal(sha256(bytes),record.sha256);
+	const members=openTar(bytes,"repository");assert.deepEqual([...members.keys()].sort(),Object.keys(record.files).sort());
+	for(const [p,b] of members){assert.ok(!p.startsWith("org/leanbridge/"));checkFile(p,record.files[p],b);}
+	return members;
+}
 export async function buildLockedMavenFeed(record,receive,workers=2){
 	assert.equal(sha256(canonicalJson(record)),mavenFeedRecordSha);assert.ok(Number.isSafeInteger(workers)&&workers>0&&workers<=4);
 	const files=[],entries=Object.entries(record.files).filter(([p])=>!p.endsWith(".sha1"));let at=0;

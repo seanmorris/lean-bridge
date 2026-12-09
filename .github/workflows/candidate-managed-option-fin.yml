@@ -84,10 +84,6 @@ jobs:
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
           unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
-          seed="$RUNNER_TEMP/specialized-maven-prerequisites"
-          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
-            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
-            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
           source scripts/env.sh
           {
             echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
@@ -95,10 +91,30 @@ jobs:
             echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
             echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
             echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
-            echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$seed"
+            echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$RUNNER_TEMP/managed-option-fin-maven-seed"
             echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
             echo "LEAN_BRIDGE_DOTNET=$(command -v dotnet)"
           } >> "$GITHUB_ENV"
+      - name: Restore the digest-pinned third-party Maven feed
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+      - name: Authenticate Maven prerequisites and resolve offline
+        timeout-minutes: 14
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+          node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$archive"
+          node ../verifier/scripts/seed-candidate-jvm-maven.mjs "$archive" "$LEAN_BRIDGE_JVM_IO_M2_SEED"
+          smoke="$RUNNER_TEMP/option-fin-maven-check"
+          mkdir "$smoke"
+          cp tests/fixtures/jvm-sync-io/prerequisites.xml "$smoke/pom.xml"
+          cp -a "$LEAN_BRIDGE_JVM_IO_M2_SEED" "$smoke/repository"
+          mvn --offline -B -ntp -s tests/fixtures/jvm-sync-io/settings.xml -f "$smoke/pom.xml" \
+            "-Dmaven.repo.local=$smoke/repository" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$smoke/classpath.txt"
+          test -s "$smoke/classpath.txt"
       - name: Run both builds and the four relocated applications
         timeout-minutes: 100
         run: |

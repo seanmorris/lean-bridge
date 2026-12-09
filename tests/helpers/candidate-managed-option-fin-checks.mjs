@@ -5,9 +5,21 @@ import {generateCopiedDotnetPackage} from "../../src/backends/dotnet/copied-valu
 import {generateCopiedJvmKotlinPackage} from "../../src/backends/jvm/copied-kotlin.mjs";
 import {generateCopiedPhpPackage} from "../../src/backends/php/copied-values.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {createDeterministicTarGzFromFiles} from "../../src/release/deterministic-archive.mjs";
+import {lockedMavenRecord,readMavenLock,verifyMavenSeedMembers} from "../../scripts/lib/candidate-jvm-maven-prerequisites.mjs";
 import {optionRepliesReview,optionReplyContract} from "../../scripts/lib/candidate-fin-option-replies.mjs";
 import {replyHosts,replyPins,replyOutputs,managedReplyObserved} from "../../scripts/lib/candidate-managed-option-fin.mjs";
 
+test("offline Maven accepts only the locked prerequisite bytes, never a component from another build",async()=>{
+	const real=lockedMavenRecord(await readMavenLock());assert.equal(Object.keys(real.files).length,460);
+	const file="org/thirdparty/example/1/example-1.jar",bytes=Buffer.from("third-party input");
+	const pack=p=>createDeterministicTarGzFromFiles({sourceDateEpoch:1,files:[{path:"repository/"+p,mode:0o644,bytes}]});
+	const sample=p=>({sha256:sha256(pack(p)),files:{[p]:{bytes:bytes.length,sha256:sha256(bytes)}}});
+	const archive=pack(file),record=sample(file);assert.deepEqual(verifyMavenSeedMembers(archive,record).get(file),bytes);
+	assert.throws(()=>verifyMavenSeedMembers(archive,real));assert.throws(()=>verifyMavenSeedMembers(archive,{...record,files:{}}));
+	assert.throws(()=>verifyMavenSeedMembers(archive,{...record,files:{[file]:{bytes:bytes.length,sha256:sha256("stale")}}}));
+	const own="org/leanbridge/finreplies/1/finreplies-1.jar";assert.throws(()=>verifyMavenSeedMembers(pack(own),sample(own)));
+});
 test("all four public APIs take an application callback; its result, not the outer Nat, carries the bound",()=>{
 	const ir=optionRepliesReview();assert.equal(sha256(canonicalJson(ir)),replyPins.review);
 	const contract=optionReplyContract(ir);assert.equal(contract.direction,"application-to-lean");
