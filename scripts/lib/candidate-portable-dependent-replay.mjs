@@ -12,20 +12,23 @@ export function portableDependentTrial(t,route,pass,release,facts,sources){
 	const hosts=Object.fromEntries(Object.entries(portableLive).map(([h,v])=>[h,{...v,source:sources["tests/fixtures/dependent-fin-consumers/"+h+"."+v.ext]}]));
 	return portableDirectFinTrial(t,route,pass,release,facts,{hosts,trees:portableLiveTrees,api:publicApi,bounds:portableLiveBounds,output:boundaryOutput,success:()=>"dependent-fin-ok"});
 }
-export async function portableDependentArchive(dir,receipt,modelBytes,vendor,registry,dependency){
+const dependentPublication={hosts:portableLive,name:"dependentfin",module:"lean_dependentfin",library:"libdependentfin.so",paths,
+	checkApi:(h,text)=>{const api=checkPortableFinApi(h,text,liveRefinements);assert.equal(api,publicApi[h]);return api;}};
+export async function portableDependentArchive(dir,receipt,modelBytes,vendor,registry,dependency,publication=dependentPublication){
 	const m=JSON.parse(modelBytes),facts={};
 	assert.deepEqual(receipt.packages.map(p=>p.target).sort(),["cargo","pypi","rubygems"]);
-	for(const [h,{target}] of Object.entries(portableLive)){
-		const p=receipt.packages.find(p=>p.target===target),{members,base,embedded,inner,lock,distribution}=await openPortableRelease(dir,p,"dependentfin","lean_dependentfin","lean-bridge-ordinary-python-package");
+	for(const [h,{target}] of Object.entries(publication.hosts)){
+		const p=receipt.packages.find(p=>p.target===target),{members,base,embedded,inner,lock,distribution}=await openPortableRelease(dir,p,publication.name,publication.module,"lean-bridge-ordinary-python-package");
 		const get=k=>{const v=members.get(k);assert.ok(v,k);return v;};assert.deepEqual(get(base+"component/model.json"),modelBytes);
 		assert.deepEqual(JSON.parse(get(base+"component/binding-ir.json")),m.bindingIr);
 		assert.deepEqual([embedded.name,embedded.version,embedded.sourceIdentity,embedded.bindingIrSha256,embedded.runtimeIdentity],[p.name,p.version,m.sourceIdentity,m.bindingIrSha256,p.runtimeIdentity]);
 		assert.equal(sha256(get(base+"runtime.json")),p.runtimeIdentity);
-		const text=get(paths[h]),api=checkPortableFinApi(h,text.toString(),liveRefinements);assert.equal(api,publicApi[h]);
-		const libs=[...members].filter(([f])=>basename(f)==="libdependentfin.so");assert.equal(libs.length,1);const [[,elf]]=libs;assert.deepEqual(elf.subarray(0,6),Buffer.from([127,69,76,70,2,1]));
+		if(publication.checkComponent)await publication.checkComponent(get,base+"component/");
+		const text=get(publication.paths[h]),api=publication.checkApi(h,text.toString());
+		const libs=[...members].filter(([f])=>basename(f)===publication.library);assert.equal(libs.length,1);const [[,elf]]=libs;assert.deepEqual(elf.subarray(0,6),Buffer.from([127,69,76,70,2,1]));
 		const f=facts[h]={archive:p.artifacts[0].sha256,api,implementation:sha256(text),adapter:sha256(elf),inner,fileSet:hash(embedded.files),runtime:p.runtimeIdentity};
 		if(h==="python"){
-			const impl=get("lean_dependentfin/__init__.py");assert.equal(checkPortableFinApi(h,impl.toString(),liveRefinements),api);f.interface=f.implementation;f.implementation=sha256(impl);
+			const impl=get(publication.module+"/__init__.py");assert.equal(publication.checkApi(h,impl.toString()),api);f.interface=f.implementation;f.implementation=sha256(impl);
 			const meta=get(distribution+".dist-info/METADATA").toString().split("\n\n",1)[0].split("\n");assert.ok(meta.includes("Requires-Python: >=3.11"));
 			f.requires=meta.filter(line=>line.startsWith("Requires-Dist: ")).map(line=>line.slice(15));assert.deepEqual(f.requires,dependency?['typing_extensions (<5,>=4.6); python_version < "3.12"']:[]);f.dependency=dependency;
 		}
