@@ -232,7 +232,12 @@ node scripts/run-candidate-managed-callback-fin.mjs "$CANDIDATE_CHECKOUT" --pref
 
 The hosted run builds both author routes twice and retains a complete Maven,
 NuGet and Composer package set for each of the four builds. This lane does not
-test a bounded reply *produced by* a host callback.
+test a bounded reply *produced by* a host callback. After a successful run,
+use its numeric run and job IDs to check the four sets in sequence:
+
+```sh
+node scripts/replay-candidate-managed-callback-fin.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" "$JOB_ID" build/managed-callback-fin-replay.json
+```
 
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
