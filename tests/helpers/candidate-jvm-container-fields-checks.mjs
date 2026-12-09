@@ -6,11 +6,26 @@ import {cVariantReviewedIr} from "./c-variant-fixture.mjs";
 import {packetPrograms,jvmPacketMembers} from "../../scripts/lib/candidate-jvm-container-fields.mjs";
 import {packetRuntimeClosure} from "../../scripts/lib/candidate-jvm-packet-replay.mjs";
 import {lockedMavenRecord,readMavenLock} from "../../scripts/lib/candidate-jvm-maven-prerequisites.mjs";
+import {sha256} from "../../src/capsule/node.mjs";
+import {checkJvmPacketCaller} from "../../scripts/lib/candidate-jvm-packet-cells.mjs";
 
 for(const host of ["java","kotlin"])for(const fixture of ["aliases","variants"]){
 	const alias=fixture==="aliases",ir=(alias?nativeAliasReviewedIr:cVariantReviewedIr)(),p=packetPrograms(fixture,host);
 	test(host+" "+fixture+" compares the members on a real round trip",()=>{
 		assert.deepEqual(jvmPacketMembers(fixture,host,ir,p).map(x=>[x.shape,x.member]),alias?[["alias","count"]]:[["variant","current"],["list","events"]]);
+	});
+	test(host+" "+fixture+" cannot earn field credit with the wrong public API, runtime or observations",async()=>{
+		const {files}=lockedMavenRecord(await readMavenLock());
+		const closure=Object.fromEntries(Object.entries(files).filter(([n])=>/\/(?:annotations-13\.0|kotlin-stdlib-2\.2\.0)\.jar$/u.test(n)).map(([n,v])=>["dependencies/"+n.split("/").at(-1),v]));
+		const c={fields:jvmPacketMembers(fixture,host,ir,p),source:sha256(p.source),signatures:sha256(p.signatures),metadata:p.metadata?sha256(p.metadata):null,
+			modules:["java.base@22.0.2"],closure,launches:2,rejections:alias?12:10,calls:alias?null:4001,checks:alias?3001:100001,
+			classes:Object.fromEntries((alias?["Api","Packet"]:["Api","NestedPacket","Packet","SignalData","SignalIdle"]).map(k=>[k,sha256(k)]))};
+		assert.deepEqual(checkJvmPacketCaller(fixture,host,c),c.fields);
+		for(const change of [x=>{x.source=sha256("unrelated");},x=>{x.fields[0].member="other";},x=>{delete x.classes.Packet;},
+			x=>{x.metadata=x.metadata?null:sha256("unexpected");},x=>{delete x.closure["dependencies/annotations-13.0.jar"];},x=>{x.modules.push("jdk.compiler@22.0.2");},
+			x=>{x.launches=1;},x=>{x.checks=1;},x=>{x.rejections=0;},...alias?[]:[x=>{x.calls=0;}]]) {
+			const wrong=structuredClone(c);change(wrong);assert.throws(()=>checkJvmPacketCaller(fixture,host,wrong));
+		}
 	});
 	test(host+" "+fixture+" rejects a changed public call and a flattened field",()=>{
 		const call=alias?"Api.changePacket(packet)":"Api.echoNested(nested)";

@@ -99,6 +99,7 @@ import {addManagedCheckedCells} from "./lib/candidate-managed-checked-cells.mjs"
 import {addPerlCheckedCells} from "./lib/candidate-perl-checked-cells.mjs";
 import {addClrHostFieldCells} from "./lib/candidate-clr-host-field-cells.mjs";
 import {addJvmHostFieldCells} from "./lib/candidate-jvm-host-field-cells.mjs";
+import {addJvmPacketFields} from "./lib/candidate-jvm-packet-cells.mjs";
 import {addManagedDependentCells} from "./lib/candidate-managed-dependent-cells.mjs";
 import {addManagedDefaultCells} from "./lib/candidate-managed-defaults-cells.mjs";
 import {addPortableDefaultCells} from "./lib/candidate-portable-defaults-cells.mjs";
@@ -220,6 +221,7 @@ if(key==="226b7fe8")
 	addPerlCheckedCells(exact,ledger,read);
 	addClrHostFieldCells(exact,ledger,read);
 	addJvmHostFieldCells(exact,ledger,read);
+	addJvmPacketFields(exact,ledger,read);
 	addManagedDependentCells(exact,ledger,read);
 	addManagedDefaultCells(exact,ledger,read);
 	addPortableDefaultCells(exact,ledger,read);

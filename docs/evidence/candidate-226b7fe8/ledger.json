@@ -1082,6 +1082,52 @@
     },
     "voComment": 6268
   },
+  "jvmPacketFields": {
+    "sha256": "f7db8b9b3adf03d053d4cbc8a4bdd67f7965c702180e913bb236772e227800b2",
+    "hosted": {
+      "attempt": 1,
+      "job": 148255348498,
+      "run": 48290197146,
+      "uploads": {
+        "aliases-control": {
+          "bytes": 3046,
+          "digest": "sha256:3b5ab67fddf446ea0c20a8543f37d67d3dc7531925b1b5b9d71c1f5862a206d8",
+          "id": 16279430349
+        },
+        "aliases-first": {
+          "bytes": 104295528,
+          "digest": "sha256:1e5d1dce0f381b76a51f7f9a52694c0c65e0b2f80a287197e9b269ccfa6ee5b1",
+          "id": 16278825716
+        },
+        "aliases-second": {
+          "bytes": 104295528,
+          "digest": "sha256:47672c56909109741db23b62ffda3e0842c294960dda06e69b7bb75d65f51a89",
+          "id": 16279770311
+        },
+        "variants-control": {
+          "bytes": 3107,
+          "digest": "sha256:0cc52bb58d7f0870b8d23831994b9f0ec4b66b68b1fe7bf9d33d7acce3626c6a",
+          "id": 16278946584
+        },
+        "variants-first": {
+          "bytes": 104466281,
+          "digest": "sha256:063b4c3b137e322cd2cc42df03553e03c93e9c7da008bb3a5963f5faa9d82ee1",
+          "id": 16279866323
+        },
+        "variants-second": {
+          "bytes": 104466283,
+          "digest": "sha256:d1814d694b08bc52152de9ce39503165b18ea1594426acd1f220bf01ceaf18ca",
+          "id": 16279251487
+        }
+      }
+    },
+    "log": "9fdbc683f53bf2ae55a632ba7c1d2d4775a812b30609c4883d0073b0037463ba",
+    "comparison": {
+      "aliases": "6ebaff9465c18a9c0f9b268f55822857ee08f0acaac094c1782cc7efa7cbd2aa",
+      "variants": "cc814273aad0b70cfd69a7173f5d2f4212f56acd00468797f6544c25375802a8"
+    },
+    "voComment": 6275
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
