@@ -6,7 +6,24 @@ import {rubyDialsOrder,checkDialsInstall} from "../../scripts/lib/candidate-dial
 import {sha256} from "../../src/capsule/node.mjs";
 import {readFileSync} from "node:fs";
 import {rubyImmediateKeys,addRubyImmediateCells} from "../../scripts/lib/candidate-ruby-immediate-cells.mjs";
-import {checkDialsCargoGraph,dialsCratePair} from "../../scripts/lib/candidate-rust-immediate-install.mjs";
+import {checkDialsCargoGraph,dialsCratePair,rustCursorLine} from "../../scripts/lib/candidate-rust-immediate-install.mjs";
+import {checkRustDialsInstall} from "../../scripts/lib/candidate-rust-dials-archive.mjs";
+
+test("a Cargo iterator observation binds both consumers, public API bytes, and every locked registry input",()=>{
+	const source="registry+https://github.com/rust-lang/crates.io-index",runtime="lean-bridge-task-runtime",provider={name:runtime,version:"1.0.0-r"+sha256("support")};
+	const component={name:"dials",version:"1.0.0",artifacts:[{sha256:sha256("crate")}]},inputs={client:"frozen",boundary:"boundary"};
+	const dependencies=[{...provider,source,checksum:sha256("runtime")}],publicApi=sha256("public"),hashes={runtime:sha256("rt inner"),component:sha256("app inner")};
+	const crates={pair:{component,provider},publicApi,dependencies,hashes};
+	const i={tool:"cargo 1.90.0 (pinned)",rustc:"rustc 1.90.0 (pinned)",manifest:sha256("manifest"),lock:sha256("lock"),publicApi,inner:hashes,
+		resolved:[...dependencies,{name:"dials",version:"1.0.0",source,checksum:component.artifacts[0].sha256}],
+		graph:{direct:["dials"],componentDependencies:[runtime,"num-bigint","sha2"],provider:{...provider,features:[],dependencies:[]}},
+		runs:{original:{client:sha256(inputs.client),stdout:"",state:"closed"},boundary:{client:sha256(inputs.boundary),stdout:rustCursorLine,state:"closed"}}};
+	checkRustDialsInstall(i,crates,inputs);
+	for(const mutate of [x=>{x.runs.original.state="open";},x=>{x.runs.boundary.stdout="";},x=>{x.runs.original.client=x.runs.boundary.client;},x=>{x.resolved[0].checksum=sha256("other");},
+		x=>{x.resolved.pop();},x=>{x.publicApi=sha256("other");},x=>{x.graph.provider.features.push("async");}]){
+		const bad=structuredClone(i);mutate(bad);assert.throws(()=>checkRustDialsInstall(bad,crates,inputs));
+	}
+});
 
 test("a normal Dials consumer gets the exact runtime through Cargo without async features or direct wiring",()=>{
 	const runtime="lean-bridge-task-runtime",source="registry+https://github.com/rust-lang/crates.io-index",support="a".repeat(64);
