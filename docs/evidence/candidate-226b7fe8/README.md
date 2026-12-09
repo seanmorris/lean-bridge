@@ -165,10 +165,12 @@ ordinary and reviewed packages in full and result-only modes. After it succeeds,
 replay the original upload in a new directory:
 
 ```sh
-node scripts/check-php-wasm-candidate.mjs 226b7fe8db2bfef130b0587bcfabd9b218e1f759 48194794341 build/checked-php-wasm-48194794341
+node scripts/check-php-wasm-candidate.mjs --with-shapes 226b7fe8db2bfef130b0587bcfabd9b218e1f759 48194794341 build/checked-php-wasm-48194794341
 ```
 
 The replay checks Composer and npm archives, both CLI builds, the compiled Lean source, and the installed PHP callers in Node and Chromium. The [position check](../../../scripts/lib/candidate-owned-php-wasm-positions.mjs) binds the resulting compact receipt to its original job and upload. It covers checked records only: parameter, result, field and both callback directions. A historical receipt or a successful CI step without the verified upload adds no cases.
+
+`--with-shapes` also writes `owned-shapes.json` from those same original bytes. It distinguishes the Ticket returned by `newTicket`, the Ticket passed directly to `serial`, and the Ticket inside `Claim.holder`. The independent component supplies wrong-owner inputs; closing it invalidates its own Tickets without invalidating its peer's. The caller also distinguishes a zero `Grant.weight` from a valid weight that violates the outer grant limit. This checks the subtype field, not a standalone subtype parameter or a Ticket callback.
 
 For native PHP, .NET, and the JVM, the [single-host workflow](../../../.github/workflows/candidate-managed-owned-checks.yml) selects exactly one package ecosystem per tag. Each pass builds and installs four independently authored package variants, deletes producer inputs before running the installed clients, and tests the installations again after relocation. A second pass starts with a fresh home, package cache and working directory. The workflow compares the package receipts, archive digests and caller results, retains one copy of each byte-identical handoff, and saves both passes' reports and terminal TAP. Java and Kotlin are separate consumers of the Maven package. As with PHP-Wasm, preflight does not qualify installed behavior.
 

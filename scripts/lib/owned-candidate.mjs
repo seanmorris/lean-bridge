@@ -21,9 +21,11 @@ import { checkLanguageCandidateReport } from "./language-candidate.mjs";
  *
  * @param profile - Expected candidate lane.
  * @param args - Full candidate SHA, run ID and new output directory.
+ * @param options - Optionally retain a separate projection of installed PHP-Wasm shape evidence.
  */
-export async function checkOwnedCandidate(profile, args)
+export async function checkOwnedCandidate(profile, args, options = {})
 {
+	if(options.shapes) assert.equal(profile, "php-wasm");
 	const [commit,id,output,...extra] = args;
 	assert.ok(/^[a-f0-9]{40}$/u.test(commit ?? "") && /^[1-9]\d*$/u.test(id ?? "")
 		&& output && extra.length === 0, "Expected: <full candidate SHA> <Actions run ID> <new output directory>");
@@ -90,6 +92,18 @@ export async function checkOwnedCandidate(profile, args)
 				receipt.consumers.push(await checkNpmCandidateConsumer(join(packageRoot,"evidence",row.route,"handoff"),row));
 			receipt.node = process.version;
 			receipt.typescript = require("typescript/package.json").version;
+		}
+		if(options.shapes)
+		{
+			const {deriveOwnedPhpWasmShapes} = await import("./candidate-owned-php-wasm-shapes.mjs");
+			const original = new Map();
+			for(const caller of ["php-wasm","result-only-php-wasm","php-wasm-contexts"])
+			{
+				const path = "tests/fixtures/structured-types/owned-checked-record-"+caller+".php";
+				original.set(path,(await exec("git",["show",commit+":"+path],{encoding: "buffer"})).stdout);
+			}
+			const extra = deriveOwnedPhpWasmShapes(receipt,await readFile(join(packageRoot,lane.report)),path=>original.get(path));
+			await writeFile(join(root,"owned-shapes.json"),canonicalJson(extra),{flag: "wx"});
 		}
 		await writeFile(join(root,"acceptance.json"),canonicalJson(receipt),{flag: "wx"});
 		console.log("Passed: "+producer.routes.length+" "+receipt.scope+" routes. "+join(root,"acceptance.json"));

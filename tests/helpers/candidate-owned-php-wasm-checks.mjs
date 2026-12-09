@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {ownedPhpWasmPositions} from "../../scripts/lib/candidate-owned-php-wasm-positions.mjs";
+import {ownedPhpWasmModelSites} from "../../scripts/lib/candidate-owned-php-wasm-shapes.mjs";
 
 const bytes = readFileSync(new URL("../../docs/evidence/candidate-95fcc027/php-wasm.json", import.meta.url));
 const control = {
@@ -14,6 +15,18 @@ const control = {
 	report: "27eee3000472fe596f424541f3c718ffdd80f8442103ced1b1d4b9c0dbb66f56",
 	tap: "74d4e61f8b7ec6424469fc7c26b6049d3fbc4a2b5746146edec5d0d3c5c8d2ab"
 };
+
+test("a Ticket inside a Claim is not a direct Ticket parameter or a Ticket callback", () => {
+	const ticket = {kind: "resource", name: "OwnedCheckedRecords.Ticket", lean: "OwnedCheckedRecords.Ticket"};
+	const declaration = (name, parameters, result) => ({name: "OwnedCheckedRecords." + name, bindingId: "lean:OwnedCheckedRecords." + name, parameters, result});
+	const m = {exports: [declaration("serial", [{type: ticket}], {}), declaration("newTicket", [], ticket)]};
+	assert.deepEqual(ownedPhpWasmModelSites(m, false), {parameter: "serial/0", result: "newTicket/result"});
+	assert.throws(() => ownedPhpWasmModelSites(m, true));
+	m.exports[0].parameters[0].type = {kind: "record", fields: [{name: "holder", type: ticket}]};
+	assert.throws(() => ownedPhpWasmModelSites(m, false));
+	m.exports[0].parameters[0].type = ticket; m.exports[1].result = {kind: "callback", result: ticket};
+	assert.throws(() => ownedPhpWasmModelSites(m, false));
+});
 
 test("the genuine prior archive covers only checked records on its own two PHP-Wasm author routes", () => {
 	const keys = ownedPhpWasmPositions(bytes, control);
