@@ -7,6 +7,7 @@ import {checkEnvelopeLoadedFiles,perlEnvelopeSpec} from "../scripts/lib/candidat
 import {checkTrialBuildOrder} from "../scripts/lib/candidate-trial-origin.mjs";
 import {checkCompactPerlEnvelope,envelopeOriginAuthority} from "../scripts/lib/candidate-perl-envelope-receipt.mjs";
 import {envelopeSite} from "../scripts/lib/candidate-recursive-envelope.mjs";
+import {envelopeReinstallSpec} from "../scripts/lib/candidate-perl-envelope-origin.mjs";
 import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
 const make=c=>{
 	const [perl,kind]=c.split("-"),threaded=kind==="threaded",arch=threaded?"x86_64-linux-thread-multi":"x86_64-linux";
@@ -20,6 +21,14 @@ test("the producer authority binds each route to its own uploads, builds and ter
 	for(const change of [x=>x.uploads["reviewed-ir"]=a,x=>x.uploads["ordinary-source"].id++,x=>x.uploads["ordinary-source"].size_in_bytes++,
 		x=>x.uploads["ordinary-source"].digest=b.digest,x=>x.builds["ordinary-source"].pop(),x=>x.log="partial",x=>x.hosted.attempt++,x=>x.comparison="other"]){
 		const x=structuredClone(o);change(x);assert.notEqual(envelopeOriginAuthority(x),expected);
+	}
+});
+test("the independent CPAN job must report the two reinstalled routes before the exact final receipt",()=>{
+	const ordered=["ordinary-source","reviewed-ir"].map(r=>r+": authenticated both CPAN Envelope builds and reran all eight installed field callers");
+	ordered.push("Verified independent CPAN Envelope field receipt "+sha256("receipt"));
+	assert.equal(envelopeReinstallSpec.checkOrder(ordered).comparison,sha256("receipt"));
+	for(const e of [ordered.slice(1),ordered.toReversed(),[...ordered,ordered[2]],[ordered[0],ordered[0],...ordered.slice(1)],ordered.slice(0,2)]){
+		assert.throws(()=>envelopeReinstallSpec.checkOrder(e));
 	}
 });
 test("the compact field claim requires the exact runtime dependency, record member, source tree and CPAN archive coordinates",()=>{

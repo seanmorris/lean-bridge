@@ -11,6 +11,7 @@ import {addEnvelopeCells,envelopeReceiptKeys} from "../../scripts/lib/candidate-
 import {addPerlPacketCells,perlPacketReceiptKeys} from "../../scripts/lib/candidate-perl-packet-receipt.mjs";
 import {addStationCells,stationReceiptKeys} from "../../scripts/lib/candidate-station-receipt.mjs";
 import {addRustPairCells,rustPairReceiptKeys} from "../../scripts/lib/candidate-rust-pair-receipt.mjs";
+import {addPerlEnvelopeCells,verifyPerlEnvelopeReceipt} from "../../scripts/lib/candidate-perl-envelope-receipt.mjs";
 import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
@@ -696,17 +697,31 @@ test("Rust closes only two host-object fields with both genuine Gauge builds and
 	const bad=structuredClone(l);bad.rustPairFields.verification.artifact++;assert.throws(()=>addRustPairCells(new Map(),bad,receiptBytes));
 });
 
+test("CPAN recursive Envelope admits only the installed field on two independently verified routes",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),r=JSON.parse(receiptBytes("perl-recursive-envelope")),m=new Map();
+	assert.equal(addPerlEnvelopeCells(m,{},receiptBytes),0);assert.equal(addPerlEnvelopeCells(m,l,receiptBytes),2);
+	assert.deepEqual([...m.keys()],["perl/recursive/ordinary-source/field","perl/recursive/reviewed-ir/field"]);
+	const collision=new Map([["perl/recursive/reviewed-ir/field",true]]);
+	assert.throws(()=>addPerlEnvelopeCells(collision,l,receiptBytes));assert.equal(collision.size,1);
+	for(const change of [x=>x.upload.id++,x=>x.originals.second.installs.pop(),x=>x.group.trials.reverse(),
+		x=>x.release.contract.sites[0].member="left",x=>x.runtimeModule=x.release.receipt,x=>x.fresh.installs[1].relocated.boundary.recovered=3,
+		x=>x.fresh.installs[0].interpreter.executableSha256=x.release.binding,x=>x.packages.component.requires=[]]){
+		const bad=structuredClone(r);change(bad.records["ordinary-source"]);assert.throws(()=>verifyPerlEnvelopeReceipt(bad));
+	}
+	const changed=structuredClone(l);changed.perlRecursiveEnvelope.verification.job++;assert.throws(()=>addPerlEnvelopeCells(new Map(),changed,receiptBytes));
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
 	assert.equal(families["checked-value"].withCandidateSlice,608);
 	assert.equal(families.generic.withCandidateSlice,152);
 	assert.equal(families.primitive.withCandidateSlice,3230);
-	assert.equal(families.collection.withCandidateSlice,1510);
+	assert.equal(families.collection.withCandidateSlice,1512);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6476);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),256);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6478);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),254);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,590],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);

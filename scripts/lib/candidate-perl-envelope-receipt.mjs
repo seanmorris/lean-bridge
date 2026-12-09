@@ -8,6 +8,8 @@ import {perlEnvelopePins} from "./candidate-perl-envelope.mjs";
 import {perlEnvelopeClient} from "./candidate-perl-envelope-clients.mjs";
 import {perlEnvelopeOrigin,perlEnvelopeSpec} from "./candidate-perl-envelope-replay.mjs";
 import {checkPerlInstallBindings} from "./candidate-perl-install-bindings.mjs";
+import {addPinnedSuiteCells} from "./candidate-pinned-suite-cells.mjs";
+import {envelopeReinstallReceipt,envelopeReinstallVerification} from "./candidate-perl-envelope-origin.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[0-9a-f]{64}$/u);
 const routes=perlEnvelopeSpec.groups,passes=["first","second"];
@@ -57,6 +59,7 @@ export function verifyPerlEnvelopeReceipt(r){
 		assert.deepEqual([group.sources["tests/fixtures/"+caller],group.sources["tests/fixtures/"+setup],group.sources["verifier:boundary.pl"]],
 			[sha256(inputs.client.perl),sha256(inputs.setup),sha256(inputs.bounds.perl)]);
 		checkCompactPerlEnvelope(route,release,packages,runtimeModule);
+		assert.deepEqual([runtimeModule,packages.component.module],["d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6","59dcad5b38ff97888eac75faca895722886a36df1470101b98f3e2905a189e88"]);
 		assert.deepEqual(group.tools.executables,packages.interpreters);assert.deepEqual(Object.keys(originals).sort(),passes);
 		const trial=(pass,c,executables)=>{
 			const observations={perl:perlEnvelopeClient(c,inputs)};
@@ -72,4 +75,9 @@ export function verifyPerlEnvelopeReceipt(r){
 	assert.equal(receipts.size,2);assert.equal(hash(groups),r.comparison);
 	assert.equal(hash({builds,uploads,comparison:r.comparison,log:r.log,hosted:r.hosted}),perlEnvelopeProducerAuthority,"original CPAN producer evidence mismatch");
 	return routes.map(route=>["perl","recursive",route,"field"].join("/"));
+}
+
+export function addPerlEnvelopeCells(exact,ledger,readReceipt){
+	if(ledger.perlRecursiveEnvelope)assert.deepEqual(ledger.perlRecursiveEnvelope.verification,envelopeReinstallVerification);
+	return addPinnedSuiteCells(exact,ledger,readReceipt,{accepted:{"perl-recursive-envelope":["perlRecursiveEnvelope",envelopeReinstallReceipt]},prefix:"",keys:verifyPerlEnvelopeReceipt});
 }
