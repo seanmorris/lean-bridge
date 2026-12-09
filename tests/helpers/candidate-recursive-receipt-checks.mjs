@@ -6,7 +6,19 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addNugetRecursiveCells} from "../../scripts/lib/candidate-nuget-recursive-cells.mjs";
 import {addNativeRecursiveCells} from "../../scripts/lib/candidate-native-recursive-cells.mjs";
 import {addPhpRecursiveCells} from "../../scripts/lib/candidate-php-recursive-cells.mjs";
+import {addWitRecursiveCells} from "../../scripts/lib/candidate-wit-recursive-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("real Wasmtime consumers prove twelve cells without treating a tree arm as a public record field",()=>{
+	const m=new Map();assert.equal(addWitRecursiveCells(m,ledger,read),12);assert.ok([...m.keys()].every(k=>k.startsWith("wit-wasi/")&&!k.endsWith("/field")));
+	assert.throws(()=>addWitRecursiveCells(m,ledger,read));assert.equal(addWitRecursiveCells(new Map(),{},read),0);
+});
+test("a changed Wasmtime executable, missing trial, alias caller, library or fault control earns no credit",()=>{
+	for(const mutate of [r=>{r.rows[0].probes.values.executableSha256=r.rows[0].probes.documentation.executableSha256;},r=>{delete r.rows[1].libraries["lib/libwasmtime.so"];},
+		r=>{r.rows[0].typed.independentResult=false;},r=>r.rows[1].faults.pop(),r=>{r.originals.second=r.originals.first;},r=>{r.programs.values=r.programs.boundary;}]){
+		const r=JSON.parse(read("wit-recursive"));mutate(r);const raw=Buffer.from(canonicalJson(r)),m=new Map();
+		assert.throws(()=>addWitRecursiveCells(m,{...ledger,witRecursive:{...ledger.witRecursive,sha256:sha256(raw)}},()=>raw));assert.equal(m.size,0);
+	}
+});
 test("two Composer modes prove twelve native PHP positions, not two ecosystems or twenty-four positions",()=>{
 	const m=new Map();assert.equal(addPhpRecursiveCells(m,ledger,read),12);assert.equal(m.size,12);
 	assert.ok([...m.keys()].every(k=>k.startsWith("php-native/")&&!k.endsWith("/field")));

@@ -2,7 +2,7 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,094 of 6,732 cases**. Of the 638 without an installed receipt, 604 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,106 of 6,732 cases**. Of the 626 without an installed receipt, 592 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
 
 The [Java and Kotlin worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48245180656/job/148101765747)
 adds 16 host-object cases. Both clients pass objects that compare equal but are not the
@@ -188,9 +188,10 @@ node scripts/replay-candidate-recursive-composer.mjs "$CANDIDATE_CHECKOUT" build
 ```
 
 The [recursive Wasmtime run](https://github.com/seanmorris/lean-bridge/actions/runs/48247432973/job/148109279843)
-uses both author routes to build WIT packages. Its installed C programs call through
-Wasmtime after the author and handoff directories have been removed. To check the
-original packages and both trial reports after a successful upload:
+adds 12 cases. Its installed C programs ran after the author and handoff directories
+were removed. Each values run made 758 callbacks and checked 540 rejections. The
+[receipt](wit-recursive.json) identifies the original packages, consumer binaries,
+and six shared libraries. To check both trial reports against the original upload:
 
 ```sh
 node scripts/replay-candidate-wit-recursive.mjs "$CANDIDATE_CHECKOUT" build/wit-recursive-replay.json
