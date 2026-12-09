@@ -1,9 +1,25 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
+import {sha256} from "../../src/capsule/node.mjs";
+import {verifyOwnedFieldPayload} from "../../scripts/lib/candidate-portable-owned-field-archive.mjs";
 import {ownedCheckedRecordLanguageSelection as select} from "./owned-checked-record-language-fixture.mjs";
 import {fieldHosts,fieldRoutes,portableOwnedCaller,portableOwnedFieldSites,checkPortableOwnedObservation} from "../../scripts/lib/candidate-portable-owned-fields.mjs";
 const get=p=>readFileSync(new URL("../../"+p,import.meta.url));
+test("a moved loader or swapped public field declaration cannot match the shipped adapter",()=>{
+	const module="lean_owned_checked_records";
+	for(const [host,entry,prefix] of [["python",module+"/__init__.py",module+"/"],["ruby","lib/owned.rb","lib/owned/"],["rust","src/lib.rs",""]]){
+		const gen={packageDir:module,requirePath:"owned",files:{[entry]:"public API","binding-manifest.json":"checked field"}};
+		const manifest=(host==="python"?module+"/lean_bridge/":"")+"binding-manifest.json",lib=prefix+"native/linux-x64/libfield.so";
+		const contents=new Map([[entry,"public API"],[manifest,"checked field"],[lib,"native"]]),libraries={"libfield.so":sha256("native")};
+		verifyOwnedFieldPayload(contents,host,gen,libraries);
+		for(const key of [entry,manifest,lib]){
+			const moved=new Map(contents);moved.set("elsewhere/"+key,moved.get(key));moved.delete(key);
+			assert.throws(()=>verifyOwnedFieldPayload(moved,host,gen,libraries));
+			const changed=new Map(contents);changed.set(key,"wrong");assert.throws(()=>verifyOwnedFieldPayload(changed,host,gen,libraries));
+		}
+	}
+});
 test("Ticket identity and the positive weight are field contracts on each full author route",()=>{
 	for(const route of fieldRoutes){
 		const {reviewedIr:ir,resultOnly}=select(route,fieldHosts);

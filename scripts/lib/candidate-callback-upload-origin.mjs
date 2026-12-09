@@ -9,7 +9,8 @@ export function callbackUploads(lane,stepName,{peer=false}={}) {
 	return namedCandidateUploads(lane,keys,stepName);
 }
 
-export function namedCandidateUploads(lane,keys,stepName){
+export function namedCandidateUploads(lane,keys,stepName,{maxArchiveMiB=220}={}){
+	assert.ok(Number.isSafeInteger(maxArchiveMiB) && maxArchiveMiB>0 && maxArchiveMiB<=512);
 	assert.ok(keys.length>1 && keys[0]==="control" && new Set(keys).size===keys.length && keys.every(k=>/^[0-9a-z-]+$/u.test(k)));
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run);
 	assert.equal(run.head_sha,lane.verifier);assert.equal(run.path,".github/workflows/"+lane.workflow);
@@ -21,7 +22,7 @@ export function namedCandidateUploads(lane,keys,stepName){
 	for(const key of keys){
 		const only=lane.tag+"-"+key,name=installedArtifactName({...lane,artifactPrefix:""},only),hits=list.artifacts.filter(a=>a.name===name);
 		assert.equal(hits.length,1,key);const a=api("artifacts/"+hits[0].id);assert.equal(a.id,hits[0].id);
-		checkInstalledSuiteOrigin({...lane,only,artifactPrefix:"",requireSuccess:true,uploadStep:stepName(key),maxMiB:key==="control"?16:220},only,run,job,a);
+		checkInstalledSuiteOrigin({...lane,only,artifactPrefix:"",requireSuccess:true,uploadStep:stepName(key),maxMiB:key==="control"?16:maxArchiveMiB},only,run,job,a);
 		checkUploadEvent(events,a);uploads[key]=a;pins[key]={upload:a.id,bytes:a.size_in_bytes,digest:a.digest};
 	}
 	return {uploads,pins,events,log,run,job};
