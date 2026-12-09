@@ -64,6 +64,18 @@ export async function replayManagedSignatureClients(opts)
 /** Open both native packages and bind every original archive member to the first build's exact model. */
 export async function inspectManagedHandoff({root,receipt,identity,modelBytes,settings,artifact,namespace})
 {
+	const packages=await readManagedPackages({root,receipt,identity,modelBytes,settings,artifact,namespace});
+	assert.equal(packages.maven.runtime,packages.nuget.runtime);assert.equal(packages.maven.component,packages.nuget.component);
+	return packages;
+}
+/** Inspect a NuGet-only handoff without relaxing the paired Maven/NuGet checks above. */
+export async function inspectRecursiveNugetPackage(root,receipt,identity,modelBytes)
+{
+	const settings={nuget:{name:"Lean.Structured",version:"1.0.0"}};
+	return (await readManagedPackages({root,receipt,identity,modelBytes,settings})).nuget;
+}
+async function readManagedPackages({root,receipt,identity,modelBytes,settings,artifact,namespace})
+{
 	const packages={},model=JSON.parse(modelBytes);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(settings).sort());
 	for(const p of receipt.packages)
 	{
@@ -89,6 +101,5 @@ export async function inspectManagedHandoff({root,receipt,identity,modelBytes,se
 		{const dll="lib/net8.0/"+m.assembly+".dll";assert.deepEqual(member(dll).subarray(0,2),Buffer.from("MZ"));facts.api={[dll]: sha256(member(dll))};}
 		packages[target]=facts;
 	}
-	assert.equal(packages.maven.runtime,packages.nuget.runtime);assert.equal(packages.maven.component,packages.nuget.component);
 	return packages;
 }

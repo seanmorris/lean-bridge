@@ -129,6 +129,19 @@ This does not establish an alias field. To replay the original uploads, run
 `node scripts/replay-candidate-jvm-recursive.mjs "$CANDIDATE_CHECKOUT" build/maven-alias-replay.json --nested-alias`
 with a new output filename.
 
+For C#, the [NuGet replay](../../../scripts/replay-candidate-dotnet-recursive.mjs) reconstructs
+both Lean authors and checks the installed DLL against the package contents, the
+relocated C# programs, and ten rejected C# callers. Run it against the immutable
+candidate with a new output filename:
+
+```sh
+node scripts/replay-candidate-dotnet-recursive.mjs "$CANDIDATE_CHECKOUT" build/nuget-recursive-replay.json
+```
+
+It requires both original uploads from the [targeted run](https://github.com/seanmorris/lean-bridge/actions/runs/48241332170).
+Use `--preflight` in place of the output path to check just the author inputs.
+Preflight does not qualify an installed package.
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
