@@ -42,6 +42,11 @@ export function checkOwnedNugetSurfaces(rows)
 export async function readOwnedNugetSurfaces(archives)
 {
 	assert.equal(archives.length,4);
+	return checkOwnedNugetSurfaces(await readPackageMetadata(project,"RecordSurface",archives));
+}
+/** Run an offline verifier-owned metadata reader; do not load packaged code into the CLR. */
+export async function readPackageMetadata(reader,entry,archives)
+{
 	const root=await mkdtemp(join(tmpdir(),"managed-assembly-reader-"));
 	try
 	{
@@ -58,11 +63,11 @@ export async function readOwnedNugetSurfaces(archives)
 			, NUGET_PACKAGES: join(root,"packages")};
 		const run=(args)=>execFileSync(dotnet,args,{cwd: root,env,encoding: "utf8",maxBuffer: 2<<20});
 		run([
-			"build",project,"--source",feed
+			"build",reader,"--source",feed
 			, "--artifacts-path",join(root,"artifacts"),"--output",output
 			, "--disable-build-servers","-p:UseSharedCompilation=false"
 			, "-p:NuGetAudit=false","-m:1","--verbosity","quiet"]);
-		return checkOwnedNugetSurfaces(JSON.parse(run([join(output,"RecordSurface.dll"),...archives])));
+		return JSON.parse(run([join(output,entry+".dll"),...archives]));
 	}
 	finally
 	{await rm(root,{recursive: true,force: true});}
