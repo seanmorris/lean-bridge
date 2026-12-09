@@ -1,14 +1,15 @@
-name: Exact Fin callbacks in four installed consumers
+name: Exact checked callbacks in four installed consumers
 on: create
 permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-callback-fin/{0}', github.sha) }}
-    name: Installed bounded callbacks in C#, Java, Kotlin and native PHP
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-managed-callback-fin/{0}', github.sha) || github.event.ref == format('ci/vo1224-managed-callback-subtype/{0}', github.sha)) }}
+    name: Installed checked callbacks in C#, Java, Kotlin and native PHP
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
+      KIND: ${{ startsWith(github.event.ref, 'ci/vo1224-managed-callback-subtype/') && 'subtype' || 'fin' }}
       CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
       LEAN_NUM_THREADS: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
@@ -70,7 +71,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-managed-callback-fin-checks.mjs
-          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" --preflight
+          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" --preflight "$KIND"
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
@@ -100,12 +101,12 @@ jobs:
           "$LEAN_BRIDGE_PHP" --version
           "$LEAN_BRIDGE_COMPOSER" --version
           sha256sum "$LEAN_BRIDGE_JAVA" "$LEAN_BRIDGE_JAVAC" "$LEAN_BRIDGE_KOTLINC" "$LEAN_BRIDGE_DOTNET" "$LEAN_BRIDGE_PHP" "$LEAN_BRIDGE_COMPOSER"
-          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" "$GITHUB_WORKSPACE/fin"
+          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" "$GITHUB_WORKSPACE/fin" "$KIND"
       - name: Retain the comparison, test output and Maven resolution evidence
         if: ${{ !cancelled() && (steps.builds.outcome == 'success' || steps.builds.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
         with:
-          name: managed-callback-fin-control-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: managed-callback-${{ env.KIND }}-control-${{ env.CANDIDATE }}-${{ github.sha }}
           path: |
             fin/comparison.json
             fin/*/*.json
@@ -116,7 +117,7 @@ jobs:
         if: steps.builds.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: managed-callback-fin-first-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: managed-callback-${{ env.KIND }}-first-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
           path: fin/first/evidence/ordinary/handoff/
           compression-level: 0
           retention-days: 30
@@ -125,7 +126,7 @@ jobs:
         if: steps.builds.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: managed-callback-fin-first-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: managed-callback-${{ env.KIND }}-first-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
           path: fin/first/evidence/reviewed/handoff/
           compression-level: 0
           retention-days: 30
@@ -134,7 +135,7 @@ jobs:
         if: steps.builds.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: managed-callback-fin-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: managed-callback-${{ env.KIND }}-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
           path: fin/second/evidence/ordinary/handoff/
           compression-level: 0
           retention-days: 30
@@ -143,7 +144,7 @@ jobs:
         if: steps.builds.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: managed-callback-fin-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: managed-callback-${{ env.KIND }}-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
           path: fin/second/evidence/reviewed/handoff/
           compression-level: 0
           retention-days: 30

@@ -243,6 +243,15 @@ use its numeric run and job IDs to check the four sets in sequence:
 node scripts/replay-candidate-managed-callback-fin.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" "$JOB_ID" build/managed-callback-fin-replay.json
 ```
 
+The companion subtype lane checks a callback returning a positive natural number
+and a Lean closure receiving one. The callers reject zero, then exercise the
+valid path again. For the reviewed route the verifier reads the exact submitted
+review from the candidate's Git tree and checks its digest against the
+[previously verified callback review](portable-checked.md). The ordinary build's
+compiler output is compared with that review; it never becomes the review.
+To inspect both author trees without running the builds, append `subtype` to
+the managed callback preflight command above.
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
