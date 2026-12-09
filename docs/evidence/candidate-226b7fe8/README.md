@@ -4,6 +4,11 @@ The [primitive and collection map](primitive-collection-map.md) links 4,760 requ
 
 ## What is left for #1224?
 
+The [Ruby and Rust subtype replay](portable-checked.md) adds four direct export
+results from packages already exercised by the installed callback clients.
+Both author routes returned an exact positive integer larger than a machine
+word, then returned one after a rejected call. No new CI build was required.
+
 The [installed Ticket-field receipt](npm-ticket-field.json) adds **10 positions**:
 JavaScript, TypeScript, a browser page, React and a dedicated worker on both
 author routes. The [field job](https://github.com/seanmorris/lean-bridge/actions/runs/48190010093/job/147915047093)

@@ -24,6 +24,15 @@ also check an exact value larger than a machine integer.
 This adds 36 cases: 12 each for checked records, erased proofs and subtypes.
 Repeated builds and additional Python versions provide checks, not extra cases.
 
+The [direct result replay](portable-subtype-result.json) adds **four separate cases**.
+The ordinary and reviewed releases of both the gem and the crate expose
+`callHost : (Positive → Positive) → Positive`. Their installed callers observe the
+export's return value, not just the value passed to the callback: they compare
+the result with `2^130 + 7`, reject zero as a recovery value and as a callback
+reply, then observe a successful return of one. The same checks pass after
+relocation. The function's argument is a callback, so this does not qualify
+a direct subtype parameter. Python's direct result was already covered.
+
 To replay, use a clean candidate checkout at `226b7fe8`, the verifier's locked
 dependencies, and Actions artifact read access. The outputs must be new files.
 
@@ -34,4 +43,6 @@ for suite in callback-checked-record callback-subtype; do
     "$suite.review.json" "$suite.receipt.json"
   cmp "$suite.receipt.json" "docs/evidence/candidate-226b7fe8/portable-$suite.json"
 done
+node scripts/replay-candidate-portable-subtype-result.mjs callback-subtype.review.json direct-result.json
+cmp direct-result.json docs/evidence/candidate-226b7fe8/portable-subtype-result.json
 ```

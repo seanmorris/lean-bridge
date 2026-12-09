@@ -14,6 +14,7 @@ import {addManagedFieldCells} from "./lib/candidate-managed-field-cells.mjs";
 import {addPortableFieldCells} from "./lib/candidate-portable-field-cells.mjs";
 import {addZendPriceCells} from "./lib/candidate-zend-price-cells.mjs";
 import {addPortableCheckedCells} from "./lib/candidate-portable-checked-cells.mjs";
+import {addPositiveExportResults} from "./lib/candidate-portable-subtype-result.mjs";
 import {addPortableNestedCells} from "./lib/candidate-portable-nested-cells.mjs";
 import {addPortableRecursiveCells} from "./lib/candidate-portable-recursive-cells.mjs";
 import {addPortableAliasCells} from "./lib/candidate-portable-alias-cells.mjs";
@@ -148,6 +149,7 @@ if(key==="226b7fe8")
 	addPhpWasmFieldCells(exact,ledger,read);
 	addZendPriceCells(exact,ledger,read);
 	addPortableCheckedCells(exact,ledger,read);
+	addPositiveExportResults(exact,ledger,read);
 	addPortableNestedCells(exact,ledger,read);
 	addPortableRecursiveCells(exact,ledger,read);
 	addPortableAliasCells(exact,ledger,read);
