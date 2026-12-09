@@ -1,6 +1,35 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "ownedWit": {
+    "pins": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "comparison": "15717ab269dfbe632f74108ea6d46953f036bf45fa4dbe6ce38b550560bd4cfc",
+      "builds": [
+        {
+          "run": 48199231377,
+          "job": 147946938077,
+          "upload": 16236901079,
+          "bytes": 246804589,
+          "zip": "b3bb0c20a78030d711e583bb61d9907b3b68f6c30e0f97f75076940b7632063a",
+          "acceptance": "3004e935ef21f302a1489e7727164f19d321aec9561e6b798317ba370ce38f41"
+        },
+        {
+          "run": 48201821241,
+          "job": 147955784482,
+          "upload": 16237912742,
+          "bytes": 246804590,
+          "zip": "643d60d9e4bf666f3930cce95f01fd5b439c7f770f873e57e3f9b21965f7a408",
+          "acceptance": "2de0adfc2f0b25c4c7d95d87c237e1cbc83c38825fb5da1620744576ed0caec2"
+        }
+      ]
+    },
+    "voComment": 6167
+  },
+  "ownedWitSites": {
+    "receipt": "57f1210eac0243cd90f3db6936977dd21becda63299b1fe61e5dd443fd64daf2",
+    "voComment": 6167
+  },
   "ownedNativePhp": {
     "receipt": "c1a8cc34bd9f6d763a34160af652ed4cc72d7b76e34c0bd72b52567815cd8293",
     "log": "c92dab2f8fdda8bca305619e9b53e6fd408c1bbd67a79b62bb5525ec4ce38fc5",
