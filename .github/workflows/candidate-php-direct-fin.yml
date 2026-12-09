@@ -1,0 +1,87 @@
+name: Exact native PHP Fin release packages
+on: create
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-direct-fin/{0}', github.sha) }}
+    name: Install both direct Fin Composer releases in weak and strict PHP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned Lean and PHP 8.3 CLI tools
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq php8.3-cli php8.3-common php8.3-zip php8.3-mbstring composer libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-php-direct-fin.mjs "$PWD" --preflight
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Run two independent builds and both relocated PHP strictness modes
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38 LEAN_BRIDGE_PHP=/usr/bin/php8.3 LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-php-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/php-direct-fin"
+      - name: Retain ordinary-source Composer packages and both original installations
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-direct-fin-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-direct-fin/ordinary-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain reviewed-ir Composer packages and both original installations
+        uses: actions/upload-artifact@v7
+        with:
+          name: php-direct-fin-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-direct-fin/reviewed-ir/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
