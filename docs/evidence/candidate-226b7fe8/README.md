@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,016 of 6,732 cases**. Of the 716 without an installed receipt, 682 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,030 of 6,732 cases**. Of the 702 without an installed receipt, 668 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [C/C++ and Composer packet checks](installed-record-fields.md#aliases-variants-and-lists-inside-packets) add 14 field cases. The installed programs inspect specific members of the returned packet, including an incremented alias and a list that remains unchanged when the caller mutates its input.
 
 The [Wasmtime](wit-direct-fin.json) and [PHP-Wasm](zend-direct-fin.json) receipts cover the last eight direct non-npm `Fin` parameter and result cases. See [language Fin evidence](language-fin.md) for the hosted jobs and replay commands.
 

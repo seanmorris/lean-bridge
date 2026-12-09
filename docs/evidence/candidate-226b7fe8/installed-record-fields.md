@@ -1,5 +1,24 @@
 # Reproduce an installed record-field check
 
+### Aliases, variants, and lists inside packets
+
+The [native job](https://github.com/seanmorris/lean-bridge/actions/runs/48237201040/job/148075112066) built both authoring routes twice and ran C and C++ applications against the original archives, then against a relocated installation. The [alias receipt](native-aliases-fields.json) checks that Lean increments the packet’s alias-valued count from 41 to 42 without changing the input. The [list receipt](native-lists-fields.json) checks the returned nested list, including its reversed order and empty element. These cover eight field cases.
+
+The [Composer job](https://github.com/seanmorris/lean-bridge/actions/runs/48238784709/job/148080414351) adds six cases. Its [alias caller](php-aliases-fields.json) checks the incremented count; the [variant caller](php-variants-fields.json) compares the returned variant and checks that changing the original events list leaves the returned list intact. Both run in weak and strict PHP, on both author routes and both clean builds. The two PHP modes count as one host.
+
+Replay the original upload for each suite using the verification checkout and a clean candidate checkout at `226b7fe8`. Supply a fresh output filename for each:
+
+```sh
+for suite in native-aliases native-lists; do
+  node scripts/replay-candidate-c-family-corpus.mjs "$CANDIDATE" "$suite" "$suite.fields.json"
+done
+for suite in php-aliases php-variants; do
+  node scripts/replay-candidate-php-container-fields.mjs "$CANDIDATE" "$suite" "$suite.fields.json"
+done
+```
+
+### Scalar and nested records
+
 The [downstream field jobs](https://github.com/seanmorris/lean-bridge/actions/runs/48075604906) use the Collections package on .NET, Rust, Ruby and Python. Each job builds both ways: from ordinary Lean source and from a reviewed binding interface. It repeats both builds in new directories. Each installed caller inspects a record of 19 scalar fields, changes field values, and shuffles a second record containing arrays of records. The public caller must observe the expected values after relocation.
 
 The first Python job stopped before installation: its offline feed was missing a required typing backport. The [Python-only recovery](https://github.com/seanmorris/lean-bridge/actions/runs/48077780555) stages and checks both pinned wheels before running the same caller. The verifier rejects the original failed job’s upload.

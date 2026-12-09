@@ -1,0 +1,124 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "396c0513078dd3d7f548bade3786bdc39f1a7caf8e83263de387b1b4b1e97973",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 104589377,
+    "conclusion": "success",
+    "digest": "sha256:c5b82da89d1f345663706fc38884cf0404704d6eb10547fe865b2bf8ef55e247",
+    "job": 148080414351,
+    "run": 48238784709,
+    "upload": 16253838034
+  },
+  "log": "2280158e3d64db013400bd0734bd020817e72777152cbae49b6346618f5b0962",
+  "originals": {
+    "first": {
+      "report": "3de04ea12f816488f9bd422da162505b7309db4cdde4eba20c0b036d0195c0c0",
+      "tap": "17cd35ee8f11fea91675795cc3db285b6d47a2cdcb3bdc4b7df619a3814c649b"
+    },
+    "second": {
+      "report": "db84b88cfe07fe964cf3edb7cd9c9b77f12550a96874e6ee0459e8016f40eb37",
+      "tap": "279febcadf7257fc83e6abb89ea40b971ff8647ff046d419be9322597fb3abd2"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51433768,
+        "path": "archives/lean-bridge-variants-api-1.0.0-linux-x86_64.zip",
+        "sha256": "7299fff5380e7757fcaa796f65df5c290c1a52f78e7b155bf71af54eb13bce0a"
+      },
+      "bindingIr": "ce88839a8ef088898e620d775e9f623e60779c60cd3afb3e05c3be00fffe8423",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 37686,
+          "weak": 37686
+        },
+        "faults": "7d30817b6320adfe7fe337be905d85d049a1a1c9056c8a4bd863b6b9bc60524b",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "91534d58dc9bb8af9f5b70bd1f91cbb955d85da5d9832646887da86d3390a3d1",
+        "members": [
+          {
+            "declaration": "lean:Variants.echo_nested",
+            "member": "current",
+            "position": "field",
+            "record": "lean:Variants.Packet",
+            "shape": "variant"
+          },
+          {
+            "declaration": "lean:Variants.echo_nested",
+            "member": "events",
+            "position": "field",
+            "record": "lean:Variants.Packet",
+            "shape": "list"
+          }
+        ],
+        "php": "8.3.6",
+        "request": "83afaa7fb2e4fe97a27f81399b65e6e79a7ce8f5cea5c4f2e8ab09f046ed75cb",
+        "sources": {
+          "strict": "a180fc21ba92c817b6fbae677a673ef21ec84d4274c5b32b76c7e0be43b9dd27",
+          "weak": "b210a48280792bf5967e9c641c2922f5c9a2fa757e55b888fd1a833773ff8b17"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "3c5ad3f1b099122797e5dbb695129a4c475f43a46cd232a2bf6cd437288537ab",
+      "path": "ordinary-source",
+      "receipt": "ed020d76d2b0448b346b7cb9651e06ffaf71e69fd5510cd4dc0a0a3b0d466afc",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "d82c80a4b687d4fddaa744554227cabcc799b9ad39148b11d3733e5f72dd01d8"
+    },
+    {
+      "archive": {
+        "bytes": 51440302,
+        "path": "archives/lean-bridge-variants-api-1.0.0-linux-x86_64.zip",
+        "sha256": "c09c35a6f377fdab14afb8ad2b7b976bd298fa633821c18935db0d36c1679015"
+      },
+      "bindingIr": "67bf49ea0de42c7576f08fa1e5eab41822268565a7dc9898ed3b4572ab5be846",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 37686,
+          "weak": 37686
+        },
+        "faults": "7d30817b6320adfe7fe337be905d85d049a1a1c9056c8a4bd863b6b9bc60524b",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "78b05b80292fc8a92fd66afdc7220b0b2c0d31ac8ddec0b2ad6335eb45ae70ab",
+        "members": [
+          {
+            "declaration": "lean:Variants.echo_nested",
+            "member": "current",
+            "position": "field",
+            "record": "lean:Variants.Packet",
+            "shape": "variant"
+          },
+          {
+            "declaration": "lean:Variants.echo_nested",
+            "member": "events",
+            "position": "field",
+            "record": "lean:Variants.Packet",
+            "shape": "list"
+          }
+        ],
+        "php": "8.3.6",
+        "request": "83afaa7fb2e4fe97a27f81399b65e6e79a7ce8f5cea5c4f2e8ab09f046ed75cb",
+        "sources": {
+          "strict": "9c4800dd56517d2064a098ac86a49594c66ef25bf5ce56779e44a26f95a2eed3",
+          "weak": "8ac46ea24e79bfa795d42fa2b72958dd0aece42ac24026ba21a1a4416b17a125"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "95515cdd266270845571ba7efcd339480f4dc34efa2f4808f78a44b61d25622c",
+      "path": "reviewed-ir",
+      "receipt": "340b1a0d2a8ec036cd14d795d4e7b49bdc7832032f6efa772e9c636df01cbdd9",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "9f070cc653adb72891fce69b575170732598fff404cb9521448e5745798e1dc3"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-php-container-field",
+  "source": "b210a48280792bf5967e9c641c2922f5c9a2fa757e55b888fd1a833773ff8b17",
+  "suite": "php-variants",
+  "test": "fe3d2db381d39e51be49badad6c5b25769638913027335180f18f29ae03f548e",
+  "verifier": "34434595e99d74db90b8e3102b170fc2cac9164e"
+}

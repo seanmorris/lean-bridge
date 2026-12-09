@@ -1,0 +1,110 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "bbf333cf6808e8c19f358e41571e947f3aafac265aba2df757286d50c3d5d93e",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 104655056,
+    "conclusion": "success",
+    "digest": "sha256:43e6676599acf022d002a066880376bef265c85b5791ed889d71c81b273ecc15",
+    "job": 148080414351,
+    "run": 48238784709,
+    "upload": 16253942695
+  },
+  "log": "2280158e3d64db013400bd0734bd020817e72777152cbae49b6346618f5b0962",
+  "originals": {
+    "first": {
+      "report": "af46efc8b54522ba20255cd7364207e96ae71480668fb8e6f0216b0f53029f5c",
+      "tap": "3eb8d4b9514302adee314bf632c958df11715b6a4efa509ffcc4d5161127c4d3"
+    },
+    "second": {
+      "report": "8c8f33ff9a7eadd722cd9ca91bcfa15808b2b9a4717f11530fd3f5b683076a34",
+      "tap": "88da2fa9bf1e23142e50547c81490205c7978eede303196ef6a9c7445cd7efb3"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51423843,
+        "path": "archives/lean-bridge-aliases-api-1.0.0-linux-x86_64.zip",
+        "sha256": "45a233b61015444bc0f69e7ca8ab43d1652e973180219bdf5057c4e237efa4c2"
+      },
+      "bindingIr": "9b78a5a10b675dd8520a46ebdd3d5efd857f8c5f12470c4a8cd86970062ea991",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 12532,
+          "weak": 12532
+        },
+        "faults": "cd202748ad213f1e6b8e5bb2b187c73f07891d29c33ee8841ce4d4b06b8e1cb9",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "5dfc170c0fdbea800e887c552208101342f9b2aacfdb0851c26128337fd83c2e",
+        "members": [
+          {
+            "declaration": "lean:Aliases.change_packet",
+            "member": "count",
+            "position": "field",
+            "record": "lean:Aliases.Packet",
+            "shape": "alias"
+          }
+        ],
+        "php": "8.3.6",
+        "request": "ffd02a5575f4b6bd1246b2c2473c5a1fb123c45d072bb5f96933077c4545559e",
+        "sources": {
+          "strict": "7e8e6d1cb14ac8a1ef1c8a2080b4c8fbe35072307cb563c26f0bc604d4cc3101",
+          "weak": "412734322ba4980f9bbf0ab968702454c4ae9c8e43caca13cfa4e968a41ab24d"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "984483f2ff402b0b2e7df664dd4cc4832f856c3f692f085c90520b9a8967b484",
+      "path": "ordinary-source",
+      "receipt": "b036f97fcd82daa43fb347ca91f3a1d0dc39efca7ee87ef1cfc9e8c1cc7911ab",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "aa7b3a14ca6687b32671a00e3e1c3d3ec3b4a3a5ea57e5eee11238f88e18da7c"
+    },
+    {
+      "archive": {
+        "bytes": 51431615,
+        "path": "archives/lean-bridge-aliases-api-1.0.0-linux-x86_64.zip",
+        "sha256": "a0e23954aacbecd7354b562a0d26a52de1c041696f74f057c2330f9dd5a02efa"
+      },
+      "bindingIr": "301a4f13cc7bcd2001e0add75a232b65ee17ce41425098b1b115b621774764e0",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 12532,
+          "weak": 12532
+        },
+        "faults": "cd202748ad213f1e6b8e5bb2b187c73f07891d29c33ee8841ce4d4b06b8e1cb9",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "a49f7a6c73eb43c02d445feea8f9e46392dcdb1f611742229a2e8d9d7caa6540",
+        "members": [
+          {
+            "declaration": "lean:Aliases.change_packet",
+            "member": "count",
+            "position": "field",
+            "record": "lean:Aliases.Packet",
+            "shape": "alias"
+          }
+        ],
+        "php": "8.3.6",
+        "request": "52d6afc82154ddcfadb4949dd5b3ea19dc4d4dbfd426769e475e667a871b69b7",
+        "sources": {
+          "strict": "929a0443b0af078afd177cdfc777a2cab1fe238de401e65ccb9bbe37381d52e5",
+          "weak": "9ab4494fa02b94c286a5b02a2cd4eba6aaab76618dc3cecf3cf9e974f1d9549a"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "8932fd9268f53e1c9a9033246a21d9b2ff35a1b75a9bcf0cf419249f84d64cc1",
+      "path": "reviewed-ir",
+      "receipt": "bbe64f11844b09c155e08c0b445e52c5bdc5aa89a7ab43e641dea6eb1a2dc275",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "8af99f5dcaf0cc248b9e0f7399fac1ab5f913ab6c2600b205396e6584bbfba5d"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-php-container-field",
+  "source": "412734322ba4980f9bbf0ab968702454c4ae9c8e43caca13cfa4e968a41ab24d",
+  "suite": "php-aliases",
+  "test": "981013a87656192c479c18e16c9001608c27f67c061fbf2ac978f22255bcb7d4",
+  "verifier": "34434595e99d74db90b8e3102b170fc2cac9164e"
+}
