@@ -57,3 +57,14 @@ export function managedReplyKeys(rawParent,r){
 	assert.equal(receipts.size,2);assert.equal(new Set(ids).size,8);
 	assert.equal(r.comparison,hash(Object.fromEntries(routes.map(k=>[k,hash(groups[k])]))));return ids;
 }
+
+export function addManagedReplyCells(exact,ledger,read){
+	const pin=ledger.managedOptionFin;if(!pin)return 0;
+	assert.equal(ledger.candidate,corpusCandidate);assert.equal(pin.parent,parentHash);assert.equal(ledger.managedCallbackFin.sha256,parentHash);
+	const name="managed-option-fin",raw=read(name),r=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(r));
+	assert.equal(pin.sha256,"03f00d3da66e4562d12e07af33f607effce1ec0554b93fcc7cb55bdc67669071");assert.equal(sha256(raw),pin.sha256);
+	assert.deepEqual([pin.hosted,pin.log,pin.comparison,pin.voComment],[r.hosted,r.log,r.comparison,6323]);
+	assert.deepEqual(pin.verification,{run:48351993799,job:148474784840,artifact:16307648138});
+	const ks=managedReplyKeys(read("managed-callback-fin"),r);for(const k of ks)assert.ok(!exact.has(k),k);
+	for(const k of ks)exact.set(k,{evidence:name,voComment:pin.voComment});return ks.length;
+}

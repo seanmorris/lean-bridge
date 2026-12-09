@@ -3,11 +3,21 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addManagedCheckedCells,managedCheckedKeys} from "../../scripts/lib/candidate-managed-checked-cells.mjs";
-import {managedReplyParent,managedReplyKeys} from "../../scripts/lib/candidate-managed-reply-cells.mjs";
+import {addManagedReplyCells,managedReplyParent,managedReplyKeys} from "../../scripts/lib/candidate-managed-reply-cells.mjs";
 import {addPortableOwnedFieldCells} from "../../scripts/lib/candidate-portable-owned-field-cells.mjs";
 
 const read=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url));
 const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("managed-callback-subtype"));
+test("checked host replies require both directional witnesses and both distinct archive builds",()=>{
+	const parent=read("managed-callback-fin"),file="managed-option-fin",r=JSON.parse(read(file)),cells=new Map();
+	assert.equal(addManagedReplyCells(cells,ledger,read),8);assert.ok([...cells.keys()].every(k=>k.endsWith("/callback-result")));
+	assert.equal(addManagedReplyCells(new Map(),{...ledger,managedOptionFin:null},read),0);
+	const badParent=structuredClone(ledger);delete badParent.managedCallbackFin;assert.throws(()=>addManagedReplyCells(new Map(),badParent,read));
+	const corrupt=structuredClone(r);corrupt.records["reviewed-ir"].second.trial.clients.java.observations[1].relocated="";
+	assert.throws(()=>managedReplyKeys(parent,corrupt));assert.throws(()=>addManagedReplyCells(new Map(),ledger,k=>k===file?Buffer.from(canonicalJson(corrupt)):read(k)));
+	const missing=structuredClone(r);delete missing.records["ordinary-source"].second;assert.throws(()=>managedReplyKeys(parent,missing));
+	assert.throws(()=>addManagedReplyCells(cells,ledger,read));assert.equal(cells.size,8);
+});
 test("portable field accounting requires the real replay and never partially adds duplicate cells",()=>{
 	const none={...ledger};delete none.portableOwnedFields;
 	assert.equal(addPortableOwnedFieldCells(new Map(),none,read),0);
