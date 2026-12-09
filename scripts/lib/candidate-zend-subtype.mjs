@@ -28,6 +28,12 @@ export function zendSubtypeDeclarations(ir,refinements){
 		assert.deepEqual(sites["Subtypes."+name],{parameters:[{kind:"subtype",constructor:"Subtypes."+constructor}],result:projected});
 	return sites;
 }
+export function checkShippedZendSubtypeModel(model,sites,inputs,route){
+	assert.equal(model.profile,"php-wasm-copied-v1");assert.equal(model.pointerBits,32);
+	assert.equal(model.exports.length,12);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),sites);
+	assert.equal(model.sourceIdentity.exportConfigurationSource,canonicalJson(inputs.config(route)));
+	assert.deepEqual(model.sourceIdentity.modules.filter(s=>s.module==="Subtypes").map(s=>s.source.sha256),[inputs.sources["generated:Subtypes.lean"]]);
+}
 export async function zendSubtypeInputs(cwd){
 	assert.equal(await realpath(cwd),await realpath(process.cwd()));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
@@ -51,13 +57,16 @@ export async function zendSubtypeInputs(cwd){
 		const bounds=await readFile(new URL("../../tests/fixtures/candidate-zend-subtype/bounds.php",import.meta.url));
 		sources["generated:Subtypes.lean"]=sha256(project["Subtypes.lean"]);sources["generated:consumer.php"]=sha256(source);sources["verifier:bounds.php"]=sha256(bounds);
 		const {request}=await (await load("tests/helpers/php-wasm-fin-fixtures.mjs")).phpWasmFinCaller(f);
-		const configure=async(root,route)=>{
-			assert.ok(["ordinary-source","reviewed-ir"].includes(route));await mkdir(root);
-			for(const [n,b] of Object.entries(project))await writeFile(join(root,n),b,{flag:"wx"});
-			const reviewed=route==="reviewed-ir",cfg={schemaVersion:1,modules:["Subtypes"],targets:zendSubtypeSettings,...reviewed?{}:{exports:f.exports,contracts:f.contracts,specializations:f.specializations}};
-			await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(cfg),{flag:"wx"});
-			if(reviewed)await writeFile(join(root,"api.binding-ir.json"),canonicalJson(review),{flag:"wx"});return cfg;
+		const config=route=>{
+			assert.ok(["ordinary-source","reviewed-ir"].includes(route));return {schemaVersion:1,modules:["Subtypes"],targets:zendSubtypeSettings,
+				...route==="reviewed-ir"?{}:{exports:f.exports,contracts:f.contracts,specializations:f.specializations}};
 		};
-		return {load,sources,review,client:{[host]:source},bounds:{[host]:bounds},refinements,configure,request};
+		const configure=async(root,route)=>{
+			const cfg=config(route);await mkdir(root);
+			for(const [n,b] of Object.entries(project))await writeFile(join(root,n),b,{flag:"wx"});
+			await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(cfg),{flag:"wx"});
+			if(route==="reviewed-ir")await writeFile(join(root,"api.binding-ir.json"),canonicalJson(review),{flag:"wx"});return cfg;
+		};
+		return {load,sources,review,client:{[host]:source},bounds:{[host]:bounds},refinements,config,configure,request};
 	}finally{for(const fn of cleanup.reverse())await fn();}
 }

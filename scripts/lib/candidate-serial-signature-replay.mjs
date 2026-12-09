@@ -16,11 +16,12 @@ const hash=x=>sha256(canonicalJson(x)),passes=["first","second"],file="package-s
 export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,lane){
 	const {host,pins,settings}=lane;assert.ok(directFinRoutes.includes(route));
 	const tree=pins.trees[route],reviewed=route==="reviewed-ir",review=inputs.review;
-	assert.equal(hash(inputs.sources),pins.sources);assert.equal(hash(review),pins.reviewSha);composerDeclarations(id,review);
+	const declarations=lane.declarations??(ir=>composerDeclarations(id,ir));
+	assert.equal(hash(inputs.sources),pins.sources);assert.equal(hash(review),pins.reviewSha);declarations(review);
 	const group=await readTrialJson(join(root,"group.json"));
 	assert.deepEqual([group.candidate,group.verifier,group.route,group.sources,group.bounds],[corpusCandidate,verifier,route,inputs.sources,{[host]:sha256(inputs.bounds[host])}]);
 	lane.tools(group.tools);
-	const config={schemaVersion:1,modules:[composerSignatures[id].module],...reviewed?{}:inputs.ordinary,targets:settings};
+	const config=lane.config?lane.config(route):{schemaVersion:1,modules:[composerSignatures[id].module],...reviewed?{}:inputs.ordinary,targets:settings};
 	await assertTrialNames(root,["group.json","handoff","second-handoff",...passes]);const records={};
 	for(const [i,pass] of passes.entries()){
 		const dir=join(root,pass),handoff=join(root,i?"second-handoff":"handoff"),defaults=id==="defaults";
@@ -34,7 +35,8 @@ export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,
 		assert.equal(bytes.toString(),canonicalJson(model));assert.equal(model.bindingIrSha256,binding);assert.equal(reviewedContractDifference(review,model.bindingIr),null);
 		assert.equal(model.sourceIdentity.sourceTreeSha256,tree);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
 		if(reviewed){const v=model.sourceIdentity.reviewedBindingIr;assert.deepEqual([v.path,v.sourceSha256,v.source],["api.binding-ir.json",pins.reviewSha,canonicalJson(review)]);}
-		let contract=composerDeclarations(id,model.bindingIr);
+		let contract=declarations(model.bindingIr);
+		if(lane.checkModel)lane.checkModel(model,contract);
 		if(defaults){
 			contract=await lane.defaults({dir,model,reviewed});
 		}else if(id==="dependent"){

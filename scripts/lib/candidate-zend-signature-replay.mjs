@@ -9,16 +9,20 @@ import {zendFinArchives} from "./candidate-zend-direct-fin.mjs";
 import {openZendPackages,checkZendRecords} from "./candidate-zend-direct-fin-replay.mjs";
 import {checkZendSignatureExecutions,verifyZendDefaultDocuments,wrapSignaturePhp,zendSignatureHost as host,zendSignaturePins,zendSignatureRequest,zendSignatureSettings} from "./candidate-zend-signatures.mjs";
 import {replaySignatureRoute} from "./candidate-serial-signature-replay.mjs";
+import {zendSubtypeSettings,zendSubtypePins,zendSubtypeDeclarations,checkZendSubtypeExecutions,checkShippedZendSubtypeModel} from "./candidate-zend-subtype.mjs";
 export function checkZendSignatureClient(id,inputs,client,archives){
 	assert.deepEqual(client.archives,archives);
 	assert.deepEqual(client.rows.map(r=>[r.id,r.source]),[["original",sha256(inputs.client[host])],["boundary",sha256(inputs.bounds[host])]]);
 	assert.notEqual(client.rows[0].record,client.rows[1].record);
-	for(const row of client.rows){assert.match(row.record,/^[a-f0-9]{64}$/u);checkZendSignatureExecutions(id,row.id,row.executions);}
+	for(const row of client.rows){
+		assert.match(row.record,/^[a-f0-9]{64}$/u);
+		if(id==="subtype")checkZendSubtypeExecutions(row.id,row.executions);else checkZendSignatureExecutions(id,row.id,row.executions);
+	}
 	return {archives,observations:client.rows.map(({id,source,executions})=>({id,source,executions}))};
 }
 export async function replayZendSignatureRoute(root,id,route,verifier,origin,inputs){
-	assert.ok(Object.hasOwn(zendSignaturePins,id));
-	const settings=zendSignatureSettings(id);
+	const sub=id==="subtype";assert.ok(sub||Object.hasOwn(zendSignaturePins,id));
+	const settings=sub?zendSubtypeSettings:zendSignatureSettings(id);
 	const sources={};for(const [k,b] of [["original",inputs.client[host]],["boundary",inputs.bounds[host]]])
 		sources[k]=Object.fromEntries(["weak","strict"].map(m=>[m,wrapSignaturePhp(b,m)]));
 	const {generateCopiedPhpZendAdapter}=await inputs.load("src/backends/php/copied-zend.mjs");
@@ -26,7 +30,8 @@ export async function replayZendSignatureRoute(root,id,route,verifier,origin,inp
 		const zend=generateCopiedPhpZendAdapter(model.bindingIr,{integerBits:32});
 		assert.equal(api,zend["src/Api.php"]);return model.bindingIr.declarations.map(d=>d.id);
 	};
-	return replaySignatureRoute(root,id,route,verifier,origin,inputs,{host,pins:zendSignaturePins[id],settings,archives:ps=>zendFinArchives(ps,settings[host]),
+	return replaySignatureRoute(root,id,route,verifier,origin,inputs,{host,pins:sub?zendSubtypePins:zendSignaturePins[id],settings,archives:ps=>zendFinArchives(ps,settings[host]),
+		...sub?{config:inputs.config,declarations:ir=>zendSubtypeDeclarations(ir,inputs.refinements),checkModel:(m,s)=>checkShippedZendSubtypeModel(m,s,inputs,route)}:{},
 		tools(tools){assert.match(tools.node,/^v22\./u);for(const k of ["lock","nodeSha","chromium","runtime"])assert.match(tools[k],/^[a-f0-9]{64}$/u);},
 		async defaults({dir,model,reviewed}){
 			const {optionalParameterPhpWasmRecordNames:names}=await inputs.load("tests/helpers/optional-parameter-packages.mjs");
@@ -36,7 +41,7 @@ export async function replayZendSignatureRoute(root,id,route,verifier,origin,inp
 		},
 		async packages({dir,handoff,receipt,model,bytes,release,group,reviewed}){
 			assert.equal(model.schemaVersion,reviewed?3:2);
-			const {packages,replayContext:ctx}=await openZendPackages({dir,handoff,receipt,modelBytes:bytes,release,group},{settings:settings[host],declarations,sources,request:k=>zendSignatureRequest(id,k)});
+			const {packages,replayContext:ctx}=await openZendPackages({dir,handoff,receipt,modelBytes:bytes,release,group},{settings:settings[host],declarations,sources,request:sub?inputs.request:k=>zendSignatureRequest(id,k)});
 			if(id==="defaults")for(const [n,h] of Object.entries(release.contract.records)){
 				const packed=ctx.set.files["component/package/compiled/"+n];
 				assert.ok(packed,n);assert.equal(packed.sha256,h,n);
