@@ -19,6 +19,7 @@ test("both ABI installations, author routes and independent relocated clients mu
 	for(const mutate of [
 		r=>{delete r.evidence["311"];}
 		, r=>{r.evidence["312"].passes.pop();}
+		, r=>{r.evidence["311"].passes[1]=r.evidence["311"].passes[0];}
 		, r=>{r.evidence["312"].independent.reviewed.relocated="0".repeat(64);}
 		, r=>{r.evidence["311"].trial.releases.peer=r.evidence["311"].trial.releases.ordinary;}
 		, r=>{r.evidence["311"].independent.ordinary.report.observed.boundaries=[];}

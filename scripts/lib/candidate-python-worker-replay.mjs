@@ -1,10 +1,10 @@
 /** @file Reconstruct every original wheel handoff and exercise a separate offline Python application. */
 import assert from "node:assert/strict";
-import {copyFile,link,mkdir,mkdtemp,readFile,readdir,realpath,rm} from "node:fs/promises";
+import {mkdtemp,readFile,realpath,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {validatePackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
+import {assertTrialNames as names,readTrialJson as json,restoreTrialHandoff} from "./candidate-trial-handoff.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {pythonWorkerInputs,pythonWorkerRoutes,readPythonWorkerPackage} from "./candidate-python-worker-packages.mjs";
 import {checkPythonWorkerTrials,pythonWorkerInstalled,pythonWorkerTap,pythonWorkerVersions} from "./candidate-python-worker-trials.mjs";
@@ -29,9 +29,7 @@ export const pythonWorkerSpec={
 	]
 	, uploads: {wheels: ["python-worker-wheels-"+corpusCandidate+"-",144]}
 };
-const json=async path=>{const raw=await readFile(path),value=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(value));return value;};
 const hash=v=>sha256(canonicalJson(v));
-const names=async(dir,want)=>assert.deepEqual((await readdir(dir)).sort(),[...want].sort());
 /**
  * Materialize only the two wheel names listed in the candidate package set.
  *
@@ -43,16 +41,7 @@ const names=async(dir,want)=>assert.deepEqual((await readdir(dir)).sort(),[...wa
  */
 export async function restorePythonWorkerHandoff(contents,base,route,work,inventory)
 {
-	await mkdir(work);const archive=join(work,"archives");await mkdir(archive);const f=join(base,route+"-receipt.json");
-	const r=await json(f);validatePackageSetReceipt(r);assert.equal(r.packages.length,2);
-	await copyFile(f,join(work,"package-set-receipt.json"));await copyFile(join(base,route+"-receipt.sha256"),join(work,"package-set-receipt.json.sha256"));
-	for(const p of r.packages)
-	{
-		assert.equal(p.artifacts.length,1);const [a]=p.artifacts,match=a.path.match(/^archives\/([A-Za-z0-9+_.-]+\.whl)$/u);
-		assert.ok(match);assert.match(a.sha256,/^[a-f0-9]{64}$/u);const src=a.sha256+".whl",meta={name: match[1],bytes: a.bytes};
-		if(Object.hasOwn(inventory,src))assert.deepEqual(meta,inventory[src]);else inventory[src]=meta;
-		await link(join(contents,src),join(archive,match[1]));
-	}
+	await restoreTrialHandoff("whl",contents,base,route,work,inventory);
 }
 /**
  * Reproduce the two observed builds for each CPython ABI, then independently install the wheels.

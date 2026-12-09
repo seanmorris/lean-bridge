@@ -2,7 +2,11 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **5,950 of 6,732 cases**. Of the 782 without an installed receipt, 748 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **5,968 of 6,732 cases**. Of the 764 without an installed receipt, 730 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [Rust worker run](https://github.com/seanmorris/lean-bridge/actions/runs/48223698143/job/148030006311) produced the same four Cargo archives twice: ordinary, reviewed and peer components plus their shared runtime. The [downstream application](../../../tests/fixtures/candidate-rust-workers/main.rs) took a `Box` and returned a distinct `Dial` through a callback, exercised typed failure and recovery, and checked task and stream behavior. Each executable ran without source, registry or compiler and then ran again from a different directory. The [receipt](rust-workers.json) adds 18 direct positions. Its local replay checked the package contents and both original build logs; it did not run a local Rust compiler.
+
+To verify the original Rust upload, run `node scripts/replay-candidate-rust-workers.mjs 48223698143 148030006311 build/rust-workers-replay.json` with a new output file. To compile the downstream program again as well, set `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO` to the Rust 1.90.0 executables, point `CARGO_HOME` at a cache prepared with the candidate's `node scripts/warm-rust-task-deps.mjs`, and add `--compile-client`.
 
 The [Python worker run](https://github.com/seanmorris/lean-bridge/actions/runs/48221544832/job/148022705019) built identical wheels twice on each of CPython 3.11.18 and 3.12.16. An independent [pip consumer](../../../tests/fixtures/candidate-python-workers/public.py) ran against the original wheels on 3.11.16 and 3.12.14, before and after relocation. The [receipt](python-workers.json) adds 18 positions across the two author routes: four direct host-object positions plus typed failures, declared errors, tasks, asynchronous iteration and cancellation. The caller installs the two component packages; pip resolves their runtime dependency. To replay, set `PY311` and `PY312` to absolute interpreter paths and run `node scripts/replay-candidate-python-workers.mjs 48221544832 148022705019 build/python-workers-replay.json` with a new output path.
 

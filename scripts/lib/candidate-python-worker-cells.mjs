@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {objectWorkerPositions} from "./candidate-object-worker-positions.mjs";
 import {pythonWorkerVerifier} from "./candidate-python-worker-replay.mjs";
 import {checkPythonWorkerTrials,pythonWorkerVersions} from "./candidate-python-worker-trials.mjs";
 
@@ -13,10 +14,7 @@ const hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[a-f0-9]{64}$/
  */
 export function pythonWorkerPositions()
 {
-	return ["ordinary-source","reviewed-ir"].flatMap(path=>[
-		...["parameter","result","callback-parameter","callback-result"].map(pos=>["python","host-object",path,pos].join("/"))
-		, ...["eio","declared-error","task","async-iterator","cancellation"].map(shape=>["python",shape,path,"signature"].join("/"))
-	]);
+	return objectWorkerPositions("python");
 }
 /**
  * Verify the compact observations against the actual job, release comparison and exact archive pins.
@@ -36,11 +34,13 @@ export function addPythonWorkerCells(exact,ledger,read)
 	assert.equal(r.comparison,p.comparison);digest(r.comparison);
 	assert.equal(sha256(Object.keys(r.inputs).sort().map(k=>k+"\0"+r.inputs[k]+"\n").join("")),"f478fd61bb0c28f0a561daa48ec42d26bf8068070f86674fb9d7aa4896f29c44");
 	const floors={},wheels={};
+	assert.deepEqual(Object.keys(p.taps).sort(),["311","312"]);
 	for(const o of [r.evidence,r.interpreters])assert.deepEqual(Object.keys(o).sort(),["311","312"]);
 	for(const f of ["311","312"])
 	{
 		const {trial,passes,independent,interpreter}=r.evidence[f];digest(interpreter);digest(r.interpreters[f].binary);
 		assert.equal(r.interpreters[f].version,pythonWorkerVersions[f].join("."));assert.equal(passes.length,2);
+		assert.deepEqual(passes.map(v=>v.tap),p.taps[f]);
 		floors[f]=passes.map(v=>{digest(v.tap);assert.equal(v.trial,hash(trial));return v.trial;});
 		checkPythonWorkerTrials(f,[trial,trial]);
 		assert.deepEqual(Object.keys(independent).sort(),["ordinary","reviewed"]);

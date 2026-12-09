@@ -144,6 +144,16 @@
     }
   },
   "pythonWorkers": {
+    "taps": {
+      "311": [
+        "d4cd562ed99b436938e4eff2fa3f394b25a500f1dad2722c97a54e26bf30a591",
+        "f38974e9c335317bd1353a3490a01a7eb8dbf7ff58df12db4c40324436c2dc41"
+      ],
+      "312": [
+        "7a4f9c2393a8e8225cf1d73add2c4c8f6829f063b3f73a676ab876a7142f4179",
+        "d9fbb53f42647a5d23b0798d7d95be3e121a25998b15b6782619c357d3cf054e"
+      ]
+    },
     "run": 48221544832,
     "job": 148022705019,
     "upload": 16245852279,
@@ -153,6 +163,27 @@
     "log": "1206b2544bb103f725e92b2e81c6108ad279a5bd09855ffe240c9ed1d7ea91da",
     "comparison": "db7ee8af891f355fb1ea9bf4f88640e053ff4803a63bfa2198815b702cfc580f",
     "receipt": "f7aab1f68fc2865f370898d1c74e064b036226a09c0f8538227069b73714e9f2"
+  },
+  "rustWorkers": {
+    "builds": [
+      {
+        "tap": "cb9d232504711f935b1fbecd193bd5aa0984df70da373f8ef776fefca0f4806f",
+        "trial": "539e2f90fcb12f0644f11fdfbdad0e1a000937e83a0d4c151d5ac347eb66141b"
+      },
+      {
+        "tap": "d6eadb048671a44e52f15f22c1ba745a0184e6c3960f96fc8706e81d442d76c6",
+        "trial": "f1ae109688121acc6db046488ae4692e9e4a4284028dba62e8ea09ce794a02ea"
+      }
+    ],
+    "run": 48223698143,
+    "job": 148030006311,
+    "upload": 16245994360,
+    "zip": "5e8bc8b11310857c191ea0dcf0cfed1109826ec605d4572ad1d5f7d357ecc63b",
+    "bytes": 51660499,
+    "voComment": 6188,
+    "log": "1acdb943657994db0a4dae888a049bc408fa5ccad60a1b11c3c1065b0c227984",
+    "comparison": "a9d207d59bcd598b9be7705a9eaaf79507b36f044fe0354185bf87003ffb8916",
+    "receipt": "7efd850090fefd7c3be575bc83c562d7b6b788a2cf9a3773ff6f9522990d8384"
   },
   "ownedWit": {
     "pins": {
