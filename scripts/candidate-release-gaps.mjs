@@ -111,7 +111,7 @@ import {addClrHostFieldCells} from "./lib/candidate-clr-host-field-cells.mjs";
 import {addJvmHostFieldCells} from "./lib/candidate-jvm-host-field-cells.mjs";
 import {addJvmPacketFields} from "./lib/candidate-jvm-packet-cells.mjs";
 import {addNugetPacketFields} from "./lib/candidate-nuget-packet-cells.mjs";
-import {addPortablePacketFields} from "./lib/candidate-portable-packet-cells.mjs";
+import {addPortablePacketFields,addPortableRecursiveFields} from "./lib/candidate-portable-packet-cells.mjs";
 import {addManagedDependentCells} from "./lib/candidate-managed-dependent-cells.mjs";
 import {addManagedDefaultCells} from "./lib/candidate-managed-defaults-cells.mjs";
 import {addPortableDefaultCells} from "./lib/candidate-portable-defaults-cells.mjs";
@@ -247,6 +247,7 @@ if(key==="226b7fe8")
 	addJvmPacketFields(exact,ledger,read);
 	addNugetPacketFields(exact,ledger,read);
 	addPortablePacketFields(exact,ledger,read);
+	addPortableRecursiveFields(exact,ledger,read);
 	addManagedDependentCells(exact,ledger,read);
 	addManagedDefaultCells(exact,ledger,read);
 	addPortableDefaultCells(exact,ledger,read);

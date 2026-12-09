@@ -3,9 +3,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
 import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-nuget-packet-cells.mjs";
-import {addPortablePacketFields,portablePacketKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
+import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,portableRecursiveFieldKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("only six installed recursive fields qualify; repeated routes or callers cannot fill another cell",()=>{
+	const name="portable-recursive-field",want=["python","ruby","rust"].flatMap(h=>["ordinary-source","reviewed-ir"].map(r=>h+"/recursive/"+r+"/field")).sort();
+	const m=new Map();assert.equal(addPortableRecursiveFields(m,ledger,read),6);assert.deepEqual([...m.keys()].sort(),want);
+	const conflict=new Map([[want.at(-1),"prior"]]);assert.throws(()=>addPortableRecursiveFields(conflict,ledger,read));assert.deepEqual([...conflict],[[want.at(-1),"prior"]]);
+	for(const change of [r=>{r.suites.recursive.fields[0].member="child";},r=>{delete r.hosted.uploads["recursive-second-reviewed-ir"];},
+		r=>{r.suites.recursive.records["ordinary-source"].first.trial.clients.ruby[0].observations.pop();},
+		r=>{r.suites.recursive.records["reviewed-ir"].second.trial.clients.rust[0].probes.errors[1].code="E0432";}]){
+		const r=JSON.parse(read(name));change(r);assert.throws(()=>portableRecursiveFieldKeys(r));
+	}
+	assert.throws(()=>portableRecursiveFieldKeys(JSON.parse(read("portable-packet-fields"))));
+});
 const suites=[
 	["nuget-packet-fields","nugetPacketFields",addNugetPacketFields,nugetPacketKeys,["dotnet"],[
 		r=>{r.suites.aliases.originals.second.launches["reviewed-ir"].launches[1].stdout="";},

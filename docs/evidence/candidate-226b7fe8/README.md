@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,402 of 6,732 cases**. Of the 330 without an installed receipt, 296 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,408 of 6,732 cases**. Of the 324 without an installed receipt, 290 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [recursive field run](https://github.com/seanmorris/lean-bridge/actions/runs/48338110099/job/148424672115) adds six cases. Python, Ruby, and Rust callers passed a tree inside a record, changed the input after the call, and checked that the returned tree still had its own contents. They also exercised an empty branch, a twelve-level tree, rejection, and recovery. The [independent replay](https://github.com/seanmorris/lean-bridge/actions/runs/48340886430/job/148434678045) checked the native adapter layout and public interfaces in all four wheel, gem, and crate sets. The [receipt](portable-recursive-field.json) covers only `Envelope.tree` on the two author routes.
 
 The [CPython Rack run](https://github.com/seanmorris/lean-bridge/actions/runs/48335329159/job/148414678503) adds two host-object field cases. A Python caller passed two distinct objects through a Lean record, recovered from invalid inputs and exceptions, and checked object identity after relocation. Both author routes ran twice on Python 3.11 and 3.12. An [independent replay](https://github.com/seanmorris/lean-bridge/actions/runs/48337063985/job/148420940318) checked the original wheel contents, dependency resolution, and caller reports before producing the [compact receipt](python-host-fields.json).
 
