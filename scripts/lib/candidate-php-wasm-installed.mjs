@@ -49,9 +49,9 @@ export function wasmInstallObservations(suite,row,set,libs)
 				assert.equal(o.api,"/vendor/"+set.composerSettings.name+"/src/Api.php");assert.deepEqual(o.positions,["parameter","result","field","callback-parameter","callback-result"]);
 				counts.add(o.checks);continue;
 			}
-			assert.equal(o.word_bits,32); assert.equal(o.primitives.length,19); assert.equal(new Set(o.primitives.map(p=>p.name)).size,19);
-			assert.ok(o.primitives.every(p=>p.checks>0)); assert.equal(o.api,"/vendor/"+set.composerSettings.name+"/src/Api.php");
-			if(packet)checkZendPacketObservation(suite,o);else assert.ok(o.checks>40000);
+			assert.equal(o.word_bits,32);assert.equal(o.api,"/vendor/"+set.composerSettings.name+"/src/Api.php");
+			if(packet)checkZendPacketObservation(suite,o);
+			else{assert.equal(o.primitives.length,19);assert.equal(new Set(o.primitives.map(p=>p.name)).size,19);assert.ok(o.primitives.every(p=>p.checks>0));assert.ok(o.checks>40000);}
 			counts.add(o.checks);
 			if(record)
 			{assert.ok(o.checks>190000 && o.calls>4300 && o.rejections>=67);assert.equal(o.records,7);assert.equal(o.documentation,row.documentation.stdout);}

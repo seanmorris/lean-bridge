@@ -36,8 +36,12 @@ for(const [suite,[,fixture,flag,title]] of Object.entries(zendPacketSuites)){
 			const record=ir.types.find(t=>t.name==="Packet");record.fields.find(f=>f.name===(alias?"count":"current")).type={kind:"primitive",name:"bool"};
 			assert.throws(()=>zendPacketMembers(suite,ir,src));
 		}
-		const ok={php:"8.4.1",checks:20001,aliases:27,families:7,constructors:18,calls:4001,rejected:51};
-		checkZendPacketObservation(suite,ok);for(const edit of [{php:"8.3.1"},{checks:0},alias?{aliases:1}:{rejected:0}])assert.throws(()=>checkZendPacketObservation(suite,{...ok,...edit}));
+		const source=caller("weak","ordinary-source"),raw=alias?source.match(/\$cases = \[([\s\S]*?)\n\];/u)[1]:source.match(/\$primitives = \[([^\]]+)\];/u)[1];
+		const names=[...raw.matchAll(alias?/'([a-z0-9]+)' =>/gu:/'([a-z0-9]+)'/gu)].map(m=>m[1]);
+		if(alias)names.push(...[...source.matchAll(/\$cases\['(\w+)'\] = \$cases\['\w+'\]/gu)].map(m=>m[1]));
+		const primitives=alias?names.map(name=>({name,checks:1})):names;
+		const ok={php:"8.4.1",checks:20001,aliases:27,families:7,constructors:18,calls:4001,rejected:51,primitives};
+		checkZendPacketObservation(suite,ok);for(const edit of [{php:"8.3.1"},{checks:0},{primitives:primitives.slice(1)},{primitives:primitives.map(()=>primitives[0])},alias?{aliases:1}:{rejected:0}])assert.throws(()=>checkZendPacketObservation(suite,{...ok,...edit}));
 	});
 	const cwd=process.env.LEAN_BRIDGE_ZEND_PACKET_INPUT;
 	if(cwd)test(suite+" stages the frozen test byte-for-byte and imports its real install helper",async t=>{

@@ -19,6 +19,9 @@ export function zendPacketMembers(suite,ir,source){
 export function checkZendPacketObservation(suite,o){
 	assert.ok(Object.hasOwn(zendPacketSuites,suite));const alias=suite==="php-wasm-aliases";
 	assert.equal(o.php,"8.4.1");
+	const names=["unit","bool","uint8","uint16","uint32","uint64","int8","int16","int32","int64","nat","int","float32","float64","string","bytes","char","usize","isize"];
+	if(alias){assert.deepEqual(o.primitives.map(p=>p.name).sort(),[...names].sort());assert.ok(o.primitives.every(p=>Number.isSafeInteger(p.checks)&&p.checks>0));}
+	else assert.deepEqual(o.primitives,names);
 	if(alias){assert.equal(o.aliases,27);assert.ok(o.checks>5000);}
 	else{assert.deepEqual([o.families,o.constructors],[7,18]);assert.ok(o.checks>20000&&o.calls>4000&&o.rejected>50);}
 }

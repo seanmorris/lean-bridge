@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets-variants/{0}', github.sha)) }}
     name: Install wasm32 PHP signature releases in Node and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 340
@@ -68,7 +68,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/bootstrap-toolchains.sh --lean-only
-          if [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-packets/$GITHUB_SHA" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-packets/$GITHUB_SHA" || "$GITHUB_REF_NAME" == "ci/vo1224-zend-packets-variants/$GITHUB_SHA" ]]; then
             LEAN_BRIDGE_ZEND_PACKET_INPUT="$PWD" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-packet-checks.mjs
           else
             LEAN_BRIDGE_ZEND_SIGNATURE_INPUT="$PWD" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-signature-checks.mjs
@@ -121,7 +121,7 @@ jobs:
         run: test -s build/candidate-runtime/php-wasm-runtime/runtime.json
       - name: Run both clean defaults builds in Node and Chromium
         id: defaults
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref != format('ci/vo1224-zend-packets/{0}', github.sha) }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref != format('ci/vo1224-zend-packets/{0}', github.sha) && github.event.ref != format('ci/vo1224-zend-packets-variants/{0}', github.sha) }}
         timeout-minutes: 95
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh defaults
       - name: Retain defaults ordinary-source releases and both original installations
@@ -204,7 +204,7 @@ jobs:
           retention-days: 30
       - name: Install both variants packet builds in Node and Chromium
         id: variants
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && (github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets-variants/{0}', github.sha)) }}
         timeout-minutes: 85
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh variants
       - name: Retain variants packet releases and original installed callers
