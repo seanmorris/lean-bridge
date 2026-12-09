@@ -13,6 +13,7 @@ import {rustPairInputs} from "./lib/candidate-rust-pair-inputs.mjs";
 import {pairHash} from "./lib/candidate-rust-pair-archives.mjs";
 import {readRustPairTrial} from "./lib/candidate-rust-pair-trial.mjs";
 import {reinstallRustPair,rustPairOrigin,rustPairSpec} from "./lib/candidate-rust-pair-replay.mjs";
+import {rustPairReceiptKeys} from "./lib/candidate-rust-pair-receipt.mjs";
 const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);const cwd=await realpath(checkout);
 const git=(...a)=>execFileSync("git",a,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);
 assert.equal(git("status","--porcelain","--untracked-files=no").length,0);const inputs=rustPairInputs(p=>git("show","HEAD:"+p));
@@ -47,4 +48,5 @@ const records=await withBoundedCandidateArchive(a,null,160,async root=>{
 });
 const r={schemaVersion:1,scope:"installed-rust-gauge-pair-fields",candidate,producer:rustPairSpec.verifier,hosted:origin.hosted,log:origin.log,
 	comparison:origin.comparison,upload:{id:a.id,bytes:a.size_in_bytes,digest:a.digest},tools,records};
+assert.equal(rustPairReceiptKeys(r,{...origin,upload:{id:a.id,bytes:a.size_in_bytes,digest:a.digest}}).length,2);
 const raw=canonicalJson(r);await writeFile(resolve(dest),raw,{flag:"wx"});console.log("Verified independent Rust Pair receipt "+sha256(raw));
