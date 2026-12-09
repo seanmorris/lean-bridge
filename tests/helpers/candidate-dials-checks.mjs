@@ -9,6 +9,17 @@ import {rubyImmediateKeys,addRubyImmediateCells} from "../../scripts/lib/candida
 import {checkDialsCargoGraph,dialsCratePair,rustCursorLine} from "../../scripts/lib/candidate-rust-immediate-install.mjs";
 import {checkRustDialsInstall} from "../../scripts/lib/candidate-rust-dials-archive.mjs";
 import {checkPhpDialsRuns,phpDialsBoundary,phpDialsPackage} from "../../scripts/lib/candidate-php-immediate-install.mjs";
+import {rustImmediateKeys,addRustImmediateCells} from "../../scripts/lib/candidate-rust-immediate-cells.mjs";
+
+test("Cargo credits only two signatures, after the ordered independent builds and a separate install",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const r=JSON.parse(read("rust-immediate")),l=JSON.parse(read("ledger")),exact=new Map(),keys=dialsRoutes.map(x=>"rust/iterator/"+x+"/signature");
+	assert.deepEqual(rustImmediateKeys(r),keys);assert.equal(addRustImmediateCells(exact,{},()=>assert.fail()),0);
+	assert.equal(addRustImmediateCells(exact,l,read),2);assert.deepEqual([...exact.keys()],keys);
+	for(const f of [v=>{v.routes["ordinary-source"].trials.pop();},v=>{v.reinstalled["reviewed-ir"].runs.original.state="open";},v=>{v.hosted.run=l.rustImmediate.verification.run;}]){
+		const bad=structuredClone(r);f(bad);assert.throws(()=>rustImmediateKeys(bad));
+	}
+});
 
 test("native PHP immediate observations include process shutdown and distinguish two Unit items from exhaustion",()=>{
 	const inputs={client:"original",boundary:"boundary"},original={source:sha256(inputs.client),stdout:"",state:"closed"};
