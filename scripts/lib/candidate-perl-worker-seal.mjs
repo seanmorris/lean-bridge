@@ -7,6 +7,11 @@ export function perlWorkerSealedEntry(manifest,source,xs){
 	assert.equal(manifest.hostImports?.profile,"native-perl-task-v1");assert.ok(!manifest.ownedValues);
 	return sealedEntry(manifest,source,xs);
 }
+export function perlPairSealedEntry(manifest,source,xs){
+	assert.ok(["LeanBridge::Gauge","LeanBridge::Inspector"].includes(manifest.module));
+	assert.equal(manifest.hostImports?.profile,"native-perl-host-v1");assert.ok(!manifest.hostImports.resourceLedger&&!manifest.ownedValues);
+	return sealedEntry(manifest,source,xs);
+}
 /** The frozen generic CPAN tracer already checks this owned-value loader when it installs TariffQuotes. */
 export function perlTariffSealedEntry(manifest,source,xs){
 	assert.equal(manifest.module,"LeanBridge::TariffQuotes");assert.ok(!manifest.hostImports);
@@ -24,7 +29,13 @@ function sealedEntry(manifest,source,xs){
 }
 /** Observe the installed inventory, then let the independent checker validate it against archive bytes. */
 export function observeWorkerPerlTrace(manifest,installation,files,base,loader){
-	const relative=manifest.module.replaceAll("::","/"),sealed=perlWorkerSealedEntry(manifest,loader,installation.outputSha256);
+	return observeTrace(manifest,installation,files,base,perlWorkerSealedEntry(manifest,loader,installation.outputSha256));
+}
+export function observePairPerlTrace(manifest,installation,files,base,loader){
+	return observeTrace(manifest,installation,files,base,perlPairSealedEntry(manifest,loader,installation.outputSha256));
+}
+function observeTrace(manifest,installation,files,base,sealed){
+	const relative=manifest.module.replaceAll("::","/");
 	const seen=path=>{const entry=files[base+path];assert.ok(entry,"missing installed "+path);return entry.sha256;};
 	const payload=Object.keys(manifest.files).filter(p=>p.startsWith("lib/")).map(p=>{
 		const path=p.slice(4),digest=seen(path);
