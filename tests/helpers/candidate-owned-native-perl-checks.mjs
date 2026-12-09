@@ -7,8 +7,23 @@ import {ownedCheckedRecordNativeSelection} from "./owned-checked-record-native-f
 import {checkOwnedNativeC,checkOwnedNativeCpp,checkOwnedPerlRecords} from "../../scripts/lib/candidate-owned-native-perl-api.mjs";
 import {compareNativePerlRoute} from "../../scripts/lib/candidate-native-perl-build-pair.mjs";
 import {perlAbis} from "../../scripts/lib/native-perl-candidate.mjs";
+import {addNativePerlPairCells,nativePerlNewPositions} from "../../scripts/lib/candidate-native-perl-pair-cells.mjs";
+import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 
 const options={transferredInputs: true,anchoredResults: true,hostCallbacks: true};
+test("no single build, foreign candidate, or nested resource can qualify a release position",()=>{
+	const native=nativePerlNewPositions("native"),perl=nativePerlNewPositions("perl");
+	assert.deepEqual([new Set(native).size,new Set(perl).size],[28,24]);
+	assert.ok([...native,...perl].every(k=>!k.includes("/proof/")||!k.endsWith("/result")));
+	assert.ok([...native,...perl].every(k=>!k.includes("/resource/")||!k.includes("callback")));
+	assert.ok(perl.includes("perl/checked-record/reviewed-ir/field"));
+	const exact=new Map(),ledger={candidate: corpusCandidate,ownedNativePerlPairs: {perl: {voComment: 1,builds: [{}]}}};
+	const unread=()=>{throw new Error("unexpected read");};
+	assert.equal(addNativePerlPairCells(exact,{candidate: corpusCandidate},unread),0);
+	assert.throws(()=>addNativePerlPairCells(exact,ledger,unread),{code: "ERR_ASSERTION"});
+	assert.throws(()=>addNativePerlPairCells(exact,{...ledger,candidate: "0".repeat(40)},unread),{code: "ERR_ASSERTION"});
+	assert.equal(exact.size,0);
+});
 const changed=(raw,from,to)=>{
 	const s=raw.toString();assert.ok(s.includes(from),"test did not match "+from);
 	return Buffer.from(s.replace(from,to));

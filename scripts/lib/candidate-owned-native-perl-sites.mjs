@@ -16,6 +16,16 @@ const callers={
 };
 const one=arr=>{assert.equal(arr.length,1);return arr[0];};
 /**
+ * Identify the reviewed installed client, independent of the producer's reported hash.
+ *
+ * @param host - Public C, C++ or Perl API.
+ * @param full - Full rather than result-only API.
+ */
+export function nativePerlCallerHash(host,full)
+{
+	assert.ok(Object.hasOwn(callers,host));return callers[host][full?0:1];
+}
+/**
  * Read regular members in one gzip traversal, without extracting paths or native binaries to disk.
  *
  * @param file - Verified release archive.
@@ -66,7 +76,7 @@ function caller(host,full,read)
 {
 	const ext=host==="perl"?"pl":host,name=(full?"installed":"result-only")+"."+ext;
 	const raw=read("tests/fixtures/structured-types/owned-checked-record-"+name),digest=sha256(raw);
-	assert.equal(digest,callers[host][full?0:1]);return digest;
+	assert.equal(digest,nativePerlCallerHash(host,full));return digest;
 }
 /**
  * Check source-free and relocated runs without sharing counts across languages or Perl ABIs.

@@ -5,6 +5,7 @@ import {ownedCheckedRecordHostedLanes,ownedCheckedRecordHostedRoutes as routes} 
 import {compareOwnedBuilds} from "./owned-clean-build-comparison.mjs";
 import {perlAbis,perlCandidateChecks} from "./native-perl-candidate.mjs";
 import {ownedModuleSource} from "./candidate-owned-record-model.mjs";
+import {nativePerlCallerHash} from "./candidate-owned-native-perl-sites.mjs";
 
 const digest=v=>{assert.equal(typeof v,"string");assert.match(v,/^[a-f0-9]{64}$/u);};
 const hash=v=>sha256(canonicalJson(v)),hosts=p=>p==="native"?["c","cpp"]:["perl"];
@@ -58,7 +59,9 @@ function checkTrial(profile,candidate,a,replay)
 			const pkg=host==="perl"?"LeanBridge-OwnedCheckedRecords-1.000":slug+"-1.0.0-"+host;
 			const matched=br.archives.filter(v=>v.path==="archives/"+pkg+".tar.gz");
 			assert.equal(matched.length,1);assert.equal(client.archive,matched[0].sha256);
-			digest(client.caller);digest(client.api.header);
+			assert.equal(client.caller,nativePerlCallerHash(host,full));digest(client.api.header);
+			assert.deepEqual(client.api.claim,["owned_checked_records_ticket_t holder;","mpz_srcptr quota;"]);
+			assert.deepEqual(Object.keys(client.api.signatures).sort(),full?["callback","cb","claimFor","echo","input","result"]:["claimFor","input","result"]);
 			if(host==="perl")
 			{
 				const counts={};
@@ -67,6 +70,8 @@ function checkTrial(profile,candidate,a,replay)
 					counts[abi+"/"+mode]=full?202:9;assert.equal(br.checks[abi+"/bin/perl/"+mode],full?202:9);
 				}
 				assert.deepEqual(client.matrix,counts);digest(client.perl.module);digest(client.xs.xs);
+				assert.deepEqual([client.perl.claim,client.perl.grant,client.perl.booking],
+					[["holder","quota"],full?["holder","weight","limit"]:null,full?["holder","window"]:null]);
 			}
 			else
 			{

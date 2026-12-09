@@ -182,6 +182,18 @@ node scripts/replay-candidate-perl-callables.mjs --structured 48101585950 147602
 
 ### Collecting the remaining owned checked-record evidence
 
+The C/C++ and Perl gates require **two independent workflow dispatches** at the candidate commit. Each dispatch builds all four configurations: ordinary and reviewed, each with a full and a result-only API. The verifier compares the release archives themselves, not the outer Actions ZIPs. For Perl, every prebuilt shared object must match the object installed for that ABI. The XS fallback is compiled locally; each trial records its cold and warm hashes without requiring the two runners’ local linker outputs to be identical.
+
+For each dispatch, collect the original upload with `node scripts/check-native-perl-candidate.mjs LANE COMMIT RUN NEW_DIRECTORY`, where `LANE` is `native` or `perl`. Then run `node scripts/replay-candidate-native-perl-sites.mjs LANE COMMIT DIRECTORY ACCEPTANCE_SHA256 NEW_REPLAY.json` against the accepted bundle. Keep the printed replay digest. To compare the two trials:
+
+```sh
+node scripts/compare-candidate-native-perl-sites.mjs "$lane" "$commit" \
+  first/acceptance.json first-sites.json "$first_replay_sha256" \
+  second/acceptance.json second-sites.json "$second_replay_sha256" comparison.json
+```
+
+The native comparison supports 28 new C/C++ positions; the Perl comparison supports 24. Both cover the two authoring routes. Neither language group earns credit from its sibling. A callback taking a record that contains a resource does not count as a callback taking the resource directly. Historical controls, an upload by itself, or a single build do not change the candidate total.
+
 The [PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48194794341/job/147931636462) built and tested ordinary and reviewed packages in full and result-only modes. Its authenticated upload adds **24 cases**: 10 [checked-record cases](owned-php-wasm.json), 6 resource and 2 subtype [cases](owned-php-wasm-shapes.json), and 6 [proof-erasure cases](owned-php-wasm-proof.json). To reproduce them in a new directory:
 
 ```sh
