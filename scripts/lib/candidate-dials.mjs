@@ -23,7 +23,8 @@ export const dialsRoutes=["ordinary-source","reviewed-ir"];
 const ticket={protocol:{open:"TicketPulls.tickets",next:"TicketPulls.nextTicket",close:"TicketPulls.closeTicket"},effect:"EIO"};
 const ticketExports=["TicketPulls.issue","TicketPulls.readTicket","TicketPulls.tickets","TicketPulls.closedTickets"];
 export function checkDialsProtocols(observed){assert.deepEqual(observed,protocols);}
-export function checkJvmDialsProtocols(observed){assert.deepEqual(observed,[...protocols,ticket]);}
+export function checkManagedDialsProtocols(observed){assert.deepEqual(observed,[...protocols,ticket]);}
+export {checkManagedDialsProtocols as checkJvmDialsProtocols};
 export const dialsOrdinaryRubyTree="a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a45f82795443f9caf70298";
 export function dialsSites(ir,target){
 	assert.equal(ir.schemaVersion,3);

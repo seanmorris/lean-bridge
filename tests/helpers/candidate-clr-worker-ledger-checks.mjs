@@ -2,7 +2,20 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {addClrWorkerCells,clrWorkerKeys} from "../../scripts/lib/candidate-clr-worker-cells.mjs";
+import {addClrImmediateCells,clrImmediateKeys} from "../../scripts/lib/candidate-clr-immediate-cells.mjs";
 import {checkClrWorkerTrial,workerHash} from "../../scripts/lib/candidate-clr-worker-replay.mjs";
+test("C# sync iterators require both original NuGet archives, fresh installations and actual typed boundaries",()=>{
+	const ledger=JSON.parse(read("ledger")),map=new Map(),keys=["ordinary-source","reviewed-ir"].map(p=>"dotnet/iterator/"+p+"/signature");
+	assert.equal(addClrImmediateCells(map,{},read),0);assert.equal(addClrImmediateCells(map,ledger,read),2);assert.deepEqual([...map.keys()],keys);
+	const conflict=new Map([[keys[1],1]]);assert.throws(()=>addClrImmediateCells(conflict,ledger,read));assert.equal(conflict.size,1);
+	const r=JSON.parse(read("clr-immediate"));for(const mutate of [
+		x=>{x.hosted.uploads["reviewed-ir"].id=x.hosted.uploads["ordinary-source"].id;},
+		x=>{x.routes["ordinary-source"].trials.pop();},x=>{x.routes["ordinary-source"].trials[0].semantic.sites.pop();},
+		x=>{x.reinstalled["reviewed-ir"].assembly={};},x=>{x.reinstalled["ordinary-source"].native={};},
+		x=>{x.reinstalled["ordinary-source"].observations.original.runs.shutdown.state="open";},
+		x=>{x.reinstalled["ordinary-source"].observations.boundary.runs.boundary.stdout="empty:False";}
+	]){const bad=structuredClone(r);mutate(bad);assert.throws(()=>clrImmediateKeys(bad));}
+});
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
 const r=JSON.parse(read("clr-workers")),ledger=JSON.parse(read("ledger"));
 test("both CLR author routes admit only the two direct and two callback positions",()=>{

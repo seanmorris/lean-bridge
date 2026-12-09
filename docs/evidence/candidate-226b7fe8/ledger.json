@@ -1959,6 +1959,34 @@
       "artifact": 16321276505
     }
   },
+  "clrImmediate": {
+    "sha256": "b63234c60dc75624c55a3af68e7ce5b2a6a9e4a9534606a0a42811b8c1cf9bf1",
+    "comparison": "d9c179857ed586da58bdb559e98356b01ae83b7d15cbb426a0b3b58963ce82b2",
+    "hosted": {
+      "attempt": 1,
+      "job": 148563413232,
+      "run": 48376742217,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 102829509,
+          "digest": "sha256:9913cd3b6ba2ff01377c06f7706162f018ef4aa99382596b80127199f1304fea",
+          "id": 16322292416
+        },
+        "reviewed-ir": {
+          "bytes": 102860685,
+          "digest": "sha256:5241bf866b4d3d00b53987deb9db85d99d7bc103f8f6932ed75ae3a7545ddb4d",
+          "id": 16322302449
+        }
+      }
+    },
+    "log": "3038790f2056aa638c696a6a3a6b0104fe145f576ea69d4804aa2b89cb32316a",
+    "voComment": 6338,
+    "verification": {
+      "run": 48379587038,
+      "job": 148573614455,
+      "artifact": 16322958326
+    }
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
