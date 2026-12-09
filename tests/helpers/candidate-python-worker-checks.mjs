@@ -1,8 +1,9 @@
 /** @file Refuse wrong interpreter floors, partial wheel trials, missing callers and different runtime dependencies. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {expectedPythonWorkerSites,pythonWorkerInputs,pythonWorkerRoutes} from "../../scripts/lib/candidate-python-worker-packages.mjs";
@@ -10,6 +11,25 @@ import {pythonWorkerBehavior} from "../../scripts/lib/candidate-python-worker-cl
 import {checkPythonWorkerTrials,pythonWorkerInstalled,pythonWorkerTap} from "../../scripts/lib/candidate-python-worker-trials.mjs";
 import {checkTrialBuildOrder} from "../../scripts/lib/candidate-trial-origin.mjs";
 import {addPythonWorkerCells,pythonWorkerPositions} from "../../scripts/lib/candidate-python-worker-cells.mjs";
+
+test("both ABI installations, author routes and independent relocated clients must match the original trial",()=>{
+	const load=k=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+k+".json",import.meta.url));
+	const ledger=JSON.parse(load("ledger")),original=JSON.parse(load("python-workers")),map=new Map();
+	assert.equal(addPythonWorkerCells(map,ledger,load),18);assert.deepEqual([...map.keys()],pythonWorkerPositions());
+	for(const mutate of [
+		r=>{delete r.evidence["311"];}
+		, r=>{r.evidence["312"].passes.pop();}
+		, r=>{r.evidence["312"].independent.reviewed.relocated="0".repeat(64);}
+		, r=>{r.evidence["311"].trial.releases.peer=r.evidence["311"].trial.releases.ordinary;}
+		, r=>{r.evidence["311"].independent.ordinary.report.observed.boundaries=[];}
+		, r=>{r.interpreters["312"].version=r.interpreters["311"].version;}
+		, r=>{r.hosted.artifact++;}
+	]){
+		const r=structuredClone(original);mutate(r);const bytes=Buffer.from(canonicalJson(r));
+		const l=structuredClone(ledger);l.pythonWorkers.receipt=sha256(bytes);const exact=new Map();
+		assert.throws(()=>addPythonWorkerCells(exact,l,()=>bytes),{code: "ERR_ASSERTION"});assert.equal(exact.size,0);
+	}
+});
 
 test("the worker preflight pins both actual callers, author routes and the builder",async()=>{
 	const read=p=>execFileSync("git",["show",corpusCandidate+":"+p]);

@@ -1,0 +1,814 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "client": "d1b27b96ba5fcfbac76969f999a9373320308603d9095c445c9ca4aa3dcd2adb",
+  "comparison": "db7ee8af891f355fb1ea9bf4f88640e053ff4803a63bfa2198815b702cfc580f",
+  "evidence": {
+    "311": {
+      "independent": {
+        "ordinary": {
+          "cold": "e09b0665e32db3f72748b1e96d0f914469123bdf95e558eb9cb6350e3258df6c",
+          "relocated": "e09b0665e32db3f72748b1e96d0f914469123bdf95e558eb9cb6350e3258df6c",
+          "report": {
+            "installed": {
+              "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "lean-meter": "2.0.1",
+              "lean-meter-peer": "2.0.1",
+              "lean_meter": "d7b3748a79e7bc9f3e2fa01a7b7eda5870d6ec154af6ef8cdbb83e99be959e8d",
+              "lean_meter_peer": "542b5f121cfcdc95aa559923632ade396117114c11f02aeaaae4c84674b8dee9"
+            },
+            "observed": {
+              "boundaries": [
+                0,
+                4294967295
+              ],
+              "caught": [
+                "uint32",
+                "uint32",
+                "invalid-reply",
+                "callback-exception",
+                "eio",
+                "typed-step",
+                "io-step",
+                "scope-cancelled"
+              ],
+              "seen": [
+                0
+              ]
+            },
+            "python": [
+              3,
+              11,
+              16
+            ]
+          }
+        },
+        "reviewed": {
+          "cold": "27823cae43908718826e494f055221d5e363f05d9607b06546c13784f53007fa",
+          "relocated": "27823cae43908718826e494f055221d5e363f05d9607b06546c13784f53007fa",
+          "report": {
+            "installed": {
+              "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "lean-meter": "2.0.1",
+              "lean-meter-peer": "2.0.1",
+              "lean_meter": "406460af3e61d9df26ea2e1f95985f8d6351a44b26e39ae65f4b6b9006d0a011",
+              "lean_meter_peer": "542b5f121cfcdc95aa559923632ade396117114c11f02aeaaae4c84674b8dee9"
+            },
+            "observed": {
+              "boundaries": [
+                0,
+                4294967295
+              ],
+              "caught": [
+                "uint32",
+                "uint32",
+                "invalid-reply",
+                "callback-exception",
+                "eio",
+                "typed-step",
+                "io-step",
+                "scope-cancelled"
+              ],
+              "seen": [
+                0
+              ]
+            },
+            "python": [
+              3,
+              11,
+              16
+            ]
+          }
+        }
+      },
+      "interpreter": "22e747b1e8a04719d4af2094133a0479b33728d2e4d03ab01539064dc6f45cfb",
+      "passes": [
+        {
+          "tap": "d4cd562ed99b436938e4eff2fa3f394b25a500f1dad2722c97a54e26bf30a591",
+          "trial": "5409ca96ee0aabb52a7f8c19ae5c503d42306c0dad12d04ee6c8319eb54bf1cf"
+        },
+        {
+          "tap": "f38974e9c335317bd1353a3490a01a7eb8dbf7ff58df12db4c40324436c2dc41",
+          "trial": "5409ca96ee0aabb52a7f8c19ae5c503d42306c0dad12d04ee6c8319eb54bf1cf"
+        }
+      ],
+      "trial": {
+        "clients": {
+          "ordinary": {
+            "cold": "764ea923eaea3e8b83cfd93d0f4c2aa8d27cba411645702bee28522fa9878140",
+            "relocated": "764ea923eaea3e8b83cfd93d0f4c2aa8d27cba411645702bee28522fa9878140",
+            "report": {
+              "installed": {
+                "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean-meter": "2.0.1",
+                "lean-meter-peer": "2.0.1",
+                "lean_meter": "d7b3748a79e7bc9f3e2fa01a7b7eda5870d6ec154af6ef8cdbb83e99be959e8d",
+                "lean_meter_peer": "542b5f121cfcdc95aa559923632ade396117114c11f02aeaaae4c84674b8dee9"
+              },
+              "observed": {
+                "boundaries": [
+                  0,
+                  4294967295
+                ],
+                "caught": [
+                  "uint32",
+                  "uint32",
+                  "invalid-reply",
+                  "callback-exception",
+                  "eio",
+                  "typed-step",
+                  "io-step",
+                  "scope-cancelled"
+                ],
+                "seen": [
+                  0
+                ]
+              },
+              "python": [
+                3,
+                11,
+                18
+              ]
+            }
+          },
+          "reviewed": {
+            "cold": "faf1ad9bc98a19e616ecb1976bac4737bb526e6d7ff9d2a83b9e2beccd2130b3",
+            "relocated": "faf1ad9bc98a19e616ecb1976bac4737bb526e6d7ff9d2a83b9e2beccd2130b3",
+            "report": {
+              "installed": {
+                "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean-meter": "2.0.1",
+                "lean-meter-peer": "2.0.1",
+                "lean_meter": "406460af3e61d9df26ea2e1f95985f8d6351a44b26e39ae65f4b6b9006d0a011",
+                "lean_meter_peer": "542b5f121cfcdc95aa559923632ade396117114c11f02aeaaae4c84674b8dee9"
+              },
+              "observed": {
+                "boundaries": [
+                  0,
+                  4294967295
+                ],
+                "caught": [
+                  "uint32",
+                  "uint32",
+                  "invalid-reply",
+                  "callback-exception",
+                  "eio",
+                  "typed-step",
+                  "io-step",
+                  "scope-cancelled"
+                ],
+                "seen": [
+                  0
+                ]
+              },
+              "python": [
+                3,
+                11,
+                18
+              ]
+            }
+          }
+        },
+        "releases": {
+          "ordinary": {
+            "binary": "516e7280fc9a77f2e204f5bc64956c5befbcbf1d75616cc2ecad53307dc35b68",
+            "binding": "972c642cb866300fe73d0db5cd7e1cd9a95fd1d814736f2dd87e7390ee410754",
+            "broker": {
+              "bytes": 51310997,
+              "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+              "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            },
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "elaboration": "d09c8526e716fe7a94cae1230e07b603a3f3c9446ecc7b972b5146badfcd5379",
+            "identity": "7380e4e1a53a8f56989b91bfe15f54239069f3d433502a9fe19c1cca854e71f7",
+            "manifest": "d7b3748a79e7bc9f3e2fa01a7b7eda5870d6ec154af6ef8cdbb83e99be959e8d",
+            "publicIr": "83d67c83bd9c0b392a79b64e1cf0481911cf2a3ad32ea8de1cbc719c228806b7",
+            "receipt": "8b57276a9edd8408799debd28284d523124e3f9e6d5998daf34e12d3ebafb631",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "runtimeVersion": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+            "sites": {
+              "callback": "bridge:Retained_host3_Box_to_host3_Box",
+              "signatures": [
+                [
+                  "Workshop.readLevel",
+                  "read_level",
+                  "IO",
+                  "value",
+                  null,
+                  [
+                    "error:IO.Error",
+                    "error:PythonHostException"
+                  ]
+                ],
+                [
+                  "Workers.relay",
+                  "relay",
+                  "BaseIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:TaskIO.Error",
+                    "error:PythonCallbackException"
+                  ]
+                ],
+                [
+                  "Workers.outcome",
+                  "outcome",
+                  "pure",
+                  "promise",
+                  "Task",
+                  []
+                ],
+                [
+                  "Workers.reject",
+                  "reject",
+                  "EIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:EIO.Workers.reject"
+                  ]
+                ],
+                [
+                  "Workers.openCursor",
+                  "open_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openCursor"
+                  ]
+                ],
+                [
+                  "Workers.openErrorCursor",
+                  "open_error_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openErrorCursor"
+                  ]
+                ]
+              ],
+              "slots": [
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box"
+              ]
+            },
+            "source": "d3c4a4ea154ceef913d934e56960486bb33d7a68ce26459103af830e5295ae38",
+            "tag": "cp311-cp311-linux_x86_64",
+            "wheel": {
+              "bytes": 49084,
+              "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+              "sha256": "70e035ccfa64418feb98e5434570ba6c3e64a0c0a4c8fa23988c32f1002365f1"
+            }
+          },
+          "peer": {
+            "binary": "1914de05ecc561e5d875be69b69358b379cc8660602c28ab6b775735dd98bb26",
+            "binding": "2bbaf77fa84f3ae7fe3fff5d8b998f7d371e97e9be27b752bbf45a35ed2ea9eb",
+            "broker": {
+              "bytes": 51310997,
+              "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+              "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            },
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "elaboration": "ec086a06edc9147a922f51f2d05ddf28efb4e4f24110b30134354a39dbe71ac8",
+            "identity": "aec0aec9af69b7e977731c418cf6265b7a91aad0180f44eb14703a75a39e585c",
+            "manifest": "542b5f121cfcdc95aa559923632ade396117114c11f02aeaaae4c84674b8dee9",
+            "publicIr": "516d77c94a3e9a75d64443d4551c8ac46f17a5a931404db95ccfa0270b0ad0b9",
+            "receipt": "d33c69482a590ff6366b08c12870033a88417c179b33f94d90342e3a9072d55e",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "runtimeVersion": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+            "sites": null,
+            "source": "7b8465cc326a9e98995e3f2e75e9c267c59d946989863556e5cb45529992f312",
+            "tag": "cp311-cp311-linux_x86_64",
+            "wheel": {
+              "bytes": 39460,
+              "path": "archives/lean_meter_peer-2.0.1-cp311-cp311-linux_x86_64.whl",
+              "sha256": "a82c75997a68687efd8aa66ae08cb0530c4578dedd94000d1483abbade81ac95"
+            }
+          },
+          "reviewed": {
+            "binary": "fc0b919a2fe93bbd7ae880ffa98fd66ee7bd02bab3bfe8fc1f3e4962bb0c4d3e",
+            "binding": "972c642cb866300fe73d0db5cd7e1cd9a95fd1d814736f2dd87e7390ee410754",
+            "broker": {
+              "bytes": 51310997,
+              "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+              "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            },
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "elaboration": "6697e176bf345ea7b1f335b2e2c39764ec9263b269bdacfdf403dcfff6f8bc1a",
+            "identity": "3408249c5c2827036d23a71361990eeb6d73066722c158dba95de31f11291c4f",
+            "manifest": "406460af3e61d9df26ea2e1f95985f8d6351a44b26e39ae65f4b6b9006d0a011",
+            "publicIr": "83d67c83bd9c0b392a79b64e1cf0481911cf2a3ad32ea8de1cbc719c228806b7",
+            "receipt": "6d63f61d81ab945121ea0765644ac29d156476b44be2df8f0032cf43c0740ff6",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "runtimeVersion": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+            "sites": {
+              "callback": "bridge:Retained_host3_Box_to_host3_Box",
+              "signatures": [
+                [
+                  "Workshop.readLevel",
+                  "read_level",
+                  "IO",
+                  "value",
+                  null,
+                  [
+                    "error:IO.Error",
+                    "error:PythonHostException"
+                  ]
+                ],
+                [
+                  "Workers.relay",
+                  "relay",
+                  "BaseIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:TaskIO.Error",
+                    "error:PythonCallbackException"
+                  ]
+                ],
+                [
+                  "Workers.outcome",
+                  "outcome",
+                  "pure",
+                  "promise",
+                  "Task",
+                  []
+                ],
+                [
+                  "Workers.reject",
+                  "reject",
+                  "EIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:EIO.Workers.reject"
+                  ]
+                ],
+                [
+                  "Workers.openCursor",
+                  "open_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openCursor"
+                  ]
+                ],
+                [
+                  "Workers.openErrorCursor",
+                  "open_error_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openErrorCursor"
+                  ]
+                ]
+              ],
+              "slots": [
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box"
+              ]
+            },
+            "source": "b06b4c2c438f5d67279db4006c9e0e75def1855883cc279483b396298393ddb2",
+            "tag": "cp311-cp311-linux_x86_64",
+            "wheel": {
+              "bytes": 49115,
+              "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+              "sha256": "4370fe4a1b91dfa0f037fda6716d6b273b12ca2aefd62e85fce6af516a638021"
+            }
+          }
+        }
+      }
+    },
+    "312": {
+      "independent": {
+        "ordinary": {
+          "cold": "daa2aa7efe486ca5a08fac80034b2ebb8bd585f368e6e4f3fb8e12c0610047a6",
+          "relocated": "daa2aa7efe486ca5a08fac80034b2ebb8bd585f368e6e4f3fb8e12c0610047a6",
+          "report": {
+            "installed": {
+              "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "lean-meter": "2.0.1",
+              "lean-meter-peer": "2.0.1",
+              "lean_meter": "be54c061048692557514076653f4de8e8805f563259ae40b2c592783413d82b5",
+              "lean_meter_peer": "d19cd367c7174cdde471b35ee6e809f9f4a24533f7eeab8d88588d202ad32da0"
+            },
+            "observed": {
+              "boundaries": [
+                0,
+                4294967295
+              ],
+              "caught": [
+                "uint32",
+                "uint32",
+                "invalid-reply",
+                "callback-exception",
+                "eio",
+                "typed-step",
+                "io-step",
+                "scope-cancelled"
+              ],
+              "seen": [
+                0
+              ]
+            },
+            "python": [
+              3,
+              12,
+              14
+            ]
+          }
+        },
+        "reviewed": {
+          "cold": "916a5b0aef71adc8038ea8425c5b1bbb018272ea6f6fe27f7ddc1bf3bd87e1c1",
+          "relocated": "916a5b0aef71adc8038ea8425c5b1bbb018272ea6f6fe27f7ddc1bf3bd87e1c1",
+          "report": {
+            "installed": {
+              "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+              "lean-meter": "2.0.1",
+              "lean-meter-peer": "2.0.1",
+              "lean_meter": "613daa3664b76ff9852080d43b59371dac437425692af829debd3d50bcb33fb3",
+              "lean_meter_peer": "d19cd367c7174cdde471b35ee6e809f9f4a24533f7eeab8d88588d202ad32da0"
+            },
+            "observed": {
+              "boundaries": [
+                0,
+                4294967295
+              ],
+              "caught": [
+                "uint32",
+                "uint32",
+                "invalid-reply",
+                "callback-exception",
+                "eio",
+                "typed-step",
+                "io-step",
+                "scope-cancelled"
+              ],
+              "seen": [
+                0
+              ]
+            },
+            "python": [
+              3,
+              12,
+              14
+            ]
+          }
+        }
+      },
+      "interpreter": "4dbf3143240288fb2170257ffaa7bd030cdda5d2703d1f5f30b627042267e2e3",
+      "passes": [
+        {
+          "tap": "7a4f9c2393a8e8225cf1d73add2c4c8f6829f063b3f73a676ab876a7142f4179",
+          "trial": "898066875d3e501945320d4290fd6f3fcc8ebbfce5cfff57bf929000c1de5a12"
+        },
+        {
+          "tap": "d9fbb53f42647a5d23b0798d7d95be3e121a25998b15b6782619c357d3cf054e",
+          "trial": "898066875d3e501945320d4290fd6f3fcc8ebbfce5cfff57bf929000c1de5a12"
+        }
+      ],
+      "trial": {
+        "clients": {
+          "ordinary": {
+            "cold": "a5d7469e42ca2f13dfc6f81cebe5565c90ed44e3b2911f61c057cd05a2ec8c26",
+            "relocated": "a5d7469e42ca2f13dfc6f81cebe5565c90ed44e3b2911f61c057cd05a2ec8c26",
+            "report": {
+              "installed": {
+                "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean-meter": "2.0.1",
+                "lean-meter-peer": "2.0.1",
+                "lean_meter": "be54c061048692557514076653f4de8e8805f563259ae40b2c592783413d82b5",
+                "lean_meter_peer": "d19cd367c7174cdde471b35ee6e809f9f4a24533f7eeab8d88588d202ad32da0"
+              },
+              "observed": {
+                "boundaries": [
+                  0,
+                  4294967295
+                ],
+                "caught": [
+                  "uint32",
+                  "uint32",
+                  "invalid-reply",
+                  "callback-exception",
+                  "eio",
+                  "typed-step",
+                  "io-step",
+                  "scope-cancelled"
+                ],
+                "seen": [
+                  0
+                ]
+              },
+              "python": [
+                3,
+                12,
+                16
+              ]
+            }
+          },
+          "reviewed": {
+            "cold": "e716579031bcd2fec6463dc860741ab770df0e49ee2aeacef1924dbd96a96ffa",
+            "relocated": "e716579031bcd2fec6463dc860741ab770df0e49ee2aeacef1924dbd96a96ffa",
+            "report": {
+              "installed": {
+                "lean-bridge-host-runtime": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+                "lean-meter": "2.0.1",
+                "lean-meter-peer": "2.0.1",
+                "lean_meter": "613daa3664b76ff9852080d43b59371dac437425692af829debd3d50bcb33fb3",
+                "lean_meter_peer": "d19cd367c7174cdde471b35ee6e809f9f4a24533f7eeab8d88588d202ad32da0"
+              },
+              "observed": {
+                "boundaries": [
+                  0,
+                  4294967295
+                ],
+                "caught": [
+                  "uint32",
+                  "uint32",
+                  "invalid-reply",
+                  "callback-exception",
+                  "eio",
+                  "typed-step",
+                  "io-step",
+                  "scope-cancelled"
+                ],
+                "seen": [
+                  0
+                ]
+              },
+              "python": [
+                3,
+                12,
+                16
+              ]
+            }
+          }
+        },
+        "releases": {
+          "ordinary": {
+            "binary": "6b78a3947fd283eb95f6afab953ec54f61c402915aef88f09f3e4b5166a2a0fc",
+            "binding": "972c642cb866300fe73d0db5cd7e1cd9a95fd1d814736f2dd87e7390ee410754",
+            "broker": {
+              "bytes": 51310997,
+              "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+              "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            },
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "elaboration": "d09c8526e716fe7a94cae1230e07b603a3f3c9446ecc7b972b5146badfcd5379",
+            "identity": "22e225b7091e0f7349a77c65dbb6cb37922c8ae7d246c2e6c3b852d2996f34c9",
+            "manifest": "be54c061048692557514076653f4de8e8805f563259ae40b2c592783413d82b5",
+            "publicIr": "83d67c83bd9c0b392a79b64e1cf0481911cf2a3ad32ea8de1cbc719c228806b7",
+            "receipt": "f63afd1d77b49cb4c87c616f435fa695fed6cdc798ba8599d15dfeea909321f6",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "runtimeVersion": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+            "sites": {
+              "callback": "bridge:Retained_host3_Box_to_host3_Box",
+              "signatures": [
+                [
+                  "Workshop.readLevel",
+                  "read_level",
+                  "IO",
+                  "value",
+                  null,
+                  [
+                    "error:IO.Error",
+                    "error:PythonHostException"
+                  ]
+                ],
+                [
+                  "Workers.relay",
+                  "relay",
+                  "BaseIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:TaskIO.Error",
+                    "error:PythonCallbackException"
+                  ]
+                ],
+                [
+                  "Workers.outcome",
+                  "outcome",
+                  "pure",
+                  "promise",
+                  "Task",
+                  []
+                ],
+                [
+                  "Workers.reject",
+                  "reject",
+                  "EIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:EIO.Workers.reject"
+                  ]
+                ],
+                [
+                  "Workers.openCursor",
+                  "open_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openCursor"
+                  ]
+                ],
+                [
+                  "Workers.openErrorCursor",
+                  "open_error_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openErrorCursor"
+                  ]
+                ]
+              ],
+              "slots": [
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box"
+              ]
+            },
+            "source": "d3c4a4ea154ceef913d934e56960486bb33d7a68ce26459103af830e5295ae38",
+            "tag": "cp312-cp312-linux_x86_64",
+            "wheel": {
+              "bytes": 49951,
+              "path": "archives/lean_meter-2.0.1-cp312-cp312-linux_x86_64.whl",
+              "sha256": "ac70e9f84f5cf6508d4427e3f1948332dc3e214091425b6d7d9db75028bcb360"
+            }
+          },
+          "peer": {
+            "binary": "adec543ad53b9650132b125c698873328df1c96994030318bf30f7d9d3b61eeb",
+            "binding": "2bbaf77fa84f3ae7fe3fff5d8b998f7d371e97e9be27b752bbf45a35ed2ea9eb",
+            "broker": {
+              "bytes": 51310997,
+              "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+              "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            },
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "elaboration": "ec086a06edc9147a922f51f2d05ddf28efb4e4f24110b30134354a39dbe71ac8",
+            "identity": "a2653ad7383f12283379d71366a8afecac8c96beb1e6f6b43eac114154b2948f",
+            "manifest": "d19cd367c7174cdde471b35ee6e809f9f4a24533f7eeab8d88588d202ad32da0",
+            "publicIr": "516d77c94a3e9a75d64443d4551c8ac46f17a5a931404db95ccfa0270b0ad0b9",
+            "receipt": "d9025aa940abc71f3a75282da7edab57e879c29f4e630d8ddbe596bde4a5746c",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "runtimeVersion": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+            "sites": null,
+            "source": "7b8465cc326a9e98995e3f2e75e9c267c59d946989863556e5cb45529992f312",
+            "tag": "cp312-cp312-linux_x86_64",
+            "wheel": {
+              "bytes": 39949,
+              "path": "archives/lean_meter_peer-2.0.1-cp312-cp312-linux_x86_64.whl",
+              "sha256": "b6e944f2326a6340ec5f48874de81f4c2dd502bdd6e040023dfac69fa155006a"
+            }
+          },
+          "reviewed": {
+            "binary": "d84aa185b275e241f4d1f382f9764042c6201661efd163a9ee4ebbbf1eb61194",
+            "binding": "972c642cb866300fe73d0db5cd7e1cd9a95fd1d814736f2dd87e7390ee410754",
+            "broker": {
+              "bytes": 51310997,
+              "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+              "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+            },
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "elaboration": "6697e176bf345ea7b1f335b2e2c39764ec9263b269bdacfdf403dcfff6f8bc1a",
+            "identity": "85269eb296fc855fe2d40f8ea086f138bfe3ac20e9d9fe41cd1aeee719ccc2f5",
+            "manifest": "613daa3664b76ff9852080d43b59371dac437425692af829debd3d50bcb33fb3",
+            "publicIr": "83d67c83bd9c0b392a79b64e1cf0481911cf2a3ad32ea8de1cbc719c228806b7",
+            "receipt": "725d99fe2195d4016cb010d943a7e7bec5af0eba353d1b41129aa3e5d02c056e",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "runtimeVersion": "1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358",
+            "sites": {
+              "callback": "bridge:Retained_host3_Box_to_host3_Box",
+              "signatures": [
+                [
+                  "Workshop.readLevel",
+                  "read_level",
+                  "IO",
+                  "value",
+                  null,
+                  [
+                    "error:IO.Error",
+                    "error:PythonHostException"
+                  ]
+                ],
+                [
+                  "Workers.relay",
+                  "relay",
+                  "BaseIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:TaskIO.Error",
+                    "error:PythonCallbackException"
+                  ]
+                ],
+                [
+                  "Workers.outcome",
+                  "outcome",
+                  "pure",
+                  "promise",
+                  "Task",
+                  []
+                ],
+                [
+                  "Workers.reject",
+                  "reject",
+                  "EIO",
+                  "promise",
+                  "Task",
+                  [
+                    "error:EIO.Workers.reject"
+                  ]
+                ],
+                [
+                  "Workers.openCursor",
+                  "open_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openCursor"
+                  ]
+                ],
+                [
+                  "Workers.openErrorCursor",
+                  "open_error_cursor",
+                  "BaseIO",
+                  "async-iterator",
+                  null,
+                  [
+                    "error:AsyncStep.Workers.openErrorCursor"
+                  ]
+                ]
+              ],
+              "slots": [
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box",
+                "host:meter.Box"
+              ]
+            },
+            "source": "b06b4c2c438f5d67279db4006c9e0e75def1855883cc279483b396298393ddb2",
+            "tag": "cp312-cp312-linux_x86_64",
+            "wheel": {
+              "bytes": 49987,
+              "path": "archives/lean_meter-2.0.1-cp312-cp312-linux_x86_64.whl",
+              "sha256": "46e361e20b8bd18b34cbb774546d51e1c227e700852dc14380a5057de4de05c5"
+            }
+          }
+        }
+      }
+    }
+  },
+  "hosted": {
+    "artifact": 16245852279,
+    "attempt": 1,
+    "bytes": 51674174,
+    "job": 148022705019,
+    "run": 48221544832,
+    "zip": "sha256:55b207f98c1a398fd74e81f7c666d380e33f8406aaf2e797081e5a1f957df9e9"
+  },
+  "inputs": {
+    "tests/fixtures/python-host-meter/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "tests/fixtures/python-host-meter/Workshop.lean": "dadbd90cea964085be22c110162c7dd6bfb6c864af0bea55fff2533d31c7ceb7",
+    "tests/fixtures/python-host-meter/Workshop/Internal.lean": "17892ca1e5246b7052ffc9bf15d12a7dfb9b50e51a6d077896abe21ad7b0f65f",
+    "tests/fixtures/python-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+    "tests/fixtures/python-host-meter/lean-bridge.exports.json": "9e0ff6d5dd10c578142ccbdc714e16af390e36c9c86a4272b7faf9c1ea82f90c",
+    "tests/fixtures/python-host-meter/lean-bridge.hosts.json": "1d550a5f46b28dc8dd00938c4c584feb89db58a9875aa41291e7034550bc6519",
+    "tests/fixtures/python-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/python-host-tasks/Peer.lean": "b6e0d13b85c014e0c0e44054cfdea64030287f50ed413ad0c6e5a22bfe7b63b4",
+    "tests/fixtures/python-host-tasks/Strong.lean": "09a478b86a920f62496ed23be607aaf1e7a273af80420ae05fe3e0613f0ec96d",
+    "tests/fixtures/python-host-tasks/Workers.lean": "18abde42916ce41f49e8306a81bc87ad783ea734a1560b5303b64f92f7fead5a",
+    "tests/fixtures/python-host-tasks/consumer.py": "243d7c897bfbd121efef84c701bd7b9d7f5084f11f7398567dea2103f603de95",
+    "tests/fixtures/python-host-tasks/peers.py": "374eb2b793f6957b54bb7cf23c2b139547851e566c5bef045b0821ab565fd69f",
+    "tests/helpers/python-budget-contract.mjs": "d2aa1ce8d2b7195f15dd6ae8186732f386ba3b008e0601fd935d5cb4ea3cce15",
+    "tests/helpers/python-host-task-project.mjs": "501468bb4cf8d0f2913cb3a14c1f8c2a60d1f12dd6bb4150d9d5f7199a4b7fd4",
+    "tests/helpers/python-worker-installed.mjs": "83bae24a604e086d3442b49bb77a435fed987f516a72fdb23c31832ebb578f7d"
+  },
+  "interpreters": {
+    "311": {
+      "binary": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+      "version": "3.11.18"
+    },
+    "312": {
+      "binary": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+      "version": "3.12.16"
+    }
+  },
+  "log": "1206b2544bb103f725e92b2e81c6108ad279a5bd09855ffe240c9ed1d7ea91da",
+  "schemaVersion": 1,
+  "scope": "replayed-installed-python-workers",
+  "verifier": "4b35c13dbaaf5896f4cc4f3096d195db639347bf"
+}
