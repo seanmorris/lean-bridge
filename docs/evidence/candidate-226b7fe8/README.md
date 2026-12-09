@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,474 of 6,732 cases**. Of the 258 without an installed receipt, 224 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+The ledger records installed behavior for **6,476 of 6,732 cases**. Of the 256 without an installed receipt, 222 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+
+**Rust host-object fields.** A Cargo application passes two distinct host objects to `Gauge.flip` inside a record. It checks their identities on return and rejects a record from a different owner at compile time. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/48412390619/job/148691215833) built the ordinary and reviewed packages twice. An [independent installation](https://github.com/seanmorris/lean-bridge/actions/runs/48415432625/job/148702108157) checked the original crates, then ran both caller orders after moving the executable alone. The [receipt](rust-pair-fields.json) covers the two Rust field cases.
 
 Native PHP and Ruby callers put two different host objects into a `Station.Panel` and checked their identities after the Lean call. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/48406038811/job/148668442481) built each author route twice. An [independent runner](https://github.com/seanmorris/lean-bridge/actions/runs/48409875172/job/148682223017) reopened the originals, installed the Composer package and Ruby gem, and reran both applications after moving them. The [receipt](station-fields.json) counts four field cases: one per host and author route.
 

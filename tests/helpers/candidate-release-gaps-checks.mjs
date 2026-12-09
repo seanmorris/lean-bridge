@@ -10,6 +10,8 @@ import {addDirectSubtypeCells,directSubtypeKeys} from "../../scripts/lib/candida
 import {addEnvelopeCells,envelopeReceiptKeys} from "../../scripts/lib/candidate-envelope-receipts.mjs";
 import {addPerlPacketCells,perlPacketReceiptKeys} from "../../scripts/lib/candidate-perl-packet-receipt.mjs";
 import {addStationCells,stationReceiptKeys} from "../../scripts/lib/candidate-station-receipt.mjs";
+import {addRustPairCells,rustPairReceiptKeys} from "../../scripts/lib/candidate-rust-pair-receipt.mjs";
+import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
@@ -680,6 +682,20 @@ test("Station counts one host-object field per host and route, with two identiti
 	const changed=structuredClone(l);changed.stationFields.verification.artifact++;assert.throws(()=>addStationCells(new Map(),changed,receiptBytes));
 });
 
+test("Rust closes only two host-object fields with both genuine Gauge builds and both relocated callers",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),r=JSON.parse(receiptBytes("rust-pair-fields")),m=new Map();
+	assert.equal(addRustPairCells(m,{},receiptBytes),0);assert.equal(addRustPairCells(m,l,receiptBytes),2);
+	assert.deepEqual([...m.keys()],["rust/host-object/ordinary-source/field","rust/host-object/reviewed-ir/field"]);
+	const duplicate=new Map([["rust/host-object/reviewed-ir/field",true]]);
+	assert.throws(()=>addRustPairCells(duplicate,l,receiptBytes));assert.equal(duplicate.size,1);
+	for(const edit of [x=>{x.upload.id++;},x=>{x.records.comparison.trials.reverse();},x=>{x.records.semantic.releases.reviewed.contract.fields.pop();},
+		x=>{x.records.fresh.ordinary.calls[0].wrongOwnerRejected=false;},x=>{x.records.fresh.reviewed.calls[1].relocated="not run";},
+		x=>{x.records.fresh.reviewed.calls.reverse();},x=>{x.records.semantic.clients.ordinary[0].graph.registry=x.comparison;}]){
+		const bad=structuredClone(r);edit(bad);assert.throws(()=>rustPairReceiptKeys(bad,rustPairAuthority));
+	}
+	const bad=structuredClone(l);bad.rustPairFields.verification.artifact++;assert.throws(()=>addRustPairCells(new Map(),bad,receiptBytes));
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
@@ -689,9 +705,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.collection.withCandidateSlice,1510);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6474);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),258);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,588],[0,102,96],[0,136,120]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6476);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),256);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,590],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
 	const [covered,required,missing]=totals,refused=families.proof.expectedCompilerRefusals;

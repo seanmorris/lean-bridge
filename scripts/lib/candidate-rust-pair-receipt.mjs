@@ -4,6 +4,8 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {pairHash} from "./candidate-rust-pair-archives.mjs";
 import {rustPairOrders,rustPairOutput} from "./candidate-rust-pair-inputs.mjs";
 import {rustPairOrigin,rustPairSpec} from "./candidate-rust-pair-replay.mjs";
+import {rustPairAuthority,rustPairReceiptHash,rustPairVerification} from "./candidate-rust-pair-verification.mjs";
+import {addPinnedSuiteCells} from "./candidate-pinned-suite-cells.mjs";
 const digest=h=>assert.match(h,/^[a-f0-9]{64}$/u);
 export function rustPairReceiptKeys(r,authority){
 	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.producer,r.hosted],[1,"installed-rust-gauge-pair-fields",corpusCandidate,rustPairSpec.verifier,{...rustPairOrigin,attempt:1}]);
@@ -39,4 +41,8 @@ export function rustPairReceiptKeys(r,authority){
 		assert.equal(t.semantic,pairHash(semantic));assert.deepEqual(t.routes,routeHashes);assert.deepEqual(t.routes,authority.builds[t.pass]);
 	}
 	return keys;
+}
+export function addRustPairCells(exact,ledger,read){
+	if(ledger.rustPairFields)assert.deepEqual(ledger.rustPairFields.verification,rustPairVerification);
+	return addPinnedSuiteCells(exact,ledger,read,{accepted:{"rust-pair-fields":["rustPairFields",rustPairReceiptHash]},prefix:"",keys:r=>rustPairReceiptKeys(r,rustPairAuthority)});
 }
