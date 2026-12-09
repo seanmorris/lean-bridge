@@ -5,12 +5,34 @@ import {generateOwnedCppPackage} from "../../src/backends/cpp/owned-package.mjs"
 import {generateOwnedPerlXs} from "../../src/backends/perl/owned-xs.mjs";
 import {ownedCheckedRecordNativeSelection} from "./owned-checked-record-native-fixture.mjs";
 import {checkOwnedNativeC,checkOwnedNativeCpp,checkOwnedPerlRecords} from "../../scripts/lib/candidate-owned-native-perl-api.mjs";
+import {compareNativePerlRoute} from "../../scripts/lib/candidate-native-perl-build-pair.mjs";
+import {perlAbis} from "../../scripts/lib/native-perl-candidate.mjs";
 
 const options={transferredInputs: true,anchoredResults: true,hostCallbacks: true};
 const changed=(raw,from,to)=>{
 	const s=raw.toString();assert.ok(s.includes(from),"test did not match "+from);
 	return Buffer.from(s.replace(from,to));
 };
+test("only the local XS link may vary; retain both hashes without weakening prebuilt or public API identity",()=>{
+	const original="1".repeat(64),rebuilt="2".repeat(64),abi="3".repeat(64);
+	const images=Object.fromEntries(perlAbis.map(id=>[id,{abi,path: "prebuilt/"+abi+"/OwnedCheckedRecords.so",elf: original,fallback: original}]));
+	const a={route: "ordinary-full",clients: {perl: {xs: {images},module: original}}},b=structuredClone(a);
+	b.clients.perl.xs.images[perlAbis[0]].fallback=rebuilt;
+	const r=compareNativePerlRoute("perl",a,b);
+	assert.deepEqual(r.fallback.map(obs=>obs[perlAbis[0]]),[original,rebuilt]);
+	assert.equal(a.clients.perl.xs.images[perlAbis[0]].fallback,original);
+	for(const mutate of [
+		r=>{delete r.clients.perl.xs.images[perlAbis[0]];}
+		, r=>{delete r.clients.perl.xs.images[perlAbis[0]].fallback;}
+		, r=>{r.clients.perl.xs.images[perlAbis[0]].elf=rebuilt;}
+		, r=>{r.clients.perl.xs.images[perlAbis[0]].path="different.so";}
+		, r=>{r.clients.perl.module=rebuilt;}
+	]){
+		const bad=structuredClone(b);mutate(bad);assert.throws(()=>compareNativePerlRoute("perl",a,bad));
+	}
+	// C and C++ have no XS exception, including for properties accidentally named 'fallback'.
+	assert.throws(()=>compareNativePerlRoute("native",a,b));
+});
 test("native record layout and both callback types come from the public C and C++ headers",()=>{
 	for(const full of [true,false])
 	{
