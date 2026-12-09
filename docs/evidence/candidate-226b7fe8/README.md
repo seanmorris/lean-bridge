@@ -22,8 +22,12 @@ node scripts/replay-candidate-ticket-field.mjs "$CANDIDATE_CHECKOUT" build/ticke
 The [Workshop async iterator receipt](npm-workshop-cursor.json) adds **10
 positions**. The [installed clients](https://github.com/seanmorris/lean-bridge/actions/runs/48193527128/job/147927230525)
 observed lazy delivery, exact object identity, independent cursors, automatic
-cleanup on a failing pull and recovery. The [two remaining npm contracts](npm-remaining-interfaces.md)
-are immediate iterators and application-owned object fields.
+cleanup on a failing pull and recovery. The [immediate iterator](npm-pulls.json)
+and [application-owned meter field](npm-gauge.json) add **20 more positions**.
+Both passed in the [same downstream job](https://github.com/seanmorris/lean-bridge/actions/runs/48194443562/job/147930403145)
+using distinct uploads and separate replays. All five npm profiles now have
+candidate evidence for every required installable position; proof-valued return
+positions have expected compiler refusals instead. See the [replay instructions](npm-remaining-interfaces.md).
 
 The [Maven and NuGet specialization receipt](managed-specializations.json)
 adds **18 signatures**: finite generics, implicit arguments and Lean-selected

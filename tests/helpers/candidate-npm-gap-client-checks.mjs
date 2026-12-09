@@ -1,10 +1,12 @@
 /** @file Negative controls on installed JS, strict TypeScript and engine-specific cursor/field observations. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
 import test from "node:test";
 import {gapResult,gapTyped,gapClientFiles,checkGapRow} from "../../scripts/lib/candidate-npm-gap-clients.mjs";
 import {addNpmGapCells} from "../../scripts/lib/candidate-npm-gap-cells.mjs";
 import {checkGapReceipt} from "../../scripts/lib/candidate-npm-gap-receipt.mjs";
+import {npmContractProfiles} from "../../scripts/lib/candidate-npm-contracts.mjs";
 const h=n=>String(n).repeat(64);
 for(const module of ["Pulls","Gauge","Workshop"]) test(module+" cannot substitute a host, a build, or a different behavior",()=>{
 	const facts={route: "reviewed",receipt: h(1),main: h(2),side: h(3)},peer=module==="Gauge"?{side: h(4),broker: h(5)}:null;
@@ -43,4 +45,25 @@ test("an async cursor is not a task, callback, object field or a release from an
 	]){
 		const bad=structuredClone(r);change(bad);assert.throws(()=>checkGapReceipt("Workshop",bad.report,bad.local));
 	}
+});
+
+test("the five npm profiles have only the explicitly refused proof-result positions left without an install",()=>{
+	const gaps=execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--gaps"],{encoding: "utf8",maxBuffer: 32<<20}).trim().split("\n").map(JSON.parse);
+	for(const p of npmContractProfiles)
+	{
+		const rs=gaps.filter(r=>r.profile===p);assert.deepEqual(rs.map(r=>r.path).sort(),["ordinary-source","reviewed-ir"]);
+		for(const r of rs)
+{assert.deepEqual([r.shape,r.position,r.requirement],["proof","result","required-erasure"]);assert.ok(r.compilerRefusal);}
+	}
+});
+
+test("the sibling release or browser upload cannot stand in for either synchronous package",()=>{
+	const dir=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=n=>readFileSync(new URL(n+".json",dir));
+	const ledger=JSON.parse(read("ledger")),map=new Map();assert.equal(addNpmGapCells(map,ledger,read),30);
+	const pulls=JSON.parse(read("npm-pulls")),gauge=JSON.parse(read("npm-gauge"));
+	assert.equal(pulls.hosted.job,gauge.hosted.job);assert.notEqual(pulls.hosted.upload.id,gauge.hosted.upload.id);
+	for(const edit of [l=>{l.npmGauge.upload=l.npmPulls.upload;},l=>{l.npmPulls.producerUpload=l.npmGauge.producerUpload;},l=>{l.npmGauge.sha256=l.npmWorkshopCursor.sha256;}])
+	{const bad=structuredClone(ledger),out=new Map();edit(bad);assert.throws(()=>addNpmGapCells(out,bad,read));assert.equal(out.size,0);}
+	const stripped=structuredClone(gauge);stripped.report.original.builds.shift();stripped.local.original=stripped.report.original;
+	assert.throws(()=>checkGapReceipt("Gauge",stripped.report,stripped.local));
 });

@@ -1,4 +1,4 @@
-# The three remaining npm contracts
+# Installed npm iterators and application-owned record fields
 
 The [host-Lean job](https://github.com/seanmorris/lean-bridge/actions/runs/48190980611/job/147918396662)
 elaborated three ordinary projects at candidate `226b7fe8`. We reviewed their
@@ -53,3 +53,14 @@ filename. The runner authenticates the upload, compares both clean builds,
 then runs JS and emitted TypeScript before and after moving the offline
 installation. The hosted consumer job also compares the deployed Wasm bytes
 and runs page, React and worker callers in Chromium, Firefox and WebKit.
+
+The [Pulls receipt](npm-pulls.json) and [Gauge receipt](npm-gauge.json)
+qualified the other 20 installed positions. The
+[synchronous client job](https://github.com/seanmorris/lean-bridge/actions/runs/48194443562/job/147930403145)
+published a distinct upload for each package. For a full independent replay,
+pass either project name and its own fresh output filename:
+
+```sh
+node scripts/replay-candidate-npm-gap-clients.mjs "$CANDIDATE_CHECKOUT" Pulls 48194443562 147930403145 build/pulls-replay.json
+node scripts/replay-candidate-npm-gap-clients.mjs "$CANDIDATE_CHECKOUT" Gauge 48194443562 147930403145 build/gauge-replay.json
+```

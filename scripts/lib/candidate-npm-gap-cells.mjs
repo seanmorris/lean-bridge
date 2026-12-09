@@ -7,6 +7,8 @@ import {checkGapReceipt} from "./candidate-npm-gap-receipt.mjs";
 
 const suites={
 	Workshop: {property: "npmWorkshopCursor",name: "npm-workshop-cursor",shape: "async-iterator",position: "signature",run: 48193527128,job: 147927230525,compact: "bfe80d99083d0d29d4a199dc78004e5b477dfc1a95fadb71c60d4271248525de",report: "9e99d0c7e802c39fe291ec8f654cc3628b685dde81fe67fe2cd1c08ea5290769",log: "2ae10a39bdce61ee2865ae0496397bf4c111f6fa2472a462bf6a21c1b5938373"}
+	, Pulls: {property: "npmPulls",name: "npm-pulls",shape: "iterator",position: "signature",run: 48194443562,job: 147930403145,compact: "543128345c0b0c0403c6807c317e57648d7577b4c6b792eeb25ac2b43ce3d854",report: "ce902dd78326b61fb862cb0f58aac3c979a768b153a9adcf3fb753338b1eb3fc",log: "a99eefb5f98567c87bc1f71d81246184388b11b7cbee35341d4d1cdbc79fb3a1"}
+	, Gauge: {property: "npmGauge",name: "npm-gauge",shape: "host-object",position: "field",run: 48194443562,job: 147930403145,compact: "f7a46558f18454901791212858dfc3564c35be4c6353a49d34cc6977aaefcc8c",report: "157f098b14d489c9c5344f6754c7601623627bd39fb3553381515cd51c669a54",log: "a99eefb5f98567c87bc1f71d81246184388b11b7cbee35341d4d1cdbc79fb3a1"}
 };
 /**
  * Add ten positions per admitted module; no map writes happen until the package and every host are validated.
