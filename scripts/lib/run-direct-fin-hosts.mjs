@@ -15,9 +15,9 @@ export async function runDirectFinHosts(checkout,dest,lane)
 {
 	const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
 	const inputs=await lane.inputs(cwd),{load,sources,review}=inputs,{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
-	assert.equal(hash(sources),lane.sources);checkDirectFinDeclarations(review);assert.equal(hash(review),portableFinReview);
+	const reviewSha=lane.reviewSha??portableFinReview;assert.equal(hash(sources),lane.sources);checkDirectFinDeclarations(review);assert.equal(hash(review),reviewSha);
 	const targets=Object.keys(lane.settings).sort(),configure=async(root,route)=>{
-		const c=await configureDirectFin(cwd,root,route,review,lane.settings);assert.equal((await inspectLeanProject(root)).sourceTreeSha256,lane.trees[route]);return c;
+		const c=await configureDirectFin(cwd,root,route,review,lane.settings);if(lane.prepareAuthor)await lane.prepareAuthor(root);assert.equal((await inspectLeanProject(root)).sourceTreeSha256,lane.trees[route]);return c;
 	};
 	if(dest==="--preflight")
 	{
@@ -48,7 +48,7 @@ export async function runDirectFinHosts(checkout,dest,lane)
 				assert.equal(model.bindingIrSha256,built.bindingIrSha256);assert.equal(reviewedContractDifference(review,model.bindingIr),null);checkDirectFinDeclarations(model.bindingIr);
 				assert.equal(model.exports.length,7);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),directFinContract);
 				assert.equal(model.sourceIdentity.sourceTreeSha256,lane.trees[route]);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
-				if(reviewed)assert.deepEqual([model.sourceIdentity.reviewedBindingIr.source,model.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(review),portableFinReview]);
+				if(reviewed)assert.deepEqual([model.sourceIdentity.reviewedBindingIr.source,model.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(review),reviewSha]);
 				await copyPackageSetHandoff(outputRoot,handoff);await rm(author,{recursive: true});await assert.rejects(lstat(author),{code: "ENOENT"});
 				const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 				assert.equal(receipt.source.treeSha256,lane.trees[route]);
