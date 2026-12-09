@@ -2,6 +2,7 @@ name: Exact installed PHP-Wasm Fin releases in Node and Chromium
 on: create
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -45,13 +46,6 @@ jobs:
           sparse-checkout: |
             /*
             !/docs/evidence/
-      - name: Check out the exact Lean runtime sources
-        uses: actions/checkout@v6
-        with:
-          repository: leanprover/lean4
-          ref: f3b06c705e6c85f5314019d5d3baab0fec5b580c
-          path: candidate/.toolchains/lean4-src
-          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -79,7 +73,30 @@ jobs:
           set -euo pipefail
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/install-playwright-browsers.sh chromium
-      - name: Build the pinned shared wasm32 runtime
+      - name: Restore the authenticated shared runtime if its upload is available
+        id: runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/candidate-runtime
+          if gh api repos/seanmorris/lean-bridge/actions/artifacts/16179572744/zip > "$RUNNER_TEMP/prior-wasm-runtime.zip"; then
+            node ../verifier/scripts/restore-candidate-zend-runtime.mjs "$RUNNER_TEMP/prior-wasm-runtime.zip" build/candidate-runtime/php-wasm-runtime
+            echo 'prepared=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Original upload unavailable; building the shared runtime from its pinned sources.'
+            echo 'prepared=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out the exact Lean runtime sources for a cold build
+        if: steps.runtime.outputs.prepared == 'false'
+        uses: actions/checkout@v6
+        with:
+          repository: leanprover/lean4
+          ref: f3b06c705e6c85f5314019d5d3baab0fec5b580c
+          path: candidate/.toolchains/lean4-src
+          persist-credentials: false
+      - name: Build the pinned shared wasm32 runtime when not restored
+        if: steps.runtime.outputs.prepared == 'false'
         timeout-minutes: 110
         run: |
           set -euo pipefail

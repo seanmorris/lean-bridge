@@ -1,7 +1,7 @@
 /** @file Replay the same two-build Fin release contract across downstream package formats. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {basename,join} from "node:path";
+import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {reviewedContractDifference} from "../../src/analyze/reviewed-source.mjs";
@@ -12,6 +12,16 @@ import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 import {checkDirectFinDeclarations,directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
 import {portableFinReview} from "./candidate-direct-fin-portable.mjs";
 const hash=v=>sha256(canonicalJson(v)),passes=["first","second"];
+/** The receipt reader validates paths and bytes; also reject extra siblings at every level of the handoff. */
+export async function checkFinHandoffTree(root,paths)
+{
+	const dirs=new Map();
+	for(const path of paths){
+		const parts=path.split("/");assert.ok(parts.every(k=>/^[A-Za-z0-9@._+-]+$/u.test(k)&&k!=="."&&k!==".."));
+		for(let i=0;i<parts.length;++i){const dir=parts.slice(0,i).join("/");if(!dirs.has(dir))dirs.set(dir,new Set());dirs.get(dir).add(parts[i]);}
+	}
+	for(const [dir,entries] of dirs)await assertTrialNames(join(root,dir),entries);
+}
 /** Package-specific hooks inspect every archive and validate the actual executions, never just a summary. */
 export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 {
@@ -24,7 +34,7 @@ export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 	const name="package-set-receipt.json",side=name+".sha256",{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,name)});
 	assert.equal(receipt.source.treeSha256,lane.trees[route]);assert.deepEqual([...new Set(receipt.packages.map(p=>p.target))].sort(),Object.keys(lane.settings).sort());
 	const artifacts=lane.archives?lane.archives(receipt.packages):Object.fromEntries(receipt.packages.map(p=>[p.target,p.artifacts]));
-	await assertTrialNames(handoff,[name,side,"archives"]);await assertTrialNames(join(handoff,"archives"),Object.values(artifacts).flat().map(a=>basename(a.path)));
+	await checkFinHandoffTree(handoff,[name,side,...Object.values(artifacts).flat().map(a=>a.path)]);
 	const modelBytes=await readFile(join(root,"first/model.json")),model=JSON.parse(modelBytes),binding=hashBindingIr(model.bindingIr);
 	assert.deepEqual([model.component.id,model.bindingIrSha256,model.sourceIdentity.sourceTreeSha256],[component+"@1.0.0",binding,lane.trees[route]]);
 	checkDirectFinDeclarations(model.bindingIr);assert.equal(hash(review),reviewSha);assert.equal(reviewedContractDifference(review,model.bindingIr),null);

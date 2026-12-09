@@ -1,6 +1,6 @@
 /** @file Two independent wasm32 builds per author route, installed independently in PHP-Wasm's supported arrangements. */
 import assert from "node:assert/strict";
-import {link,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
@@ -16,11 +16,12 @@ const packageSet=async(output,model)=>{
 const run=async({profile,load,receipt,extra: set,packages,records,handoff,environment,source,bounds,route})=>{
 	const {phpWasmDirectScalar}=await load("tests/helpers/php-wasm-fin-direct-fixtures.mjs"),{phpWasmFinCaller}=await load("tests/helpers/php-wasm-fin-fixtures.mjs");
 	const {copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),{installedPhpWasmCorpus}=await load("tests/helpers/type-corpus-php-wasm-install.mjs");
+	const {retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 	const caller=await phpWasmFinCaller(phpWasmDirectScalar),clean={...copiedCleanEnvironment,LEAN_BRIDGE_PHP_SOURCE: "/unavailable/php",LEAN_BRIDGE_PHP_EMSDK: "/unavailable/compiler",LEAN_BRIDGE_PHP_COPIED_RUNTIME: "/unavailable/runtime"};
 	const archives=zendFinArchives(packages),scratch=await mkdtemp(join(tmpdir(),"lb-direct-fin-zend-")),second=join(scratch,"boundary-handoff"),rows=[];await mkdir(records);
 	try
 	{
-		await mkdir(join(second,"archives"),{recursive: true});for(const p of ["package-set-receipt.json","package-set-receipt.json.sha256",...Object.values(archives).map(a=>a.path)])await link(join(handoff,p),join(second,p));
+		await retainPackageSetEvidence(handoff,second);
 		for(const [id,bytes] of [["original",source],["boundary",bounds]])
 		{
 			const consumer=join(scratch,id),path=id==="original"?handoff:second;

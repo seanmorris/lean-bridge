@@ -2,8 +2,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
+import {mkdtemp,mkdir,writeFile,rm} from "node:fs/promises";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
+import {checkFinHandoffTree} from "../scripts/lib/candidate-direct-fin-host-replay.mjs";
 import {portableFinOutput} from "../scripts/lib/candidate-direct-fin-portable.mjs";
 import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinOriginal,zendFinTuples} from "../scripts/lib/candidate-zend-direct-fin.mjs";
+test("the Fin replay walks every level of PHP-Wasm's nested archive tree",async t=>{
+	const dir=await mkdtemp(join(tmpdir(),"fin-handoff-"));t.after(()=>rm(dir,{recursive:true}));
+	const prefix="packages/php-wasm/archives/",paths=["package-set-receipt.json","package-set-receipt.json.sha256",...["component.tgz","runtime.tgz","api.zip"].map(s=>prefix+s)];
+	await mkdir(join(dir,prefix),{recursive:true});for(const p of paths)await writeFile(join(dir,p),"");
+	await checkFinHandoffTree(dir,paths);await assert.rejects(checkFinHandoffTree(dir,[...paths,"../outside"]));
+	await mkdir(join(dir,"packages/other"));await assert.rejects(checkFinHandoffTree(dir,paths));await rm(join(dir,"packages/other"),{recursive:true});
+	await writeFile(join(dir,prefix,"other.zip"),"");await assert.rejects(checkFinHandoffTree(dir,paths));
+});
 test("both PHP-Wasm callers need all 12 installed arrangements, not merely an equal check count",()=>{
 	const rows=[["original",zendFinOriginal],["boundary",zendFinBoundary]].map(([id,source])=>({id,source,record: "a".repeat(64),executions: zendFinTuples.map(at=>({at,observation:{checks: id==="original"?2028:14,word_bits:32,php:"8.4.1",...id==="boundary"?{boundary:portableFinOutput}:{}}}))}));
 	const client={archives:{},rows};assert.equal(zendDirectFinObserved("php-wasm",client).observations.length,2);
