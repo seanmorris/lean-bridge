@@ -12,12 +12,18 @@ import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 const tracedRoots=new Map();
 export async function observeRecursivePerlInstall({consumer,perl,lib,model},folder,scratch){
 	const route=model.sourceIdentity.reviewedBindingIr?"reviewed-ir":"ordinary-source",handoff=join(folder,route,"handoff");
+	const record=await traceInstalledPerlPair({consumer,perl,lib,route,handoff,scratch,component:"Recursive"});
+	const root=join(folder,"installs",route,record.configuration);await mkdir(root,{recursive:true});
+	await writeFile(join(root,record.mode+".json"),canonicalJson(record),{flag:"wx"});
+}
+export async function traceInstalledPerlPair({consumer,perl,lib,route,handoff,scratch,component}){
+	assert.ok(["Recursive","ReviewedCallbacks","CallbackSubtypes"].includes(component));
 	const config=basename(dirname(dirname(perl)));assert.ok(perlProofConfigs.includes(config),perl);
 	const interpreter=await probeCheckedRecordPerl(config,perl,consumer),roles={},files=await nativeArtifactPaths(lib);
 	const {packages}=JSON.parse(await readFile(join(handoff,"package-set-receipt.json")));
 	let mode;
 	for(const p of packages){
-		const component=p.role==="component",stem=component?"Recursive":"Runtime",suffix="LeanBridge/"+stem+"/install-receipt.json";
+		const stem=p.role==="component"?component:"Runtime",suffix="LeanBridge/"+stem+"/install-receipt.json";
 		const hits=files.filter(f=>f.endsWith("/"+suffix));assert.equal(hits.length,1);
 		const base=hits[0].slice(0,-suffix.length),raw=await readFile(join(lib,hits[0])),installation=JSON.parse(raw);
 		const operation=installation.operation,m=operation==="prebuilt-xs"?"prebuilt-only":operation==="generated-xs-only"?"build-xs":null;assert.ok(perlProofModes.includes(m));if(mode)assert.equal(m,mode);mode=m;
@@ -32,6 +38,5 @@ export async function observeRecursivePerlInstall({consumer,perl,lib,model},fold
 		assert.equal(original.archive,a.sha256);const trace=await traceCpanInstall({packageRoot:original.root,installRoot:join(lib,base)});
 		roles[p.role]={archive:a.sha256,receiptFile:hits[0],originalSha256:sha256(raw),installation,trace};
 	}
-	const root=join(folder,"installs",route,config);await mkdir(root,{recursive:true});
-	await writeFile(join(root,mode+".json"),canonicalJson({configuration:config,mode,interpreter,roles}),{flag:"wx"});
+	return {configuration:config,mode,interpreter,roles};
 }

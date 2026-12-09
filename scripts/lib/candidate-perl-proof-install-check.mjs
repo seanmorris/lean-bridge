@@ -17,19 +17,24 @@ import { perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-pe
  */
 export async function perlProofArchive(records,pkg,build,componentModule="LeanBridge::DirectProofErasure",inspect)
 {
+	const result=await verifiedPerlDistribution(join(records,"handoff"),pkg,componentModule,inspect);
+	const [a]=pkg.artifacts;assert.equal(a.sha256,build.archives[a.path]);
+	if(pkg.role==="component")assert.deepEqual([result.manifest.files["model.json"],result.manifest.files["binding-ir.json"]],[build.modelSha256,build.bindingIrFileSha256]);
+	return result;
+}
+export async function verifiedPerlDistribution(handoff,pkg,componentModule,inspect)
+{
 	assert.equal(pkg.artifacts.length,1); const [a]=pkg.artifacts, root=pkg.name+"-"+pkg.version;
-	assert.equal(a.path,"archives/"+root+".tar.gz"); assert.equal(a.sha256,build.archives[a.path]);
-	const bytes=await readFile(join(records,"handoff",a.path)); assert.equal(bytes.length,a.bytes); assert.equal(sha256(bytes),a.sha256);
+	assert.equal(a.path,"archives/"+root+".tar.gz");
+	const bytes=await readFile(join(handoff,a.path)); assert.equal(bytes.length,a.bytes); assert.equal(sha256(bytes),a.sha256);
 	const files=readClosedPackageTarGz(bytes,{root}), manifest=JSON.parse(files.get("lean-bridge-package.json"));
 	files.delete("lean-bridge-package.json"); assert.deepEqual([...files.keys()].sort(),Object.keys(manifest.files).sort());
 	for(const [p,data] of files) assert.equal(sha256(data),manifest.files[p],p);
 	assert.deepEqual([manifest.backend,manifest.ecosystem,manifest.distribution,manifest.version,manifest.nativeRuntimeIdentity],["perl","cpan",pkg.name,pkg.version,pkg.runtimeIdentity]);
-	assert.ok(["LeanBridge::DirectProofErasure","LeanBridge::Callables","LeanBridge::Collections","LeanBridge::Structured","LeanBridge::HostNullDemo","LeanBridge::NativeFin","LeanBridge::Recursive"].includes(componentModule));
+	assert.ok(["DirectProofErasure","Callables","Collections","Structured","HostNullDemo","NativeFin","Recursive","ReviewedCallbacks","CallbackSubtypes"].map(s=>"LeanBridge::"+s).includes(componentModule));
 	assert.equal(manifest.module,pkg.role==="component" ? componentModule : "LeanBridge::Runtime");
 	requireProofPerlVariants(manifest);
-	if(pkg.role==="component")
-		assert.deepEqual([manifest.files["model.json"],manifest.files["binding-ir.json"]],[build.modelSha256,build.bindingIrFileSha256]);
-	else assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);
+	if(pkg.role==="runtime")assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);
 	if(inspect)inspect(files,manifest);
 	return {manifest,archive: a.sha256};
 }

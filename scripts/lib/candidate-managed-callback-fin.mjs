@@ -30,14 +30,16 @@ export function managedCallbackFinContract(ir){
 	assert.ok(!ir.declarations.some(d=>d.id==="lean:ReviewedCallbacks.three"));return {scaler,counter,visit};
 }
 export async function managedCallbackFinInputs(cwd,kind="fin",delivery="managed"){
-	assert.ok(["managed","wit"].includes(delivery));assert.ok(Object.hasOwn(managedRefinements,kind));
-	const spec=managedRefinements[kind],sub=kind==="subtype",wit=delivery==="wit",fixture="tests/fixtures/onboarding/"+spec.fixture;
+	assert.ok(["managed","wit","perl"].includes(delivery));assert.ok(Object.hasOwn(managedRefinements,kind));
+	const perl=delivery==="perl",spec={...managedRefinements[kind]},sub=kind==="subtype",wit=delivery==="wit",fixture="tests/fixtures/onboarding/"+spec.fixture;
+	if(perl){spec.test="tests/callback-"+kind+"-perl-installed.test.mjs";spec.title=sub?"ordinary and reviewed callback Subtypes run on every prepared Perl ABI":"ordinary and reviewed callback Fin packages run on every prepared Perl ABI";}
 	const coords=wit?{"wit-wasi":sub?"callback-subtypes":"reviewed-callbacks"}:coordinates(spec);
-	const callers=wit?{"wit-wasi":"tests/fixtures/callback-"+kind+"-consumers/wit-wasi.c"}:Object.fromEntries(finHosts.map((h,i)=>[h,"tests/fixtures/callback-"+kind+"-consumers/"+h+"."+["cs","java","kt","php"][i]]));
+	const callers=perl?{perl:"tests/fixtures/callback-"+kind+"-consumers/perl.pl"}:wit?{"wit-wasi":"tests/fixtures/callback-"+kind+"-consumers/wit-wasi.c"}:Object.fromEntries(finHosts.map((h,i)=>[h,"tests/fixtures/callback-"+kind+"-consumers/"+h+"."+["cs","java","kt","php"][i]]));
 	const git=(...a)=>execFileSync("git",a,{cwd}),load=p=>import(pathToFileURL(join(cwd,p))),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 	const inputs={},paths=git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n");
 	assert.deepEqual(paths.map(p=>p.slice(fixture.length+1)),["LICENSE",spec.module+".lean","lakefile.toml","lean-toolchain","package.json"].sort());
-	for(const p of [...paths,...Object.values(callers),spec.test,...["callback-"+kind+"-fixture",...sub?["callback-subtype-native-ci"]:["reviewed-callback-fin-fixture"],"callback-"+kind+"-remaining-ci","callback-"+kind+"-retained-packages","copied-fixture-install",...wit?["callback-subtype-wit-install"]:["callback-subtype-jvm-install","dotnet-copied-install","fin-container-edge-php-closure","type-corpus-jvm-tools"]].map(k=>"tests/helpers/"+k+".mjs")]){
+	const helpers=perl?["callback-"+kind+"-fixture",...sub?["callback-subtype-native-ci"]:["reviewed-callback-fin-fixture","callback-fin-perl-ci"],"callback-"+kind+"-retained-packages","copied-fixture-install","perl-graph-probes","checked-record-perl-install"]:["callback-"+kind+"-fixture",...sub?["callback-subtype-native-ci"]:["reviewed-callback-fin-fixture"],"callback-"+kind+"-remaining-ci","callback-"+kind+"-retained-packages","copied-fixture-install",...wit?["callback-subtype-wit-install"]:["callback-subtype-jvm-install","dotnet-copied-install","fin-container-edge-php-closure","type-corpus-jvm-tools"]];
+	for(const p of [...paths,...Object.values(callers),spec.test,...helpers.map(k=>"tests/helpers/"+k+".mjs"),...perl?["src/release/cpan-install.mjs","src/release/cpan-install-trace.mjs","scripts/build-perl-toolchains.mjs"]:[]]){
 		const raw=git("show",corpusCandidate+":"+p);assert.deepEqual(raw,await readFile(join(cwd,p)));inputs[p]=sha256(raw);
 	}
 	const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),fixtureTools=await load("tests/helpers/callback-"+kind+"-fixture.mjs"),config=fixtureTools["callback"+spec.label+"Configuration"];
@@ -46,7 +48,8 @@ export async function managedCallbackFinInputs(cwd,kind="fin",delivery="managed"
 	}else review=fixtureTools.callbackFinReviewedIr();
 	const checkContract=sub?managedCallbackSubtypeContract:managedCallbackFinContract,contract=checkContract(review),authors={},temp=await mkdtemp(join(tmpdir(),"lb-checked-callback-author-"));
 	try{for(const route of finRoutes){
-		const dir=join(temp,route),cfg={...config(route),targets:Object.fromEntries(Object.entries(coords).map(([id,name])=>[id,{name,version:"1.0.0"}]))};
+		const targets=perl?{cpan:{module:"LeanBridge::"+spec.module,version:"1.000"}}:Object.fromEntries(Object.entries(coords).map(([id,name])=>[id,{name,version:"1.0.0"}]));
+		const dir=join(temp,route),cfg={...config(route),targets};
 		await cp(join(cwd,fixture),dir,{recursive:true});await writeFile(join(dir,"lean-bridge.exports.json"),canonicalJson(cfg),{flag:"wx"});
 		if(route==="reviewed")await writeFile(join(dir,"api.binding-ir.json"),canonicalJson(review),{flag:"wx"});
 		authors[route]={tree:(await inspectLeanProject(dir)).sourceTreeSha256,configuration:hash(cfg),review:route==="reviewed"?hash(review):null,source:inputs[fixture+"/"+spec.module+".lean"]};
