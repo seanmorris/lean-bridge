@@ -41,25 +41,30 @@ function sources(blob)
 	const modes=f=>Object.fromEntries(["weak","strict"].map(m=>[m,f(m)]));return {original:modes(m=>phpWasmFinConsumer(fixture.toString(),m)),boundary:modes(m=>zendFinBoundarySource(b,m))};
 }
 const request=k=>JSON.stringify({module:"LeanNativeFin",operations:{probe:"mirror"},autoload:k==="composer"?"vendor/autoload.php":"vendor/lean-bridge-native-fin/wasm/bootstrap.php"})+"\n";
-async function open({root,handoff,receipt,modelBytes,release,blob,group,route})
+export async function openZendPackages({dir,handoff,receipt,modelBytes,release,group},options)
 {
-	const set=(await readTrialJson(join(root,"first/records/original.json"))).phpWasm.packageSet,model=JSON.parse(modelBytes);
+	const set=(await readTrialJson(join(dir,"records/original.json"))).phpWasm.packageSet,model=JSON.parse(modelBytes);
 	const {packages:rows}=receipt,coordinates=Object.fromEntries(rows.map(p=>[p.role,{name:p.name,version:p.version}]));
-	assert.deepEqual([model.schemaVersion,model.profile,model.pointerBits,model.byteOrder],[route==="reviewed-ir"?3:2,"php-wasm-copied-v1",32,"little"]);
-	checkPhpWasmHandoff(model,set,rows);assert.deepEqual(set.npmSettings,zendFinSettings[host].npm);assert.deepEqual(set.composerSettings,zendFinSettings[host].composer);
+	assert.deepEqual([model.profile,model.pointerBits,model.byteOrder],["php-wasm-copied-v1",32,"little"]);
+	checkPhpWasmHandoff(model,set,rows);assert.deepEqual(set.npmSettings,options.settings.npm);assert.deepEqual(set.composerSettings,options.settings.composer);
 	const {modelRaw,manifest,runtime,libs}=await openWasmRelease(handoff,{packages:rows,modelSha256:release.model,bindingIrSha256:release.binding},set);assert.deepEqual(modelRaw,modelBytes);
 	assert.equal(group.tools.runtime,hash(runtime));const locks={},archives={},names={};
 	let declarations;
 	for(const p of rows){
 		const [a]=p.artifacts,bytes=await readFile(join(handoff,a.path));archives[p.role]=a.sha256;names[p.role]=p.name;
 		locks[p.role]=p.role==="api"?createHash("sha1").update(bytes).digest("hex"):"sha512-"+createHash("sha512").update(bytes).digest("base64");
-		if(p.role==="api")declarations=directFinPhpApi(readClosedPackageZip(bytes).get("src/Api.php").toString());
+		if(p.role==="api")declarations=options.declarations(readClosedPackageZip(bytes).get("src/Api.php").toString(),model);
 	}
 	const file=(k,p)=>set.files[k+"/"+p],comp="component/package/compiled",embedded="component/package/php";
 	for(const p of ["src/Api.php","src/Internal/Native.php"]){assert.ok(file("composer",p));assert.deepEqual(file(comp,p),file("composer",p));}
 	for(const [k,v] of Object.entries(bundledBrickMath()))assert.deepEqual(file(embedded,k),id(v),k);
 	return {packages:{zend:{archives,coordinates,locks,declarations,api:file("composer","src/Api.php").sha256,component:set.componentIdentity,loader:set.loaderIdentity,runtime:set.runtimeIdentity,libs,fileSet:hash(set.files),drivers:phpWasmDriverHashes,tools:group.tools}},
-		replayContext:{set,manifest,runtime,sources:sources(blob),names}};
+		replayContext:{set,manifest,runtime,sources:options.sources,request:options.request,names}};
+}
+function open(args)
+{
+	assert.equal(JSON.parse(args.modelBytes).schemaVersion,args.route==="reviewed-ir"?3:2);
+	return openZendPackages({...args,dir:join(args.root,"first")},{settings:zendFinSettings[host],declarations:directFinPhpApi,sources:sources(args.blob),request});
 }
 export function zendFinPhases(x,libs,deployment)
 {
@@ -96,18 +101,24 @@ function installation(e,id0,p,ctx)
 	for(const pkgs of [composer.lock.packages,composer.installed.packages]){assert.deepEqual(pkgs.map(a=>a.name).sort(),["brick/math",names.api]);assert.equal(pkgs.find(a=>a.name===names.api).dist.shasum,p.locks.api);}
 	const drivers=p.drivers;assert.equal(e.driverSha256,drivers["driver.mjs"]);for(const [k,h] of Object.entries(drivers))assert.equal(d[k].sha256,h);
 	for(const [k,src] of Object.entries(sources[id0])){assert.equal(e.consumerSources[k],sha256(src));assert.deepEqual(d[k+".php"],id(src));}
-	for(const k of ["embedded","composer"]){assert.equal(e.requests[k],sha256(request(k)));assert.deepEqual(d["request-"+k+".json"],id(request(k)));}
+	for(const k of ["embedded","composer"]){const input=ctx.request(k);assert.equal(e.requests[k],sha256(input));assert.deepEqual(d["request-"+k+".json"],id(input));}
 	for(const x of e.executions)zendFinPhases(x,p.libs,d);
 }
-async function trial(t,route,pass,release,{packages},dir,ctx)
+export async function checkZendRecords(t,packages,dir,ctx)
 {
-	const normalized=zendDirectFinTrial(t,route,pass,release,packages),records=join(dir,"records");await assertTrialNames(records,["original.json","boundary.json"]);
+	const records=join(dir,"records");await assertTrialNames(records,["original.json","boundary.json"]);
+	assert.deepEqual(t.clients[host].rows.map(row=>row.id),["original","boundary"]);
 	for(const row of t.clients[host].rows){
 		const r=await readTrialJson(join(records,row.id+".json"));assert.equal(hash(r),row.record);const e=r.phpWasm;installation(e,row.id,packages.zend,ctx);
 		assert.deepEqual(r.observation,e.executions[0].observation);
 		const out=e.executions.map(x=>({at:[x.realm,x.arrangement,x.loading,x.mode].join("/"),observation:x.observation})).sort((a,b)=>a.at.localeCompare(b.at));assert.deepEqual(out,row.executions);
 		assert.deepEqual(out.map(x=>x.at),zendFinTuples);
-	}return normalized;
+	}
+}
+async function trial(t,route,pass,release,{packages},dir,ctx)
+{
+	const normalized=zendDirectFinTrial(t,route,pass,release,packages);
+	await checkZendRecords(t,packages,dir,ctx);return normalized;
 }
 export function replayZendDirectRoute(root,route,origin,blob)
 {

@@ -9,6 +9,31 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {composerDeclarations,composerSignatures} from "../../scripts/lib/candidate-composer-signatures.mjs";
 import {zendFinTuples} from "../../scripts/lib/candidate-zend-direct-fin.mjs";
 import {wrapSignaturePhp,zendSignatureRequest,checkZendSignatureExecutions,zendSignatureInputs,zendSignaturePins,zendSignatureProjection} from "../../scripts/lib/candidate-zend-signatures.mjs";
+import {checkZendSignatureSteps} from "../../scripts/lib/candidate-zend-signature-origin.mjs";
+import {checkZendSignatureClient} from "../../scripts/lib/candidate-zend-signature-replay.mjs";
+test("red sibling is allowed only when the selected builds and both uploads succeeded",()=>{
+	const steps=[],step=(name,conclusion="success")=>steps.push({name,status:"completed",conclusion});
+	for(const n of ["Check out verifier","Check out the immutable candidate","Check frozen signature inputs and install build prerequisites","Install the locked PHP-Wasm SDK and Chromium","Restore the authenticated shared runtime if its upload is available","Verify that the shared PHP-Wasm runtime is ready"])step(n);
+	step("Check out the exact Lean runtime sources for a cold build","skipped");step("Build the pinned shared wasm32 runtime when not restored","skipped");
+	for(const id of ["defaults","dependent","specializations"]){
+		step("Run both clean "+id+" builds in Node and Chromium",id==="defaults"?"failure":"success");
+		for(const r of ["ordinary-source","reviewed-ir"])step("Retain "+id+" "+r+" releases and both original installations",id==="defaults"?"skipped":"success");
+	}
+	const job={steps,conclusion:"failure"};assert.deepEqual(checkZendSignatureSteps(job,"dependent"),["dependent","specializations"]);
+	assert.throws(()=>checkZendSignatureSteps(job,"defaults"));
+	for(const n of ["Run both clean dependent builds in Node and Chromium","Retain dependent reviewed-ir releases and both original installations","Check out the immutable candidate"]){
+		const bad=structuredClone(job);bad.steps.find(s=>s.name===n).conclusion="skipped";assert.throws(()=>checkZendSignatureSteps(bad,"dependent"));
+	}
+	assert.throws(()=>checkZendSignatureSteps({...job,steps:[...steps,{name:"Unexpected error",status:"completed",conclusion:"failure"}]},"dependent"));
+});
+test("do not exchange the original and boundary caller or their evidence records",()=>{
+	const src=Buffer.from("first"),bounds=Buffer.from("second"),inputs={client:{"php-wasm":src},bounds:{"php-wasm":bounds}},archives={api:"A"};
+	const row=(id,b)=>({id,source:sha256(b),record:sha256(id),executions:zendFinTuples.map(at=>({at,observation:{output:composerSignatures.dependent[id],word_bits:32,php:"8.4.1"}}))});
+	const client={archives,rows:[row("original",src),row("boundary",bounds)]};checkZendSignatureClient("dependent",inputs,client,archives);
+	for(const mutate of [c=>c.rows.reverse(),c=>{c.rows[1].record=c.rows[0].record;},c=>{c.rows[0].source=c.rows[1].source;},c=>c.rows[0].executions.pop()]){
+		const bad=structuredClone(client);mutate(bad);assert.throws(()=>checkZendSignatureClient("dependent",inputs,bad,archives));
+	}
+});
 for(const id of Object.keys(zendSignaturePins)){
 	test(id+" requires the actual output in every wasm32 mode, realm, loading order and installation",()=>{
 		const spec=composerSignatures[id],p=zendSignatureProjection[id];
