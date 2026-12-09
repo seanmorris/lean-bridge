@@ -6,6 +6,16 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+export function checkDialsTicket(ir){
+	const open=ir.declarations.find(d=>d.source.declaration==="TicketPulls.tickets"),step=ir.errors.find(e=>e.id==="error:Step.TicketPulls.tickets");
+	const id="lean:TicketPulls.Ticket",type=ir.types.find(t=>t.id===id);
+	assert.deepEqual([type?.kind,type?.representation,type?.source.declaration,open?.result.type.kind,open?.result.type.id,open?.result.ownership],
+		["resource","identity","TicketPulls.Ticket","named",id,"lease"]);
+	const stamp=type.source.extensions["lean-bridge.dev/resource-identity"];assert.match(stamp,/^[a-f0-9]{64}$/u);
+	assert.equal(type.resource.kindId,"resource:TicketPulls.Ticket/"+stamp);
+	assert.ok(open.failure.errors.includes(step.id));assert.deepEqual(step.payload,open.result.type);
+	return stamp;
+}
 const base="tests/fixtures/native-immediate-cursor/",projectFiles=["Dials.lean","lakefile.toml","lean-toolchain"];
 const protocols=[["sequence","next","BaseIO"],["checked","checkedNext","EIO"],["units","nextUnit","IO"]]
 	.map(([factory,next,effect])=>({protocol:{open:"Dials."+factory,next:"Dials."+next,close:"Dials.finish"},effect}));

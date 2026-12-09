@@ -9,15 +9,8 @@ import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 import {callbackJvmLibraries} from "./candidate-callback-maven-mirror.mjs";
 import {jvmDialsPackage,checkJvmDialsRuns} from "./candidate-jvm-immediate-install.mjs";
 export const jvmDialsProducer={verifier:"db36db1c9bde6acd3ae2546d23c465cb32972647",run:48369584487,job:148537809517};
-export function checkJvmDialsTicket(ir){
-	const open=ir.declarations.find(d=>d.source.declaration==="TicketPulls.tickets"),step=ir.errors.find(e=>e.id==="error:Step.TicketPulls.tickets");
-	const id="lean:TicketPulls.Ticket",type=ir.types.find(t=>t.id===id);
-	assert.deepEqual([type?.kind,type?.representation,type?.source.declaration,open?.result.type.kind,open?.result.type.id,open?.result.ownership],
-		["resource","identity","TicketPulls.Ticket","named",id,"lease"]);
-	const stamp=type.source.extensions["lean-bridge.dev/resource-identity"];assert.match(stamp,/^[a-f0-9]{64}$/u);
-	assert.equal(type.resource.kindId,"resource:TicketPulls.Ticket/"+stamp);
-	assert.ok(open.failure.errors.includes(step.id));assert.deepEqual(step.payload,open.result.type);
-}
+import {checkDialsTicket} from "./candidate-dials.mjs";
+export {checkDialsTicket as checkJvmDialsTicket};
 export async function readJvmDialsJar(dir,receipt,ir,ev){
 	const p=jvmDialsPackage(receipt.packages),bytes={};
 	for(const a of p.artifacts){
@@ -33,7 +26,7 @@ export async function readJvmDialsJar(dir,receipt,ir,ev){
 	assert.deepEqual([...entries.keys()].sort(),[...Object.keys(m.files),inner].sort());
 	for(const [n,expected] of Object.entries(m.files)){const b=get(n);assert.deepEqual(expected,{bytes:b.length,sha256:sha256(b)},n);}
 	assert.deepEqual(json(prefix+"binding-ir.json"),ir);assert.deepEqual(json(prefix+"elaboration.json"),ev);
-	checkJvmDialsTicket(ir);
+	checkDialsTicket(ir);
 	assert.deepEqual(get("META-INF/maven/org.example/dials/pom.xml"),bytes.pom);
 	const deps=bytes.pom.toString().match(/<dependencies>(.*?)<\/dependencies>/su);
 	assert.equal(deps?.[1],"<dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId><version>2.2.0</version></dependency>");

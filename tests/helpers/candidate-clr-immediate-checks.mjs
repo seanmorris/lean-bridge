@@ -3,6 +3,7 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {clrDialsPackage,checkClrDialsObservations} from "../../scripts/lib/candidate-clr-immediate-install.mjs";
+import {clrDialsBinaryDigest,checkClrDialsInstall} from "../../scripts/lib/candidate-clr-dials-archive.mjs";
 const clients=Object.fromEntries([["InstalledCursor.cs","native-immediate-cursor"],["Audit.cs","dotnet-sync-io"],["Boundary.cs","candidate-clr-immediate"]].map(([n,d])=>[n,readFileSync(new URL("../fixtures/"+d+"/"+n,import.meta.url))]));
 test("the C# Dials consumer must install the exact NuGet component with its embedded runtime",()=>{
 	const p={role:"component",target:"nuget",ecosystem:"nuget",profile:"native-dotnet-io-v1",name:"Acme.Dials",version:"1.0.0",runtimeDelivery:"embedded",requires:[],artifacts:[{path:"archives/Acme.Dials.1.0.0.nupkg",sha256:sha256("pkg"),bytes:20}]};
@@ -14,8 +15,21 @@ test("C# distinguishes exhaustion, projected Unit values, a typed error, and cle
 	const v={original:{client:sha256("original"),deps:sha256("deps"),sources:{"InstalledCursor.cs":h("InstalledCursor.cs"),"Audit.cs":h("Audit.cs")},runs:{ordinary:out("7 opens, 11 pulls, 7 closes"),shutdown:out("")}},
 		boundary:{client:sha256("boundary"),deps:sha256("deps"),sources:{"Boundary.cs":h("Boundary.cs")},runs:{boundary:out("empty:False\nunits:True,True\nDials.checked:factory\nitem:0\nDials.checkedNext:step:exhausted=True\nrecovered:0,1\ncounts:40904")}}};
 	checkClrDialsObservations(v,{clients});
+	const archive={package:{artifacts:[{sha256:h("Audit.cs")}]},inner:h("InstalledCursor.cs"),assembly:{"LeanBridge.Dials.dll":h("Audit.cs")},native:{"runtimes/linux-x64/native/libleanshared.so":h("Boundary.cs")}};
+	const install={sdk:"8.0.424",versions:{"host/fxr":"8.0.30","shared/Microsoft.NETCore.App":"8.0.30"},host:"288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",archive:archive.package.artifacts[0].sha256,inner:archive.inner,entry:"LeanBridge.Dials",assembly:archive.assembly,native:archive.native,project:"bf6fb12367350246ecb1feac0fc2e4d5752db2658e221cb7adaa969f602c465f",observations:v};
+	checkClrDialsInstall(install,archive,{clients});
+	for(const change of [i=>{i.versions.sdk="8.0.424";},i=>{i.native={};},i=>{i.assembly={};},i=>{i.archive=i.inner;},i=>{i.host=i.project;}]){
+		const bad=structuredClone(install);change(bad);assert.throws(()=>checkClrDialsInstall(bad,archive,{clients}));
+	}
 	for(const mutate of [x=>{x.original.runs.shutdown.state="open";},x=>{x.boundary.runs.boundary.stdout=x.boundary.runs.boundary.stdout.replace("units:True,True","units:");},
 		x=>{x.boundary.sources["Boundary.cs"]=h("InstalledCursor.cs");},x=>{x.boundary.client=x.original.client;},x=>{delete x.original.runs.ordinary;}]){
 		const bad=structuredClone(v);mutate(bad);assert.throws(()=>checkClrDialsObservations(bad,{clients}));
 	}
+});
+test("the NuGet machine payloads must contain a PE signature and Linux x86-64 shared objects",()=>{
+	const elf=Buffer.alloc(64),pe=Buffer.alloc(128);Buffer.from([127,69,76,70,2,1]).copy(elf);elf.writeUInt16LE(3,16);elf.writeUInt16LE(62,18);
+	pe.write("MZ");pe.writeUInt32LE(96,60);pe.writeUInt32LE(0x4550,96);
+	assert.equal(clrDialsBinaryDigest(elf,"shared"),sha256(elf));assert.equal(clrDialsBinaryDigest(pe,"assembly"),sha256(pe));
+	for(const offset of [0,4,5,16,18]){const b=Buffer.from(elf);b[offset]^=1;assert.throws(()=>clrDialsBinaryDigest(b,"shared"));}
+	for(const offset of [0,60,96]){const b=Buffer.from(pe);b[offset]^=1;assert.throws(()=>clrDialsBinaryDigest(b,"assembly"));}
 });

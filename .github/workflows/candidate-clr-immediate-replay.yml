@@ -1,0 +1,77 @@
+name: Verify original C# synchronous iterator packages
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-clr-immediate-replay/{0}', github.sha) }}
+    name: Reinstall both original NuGet packages and replay the C# callers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      DOTNET_PROCESSOR_COUNT: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            config
+            schema
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/clr-dials-replay
+        with:
+          dotnet-version: '8.0.424'
+      - name: Verify the SDK and the immutable inputs
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../candidate rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../candidate/package-lock.json
+          test "$DOTNET_ROOT" = "$RUNNER_TEMP/clr-dials-replay"
+          test "$(realpath "$(command -v dotnet)")" = "$DOTNET_ROOT/dotnet"
+          test "$("$DOTNET_ROOT/dotnet" --version)" = 8.0.424
+          echo "LEAN_BRIDGE_DOTNET=$DOTNET_ROOT/dotnet" >> "$GITHUB_ENV"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../candidate/node_modules
+          node --test tests/helpers/candidate-clr-immediate-checks.mjs
+      - name: Authenticate the four original builds and reinstall both C# callers
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          node ../verifier/scripts/replay-candidate-clr-immediate.mjs "$PWD" "$RUNNER_TEMP/receipt/clr-immediate.json"
+          sha256sum "$RUNNER_TEMP/receipt/clr-immediate.json"
+      - name: Retain only the checked receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: clr-immediate-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt/clr-immediate.json
+          if-no-files-found: error
+          retention-days: 30
