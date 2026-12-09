@@ -35,10 +35,11 @@ const opened={};for(const t of c.trials)for(const route of workerRoutes){
 		return {manifests,loader};
 	});console.log("Verified original "+k+" CPAN worker package and its frozen author inputs");
 }
-const installs=[];for(const {loc,row,pass,route,traces,files} of rows){
+const observation=rows[0].row.cold,installs=[];for(const {loc,row,pass,route,traces,files} of rows){
+	assert.deepEqual(row.cold,observation);
 	const main=opened[pass+"-"+route],peer=opened[pass+"-peer"];checkWorkerTraceFiles(row,traces,files,{Runtime:main.manifests.runtime,Workshop:main.manifests.component,Peer:peer.manifests.component},{Workshop:main.loader,Peer:peer.loader});
 	installs.push({loc,interpreter:row.interpreter.executableSha256,files:row.files,observation:hash(row.cold),original:hash(row),traces:hash(traces),evidence:row.evidence});
 }
 const compact=canonicalJson({schemaVersion:1,candidate:corpusCandidate,verifier:perlWorkerLane.verifier,scope:"installed-cpan-workers",inputs,tools:c.tools,dependencySet:hash(c.dependencies),comparison,
-	packages:c.trials[0].facts,builds:c.trials.map(t=>({pass:t.pass,facts:hash(t.facts),installs:hash(t.installs)})),installs,hosted:{run:perlWorkerLane.run,job:perlWorkerLane.job,attempt:1,uploads:pins},log:sha256(log)});
+	observation,packages:c.trials[0].facts,builds:c.trials.map(t=>({pass:t.pass,facts:hash(t.facts),installs:hash(t.installs)})),installs,hosted:{run:perlWorkerLane.run,job:perlWorkerLane.job,attempt:1,uploads:pins},log:sha256(log)});
 await writeFile(out,compact,{flag:"wx"});console.log("Verified all CPAN worker originals and 96 installation traces: "+sha256(compact));
