@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets-variants/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-subtype/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets-variants/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-refined-callbacks/{0}', github.sha)) }}
     name: Install wasm32 PHP signature releases in Node and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 340
@@ -68,7 +68,11 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/bootstrap-toolchains.sh --lean-only
-          if [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-subtype/$GITHUB_SHA" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-refined-callbacks/$GITHUB_SHA" ]]; then
+            node ../verifier/scripts/preflight-candidate-zend-refined-callbacks.mjs "$PWD"
+            for s in callback-fin callback-subtype; do node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" --preflight "$s"; done
+            node --test ../verifier/tests/candidate-zend-refined-callbacks.test.mjs
+          elif [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-subtype/$GITHUB_SHA" ]]; then
             LEAN_BRIDGE_ZEND_SUBTYPE_INPUT="$PWD" node --test ../verifier/tests/helpers/candidate-zend-subtype-checks.mjs
             node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" --preflight subtype
           elif [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-packets/$GITHUB_SHA" || "$GITHUB_REF_NAME" == "ci/vo1224-zend-packets-variants/$GITHUB_SHA" ]]; then
@@ -122,6 +126,52 @@ jobs:
       - name: Verify that the shared PHP-Wasm runtime is ready
         id: ready
         run: test -s build/candidate-runtime/php-wasm-runtime/runtime.json
+      - name: Build and install both fin callback author routes
+        id: callback_fin
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-refined-callbacks/{0}', github.sha) }}
+        timeout-minutes: 95
+        run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh callback-fin
+      - name: Retain fin callback ordinary-source handoffs and both sets of installed callers
+        if: ${{ !cancelled() && steps.callback_fin.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-callback-fin-ordinary-source-${{ github.sha }}
+          path: zend-signature-callback-fin/ordinary-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain fin callback reviewed-ir handoffs and both sets of installed callers
+        if: ${{ !cancelled() && steps.callback_fin.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-callback-fin-reviewed-ir-${{ github.sha }}
+          path: zend-signature-callback-fin/reviewed-ir/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Build and install both subtype callback author routes
+        id: callback_subtype
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-refined-callbacks/{0}', github.sha) }}
+        timeout-minutes: 95
+        run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh callback-subtype
+      - name: Retain subtype callback ordinary-source handoffs and both sets of installed callers
+        if: ${{ !cancelled() && steps.callback_subtype.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-callback-subtype-ordinary-source-${{ github.sha }}
+          path: zend-signature-callback-subtype/ordinary-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain subtype callback reviewed-ir handoffs and both sets of installed callers
+        if: ${{ !cancelled() && steps.callback_subtype.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-callback-subtype-reviewed-ir-${{ github.sha }}
+          path: zend-signature-callback-subtype/reviewed-ir/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
       - name: Install both clean direct Subtype builds in Node and Chromium
         id: subtype
         if: ${{ steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-subtype/{0}', github.sha) }}

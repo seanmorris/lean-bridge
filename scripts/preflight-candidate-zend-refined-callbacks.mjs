@@ -7,7 +7,12 @@ import {join} from "node:path";
 import {zendCallbackPins,zendCallbackInputs} from "./lib/candidate-zend-refined-callbacks.mjs";
 const [cwd,option,...extra]=process.argv.slice(2);assert.ok(cwd&&!extra.length&&(!option||option==="--check-historical-models"));
 for(const [suite,artifact] of [["fin","0012"],["subtype","0014"]]){
-	const {load,configure,checkModel}=await zendCallbackInputs(cwd,suite);
+	const {load,configure,checkModel,client,bounds,adapt}=await zendCallbackInputs(cwd,suite);
+	for(const bytes of [client["php-wasm"],bounds["php-wasm"]])for(const mode of ["weak","strict"]){
+		const src=adapt(bytes,mode);
+		assert.ok(src.includes("declare(strict_types="+(mode==="weak"?0:1)+");"));
+		execFileSync("php",["-l"],{input:src});
+	}
 	const {inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 	const tmp=await mkdtemp(join(tmpdir(),"zend-callback-authors-"));
 	try{for(const [route,short] of [["ordinary-source","ordinary"],["reviewed-ir","reviewed"]]){

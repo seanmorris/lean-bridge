@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run one suite against the shared, pinned runtime of this same job.
 set -euo pipefail
-case "$1" in defaults|dependent|specializations|aliases|variants|subtype) ;; *) exit 2 ;; esac
+case "$1" in defaults|dependent|specializations|aliases|variants|subtype|callback-fin|callback-subtype) ;; *) exit 2 ;; esac
 export LEAN_WASM_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
 node_bin=$(dirname "$(command -v node)")
 source scripts/env.sh
