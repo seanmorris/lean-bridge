@@ -156,6 +156,15 @@ after it uploads its packages:
 node scripts/replay-candidate-native-recursive.mjs "$CANDIDATE_CHECKOUT" build/native-recursive-replay.json
 ```
 
+For native PHP, the [Composer replay](../../../scripts/replay-candidate-recursive-composer.mjs)
+checks both weak and strict programs, the documented Lean author, the four
+libraries loaded by PHP, and the installed files before and after the fault checks.
+It uses the packages from the [recursive Composer run](https://github.com/seanmorris/lean-bridge/actions/runs/48243678913):
+
+```sh
+node scripts/replay-candidate-recursive-composer.mjs "$CANDIDATE_CHECKOUT" build/php-recursive-replay.json
+```
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
