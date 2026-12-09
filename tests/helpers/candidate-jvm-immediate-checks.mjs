@@ -3,16 +3,21 @@ import test from "node:test";
 import {sha256} from "../../src/capsule/node.mjs";
 import {dialsSites} from "../../scripts/lib/candidate-dials.mjs";
 import {checkJvmDialsRuns,jvmDialsPackage} from "../../scripts/lib/candidate-jvm-immediate-install.mjs";
+import {checkJvmDialsTicket} from "../../scripts/lib/candidate-jvm-dials-archive.mjs";
 
 test("a managed cursor needs the extra leased ticket protocol; the basic three remain a different contract",()=>{
 	const sites=[["Dials.sequence","Dials.next","Dials.finish","BaseIO"],["Dials.checked","Dials.checkedNext","Dials.finish","EIO"],
 		["Dials.units","Dials.nextUnit","Dials.finish","IO"],["TicketPulls.tickets","TicketPulls.nextTicket","TicketPulls.closeTicket","EIO"]];
-	const ticketType={kind:"named",id:"resource:TicketPulls.Ticket"};
+	const ticketType={kind:"named",id:"lean:TicketPulls.Ticket"};
 	const declarations=sites.map(([open,next,close,effect],i)=>({id:"lean:"+open,resultMode:"iterator",source:{producer:"lean",declaration:open,
 		extensions:{"lean-bridge.dev/pull-protocol":{open,next,close},"lean-bridge.dev/pull-effect":effect,...i===3?{}:{"lean-bridge.dev/native-effects-v1":{close:["capability:native.filesystem"]}}}},
 		effects:[],failure:{errors:["error:Step."+open]},result:i===3?{ownership:"lease",type:ticketType}:{}}));
 	const ir={schemaVersion:3,declarations:[...declarations,...["Dials.counts","TicketPulls.issue","TicketPulls.readTicket","TicketPulls.closedTickets"].map(declaration=>({source:{declaration}}))],
+		types:[{id:ticketType.id,kind:"resource",representation:"identity",source:{declaration:"TicketPulls.Ticket",extensions:{"lean-bridge.dev/resource-identity":sha256("ticket")}},
+			resource:{kindId:"resource:TicketPulls.Ticket/"+sha256("ticket")}}],
 		errors:[{id:"error:Step.Dials.checked"},{id:"error:Step.TicketPulls.tickets",payload:ticketType}]};
+	checkJvmDialsTicket(ir);
+	const swapped=structuredClone(ir);swapped.types[0].resource.kindId="resource:Other.Ticket/"+sha256("ticket");assert.throws(()=>checkJvmDialsTicket(swapped));
 	assert.equal(dialsSites(ir,"maven").length,4);assert.throws(()=>dialsSites(ir));
 	const smaller={...ir,declarations:ir.declarations.filter(d=>!d.source.declaration.startsWith("TicketPulls."))};
 	assert.equal(dialsSites(smaller).length,3);assert.throws(()=>dialsSites(smaller,"maven"));
