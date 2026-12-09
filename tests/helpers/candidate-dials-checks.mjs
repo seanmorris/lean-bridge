@@ -10,6 +10,7 @@ import {checkDialsCargoGraph,dialsCratePair,rustCursorLine} from "../../scripts/
 import {checkRustDialsInstall} from "../../scripts/lib/candidate-rust-dials-archive.mjs";
 import {checkPhpDialsRuns,phpDialsBoundary,phpDialsPackage} from "../../scripts/lib/candidate-php-immediate-install.mjs";
 import {rustImmediateKeys,addRustImmediateCells} from "../../scripts/lib/candidate-rust-immediate-cells.mjs";
+import {checkPhpDialsInstall} from "../../scripts/lib/candidate-php-dials-archive.mjs";
 
 test("Cargo credits only two signatures, after the ordered independent builds and a separate install",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
@@ -32,6 +33,13 @@ test("native PHP immediate observations include process shutdown and distinguish
 	const pkg={role:"component",target:"php-native",ecosystem:"composer",profile:"native-php-io-v1",name:"example/dials",version:"1.0.0",runtimeDelivery:"embedded",requires:[],
 		artifacts:[{path:"archives/example-dials-1.0.0-linux-x86_64.zip",sha256:sha256("zip"),bytes:100}]};
 	assert.deepEqual(phpDialsPackage([pkg]),{package:pkg});assert.throws(()=>phpDialsPackage([{...pkg,target:"php-wasm"}]));
+	const archive={package:pkg,inner:sha256("embedded"),publicApi:sha256("PHP facade"),dist:"1".repeat(40)};
+	const expected={archive:pkg.artifacts[0].sha256,inner:archive.inner,publicApi:archive.publicApi,tools:{version:"8.3.30",composerVersion:"Composer version 2.7",php:sha256("php"),composer:sha256("composer")},
+		resolved:[{name:"brick/math",version:"1.0.0",shasum:"a".repeat(40)},{name:pkg.name,version:"1.0.0",shasum:archive.dist}],observations:result};
+	checkPhpDialsInstall(expected,archive,inputs);
+	for(const mutate of [v=>v.resolved.pop(),v=>{v.resolved[1].shasum="b".repeat(40);},v=>{v.inner=v.publicApi;},v=>{v.tools.version="8.0.0";}]){
+		const bad=structuredClone(expected);mutate(bad);assert.throws(()=>checkPhpDialsInstall(bad,archive,inputs));
+	}
 });
 
 test("a Cargo iterator observation binds both consumers, public API bytes, and every locked registry input",()=>{
