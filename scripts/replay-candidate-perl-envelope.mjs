@@ -11,6 +11,7 @@ import {perlProofConfigs} from "./lib/candidate-perl-proof.mjs";
 import {configurePerlEnvelope,perlEnvelopeInputs,perlEnvelopePins as pins} from "./lib/candidate-perl-envelope.mjs";
 import {runPerlEnvelopeClient} from "./lib/candidate-perl-envelope-clients.mjs";
 import {checkPerlEnvelopeTrial,openPerlEnvelopeOriginals,perlEnvelopeOrigin,perlEnvelopeSpec} from "./lib/candidate-perl-envelope-replay.mjs";
+import {envelopeOriginAuthority,perlEnvelopeProducerAuthority,verifyPerlEnvelopeReceipt} from "./lib/candidate-perl-envelope-receipt.mjs";
 const [checkout,out,...extra]=process.argv.slice(2);assert.ok(checkout&&out&&!extra.length);
 const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
 const hash=v=>sha256(canonicalJson(v)),inputs=await perlEnvelopeInputs(cwd),{load}=inputs;
@@ -22,6 +23,7 @@ await assert.rejects(lstat(process.env.LEAN_BRIDGE_LEAN_PREFIX),{code:"ENOENT"})
 const commands=checkedRecordPerlExecutables(JSON.stringify(Object.fromEntries(perlProofConfigs.map(c=>[c,join(process.env.GITHUB_WORKSPACE,".toolchains/perl",c,"bin/perl")]))));
 const interpreters=Object.fromEntries(await Promise.all(Object.entries(commands).map(async([k,p])=>[k,sha256(await readFile(p))])));
 const origin=fetchCandidateTrialOrigin(perlEnvelopeSpec,perlEnvelopeOrigin),records={},groups={};
+assert.equal(envelopeOriginAuthority(origin),perlEnvelopeProducerAuthority,"unexpected CPAN producer or uploads");
 for(const route of perlEnvelopeSpec.groups){
 	const scratch=await mkdtemp(join(tmpdir(),"lb-perl-envelope-replay-"));
 	try{
@@ -40,6 +42,8 @@ for(const route of perlEnvelopeSpec.groups){
 	}finally{await rm(scratch,{recursive:true});}
 }
 assert.equal(hash(groups),origin.comparison);
-const raw=canonicalJson({schemaVersion:1,scope:"installed-cpan-recursive-envelope-field",candidate,producer:perlEnvelopeSpec.verifier,hosted:origin.hosted,
-	comparison:origin.comparison,log:origin.log,records,interpreters});
+const receipt={schemaVersion:1,scope:"installed-cpan-recursive-envelope-field",candidate,producer:perlEnvelopeSpec.verifier,hosted:origin.hosted,
+	comparison:origin.comparison,log:origin.log,records,interpreters};
+verifyPerlEnvelopeReceipt(receipt);
+const raw=canonicalJson(receipt);
 await writeFile(out,raw,{flag:"wx"});console.log("Verified independent CPAN Envelope field receipt "+sha256(raw));

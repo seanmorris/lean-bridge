@@ -1,16 +1,41 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
-import {perlEnvelopeObservation} from "../scripts/lib/candidate-perl-envelope.mjs";
+import {perlEnvelopeObservation,perlEnvelopePins} from "../scripts/lib/candidate-perl-envelope.mjs";
 import {perlEnvelopeClient} from "../scripts/lib/candidate-perl-envelope-clients.mjs";
 import {checkEnvelopeLoadedFiles,perlEnvelopeSpec} from "../scripts/lib/candidate-perl-envelope-replay.mjs";
 import {checkTrialBuildOrder} from "../scripts/lib/candidate-trial-origin.mjs";
+import {checkCompactPerlEnvelope,envelopeOriginAuthority} from "../scripts/lib/candidate-perl-envelope-receipt.mjs";
+import {envelopeSite} from "../scripts/lib/candidate-recursive-envelope.mjs";
 import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
 const make=c=>{
 	const [perl,kind]=c.split("-"),threaded=kind==="threaded",arch=threaded?"x86_64-linux-thread-multi":"x86_64-linux";
 	return {result:{checks:threaded?213:212,exports:18,perl,threaded,wordBits:64,pointerBits:64,threadRejections:Number(threaded)},
 		boundary:{api:arch+"/LeanBridge/Recursive.pm",runtime:arch+"/LeanBridge/Runtime.pm",empty:0,nested:12,cycle:"rejected",recovered:0}};
 };
+test("the producer authority binds each route to its own uploads, builds and terminal log",()=>{
+	const a={id:1,size_in_bytes:42,digest:"sha256:"+sha256("source")},b={id:2,size_in_bytes:43,digest:"sha256:"+sha256("IR")};
+	const o={uploads:{"ordinary-source":a,"reviewed-ir":b},builds:{"ordinary-source":["a","a"],"reviewed-ir":["b","b"]},log:"terminal",hosted:{attempt:1},comparison:"group hash"};
+	const expected=envelopeOriginAuthority(o);
+	for(const change of [x=>x.uploads["reviewed-ir"]=a,x=>x.uploads["ordinary-source"].id++,x=>x.uploads["ordinary-source"].size_in_bytes++,
+		x=>x.uploads["ordinary-source"].digest=b.digest,x=>x.builds["ordinary-source"].pop(),x=>x.log="partial",x=>x.hosted.attempt++,x=>x.comparison="other"]){
+		const x=structuredClone(o);change(x);assert.notEqual(envelopeOriginAuthority(x),expected);
+	}
+});
+test("the compact field claim requires the exact runtime dependency, record member, source tree and CPAN archive coordinates",()=>{
+	const route="ordinary-source",h=sha256("fixture"),packages={interpreters:{}};
+	const release={sourceTree:perlEnvelopePins.trees[route],contract:{sites:structuredClone(envelopeSite),symbol:"lb_fixture_lean"},binding:h,model:h,receipt:h,archives:{}};
+	for(const [role,name,version] of [["runtime","LeanBridge-Runtime","0.1"],["component","LeanBridge-Recursive","0.001"]]){
+		const archive=sha256(name);packages[role]={name,version,archive,runtime:h,bindingRuntime:h,manifest:h,files:h,module:h,xs:h,
+			requires:role==="runtime"?[]:[{ecosystem:"cpan",name:"LeanBridge-Runtime",version:"0.1"}]};
+		release.archives[role]={sha256:archive,bytes:40,path:"archives/"+name+"-"+version+".tar.gz"};
+	}
+	checkCompactPerlEnvelope(route,release,packages,h);
+	for(const change of [(r,p)=>p.component.requires=[],r=>r.contract.sites[0].member="root",r=>r.sourceTree=perlEnvelopePins.trees["reviewed-ir"],
+		r=>r.archives.component.path=r.archives.runtime.path,(r,p)=>p.component.module="unknown",(r,p)=>p.runtime.bindingRuntime=sha256("different runtime")]){
+		const r=structuredClone(release),p=structuredClone(packages);change(r,p);assert.throws(()=>checkCompactPerlEnvelope(route,r,p,h));
+	}
+});
 test("both actually loaded CPAN modules must come from their checksummed distribution on this interpreter's ABI",()=>{
 	const arch="x86_64-linux-thread-multi",b=make("5.36.3-threaded").boundary,ds={api:sha256("api"),runtime:sha256("runtime")};
 	const files=Object.fromEntries(Object.entries(ds).map(([k,h])=>["lib/perl5/"+b[k],{sha256:h,bytes:13}]));
