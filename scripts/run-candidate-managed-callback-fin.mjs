@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {managedCallbackFinInputs,finHosts,finRoutes,checkManagedCallbackFinRoute} from "./lib/candidate-managed-callback-fin.mjs";
 import {callbackJvmLibraries,checkCallbackMavenMirror,localCallbackMavenTools} from "./lib/candidate-callback-maven-mirror.mjs";
+import {stageIndependentSubtypeHelper} from "./lib/candidate-independent-subtype.mjs";
 
 const [checkout,dest,kind="fin",...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);const cwd=await realpath(checkout),source=await managedCallbackFinInputs(cwd,kind),root=resolve(dest),hash=v=>sha256(canonicalJson(v));
 const {test:finTest,title:finTitle,label,mapping}=source.spec,envKey="LEAN_BRIDGE_CALLBACK_"+kind.toUpperCase()+"_REMAINING_",sub=kind==="subtype";
@@ -18,19 +19,11 @@ const stage=async(scratch,record)=>{
 	const dir=join(scratch,"tests"),helpers=join(dir,"helpers"),target=join(dir,basename(finTest)),name="type-corpus-jvm-tools.mjs";
 	await mkdir(helpers,{recursive:true});await symlink(join(cwd,"src"),join(scratch,"src"),"dir");await writeFile(target,testBytes,{flag:"wx"});
 	const links=[...testBytes.toString().matchAll(/from ["']\.\/helpers\/([\w-]+\.mjs)["']/gu)].map(m=>m[1]);assert.equal(links.filter(f=>f===name).length,1);
-	const original=f=>JSON.stringify(pathToFileURL(join(cwd,"tests/helpers",f)).href),subHelper="callback-subtype-fixture.mjs";
+	const subHelper="callback-subtype-fixture.mjs";
 	for(const f of new Set(links.filter(f=>f!==name&&!(sub&&f===subHelper))))await symlink(join(cwd,"tests/helpers",f),join(helpers,f));
 	if(sub){
 		assert.equal(links.filter(f=>f===subHelper).length,1);
-		const review=join(scratch,"accepted-subtype-ir.json");await writeFile(review,canonicalJson(source.review),{flag:"wx"});
-		// The original test asks for its review after compiling the ordinary author.
-		// Supply the separately pinned review; compare, never derive it from that build.
-		await writeFile(join(helpers,subHelper),[
-			"export {callbackSubtypeConfiguration,callbackSubtypeFixture} from "+original(subHelper)+";",
-			"import {reviewedContractDifference} from "+JSON.stringify(pathToFileURL(join(cwd,"src/analyze/reviewed-source.mjs")).href)+";",
-			"import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';",
-			"const reviewed=JSON.parse(readFileSync("+JSON.stringify(review)+"));export function callbackSubtypeReviewedIr(actual){assert.equal(reviewedContractDifference(reviewed,actual),null);return structuredClone(reviewed);}",""
-		].join("\n"),{flag:"wx"});
+		await stageIndependentSubtypeHelper(cwd,join(helpers,subHelper),source.review);
 	}
 	// Stage only the author-side resolver. All original consumer imports are
 	// real paths into the unmodified candidate, including their offline Maven helper.

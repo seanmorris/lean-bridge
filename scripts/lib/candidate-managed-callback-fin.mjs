@@ -8,13 +8,13 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-import {portableCheckedContract,portableChecked} from "./candidate-portable-checked.mjs";
+import {portableCheckedContract} from "./candidate-portable-checked.mjs";
+import {independentSubtypeReview,reviewPath} from "./candidate-independent-subtype.mjs";
 import {positiveExportResult} from "./candidate-portable-subtype-result.mjs";
 
 export const finHosts=["dotnet","java","kotlin","php-native"],finRoutes=["ordinary","reviewed"];
 export const finTest="tests/callback-fin-remaining-installed.test.mjs",finTitle="ordinary and reviewed remaining callback Fin packages install offline";
 const hash=v=>sha256(canonicalJson(v));
-export const reviewPath="docs/evidence/php-wasm-entry-hosted-20261025/artifacts/0014/output/php-wasm-callback-entry-ci/callback-subtype/reviewed/api.binding-ir.json";
 export const managedRefinements={
 	fin:{label:"Fin",fixture:"reviewed-callback-fin",module:"ReviewedCallbacks",artifact:"reviewedcallbacks",assembly:"LeanBridge.Reviewedcallbacks",test:finTest,title:finTitle,mapping:"remaining callback Fin mappings separate host profiles from build aliases",checks:19},
 	subtype:{label:"Subtype",fixture:"callback-subtypes",module:"CallbackSubtypes",artifact:"callbacksubtypes",assembly:"LeanBridge.Callbacksubtypes",test:"tests/callback-subtype-remaining-installed.test.mjs",title:"ordinary and reviewed remaining managed callback Subtypes install offline",mapping:"remaining callback target mappings keep author keys separate from build aliases",checks:14}
@@ -39,7 +39,7 @@ export async function managedCallbackFinInputs(cwd,kind="fin"){
 	}
 	const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),fixtureTools=await load("tests/helpers/callback-"+kind+"-fixture.mjs"),config=fixtureTools["callback"+spec.label+"Configuration"];
 	let review;if(sub){
-		const raw=git("show",corpusCandidate+":"+reviewPath);inputs[reviewPath]=sha256(raw);assert.equal(inputs[reviewPath],portableChecked["callback-subtype"].review);review=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(review));
+		const raw=git("show",corpusCandidate+":"+reviewPath);inputs[reviewPath]=sha256(raw);review=independentSubtypeReview(raw);
 	}else review=fixtureTools.callbackFinReviewedIr();
 	const checkContract=sub?managedCallbackSubtypeContract:managedCallbackFinContract,contract=checkContract(review),authors={},temp=await mkdtemp(join(tmpdir(),"lb-checked-callback-author-"));
 	try{for(const route of finRoutes){
