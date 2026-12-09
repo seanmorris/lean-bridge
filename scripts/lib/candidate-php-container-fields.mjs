@@ -5,6 +5,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {phpAliasConsumer,phpAliasRequest} from "../../tests/helpers/php-alias-fixture.mjs";
 import {phpVariantSignatures,phpVariantReviewedIr} from "../../tests/helpers/php-variant-fixture.mjs";
 import {containerMemberContract} from "./candidate-native-container-fields.mjs";
+import {variantPacketFields} from "./candidate-variant-packet-fields.mjs";
 export const phpContainerSuites={
 	"php-aliases":["php","aliases","ALIAS","installed native PHP aliases preserve named contracts and target semantics on both source paths"],
 	"php-variants":["php","variants","VARIANT","installed native PHP variants preserve named constructors for weak and strict callers"]
@@ -18,20 +19,13 @@ export function phpContainerClient(suite,mode,path){
 	return suite==="php-aliases"?phpAliasConsumer(mode,path):variant.replace("declare(strict_types=0);","declare(strict_types="+(mode==="strict"?1:0)+");").replace("const PARAMETER_PREFIX = 'arg';","const PARAMETER_PREFIX = '"+(path==="reviewed-ir"?"value":"arg")+"';");
 }
 export function phpContainerMembers(suite,ir,client){
-	assert.ok(Object.hasOwn(phpContainerSuites,suite));const one=xs=>{assert.equal(xs.length,1);return xs[0];};
+	assert.ok(Object.hasOwn(phpContainerSuites,suite));
 	if(suite==="php-aliases"){
 		for(const s of ["$out = LeanAliases\\change_packet($packet);","same($out, new Packet($i + 1, $packet->text, $packet->rows, $packet->maybe, $packet->outcome));","$out !== $packet"])assert.ok(client.includes(s));
 		return [containerMemberContract(ir,"aliases")];
 	}
-	const named=n=>({kind:"named",id:"lean:Variants."+n}),type=n=>one(ir.types.filter(t=>t.id===named(n).id));
-	const d=one(ir.declarations.filter(d=>d.id===named("echo_nested").id)),packet=type("Packet"),nested=type("Nested"),signal=type("Signal");
-	assert.deepEqual([d.parameters.map(p=>p.type),d.result.type],[[named("Nested")],named("Nested")]);
-	assert.deepEqual([nested.kind,packet.kind,signal.kind],["variant","record","variant"]);
-	assert.deepEqual(one(nested.cases.filter(c=>c.name==="packet")).fields.map(f=>[f.name,f.type]),[["value",named("Packet")]]);
-	assert.deepEqual(signal.cases.map(c=>c.name),["idle","stopped","data","marker"]);
-	const field=n=>one(packet.fields.filter(f=>f.name===n)).type;assert.deepEqual(field("current"),named("Signal"));assert.deepEqual(field("events"),{kind:"apply",constructor:"list",arguments:[named("Signal")]});
 	for(const s of ["new Packet($signals[2], $events","$out = call('echo_nested', $input); same($out, $input);","$out->value->current !== $packet->current","$events[0] = new SignalStopped(); same($out->value->events, $signals);","new Packet(new SignalIdle(), [], null, [])"])assert.ok(client.includes(s),s);
-	return [["variant","current"],["list","events"]].map(([shape,member])=>({shape,member,position:"field",record:packet.id,declaration:d.id}));
+	return variantPacketFields(ir);
 }
 export function phpContainerFacts(suite,row,inner,ir){
 	const e=row.php,alias=suite==="php-aliases",request=phpContainerRequest(suite,row.path),facts={},counts={};

@@ -7,7 +7,7 @@ import { join,resolve } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
-import { checkJvmCorpusBuild,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
+import { checkJvmCorpusBuild,jvmContainerFixtures,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 import { checkNugetBuild,nugetFixtures } from "./lib/candidate-nuget-corpus.mjs";
 import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
 import { checkRubyBuild,rubyFixtures } from "./lib/candidate-ruby-corpus.mjs";
@@ -19,6 +19,8 @@ const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "jvm-fields": ["jvm",jvmFieldFixtures,checkJvmCorpusBuild]
+	, "jvm-packet-aliases": ["jvm",{aliases:jvmContainerFixtures.aliases},checkJvmCorpusBuild]
+	, "jvm-packet-variants": ["jvm",{variants:jvmContainerFixtures.variants},checkJvmCorpusBuild]
 	, "jvm-structured": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
 	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
@@ -52,6 +54,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			try
 			{
 				console.log(fixture,pass,"started");
+				if(lane.startsWith("jvm-packet-")) console.log("packet/"+pass+": installed "+fixture+" callers");
 				execFileSync(process.execPath,["--test","--test-reporter=tap","--test-concurrency=1",test],{
 					cwd
 					, env: {...process.env,TMPDIR: tmp,["LEAN_BRIDGE_"+target.toUpperCase()+"_"+flag+"_TEST"]: "1"}
@@ -66,6 +69,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			if(target==="ruby" && fixture==="callables") await runRubyCallableRelocation(cwd,folder);
 			if(target==="python" && fixture!=="structured-callables") await runPythonCorpusRelocation(cwd,folder,fixture);
 			const rows = await checkBuild(folder,fixture);
+			if(lane.startsWith("jvm-packet-")) console.log("packet/"+pass+" verified "+sha256(canonicalJson(rows)));
 			if(pass==="first") results[fixture] = rows;
 			else
 			{
@@ -93,3 +97,4 @@ const comparison=canonicalJson({candidate: corpusCandidate,verifier: process.env
 await writeFile(join(output,"comparison.json"),comparison,{flag: "wx"});
 if(failures.length) throw Error(failures.join("\n"));
 if(lane==="jvm-fields") console.log("jvm-collections checked: "+sha256(comparison));
+if(lane.startsWith("jvm-packet-")) console.log(lane+" checked: "+sha256(comparison));

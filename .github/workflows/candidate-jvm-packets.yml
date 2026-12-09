@@ -1,0 +1,156 @@
+name: Exact installed Java and Kotlin packet members
+on: create
+permissions:
+  contents: read
+jobs:
+  packets:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-packets/{0}', github.sha) }}
+    name: Installed Java and Kotlin alias, list and variant packet fields
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Install the pinned Lean, Java and Kotlin toolchains
+        id: setup
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq maven libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          {
+            echo "LEAN_BRIDGE_JAVA=$JAVA_HOME/bin/java"
+            echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
+            echo "LEAN_BRIDGE_JAR=$JAVA_HOME/bin/jar"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+            echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+          } >> "$GITHUB_ENV"
+      - name: Execute both clean aliases builds
+        id: aliases
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-aliases" jvm-packet-aliases
+      - name: Retain aliases first original handoffs
+        if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-packet-aliases-first-${{ github.sha }}
+          path: packet-aliases/aliases/first/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain aliases second original handoffs
+        if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-packet-aliases-second-${{ github.sha }}
+          path: packet-aliases/aliases/second/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain aliases comparison and diagnostics
+        if: ${{ !cancelled() && (steps.aliases.outcome == 'success' || steps.aliases.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-packet-aliases-control-${{ github.sha }}
+          path: |
+            packet-aliases/comparison.json
+            packet-aliases/aliases/*/run.tap
+            packet-aliases/aliases/*/test.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Execute both clean variants builds
+        id: variants
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-variants" jvm-packet-variants
+      - name: Retain variants first original handoffs
+        if: ${{ !cancelled() && steps.variants.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-packet-variants-first-${{ github.sha }}
+          path: packet-variants/variants/first/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain variants second original handoffs
+        if: ${{ !cancelled() && steps.variants.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-packet-variants-second-${{ github.sha }}
+          path: packet-variants/variants/second/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain variants comparison and diagnostics
+        if: ${{ !cancelled() && (steps.variants.outcome == 'success' || steps.variants.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-packet-variants-control-${{ github.sha }}
+          path: |
+            packet-variants/comparison.json
+            packet-variants/variants/*/run.tap
+            packet-variants/variants/*/test.sha256
+          if-no-files-found: error
+          retention-days: 30

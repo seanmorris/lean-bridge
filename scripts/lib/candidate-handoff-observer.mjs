@@ -60,6 +60,18 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 	await copyFile(original,target,constants.COPYFILE_EXCL);
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
+	if(["jvm-aliases.test.mjs","jvm-variants.test.mjs"].includes(relative)){
+		const name="type-corpus-jvm.mjs",fixture=relative.split("-")[1].split(".")[0];
+		assert.equal(imports.filter(s=>s===name).length,1);imports.splice(imports.indexOf(name),1);
+		const original=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",name)).href);
+		const extra=JSON.stringify(new URL("./candidate-jvm-container-fields.mjs",import.meta.url).href);
+		await writeFile(join(helpers,name),[
+			"import {installedJvmCorpus as run} from "+original+";",
+			"import {extendPacketClient} from "+extra+";",
+			"export function installedJvmCorpus(options){const f=options.fixture;return run({...options,fixture:{...f,captureRuntimeExecutions:true,source:host=>extendPacketClient("+JSON.stringify(fixture)+",host,f.source(host))}});}",
+			""
+		].join("\n"),{flag:"wx"});
+	}
 	if(relative==="perl-recursive-callables.test.mjs"){
 		const acceptance="perl-recursive-callable-acceptance.mjs",probe="perl-recursive-callable-faults.mjs";
 		assert.equal(imports.filter(p=>p===acceptance).length,1);imports.splice(imports.indexOf(acceptance),1);
