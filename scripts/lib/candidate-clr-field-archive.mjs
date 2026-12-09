@@ -7,17 +7,8 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {hostPublicHash} from "../../src/analyze/host-records.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 
-export function checkClrFieldContract(ir){
-	assert.equal(ir.schemaVersion,4);const pair=ir.types.find(x=>x.id==="lean:Gauge.Pair");
-	assert.deepEqual(pair.fields.map(f=>f.name),["lead","sample","sequence","spare"]);
-	assert.deepEqual([pair.kind,pair.representation,pair.aggregate?.ownership],["record","owned","lease"]);
-	const member=ir.types.find(x=>x.id==="host:meter.Box");
-	assert.deepEqual([member.kind,member.representation,member.host.targets],["resource","identity",["dotnet"]]);
-	for(const f of [pair.fields[0],pair.fields[3]])assert.deepEqual([f.type.kind,f.type.id,f.mutability],["named",member.id,"immutable"]);
-	const flip=ir.declarations.find(x=>x.source.declaration==="Gauge.flip");
-	assert.deepEqual([flip.parameters[0].ownership,flip.result.ownership],["borrow","lease"]);
-	return {type:pair.id,fields:["lead","spare"],operation:flip.source.declaration};
-}
+import {hostFieldContract} from "./candidate-host-record-inputs.mjs";
+export const checkClrFieldContract=ir=>hostFieldContract(ir,"dotnet");
 export async function checkClrFieldArchive(handoff,route,inputs,installed){
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
 	assert.deepEqual([receipt.packages.length,receipt.profiles.length,receipt.source.treeSha256,result.receiptSha256],[1,1,inputs.history.default[route].tree,installed.receipt]);

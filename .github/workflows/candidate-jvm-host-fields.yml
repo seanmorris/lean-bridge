@@ -1,0 +1,127 @@
+name: Exact candidate installed Java and Kotlin host fields
+on: create
+permissions:
+  contents: read
+jobs:
+  packages:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-host-fields/{0}', github.sha) }}
+    name: Installed Java and Kotlin host-object field identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Check field inputs and prepare the offline Maven dependency seed
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-jvm-host-fields.mjs "$PWD" --preflight
+          LEAN_BRIDGE_FIELD_INPUT_CHECKOUT="$PWD" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-host-record-input-checks.mjs ../verifier/tests/helpers/candidate-jvm-host-field-checks.mjs
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          seed="$RUNNER_TEMP/field-maven-prerequisites"
+          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
+            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          source scripts/env.sh
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_JAVA=$JAVA_HOME/bin/java"
+            echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
+            echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$seed"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+            echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+          } >> "$GITHUB_ENV"
+      - name: Run both clean builds and the relocated JVM callers
+        timeout-minutes: 132
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          node ../verifier/scripts/run-candidate-jvm-host-fields.mjs "$PWD" "$GITHUB_WORKSPACE/jvm-host-fields"
+      - name: Retain comparison and original JVM reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: jvm-host-fields-control-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm-host-fields/control/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain first ordinary Maven package
+        uses: actions/upload-artifact@v7
+        with:
+          name: jvm-host-fields-first-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm-host-fields/first/ordinary/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain first reviewed Maven package
+        uses: actions/upload-artifact@v7
+        with:
+          name: jvm-host-fields-first-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm-host-fields/first/reviewed/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain second ordinary Maven package
+        uses: actions/upload-artifact@v7
+        with:
+          name: jvm-host-fields-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm-host-fields/second/ordinary/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain second reviewed Maven package
+        uses: actions/upload-artifact@v7
+        with:
+          name: jvm-host-fields-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm-host-fields/second/reviewed/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

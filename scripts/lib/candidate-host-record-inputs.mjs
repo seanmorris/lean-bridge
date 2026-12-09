@@ -2,6 +2,19 @@
 import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
 
+export function hostFieldContract(ir,target){
+	assert.ok(["dotnet","jvm"].includes(target));
+	assert.equal(ir.schemaVersion,4);const pair=ir.types.find(x=>x.id==="lean:Gauge.Pair");
+	assert.deepEqual(pair.fields.map(f=>f.name),["lead","sample","sequence","spare"]);
+	assert.deepEqual([pair.kind,pair.representation,pair.aggregate?.ownership],["record","owned","lease"]);
+	const member=ir.types.find(x=>x.id==="host:meter.Box");
+	assert.deepEqual([member.kind,member.representation,member.host.targets],["resource","identity",[target]]);
+	for(const f of [pair.fields[0],pair.fields[3]])assert.deepEqual([f.type.kind,f.type.id,f.mutability],["named",member.id,"immutable"]);
+	const flip=ir.declarations.find(x=>x.source.declaration==="Gauge.flip");
+	assert.deepEqual([flip.parameters[0].ownership,flip.result.ownership],["borrow","lease"]);
+	return {type:pair.id,fields:["lead","spare"],operation:flip.source.declaration};
+}
+
 export const recordFieldLanes={
 	dotnet:{target:"nuget",dir:"dotnet-host-record",output:"dotnet-host-record",clients:{dotnet:["Program.cs","ReferenceEquals(result.Lead,b) && ReferenceEquals(result.Spare,a)"]},review:"814186ab7b9ad53279dd681f2470a61e8c08145bf42b4cf37d8c32396de6dc21"},
 	jvm:{target:"maven",dir:"jvm-host-record",output:"jvm-host-record",clients:{java:["Installed.java","result.getLead()==b && result.getSpare()==a"],kotlin:["Installed.kt","result.lead === b && result.spare === a"]},review:"f1408f61dd910dc4ae23111c7a1e5f2ab3a72b36ce8d407dcd49d3d8a055c9f5"},
