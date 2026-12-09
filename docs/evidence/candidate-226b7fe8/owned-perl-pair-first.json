@@ -1,0 +1,175 @@
+{
+  "attemptJobsSha256": "861d8d7ab1fb05aa087c477e069752960b125eadcd0a86ffc34d9a97d6d42fe6",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:e034675ba443dfbb84ab39d87d130e80543d88805a01303605ccded35d5710c2",
+      "bytes": 217913163,
+      "createdAt": "2026-12-09T03:06:17Z",
+      "expiresAt": "2027-01-08T03:06:11Z",
+      "id": 16243544651,
+      "name": "owned-checked-record-perl-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "e034675ba443dfbb84ab39d87d130e80543d88805a01303605ccded35d5710c2"
+    },
+    "conclusions": {
+      "job": "success",
+      "run": "success"
+    },
+    "createdAt": "2026-12-09T02:37:35Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-09T03:06:22Z",
+      "id": 147999065174,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Ordinary and reviewed owned checked records across four Perl ABIs",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085770",
+      "startedAt": "2026-12-09T02:37:38Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48214588770,
+    "updatedAt": "2026-12-09T03:06:28Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48214588770",
+    "workflow": ".github/workflows/owned-checked-record-native-perl.yml"
+  },
+  "producer": {
+    "acceptanceLogSha256": "b8b673333d6a660b8b5ffb614bc6a3f95502d9cbced15427d3c83030ff4bd091",
+    "kind": "owned-checked-record-hosted-replay",
+    "lane": "perl",
+    "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "reportSha256": "45b6f3f3ba602eda0b600c1a78dc95d24f941802be40399d9d775509be65e33b",
+    "routes": [
+      {
+        "archiveBytes": 54685504,
+        "archives": 2,
+        "checks": {
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/prebuilt-only": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/prebuilt-only": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/prebuilt-only": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/prebuilt-only": 202
+        },
+        "packages": [
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-OwnedCheckedRecords",
+            "target": "cpan",
+            "version": "1.000"
+          },
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-Runtime",
+            "target": "cpan",
+            "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+          }
+        ],
+        "path": "evidence/ordinary-full/handoff",
+        "receiptSha256": "62d112812e9c2fc1996b625ccf0f3a7a18b59d3a61491eb645c50d8fd30dca05",
+        "route": "ordinary-full"
+      },
+      {
+        "archiveBytes": 54452914,
+        "archives": 2,
+        "checks": {
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/prebuilt-only": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/prebuilt-only": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/prebuilt-only": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/prebuilt-only": 9
+        },
+        "packages": [
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-OwnedCheckedRecords",
+            "target": "cpan",
+            "version": "1.000"
+          },
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-Runtime",
+            "target": "cpan",
+            "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+          }
+        ],
+        "path": "evidence/ordinary-result-only/handoff",
+        "receiptSha256": "90aa3fdd5dfc12553d0c102e99a65301f3973e38ad747baa4a52d5800320e18f",
+        "route": "ordinary-result-only"
+      },
+      {
+        "archiveBytes": 54686989,
+        "archives": 2,
+        "checks": {
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/prebuilt-only": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/prebuilt-only": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/prebuilt-only": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/build-xs": 202,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/prebuilt-only": 202
+        },
+        "packages": [
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-OwnedCheckedRecords",
+            "target": "cpan",
+            "version": "1.000"
+          },
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-Runtime",
+            "target": "cpan",
+            "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+          }
+        ],
+        "path": "evidence/reviewed-full/handoff",
+        "receiptSha256": "5cb34e451dcfcfd449ecddd962ac755a1c3192a5dfd93ffaa3e1d5df3fafc4d0",
+        "route": "reviewed-full"
+      },
+      {
+        "archiveBytes": 54454055,
+        "archives": 2,
+        "checks": {
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-threaded/bin/perl/prebuilt-only": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.36.3-unthreaded/bin/perl/prebuilt-only": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-threaded/bin/perl/prebuilt-only": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/build-xs": 9,
+          "/home/runner/work/lean-bridge/lean-bridge/.toolchains/perl/5.38.2-unthreaded/bin/perl/prebuilt-only": 9
+        },
+        "packages": [
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-OwnedCheckedRecords",
+            "target": "cpan",
+            "version": "1.000"
+          },
+          {
+            "ecosystem": "cpan",
+            "name": "LeanBridge-Runtime",
+            "target": "cpan",
+            "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+          }
+        ],
+        "path": "evidence/reviewed-result-only/handoff",
+        "receiptSha256": "82d8183c589916d0c30896eb4c7cffefce1fbf5bbbd662ba1a0102a6476c12e5",
+        "route": "reviewed-result-only"
+      }
+    ],
+    "schemaVersion": 1,
+    "tests": 6
+  },
+  "schemaVersion": 1,
+  "scope": "perl-owned-checked-records"
+}

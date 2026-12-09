@@ -1,0 +1,151 @@
+{
+  "attemptJobsSha256": "861d8d7ab1fb05aa087c477e069752960b125eadcd0a86ffc34d9a97d6d42fe6",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:d8d060e9eade19aebc1a1d185995bc18171d616d732b499cb1b28eaaaec56559",
+      "bytes": 432107274,
+      "createdAt": "2026-12-09T03:06:24Z",
+      "expiresAt": "2027-01-08T03:06:07Z",
+      "id": 16243817228,
+      "name": "owned-checked-record-native-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "d8d060e9eade19aebc1a1d185995bc18171d616d732b499cb1b28eaaaec56559"
+    },
+    "conclusions": {
+      "job": "success",
+      "run": "success"
+    },
+    "createdAt": "2026-12-09T02:37:35Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-09T03:06:28Z",
+      "id": 147999064912,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Ordinary and reviewed owned checked records in C and C++",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085769",
+      "startedAt": "2026-12-09T02:37:39Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48214588770,
+    "updatedAt": "2026-12-09T03:06:28Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48214588770",
+    "workflow": ".github/workflows/owned-checked-record-native-perl.yml"
+  },
+  "producer": {
+    "acceptanceLogSha256": "817efba8abff64af8efaedc4ed7e8924a10f9dc340287eb1697eb34632d81102",
+    "kind": "owned-checked-record-hosted-replay",
+    "lane": "native",
+    "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "reportSha256": "1ff9e509c9d50c27c75428b8312b7e0c4151b18b712bad979c4bb7f597354ca7",
+    "routes": [
+      {
+        "archiveBytes": 108271611,
+        "archives": 2,
+        "checks": {
+          "c": 928,
+          "cpp": 197
+        },
+        "packages": [
+          {
+            "ecosystem": "c",
+            "name": "owned-checked-records",
+            "target": "c",
+            "version": "1.0.0"
+          },
+          {
+            "ecosystem": "cpp",
+            "name": "owned-checked-records",
+            "target": "cpp",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/ordinary-full/handoff",
+        "receiptSha256": "09edfbd331859b084c859801aadb318913f90e334b7453031f1de08a65541c6b",
+        "route": "ordinary-full"
+      },
+      {
+        "archiveBytes": 108120807,
+        "archives": 2,
+        "checks": {
+          "c": 14,
+          "cpp": 3
+        },
+        "packages": [
+          {
+            "ecosystem": "c",
+            "name": "owned-checked-records-result-only",
+            "target": "c",
+            "version": "1.0.0"
+          },
+          {
+            "ecosystem": "cpp",
+            "name": "owned-checked-records-result-only",
+            "target": "cpp",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/ordinary-result-only/handoff",
+        "receiptSha256": "ec69691a17ed776b540485444b0ed53e55ef0a20921e828350745169ccb86429",
+        "route": "ordinary-result-only"
+      },
+      {
+        "archiveBytes": 108276313,
+        "archives": 2,
+        "checks": {
+          "c": 928,
+          "cpp": 197
+        },
+        "packages": [
+          {
+            "ecosystem": "c",
+            "name": "owned-checked-records",
+            "target": "c",
+            "version": "1.0.0"
+          },
+          {
+            "ecosystem": "cpp",
+            "name": "owned-checked-records",
+            "target": "cpp",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/reviewed-full/handoff",
+        "receiptSha256": "ef387a19af8e10d1a9960db40dc10869a1ac7f360e9237d5eb4e1d9a9e9dd85f",
+        "route": "reviewed-full"
+      },
+      {
+        "archiveBytes": 108122770,
+        "archives": 2,
+        "checks": {
+          "c": 14,
+          "cpp": 3
+        },
+        "packages": [
+          {
+            "ecosystem": "c",
+            "name": "owned-checked-records-result-only",
+            "target": "c",
+            "version": "1.0.0"
+          },
+          {
+            "ecosystem": "cpp",
+            "name": "owned-checked-records-result-only",
+            "target": "cpp",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/reviewed-result-only/handoff",
+        "receiptSha256": "2bda65c603b29ca30e5f4b56b609a8c76a2517aeb8f5b9d4c00f62aba93954e1",
+        "route": "reviewed-result-only"
+      }
+    ],
+    "schemaVersion": 1,
+    "tests": 6
+  },
+  "schemaVersion": 1,
+  "scope": "native-owned-checked-records"
+}
