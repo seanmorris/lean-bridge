@@ -31,6 +31,21 @@ export function checkTrialBuildOrder(events,groups,start,finish)
 	assert.deepEqual(events.filter(e=>order.includes(e)),order);
 	return {series,comparison};
 }
+/** Each suite restarts its pass names; bind its results to its own non-overlapping log window. */
+export function checkTrialBatches(events,groups,batches)
+{
+	const series={},comparison={};let previous=-1;
+	assert.ok(Object.keys(batches).length>0);
+	for(const [id,{start,finish}] of Object.entries(batches)){
+		const first=groups[0]+"/first: "+start,starts=[],ends=[];
+		events.forEach((e,i)=>{if(e===first)starts.push(i);if(e.startsWith(finish))ends.push(i);});
+		assert.equal(starts.length,1,first);assert.equal(ends.length,1,finish);
+		assert.ok(previous<starts[0]&&starts[0]<ends[0],"Missing or overlapping build window for "+id);
+		const g=checkTrialBuildOrder(events.slice(starts[0],ends[0]+1),groups,start,finish);
+		series[id]=g.series;comparison[id]=g.comparison;previous=ends[0];
+	}
+	return {series,comparison};
+}
 /**
  * Match a suite's exact tag, workflow, runner steps, ordered build results, and original upload events.
  *
@@ -52,7 +67,7 @@ export function checkCandidateTrialOrigin(spec,ids,run,job,artifacts,log)
 	assert.equal(job.name,title);assert.ok(job.labels.includes("ubuntu-24.04"));
 	for(const name of steps) assert.deepEqual(job.steps.filter(s=>s.name===name).map(s=>s.conclusion),["success"],name);
 	const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
-	const {series,comparison}=checkTrialBuildOrder(events,spec.groups??[group],start,finish);
+	const {series,comparison}=spec.batches?checkTrialBatches(events,spec.groups,spec.batches):checkTrialBuildOrder(events,spec.groups??[group],start,finish);
 	const builds=spec.groups?series:series[group];
 	assert.equal(artifacts.length,Object.keys(uploads).length);assert.equal(new Set(artifacts.map(a=>a.id)).size,artifacts.length);
 	const original={};
