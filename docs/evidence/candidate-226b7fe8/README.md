@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,440 of 6,732 cases**. Of the 292 without an installed receipt, 258 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+The ledger records installed behavior for **6,444 of 6,732 cases**. Of the 288 without an installed receipt, 254 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+
+The [Maven recursive-field run](https://github.com/seanmorris/lean-bridge/actions/runs/48374363501/job/148554965193) built both author routes twice. Java and Kotlin callers put a tree inside an envelope, checked that the returned tree was an independent copy, rejected a cycle, and successfully called the package again. A [fresh runner](https://github.com/seanmorris/lean-bridge/actions/runs/48376075565/job/148561031406) authenticated the original JARs and POMs and repeated both callers offline. The [receipt](jvm-recursive-field.json) covers four record-field cases.
 
 The [Maven iterator run](https://github.com/seanmorris/lean-bridge/actions/runs/48369584487/job/148537809517) built both author routes twice. Separate Java and Kotlin callers read items, caught typed pull errors, and verified that shutting down with an open cursor closed it. A [fresh runner](https://github.com/seanmorris/lean-bridge/actions/runs/48370794352/job/148542167122) authenticated all four builds and ran both callers against offline Maven installations without Lean. The [receipt](jvm-immediate.json) covers four synchronous iterator signatures. A tree passed inside a record field is a separate case.
 

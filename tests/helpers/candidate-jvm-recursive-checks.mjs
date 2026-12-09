@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {jvmRecursivePositions} from "../../scripts/lib/candidate-jvm-recursive.mjs";
+import {addJvmRecursiveFieldCells,jvmRecursiveFieldKeys} from "../../scripts/lib/candidate-jvm-recursive-field-cells.mjs";
 import {addJvmNestedAliasCells,addJvmRecursiveCells} from "../../scripts/lib/candidate-jvm-recursive-cells.mjs";
 import {nestedAliasCallbacks} from "../../scripts/lib/candidate-nested-alias.mjs";
 import {checkPortableRecursiveResult,portableRecursiveContract,recursiveBoundary} from "../../scripts/lib/candidate-portable-recursive.mjs";
@@ -14,6 +15,20 @@ import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fix
 
 const source=p=>readFileSync(new URL("../fixtures/structured-callable-consumers/"+p+"-recursive."+(p==="java"?"java":"kt"),import.meta.url),"utf8");
 const review=nativeRecursiveCallableReviewedIr(),positions=["parameter","result","callback-parameter","callback-result"];
+test("recursive field credit requires both Maven routes, both installed clients and exact original artifacts",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const ledger=JSON.parse(read("ledger")),r=JSON.parse(read("jvm-recursive-field")),map=new Map();
+	const keys=["ordinary-source","reviewed-ir"].flatMap(route=>["java","kotlin"].map(lang=>[lang,"recursive",route,"field"].join("/")));
+	assert.equal(addJvmRecursiveFieldCells(map,{},read),0);assert.equal(addJvmRecursiveFieldCells(map,ledger,read),4);
+	assert.deepEqual([...map.keys()],keys);const collision=new Map([[keys.at(-1),true]]);
+	assert.throws(()=>addJvmRecursiveFieldCells(collision,ledger,read));assert.equal(collision.size,1);
+	for(const change of [x=>{x.hosted.uploads["ordinary-source"].id=x.hosted.uploads["reviewed-ir"].id;},
+		x=>{delete x.routes["ordinary-source"].semantic.observations.kotlin;},x=>{x.inputs.sites[0].position="parameter";},
+		x=>{x.routes["reviewed-ir"].semantic.package.artifacts.pop();},x=>{x.routes["reviewed-ir"].semantic.observations.java.results={};},
+		x=>{x.routes["ordinary-source"].semantic.observations.kotlin.source="0".repeat(64);}]) {
+		const bad=structuredClone(r);change(bad);assert.throws(()=>jvmRecursiveFieldKeys(bad));
+	}
+});
 test("portable alias credit requires both original packages, both Python floors, relocated controls and the Rust refusals",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger")),name="portable-alias",m=new Map();
 	assert.equal(addPortableAliasCells(m,ledger,read),12);assert.ok([...m.keys()].every(k=>/\/alias\/(ordinary-source|reviewed-ir)\/callback-(parameter|result)$/u.test(k)));assert.throws(()=>addPortableAliasCells(m,ledger,read));

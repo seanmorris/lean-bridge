@@ -37,11 +37,14 @@ export function fieldObservations(p,result,pkg,binding,sites,source){
 	assert.equal(j.javacVersion,"javac 22.0.2");assert.equal(o.jvmVersion,"22.0.2");
 	if(p==="kotlin"){assert.equal(o.hostVersion,"2.2.0");assert.match(j.kotlin.version,/kotlinc-jvm 2\.2\.0 /u);}else assert.equal(o.hostVersion,"22.0.2");
 	assert.deepEqual([o.profile,o.module,o.errors,o.nativeRootCount,o.nativeLibraries],[p,namespace(p),[],1,j.nativeLibraries]);assert.match(o.apiLocation,/\/relocated\/package\.jar$/u);
-	assert.equal(o.results.length,4);for(const [i,n] of [0,12].entries())assert.deepEqual(o.results[i],{id:"envelope/depth-"+n,status:"matched",observed:{integer:String(n)},independentCopy:true});
-	const cycle=o.results[2];assert.ok(typeof cycle.message==="string"&&cycle.message.length>0);
-	assert.deepEqual(cycle,{id:"envelope/cycle",status:"rejected-as-expected",exception:"IllegalArgumentException",message:cycle.message,recovered:true,recovery:{integer:"0"}});
-	const neg=fieldRejection(p),last=o.results[3];assert.deepEqual([last.id,last.status,last.sourceSha256,last.diagnostics.map(d=>d.code)],
-		[neg.id,"rejected-at-compile-time",sha256(neg.source),[neg.expectation.diagnostic]]);
+	checkFieldResults(p,o.results);
 	return {results:o.results,source:j.consumerSourceSha256,installed:j.packageReceiptSha256,libraries:j.nativeLibraries,
 		classes:j.deployment,tools:[j.javacVersion,j.kotlin?.version??o.hostVersion],runtimeModules:j.runtimeModules};
+}
+export function checkFieldResults(p,results){
+	assert.equal(results.length,4);for(const [i,n] of [0,12].entries())assert.deepEqual(results[i],{id:"envelope/depth-"+n,status:"matched",observed:{integer:String(n)},independentCopy:true});
+	const cycle=results[2];assert.ok(typeof cycle.message==="string"&&cycle.message.length>0);
+	assert.deepEqual(cycle,{id:"envelope/cycle",status:"rejected-as-expected",exception:"IllegalArgumentException",message:cycle.message,recovered:true,recovery:{integer:"0"}});
+	const neg=fieldRejection(p),last=results[3];assert.deepEqual([last.id,last.status,last.sourceSha256,last.diagnostics.map(d=>d.code)],
+		[neg.id,"rejected-at-compile-time",sha256(neg.source),[neg.expectation.diagnostic]]);
 }
