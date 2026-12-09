@@ -34,9 +34,7 @@ jobs:
             schema
             config
             tests/helpers
-            tests/fixtures/candidate-portable-defaults
-            tests/fixtures/candidate-portable-packets
-            tests/fixtures/optional-parameter-consumers
+            tests/fixtures
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
