@@ -1,0 +1,115 @@
+/** Classify the scope of original installed-system witnesses, independently of their assertions. */
+import assert from "node:assert/strict";
+import {sha256} from "../../src/capsule/node.mjs";
+import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
+
+const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
+const controlDigest="8b83a580cfe944381caa3f66730286192e96563125362706e4ae8c23678e3b1f";
+export function defaultSystemDeployment(raw){
+	assert.equal(sha256(raw),controlDigest,"Wrong unmodified deployment control");
+	const r=JSON.parse(raw);
+	assert.deepEqual([r.candidate,r.run,r.job,r.verifier,r.report],[candidate,48152513061,147783104797,"81eea747582930531f00bbf07dd2fd1a8bacbb4c","c145762b02d4c4a513f9ddce29614ac70ce73a58cd33eb6121f26d2bc9d1be85"]);
+	const results=[];for(const route of routes)for(const host of hosts){
+		const modes=r.routes[route][host].details;
+		for(const [mode,result] of Object.entries(modes)){
+			const isDefault=["pkg-config","cmake-default"].includes(mode);
+			assert.equal(result.first,0);assert.equal(result.relocated,isDefault?127:0);
+			assert.equal(result.runpath.some(p=>p.startsWith("$ORIGIN/")),!isDefault);
+			results.push({route,host,mode,isDefault,first:result.first,moved:result.relocated});
+		}
+	}
+	assert.equal(results.filter(r=>r.isDefault).length,10);
+	return {status:"blocked",case:"host-null",receipt:"systems-link-audit",sha256:controlDigest,run:r.run,job:r.job,results};
+}
+
+// Each entry records a reviewed execution path, not a search through today's helpers.
+// 'candidate' locations refer to the original installed tests; others to the verifier pinned by the receipt.
+const V=(file,code)=>({file:"scripts/"+file+".mjs",code}),C=(file,code)=>({candidate:true,file:"tests/helpers/"+file+".mjs",code});
+const T=(file,code)=>({candidate:true,file:"tests/"+file+".test.mjs",code});
+const stage=V("run-candidate-c-family-corpus","await stageObservedPackageTest(");
+const adjust=V("lib/candidate-c-family-relocation",'flags.map(f=>f===rpaths[0] ? "-Wl,-rpath,"+runpath : f)');
+const copiedWit=C("copied-fixture-install",'const linkFlags = profile === "wit-wasi" ? flags.map');
+const corpusWit=C("type-corpus-wit",'...flags.slice(3), "-Wl,-rpath,$ORIGIN/lib"');
+const corpusC=C("type-corpus-c-family",'...flags.filter(flag => !flag.startsWith("-Wl,-rpath,")), "-Wl,-rpath,$ORIGIN/lib"');
+const nominal=routes.flatMap(r=>["full","result-only"].map(m=>"nominal-primitive-subtype-native-"+r+"-"+m+"-installed"));
+const selectWit=C("type-corpus-native",'await installedWitCorpus('),selectC=C("type-corpus-native",'await installedCFamilyCorpus(');
+const entries=[
+	[["c-family-c-callables","c-family-cpp-callables","c-family-c-structured-callables","c-family-cpp-structured-callables","c-family-native-compounds"],"8e267953ec7246f836a462921b2123f1d51b0209","relinked",[stage,V("lib/candidate-handoff-observer","await observeCFamilyConsumer(options,observed,"),adjust]],
+	[["native-recursive"],"1815812c01aebebae57d866f8144ead8fcbc2cb9","relinked",[stage,V("lib/candidate-handoff-observer","await observe(options,observed,"),adjust]],
+	[["native-specializations"],"c4e6a803173565b79580cec16e1cbc33c9795755","relinked",[V("run-candidate-native-specializations","await observeCFamilyConsumer("),adjust]],
+	[["direct-fin"],"66a7e113174987a08114c8aebc69e14ff3d8730c","relinked",[V("run-candidate-direct-fin","await captureCFamilyDeployment("),adjust]],
+	[["native-aliases-fields","native-lists-fields"],"88055fa31436bc2ff4bd280a5cc59fe220b9bc93","relinked",[stage,V("lib/candidate-handoff-observer","await observe(options,observed,"),adjust]],
+	[["native-wit-callables"],"31bb6605c2f8e20db4951368bc2340dd3603b5cf","relinked",[stage,V("lib/candidate-handoff-observer","await observe(options,observed,"),copiedWit]],
+	[["native-wit-structured-callables"],"fa959bd9d9dc2acb34efa39d0ad713fd5514d77d","relinked",[stage,V("lib/candidate-handoff-observer","await observe(options,observed,"),copiedWit]],
+	[["native-wit-compounds"],"31bb6605c2f8e20db4951368bc2340dd3603b5cf","relinked",[stage,corpusWit]],
+	[["wit-collections"],"9183fedd8fae591272974d8ae2c47db94403724c","relinked",[stage,corpusWit]],
+	[["wit-direct-fin"],"0f0dbaa08099d37eedfd67dc75c24a94a2b2676b","relinked",[V("run-candidate-wit-direct-fin","await installedWitCorpus("),corpusWit]],
+	[["wit-recursive"],"3b11681798269c148e98824cd550933a2b38d45e","relinked",[stage,C("wit-recursive-callable-packages",'...flags.slice(3), "-ldl", "-Wl,-rpath,$ORIGIN/lib"')]],
+	[["component-oracle-shop-ordinary-source","component-oracle-shop-reviewed-ir"],"2e222c54c5d2fd415cc13a46694a4704c605a7c9","relinked",[V("run-candidate-component-oracle","await runNativeCorpusLibrary("),selectWit,corpusWit]],
+	[["native-oracle-corpus"],"9fd25c0e177a9419f8e14055729727ae9b9caf72","relinked",[V("run-candidate-oracle-corpus","await runNativeCorpusLibrary("),selectC,corpusC,C("type-corpus-c-family",'BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "$ORIGIN/lib"')]],
+	[["native-collections"],"cafe31e9ab5a58559df364e6a9d8677cc83617b4","relinked",[stage,C("native-collection-install",'const relativeFlags = flags.map')]],
+	[["journal-c","journal-cpp"],"716ea0bbc64f69dae03ce7e48ab55356c4dfbcca","loader-environment",[V("run-candidate-native-io","await runEffectConsumers("),C("native-effect-consumers",'isolated.LD_LIBRARY_PATH = join(app, "installed/lib")')]],
+	[["native-nested-ordinary-full","native-nested-reviewed-full"],"cafe31e9ab5a58559df364e6a9d8677cc83617b4","loader-environment",[{file:"scripts/run-candidate-native-nested.sh",code:"tests/helpers/nested-checked-record-native-installed-tests.mjs"},C("nested-checked-record-native-installed-tests",'LD_LIBRARY_PATH: join(installed, "lib")')]],
+	[nominal,candidate,"loader-environment",[C("nominal-primitive-subtype-native-installed-tests",'LD_LIBRARY_PATH: join(installed, "lib")')]],
+	[["native-pulse-delivery"],"3456ff5a8876f2853a178b1deeefad2f848023a2","linked-after-install",[V("run-candidate-native-delivery",'"-task-installed.mjs"'),C("c-task-installed","await exerciseInstalledCTask("),C("c-task-consumer",'await run("cc",'),C("cpp-task-installed","await rename(unpacked, prefix)"),C("cpp-task-installed","await run(cxx, ")]],
+	[["direct-proof-native"],candidate,"loader-environment",[T("direct-proof-erasure-native-installed",'LD_LIBRARY_PATH: join(installed, "lib")')]],
+	[["direct-proof-wit"],candidate,"relinked",[T("direct-proof-erasure-wit-installed","await installCopiedConsumer("),copiedWit]],
+	[["owned-wit-comparison","owned-wit-sites"],candidate,"relinked",[T("owned-checked-record-managed-packaging","await installCopiedConsumer("),copiedWit]],
+	[["owned-native-pair"],candidate,"linked-after-install",[T("owned-checked-record-native-packaging","await rename(installed, relocated)"),T("owned-checked-record-native-packaging","await runCopied(compiler,"),T("owned-checked-record-native-packaging","const run = await runCopied(executable,")]],
+	[["c-unit-callback","cpp-unit-callback"],"9fa66e8c16008f3ba1241bebf1d0bbff612a4f61","relinked",[V("replay-candidate-c-family-unit",'flags.map(x=>x===rpaths[0]?"-Wl,-rpath,$ORIGIN/lib":x)')]],
+	[["workshop-c","workshop-cpp"],"716ea0bbc64f69dae03ce7e48ab55356c4dfbcca","linked-after-install",[V("run-candidate-native-io","tests/helpers/c-host-packages.mjs"),C("c-host-packages",'await rename(staging,dest)'),C("c-host-packages",'await observe(bin,"pkg-config")'),C("c-host-packages",'await observe(join(build,"client"),"CMake")')]]
+];
+function checkReceiptRevision(n,verifier,read,gitSource){
+	const raw=read(nominal.includes(n)?"nominal-subtype-native":n),r=JSON.parse(raw);
+	if(nominal.includes(n)){
+		assert.equal(r.routes.find(o=>"nominal-primitive-subtype-native-"+o.route+"-"+o.mode+"-installed"===n)?.producerCommit,verifier);return;
+	}
+	if(n==="direct-proof-native"||n==="direct-proof-wit"){
+		assert.equal(r.candidate,verifier);assert.deepEqual(r.routes.map(x=>x.verified.producerCommit),[verifier,verifier]);return;
+	}
+	if(["owned-native-pair","owned-wit-comparison","owned-wit-sites"].includes(n)){
+		assert.equal(r.candidate,verifier);const native=n==="owned-native-pair",sites=n==="owned-wit-sites";
+		const links=native?r.trials.map(t=>t.acceptance):sites?[r.parent]:r.builds.map(t=>t.acceptanceSha256);
+		assert.equal(links.length,sites?1:2);
+		for(const [i,digest] of links.entries()){
+			const b=read((native?"owned-native-pair-":"owned-wit-")+["first","second"][i]);
+			assert.equal(sha256(b),digest);const {producer}=JSON.parse(b);
+			assert.deepEqual([producer.lane,producer.producerCommit],[native?"native":"wit",verifier]);
+		}
+		return;
+	}
+	if(n==="c-unit-callback"||n==="cpp-unit-callback"){
+		// These callers were compiled by the local replay, not the earlier hosted package producer.
+		assert.equal(r.candidate,candidate);assert.deepEqual(gitSource(verifier,"docs/evidence/candidate-226b7fe8/"+n+".json"),raw);return;
+	}
+	assert.equal(r.verifier??r.comparison?.verifier??r.routes?.["ordinary-source"]?.group?.verifier,verifier,n);
+}
+export function systemDeploymentAudit(rows,read,gitSource){
+	const control=defaultSystemDeployment(read("systems-link-audit")),byEvidence=new Map(),groups={},profiles={};
+	const sources=new Map();
+	for(const [names,verifier,kind,refs] of entries){
+		const locations=refs.map(ref=>{
+			const revision=ref.candidate?candidate:verifier,key=revision+":"+ref.file;
+			if(!sources.has(key))sources.set(key,gitSource(revision,ref.file).toString().split("\n"));
+			const line=sources.get(key).findIndex(s=>s.includes(ref.code))+1;assert.ok(line,key+" missing "+ref.code);
+			return {revision,file:ref.file,line};
+		});
+		for(const n of names){
+			checkReceiptRevision(n,verifier,read,gitSource);assert.ok(!byEvidence.has(n));byEvidence.set(n,{sourceRevision:verifier,kind,locations});
+		}
+	}
+	for(const h of hosts)profiles[h]={observed:0,onlyReviewedNonqualifyingWitnesses:0,hasUnreviewedWitness:0};
+	const seen=new Set();for(const row of rows){
+		if(!hosts.includes(row.profile)||row.requirement==="reviewed-exclusion"||!row.candidateSlices.length)continue;
+		assert.ok(!seen.has(row.id),row.id);seen.add(row.id);
+		const profile=profiles[row.profile];profile.observed++;
+		const names=new Set(row.candidateSlices.map(s=>s.evidence));let allReviewed=true;
+		for(const n of names){
+			const review=byEvidence.get(n);if(!review)allReviewed=false;
+			const group=groups[n]??={...(review??{kind:"unreviewed"}),positions:0};group.positions++;
+		}
+		if(allReviewed)profile.onlyReviewedNonqualifyingWitnesses++;else profile.hasUnreviewedWitness++;
+	}
+	for(const n of byEvidence.keys())assert.ok(groups[n]?.positions,"Unused deployment review: "+n);
+	return {candidate,defaultDeployment:control,profiles,groups};
+}

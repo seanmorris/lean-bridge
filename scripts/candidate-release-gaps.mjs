@@ -93,6 +93,7 @@ import {addWitRecursiveCells} from "./lib/candidate-wit-recursive-cells.mjs";
 import {addPerlRecursiveCells} from "./lib/candidate-perl-recursive-cells.mjs";
 import {addZendRecursiveCells} from "./lib/candidate-zend-recursive-cells.mjs";
 import {addManagedCheckedCells} from "./lib/candidate-managed-checked-cells.mjs";
+import {defaultSystemDeployment,systemDeploymentAudit} from "./lib/candidate-system-deployment-audit.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -101,7 +102,8 @@ const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
 assert.ok(["95fcc027","226b7fe8"].includes(key),"Expected a known candidate: 95fcc027 or 226b7fe8");
 const [mode = "--summary",filter,...extra] = args;
-assert.ok(["--summary","--rows","--gaps"].includes(mode) && !extra.length,"Usage: candidate-release-gaps [--candidate <short SHA>] [--summary|--rows|--gaps] [profile]");
+assert.ok(["--summary","--rows","--gaps","--deployment-audit"].includes(mode) && !extra.length,"Usage: candidate-release-gaps [--candidate <short SHA>] [--summary|--rows|--gaps] [profile] or --deployment-audit");
+if(mode==="--deployment-audit")assert.ok(key==="226b7fe8"&&!filter,"The deployment audit covers all three systems profiles of candidate 226b7fe8");
 const dir = new URL("../docs/evidence/candidate-"+key+"/",import.meta.url);
 const ledger = JSON.parse(readFileSync(new URL("ledger.json",dir)));
 assert.equal(ledger.candidate.slice(0,8),key);
@@ -212,6 +214,7 @@ const refusals=key==="226b7fe8" ? candidateProofRefusals(ledger.candidate,git("s
 const prior = key==="226b7fe8" ? priorQualifications(doc,path=>git("rev-parse",ledger.candidate+":"+path).toString().trim()) : new Map();
 assert.ok(!filter || doc.profiles.some(p=>p.id===filter),"Unknown profile: "+filter);
 const families = {};
+const systemRows=[];
 for(const row of candidateGapRows(doc,slices,exact))
 {
 	const refusal=refusals.get(row.id);
@@ -221,6 +224,7 @@ for(const row of candidateGapRows(doc,slices,exact))
 		row.compilerRefusal=refusal;refusals.delete(row.id);
 	}
 	if(filter && row.profile!==filter) continue;
+	if(mode==="--deployment-audit" && ["c","cpp","wit-wasi"].includes(row.profile))systemRows.push(row);
 	const f = families[row.family] ??= {required: 0,excluded: 0,historicalInstalledPassed: 0,additionalPreviouslyQualified: 0,withoutHistoricalWitness: 0,withCandidateSlice: 0,withoutCandidateReceipt: 0};
 	if(row.requirement==="reviewed-exclusion") f.excluded++;
 	else
@@ -236,4 +240,9 @@ for(const row of candidateGapRows(doc,slices,exact))
 	if(mode==="--rows" || (mode==="--gaps" && !row.candidateSlices.length && row.requirement!=="reviewed-exclusion")) console.log(JSON.stringify(row));
 }
 assert.equal(refusals.size,0,"Compiler refusal names a position outside the pinned inventory");
-if(mode==="--summary") console.log(JSON.stringify({candidate: ledger.candidate,inventoryBlob: ledger.inventoryBlob,priorQualifications: Object.fromEntries(prior),families},null,2));
+if(mode==="--summary"){
+	const d=key==="226b7fe8"?defaultSystemDeployment(read("systems-link-audit")):null;
+	console.log(JSON.stringify({candidate:ledger.candidate,inventoryBlob:ledger.inventoryBlob,priorQualifications:Object.fromEntries(prior),families,
+		...d?{systemsDefaultDeployment:{status:d.status,scope:["c","cpp","wit-wasi"],receipt:d.receipt,details:"--deployment-audit"}}:{}},null,2));
+}
+if(mode==="--deployment-audit")console.log(JSON.stringify(systemDeploymentAudit(systemRows,read,(rev,file)=>git("show",rev+":"+file)),null,2));

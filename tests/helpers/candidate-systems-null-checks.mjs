@@ -1,11 +1,41 @@
 /** @file Both installed executions, exact representations and per-language rejection semantics are required. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addSystemsNullCells} from "../../scripts/lib/candidate-systems-null-cells.mjs";
 import {linkageModes,linkageProject} from "../../scripts/lib/candidate-systems-null-linkage.mjs";
+import {defaultSystemDeployment} from "../../scripts/lib/candidate-system-deployment-audit.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("a passing opt-in CMake client and green TAP do not clear the default deployment gate",()=>{
+	const raw=readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/systems-link-audit.json",import.meta.url));
+	const d=defaultSystemDeployment(raw);assert.equal(d.status,"blocked");
+	assert.equal(d.results.filter(r=>r.isDefault&&r.first===0&&r.moved===127).length,10);
+	assert.equal(d.results.filter(r=>!r.isDefault&&r.moved===0).length,6);
+	for(const mutate of [r=>{r.routes.ordinary.c.details["cmake-default"]=r.routes.ordinary.c.details["cmake-origin"];},
+		r=>{r.routes.reviewed["wit-wasi"].details["pkg-config"].relocated=0;},
+		r=>Object.assign(r,{compilerFreeExecution:true,tap:"ok 1",releaseReady:true})]){
+		const altered=JSON.parse(raw);mutate(altered);assert.throws(()=>defaultSystemDeployment(canonicalJson(altered)),/Wrong unmodified deployment control/);
+	}
+});
+
+test("the audit classifies original verifier receipts without turning unreviewed witnesses or behavior into relocation passes",()=>{
+	const script=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
+	const d=JSON.parse(execFileSync(process.execPath,[script,"--deployment-audit"],{encoding:"utf8"}));
+	for(const p of ["c","cpp","wit-wasi"]){
+		const f=d.profiles[p];assert.equal(f.onlyReviewedNonqualifyingWitnesses+f.hasUnreviewedWitness,f.observed);
+		assert.ok(f.onlyReviewedNonqualifyingWitnesses>0);
+	}
+	assert.equal(d.defaultDeployment.status,"blocked");
+	for(const [group,kind] of [["native-recursive","relinked"],["wit-direct-fin","relinked"],["journal-c","loader-environment"],["workshop-cpp","linked-after-install"]]){
+		const g=d.groups[group];assert.equal(g.kind,kind);assert.ok(g.positions>0);
+		for(const l of g.locations){assert.match(l.revision,/^[a-f0-9]{40}$/u);assert.ok(l.line>0);}
+	}
+	assert.equal(d.groups["native-callback-subtype-observed"],undefined);assert.equal(d.groups["wit-callback-subtype-observed"],undefined);
+});
 
 test("linkage comparisons use package discovery without hand-written runtime flags or library lists",()=>{
 	for(const p of ["c","cpp","wit-wasi"]) for(const mode of linkageModes(p))
