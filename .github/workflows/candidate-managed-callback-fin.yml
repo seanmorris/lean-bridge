@@ -86,6 +86,19 @@ jobs:
             echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
             echo "LEAN_BRIDGE_DOTNET=$(command -v dotnet)"
           } >> "$GITHUB_ENV"
+      - name: Fetch pinned third-party Maven prerequisites once
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          seed="$RUNNER_TEMP/managed-callback-prerequisites"
+          test ! -e "$seed"
+          "$LEAN_BRIDGE_MAVEN" --batch-mode --strict-checksums --no-transfer-progress \
+            --settings tests/fixtures/jvm-sync-io/settings.xml --global-settings tests/fixtures/jvm-sync-io/settings.xml \
+            --file tests/fixtures/jvm-sync-io/prerequisites.xml "-Dmaven.repo.local=$seed" \
+            org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          test ! -e "$seed/org/leanbridge"
+          echo "LEAN_BRIDGE_CALLBACK_MAVEN_MIRROR=$seed" >> "$GITHUB_ENV"
       - name: Run both independent builds and the four installed consumers
         id: builds
         timeout-minutes: 105

@@ -8,6 +8,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {managedCallbackFinInputs,finHosts,finRoutes,checkManagedCallbackFinRoute} from "./lib/candidate-managed-callback-fin.mjs";
+import {callbackJvmLibraries,checkCallbackMavenMirror,localCallbackMavenTools} from "./lib/candidate-callback-maven-mirror.mjs";
 
 const [checkout,dest,kind="fin",...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);const cwd=await realpath(checkout),source=await managedCallbackFinInputs(cwd,kind),root=resolve(dest),hash=v=>sha256(canonicalJson(v));
 const {test:finTest,title:finTitle,label,mapping}=source.spec,envKey="LEAN_BRIDGE_CALLBACK_"+kind.toUpperCase()+"_REMAINING_",sub=kind==="subtype";
@@ -31,7 +32,14 @@ const stage=async(scratch,record)=>{
 			"const reviewed=JSON.parse(readFileSync("+JSON.stringify(review)+"));export function callbackSubtypeReviewedIr(actual){assert.equal(reviewedContractDifference(reviewed,actual),null);return structuredClone(reviewed);}",""
 		].join("\n"),{flag:"wx"});
 	}
-	const uri=JSON.stringify(pathToFileURL(join(cwd,"tests/helpers",name)).href);
+	// Stage only the author-side resolver. All original consumer imports are
+	// real paths into the unmodified candidate, including their offline Maven helper.
+	const seed=dest==="--preflight"?join(scratch,"mirror"):await checkCallbackMavenMirror(process.env.LEAN_BRIDGE_CALLBACK_MAVEN_MIRROR);
+	const boot=join(helpers,"author-maven-tools.mjs"),originalTools=await readFile(join(cwd,"tests/helpers",name),"utf8");
+	assert.equal(sha256(originalTools),inputs["tests/helpers/"+name]);
+	await symlink(join(cwd,"scripts"),join(scratch,"scripts"),"dir");
+	await writeFile(boot,localCallbackMavenTools(originalTools,seed),{flag:"wx"});
+	const uri=JSON.stringify(pathToFileURL(boot).href);
 	await writeFile(join(helpers,name),[
 		"import {prepareJvmCorpusDependencies as prepare} from "+uri+";",
 		"import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {basename,dirname,join} from 'node:path';import {readFile,writeFile} from 'node:fs/promises';",
@@ -68,12 +76,14 @@ try{
 			const packs={},closures={};for(const route of finRoutes){
 				const d=JSON.parse(await readFile(join(folder,route+"-maven.json")));assert.equal(d.archive,"maven-plugin-closure.tar.gz");
 				assert.deepEqual(report.reports.filter(r=>r.route===route&&["java","kotlin"].includes(r.profile)).map(r=>r.dependencyClosureSha256),[d.sha256,d.sha256]);
-				for(const [p,h] of Object.entries({"org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar":"65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca","org/jetbrains/annotations/13.0/annotations-13.0.jar":"ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"}))assert.equal(d.files[p].sha256,h);
+				for(const [p,h] of Object.entries(callbackJvmLibraries))assert.equal(d.files[p].sha256,h);
+				assert.ok(!Object.keys(d.files).some(p=>p.startsWith("org/leanbridge/")));
 				closures[route]=hash(d);packs[route]=await checkManagedCallbackFinRoute(join(folder,"evidence",route,"handoff"),route,report,source);
 				console.log(pass+" "+route+" checked installed "+label+" packages "+hash(packs[route]));
 			}
 			assert.notEqual(packs.ordinary.tree,packs.reviewed.tree);assert.notEqual(packs.ordinary.receipt,packs.reviewed.receipt);
-			if(trials.length)assert.deepEqual(packs,trials[0].packs,"The independent releases differ");
+			assert.equal(closures.ordinary,closures.reviewed,"Author routes resolved different third-party prerequisites");
+			if(trials.length){assert.deepEqual(packs,trials[0].packs,"The independent releases differ");assert.deepEqual(closures,trials[0].closures);}
 			trials.push({pass,packs,closures,tap:sha256(tapBytes),report:sha256(raw),retained:sha256(await readFile(join(folder,"retained-packages.json")))});
 			source.clean();
 		}
