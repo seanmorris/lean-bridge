@@ -187,6 +187,15 @@ allocation-fault cases. To replay the original upload:
 node scripts/replay-candidate-recursive-composer.mjs "$CANDIDATE_CHECKOUT" build/php-recursive-replay.json
 ```
 
+The [recursive Wasmtime run](https://github.com/seanmorris/lean-bridge/actions/runs/48247432973/job/148109279843)
+uses both author routes to build WIT packages. Its installed C programs call through
+Wasmtime after the author and handoff directories have been removed. To check the
+original packages and both trial reports after a successful upload:
+
+```sh
+node scripts/replay-candidate-wit-recursive.mjs "$CANDIDATE_CHECKOUT" build/wit-recursive-replay.json
+```
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
