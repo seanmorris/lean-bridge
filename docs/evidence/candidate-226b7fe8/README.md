@@ -224,7 +224,7 @@ node scripts/replay-candidate-zend-recursive.mjs "$CANDIDATE_CHECKOUT" build/zen
 Pass `--preflight` instead of the output filename to reconstruct the author trees
 and caller without downloading anything. A passing preflight does not count as installed evidence.
 
-The managed callback-Fin acceptance uses the candidate's Java, Kotlin, C# and
+The [managed callback-Fin run](https://github.com/seanmorris/lean-bridge/actions/runs/48253051940/job/148127926872) uses the candidate's Java, Kotlin, C# and
 native PHP callers. They test bounds on callback arguments, a bounded return
 value from a Lean closure, rejection of invalid inputs, and closure disposal.
 This is distinct from passing a bounded integer directly to a function. To
@@ -243,14 +243,15 @@ use its numeric run and job IDs to check the four sets in sequence:
 node scripts/replay-candidate-managed-callback-fin.mjs "$CANDIDATE_CHECKOUT" "$RUN_ID" "$JOB_ID" build/managed-callback-fin-replay.json
 ```
 
-The companion subtype lane checks a callback returning a positive natural number
+The [companion subtype run](https://github.com/seanmorris/lean-bridge/actions/runs/48253492183/job/148129395101) checks a callback returning a positive natural number
 and a Lean closure receiving one. The callers reject zero, then exercise the
 valid path again. For the reviewed route the verifier reads the exact submitted
 review from the candidate's Git tree and checks its digest against the
 [previously verified callback review](portable-checked.md). The ordinary build's
 compiler output is compared with that review; it never becomes the review.
 To inspect both author trees without running the builds, append `subtype` to
-the managed callback preflight command above.
+the managed callback preflight command above. The replay also takes `subtype`
+as its last argument; it rejects a Fin run even though it uses the same workflow file.
 
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
