@@ -1,0 +1,48 @@
+/** @file Historical real-archive control for the current PHP-Wasm checked-record gate. */
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import test from "node:test";
+import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
+import {ownedPhpWasmPositions} from "../../scripts/lib/candidate-owned-php-wasm-positions.mjs";
+
+const bytes = readFileSync(new URL("../../docs/evidence/candidate-95fcc027/php-wasm.json", import.meta.url));
+const control = {
+	candidate: "95fcc027f5b7941499d9330eaa47421b88a88175",
+	receipt: "8af4f6742f0b0072d5a54ccfa6bed3b59748416971f019b50b907fc332b961e3",
+	run: 46226399014, attempt: 1, job: 141232336307, upload: 15297079743, bytes: 15869716,
+	archive: "8f08f400f9c646205b4672baf79cd1ede32c1ef6c6f64aa1219999481d562842",
+	report: "27eee3000472fe596f424541f3c718ffdd80f8442103ced1b1d4b9c0dbb66f56",
+	tap: "74d4e61f8b7ec6424469fc7c26b6049d3fbc4a2b5746146edec5d0d3c5c8d2ab"
+};
+
+test("the genuine prior archive covers only checked records on its own two PHP-Wasm author routes", () => {
+	const keys = ownedPhpWasmPositions(bytes, control);
+	assert.deepEqual(keys, ["ordinary-source", "reviewed-ir"].flatMap(path =>
+		["parameter", "result", "field", "callback-parameter", "callback-result"]
+			.map(position => "php-wasm/checked-record/" + path + "/" + position)));
+	assert.throws(() => ownedPhpWasmPositions(bytes, {...control,
+		candidate: "226b7fe8db2bfef130b0587bcfabd9b218e1f759", run: 48194794341, job: 147931636462}));
+});
+
+test("a passing producer, browser count or sibling handoff cannot replace missing PHP-Wasm evidence", () => {
+	for(const edit of [
+		r => {r.producer.routes.pop();},
+		r => {r.producer.routes[2].receiptSha256 = r.producer.routes[0].receiptSha256;},
+		r => {r.producer.routes[0].packages.pop();},
+		r => {r.producer.routes[1].packages[2].version = "0.0.0-copied1." + "f".repeat(64);},
+		r => {r.producer.routes[0].checks.node.pop();},
+		r => {r.producer.routes[1].checks.chromium = Array(8).fill(246);},
+		r => {r.producer.routes[2].path = r.producer.routes[0].path;},
+		r => {r.producer.producerCommit = "f".repeat(40);},
+		r => {r.hosted.job.id++;},
+		r => {r.hosted.artifact.apiDigest = "sha256:" + "f".repeat(64);},
+		r => {r.producer.reportSha256 = "a".repeat(64);}
+	]) {
+		const r = JSON.parse(bytes);
+		edit(r);
+		const changed = Buffer.from(canonicalJson(r));
+		// Re-pin the envelope so these cases exercise the inner checks.
+		assert.throws(() => ownedPhpWasmPositions(changed, {...control, receipt: sha256(changed)}));
+	}
+	assert.throws(() => ownedPhpWasmPositions(Buffer.concat([bytes, Buffer.from("\n")]), control));
+});
