@@ -1,0 +1,153 @@
+name: Exact installed portable optional parameters
+on: create
+permissions:
+  contents: read
+jobs:
+  optional-parameters:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-defaults/{0}', github.sha) }}
+    name: Installed optional parameters in Python Ruby and Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      LEAN_NUM_THREADS: '1'
+      CARGO_BUILD_JOBS: '1'
+      OMP_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      NODE_DISABLE_COMPILE_CACHE: '1'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures/candidate-portable-defaults
+            tests/fixtures/optional-parameter-consumers
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-python@v6
+        id: py312
+        with:
+          python-version: '3.12.16'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check the exact inputs and install pinned Lean and Rust
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-fund --no-audit
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-portable-defaults-checks.mjs
+          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" --preflight --defaults
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-rust-ci.sh
+      - name: Select pinned downstream tools
+        env:
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312")"
+            echo "LEAN_BRIDGE_PYTHON=$PY311"
+            echo "LEAN_BRIDGE_PYTHON_TYPING_WHEELS=$PWD/build/python-typing-wheels"
+            echo "LEAN_BRIDGE_RUBY=$(command -v ruby)"
+            echo "LEAN_BRIDGE_GEM=$(command -v gem)"
+            echo "LEAN_BRIDGE_RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc"
+            echo "LEAN_BRIDGE_CARGO=$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          } >> "$GITHUB_ENV"
+      - name: Prepare the locked Python support wheel
+        run: |
+          "$LEAN_BRIDGE_PYTHON" -m pip download --no-deps --only-binary=:all: --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
+          echo '481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  build/python-typing-wheels/4.16.0/typing_extensions-4.16.0-py3-none-any.whl' | sha256sum -c -
+      - name: Run both clean builds and all relocated portable callers
+        timeout-minutes: 100
+        run: |
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/portable-defaults" --defaults
+      - name: Retain portable defaults caller reports and model comparisons
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-defaults-control-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            portable-defaults/*/group.json
+            portable-defaults/*/first/
+            portable-defaults/*/second/
+            portable-defaults/*/vendor/
+            portable-defaults/*/*.whl
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain first ordinary portable defaults package set
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-defaults-first-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: portable-defaults/ordinary-source/handoff/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain first reviewed portable defaults package set
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-defaults-first-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: portable-defaults/reviewed-ir/handoff/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain second ordinary portable defaults package set
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-defaults-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: portable-defaults/ordinary-source/second-handoff/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain second reviewed portable defaults package set
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-defaults-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: portable-defaults/reviewed-ir/second-handoff/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
