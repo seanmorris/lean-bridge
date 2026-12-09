@@ -2,15 +2,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {execFileSync} from "node:child_process";
-import {mkdtemp,readFile,rm} from "node:fs/promises";
+import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeAliasReviewedIr} from "./native-alias-fixture.mjs";
 import {cVariantReviewedIr} from "./c-variant-fixture.mjs";
 import {stageObservedPackageTest} from "../../scripts/lib/candidate-handoff-observer.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {clrPacketMembers,clrPacketLaunches,nugetPacketPins} from "../../scripts/lib/candidate-nuget-packet-fields.mjs";
+import {clrPacketOriginals,clrPacketVerifier,replayClrPacketControls} from "../../scripts/lib/candidate-nuget-packet-replay.mjs";
 
 for(const s of ["aliases","variants"]){
 	const alias=s==="aliases",name=alias?"alias":"variant",pins=nugetPacketPins[s],dir="../fixtures/"+name+"-consumers/";
@@ -40,6 +41,7 @@ for(const s of ["aliases","variants"]){
 		const relative="dotnet-"+s+".test.mjs",staged=await stageObservedPackageTest(cwd,relative,scratch,join(scratch,"unused-evidence"));
 		const files=["tests/"+relative,"tests/fixtures/"+name+"-consumers/dotnet.cs","tests/fixtures/"+name+"-consumers/dotnet-invalid.json"];
 		for(const [i,path] of files.entries()){const b=await readFile(join(cwd,path));assert.deepEqual(git("show",corpusCandidate+":"+path),b);assert.equal(sha256(b),pins[i]);}
+		const original=await clrPacketOriginals(cwd,s);assert.deepEqual(files.map(p=>original[p]),pins);
 		assert.deepEqual(await readFile(staged),await readFile(join(cwd,files[0])));
 		// Load all imports without doing an unaccounted local SDK build.
 		const env={...process.env,["LEAN_BRIDGE_DOTNET_"+name.toUpperCase()+"_TEST"]:"0"};delete env.NODE_TEST_CONTEXT;
@@ -47,3 +49,19 @@ for(const s of ["aliases","variants"]){
 		assert.match(tap,/# skipped 1\b/u);assert.match(tap,/# fail 0\b/u);
 	});
 }
+
+test("the separate CLR control upload must match each original TAP and the candidate, verifier and both clean builds",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-clr-packet-control-"));t.after(()=>rm(root,{recursive:true,force:true}));
+	const suite="aliases",rows=[{path:"ordinary-source"},{path:"reviewed-ir"}],meta={candidate:corpusCandidate,verifier:clrPacketVerifier,failures:[],results:{aliases:rows}};
+	const origins={};for(const p of ["first","second"]){
+		const dir=join(root,suite,p);await mkdir(dir,{recursive:true});
+		const tap="sample TAP for "+p;await writeFile(join(dir,"test.sha256"),nugetPacketPins[suite][0]+"\n");await writeFile(join(dir,"run.tap"),tap);origins[p]={tap:sha256(tap)};
+	}
+	const save=v=>writeFile(join(root,"comparison.json"),canonicalJson(v));
+	await save(meta);assert.equal(await replayClrPacketControls(root,suite,rows,origins),sha256(canonicalJson(meta)));
+	for(const bad of [{...meta,candidate:clrPacketVerifier},{...meta,verifier:corpusCandidate},{...meta,failures:["variants"]},{...meta,results:{aliases:rows.slice(0,1)}}]){
+		await save(bad);await assert.rejects(replayClrPacketControls(root,suite,rows,origins));
+	}
+	await save(meta);await assert.rejects(replayClrPacketControls(root,suite,rows,{first:origins.second,second:origins.first}));
+	await writeFile(join(root,suite,"second","test.sha256"),nugetPacketPins.variants[0]+"\n");await assert.rejects(replayClrPacketControls(root,suite,rows,origins));
+});
