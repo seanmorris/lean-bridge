@@ -17,7 +17,8 @@ export async function runDirectFinHosts(checkout,dest,lane)
 	const inputs=await lane.inputs(cwd),{load,sources,review}=inputs,{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 	const reviewSha=lane.reviewSha??portableFinReview;assert.equal(hash(sources),lane.sources);checkDirectFinDeclarations(review);assert.equal(hash(review),reviewSha);
 	const targets=Object.keys(lane.settings).sort(),configure=async(root,route)=>{
-		const c=await configureDirectFin(cwd,root,route,review,lane.settings);if(lane.prepareAuthor)await lane.prepareAuthor(root);assert.equal((await inspectLeanProject(root)).sourceTreeSha256,lane.trees[route]);return c;
+		const c=await configureDirectFin(cwd,root,route,review,lane.settings),configured=(await lane.prepareAuthor?.(root,c,route))??c;
+		assert.equal((await inspectLeanProject(root)).sourceTreeSha256,lane.trees[route]);return configured;
 	};
 	if(dest==="--preflight")
 	{
@@ -44,12 +45,12 @@ export async function runDirectFinHosts(checkout,dest,lane)
 				const author=join(tmp,"author"),projectRoot=join(author,"project"),outputRoot=join(author,"release"),handoff=join(tmp,"handoff");await mkdir(author);
 				const cfg=await configure(projectRoot,route);
 				const built=await buildCanonicalProject({projectRoot,outputRoot,targets,environment: env,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-				const modelBytes=await readFile(join(outputRoot,"native/component/model.json")),model=JSON.parse(modelBytes);
+				const modelBytes=await readFile(join(outputRoot,lane.modelPath??"native/component/model.json")),model=JSON.parse(modelBytes);
 				assert.equal(model.bindingIrSha256,built.bindingIrSha256);assert.equal(reviewedContractDifference(review,model.bindingIr),null);checkDirectFinDeclarations(model.bindingIr);
 				assert.equal(model.exports.length,7);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),directFinContract);
 				assert.equal(model.sourceIdentity.sourceTreeSha256,lane.trees[route]);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
 				if(reviewed)assert.deepEqual([model.sourceIdentity.reviewedBindingIr.source,model.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(review),reviewSha]);
-				await copyPackageSetHandoff(outputRoot,handoff);await rm(author,{recursive: true});await assert.rejects(lstat(author),{code: "ENOENT"});
+				const extra=await lane.packageSet?.(outputRoot,model);await copyPackageSetHandoff(outputRoot,handoff);await rm(author,{recursive: true});await assert.rejects(lstat(author),{code: "ENOENT"});
 				const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 				assert.equal(receipt.source.treeSha256,lane.trees[route]);
 				const archives=lane.archives?lane.archives(receipt.packages):Object.fromEntries(receipt.packages.map(p=>[p.target,p.artifacts]));
@@ -61,7 +62,7 @@ export async function runDirectFinHosts(checkout,dest,lane)
 				const clients={},observations={};for(const [h,{target}] of Object.entries(lane.hosts))
 				{
 					const set=receipt.packages.filter(p=>p.target===target),components=set.filter(p=>p.role==="component");assert.equal(components.length,1);
-					const client=await lane.run({profile: h,load,pkg: components[0],packages: set,records: join(dir,"records"),handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
+					const client=await lane.run({profile: h,load,pkg: components[0],packages: set,receipt,extra,route,records: join(dir,"records"),handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
 					clients[h]=client;observations[h]=lane.observed(h,client);
 				}
 				const trial={route,pass,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);

@@ -1,0 +1,20 @@
+/** @file Require independent wasm32 PHP results in Node and the browser for every arrangement and loading mode. */
+import assert from "node:assert/strict";
+import test from "node:test";
+import {readFileSync} from "node:fs";
+import {portableFinOutput} from "../scripts/lib/candidate-direct-fin-portable.mjs";
+import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinOriginal,zendFinTuples} from "../scripts/lib/candidate-zend-direct-fin.mjs";
+test("both PHP-Wasm callers need all 12 installed arrangements, not merely an equal check count",()=>{
+	const rows=[["original",zendFinOriginal],["boundary",zendFinBoundary]].map(([id,source])=>({id,source,record: "a".repeat(64),executions: zendFinTuples.map(at=>({at,observation:{checks: id==="original"?2028:14,word_bits:32,php:"8.4.1",...id==="boundary"?{boundary:portableFinOutput}:{}}}))}));
+	const client={archives:{},rows};assert.equal(zendDirectFinObserved("php-wasm",client).observations.length,2);
+	for(const edit of [c=>{c.rows[1].executions.shift();},c=>{c.rows[0].executions[2].at=c.rows[0].executions[0].at;},c=>{c.rows[1].executions[0].observation.word_bits=64;},c=>{delete c.rows[1].executions[8].observation.boundary;}])
+	{const other=structuredClone(client);edit(other);assert.throws(()=>zendDirectFinObserved("php-wasm",other));}
+});
+test("standalone Composer API and npm component both resolve the exact wasm32 runtime",()=>{
+	const row=(role,ecosystem,name)=>({role,ecosystem,name,version:"1.0.0",target:"php-wasm",artifacts:[{path:role}]});
+	const runtime=row("runtime","npm","@lean-bridge/php-wasm-copied-runtime"),component=row("component","npm","lean-bridge-native-fin-wasm"),api=row("api","composer","lean-bridge-native-fin/wasm"),coord=p=>({ecosystem:p.ecosystem,name:p.name,version:p.version});
+	runtime.requires=[];component.requires=[coord(runtime)];api.requires=[coord(runtime),coord(component)];
+	assert.deepEqual(zendFinArchives([api,runtime,component]),{api:api.artifacts[0],runtime:runtime.artifacts[0],component:component.artifacts[0]});api.requires.pop();assert.throws(()=>zendFinArchives([api,runtime,component]));
+	const src=readFileSync("tests/fixtures/candidate-direct-fin/bounds-php-wasm.php");assert.equal(zendFinBoundarySource(src,"weak"),src.toString());
+	assert.equal(zendFinBoundarySource(src,"strict").replace("strict_types=1","strict_types=0"),src.toString());assert.throws(()=>zendFinBoundarySource(src,"native"));
+});
