@@ -58,7 +58,7 @@ export async function portablePacketInputs(cwd,suite){
 		const f="compile"+host[0].toUpperCase()+host.slice(1)+"PackageModel";const projection=(await load("src/backends/"+host+"/generate.mjs"))[f](review);assert.ok(projection.copied);
 	}
 	const invalid=await readFile(new URL("../../tests/fixtures/candidate-portable-packets/"+suite+"-invalid.rs",import.meta.url));sources["verifier:"+suite+"-invalid.rs"]=sha256(invalid);
-	return {load,sources,review,exports,targets,sites,configure,client,bounds,invalid};
+	return {load,sources,review,exports,targets,modules,sites,configure,client,bounds,invalid};
 }
 
 export function packetRejections(suite,source,messages){

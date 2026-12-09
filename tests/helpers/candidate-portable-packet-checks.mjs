@@ -4,10 +4,22 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {packetMemberSites,packetRejections,portablePacketPins} from "../../scripts/lib/candidate-portable-packet-inputs.mjs";
+import {packetApi} from "../../scripts/lib/candidate-portable-packet-api.mjs";
 import {rubyAliasReviewedIr} from "./ruby-alias-fixture.mjs";
 import {rubyVariantReviewedIr} from "./ruby-variant-fixture.mjs";
 
 for(const [suite,mk] of [["aliases",rubyAliasReviewedIr],["variants",rubyVariantReviewedIr]]){
+	for(const host of ["python","rust","ruby"])test(host+" "+suite+" public packet has the expected field and callable",async()=>{
+		const f=await import("../../src/backends/"+host+"/generate.mjs"),name="generate"+host[0].toUpperCase()+host.slice(1)+"BindingPackage";
+		const files=f[name](mk()),paths=host==="python"?["lean_"+suite+"/__init__.py","lean_"+suite+"/__init__.pyi"]:host==="ruby"?["lib/lean_bridge/"+suite+".rb"]:["src/lib.rs"];
+		const method=suite==="aliases"?"change_packet":"echo_nested",field=suite==="aliases"?"count":"events";
+		const hashes=paths.map(p=>{
+			const api=files[p],hash=packetApi(suite,host,api);
+			assert.throws(()=>packetApi(suite,host,api.replaceAll(method,"unrelated_call")));
+			assert.throws(()=>packetApi(suite,host,api.replaceAll(field,"wrong_member")));
+			return hash;
+		});assert.equal(new Set(hashes).size,1);
+	});
 	test(suite+" uses the independently reviewed member, not its lowered storage type",()=>{
 		const ir=mk(),sites=packetMemberSites(suite,ir);assert.equal(sha256(canonicalJson(ir)),portablePacketPins[suite].review);
 		assert.deepEqual(sites.map(s=>s.member),suite==="aliases"?["count"]:["current","events"]);
