@@ -75,19 +75,24 @@ export function perlDirectFinTrial(t,route,pass,release,packages)
 	}
 	return {original: hash(t),semantic: hash({release,observations: {perl: observed}})};
 }
-async function trial(t,route,pass,release,facts,dir,opened)
+export async function checkPerlTrialRecords(t,dir,opened,caller)
 {
-	const normalized=perlDirectFinTrial(t,route,pass,release,facts.packages),records=join(dir,"records");await assertTrialNames(records,perlProofConfigs);
+	const records=join(dir,"records");await assertTrialNames(records,perlProofConfigs);
 	for(const configuration of perlProofConfigs)
 	{
 		await assertTrialNames(join(records,configuration),perlProofModes);
 		for(const mode of perlProofModes)
 		{
 			const d=join(records,configuration,mode);await assertTrialNames(d,["report","installed-files","component-trace","component-install","runtime-trace","runtime-install"].map(n=>n+".json"));
-			const {row,abis}=await qualifyPerlTracePair({dir: d,configuration,mode,caller: perlFinOriginal,packages: opened});
+			const {row,abis}=await qualifyPerlTracePair({dir:d,configuration,mode,caller,packages:opened});
 			assert.deepEqual(abis[0],abis[1]);assert.deepEqual(row,t.clients.perl.installs.find(x=>x.configuration===configuration&&x.mode===mode));
 		}
-	}return normalized;
+	}
+}
+async function trial(t,route,pass,release,facts,dir,opened)
+{
+	const normalized=perlDirectFinTrial(t,route,pass,release,facts.packages);
+	await checkPerlTrialRecords(t,dir,opened,perlFinOriginal);return normalized;
 }
 export function replayPerlDirectRoute(root,route,origin,blob)
 {

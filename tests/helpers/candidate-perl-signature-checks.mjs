@@ -8,7 +8,18 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "../../scripts/lib/candidate-perl-proof.mjs";
 import {perlSignatureInputs,perlSignatureObserved,perlSignaturePins,perlSignatureSpec} from "../../scripts/lib/candidate-perl-signatures.mjs";
 import {composerDeclarations} from "../../scripts/lib/candidate-composer-signatures.mjs";
+import {checkGeneratedPerlSources} from "../../scripts/lib/candidate-perl-signature-replay.mjs";
 const hash=x=>sha256(canonicalJson(x));
+test("the CPAN archive must ship the frozen generator's XS and module with the exact runtime pin",()=>{
+	const source="use LeanBridge::Runtime;\nour $VERSION = '0.001';",version="1.000",runtime="0.002123";
+	const full="use LeanBridge::Runtime;\ndie \"Incompatible shared Lean runtime package version\\n\" unless $LeanBridge::Runtime::VERSION eq '0.002123';\nour $VERSION = '1.000';";
+	const generator=(_model,rec)=>{assert.equal(rec.runtimeIdentity,"bound");return {"Component.xs":"compiled adapter","lib/M.pm":source};};
+	const check=files=>checkGeneratedPerlSources(files,{runtimeIdentity:"bound"},{},{},version,runtime,generator);
+	const files=new Map([["lib/M.pm",Buffer.from(full)],["Component.xs",Buffer.from("compiled adapter")]]);check(files);
+	for(const [key,replacement] of [["lib/M.pm",source],["lib/M.pm",full.replace("0.002123","0.002124")],["Component.xs","other code"]]){
+		const corrupt=new Map(files);corrupt.set(key,Buffer.from(replacement));assert.throws(()=>check(corrupt));
+	}
+});
 test("all three frozen signature modules pass both real CPAN gates; unrelated modules still fail",()=>{
 	for(const id of Object.keys(perlSignaturePins)){
 		const module=perlSignatureSpec(id).module;
