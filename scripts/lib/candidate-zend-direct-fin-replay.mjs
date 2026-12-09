@@ -41,9 +41,9 @@ function sources(blob)
 	const modes=f=>Object.fromEntries(["weak","strict"].map(m=>[m,f(m)]));return {original:modes(m=>phpWasmFinConsumer(fixture.toString(),m)),boundary:modes(m=>zendFinBoundarySource(b,m))};
 }
 const request=k=>JSON.stringify({module:"LeanNativeFin",operations:{probe:"mirror"},autoload:k==="composer"?"vendor/autoload.php":"vendor/lean-bridge-native-fin/wasm/bootstrap.php"})+"\n";
-export async function openZendPackages({dir,handoff,receipt,modelBytes,release,group},options)
+export async function openZendPackages({dir,handoff,receipt,modelBytes,release,group,packageSet},options)
 {
-	const set=(await readTrialJson(join(dir,"records/original.json"))).phpWasm.packageSet,model=JSON.parse(modelBytes);
+	const set=packageSet??(await readTrialJson(join(dir,"records/original.json"))).phpWasm.packageSet,model=JSON.parse(modelBytes);
 	const {packages:rows}=receipt,coordinates=Object.fromEntries(rows.map(p=>[p.role,{name:p.name,version:p.version}]));
 	assert.deepEqual([model.profile,model.pointerBits,model.byteOrder],["php-wasm-copied-v1",32,"little"]);
 	checkPhpWasmHandoff(model,set,rows);assert.deepEqual(set.npmSettings,options.settings.npm);assert.deepEqual(set.composerSettings,options.settings.composer);
@@ -81,7 +81,7 @@ export function zendDirectFinTrial(t,route,pass,release,packages)
 	assert.deepEqual([t.route,t.pass,t.release,Object.keys(t.clients)],[route,pass,release,[host]]);const cl=t.clients[host];assert.deepEqual(cl.archives,packages.zend.archives);
 	assert.notEqual(cl.rows[0].record,cl.rows[1].record);return {original:hash(t),semantic:hash({release,observations:{[host]:zendDirectFinObserved(host,cl)}})};
 }
-function installation(e,id0,p,ctx)
+export function checkInstalledZendDeployment(e,id0,p,ctx)
 {
 	const {set,manifest,runtime,sources,names}=ctx,d=e.deployment;
 	for(const k of phpWasmIsolationFlags)assert.equal(e[k],true,k);
@@ -109,7 +109,7 @@ export async function checkZendRecords(t,packages,dir,ctx)
 	const records=join(dir,"records");await assertTrialNames(records,["original.json","boundary.json"]);
 	assert.deepEqual(t.clients[host].rows.map(row=>row.id),["original","boundary"]);
 	for(const row of t.clients[host].rows){
-		const r=await readTrialJson(join(records,row.id+".json"));assert.equal(hash(r),row.record);const e=r.phpWasm;installation(e,row.id,packages.zend,ctx);
+		const r=await readTrialJson(join(records,row.id+".json"));assert.equal(hash(r),row.record);const e=r.phpWasm;checkInstalledZendDeployment(e,row.id,packages.zend,ctx);
 		assert.deepEqual(r.observation,e.executions[0].observation);
 		const out=e.executions.map(x=>({at:[x.realm,x.arrangement,x.loading,x.mode].join("/"),observation:x.observation})).sort((a,b)=>a.at.localeCompare(b.at));assert.deepEqual(out,row.executions);
 		assert.deepEqual(out.map(x=>x.at),zendFinTuples);

@@ -12,6 +12,14 @@ import {phpWasmVariantConsumer} from "./php-wasm-variant-fixture.mjs";
 import {stageObservedPackageTest} from "../../scripts/lib/candidate-handoff-observer.mjs";
 import {zendPacketSuites,zendPacketMembers,checkZendPacketObservation} from "../../scripts/lib/candidate-zend-packet-fields.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
+import {packetBuildEvents} from "../../scripts/lib/candidate-zend-packet-origin.mjs";
+
+test("packet replay uses only the selected CI step, never a sibling's log or an unfinished upload",()=>{
+	const step=id=>"##[group]Run bash ../verifier/scripts/run-candidate-zend-signature-ci.sh "+id,upload="##[group]Run actions/upload-artifact@v7";
+	const e=[step("aliases"),"alias tools","php-wasm-aliases checked: A",upload,step("variants"),"variant tools","php-wasm-variants checked: B",upload];
+	assert.deepEqual(packetBuildEvents(e,"variants"),e.slice(5,7));assert.deepEqual(packetBuildEvents(e,"aliases"),e.slice(1,3));
+	for(const bad of [e.slice(0,-1),e.filter(l=>l!==step("variants")),[...e,step("variants")],[...e.slice(0,-1),step("aliases")]])assert.throws(()=>packetBuildEvents(bad,"variants"));
+});
 
 const pins={
 	aliases:["dfb1c49ee035a80443e4e5d3893b4fdb9a5966882656b506a1217892d815762c","082d08097e3c170c5a49bcd9530f7322ccf3a54b25ed74010853eea167712238"],
