@@ -37,6 +37,14 @@ export function directFinPhpApi(text)
 	}));assert.deepEqual(actual,expected);return hash(actual);
 }
 const bounds={"php-native": phpFinBoundary},original=blob=>readPhpFinCaller(blob(corpusCandidate,"tests/php-fin.test.mjs").toString()),boundary=blob=>blob(phpDirectVerifier,"tests/fixtures/candidate-direct-fin/bounds.php");
+/** C additionally ships a GMP-facing API. Composer uses Brick Math and shares the other four native payloads. */
+export function comparePhpFinLibraries(c,php)
+{
+	const components=Object.keys(c).filter(k=>/^lib\/libcomponent_[a-f0-9]+\.so$/u.test(k));assert.equal(components.length,1);
+	const common=[...components,"lib/libleanshared.so","lib/liblean_bridge_native.so","lib/libnative_fin.so"].sort();
+	assert.deepEqual(Object.keys(c).sort(),[...common,"lib/libgmp.so.10","lib/libnative_fin_gmp.so"].sort());
+	assert.deepEqual(Object.keys(php).sort(),common);for(const k of common)assert.deepEqual(php[k],c[k],k);
+}
 function inputs(group,blob)
 {
 	assert.equal(sha256(original(blob)),phpFinOriginal);assert.equal(sha256(boundary(blob)),phpFinBoundary);
@@ -55,7 +63,7 @@ async function open({handoff,receipt,modelBytes,release,blob,group})
 	assert.equal(m.runtimeIdentity,php.runtimeIdentity);assert.deepEqual(members.get("lean-bridge/component/model.json"),modelBytes);assert.deepEqual(JSON.parse(members.get("lean-bridge/component/binding-ir.json")),model.bindingIr);
 	assert.equal(sha256(members.get("lean-bridge/runtime.json")),cp.runtime);
 	const libraries=Object.fromEntries(Object.entries(m.files).filter(([k])=>k.startsWith("native/linux-x64/")).map(([k,v])=>["lib/"+basename(k),v]));
-	assert.deepEqual(libraries,cp.libraries);assert.ok(libraries["lib/libnative_fin.so"]);assert.ok(libraries["lib/libleanshared.so"]);
+	comparePhpFinLibraries(cp.libraries,libraries);
 	const apiBytes=members.get("src/Api.php"),api=directFinPhpApi(apiBytes.toString());
 	const files=Object.fromEntries(Object.entries(brickMathSources()).map(([p,b])=>[p,id(b)]));
 	const dir=await mkdtemp(join(tmpdir(),"lb-fin-brick-"));let feed;

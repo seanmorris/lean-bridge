@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,000 of 6,732 cases**. Of the 732 without an installed receipt, 698 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,004 of 6,732 cases**. Of the 728 without an installed receipt, 694 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [native PHP Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48231290083/job/148055492044) adds four direct argument and return positions. Each clean build installed the exact Composer archive in PHP 8.3.6. The original 2,028 checks and the separate boundary program passed with weak and strict types, both before and after relocation. The [receipt](php-direct-fin.json) identifies the shipped function declarations, offline Brick Math dependency and four native libraries shared with C. C also ships a GMP projection; PHP uses Brick Math. To check both original uploads, run `node scripts/replay-candidate-php-direct-fin.mjs 48231290083 148055492044 build/php-direct-fin-replay.json` with a new output filename. PHP-Wasm is a separate profile.
 
 The [managed Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/48229426525/job/148049192263) adds 12 direct argument and return positions. Java and Kotlin compiled separate callers against the installed Maven package's Java facade; C# used the installed NuGet package. Each caller ran before and after moving its installation, on both clean builds of each author route. The [replay receipt](managed-direct-fin.json) also records the seven public signatures read directly from the Java and Kotlin class files and the .NET assembly. To reproduce it, use JDK `javap` and the .NET 8 SDK to run `node scripts/replay-candidate-managed-direct-fin.mjs 48229426525 148049192263 build/managed-direct-fin-replay.json` with a new output filename. The verifier reads assembly metadata without loading the packaged code.
 
