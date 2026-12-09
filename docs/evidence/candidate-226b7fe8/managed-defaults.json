@@ -1,0 +1,1009 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "56a11e6b0883d33185429dba3d2551337cfb1627b2c24aed232eae63bb9b82a5",
+  "contract": {
+    "character": {
+      "kind": "char",
+      "value": "λ"
+    },
+    "maybe": {
+      "kind": "option-none"
+    },
+    "natural": {
+      "kind": "integer",
+      "value": "184467440737095516160"
+    },
+    "present": {
+      "kind": "option-some",
+      "value": {
+        "kind": "integer",
+        "value": "9"
+      }
+    },
+    "text": {
+      "kind": "string",
+      "value": "Lean\nBridge"
+    },
+    "unitValue": {
+      "kind": "unit"
+    },
+    "word": {
+      "kind": "integer",
+      "value": "7"
+    }
+  },
+  "groups": {
+    "ordinary": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "route": "ordinary",
+      "sources": {
+        "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+        "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+        "tests/fixtures/onboarding/optional-parameters/Defaults.lean": "9c049717aced084b5951b17d1fdcae6c39f98abe8b03769cf8580597d1ae7541",
+        "tests/fixtures/onboarding/optional-parameters/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+        "tests/fixtures/onboarding/optional-parameters/lakefile.toml": "c90e56ccd8c3225c5a8c810132ffef4dedf33580625f83a6f80de77afce9eb04",
+        "tests/fixtures/onboarding/optional-parameters/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/optional-parameters/package.json": "1555ef3e0ff36141a740db454abb18df7130d4f15c99829bc576b8af22e74805",
+        "tests/fixtures/optional-parameter-consumers/dotnet-invalid.cs": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104",
+        "tests/fixtures/optional-parameter-consumers/dotnet.cs": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+        "tests/fixtures/optional-parameter-consumers/java-invalid.java": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775",
+        "tests/fixtures/optional-parameter-consumers/java.java": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752",
+        "tests/fixtures/optional-parameter-consumers/kotlin-invalid.kt": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be",
+        "tests/fixtures/optional-parameter-consumers/kotlin.kt": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+        "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+        "tests/helpers/optional-parameter-fixture.mjs": "6fb7703bf0f3748723d43a3e92131fa3a42e097131caa252d8543b3032c003df",
+        "tests/helpers/optional-parameter-installed-contract.mjs": "600557674b2d69496d0bce311fb1fbc86d5a5a07063eb3134f9587f75e22625d",
+        "tests/helpers/optional-parameter-ir.mjs": "7b8fd054c0e79f5d8d04001c01013e4ccebe4787a9c92d5b4f943c5fd4842b30",
+        "tests/helpers/optional-parameter-managed-report.mjs": "aea6d8ca2e827a16d374961cefa53761c15560908b105ad38d27c14a431ac99d",
+        "tests/helpers/optional-parameter-packages.mjs": "c54511f741c8889c078d89c9e2be2a0f541e52c4ba7ea2c6badc60daa5696e94",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/optional-parameter-managed-installed.test.mjs": "ead5ac4cc279c5cbfb00301ae2c152f7225fb0804cac18645cbefaa02185dda1",
+        "verifier:bounds.cs": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+        "verifier:bounds.java": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184",
+        "verifier:bounds.kt": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+      },
+      "tools": {
+        "dotnet": "8.0.424",
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2"
+      },
+      "trials": [
+        {
+          "original": "d0914ae909186382a4d5298dd523716506d0cc6fde5c57d41ffb78a09dd9ca14",
+          "semantic": "5abd63c2e8ed44c0c2a8fdfebeb778b8a51e111534409380c257575085998cc5"
+        },
+        {
+          "original": "ba1dec471ab6ef1ab82c7cdb0412ff015a160ae3c6f6b96f84f2696829304596",
+          "semantic": "5abd63c2e8ed44c0c2a8fdfebeb778b8a51e111534409380c257575085998cc5"
+        }
+      ],
+      "verifier": "30755b39a50fedd7bd995b4d9cf4db5f5dc24d68"
+    },
+    "reviewed": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "route": "reviewed",
+      "sources": {
+        "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+        "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+        "tests/fixtures/onboarding/optional-parameters/Defaults.lean": "9c049717aced084b5951b17d1fdcae6c39f98abe8b03769cf8580597d1ae7541",
+        "tests/fixtures/onboarding/optional-parameters/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+        "tests/fixtures/onboarding/optional-parameters/lakefile.toml": "c90e56ccd8c3225c5a8c810132ffef4dedf33580625f83a6f80de77afce9eb04",
+        "tests/fixtures/onboarding/optional-parameters/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/optional-parameters/package.json": "1555ef3e0ff36141a740db454abb18df7130d4f15c99829bc576b8af22e74805",
+        "tests/fixtures/optional-parameter-consumers/dotnet-invalid.cs": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104",
+        "tests/fixtures/optional-parameter-consumers/dotnet.cs": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+        "tests/fixtures/optional-parameter-consumers/java-invalid.java": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775",
+        "tests/fixtures/optional-parameter-consumers/java.java": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752",
+        "tests/fixtures/optional-parameter-consumers/kotlin-invalid.kt": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be",
+        "tests/fixtures/optional-parameter-consumers/kotlin.kt": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+        "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+        "tests/helpers/optional-parameter-fixture.mjs": "6fb7703bf0f3748723d43a3e92131fa3a42e097131caa252d8543b3032c003df",
+        "tests/helpers/optional-parameter-installed-contract.mjs": "600557674b2d69496d0bce311fb1fbc86d5a5a07063eb3134f9587f75e22625d",
+        "tests/helpers/optional-parameter-ir.mjs": "7b8fd054c0e79f5d8d04001c01013e4ccebe4787a9c92d5b4f943c5fd4842b30",
+        "tests/helpers/optional-parameter-managed-report.mjs": "aea6d8ca2e827a16d374961cefa53761c15560908b105ad38d27c14a431ac99d",
+        "tests/helpers/optional-parameter-packages.mjs": "c54511f741c8889c078d89c9e2be2a0f541e52c4ba7ea2c6badc60daa5696e94",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/optional-parameter-managed-installed.test.mjs": "ead5ac4cc279c5cbfb00301ae2c152f7225fb0804cac18645cbefaa02185dda1",
+        "verifier:bounds.cs": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+        "verifier:bounds.java": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184",
+        "verifier:bounds.kt": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+      },
+      "tools": {
+        "dotnet": "8.0.424",
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2"
+      },
+      "trials": [
+        {
+          "original": "300f03cbd6c53056cdba71b2cdab71e4a9cc275cff13caf1f114d7075241cc61",
+          "semantic": "658c24c83303c6ffd8d6feadb9be9f0dd69596a1903d50510bbe382010170a79"
+        },
+        {
+          "original": "cc945d72297fc0a211f6ae63fb31bf2733b9a6ce9400a3e9985a6def6bc15118",
+          "semantic": "658c24c83303c6ffd8d6feadb9be9f0dd69596a1903d50510bbe382010170a79"
+        }
+      ],
+      "verifier": "30755b39a50fedd7bd995b4d9cf4db5f5dc24d68"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148202820480,
+    "run": 48275136953,
+    "uploads": {
+      "control": {
+        "bytes": 212660,
+        "digest": "sha256:220c15eebb6feb3c9bf51b7596d779393dc40d8c0a6cee5ea060845283c7e523",
+        "upload": 16270950291
+      },
+      "first-ordinary": {
+        "bytes": 102772043,
+        "digest": "sha256:9375839b6e83b503a1643e895500ba1679c29c4ff9c52b0d5b7ce649fdba5123",
+        "upload": 16270751231
+      },
+      "first-reviewed": {
+        "bytes": 102777446,
+        "digest": "sha256:90c04abba4d0a0aa984e4021c575fb10beee46d90e19c9e371c9b28109dcc2b8",
+        "upload": 16269532652
+      },
+      "second-ordinary": {
+        "bytes": 102772043,
+        "digest": "sha256:82112f856cba859f43cfd84197f75b69f888ccb9c0f1e9bed12afe854703b20c",
+        "upload": 16271025156
+      },
+      "second-reviewed": {
+        "bytes": 102777446,
+        "digest": "sha256:003aa1e0183ba0d4f6979d1cfefc3c5858a3268787bcf31dbcce2b7263db8155",
+        "upload": 16270895519
+      }
+    }
+  },
+  "log": "28c8e7f5e7a35abfd53e4b250979c24521010c483d29f0cc2f072e10199cbf0e",
+  "records": {
+    "ordinary": {
+      "first": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/defaults/Api.class": "37c457f3c7f0f86f1d70c77939cca0e8beaca04b7980f33ff07f2241d6566134",
+              "org/leanbridge/defaults/kotlin/Api.class": "211d35340b54ca9e2ece43f989c1a8a3b1d24f713edea9b343ee14fcbfc0ce81"
+            },
+            "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+            "manifest": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4",
+            "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Defaults.dll": "4399a9751a5a83317aadd1500da83a1ff18fc6f80d0a8cf98af269cb8c8e727a"
+            },
+            "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+            "manifest": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+              "checks": 21,
+              "negative": {
+                "count": 4,
+                "diagnostic": "/tmp/lb-specialized-managed-wnUaw8/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-wnUaw8/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-wnUaw8/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-wnUaw8/invalid/Consumer.csproj]\n\nBuild FAILED.\n\n/tmp/lb-specialized-managed-wnUaw8/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-wnUaw8/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-wnUaw8/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-wnUaw8/invalid/Consumer.csproj]\n    0 Warning(s)\n    2 Error(s)\n\nTime Elapsed 00:00:01.55\n",
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "a6c85f1fe4b5d577858f4e581e26f9afac913f5046c33e77985f52823672a6db",
+                    "cacheFilesSha256": "b044ff894fcbd48d973856ca30fd405946aebc58116f4723e399400d6bbe6d47",
+                    "deployedFilesSha256": "4549e66fd62183456b9662bb459d77347b57a41d36182a7d07387b96a08c0643",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-dotnet:21\n",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "source": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "a29e4cd492457e37d6b661ef2b10a11417acb6bfd8c175cc8cdb2b7bf53fcb98",
+                    "cacheFilesSha256": "e6868c88de2aca95504a8ccff26ca0675c31050cca9a65f157c811ea4c6ff2ae",
+                    "deployedFilesSha256": "3265b4867fd25f218e3ad45fba04858c793e7d97ba1c84897599e4dcbb42343a",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5"
+                }
+              ]
+            },
+            "java": {
+              "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.java:6: error: incompatible types: <null> cannot be converted to long\n        Api.word(null);\n                 ^\nconsumer.java:7: error: incompatible types: <null> cannot be converted to int\n        Api.character(null);\n                      ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n2 errors\n",
+                "lines": [
+                  6,
+                  7
+                ],
+                "source": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "41b93322df5aa2166c622861effd1b0424cb990da546664dc08bbeecda8bba27",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-java:21\n",
+                  "relocated": "optional-parameter-java:21\n",
+                  "source": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "9d22a16aa676322ffaea7445573f329d5097eae911997b953073ecf4e4d57294",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.kt:4:14: error: null cannot be a value of a non-null type 'Long'.\n    Api.word(null)\n             ^^^^\nconsumer.kt:5:17: error: null cannot be a value of a non-null type 'BigInteger'.\n    Api.natural(null)\n                ^^^^\n",
+                "lines": [
+                  4,
+                  5
+                ],
+                "source": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "b93819dbb9b659406954ee8bbef85aba16a13383e32dd3b12a20159f9e12c336",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-kotlin:21\n",
+                  "relocated": "optional-parameter-kotlin:21\n",
+                  "source": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "ebb9f7b6f7f82b0a9f400ee179f4b3573d60ed5279dd59295d4b55a5e12759bf",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                }
+              }
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51408105,
+                  "path": "archives/optionalparameters-1.0.0.jar",
+                  "sha256": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/optionalparameters-1.0.0.pom",
+                  "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51360497,
+                  "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                  "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+                }
+              ]
+            },
+            "binding": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+            "component": {
+              "artifactsSha256": "f48736f032b845461952d5704ca6ee41c46ce882b9afc5c1c5d5a4c116bf5434",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "1d1e802194c065d0efe4fae0cad21bdb6ffe99fcb4d7c0a234f3932d427fb2e6",
+              "bindingIrSha256": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+              "componentReceiptSha256": "c78dcca6fd617226868667528a44c75ccb5887b2f8539b86c34169a80733a429",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "4c887a8ef0e25c0f23686c87eddf8857821aece09422921f5361e6134cb7bf1b",
+              "modelSha256": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523"
+            },
+            "model": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523",
+            "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+            "sites": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+            "tree": "33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4"
+          },
+          "route": "ordinary"
+        }
+      },
+      "second": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/defaults/Api.class": "37c457f3c7f0f86f1d70c77939cca0e8beaca04b7980f33ff07f2241d6566134",
+              "org/leanbridge/defaults/kotlin/Api.class": "211d35340b54ca9e2ece43f989c1a8a3b1d24f713edea9b343ee14fcbfc0ce81"
+            },
+            "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+            "manifest": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4",
+            "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Defaults.dll": "4399a9751a5a83317aadd1500da83a1ff18fc6f80d0a8cf98af269cb8c8e727a"
+            },
+            "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+            "manifest": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+              "checks": 21,
+              "negative": {
+                "count": 4,
+                "diagnostic": "/tmp/lb-specialized-managed-RWq0q0/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-RWq0q0/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-RWq0q0/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-RWq0q0/invalid/Consumer.csproj]\n\nBuild FAILED.\n\n/tmp/lb-specialized-managed-RWq0q0/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-RWq0q0/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-RWq0q0/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-RWq0q0/invalid/Consumer.csproj]\n    0 Warning(s)\n    2 Error(s)\n\nTime Elapsed 00:00:01.35\n",
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "1e342cb9b3d583e27c49ebac712771cb1fa38ff33f4e20706867ace983e563e0",
+                    "cacheFilesSha256": "fee1088c9f7c6006d72d406ceda6ed2df1a5d93e0f775741218e5a4f787e90b4",
+                    "deployedFilesSha256": "88a1847053a826fee0ac6e0baedcd2d37a43a3a5ea3c785fb192d6726bd8f40d",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-dotnet:21\n",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "source": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "55a816ee6eb3462073332372c18f9b1a84244239352d93903745e7b817df0660",
+                    "cacheFilesSha256": "6e9175909d79b0344250398d89d6b7e9ba6ec708324bad2a9f2b4cdc329bdc2b",
+                    "deployedFilesSha256": "e83e269bf435d4774a78331c1021e6941b1ad7fba833ebf9e5926e3c520daad1",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5"
+                }
+              ]
+            },
+            "java": {
+              "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.java:6: error: incompatible types: <null> cannot be converted to long\n        Api.word(null);\n                 ^\nconsumer.java:7: error: incompatible types: <null> cannot be converted to int\n        Api.character(null);\n                      ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n2 errors\n",
+                "lines": [
+                  6,
+                  7
+                ],
+                "source": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "41b93322df5aa2166c622861effd1b0424cb990da546664dc08bbeecda8bba27",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-java:21\n",
+                  "relocated": "optional-parameter-java:21\n",
+                  "source": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "9d22a16aa676322ffaea7445573f329d5097eae911997b953073ecf4e4d57294",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.kt:4:14: error: null cannot be a value of a non-null type 'Long'.\n    Api.word(null)\n             ^^^^\nconsumer.kt:5:17: error: null cannot be a value of a non-null type 'BigInteger'.\n    Api.natural(null)\n                ^^^^\n",
+                "lines": [
+                  4,
+                  5
+                ],
+                "source": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "b93819dbb9b659406954ee8bbef85aba16a13383e32dd3b12a20159f9e12c336",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-kotlin:21\n",
+                  "relocated": "optional-parameter-kotlin:21\n",
+                  "source": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "ebb9f7b6f7f82b0a9f400ee179f4b3573d60ed5279dd59295d4b55a5e12759bf",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "5b54f2025c0808131620ab9e9361a59d2dd81ee3bf3db10091805a9c524561d4"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                }
+              }
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51408105,
+                  "path": "archives/optionalparameters-1.0.0.jar",
+                  "sha256": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/optionalparameters-1.0.0.pom",
+                  "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51360497,
+                  "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                  "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+                }
+              ]
+            },
+            "binding": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+            "component": {
+              "artifactsSha256": "f48736f032b845461952d5704ca6ee41c46ce882b9afc5c1c5d5a4c116bf5434",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "1d1e802194c065d0efe4fae0cad21bdb6ffe99fcb4d7c0a234f3932d427fb2e6",
+              "bindingIrSha256": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+              "componentReceiptSha256": "c78dcca6fd617226868667528a44c75ccb5887b2f8539b86c34169a80733a429",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "4c887a8ef0e25c0f23686c87eddf8857821aece09422921f5361e6134cb7bf1b",
+              "modelSha256": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523"
+            },
+            "model": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523",
+            "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+            "sites": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+            "tree": "33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4"
+          },
+          "route": "ordinary"
+        }
+      }
+    },
+    "reviewed": {
+      "first": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/defaults/Api.class": "37c457f3c7f0f86f1d70c77939cca0e8beaca04b7980f33ff07f2241d6566134",
+              "org/leanbridge/defaults/kotlin/Api.class": "211d35340b54ca9e2ece43f989c1a8a3b1d24f713edea9b343ee14fcbfc0ce81"
+            },
+            "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+            "manifest": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad",
+            "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Defaults.dll": "16f963eb3e936f1e500fa469b0be2bd6b1ee28b7682c41f0d14e286d81dec544"
+            },
+            "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+            "manifest": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+              "checks": 21,
+              "negative": {
+                "count": 4,
+                "diagnostic": "/tmp/lb-specialized-managed-KhNjlk/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-KhNjlk/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-KhNjlk/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-KhNjlk/invalid/Consumer.csproj]\n\nBuild FAILED.\n\n/tmp/lb-specialized-managed-KhNjlk/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-KhNjlk/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-KhNjlk/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-KhNjlk/invalid/Consumer.csproj]\n    0 Warning(s)\n    2 Error(s)\n\nTime Elapsed 00:00:01.36\n",
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "bf29c138a51ecae198c44b830be72bfb5bee4e0e3b7379a8310cbaf26ac2bdbf",
+                    "cacheFilesSha256": "4ef0338bf14f48ddbd54e5556a319149a948f15cac419ddc1a2cc1c585f72336",
+                    "deployedFilesSha256": "f8bc412e75fb605701bf7cf47ce719fe2b2a1e563e266ca45ef71fa4d27b3aec",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-dotnet:21\n",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "source": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "69429b5b5ad9cf6b74350ed3a7c0a1ea0fc3b1edead7d5cf3dd734992c89acc2",
+                    "cacheFilesSha256": "7f6bcebad9d088142ad8a1f1cd711a2c375e520f976fb931be825f915c4ca0a3",
+                    "deployedFilesSha256": "d58befe75fdc0bc21d2e0217f121f047ab45777d57a62eb116fabc79b9dd3f4a",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5"
+                }
+              ]
+            },
+            "java": {
+              "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.java:6: error: incompatible types: <null> cannot be converted to long\n        Api.word(null);\n                 ^\nconsumer.java:7: error: incompatible types: <null> cannot be converted to int\n        Api.character(null);\n                      ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n2 errors\n",
+                "lines": [
+                  6,
+                  7
+                ],
+                "source": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "79e210258d4ea563bdd997dc7c47df6da3bcd9fc9f50c012b3ae97d3cf12e35d",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-java:21\n",
+                  "relocated": "optional-parameter-java:21\n",
+                  "source": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "cf95d12b03ccfd34f7b2e1a63d9fffcc4c47be40565301c6795ee66f49bd4e13",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.kt:4:14: error: null cannot be a value of a non-null type 'Long'.\n    Api.word(null)\n             ^^^^\nconsumer.kt:5:17: error: null cannot be a value of a non-null type 'BigInteger'.\n    Api.natural(null)\n                ^^^^\n",
+                "lines": [
+                  4,
+                  5
+                ],
+                "source": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "d7f39f5182b9658d98e4e9d53d98b77d37e8406967937797d5bfd4174a3eaff9",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-kotlin:21\n",
+                  "relocated": "optional-parameter-kotlin:21\n",
+                  "source": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "782281ea57d33ddbecbb9acd9dd66e24a2c71f877b3f0f4b3a53a0cfd5e5b7b9",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                }
+              }
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51410826,
+                  "path": "archives/optionalparameters-1.0.0.jar",
+                  "sha256": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/optionalparameters-1.0.0.pom",
+                  "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51363179,
+                  "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                  "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+                }
+              ]
+            },
+            "binding": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+            "component": {
+              "artifactsSha256": "cb8df50b5722bf4b8f672d765a67c21f8766233fd343effe6f799775705348cf",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "d03a6c32e0903be564246a0a53a3937fb66673902edb2745f782c15bcfb7ab8b",
+              "bindingIrSha256": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+              "componentReceiptSha256": "685b2331aab9816c7f7b1833c51d826ed966ac7e00221abe7d8f0973623a867b",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "1d42db6442cb8e85310754124eb763960e826714c0202e13b8e7fa1f9f45a467",
+              "modelSha256": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215"
+            },
+            "model": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215",
+            "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+            "sites": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+            "tree": "aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5"
+          },
+          "route": "reviewed"
+        }
+      },
+      "second": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/defaults/Api.class": "37c457f3c7f0f86f1d70c77939cca0e8beaca04b7980f33ff07f2241d6566134",
+              "org/leanbridge/defaults/kotlin/Api.class": "211d35340b54ca9e2ece43f989c1a8a3b1d24f713edea9b343ee14fcbfc0ce81"
+            },
+            "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+            "manifest": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad",
+            "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Defaults.dll": "16f963eb3e936f1e500fa469b0be2bd6b1ee28b7682c41f0d14e286d81dec544"
+            },
+            "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+            "component": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+            "fileSet": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+            "manifest": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+              "checks": 21,
+              "negative": {
+                "count": 4,
+                "diagnostic": "/tmp/lb-specialized-managed-lN59Lh/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-lN59Lh/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-lN59Lh/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-lN59Lh/invalid/Consumer.csproj]\n\nBuild FAILED.\n\n/tmp/lb-specialized-managed-lN59Lh/invalid/consumer.cs(7,22): error CS1503: Argument 1: cannot convert from '<null>' to 'uint' [/tmp/lb-specialized-managed-lN59Lh/invalid/Consumer.csproj]\n/tmp/lb-specialized-managed-lN59Lh/invalid/consumer.cs(8,25): error CS1503: Argument 1: cannot convert from '<null>' to 'System.Numerics.BigInteger' [/tmp/lb-specialized-managed-lN59Lh/invalid/Consumer.csproj]\n    0 Warning(s)\n    2 Error(s)\n\nTime Elapsed 00:00:01.39\n",
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "984761934246fcbd4bcf2390096bf4be822e129ea65eea1a74031cba2614359e",
+                    "cacheFilesSha256": "53b1347fed77b7b6ccf519f57fb9f1203d31f1baedf610250c7ebc5d0ffeba25",
+                    "deployedFilesSha256": "4134a9e3a33a9cdd678182f07af498c3890800b55550bd857cb11d1fb070c44c",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-dotnet:21\n",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "source": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "be42d49c92f44ca104f6ec8b6b0b18fa8606982485d7ca6a43c123bfb2eb301d",
+                    "cacheFilesSha256": "1d6ed2ee0822ebfb32eab166b09ef406f2e08dd65b014dac217cf8fce58ba55f",
+                    "deployedFilesSha256": "5561cd7e62b2371ac925d8d27171d3d8414544b6b603296e337b208ed07ffd49",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                    "receiptSha256": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5"
+                }
+              ]
+            },
+            "java": {
+              "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.java:6: error: incompatible types: <null> cannot be converted to long\n        Api.word(null);\n                 ^\nconsumer.java:7: error: incompatible types: <null> cannot be converted to int\n        Api.character(null);\n                      ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n2 errors\n",
+                "lines": [
+                  6,
+                  7
+                ],
+                "source": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "79e210258d4ea563bdd997dc7c47df6da3bcd9fc9f50c012b3ae97d3cf12e35d",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-java:21\n",
+                  "relocated": "optional-parameter-java:21\n",
+                  "source": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "cf95d12b03ccfd34f7b2e1a63d9fffcc4c47be40565301c6795ee66f49bd4e13",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+              "checks": 21,
+              "negative": {
+                "count": 2,
+                "diagnostic": "consumer.kt:4:14: error: null cannot be a value of a non-null type 'Long'.\n    Api.word(null)\n             ^^^^\nconsumer.kt:5:17: error: null cannot be a value of a non-null type 'BigInteger'.\n    Api.natural(null)\n                ^^^^\n",
+                "lines": [
+                  4,
+                  5
+                ],
+                "source": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be"
+              },
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "d7f39f5182b9658d98e4e9d53d98b77d37e8406967937797d5bfd4174a3eaff9",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "original",
+                  "original": "optional-parameter-kotlin:21\n",
+                  "relocated": "optional-parameter-kotlin:21\n",
+                  "source": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "782281ea57d33ddbecbb9acd9dd66e24a2c71f877b3f0f4b3a53a0cfd5e5b7b9",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "cb9328018dd3644ace3bf90a0fa7a5d917fc52ac0c5b4a266e157bf8c9e9a802",
+                    "receiptSha256": "1461ce46cc3e82fe0f9d676d4693f05346ba9cd35d4a36bd5e4f4f8749ef77ad"
+                  },
+                  "id": "boundary",
+                  "original": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "source": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+                }
+              ],
+              "resolution": {
+                "pom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                }
+              }
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51410826,
+                  "path": "archives/optionalparameters-1.0.0.jar",
+                  "sha256": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/optionalparameters-1.0.0.pom",
+                  "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51363179,
+                  "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                  "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+                }
+              ]
+            },
+            "binding": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+            "component": {
+              "artifactsSha256": "cb8df50b5722bf4b8f672d765a67c21f8766233fd343effe6f799775705348cf",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "d03a6c32e0903be564246a0a53a3937fb66673902edb2745f782c15bcfb7ab8b",
+              "bindingIrSha256": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+              "componentReceiptSha256": "685b2331aab9816c7f7b1833c51d826ed966ac7e00221abe7d8f0973623a867b",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "1d42db6442cb8e85310754124eb763960e826714c0202e13b8e7fa1f9f45a467",
+              "modelSha256": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215"
+            },
+            "model": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215",
+            "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+            "sites": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+            "tree": "aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5"
+          },
+          "route": "reviewed"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-managed-optional-parameters",
+  "verifier": "30755b39a50fedd7bd995b4d9cf4db5f5dc24d68"
+}

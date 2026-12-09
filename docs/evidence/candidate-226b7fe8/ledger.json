@@ -897,6 +897,44 @@
     },
     "voComment": 6254
   },
+  "managedDefaults": {
+    "sha256": "d732ce0b91f2fc6cb821177954c1075f85a85440956e2cfc8c7aa28c6d88416d",
+    "comparison": "56a11e6b0883d33185429dba3d2551337cfb1627b2c24aed232eae63bb9b82a5",
+    "log": "28c8e7f5e7a35abfd53e4b250979c24521010c483d29f0cc2f072e10199cbf0e",
+    "hosted": {
+      "attempt": 1,
+      "job": 148202820480,
+      "run": 48275136953,
+      "uploads": {
+        "control": {
+          "bytes": 212660,
+          "digest": "sha256:220c15eebb6feb3c9bf51b7596d779393dc40d8c0a6cee5ea060845283c7e523",
+          "upload": 16270950291
+        },
+        "first-ordinary": {
+          "bytes": 102772043,
+          "digest": "sha256:9375839b6e83b503a1643e895500ba1679c29c4ff9c52b0d5b7ce649fdba5123",
+          "upload": 16270751231
+        },
+        "first-reviewed": {
+          "bytes": 102777446,
+          "digest": "sha256:90c04abba4d0a0aa984e4021c575fb10beee46d90e19c9e371c9b28109dcc2b8",
+          "upload": 16269532652
+        },
+        "second-ordinary": {
+          "bytes": 102772043,
+          "digest": "sha256:82112f856cba859f43cfd84197f75b69f888ccb9c0f1e9bed12afe854703b20c",
+          "upload": 16271025156
+        },
+        "second-reviewed": {
+          "bytes": 102777446,
+          "digest": "sha256:003aa1e0183ba0d4f6979d1cfefc3c5858a3268787bcf31dbcce2b7263db8155",
+          "upload": 16270895519
+        }
+      }
+    },
+    "voComment": 6255
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

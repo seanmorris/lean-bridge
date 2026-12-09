@@ -97,6 +97,7 @@ import {addPerlCheckedCells} from "./lib/candidate-perl-checked-cells.mjs";
 import {addClrHostFieldCells} from "./lib/candidate-clr-host-field-cells.mjs";
 import {addJvmHostFieldCells} from "./lib/candidate-jvm-host-field-cells.mjs";
 import {addManagedDependentCells} from "./lib/candidate-managed-dependent-cells.mjs";
+import {addManagedDefaultCells} from "./lib/candidate-managed-defaults-cells.mjs";
 import {addJvmDeliveryCells} from "./lib/candidate-jvm-worker-delivery-cells.mjs";
 import {addPortableDependentCells} from "./lib/candidate-portable-dependent-cells.mjs";
 import {defaultSystemDeployment,systemDeploymentAudit} from "./lib/candidate-system-deployment-audit.mjs";
@@ -213,6 +214,7 @@ if(key==="226b7fe8")
 	addClrHostFieldCells(exact,ledger,read);
 	addJvmHostFieldCells(exact,ledger,read);
 	addManagedDependentCells(exact,ledger,read);
+	addManagedDefaultCells(exact,ledger,read);
 	addJvmDeliveryCells(exact,ledger,read);
 	addPortableDependentCells(exact,ledger,read);
 	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);

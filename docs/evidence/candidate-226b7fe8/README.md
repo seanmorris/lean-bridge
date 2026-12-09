@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,210 of 6,732 cases**. Of the 522 without an installed receipt, 488 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,216 of 6,732 cases**. Of the 516 without an installed receipt, 482 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [managed optional-parameter job](https://github.com/seanmorris/lean-bridge/actions/runs/48275136953/job/148202820480) adds six signatures across Java, Kotlin and C#. For example, omitting the optional argument to `present` returned `some 9`, while passing an explicit empty option returned none. The original and relocated installations agreed on all seven defaults. Each compiler also rejected two distinct invalid null calls. The [receipt](managed-defaults.json) ties those results to the JAR, POM and NuGet package from both builds of each authoring route. Replay the original uploads with `node scripts/replay-candidate-managed-defaults.mjs "$CANDIDATE_CHECKOUT" build/replayed-managed-defaults.json`, using a new output path.
 
 The [portable dependent-bound job](https://github.com/seanmorris/lean-bridge/actions/runs/48273572278/job/148197383189) adds six signatures across Python, Ruby and Rust. The same 130-bit value was rejected when it equaled the bound and accepted when the caller raised the bound by one. The [receipt](portable-dependent.json) ties the relocated callers to all four original wheel, gem and crate sets. It covers CPython 3.11 and 3.12 and the 14 dependencies in the offline Rust installation. Verify the package sets with `node scripts/replay-candidate-portable-dependent.mjs "$CANDIDATE_CHECKOUT" build/replayed-portable-dependent.json`, using a new output path.
 
