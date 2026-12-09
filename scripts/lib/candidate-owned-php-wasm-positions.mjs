@@ -102,3 +102,20 @@ export function ownedPhpWasmAllPositions(raw, shapeRaw, proofRaw, origin)
 	}
 	return keys;
 }
+
+/** Only the current candidate's exact hosted job can supply positions to its release ledger. */
+export function addOwnedPhpWasmCells(exact,ledger,read) {
+	const pin=ledger.ownedPhpWasm;if(!pin) return 0;
+	const {origin,voComment}=pin;
+	assert.deepEqual([ledger.candidate,origin.candidate,origin.run,origin.job,origin.attempt],
+		["226b7fe8db2bfef130b0587bcfabd9b218e1f759","226b7fe8db2bfef130b0587bcfabd9b218e1f759",48194794341,147931636462,1]);
+	assert.ok(positive(voComment));
+	const keys=ownedPhpWasmAllPositions(read("owned-php-wasm"),read("owned-php-wasm-shapes"),read("owned-php-wasm-proof"),origin);
+	assert.equal(new Set(keys).size,24);
+	for(const k of keys) assert.ok(!exact.has(k),k);
+	for(const k of keys) {
+		const shape=k.split("/")[1],evidence=shape==="checked-record"?"owned-php-wasm":shape==="proof"?"owned-php-wasm-proof":"owned-php-wasm-shapes";
+		exact.set(k,{evidence,voComment});
+	}
+	return keys.length;
+}

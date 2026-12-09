@@ -55,6 +55,8 @@ import {candidateProofRefusals,proofAuditPath} from "./lib/candidate-proof-refus
 import { addPerlProofCells } from "./lib/candidate-perl-proof-cells.mjs";
 import { addPerlCallableCells,addPerlRecordCells,addPerlStructuredCells } from "./lib/candidate-perl-callable-cells.mjs";
 import { addPerlIdentityCells } from "./lib/candidate-perl-identity.mjs";
+import { addOwnedPhpWasmCells } from "./lib/candidate-owned-php-wasm-positions.mjs";
+import { addOwnedWitCells } from "./lib/candidate-owned-wit-positions.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
 import {addCallbackProofCells} from "./lib/candidate-npm-callback-proof.mjs";
@@ -149,6 +151,7 @@ if(key==="226b7fe8")
 	addPhpCorpusCells(exact,ledger,read);
 	addPhpWasmCells(exact,ledger,read);
 	addPhpWasmFieldCells(exact,ledger,read);
+	addOwnedPhpWasmCells(exact,ledger,read);
 	addZendPriceCells(exact,ledger,read);
 	addPortableCheckedCells(exact,ledger,read);
 	addPositiveExportResults(exact,ledger,read);
@@ -156,6 +159,7 @@ if(key==="226b7fe8")
 	addPortableRecursiveCells(exact,ledger,read);
 	addPortableAliasCells(exact,ledger,read);
 	addWitCorpusCells(exact,ledger,read);
+	addOwnedWitCells(exact,ledger,read);
 	addComponentFieldCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});
