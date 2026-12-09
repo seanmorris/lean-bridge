@@ -11,6 +11,7 @@ import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
 import {stationInputs,stationLanes} from "./lib/candidate-station-fields.mjs";
 import {openStationOriginals,stationOrigin,stationSpec} from "./lib/candidate-station-originals.mjs";
+import {stationReceiptKeys} from "./lib/candidate-station-receipt.mjs";
 import {checkStationInstall} from "./lib/candidate-station-field-archives.mjs";
 const [checkout,out,...extra]=process.argv.slice(2);assert.ok(checkout&&out&&!extra.length);
 const cwd=await realpath(checkout),preflight=out==="--preflight",git=(...a)=>execFileSync("git",a,{cwd});
@@ -74,5 +75,6 @@ for(const lane of Object.keys(stationLanes)){
 	});
 	console.log(lane+": both Station originals authenticated and both public callers passed cold and relocated");
 }
-const report=canonicalJson({schemaVersion:1,scope:"installed-station-host-fields",candidate,producer:stationSpec.verifier,hosted:origin.hosted,log:origin.log,tools,records});
+const report=canonicalJson({schemaVersion:1,scope:"installed-station-host-fields",candidate,producer:stationSpec.verifier,hosted:origin.hosted,comparison:origin.comparison,log:origin.log,tools,records});
+assert.equal(stationReceiptKeys(JSON.parse(report)).length,4);
 await writeFile(out,report,{flag:"wx"});console.log("Verified independent Station fields receipt "+sha256(report));
