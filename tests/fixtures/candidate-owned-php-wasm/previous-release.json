@@ -113,7 +113,13 @@
           "quota"
         ],
         "constructor": "OwnedCheckedRecords.mkClaim",
-        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "callback": {
+          "export": "lean:OwnedCheckedRecords.withClaimCallback",
+          "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+          "argument": "proved Claim",
+          "reply": "OwnedCheckedRecords.mkClaim"
+        }
       },
       {
         "route": "ordinary-result-only",
@@ -132,7 +138,8 @@
           "quota"
         ],
         "constructor": null,
-        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "callback": null
       },
       {
         "route": "reviewed-full",
@@ -151,7 +158,13 @@
           "quota"
         ],
         "constructor": "OwnedCheckedRecords.mkClaim",
-        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "callback": {
+          "export": "lean:OwnedCheckedRecords.withClaimCallback",
+          "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+          "argument": "proved Claim",
+          "reply": "OwnedCheckedRecords.mkClaim"
+        }
       },
       {
         "route": "reviewed-result-only",
@@ -170,7 +183,8 @@
           "quota"
         ],
         "constructor": null,
-        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "callback": null
       }
     ]
   }

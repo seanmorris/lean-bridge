@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {ownedPhpWasmAllPositions,ownedPhpWasmPositions} from "../../scripts/lib/candidate-owned-php-wasm-positions.mjs";
-import {erasedClaim} from "../../scripts/lib/candidate-owned-php-wasm-proof.mjs";
+import {erasedClaim,erasedClaimCallback} from "../../scripts/lib/candidate-owned-php-wasm-proof.mjs";
 import {ownedPhpWasmModelSites} from "../../scripts/lib/candidate-owned-php-wasm-shapes.mjs";
 
 const bytes = readFileSync(new URL("../../docs/evidence/candidate-95fcc027/php-wasm.json", import.meta.url));
@@ -40,11 +40,12 @@ test("the genuine prior archive covers only checked records on its own two PHP-W
 
 test("the four real prior PHP-Wasm packages bind the erased proof and the direct resource sites, not the callbacks", () => {
 	const {shapes,proof}=JSON.parse(readFileSync(new URL("../fixtures/candidate-owned-php-wasm/previous-release.json",import.meta.url)));
-	const raw=x=>Buffer.from(canonicalJson(x)), pins={...control,shapes:"578805e3ea5f45a0b7087c4d44592a95e8ed05bfa87a7b4cb4f50766a54987af",proof:"e13c443bd062ab0be1e53eb8365151bc9fde37ab03579679b3cfab0c8346295f"};
+	const raw=x=>Buffer.from(canonicalJson(x)), pins={...control,shapes:"578805e3ea5f45a0b7087c4d44592a95e8ed05bfa87a7b4cb4f50766a54987af",proof:"bc8afa49663c89c50ea0d5f71a91b1a2b34939bdf8ecb3a002c7ccd7c9ec03de"};
 	const keys=ownedPhpWasmAllPositions(bytes,raw(shapes),raw(proof),pins);
-	assert.equal(new Set(keys).size,20);
+	assert.equal(new Set(keys).size,24);
 	for(const author of ["ordinary-source","reviewed-ir"]) {
 		assert.ok(keys.includes("php-wasm/proof/"+author+"/field"));
+		for(const pos of ["callback-parameter","callback-result"]) assert.ok(keys.includes("php-wasm/proof/"+author+"/"+pos));
 		assert.ok(!keys.includes("php-wasm/resource/"+author+"/callback-parameter"));
 		assert.ok(!keys.includes("php-wasm/subtype/"+author+"/result"));
 	}
@@ -52,6 +53,7 @@ test("the four real prior PHP-Wasm packages bind the erased proof and the direct
 		(s,p)=>{p.rows.pop();}, (s,p)=>{p.rows[0].receipt=p.rows[1].receipt;}, (s,p)=>{p.rows[0].erased="quota";},
 		(s,p)=>{p.rows[0].fields.push("bounded");}, (s,p)=>{p.rows[0].constructor=null;},
 		(s,p)=>{p.rows[0].binding="0".repeat(64);}, (s,p)=>{p.rows[0].caller=s.callers.contexts;},
+		(s,p)=>{p.rows[0].callback=null;}, (s,p)=>{p.rows[0].callback.reply=null;},
 		s=>{s.rows[0].sites.parameter="Claim.holder";}, s=>{s.rows[0].chromium=0;}, s=>{s.rows[0].rejections=0;}
 	]) {
 		const [s,p]=structuredClone([shapes,proof]); alter(s,p);
@@ -59,6 +61,19 @@ test("the four real prior PHP-Wasm packages bind the erased proof and the direct
 		assert.throws(()=>ownedPhpWasmAllPositions(bytes,raw(s),raw(p),{...pins,shapes:p.shapes,proof:sha256(raw(p))}));
 	}
 	assert.throws(()=>ownedPhpWasmAllPositions(bytes,raw(shapes),raw(proof),{...pins,candidate:"226b7fe8db2bfef130b0587bcfabd9b218e1f759"}));
+});
+
+test("the proved callback argument does not substitute for validating the host's returned Claim",()=>{
+	const type="OwnedCheckedRecords.Claim",ref={kind:"named",id:"lean:"+type},id="bridge:callback",ctor="OwnedCheckedRecords.mkClaim";
+	const policy={parameters:[{ownership:"borrow"}],result:{ownership:"lease",refinement:{name:type,kind:"checked-record",constructor:ctor}}};
+	const ir={declarations:[{id:"lean:OwnedCheckedRecords.withClaimCallback",parameters:[{type:ref},{type:{kind:"named",id}}],result:{type:ref},
+		source:{extensions:{"lean-lang.org/export-contract":{parameters:[{}, {callable:policy}]}}}}],
+		types:[{id,kind:"callback",callable:{parameters:[{type:ref}],result:{type:ref}}}]};
+	assert.equal(erasedClaimCallback(ir).reply,ctor);
+	for(const change of [v=>{v.types[0].callable.result.type={kind:"primitive",name:"bool"};}, v=>{v.types[0].callable.parameters=[];},
+		v=>{v.declarations[0].source.extensions["lean-lang.org/export-contract"].parameters[1].callable.result.refinement.constructor=null;}]) {
+		const wrong=structuredClone(ir);change(wrong);assert.throws(()=>erasedClaimCallback(wrong));
+	}
 });
 
 test("PHP-Wasm proof erasure needs the source module, IR annotation and a generated constructor without the proof", () => {

@@ -91,11 +91,14 @@ export function ownedPhpWasmAllPositions(raw, shapeRaw, proofRaw, origin)
 		assert.deepEqual(a.sites,full?{...sites,resourceField:"Claim.holder",subtypeField:"Grant.weight"}:sites);
 		assert.deepEqual([b.source,b.record,b.erased,b.fields,b.constructor],
 			["65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89","lean:OwnedCheckedRecords.Claim","bounded",["holder","quota"],full?"OwnedCheckedRecords.mkClaim":null]);
+		assert.deepEqual(b.callback,full?{export:"lean:OwnedCheckedRecords.withClaimCallback",callback:"bridge:Callbackb2d3d6fd4e031785f278",
+			argument:"proved Claim",reply:"OwnedCheckedRecords.mkClaim"}:null);
 	}
 	assert.equal(new Set(s.rows.map(v=>v.runtime)).size,1); assert.equal(new Set(p.rows.map(v=>v.tree)).size,4);
 	for(const author of ["ordinary-source","reviewed-ir"]) {
 		for(const pos of ["parameter","result","field"]) keys.push(["php-wasm","resource",author,pos].join("/"));
 		for(const shape of ["subtype","proof"]) keys.push(["php-wasm",shape,author,"field"].join("/"));
+		for(const pos of ["callback-parameter","callback-result"]) keys.push(["php-wasm","proof",author,pos].join("/"));
 	}
 	return keys;
 }

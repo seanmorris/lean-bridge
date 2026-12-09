@@ -10,6 +10,20 @@ const moduleName="OwnedCheckedRecords", type=moduleName+".Claim", source="65226b
 const once=xs=>{assert.equal(xs.length,1);return xs[0];};
 const hash=v=>sha256(canonicalJson(v));
 
+/** A proved Claim enters the host; its reply goes through mkClaim on the way back to Lean. */
+export function erasedClaimCallback(ir) {
+	const fn=once(ir.declarations.filter(d=>d.id==="lean:OwnedCheckedRecords.withClaimCallback")),ref={kind:"named",id:"lean:"+type};
+	assert.equal(fn.parameters.length,2);assert.deepEqual([fn.parameters[0].type,fn.result.type],[ref,ref]);
+	const declared=fn.parameters[1].type;assert.equal(declared.kind,"named");
+	const cb=once(ir.types.filter(t=>t.id===declared.id && t.kind==="callback"));
+	assert.deepEqual([cb.callable.parameters.map(p=>p.type),cb.callable.result.type],[[ref],ref]);
+	const policy=fn.source.extensions["lean-lang.org/export-contract"].parameters[1].callable;
+	const incoming=once(policy.parameters);assert.equal(incoming.ownership,"borrow");assert.equal(incoming.refinement,undefined);
+	const reply=policy.result;assert.deepEqual([reply.ownership,reply.refinement.name,reply.refinement.kind,reply.refinement.constructor],
+		["lease",type,"checked-record",moduleName+".mkClaim"]);
+	return {export:fn.id,callback:cb.id,argument:"proved Claim",reply:reply.refinement.constructor};
+}
+
 /** An erased-proof annotation alone says nothing about the installed PHP constructor. */
 export function erasedClaim(model,api,lean,full) {
 	assert.equal(sha256(lean),source);
@@ -32,14 +46,22 @@ export function erasedClaim(model,api,lean,full) {
 	assert.ok(cls.includes("public function __construct(mixed $holder, mixed $quota)"));
 	assert.ok(cls.includes("if (\\func_num_args() !== 2) throw new \\ArgumentCountError('Claim requires exactly 2 fields');"));
 	assert.doesNotMatch(cls,/\bbounded\b|function __(?:get|set)\b/u);
-	return {record:record.id,erased:"bounded",fields:["holder","quota"],constructor:full?moduleName+".mkClaim":null,phpClass:sha256(cls)};
+	const callback=full?erasedClaimCallback(ir):null;
+	if(!full) assert.equal(ir.declarations.some(d=>d.id==="lean:OwnedCheckedRecords.withClaimCallback"),false);
+	return {record:record.id,erased:"bounded",fields:["holder","quota"],constructor:full?moduleName+".mkClaim":null,phpClass:sha256(cls),callback};
 }
 
 /** Join the primary, relocated install observations to the actual API in both supported layouts. */
-export async function deriveOwnedPhpWasmProof(accepted,shapes,lean,read) {
+export async function deriveOwnedPhpWasmProof(accepted,shapes,lean,read,fullCaller) {
 	assert.deepEqual([shapes.scope,shapes.candidate,shapes.accepted,shapes.originalReport],
 		["owned-php-wasm-installed-shapes",accepted.candidate,hash(accepted),accepted.producer.reportSha256]);
 	const rows=[];
+	assert.equal(sha256(fullCaller),shapes.callers.full);
+	for(const call of ["function(Claim $incoming) use (&$calls): Claim","return claim($incoming->holder, 10);",
+		"with_claim_callback($valid, with_recovery($reply, $valid))","$calls === 1 && $output->quota->isEqualTo(Big::of(10))",
+		"$incoming->quota->isEqualTo(Big::of(7))","with_recovery(fn(Claim $incoming) => claim($incoming->holder, 99), $valid)",
+		"late callback-result rejection releases partial output","callback exception identity survives cleanup"])
+		assert.ok(fullCaller.includes(call),"Missing installed callback witness: "+call);
 	assert.deepEqual(accepted.producer.routes.map(v=>v.route),["ordinary-full","ordinary-result-only","reviewed-full","reviewed-result-only"]);
 	for(const row of accepted.producer.routes) {
 		const shape=once(shapes.rows.filter(s=>s.route===row.route));
