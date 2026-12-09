@@ -1,0 +1,73 @@
+/** @file Exercise each genuine release twice and bind each consumer record to its own clean producer. */
+import assert from "node:assert/strict";
+import {constants} from "node:fs";
+import {copyFile,lstat,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {checkDirectFinDeclarations,configureDirectFin,directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
+import {portableFinReview} from "./candidate-direct-fin-portable.mjs";
+
+const hash=v=>sha256(canonicalJson(v)),save=(p,v)=>writeFile(p,canonicalJson(v),{flag: "wx"});
+/** Lane-specific code supplies host tools and source-free callers; only this driver sees the author. */
+export async function runDirectFinHosts(checkout,dest,lane)
+{
+	const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
+	const inputs=await lane.inputs(cwd),{load,sources,review}=inputs,{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
+	assert.equal(hash(sources),lane.sources);checkDirectFinDeclarations(review);assert.equal(hash(review),portableFinReview);
+	const targets=Object.keys(lane.settings).sort(),configure=async(root,route)=>{
+		const c=await configureDirectFin(cwd,root,route,review,lane.settings);assert.equal((await inspectLeanProject(root)).sourceTreeSha256,lane.trees[route]);return c;
+	};
+	if(dest==="--preflight")
+	{
+		const t=await mkdtemp(join(tmpdir(),"lb-fin-host-inputs-"));
+		try{for(const r of directFinRoutes)await configure(join(t,r),r);}finally{await rm(t,{recursive: true});}
+		console.log("Verified independent "+lane.name+" Fin inputs and public applications.");return;
+	}
+	const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
+	const {buildCanonicalProject}=await load("src/build/canonical-build.mjs"),{reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs");
+	const {copyPackageSetHandoff,retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
+	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
+	const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),env=nativeFixtureEnvironment(Object.keys(lane.hosts)),tools=await lane.tools(env);
+	const output=resolve(dest),groups={};await mkdir(output);
+	for(const route of directFinRoutes)
+	{
+		const folder=join(output,route),trials=[],reviewed=route==="reviewed-ir";await mkdir(folder);
+		for(const pass of ["first","second"])
+		{
+			console.log(route+"/"+pass+": clean "+lane.name+" build and installed Fin callers");
+			const tmp=await mkdtemp(join(tmpdir(),"lb-fin-host-trial-")),dir=join(folder,pass);await mkdir(dir);
+			try
+			{
+				const author=join(tmp,"author"),projectRoot=join(author,"project"),outputRoot=join(author,"release"),handoff=join(tmp,"handoff");await mkdir(author);
+				const cfg=await configure(projectRoot,route);
+				const built=await buildCanonicalProject({projectRoot,outputRoot,targets,environment: env,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+				const modelBytes=await readFile(join(outputRoot,"native/component/model.json")),model=JSON.parse(modelBytes);
+				assert.equal(model.bindingIrSha256,built.bindingIrSha256);assert.equal(reviewedContractDifference(review,model.bindingIr),null);checkDirectFinDeclarations(model.bindingIr);
+				assert.equal(model.exports.length,7);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),directFinContract);
+				assert.equal(model.sourceIdentity.sourceTreeSha256,lane.trees[route]);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
+				if(reviewed)assert.deepEqual([model.sourceIdentity.reviewedBindingIr.source,model.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(review),portableFinReview]);
+				await copyPackageSetHandoff(outputRoot,handoff);await rm(author,{recursive: true});await assert.rejects(lstat(author),{code: "ENOENT"});
+				const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
+				assert.equal(receipt.source.treeSha256,lane.trees[route]);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets);
+				if(pass==="first")await retainPackageSetEvidence(handoff,join(folder,"handoff"));
+				for(const f of ["package-set-receipt.json","package-set-receipt.json.sha256"])await copyFile(join(handoff,f),join(dir,f),constants.COPYFILE_EXCL);
+				await writeFile(join(dir,"model.json"),modelBytes,{flag: "wx"});await save(join(dir,"lean-bridge.exports.json"),cfg);if(reviewed)await save(join(dir,"api.binding-ir.json"),review);
+				const release={sourceTree: lane.trees[route],binding: built.bindingIrSha256,model: sha256(modelBytes),receipt: result.receiptSha256,archives: Object.fromEntries(receipt.packages.map(p=>[p.target,p.artifacts]))};
+				const clients={},observations={};for(const [h,{target}] of Object.entries(lane.hosts))
+				{
+					const pkg=receipt.packages.find(p=>p.target===target);assert.equal(pkg.role,"component");
+					const client=await lane.run({profile: h,load,pkg,handoff,environment: env,source: inputs.client[h],bounds: inputs.bounds[h]});
+					clients[h]=client;observations[h]=lane.observed(h,client);
+				}
+				const trial={route,pass,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
+				trials.push({semantic,original: hash(trial)});console.log(route+"/"+pass+" verified "+semantic);
+			}finally{await rm(tmp,{recursive: true});}
+		}
+		assert.equal(trials[0].semantic,trials[1].semantic);assert.notEqual(trials[0].original,trials[1].original);
+		const bounds=Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),group={candidate: corpusCandidate,verifier,route,sources,bounds,tools,trials};
+		await save(join(folder,"group.json"),group);groups[route]=hash(group);
+	}
+	assert.notEqual(...Object.values(groups));console.log("Verified "+lane.name+" Fin routes: "+hash(groups));
+}

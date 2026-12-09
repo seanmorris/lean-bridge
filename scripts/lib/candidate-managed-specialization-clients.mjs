@@ -36,7 +36,7 @@ export function checkManagedSignatureResults(profile,outputs)
  * @param options.source - Original candidate consumer bytes.
  * @param options.bounds - Independent boundary consumer bytes.
  */
-export async function runManagedSignatureClient({load,profile,pkg,handoff,environment,source,bounds})
+export async function runManagedSignatureClient({load,profile,pkg,handoff,environment,source,bounds,checkResults=checkManagedSignatureResults})
 {
 	const scratch=await mkdtemp(join(tmpdir(),"lb-specialized-managed-"));
 	try
@@ -63,7 +63,7 @@ export async function runManagedSignatureClient({load,profile,pkg,handoff,enviro
 			const next=await (jvm?runFinContainerEdgeJvm:runFinContainerEdgeDotnet)(relocated);const closure=await (jvm?verifyFinContainerEdgeJvmEnvironment:verifyFinContainerEdgeDotnetEnvironment)(relocated);
 			assert.deepEqual([first.stderr,next.stderr],["",""]);observations.push({id,source: sha256(bytes),original: first.stdout,relocated: next.stdout,closure});await rm(moved,{recursive: true});
 		}
-		const checks=checkManagedSignatureResults(profile,observations.map(o=>[o.original,o.relocated]));return {archive: ar.sha256,...jvm?{resolution}:{},observations,checks};
+		const checks=checkResults(profile,observations.map(o=>[o.original,o.relocated]));return {archive: ar.sha256,...jvm?{resolution}:{},observations,checks};
 	}
 	finally
 	{await rm(scratch,{recursive: true});}

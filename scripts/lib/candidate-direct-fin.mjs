@@ -62,8 +62,9 @@ export async function configureDirectFin(checkout,project,route,review,targets=[
 {
 	assert.ok(directFinRoutes.includes(route));await mkdir(project);
 	for(const f of files)await cp(join(checkout,fixture,f),join(project,f));
-	assert.ok(targets.length && new Set(targets).size===targets.length);
-	const cfg={schemaVersion: 1,modules: ["NativeFin"],targets: Object.fromEntries(targets.map(t=>[t,{name: "native-fin",version: "1.0.0"}]))};
+	const settings=Array.isArray(targets)?Object.fromEntries(targets.map(t=>[t,{name: "native-fin",version: "1.0.0"}])):targets;
+	assert.ok(Object.keys(settings).length);if(Array.isArray(targets))assert.equal(Object.keys(settings).length,targets.length);
+	const cfg={schemaVersion: 1,modules: ["NativeFin"],targets: settings};
 	await writeFile(join(project,"lean-bridge.exports.json"),canonicalJson(cfg),{flag: "wx"});
 	if(route==="reviewed-ir")await writeFile(join(project,"api.binding-ir.json"),canonicalJson(review),{flag: "wx"});
 	return cfg;
