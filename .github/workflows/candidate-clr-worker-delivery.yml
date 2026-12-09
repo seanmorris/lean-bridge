@@ -1,0 +1,72 @@
+name: Exact NuGet worker delivery without rebuilding Lean
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consume:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-clr-worker-delivery/{0}', github.sha) }}
+    name: Installed C# worker delivery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      DOTNET_PROCESSOR_COUNT: '1'
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Check out the verifier and donor receipt
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package*.json
+            /scripts/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/clr-workers.json
+      - name: Check out the frozen C# applications
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tests/fixtures/dotnet-host-workers/Installed.cs
+            /tests/fixtures/dotnet-sync-io/Audit.cs
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/vo1224-delivery-sdk
+        with:
+          dotnet-version: '8.0.424'
+      - name: Verify the SDK, frozen callers and donor identities
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$DOTNET_ROOT" = "$RUNNER_TEMP/vo1224-delivery-sdk"
+          tool="$DOTNET_ROOT/dotnet"
+          test "$(realpath "$(command -v dotnet)")" = "$tool"
+          test "$("$tool" --version)" = "8.0.424"
+          echo "LEAN_BRIDGE_DOTNET=$tool" >> "$GITHUB_ENV"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/run-candidate-clr-worker-delivery.mjs ../candidate --preflight
+          node --test tests/helpers/candidate-clr-delivery-checks.mjs
+      - name: Restore original NuGet archives and run the relocated C# applications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: verifier
+        run: node scripts/run-candidate-clr-worker-delivery.mjs ../candidate "$RUNNER_TEMP/clr-delivery.json"
+      - name: Retain standalone CLR delivery observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-clr-worker-delivery-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ${{ runner.temp }}/clr-delivery.json
+          if-no-files-found: error
+          retention-days: 30
