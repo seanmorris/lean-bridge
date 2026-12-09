@@ -14,22 +14,25 @@ import {portableLive,portableLiveInputs,portableLiveSettings,portableLiveTrees,p
 import {boundaryOutput,checkLiveBindings,configureLive,liveRefinements,livePins} from "./lib/candidate-managed-dependent.mjs";
 import {portableDefaultHosts,portableDefaultInputs,portableDefaultTrees,portableDefaultOutput,checkRustDefaults} from "./lib/candidate-portable-defaults.mjs";
 import {managedDefaultPins,checkDefaultSites} from "./lib/candidate-managed-defaults.mjs";
+import {portablePacketHosts,portablePacketPins,portablePacketInputs,packetMemberSites,rejectRustPacket} from "./lib/candidate-portable-packet-inputs.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2),live=rest[0]==="--dependent",defaults=rest[0]==="--defaults",kind=defaults?"defaults":"Fin";assert.ok(checkout&&dest);assert.deepEqual(rest,live?["--dependent"]:defaults?["--defaults"]:[]);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
-const inputs=await (defaults?portableDefaultInputs:live?portableLiveInputs:directPortableInputs)(cwd);
-const lane=defaults?{hosts:portableDefaultHosts,trees:portableDefaultTrees,review:managedDefaultPins.review,bounds:Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),label:"portable-defaults"}:
+const [checkout,dest,...rest]=process.argv.slice(2),live=rest[0]==="--dependent",defaults=rest[0]==="--defaults",packet=/^--packet-(aliases|variants)$/u.exec(rest[0]??"")?.[1],kind=packet?"packet":defaults?"defaults":"Fin";
+assert.ok(checkout&&dest);assert.deepEqual(rest,packet?["--packet-"+packet]:live?["--dependent"]:defaults?["--defaults"]:[]);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
+const inputs=packet?await portablePacketInputs(cwd,packet):await (defaults?portableDefaultInputs:live?portableLiveInputs:directPortableInputs)(cwd);
+const lane=packet?{hosts:portablePacketHosts,...portablePacketPins[packet],bounds:Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),label:"portable-packet-"+packet}:
+	defaults?{hosts:portableDefaultHosts,trees:portableDefaultTrees,review:managedDefaultPins.review,bounds:Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),label:"portable-defaults"}:
 	live?{hosts:portableLive,trees:portableLiveTrees,review:livePins.review,contract:liveRefinements,check:checkLiveBindings,bounds:portableLiveBounds,label:"portable-dependent"}:
 	{hosts:directPortable,trees:portableFinTrees,review:portableFinReview,contract:directFinContract,check:checkDirectFinDeclarations,bounds:portableFinBoundCallers,label:"portable"};
 const {load,sources,review,client,bounds}=inputs,{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 const targets=Object.values(lane.hosts).map(o=>o.target),hash=v=>sha256(canonicalJson(v)),save=(p,v)=>writeFile(p,canonicalJson(v),{flag: "wx"});
 const configure=async(p,route)=>{
-	const cfg=defaults?await inputs.configure(p,route):live?await configureLive(cwd,p,route,review,portableLiveSettings):await configureDirectFin(cwd,p,route,review,targets);assert.equal((await inspectLeanProject(p)).sourceTreeSha256,lane.trees[route]);return cfg;
+	const cfg=defaults||packet?await inputs.configure(p,route):live?await configureLive(cwd,p,route,review,portableLiveSettings):await configureDirectFin(cwd,p,route,review,targets);assert.equal((await inspectLeanProject(p)).sourceTreeSha256,lane.trees[route]);return cfg;
 };
 if(dest==="--preflight")
 {
 	const tmp=await mkdtemp(join(tmpdir(),"portable-fin-inputs-"));
 	try{for(const route of directFinRoutes)await configure(join(tmp,route),route);}finally{await rm(tmp,{recursive: true});}
-	console.log(defaults?"Verified both portable defaults source trees, reviewed defaults and original valid and invalid caller sources.":live?"Verified both portable value-dependent author trees, independent review and consumer inputs.":"Verified both portable author trees, fixed bounds, exact caller sources and shared transcript.");process.exit(0);
+	console.log(packet?"Verified "+packet+" author trees, portable projections and packet members.":defaults?"Verified both portable defaults source trees, reviewed defaults and original valid and invalid caller sources.":live?"Verified both portable value-dependent author trees, independent review and consumer inputs.":"Verified both portable author trees, fixed bounds, exact caller sources and shared transcript.");process.exit(0);
 }
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 const {buildCanonicalProject}=await load("src/build/canonical-build.mjs"),{reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs");
@@ -57,7 +60,9 @@ for(const route of directFinRoutes)
 			assert.equal(model.sourceIdentity.sourceTreeSha256,lane.trees[route]);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
 			if(reviewed)assert.deepEqual([model.sourceIdentity.reviewedBindingIr.source,model.sourceIdentity.reviewedBindingIr.sourceSha256],[canonicalJson(review),lane.review]);
 			let component;
-			if(defaults){
+			if(packet){
+				assert.deepEqual(packetMemberSites(packet,model.bindingIr),inputs.sites);
+			}else if(defaults){
 				checkDefaultSites(model.bindingIr,reviewed?"value0":"arg0");
 				const {assertOptionalParameterNativeComponent}=await load("tests/helpers/optional-parameter-packages.mjs");component=await assertOptionalParameterNativeComponent(outputRoot);
 			}else{assert.deepEqual(Object.fromEntries(model.exports.map(x=>[x.name,x.refinements])),lane.contract);lane.check(model.bindingIr);}
@@ -69,19 +74,20 @@ for(const route of directFinRoutes)
 			const release={sourceTree: lane.trees[route],binding: built.bindingIrSha256,model: sha256(modelBytes),receipt: result.receiptSha256,...defaults?{component}:{},
 				archives: Object.fromEntries(receipt.packages.map(p=>{assert.equal(p.artifacts.length,1);assert.equal(p.role,"component");return [p.target,p.artifacts[0]];})),vendor: record};
 			await writeFile(join(dir,"model.json"),modelBytes,{flag: "wx"});await save(join(dir,"lean-bridge.exports.json"),cfg);
-			if(reviewed)await save(join(dir,"api.binding-ir.json"),review);
+			if(reviewed)await save(join(dir,packet?"reviewed.binding-ir.json":"api.binding-ir.json"),review);
 			for(const f of ["package-set-receipt.json","package-set-receipt.json.sha256"])await copyFile(join(handoff,f),join(dir,f),constants.COPYFILE_EXCL);
 			if(first)
 			{
 				await retainPackageSetEvidence(handoff,join(folder,"handoff"));await mkdir(join(folder,"vendor"));
 				await copyFile(deps.path,join(folder,"vendor",record.archive),constants.COPYFILE_EXCL);await save(join(folder,"vendor","dependencies.json"),record);
 			}
-			else if(live||defaults)await retainPackageSetEvidence(handoff,join(folder,"second-handoff"));
+			else if(live||defaults||packet)await retainPackageSetEvidence(handoff,join(folder,"second-handoff"));
 			await rm(author,{recursive: true});await assert.rejects(lstat(author),{code: "ENOENT"});
 			const clients={};
 			for(const [h,{checks,target}] of Object.entries(lane.hosts))
 			{
-				const pkg=receipt.packages.find(p=>p.target===target),policy=defaults?{success:"optional-parameter-"+h,module:"lean_defaults",checks,boundary:portableDefaultOutput,resolvePython:true,checkInstalledRust:(root,tools,clean)=>checkRustDefaults(root,tools,clean,inputs.invalid)}:
+				const pkg=receipt.packages.find(p=>p.target===target),policy=packet?{success:packet+"-packet",module:"lean_"+packet,checks,boundary:lane.output,resolvePython:true,checkInstalledRust:(root,tools,clean)=>rejectRustPacket(root,tools,clean,packet,inputs.invalid)}:
+					defaults?{success:"optional-parameter-"+h,module:"lean_defaults",checks,boundary:portableDefaultOutput,resolvePython:true,checkInstalledRust:(root,tools,clean)=>checkRustDefaults(root,tools,clean,inputs.invalid)}:
 					{success: live?"dependent-fin-ok":h+"-fin-ok",module: live?"lean_dependentfin":"lean_native_fin",checks,boundary: live?boundaryOutput:portableFinOutput,resolvePython: true};
 				const run=python=>runLanguageFinClient({profile: h,load,handoff,pkg,source: Buffer.from(client[h]),bounds: bounds[h],env,python,deps,policy});
 				const rows=[];for(const interpreter of h==="python"?py:[null])rows.push(await run(interpreter));clients[h]=rows;
