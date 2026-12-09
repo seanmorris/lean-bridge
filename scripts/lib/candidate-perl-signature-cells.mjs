@@ -13,6 +13,7 @@ import {composerDeclarations} from "./candidate-composer-signatures.mjs";
 import {checkPerlInstallBindings} from "./candidate-perl-install-bindings.mjs";
 import {perlSignatureObserved,perlSignaturePins,perlSignatureSpec} from "./candidate-perl-signatures.mjs";
 import {perlSignatureProducer} from "./candidate-perl-signature-replay.mjs";
+import {addPinnedSuiteCells} from "./candidate-pinned-suite-cells.mjs";
 
 const digest=v=>assert.match(v,/^[0-9a-f]{64}$/u);
 const positive=n=>assert.ok(Number.isSafeInteger(n)&&n>0);
@@ -76,4 +77,12 @@ export function perlSignatureKeys(r,id){
 	}
 	assert.deepEqual([ids.size,originals.size,receipts.size,components.size],[2,4,2,2]);assert.equal(r.comparison,hash(groups));
 	return shapes[id].flatMap(s=>routes.map(route=>["perl",s,route,"signature"].join("/")));
+}
+const accepted={
+	defaults:["cpanDefaultsSignature","38a6b2ea3ea8b47cc1d334d4210fba41520f45063b48ea955b049a52d4550f48"],
+	dependent:["cpanDependentSignature","0af717ebd656c10c6bda8b4cbe28b3ab829232272a69d29a7f12f0a30f059202"],
+	specializations:["cpanFiniteSignatures","e5960a2011f81023391312af2a11c1f8b88691e9e0bfad097defe4332daf201d"]
+};
+export function addPerlSignatureCells(exact,ledger,read){
+	return addPinnedSuiteCells(exact,ledger,read,{accepted,prefix:"cpan-",keys:perlSignatureKeys});
 }

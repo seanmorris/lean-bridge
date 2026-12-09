@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -9,7 +10,31 @@ import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "../../scr
 import {perlSignatureInputs,perlSignatureObserved,perlSignaturePins,perlSignatureSpec} from "../../scripts/lib/candidate-perl-signatures.mjs";
 import {composerDeclarations} from "../../scripts/lib/candidate-composer-signatures.mjs";
 import {checkGeneratedPerlSources} from "../../scripts/lib/candidate-perl-signature-replay.mjs";
+import {addPerlSignatureCells,perlSignatureKeys} from "../../scripts/lib/candidate-perl-signature-cells.mjs";
 const hash=x=>sha256(canonicalJson(x));
+const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
+test("three CPAN receipts qualify exactly ten signature cells; a late collision cannot credit earlier suites",()=>{
+	const ledger=JSON.parse(read("ledger")),m=new Map(),want=["optional-parameter","dependent","generic","implicit","instance"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"perl/"+s+"/"+r+"/signature"));
+	assert.equal(addPerlSignatureCells(m,{},()=>assert.fail()),0);assert.equal(addPerlSignatureCells(m,ledger,read),10);
+	assert.deepEqual([...m.keys()].sort(),want.sort());
+	const key="perl/instance/reviewed-ir/signature",collision=new Map([[key,"prior"]]);assert.throws(()=>addPerlSignatureCells(collision,ledger,read));assert.deepEqual([...collision],[[key,"prior"]]);
+	const subset={...ledger};delete subset.cpanDefaultsSignature;delete subset.cpanDependentSignature;
+	assert.equal(addPerlSignatureCells(new Map(),subset,read),6);
+});
+for(const [id,pin] of [["defaults","cpanDefaultsSignature"],["dependent","cpanDependentSignature"],["specializations","cpanFiniteSignatures"]]){
+	test(id+" rejects a substituted Perl executable, mismatched ABI, missing release and rehashed evidence",()=>{
+		const name="cpan-"+id,ledger=JSON.parse(read("ledger"));
+		for(const change of [
+			r=>{const x=r.routes["ordinary-source"].trials.first.clients.perl.installs;x[0].interpreter.executableSha256=x[2].interpreter.executableSha256;},
+			r=>{const x=r.routes["reviewed-ir"].packages.runtime.prebuilt;x[0].abi={...x[1].abi};},
+			r=>{delete r.routes["ordinary-source"].trials.second;},
+			r=>{r.hosted.uploads["reviewed-ir"].id=r.hosted.uploads["ordinary-source"].id;},
+			r=>{r.routes["ordinary-source"].trials.second.clients.perl.installs[0].relocated.pop();}
+		]){const r=JSON.parse(read(name));change(r);assert.throws(()=>perlSignatureKeys(r,id));}
+		const x=JSON.parse(read(name));x.log="a".repeat(64);const b=Buffer.from(canonicalJson(x)),cells=new Map();
+		assert.throws(()=>addPerlSignatureCells(cells,{...ledger,[pin]:{...ledger[pin],sha256:sha256(b),log:x.log}},n=>n===name?b:read(n)));assert.equal(cells.size,0);
+	});
+}
 test("the CPAN archive must ship the frozen generator's XS and module with the exact runtime pin",()=>{
 	const source="use LeanBridge::Runtime;\nour $VERSION = '0.001';",version="1.000",runtime="0.002123";
 	const full="use LeanBridge::Runtime;\ndie \"Incompatible shared Lean runtime package version\\n\" unless $LeanBridge::Runtime::VERSION eq '0.002123';\nour $VERSION = '1.000';";

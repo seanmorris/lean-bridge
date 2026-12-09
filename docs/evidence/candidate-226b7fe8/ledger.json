@@ -1352,6 +1352,75 @@
     "log": "0e7f2f7fcd791ce43acf84ad7487410341d33c5c87db03d52b11258107659cb9",
     "voComment": 6291
   },
+  "cpanDefaultsSignature": {
+    "sha256": "38a6b2ea3ea8b47cc1d334d4210fba41520f45063b48ea955b049a52d4550f48",
+    "comparison": "eb9341ca5f62fc70f4f6d028c5ba7bcded162bba7d65f40ffad9320bcabb40e5",
+    "hosted": {
+      "attempt": 1,
+      "job": 148303338891,
+      "run": 48303958429,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 103470955,
+          "digest": "sha256:adcd4d509af883a15ada81432a3616d34578bd69ae0aefd789dfc6bc4c9df941",
+          "id": 16285557618
+        },
+        "reviewed-ir": {
+          "bytes": 103560179,
+          "digest": "sha256:8806e5311fed4b96789e05fb8988471867844de36d40f94d9dc7afb884ab2684",
+          "id": 16284724743
+        }
+      }
+    },
+    "log": "99ccb7e3b784327983c3f47a516b8b6167c346037f8658aa80308a34452c532a",
+    "voComment": 6292
+  },
+  "cpanDependentSignature": {
+    "sha256": "0af717ebd656c10c6bda8b4cbe28b3ab829232272a69d29a7f12f0a30f059202",
+    "comparison": "9f26cefc64765ba5fed9be05237dd3599aebe1b40496263fc626ca0a1d330f53",
+    "hosted": {
+      "attempt": 1,
+      "job": 148303338891,
+      "run": 48303958429,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 103280552,
+          "digest": "sha256:69697a56635c2af3a76893ce626316bc252b9f5db0d1a0685aabc9bfbe81072e",
+          "id": 16287791294
+        },
+        "reviewed-ir": {
+          "bytes": 103302438,
+          "digest": "sha256:cee29958b600f7cb07820473365f9ff8e2da2c1dd763369da1b2d5a662db7a9e",
+          "id": 16286299721
+        }
+      }
+    },
+    "log": "99ccb7e3b784327983c3f47a516b8b6167c346037f8658aa80308a34452c532a",
+    "voComment": 6292
+  },
+  "cpanFiniteSignatures": {
+    "sha256": "e5960a2011f81023391312af2a11c1f8b88691e9e0bfad097defe4332daf201d",
+    "comparison": "00ca8b18492f62c2a3210731f6057fdf2f7cab7cdc32dc4065962b78a3edeca6",
+    "hosted": {
+      "attempt": 1,
+      "job": 148303338891,
+      "run": 48303958429,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 103430618,
+          "digest": "sha256:d55a89506ebc799602d34071bc784346072f04ec3d7c2f33db9a295e2c287248",
+          "id": 16288616100
+        },
+        "reviewed-ir": {
+          "bytes": 103509974,
+          "digest": "sha256:e43dd9dfc1cb12e8645cd0e64eb60e56e6e337d2cc7fd109b518ab77b7b77e6c",
+          "id": 16288700999
+        }
+      }
+    },
+    "log": "99ccb7e3b784327983c3f47a516b8b6167c346037f8658aa80308a34452c532a",
+    "voComment": 6292
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
