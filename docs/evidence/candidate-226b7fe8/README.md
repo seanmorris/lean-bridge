@@ -2,7 +2,18 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,066 of 6,732 cases**. Of the 666 without an installed receipt, 632 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,082 of 6,732 cases**. Of the 650 without an installed receipt, 616 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+
+The [Java and Kotlin worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48245180656/job/148101765747)
+adds 16 host-object cases. Both clients pass objects that compare equal but are not the
+same instance, and check identity on both sides of a direct call and a callback. They
+run against ordinary and reviewed Maven packages, loading a separately built peer in
+both orders. The [receipt](jvm-workers.json) does not count object-valued fields or
+delivery signatures. To replay the three original package uploads and their observations:
+
+```sh
+node scripts/replay-candidate-jvm-workers.mjs "$CANDIDATE_CHECKOUT" build/jvm-workers-replay.json
+```
 
 The [C/C++ and Composer packet checks](installed-record-fields.md#aliases-variants-and-lists-inside-packets) add 14 field cases. The installed programs inspect specific members of the returned packet, including an incremented alias and a list that remains unchanged when the caller mutates its input.
 

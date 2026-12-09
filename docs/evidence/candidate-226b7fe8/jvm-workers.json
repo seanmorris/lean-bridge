@@ -1,0 +1,367 @@
+{
+  "authors": {
+    "ordinary": {
+      "config": "4413a8fd7cb25a3c3d2cb6e807540863f2b7a6b42e62ddbeccad6a0a80f637d6",
+      "lean": "08c6473bc8e6aa49af5ef1be5be93c020f5987548ced5dcdc0f0fd0575948570",
+      "tree": "c71625bf0e8649fc5bffda2509cef1ad75b1282ee433600732e754eb35c37f7d"
+    },
+    "peer": {
+      "config": "0e2b813cc720157abc53b88e07c839ce0dd9519ebef402f7abfa6075b5fae411",
+      "lean": "0531726ce7215f42d2cc064c5c8aefcda9e4d8328bdabb50e3830b79702842bb",
+      "tree": "0201927b8c9476065131460ea36037f2cc6ac6f69f448c84d6097b4f593f8378"
+    },
+    "reviewed": {
+      "config": "63a25097f9a25489ae4b272536d6b204e72d8700661d9413c63caa8211f92614",
+      "lean": "08c6473bc8e6aa49af5ef1be5be93c020f5987548ced5dcdc0f0fd0575948570",
+      "tree": "e1e50965ea56c46e826d9781dce47118010d73d25ea4b0691242a2e28f6cc48c"
+    }
+  },
+  "calls": {
+    "ordinary": {
+      "consumers": [
+        "ordinary-first: Java: installed class workers, backpressure, exceptions and shutdown",
+        "peer-first: Java: installed class workers, backpressure, exceptions and shutdown",
+        "ordinary-first: Kotlin: installed suspend, Flow and cancellation across bindings",
+        "peer-first: Kotlin: installed suspend, Flow and cancellation across bindings",
+        "Modified worker ledger refused",
+        "Modified worker jni refused"
+      ],
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51491906,
+              "path": "archives/workshop-1.0.0.jar",
+              "sha256": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407"
+            },
+            {
+              "bytes": 759,
+              "path": "archives/workshop-1.0.0.pom",
+              "sha256": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+            }
+          ],
+          "name": "workshop",
+          "receipt": "8d4d00c7a4ff0baf543715fd1f866a6cd288aaf4a9e20dd0fc7246ebf6da6da3"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51493129,
+              "path": "archives/workshop-peer-1.0.0.jar",
+              "sha256": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f"
+            },
+            {
+              "bytes": 764,
+              "path": "archives/workshop-peer-1.0.0.pom",
+              "sha256": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a"
+            }
+          ],
+          "name": "workshop-peer",
+          "receipt": "cbf0d8b2fd4ce79e896e0ea711d14d6e19c5ee82cdfa69b9ccd387427d158ad7"
+        }
+      ],
+      "positions": [
+        "parameter",
+        "result",
+        "callback-parameter",
+        "callback-result"
+      ],
+      "publicIr": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+      "route": "ordinary",
+      "sources": {
+        "Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+        "InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+      }
+    },
+    "reviewed": {
+      "consumers": [
+        "ordinary-first: Java: installed class workers, backpressure, exceptions and shutdown",
+        "peer-first: Java: installed class workers, backpressure, exceptions and shutdown",
+        "ordinary-first: Kotlin: installed suspend, Flow and cancellation across bindings",
+        "peer-first: Kotlin: installed suspend, Flow and cancellation across bindings",
+        "Modified worker ledger refused",
+        "Modified worker jni refused"
+      ],
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51491963,
+              "path": "archives/workshop-1.0.0.jar",
+              "sha256": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4"
+            },
+            {
+              "bytes": 759,
+              "path": "archives/workshop-1.0.0.pom",
+              "sha256": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+            }
+          ],
+          "name": "workshop",
+          "receipt": "aecef43bfae51f4e126d5beeb2606d2241f95bd7af61e6d2a717a59d6655a803"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51493129,
+              "path": "archives/workshop-peer-1.0.0.jar",
+              "sha256": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f"
+            },
+            {
+              "bytes": 764,
+              "path": "archives/workshop-peer-1.0.0.pom",
+              "sha256": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a"
+            }
+          ],
+          "name": "workshop-peer",
+          "receipt": "cbf0d8b2fd4ce79e896e0ea711d14d6e19c5ee82cdfa69b9ccd387427d158ad7"
+        }
+      ],
+      "positions": [
+        "parameter",
+        "result",
+        "callback-parameter",
+        "callback-result"
+      ],
+      "publicIr": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+      "route": "reviewed",
+      "sources": {
+        "Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+        "InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+      }
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "c82242f4836b0964f801b2d2f48fc0b4b8d91cf144b8b03fa9dc6ed8e01b2c6a",
+  "hosted": {
+    "attempt": 1,
+    "job": 148101765747,
+    "log": "f3d11d35c27e0b1e1f14b70c9bb2b0c914f37abecad37e7d745a19165faafe83",
+    "run": 48245180656,
+    "uploads": {
+      "observations": {
+        "bytes": 53316,
+        "digest": "sha256:accdbc74cbcdac2270952da38504064444e7148dba70bb62d78b76ef6e8483e9",
+        "id": 16255149435
+      },
+      "ordinary": {
+        "bytes": 51544599,
+        "digest": "sha256:902db9e4b6c2009b834003d50a377411d932aa1fc338c997de6336f7bdb66e35",
+        "id": 16255473804
+      },
+      "peer": {
+        "bytes": 51545914,
+        "digest": "sha256:2e711642742f21edc8084372c9ae098f5ce09b81314b9b16addcf68b461a2e02",
+        "id": 16256367634
+      },
+      "reviewed": {
+        "bytes": 51544718,
+        "digest": "sha256:c1e0e8abd8a32cea9769b57cc0798bb56e68f500f77eb644173970e82f027578",
+        "id": 16255393810
+      }
+    }
+  },
+  "inputs": {
+    "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "config/cli-package.v1.json": "b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7",
+    "tests/fixtures/jvm-host-meter/check_pair.py": "656a8b6cd297a6f8fa51e62ef060bd29c2dcffebeaae257fe5bb400222062644",
+    "tests/fixtures/jvm-host-workers/Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+    "tests/fixtures/jvm-host-workers/InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e",
+    "tests/fixtures/jvm-host-workers/Jobs.lean": "08c6473bc8e6aa49af5ef1be5be93c020f5987548ced5dcdc0f0fd0575948570",
+    "tests/fixtures/jvm-host-workers/WorkerTamper.java": "6bb34c1b330780764c70ddee26c71ef195943d39da147e59a75d3522343556bb",
+    "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+    "tests/fixtures/jvm-tasks/prerequisites.xml": "b8dc49a5a7e05efe859ba48ef01e4e9cd7d2c086489271758e240672187b61ab",
+    "tests/fixtures/ruby-host-meter/Workshop.lean": "056ba7985a91f1d1ddb62f886fb9f217fa6131df939c7bc400886cb8db51b17e",
+    "tests/fixtures/ruby-host-meter/consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+    "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+    "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+    "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+    "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/ruby-host-meter/nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+    "tests/fixtures/ruby-host-meter/scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe",
+    "tests/helpers/jvm-host-installed.mjs": "847ac37484e4c891f14d7066c4efd94621a0a7ea9de88f5e06829ac4359d142a",
+    "tests/helpers/jvm-worker-packages.mjs": "d00fd2f60b6f350fa0767ff8f0842b05313841307e17742d9e81a0191b195360",
+    "tests/helpers/jvm-worker-project.mjs": "db7b4b31f76a7248d5797385b3e2986df397da50ea058447598ba923343f88d9",
+    "tests/helpers/jvm-worker-release.mjs": "4bdb70abbe5a270179c2910abd93c52772894e3fb4f5a6e2b960abe54b960359",
+    "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193"
+  },
+  "packs": {
+    "ordinary": {
+      "artifacts": [
+        {
+          "bytes": 51491906,
+          "path": "archives/workshop-1.0.0.jar",
+          "sha256": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407"
+        },
+        {
+          "bytes": 759,
+          "path": "archives/workshop-1.0.0.pom",
+          "sha256": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+        }
+      ],
+      "binding": "da3ebbd050a8f5c2961d6afb9c24e44c16ebdad12c70abd777c75b27f866db0a",
+      "classes": {
+        "java": "43910e0474838ad099c1af2ea61c00572efe025281bd28a2c8cf6089ef2edd93",
+        "kotlin": "15ce890779bd9afeaeb34de67dfbb3ebba9e04317e3630dcbc4486bd4122478d"
+      },
+      "component": "c2fd9c03f225325ec201b863643db7ed300a1f2cc9f638e4f8b26ed3ef06f924",
+      "contract": {
+        "box": "host:meter.Box",
+        "callback": "bridge:Retained_host3_Box_to_host3_Box",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ]
+      },
+      "domain": {
+        "id": "a15b63c71e4fa83a91a415dc36e66c75f5250449c3563dd132195e7ffd7f3420",
+        "library": "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so"
+      },
+      "evidence": "b29e9146a5dbe9bdb53ec6ef76e94c1db76d639ccc4b1a15bb5a8302a26dbbdd",
+      "ir": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+      "jni": {
+        "library": "liblb_jni_c2fd9c03f225325ec201b863643db7ed300a1f2cc9f638e4f8b26ed3ef06f924.so",
+        "sha256": "958f7a6297b702d0cbb40d0ff0b6b19c57a33235d675a71e2375bed7abf2c654"
+      },
+      "ledger": {
+        "id": "7caf07b7deeb7bf4a953947c7ac0eac768c457310e8dd86361a4938fe51494b9",
+        "library": "liblb_task_resources_7caf07b7deeb7bf4a953947c7ac0eac768c457310e8dd86361a4938fe51494b9.so"
+      },
+      "manifest": "f7456228d9ae458612b9b7a87eb285c29573b0489ddd768355c4a7d73eee4997",
+      "name": "org.leanbridge:workshop",
+      "owner": {
+        "id": "c254b0ccbdc4fb1c2ffe5e7b182278b17a3d5d5f540603ca3c0288b37a3e9b98",
+        "library": "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so"
+      },
+      "receipt": "8d4d00c7a4ff0baf543715fd1f866a6cd288aaf4a9e20dd0fc7246ebf6da6da3",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "c71625bf0e8649fc5bffda2509cef1ad75b1282ee433600732e754eb35c37f7d"
+    },
+    "peer": {
+      "artifacts": [
+        {
+          "bytes": 51493129,
+          "path": "archives/workshop-peer-1.0.0.jar",
+          "sha256": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f"
+        },
+        {
+          "bytes": 764,
+          "path": "archives/workshop-peer-1.0.0.pom",
+          "sha256": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a"
+        }
+      ],
+      "binding": "481ec215478fa24058698d0e682925611f9ed4e4529a08643f003d3f834a411f",
+      "classes": {
+        "java": "09356dc66b076b32319679e7a4734972693754803dad60d276166039bb225418",
+        "kotlin": "e13123dfdba79def34a59721339bd90de37c0ce204589ff6158e56764cf73f66"
+      },
+      "component": "5c18d04de48965b6aa1a5b327e5af64a8b918ad3192c5e7f7f48b3ec79f0f047",
+      "contract": {
+        "box": "host:meter.Box",
+        "callback": "bridge:Retained_host3_Box_to_host3_Box",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ]
+      },
+      "domain": {
+        "id": "a15b63c71e4fa83a91a415dc36e66c75f5250449c3563dd132195e7ffd7f3420",
+        "library": "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so"
+      },
+      "evidence": "1b7f0f6b2cd631dc809ac6262e6eed9c9668b4f4b6fc976d8552124277e91449",
+      "ir": "2728a79d1abd7923e329b3f2019567fb8df8a97a48b4a9be2e7769f54ac31d0f",
+      "jni": {
+        "library": "liblb_jni_5c18d04de48965b6aa1a5b327e5af64a8b918ad3192c5e7f7f48b3ec79f0f047.so",
+        "sha256": "5cc46818fce610e67cbae8681f903e1095b0d6effadb8e8747d1afccea71465b"
+      },
+      "ledger": {
+        "id": "7caf07b7deeb7bf4a953947c7ac0eac768c457310e8dd86361a4938fe51494b9",
+        "library": "liblb_task_resources_7caf07b7deeb7bf4a953947c7ac0eac768c457310e8dd86361a4938fe51494b9.so"
+      },
+      "manifest": "1d76bbdbd5086829a3312158d5644261b95db9d5ba1e085cf93172a516b4c70a",
+      "name": "org.leanbridge:workshop-peer",
+      "owner": {
+        "id": "c254b0ccbdc4fb1c2ffe5e7b182278b17a3d5d5f540603ca3c0288b37a3e9b98",
+        "library": "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so"
+      },
+      "receipt": "cbf0d8b2fd4ce79e896e0ea711d14d6e19c5ee82cdfa69b9ccd387427d158ad7",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "0201927b8c9476065131460ea36037f2cc6ac6f69f448c84d6097b4f593f8378"
+    },
+    "reviewed": {
+      "artifacts": [
+        {
+          "bytes": 51491963,
+          "path": "archives/workshop-1.0.0.jar",
+          "sha256": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4"
+        },
+        {
+          "bytes": 759,
+          "path": "archives/workshop-1.0.0.pom",
+          "sha256": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+        }
+      ],
+      "binding": "da3ebbd050a8f5c2961d6afb9c24e44c16ebdad12c70abd777c75b27f866db0a",
+      "classes": {
+        "java": "43910e0474838ad099c1af2ea61c00572efe025281bd28a2c8cf6089ef2edd93",
+        "kotlin": "15ce890779bd9afeaeb34de67dfbb3ebba9e04317e3630dcbc4486bd4122478d"
+      },
+      "component": "5e06fd60fc5c4c2f2da54d83facf80b69247d472dd985cabbf021192db1314e2",
+      "contract": {
+        "box": "host:meter.Box",
+        "callback": "bridge:Retained_host3_Box_to_host3_Box",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ]
+      },
+      "domain": {
+        "id": "a15b63c71e4fa83a91a415dc36e66c75f5250449c3563dd132195e7ffd7f3420",
+        "library": "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so"
+      },
+      "evidence": "7a0fe66ce76dbfe45347828b13b6a14aa74c19574a63e4cacd04c8c42c7730ac",
+      "ir": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+      "jni": {
+        "library": "liblb_jni_5e06fd60fc5c4c2f2da54d83facf80b69247d472dd985cabbf021192db1314e2.so",
+        "sha256": "5a8ea40fb0e9d7cc387bff324e3f98b6c072ead620a17f4cccbcc86f457eea1f"
+      },
+      "ledger": {
+        "id": "7caf07b7deeb7bf4a953947c7ac0eac768c457310e8dd86361a4938fe51494b9",
+        "library": "liblb_task_resources_7caf07b7deeb7bf4a953947c7ac0eac768c457310e8dd86361a4938fe51494b9.so"
+      },
+      "manifest": "c607149fc0eafb9f1bc9afadd92231aa5d87c499100e5bfc8cca0b500f129cc1",
+      "name": "org.leanbridge:workshop",
+      "owner": {
+        "id": "c254b0ccbdc4fb1c2ffe5e7b182278b17a3d5d5f540603ca3c0288b37a3e9b98",
+        "library": "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so"
+      },
+      "receipt": "aecef43bfae51f4e126d5beeb2606d2241f95bd7af61e6d2a717a59d6655a803",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "e1e50965ea56c46e826d9781dce47118010d73d25ea4b0691242a2e28f6cc48c"
+    }
+  },
+  "passes": [
+    {
+      "digest": "4e5a4def855f8e9f5ee757cdf0dbaac1457c6594957e6f9320fc8065ae565d94",
+      "pass": "first",
+      "tap": "07d589dd42f5da25787a16007356bb3a41ba631cbecba0592c2979d58c49a538"
+    },
+    {
+      "digest": "d38ce2af8c444f6faae233efbbc284d6c2b7ab10efb79d2946f39a2663e638e6",
+      "pass": "second",
+      "tap": "ed3fd5856e96e2183aa0655d7848731f2be7b64e3f639555ef7f1ed0c5e0461f"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-java-kotlin-worker-objects",
+  "sources": {
+    "Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+    "InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+  },
+  "verifier": "17f2e5c03cc98b0b85517e5f79acc3c74e3cef90"
+}
