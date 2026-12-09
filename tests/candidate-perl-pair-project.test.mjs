@@ -9,9 +9,24 @@ import test from "node:test";
 import {inspectLeanProject} from "../src/analyze/lean-project.mjs";
 import {canonicalJson} from "../src/capsule/node.mjs";
 import {perlPairHistory,perlPairReview,perlPairTrees,stagePerlPairProject} from "../scripts/lib/candidate-perl-pair-project.mjs";
+import {checkPerlPairRelease,perlPairSites} from "../scripts/lib/candidate-perl-pair-archives.mjs";
+import {checkPerlEvidenceModule} from "../scripts/lib/candidate-perl-proof.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url)),review=readFileSync(new URL("./fixtures/candidate-perl-pair/Gauge.binding-ir.json",import.meta.url));
 const read=path=>execFileSync("git",["-C",root,"show","HEAD:"+path]);
+test("the archive gate requires the original Perl host fields, direction, author tree and CPAN runtime dependency",()=>{
+	const api=JSON.parse(review);assert.deepEqual(perlPairSites(api,false),{record:"lean:Gauge.Pair",fields:["lead","spare"],member:"host:meter.Box",operation:"lean:Gauge.flip",position:"field"});
+	for(const mutate of [r=>r.types.find(t=>t.id==="lean:Gauge.Pair").fields.reverse(),r=>r.declarations.find(d=>d.id==="lean:Gauge.flip").result.ownership="borrow",
+		r=>r.types.find(t=>t.id==="host:meter.Box").host.targets=["rust"],r=>r.types.push(r.types.find(t=>t.id==="lean:Gauge.Pair"))]){
+		const bad=structuredClone(api);mutate(bad);assert.throws(()=>perlPairSites(bad,false));
+	}
+	for(const [route,file] of [["ordinary-source","ordinary"],["reviewed-ir","reviewed"],["peer","peer"]]){
+		const r=JSON.parse(read("docs/evidence/perl-host-record-20261126/"+file+".package-set.json"));
+		const {component}=checkPerlPairRelease(r,route);assert.equal(component.name,route==="peer"?"LeanBridge-Inspector":"LeanBridge-Gauge");
+		assert.throws(()=>checkPerlPairRelease(r,route==="reviewed-ir"?"ordinary-source":"reviewed-ir"));r.packages[0].requires=[];assert.throws(()=>checkPerlPairRelease(r,route));
+	}
+	for(const m of ["LeanBridge::Gauge","LeanBridge::Inspector"]){checkPerlEvidenceModule(m,{archive:true});assert.throws(()=>checkPerlEvidenceModule(m));}
+});
 test("Perl Gauge and Inspector reproduce the historical ordinary, independently supplied reviewed and peer source trees",async t=>{
 	const dir=await mkdtemp(join(tmpdir(),"lb-perl-pair-authors-"));t.after(()=>rm(dir,{recursive:true,force:true}));
 	for(const [route,expected] of Object.entries(perlPairTrees)){
