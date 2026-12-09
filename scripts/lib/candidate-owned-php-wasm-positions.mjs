@@ -64,3 +64,38 @@ export function ownedPhpWasmPositions(raw, origin)
 	return ["ordinary-source", "reviewed-ir"].flatMap(path =>
 		positions.map(position => ["php-wasm", "checked-record", path, position].join("/")));
 }
+
+/** Bind the resource, subtype and erased-field projections to the very same accepted installations. */
+export function ownedPhpWasmAllPositions(raw, shapeRaw, proofRaw, origin)
+{
+	const keys = ownedPhpWasmPositions(raw, origin), r = JSON.parse(raw);
+	const parse = (bytes, digest) => {
+		assert.match(digest, sha); assert.equal(sha256(bytes), digest);
+		const obj = JSON.parse(bytes); assert.equal(bytes.toString(), canonicalJson(obj)); return obj;
+	};
+	const s = parse(shapeRaw, origin.shapes), p = parse(proofRaw, origin.proof);
+	assert.deepEqual([s.schemaVersion,s.scope,s.candidate,s.accepted,s.originalReport],
+		[1,"owned-php-wasm-installed-shapes",origin.candidate,origin.receipt,origin.report]);
+	assert.deepEqual([p.schemaVersion,p.scope,p.candidate,p.accepted,p.shapes],
+		[1,"owned-php-wasm-installed-proof-field",origin.candidate,origin.receipt,origin.shapes]);
+	for(const obj of [s,p]) assert.deepEqual(obj.rows.map(v=>v.route).sort(),routes);
+	const digest = value => assert.match(value,sha);
+	for(const client of [s.callers.full,s.callers["result-only"],s.callers.contexts]) digest(client);
+	for(const row of r.producer.routes) {
+		const route=row.route, full=route.endsWith("-full"), a=s.rows.find(v=>v.route===route), b=p.rows.find(v=>v.route===route);
+		assert.deepEqual([a.receipt,b.receipt,b.binding,b.caller],[row.receiptSha256,row.receiptSha256,a.binding,s.callers[full?"full":"result-only"]]);
+		for(const v of [a.binding,a.contexts,a.peerReceipt,a.program,a.runner,a.runtime,b.tree,b.api,b.phpClass,b.composer,b.npm]) digest(v);
+		assert.notEqual(a.peerReceipt,a.receipt);assert.notEqual(b.composer,b.npm);
+		assert.deepEqual([a.node,a.chromium,a.checks,a.rejections],[32,32,full?194:31,full?45:12]);
+		const sites={parameter:"serial/0",result:"newTicket/result"};
+		assert.deepEqual(a.sites,full?{...sites,resourceField:"Claim.holder",subtypeField:"Grant.weight"}:sites);
+		assert.deepEqual([b.source,b.record,b.erased,b.fields,b.constructor],
+			["65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89","lean:OwnedCheckedRecords.Claim","bounded",["holder","quota"],full?"OwnedCheckedRecords.mkClaim":null]);
+	}
+	assert.equal(new Set(s.rows.map(v=>v.runtime)).size,1); assert.equal(new Set(p.rows.map(v=>v.tree)).size,4);
+	for(const author of ["ordinary-source","reviewed-ir"]) {
+		for(const pos of ["parameter","result","field"]) keys.push(["php-wasm","resource",author,pos].join("/"));
+		for(const shape of ["subtype","proof"]) keys.push(["php-wasm",shape,author,"field"].join("/"));
+	}
+	return keys;
+}

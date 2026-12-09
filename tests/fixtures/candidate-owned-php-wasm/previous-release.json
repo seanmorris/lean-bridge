@@ -1,0 +1,177 @@
+{
+  "shapes": {
+    "schemaVersion": 1,
+    "scope": "owned-php-wasm-installed-shapes",
+    "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+    "accepted": "8af4f6742f0b0072d5a54ccfa6bed3b59748416971f019b50b907fc332b961e3",
+    "originalReport": "27eee3000472fe596f424541f3c718ffdd80f8442103ced1b1d4b9c0dbb66f56",
+    "callers": {
+      "full": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+      "result-only": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+      "contexts": "2bfb8fcae2fc04f1941d10a8b151c99d63e4805ad885dd133c2d97d2032d9638"
+    },
+    "rows": [
+      {
+        "route": "ordinary-full",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result",
+          "resourceField": "Claim.holder",
+          "subtypeField": "Grant.weight"
+        },
+        "receipt": "2ea09abc0555a7f883eac88362c531b7b7b0a313523e0613071a8709b6d892ba",
+        "peerReceipt": "3572e1dd51ec633087cf29f63525daec6cf96aed8e6e4bab608527cdff679356",
+        "binding": "ef743120b5ae594616b901aa74a2fb266a81e8ac992119d8f4f4780eb6fae1c0",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "contexts": "98ab23e05031f15c6d4c1b5ec26096d14e3927de47f7d50457d52f68d25a947e",
+        "runner": "12144e11b6b2d60cea57d8af368e8a12d16f90c85ac3e095d0b2c024eed656db",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "node": 32,
+        "chromium": 32,
+        "checks": 194,
+        "rejections": 45
+      },
+      {
+        "route": "reviewed-full",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result",
+          "resourceField": "Claim.holder",
+          "subtypeField": "Grant.weight"
+        },
+        "receipt": "d4096b45d9294e7b8206b83953f1ca583f2a78d23ad34953e5c885795796c026",
+        "peerReceipt": "2381f3ef6a67d74dd824735971c4d49a37f8e655c695d2310aeda899412590a8",
+        "binding": "9183cbec6189a9f76291a2b30ab44444bd2d6a0f0cb0cbc0aab7a9ceb51a003c",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "contexts": "43a33f13bdbe40fc2e45985c93779e048125a03282943fb7b3932e1c79288be3",
+        "runner": "e3e80098513927f84464689c4a813f69960db70e94dc7ba85c44cc74ab27b97b",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "node": 32,
+        "chromium": 32,
+        "checks": 194,
+        "rejections": 45
+      },
+      {
+        "route": "ordinary-result-only",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "receipt": "58f85237942d5b322015587138543d07df26732355177c889bab864a1d1599c7",
+        "peerReceipt": "3572e1dd51ec633087cf29f63525daec6cf96aed8e6e4bab608527cdff679356",
+        "binding": "475a9cccf3196ae11b0c0fb59f4a9a2322332813390e6d6019edeb447ab7932e",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "contexts": "6daacd076057cec06929210f585412eda1fda6086d738753bf97f7aa075f3ba1",
+        "runner": "7afab9352bcfbd8944ad6ead5f0dfaaa0f92035ac41e9e353c3066b7ffbae9d7",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "node": 32,
+        "chromium": 32,
+        "checks": 31,
+        "rejections": 12
+      },
+      {
+        "route": "reviewed-result-only",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "receipt": "7e8ce601d7b5cdcce96d1dac35e6d0971bb3c7701d5826a5751c17f09c532952",
+        "peerReceipt": "2381f3ef6a67d74dd824735971c4d49a37f8e655c695d2310aeda899412590a8",
+        "binding": "d39a8b6c4658aab04158365128076df65708dd84e8f2133fffcf334d09e4a8a5",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "contexts": "b8922348a6fa9e4eb5711c5070bbf0ff3c2f9d07049a8c869b91d49bea105199",
+        "runner": "2c3c3b83747d49075ebdcc36e56b3181a8edc086d0d4efe66549fc3b7d0285d3",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "node": 32,
+        "chromium": 32,
+        "checks": 31,
+        "rejections": 12
+      }
+    ]
+  },
+  "proof": {
+    "schemaVersion": 1,
+    "scope": "owned-php-wasm-installed-proof-field",
+    "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+    "accepted": "8af4f6742f0b0072d5a54ccfa6bed3b59748416971f019b50b907fc332b961e3",
+    "shapes": "578805e3ea5f45a0b7087c4d44592a95e8ed05bfa87a7b4cb4f50766a54987af",
+    "rows": [
+      {
+        "route": "ordinary-full",
+        "receipt": "2ea09abc0555a7f883eac88362c531b7b7b0a313523e0613071a8709b6d892ba",
+        "binding": "ef743120b5ae594616b901aa74a2fb266a81e8ac992119d8f4f4780eb6fae1c0",
+        "tree": "cd6e0db3ef233f544f0b4c283f3b95e2b123785f3dd6970205d3b77ccb4c821c",
+        "composer": "34415be7b7a9d14aa82dc4d5496a33155d6c3f6e9d93201aadd02bf2f0c5d091",
+        "npm": "01bf520a325996a8412d5f5f85458bb1112c3917c463558c4ebbb8582e04c118",
+        "api": "70b0474c8901a1d102dc26dc9727f473cef4c94b7ff88e039fc5f39d2778f19f",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "caller": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "constructor": "OwnedCheckedRecords.mkClaim",
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+      },
+      {
+        "route": "ordinary-result-only",
+        "receipt": "58f85237942d5b322015587138543d07df26732355177c889bab864a1d1599c7",
+        "binding": "475a9cccf3196ae11b0c0fb59f4a9a2322332813390e6d6019edeb447ab7932e",
+        "tree": "58e9a02d09499cf3d265c663c390b952d36633e612c171551c9f5ed37defa819",
+        "composer": "6d935aaa6845faa6712540e82c8c4113df59f93373aa647671147ed6d07c1a01",
+        "npm": "c45ab9ad6a8ebb5dec6327b80b2a3af95f0dcbd4cf41d8e5e3e70ded7f65dd9c",
+        "api": "369c764304342f3da2852c5959951dd29c63af39752fce82bd598a884850747a",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "caller": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "constructor": null,
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+      },
+      {
+        "route": "reviewed-full",
+        "receipt": "d4096b45d9294e7b8206b83953f1ca583f2a78d23ad34953e5c885795796c026",
+        "binding": "9183cbec6189a9f76291a2b30ab44444bd2d6a0f0cb0cbc0aab7a9ceb51a003c",
+        "tree": "76a30c294d5bc4f41a687304ac0c77949160ab9f09ce5cf98cc3fdd7423f14a0",
+        "composer": "b5e343ba193a4a062439e1ec26eaa828f1b9ce3eaee060eab24409fa63e00426",
+        "npm": "bb713455f06938d1d647335771e44b7f53ef2e96f88967625ec93fc661dce361",
+        "api": "70b0474c8901a1d102dc26dc9727f473cef4c94b7ff88e039fc5f39d2778f19f",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "caller": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "constructor": "OwnedCheckedRecords.mkClaim",
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+      },
+      {
+        "route": "reviewed-result-only",
+        "receipt": "7e8ce601d7b5cdcce96d1dac35e6d0971bb3c7701d5826a5751c17f09c532952",
+        "binding": "d39a8b6c4658aab04158365128076df65708dd84e8f2133fffcf334d09e4a8a5",
+        "tree": "23b6515c47037c5f9648c809d5744e60752d40edaa3129004a2638f7e960912f",
+        "composer": "0d0ba8042f4fa46c3a7eaac8367a45116058d64fbe4693ef37068a2cfb9ece6e",
+        "npm": "1151bf65fef06fdf5b247df0a1e9b6ea279add09c03e0a068a6b8bf9afdcf009",
+        "api": "369c764304342f3da2852c5959951dd29c63af39752fce82bd598a884850747a",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "caller": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "constructor": null,
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5"
+      }
+    ]
+  }
+}

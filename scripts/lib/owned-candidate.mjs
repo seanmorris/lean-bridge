@@ -103,6 +103,10 @@ export async function checkOwnedCandidate(profile, args, options = {})
 				original.set(path,(await exec("git",["show",commit+":"+path],{encoding: "buffer"})).stdout);
 			}
 			const extra = deriveOwnedPhpWasmShapes(receipt,await readFile(join(packageRoot,lane.report)),path=>original.get(path));
+			const {deriveOwnedPhpWasmProof} = await import("./candidate-owned-php-wasm-proof.mjs");
+			const lean = (await exec("git",["show",commit+":tests/fixtures/onboarding/owned-checked-records/OwnedCheckedRecords.lean"],{encoding:"buffer"})).stdout;
+			const proof = await deriveOwnedPhpWasmProof(receipt,extra,lean,p=>readFile(join(packageRoot,p)));
+			await writeFile(join(root,"owned-proof.json"),canonicalJson(proof),{flag:"wx"});
 			await writeFile(join(root,"owned-shapes.json"),canonicalJson(extra),{flag: "wx"});
 		}
 		await writeFile(join(root,"acceptance.json"),canonicalJson(receipt),{flag: "wx"});
