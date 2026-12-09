@@ -6,6 +6,7 @@ import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
+import {nativeContainerField,nativeContainerFieldSuites} from "./candidate-native-container-fields.mjs";
 
 export const nativeCorpusSuites={
 	"c-callables": ["c","callables","CALLABLE","installed C callbacks and returned closures preserve all nineteen primitives on both source paths"]
@@ -26,7 +27,8 @@ const hash=x=>assert.match(x,/^[0-9a-f]{64}$/u);
  */
 export async function checkCFamilyBuild(folder,suite,shared)
 {
-	const [target,fixture,,title]=nativeCorpusSuites[suite],hosts=target==="native" ? ["c","cpp"] : [target];
+	const member=Object.hasOwn(nativeContainerFieldSuites,suite);
+	const [target,fixture,,title]=(member?nativeContainerFieldSuites:nativeCorpusSuites)[suite],hosts=target==="native" ? ["c","cpp"] : [target];
 	const prefix=fixture==="structured-callables" ? "structured" : fixture;
 	const name=suite==="cpp-callables" ? "callables-api" : prefix;
 	checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),title);
@@ -67,7 +69,7 @@ export async function checkCFamilyBuild(folder,suite,shared)
 				if(host==="cpp" && fixture==="structured-callables") assert.deepEqual(JSON.parse(r.stdout),row.result);
 				else
 				{
-					const prefix=fixture==="compounds" ? "compound-ok" : fixture==="callables" ? "callable-"+host+"-ok" : "structured-c";
+					const prefix=member?(fixture==="aliases"?"alias-ok":"list-ok"):fixture==="compounds" ? "compound-ok" : fixture==="callables" ? "callable-"+host+"-ok" : "structured-c";
 					assert.equal(r.stdout,prefix+":"+row.checks+"\n");
 				}
 			}
@@ -80,6 +82,7 @@ export async function checkCFamilyBuild(folder,suite,shared)
 				, files: trace.fileSet,header: trace.header,caller: trace.source
 				, checks: row.checks,stdout: sha256(trace.runs[0].stdout)
 				, libraries: trace.runs[0].libraries,compiler: trace.compiler
+				, ...(member?{member:nativeContainerField(model.bindingIr,fixture,host,client)}:{})
 			});
 		}
 	}

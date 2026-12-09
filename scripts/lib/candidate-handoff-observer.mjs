@@ -51,7 +51,7 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
 export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
 {
 	assert.ok(["native","php-wasm"].includes(profile));
-	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|native-(?:compounds|collections)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
+	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
 	await symlink(join(candidate,"src"),join(scratch,"src"),"dir");
@@ -123,7 +123,7 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			, "}",""
 		].join("\n"),{flag: "wx"});
 	}
-	const install="copied-fixture-install.mjs",native=/^(?:c-|cpp-|native-compounds)/u.test(relative),wit=/^wit-(?:structured-)?callables\.test\.mjs$/u.test(relative);
+	const install="copied-fixture-install.mjs",native=/^(?:c-|cpp-|native-(?:compounds|aliases|lists))/u.test(relative),wit=/^wit-(?:structured-)?callables\.test\.mjs$/u.test(relative);
 	const perl=relative==="perl-callables.test.mjs";
 	if(perl)
 	{
