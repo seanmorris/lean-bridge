@@ -1,0 +1,77 @@
+name: Exact candidate Maven worker delivery without rebuilding Lean
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consume:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-worker-delivery/{0}', github.sha) }}
+    name: Installed Java and Kotlin worker delivery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - name: Check out the verifier and authenticated package identities
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package*.json
+            /scripts/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/jvm-workers.json
+      - name: Check out the immutable downstream clients
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/download-pinned-release-asset.sh
+            /tests/fixtures/jvm-host-workers/
+            /tests/fixtures/jvm-sync-io/
+            /tests/fixtures/jvm-tasks/
+            /docs/evidence/jvm-worker-packages-20261124.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Prepare the pinned Kotlin compiler and empty component feed
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/run-candidate-jvm-worker-delivery.mjs ../candidate --preflight
+          node --test tests/helpers/candidate-jvm-worker-delivery-checks.mjs
+          bash ../candidate/scripts/download-pinned-release-asset.sh kotlin-compiler "$RUNNER_TEMP/kotlin.zip"
+          unzip -q "$RUNNER_TEMP/kotlin.zip" -d "$RUNNER_TEMP/kotlin"
+          seed="$RUNNER_TEMP/dependency-seed"
+          mvn -B -s ../candidate/tests/fixtures/jvm-sync-io/settings.xml -f ../candidate/tests/fixtures/jvm-tasks/prerequisites.xml \
+            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          test ! -e "$seed/org/leanbridge"
+          echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$seed" >> "$GITHUB_ENV"
+          echo "LEAN_BRIDGE_KOTLIN_HOME=$RUNNER_TEMP/kotlin/kotlinc" >> "$GITHUB_ENV"
+      - name: Install the original Maven archives and execute the source-free applications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: verifier
+        run: node scripts/run-candidate-jvm-worker-delivery.mjs ../candidate "$RUNNER_TEMP/worker-delivery.json"
+      - name: Retain the installed Maven worker observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-worker-delivery-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ${{ runner.temp }}/worker-delivery.json
+          if-no-files-found: error
+          retention-days: 30
