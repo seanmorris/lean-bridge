@@ -7,7 +7,19 @@ import {addNugetRecursiveCells} from "../../scripts/lib/candidate-nuget-recursiv
 import {addNativeRecursiveCells} from "../../scripts/lib/candidate-native-recursive-cells.mjs";
 import {addPhpRecursiveCells} from "../../scripts/lib/candidate-php-recursive-cells.mjs";
 import {addWitRecursiveCells} from "../../scripts/lib/candidate-wit-recursive-cells.mjs";
+import {addPerlRecursiveCells} from "../../scripts/lib/candidate-perl-recursive-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("the 32 installed recursive CPAN selections cover twelve placements, not an independent field",()=>{
+	const m=new Map();assert.equal(addPerlRecursiveCells(m,ledger,read),12);
+	assert.ok([...m.keys()].every(k=>k.startsWith("perl/")&&!k.endsWith("/field")));assert.throws(()=>addPerlRecursiveCells(m,ledger,read));
+	assert.equal(addPerlRecursiveCells(new Map(),{},read),0);
+});
+test("both Perl install modes, all four interpreters, and both runtime and component XS traces are mandatory",()=>{
+	for(const change of [r=>r.rows[1].installs.pop(),r=>{r.rows[0].installs[0].mode="build-xs";},r=>{r.originals.second=r.originals.first;},r=>{delete Object.values(r.originals.first.installRecords)[0].xs.runtime;},r=>{r.programs.recursive=r.programs.acyclic;}]){
+		const r=JSON.parse(read("perl-recursive"));change(r);const b=Buffer.from(canonicalJson(r)),m=new Map();
+		assert.throws(()=>addPerlRecursiveCells(m,{...ledger,perlRecursive:{...ledger.perlRecursive,sha256:sha256(b)}},()=>b));assert.equal(m.size,0);
+	}
+});
 test("real Wasmtime consumers prove twelve cells without treating a tree arm as a public record field",()=>{
 	const m=new Map();assert.equal(addWitRecursiveCells(m,ledger,read),12);assert.ok([...m.keys()].every(k=>k.startsWith("wit-wasi/")&&!k.endsWith("/field")));
 	assert.throws(()=>addWitRecursiveCells(m,ledger,read));assert.equal(addWitRecursiveCells(new Map(),{},read),0);

@@ -2,7 +2,7 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger covers **6,106 of 6,732 cases**. Of the 626 without an installed receipt, 592 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
+The ledger covers **6,118 of 6,732 cases**. Of the 614 without an installed receipt, 580 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export.
 
 The [Java and Kotlin worker job](https://github.com/seanmorris/lean-bridge/actions/runs/48245180656/job/148101765747)
 adds 16 host-object cases. Both clients pass objects that compare equal but are not the
@@ -200,8 +200,10 @@ node scripts/replay-candidate-wit-recursive.mjs "$CANDIDATE_CHECKOUT" build/wit-
 The [recursive CPAN run](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043)
 retains each installation's runtime and component receipts. Its replay checks the
 installed native payload against the archives and distinguishes a prebuilt XS library
-from one compiled from the package's generated XS source. It requires both modes on
-threaded and unthreaded Perl 5.36.3 and 5.38.2, on both author routes in both trials:
+from one compiled from the package's generated XS source. The [verified receipt](perl-recursive.json)
+covers 32 installations: both modes on threaded and unthreaded Perl 5.36.3 and
+5.38.2, on both author routes in both trials. These qualify 12 recursive and nested
+alias positions; additional interpreters do not multiply that count. To replay:
 
 ```sh
 node scripts/replay-candidate-perl-recursive.mjs "$CANDIDATE_CHECKOUT" build/perl-recursive-replay.json
