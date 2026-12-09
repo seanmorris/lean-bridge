@@ -11,6 +11,7 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {fetchManagedOwnedOrigin,managedOwnedCounts,managedOwnedRoutes as routes,managedOwnedVerifier as verifier} from "./lib/candidate-managed-owned-origin.mjs";
 import {checkManagedOwnedPass,managedOwnedSelections} from "./lib/candidate-managed-owned-pass.mjs";
 import {ownedInstalledShapes} from "./lib/candidate-owned-installed-shapes.mjs";
+import {ownedMavenSites} from "./lib/candidate-owned-maven-sites.mjs";
 import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {assertCompileSteps} from "./lib/owned-clean-build-comparison.mjs";
 import {verifyManagedCandidateRoutes} from "./lib/owned-candidate-replay.mjs";
@@ -52,7 +53,7 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 				await Promise.all(observed.routes.map(r=>json(join(root,r.path,"package-set-receipt.json")))),
 				await Promise.all(routes.map(r=>json(join(dir,r+"-receipt.json")))),selections);
 			observations.push(observed);
-			if(group!=="jvm") shapeInputs.push({raw: await readFile(join(root,lane.report)),observed});
+			shapeInputs.push({raw: await readFile(join(root,lane.report)),observed});
 }
 		assert.deepEqual(observations[0].routes,observations[1].routes);
 		const uploads=Object.fromEntries(Object.entries(origin.uploads).map(([k,a])=>[k,{id: a.id,bytes: a.size_in_bytes,digest: a.digest}]));
@@ -67,8 +68,8 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 			, comparison: origin.comparison
 			, builds: origin.builds
 			, routes: c.builds[0]
-			, observations,
-			...(shapeInputs.length?{sites: await ownedInstalledShapes(group,candidate,root,shapeInputs,lookup)}:{})};
+			, observations
+			, sites: group==="jvm"?await ownedMavenSites(candidate,root,shapeInputs,lookup):await ownedInstalledShapes(group,candidate,root,shapeInputs,lookup)};
 } finally
 {await rm(work,{recursive: true});}
 });

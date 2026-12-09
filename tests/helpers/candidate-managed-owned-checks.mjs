@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import "./candidate-owned-nuget-checks.mjs";
-import {addOwnedSingleManagedCells} from "../../scripts/lib/candidate-owned-installed-cells.mjs";
+import "./candidate-owned-maven-checks.mjs";
+import {addOwnedManagedCells} from "../../scripts/lib/candidate-owned-installed-cells.mjs";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkManagedOwnedOrigin,managedOwnedVerifier as verifier,managedOwnedRoutes as routes,managedOwnedCounts} from "../../scripts/lib/candidate-managed-owned-origin.mjs";
@@ -11,7 +12,7 @@ import {checkManagedOwnedPass,managedOwnedSelections} from "../../scripts/lib/ca
 test("the exact native PHP receipt adds twenty distinct cases and rejects cross-wired installations",()=>{
 	const load=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
 	const ledger=JSON.parse(load("ledger")),raw=load("owned-native-php"),m=new Map();
-	assert.equal(addOwnedSingleManagedCells(m,ledger,load,"php"),20);
+	assert.equal(addOwnedManagedCells(m,ledger,load,"php"),20);
 	assert.ok(m.has("php-native/proof/reviewed-ir/callback-result"));assert.ok(!m.has("php-native/resource/reviewed-ir/result"));
 	for(const mutate of [
 		r=>{r.group="dotnet";}
@@ -22,7 +23,7 @@ test("the exact native PHP receipt adds twenty distinct cases and rejects cross-
 	]){
 		const r=JSON.parse(raw);mutate(r);
 		const changed=Buffer.from(canonicalJson(r)),pin={...ledger.ownedNativePhp,receipt:sha256(changed)},none=new Map();
-		assert.throws(()=>addOwnedSingleManagedCells(none,{...ledger,ownedNativePhp:pin},()=>changed,"php"));assert.equal(none.size,0);
+		assert.throws(()=>addOwnedManagedCells(none,{...ledger,ownedNativePhp:pin},()=>changed,"php"));assert.equal(none.size,0);
 	}
 });
 

@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {checkOwnedNugetSurfaces} from "../../scripts/lib/candidate-owned-nuget-surface.mjs";
 import {installedOwnedCaller} from "../../scripts/lib/candidate-owned-installed-shapes.mjs";
-import {addOwnedSingleManagedCells} from "../../scripts/lib/candidate-owned-installed-cells.mjs";
+import {addOwnedManagedCells} from "../../scripts/lib/candidate-owned-installed-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 
 test("NuGet evidence requires the proof-free CLR layout and the correct public method set on every route",()=>{
@@ -42,9 +42,9 @@ test("a predecessor or another managed lane cannot qualify a NuGet installation"
 	const current="226b7fe8db2bfef130b0587bcfabd9b218e1f759",map=new Map();
 	const old=readFileSync(new URL("../../docs/evidence/candidate-95fcc027/dotnet.json",import.meta.url));
 	const r=JSON.parse(old),b=r.builds[0],pin={run: b.runId,job: b.jobId,receipt: sha256(old)};
-	assert.equal(addOwnedSingleManagedCells(map,{candidate: current},()=>assert.fail(),"dotnet"),0);
-	assert.throws(()=>addOwnedSingleManagedCells(map,{candidate: current,ownedNuget: pin},()=>old,"dotnet"));
+	assert.equal(addOwnedManagedCells(map,{candidate: current},()=>assert.fail(),"dotnet"),0);
+	assert.throws(()=>addOwnedManagedCells(map,{candidate: current,ownedNuget: pin},()=>old,"dotnet"));
 	const wrong=Buffer.from(canonicalJson({schemaVersion: 1,scope: "managed-owned-checked-records",candidate: current,group: "php",hosted: {run: b.runId,job: b.jobId,attempt: 1}}));
-	assert.throws(()=>addOwnedSingleManagedCells(map,{candidate: current,ownedNuget: {...pin,receipt: sha256(wrong)}},()=>wrong,"dotnet"));
+	assert.throws(()=>addOwnedManagedCells(map,{candidate: current,ownedNuget: {...pin,receipt: sha256(wrong)}},()=>wrong,"dotnet"));
 	assert.equal(map.size,0);
 });

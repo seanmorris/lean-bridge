@@ -57,7 +57,7 @@ import { addPerlCallableCells,addPerlRecordCells,addPerlStructuredCells } from "
 import { addPerlIdentityCells } from "./lib/candidate-perl-identity.mjs";
 import { addOwnedPhpWasmCells } from "./lib/candidate-owned-php-wasm-positions.mjs";
 import { addOwnedWitCells } from "./lib/candidate-owned-wit-positions.mjs";
-import { addOwnedWitShapeCells, addOwnedSingleManagedCells } from "./lib/candidate-owned-installed-cells.mjs";
+import { addOwnedWitShapeCells, addOwnedManagedCells } from "./lib/candidate-owned-installed-cells.mjs";
 import { addNpmContractCells } from "./lib/candidate-npm-contract-cells.mjs";
 import { addNpmCheckedCells } from "./lib/candidate-npm-checked-cells.mjs";
 import {addCallbackProofCells} from "./lib/candidate-npm-callback-proof.mjs";
@@ -162,7 +162,7 @@ if(key==="226b7fe8")
 	addWitCorpusCells(exact,ledger,read);
 	addOwnedWitCells(exact,ledger,read);
 	addOwnedWitShapeCells(exact,ledger,read);
-	for(const group of ["php","dotnet"]) addOwnedSingleManagedCells(exact,ledger,read,group);
+	for(const group of ["php","dotnet","jvm"]) addOwnedManagedCells(exact,ledger,read,group);
 	addComponentFieldCells(exact,ledger,read);
 }
 const git = (...args) => execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),maxBuffer: 128*1024**2});

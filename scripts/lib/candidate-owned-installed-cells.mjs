@@ -5,6 +5,7 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {managedOwnedVerifier,managedOwnedRoutes as routes} from "./candidate-managed-owned-origin.mjs";
 import {ownedModuleSource} from "./candidate-owned-record-model.mjs";
 import {checkOwnedNugetSurfaces} from "./candidate-owned-nuget-surface.mjs";
+import {ownedMavenPositions} from "./candidate-owned-maven-positions.mjs";
 
 const digest=v=>assert.match(v,/^[0-9a-f]{64}$/u),hash=v=>sha256(canonicalJson(v));
 const pos=n=>assert.ok(Number.isSafeInteger(n)&&n>0);
@@ -83,19 +84,22 @@ export function addOwnedWitShapeCells(exact,ledger,read)
 	return register(exact,installedOwnedShapePositions("wit",s,comparison.routes,[first.producer.reportSha256]),name,entry.voComment);
 }
 /**
- * Credit the Composer or NuGet packages after both clean installations match their pinned receipts.
+ * Credit the Composer, NuGet or Maven packages after both clean installations match their pinned receipts.
  *
  * @param exact - Map of qualified release cases.
  * @param ledger - Candidate ledger with managed archive and report pins.
  * @param read - Read a retained evidence file by stem.
- * @param group - Managed package family with a single installed caller.
+ * @param group - Managed package family.
  */
-export function addOwnedSingleManagedCells(exact,ledger,read,group)
+export function addOwnedManagedCells(exact,ledger,read,group)
 {
-	assert.ok(["php","dotnet"].includes(group));
-	const net=group==="dotnet",pin=net?ledger.ownedNuget:ledger.ownedNativePhp;if(!pin)return 0;
-	const name=net?"owned-nuget":"owned-native-php",profile=host[group],r=readPin(read(name),pin.receipt);
-	const [run,job]=net?[pin.run,pin.job]:[48202729974,147958887095];pos(run);pos(job);
+	const origins={
+		php: ["ownedNativePhp","owned-native-php",48202729974,147958887095]
+		, dotnet: ["ownedNuget","owned-nuget",48206874662,147972868342]
+		, jvm: ["ownedMaven","owned-maven",48206874813,147972868632]};
+	assert.ok(Object.hasOwn(origins,group));const [key,name,run,job]=origins[group],pin=ledger[key];if(!pin)return 0;
+	const net=group==="dotnet",profile=host[group],r=readPin(read(name),pin.receipt);
+	if(group!=="php")assert.deepEqual([pin.run,pin.job],[run,job]);
 	assert.deepEqual([ledger.candidate,r.schemaVersion,r.scope,r.candidate,r.verifier,r.group,r.hosted.run,r.hosted.job,r.hosted.attempt],
 		[corpusCandidate,1,"managed-owned-checked-records",corpusCandidate,managedOwnedVerifier,group,run,job,1]);
 	assert.deepEqual([r.log,r.comparison],[pin.log,pin.comparison]);digest(r.log);digest(r.comparison);
@@ -104,6 +108,7 @@ export function addOwnedSingleManagedCells(exact,ledger,read,group)
 	for(const a of Object.values(pin.uploads))
 	{pos(a.id);pos(a.bytes);assert.match(a.digest,/^sha256:[a-f0-9]{64}$/u);}
 	assert.deepEqual(r.builds,[hash(r.routes),hash(r.routes)]);assert.deepEqual(r.routes.map(v=>v.route),routes);assert.equal(r.observations.length,2);
+	if(group==="jvm")return register(exact,ownedMavenPositions(r),name,pin.voComment);
 	const baseline=r.routes.map(b=>{
 		const full=b.route.endsWith("-full"),count=full?(net?190:180):4,slug="owned-checked-records"+(full?"":"-result-only");
 		const id=net?"LeanBridge.OwnedCheckedRecords"+(full?"":".ResultOnly"):"leanbridge/"+slug;
