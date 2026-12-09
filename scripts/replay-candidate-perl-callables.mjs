@@ -16,11 +16,12 @@ import { checkPerlCallableTap,checkPerlPrimitiveResult,perlPrimitivePositions } 
 import { perlProofConfigs,perlProofModes } from "./lib/candidate-perl-proof.mjs";
 import { perlProofArchive,qualifyPerlTracePair } from "./lib/candidate-perl-proof-install-check.mjs";
 import {perlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
+import {perlOptionField,structuredParent} from "./lib/candidate-perl-option-field.mjs";
 import {perlStructuredTitle,perlStructuredPositions,structuredPerlCaller,verifyPerlStructuredInstall} from "./lib/candidate-perl-structured.mjs";
 import {structuredCallableArities,structuredCallableExports,structuredCallableReviewedIr} from "../tests/helpers/structured-callable-fixture.mjs";
 
 // Record mode: --records RUN JOB CHECKOUT OUTPUT [ZIP]. The original callback invocation is unchanged.
-const args=process.argv.slice(2),projectExports=args[0]==="--collection-exports",record=projectExports || args[0]==="--records",structured=args[0]==="--structured",multi=record||structured;
+const args=process.argv.slice(2),projectExports=args[0]==="--collection-exports",projectOption=args[0]==="--option-field",record=projectExports || args[0]==="--records",structured=projectOption || args[0]==="--structured",multi=record||structured;
 const lane=multi?(structured?perlStructuredOrigin:perlFieldOrigin)(Number(args[1]),Number(args[2])):installedSuiteLanes.perl;
 const [checkout,out,zip,...extra]=args.slice(multi ? 3 : 0);assert.ok(out && !extra.length);
 const cwd=await realpath(checkout),output=resolve(out),suite=lane.only,component=structured?"LeanBridge::Structured":record ? "LeanBridge::Collections" : "LeanBridge::Callables";
@@ -44,7 +45,7 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	for(const pass of ["first","second"])
 	{
 		const dir=join(root,pass),t=await read(dir,"run.tap"),raw=await read(dir,"report.json"),projected=[];
-		if(projectExports) projections.push({pass,routes: projected});
+		if(projectExports || projectOption) projections.push({pass,routes: projected});
 		if(multi) checkCorpusTap(t.toString(),structured?perlStructuredTitle:perlRecordTitle);else checkPerlCallableTap(t.toString());
 		originals[pass]={tap: sha256(t),report: sha256(raw)};const {reports}=JSON.parse(raw);
 		assert.deepEqual(reports.map(r=>r.path),multi ? routes.flatMap(p=>perlProofConfigs.map(()=>p)) : routes);const normalized=[];evidence[pass]={};
@@ -60,6 +61,8 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 			assert.deepEqual([r.bindingIrSha256,r.modelSha256,r.sourceTreeSha256],[hashBindingIr(ir),sha256(bytes),receipt.source.treeSha256]);
 			assert.equal(model.sourceIdentity.sourceTreeSha256,r.sourceTreeSha256);
 			if(projectExports) projected.push({path: r.path,binding: r.bindingIrSha256,model: r.modelSha256,receipt: r.receiptSha256,signatures: perlCollectionExports(ir,source)});
+			if(projectOption) projected.push({path:r.path,binding:r.bindingIrSha256,model:r.modelSha256,receipt:r.receiptSha256,
+				site:perlOptionField(ir,...["perl.pl","perl-values.pl"].map(n=>git("show",candidate+":tests/fixtures/structured-callable-consumers/"+n)))});
 			const cfg=await json(path,"lean-bridge.exports.json"),review=model.sourceIdentity.reviewedBindingIr;
 			assert.deepEqual(cfg.targets.cpan,{module: component,version: "1.000"});
 			assert.equal(Boolean(review),r.path==="reviewed-ir");
@@ -122,6 +125,13 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 		const parent=await readFile(new URL("../docs/evidence/candidate-226b7fe8/perl-collections.json",import.meta.url));
 		assert.equal(compact,parent.toString(),"Export review requires the identical previously accepted four-ABI receipt");
 		result=canonicalJson({schemaVersion: 1,scope: "perl-collection-exports",candidate,parent: sha256(parent),caller,hosted,builds: projections});
+	}
+	if(projectOption)
+	{
+		const parent=await readFile(new URL("../docs/evidence/candidate-226b7fe8/perl-structured-callables.json",import.meta.url));
+		assert.equal(sha256(parent),structuredParent);
+		assert.equal(compact,parent.toString(),"Expected the complete original four-ABI replay");
+		result=canonicalJson({schemaVersion:1,scope:"perl-option-field",candidate,parent:structuredParent,caller,hosted,builds:projections});
 	}
 	await writeFile(output,result,{flag: "wx"});console.log(suite+" replay: "+sha256(result));
 });

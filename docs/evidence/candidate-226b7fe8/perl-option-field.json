@@ -1,0 +1,192 @@
+{
+  "builds": [
+    {
+      "pass": "first",
+      "routes": [
+        {
+          "binding": "da72c84f589298c9ad633a1d4beb8e03867a630c2b4dcafe3ada934585f35249",
+          "model": "b01119a6d78dd58c9bc8cda1b72f2573c11a6244dd0a5b5fa558d965cb906a83",
+          "path": "ordinary-source",
+          "receipt": "33d5629258d4f6e5b4fdf2169e0abfa3384a4c9ae001d06c4c938365467e7dbb",
+          "site": {
+            "export": "lean:Structured.callRecord",
+            "field": "nested",
+            "record": "lean:Structured.Payload",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint64"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          }
+        },
+        {
+          "binding": "885ef369931a790406ca663d9996416ba8f2148e1171b7ea98809269a72b1aa1",
+          "model": "ed0cf352a9840e2526a4b3597c7fb7a80a9c51d22457c2124dda882260dbf885",
+          "path": "reviewed-ir",
+          "receipt": "dc22ab499bb6651908acb613ba365f9885fba87ab35f3a0af6ba2a3be3f28418",
+          "site": {
+            "export": "lean:Structured.callRecord",
+            "field": "nested",
+            "record": "lean:Structured.Payload",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint64"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": "second",
+      "routes": [
+        {
+          "binding": "da72c84f589298c9ad633a1d4beb8e03867a630c2b4dcafe3ada934585f35249",
+          "model": "b01119a6d78dd58c9bc8cda1b72f2573c11a6244dd0a5b5fa558d965cb906a83",
+          "path": "ordinary-source",
+          "receipt": "33d5629258d4f6e5b4fdf2169e0abfa3384a4c9ae001d06c4c938365467e7dbb",
+          "site": {
+            "export": "lean:Structured.callRecord",
+            "field": "nested",
+            "record": "lean:Structured.Payload",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint64"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          }
+        },
+        {
+          "binding": "885ef369931a790406ca663d9996416ba8f2148e1171b7ea98809269a72b1aa1",
+          "model": "ed0cf352a9840e2526a4b3597c7fb7a80a9c51d22457c2124dda882260dbf885",
+          "path": "reviewed-ir",
+          "receipt": "dc22ab499bb6651908acb613ba365f9885fba87ab35f3a0af6ba2a3be3f28418",
+          "site": {
+            "export": "lean:Structured.callRecord",
+            "field": "nested",
+            "record": "lean:Structured.Payload",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint64"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "caller": "74dcbf42b03b7e87d817ea771f624d4f97f0f09a0b3c1c902bf62e61f1bf8c00",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 213348762,
+    "conclusion": "success",
+    "digest": "sha256:aba1741bb32e3105b5278d5f7f6e9db284808ab9c93b14238c039f55f128ac68",
+    "job": 147602034645,
+    "run": 48101585950,
+    "upload": 16188936126
+  },
+  "parent": "7395303e61dcc033f4e1e6678e2ff13a6c4349e57a8cb3ffde48664a94a653e5",
+  "schemaVersion": 1,
+  "scope": "perl-option-field"
+}

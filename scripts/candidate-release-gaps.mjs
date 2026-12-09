@@ -15,6 +15,7 @@ import {addPortableFieldCells} from "./lib/candidate-portable-field-cells.mjs";
 import {addZendPriceCells} from "./lib/candidate-zend-price-cells.mjs";
 import {addPortableCheckedCells} from "./lib/candidate-portable-checked-cells.mjs";
 import {addPositiveExportResults} from "./lib/candidate-portable-subtype-result.mjs";
+import {addPerlOptionField} from "./lib/candidate-perl-option-field.mjs";
 import {addPortableNestedCells} from "./lib/candidate-portable-nested-cells.mjs";
 import {addPortableRecursiveCells} from "./lib/candidate-portable-recursive-cells.mjs";
 import {addPortableAliasCells} from "./lib/candidate-portable-alias-cells.mjs";
@@ -105,6 +106,7 @@ if(key==="226b7fe8")
 	addPerlRecordCells(exact,ledger,read);
 	addPerlCollectionExports(exact,ledger,read);
 	addPerlStructuredCells(exact,ledger,read);
+	addPerlOptionField(exact,ledger,read);
 	addPerlIdentityCells(exact,ledger,read);
 	addNpmContractCells(exact,ledger,read);
 	addNpmCheckedCells(exact,ledger,read);

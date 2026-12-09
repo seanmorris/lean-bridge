@@ -9,6 +9,15 @@ results from packages already exercised by the installed callback clients.
 Both author routes returned an exact positive integer larger than a machine
 word, then returned one after a rejected call. No new CI build was required.
 
+The [four-ABI Perl field replay](perl-option-field.json) adds two more cases.
+The installed record's `nested` field is an `Option`: the public caller compared
+absent values and both present branches before and after relocation. The inner
+`Except` and tuple are not themselves record fields.
+
+```sh
+node scripts/replay-candidate-perl-callables.mjs --option-field 48101585950 147602034645 "$CANDIDATE_CHECKOUT" build/perl-option-field.json
+```
+
 The [installed Ticket-field receipt](npm-ticket-field.json) adds **10 positions**:
 JavaScript, TypeScript, a browser page, React and a dedicated worker on both
 author routes. The [field job](https://github.com/seanmorris/lean-bridge/actions/runs/48190010093/job/147915047093)
