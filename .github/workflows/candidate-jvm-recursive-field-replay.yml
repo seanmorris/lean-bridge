@@ -1,0 +1,98 @@
+name: Verify original Java and Kotlin recursive record-field packages
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-recursive-field-replay/{0}', github.sha) }}
+    name: Verify original Java and Kotlin recursive record-field packages and all installed observations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/bounded-apt
+            src
+            schema
+            config
+            scripts
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install downstream tools only
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y maven unzip
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin.zip
+          unzip -q build/kotlin.zip -d build/kotlin-tools
+          {
+            echo "LEAN_BRIDGE_JAVA=$JAVA_HOME/bin/java"
+            echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+            echo "LEAN_BRIDGE_FIELD_MAVEN_FEED=$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+            echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+          } >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+      - name: Install the verifier dependencies
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../candidate rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../candidate/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../candidate/node_modules
+          node --test tests/helpers/candidate-jvm-recursive-field-checks.mjs
+      - name: Verify the offline third-party Maven repository
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          node scripts/prepare-candidate-jvm-maven-feed.mjs "$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+      - name: Inspect four archived Maven builds and reinstall Java and Kotlin applications
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          node ../verifier/scripts/replay-candidate-jvm-recursive-field.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/jvm-recursive-field.json"
+          sha256sum "$RUNNER_TEMP/receipt/jvm-recursive-field.json"
+      - name: Retain only the checked receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: jvm-recursive-field-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt/jvm-recursive-field.json
+          if-no-files-found: error
+          retention-days: 30

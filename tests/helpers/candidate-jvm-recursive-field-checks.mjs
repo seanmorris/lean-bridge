@@ -9,6 +9,17 @@ import {recursiveReviewedIr} from "./recursive-fixture.mjs";
 import {generateCopiedJvmGraphPackage} from "../../src/backends/jvm/copied-graph-package.mjs";
 import {recursiveFieldSites} from "../../scripts/lib/candidate-portable-recursive-field.mjs";
 import {fieldClients,fieldProfiles,fieldRejection} from "../../scripts/lib/candidate-jvm-recursive-field.mjs";
+import {fieldBuildOrder} from "../../scripts/lib/candidate-jvm-recursive-field-archive.mjs";
+test("the field archive requires all four distinct terminal build markers in order",()=>{
+	const lines=[],routes=["ordinary-source","reviewed-ir"];
+	for(const [i,r] of routes.entries())for(const p of ["first","second"]){
+		lines.push(r+"/"+p+": build Recursive and exercise Envelope.tree in Java and Kotlin",r+"/"+p+" installed Envelope.tree "+String(i).repeat(64));
+	}
+	lines.push("Verified Maven recursive field groups: "+"f".repeat(64));assert.equal(fieldBuildOrder(lines).comparison,"f".repeat(64));
+	for(const change of [a=>a.splice(2,2),a=>a.push(a[3]),a=>{[a[0],a[1]]=[a[1],a[0]];},a=>{a[1]=a[1].replace("installed Envelope.tree","verified");}]){
+		const bad=[...lines];change(bad);assert.throws(()=>fieldBuildOrder(bad));
+	}
+});
 test("Maven recursive field identifies the named record member, not just a tree parameter",()=>{
 	const ir=recursiveReviewedIr();assert.deepEqual(recursiveFieldSites(ir),[{shape:"recursive",member:"tree",position:"field",record:"lean:Recursive.Envelope",declaration:"lean:Recursive.envelope"}]);
 	const field=ir.types.find(t=>t.id==="lean:Recursive.Envelope").fields.find(f=>f.name==="tree");field.type={kind:"primitive",name:"string"};
