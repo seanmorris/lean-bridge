@@ -19,9 +19,11 @@ output path:
 node scripts/replay-candidate-ticket-field.mjs "$CANDIDATE_CHECKOUT" build/ticket-field-replay.json
 ```
 
-The [remaining npm work](npm-remaining-interfaces.md) covers host-object
-fields, immediate iterators and async iterators. Their independently reviewed
-interfaces are ready; the installed releases are not yet qualified.
+The [Workshop async iterator receipt](npm-workshop-cursor.json) adds **10
+positions**. The [installed clients](https://github.com/seanmorris/lean-bridge/actions/runs/48193527128/job/147927230525)
+observed lazy delivery, exact object identity, independent cursors, automatic
+cleanup on a failing pull and recovery. The [two remaining npm contracts](npm-remaining-interfaces.md)
+are immediate iterators and application-owned object fields.
 
 The [Maven and NuGet specialization receipt](managed-specializations.json)
 adds **18 signatures**: finite generics, implicit arguments and Lean-selected

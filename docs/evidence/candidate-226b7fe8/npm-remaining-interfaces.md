@@ -23,12 +23,20 @@ node scripts/review-candidate-npm-gap-interfaces.mjs build/reviewed-npm-interfac
 ```
 
 These interfaces qualify **zero** installed positions. Each of the three
-contracts still needs two clean builds on both author routes, exact archives
+contracts requires two clean builds on both author routes, exact archives
 installed offline, JS and emitted TS before and after relocation, and the
 browser page, mounted React component and dedicated worker. Reuse the
 unthreaded Wasm toolchain for Pulls and Gauge; Workshop needs the pthread
 toolchain. A source check or a Node-only result does not stand in for an
 installed browser client.
+
+Workshop now has a [separate installed receipt](npm-workshop-cursor.json):
+all five profiles passed, on both author routes. The independent replayer
+authenticates the browser upload and repeats the Node and TypeScript calls:
+
+```sh
+node scripts/replay-candidate-npm-gap-clients.mjs "$CANDIDATE_CHECKOUT" Workshop 48193527128 147927230525 build/workshop-replay.json
+```
 
 The [synchronous producer](https://github.com/seanmorris/lean-bridge/actions/runs/48191923111)
 retains Pulls separately from Gauge and its Inspector peer. The
