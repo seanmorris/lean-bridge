@@ -1,0 +1,79 @@
+name: Independently reinstall original Rust Gauge packages
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-rust-pair-replay/{0}', github.sha) }}
+    name: Independently reinstall original Rust Gauge packages and rerun both Cargo callers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_BRIDGE_LEAN_PREFIX: /unavailable/candidate-lean
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            config
+            scripts
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the verifier dependencies
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../candidate rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../candidate/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../candidate/node_modules
+          test ! -e "$LEAN_BRIDGE_LEAN_PREFIX"
+          node scripts/replay-candidate-rust-pair.mjs "$GITHUB_WORKSPACE/candidate" --preflight
+          node --test --test-concurrency=1 tests/candidate-rust-pair.test.mjs
+      - name: Prepare the pinned consumer compiler and third-party Cargo registry
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          bash scripts/bootstrap-rust-ci.sh
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc" CARGO_HOME="$RUNNER_TEMP/pair-replay-registry"
+          node scripts/warm-rust-task-deps.mjs
+          printf '%s\n' "LEAN_BRIDGE_CARGO=$LEAN_BRIDGE_CARGO" "LEAN_BRIDGE_RUSTC=$LEAN_BRIDGE_RUSTC" "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"
+      - name: Reopen both original Gauge builds and reinstall both downstream applications
+        working-directory: candidate
+        env:
+          CARGO_NET_OFFLINE: 'true'
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          node ../verifier/scripts/replay-candidate-rust-pair.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/rust-pair.json"
+          sha256sum "$RUNNER_TEMP/receipt/rust-pair.json"
+      - name: Retain only the checked receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-pair-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt/rust-pair.json
+          if-no-files-found: error
+          retention-days: 30

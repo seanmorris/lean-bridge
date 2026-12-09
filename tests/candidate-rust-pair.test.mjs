@@ -2,7 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {rustPairRegistry,rustPairSites} from "../scripts/lib/candidate-rust-pair-archives.mjs";
+import {checkRustPairOrder} from "../scripts/lib/candidate-rust-pair-replay.mjs";
 const named=id=>({kind:"named",id});
+test("the hosted Rust replay requires both complete and matching clean build windows in order",()=>{
+	const events=["first","second"].flatMap(pass=>["Rust pair "+pass+" clean build started",
+		...["ordinary","reviewed"].map(r=>"Rust pair "+pass+"/"+r+" verified "+sha256(r))]);
+	events.push("Verified installed Rust pair fields "+sha256("comparison"));
+	assert.equal(checkRustPairOrder(events).series.second.reviewed,sha256("reviewed"));
+	for(const invalid of [events.slice(1),events.toReversed(),[...events,events[2]],events.map(e=>e.replace("second/ordinary verified "+sha256("ordinary"),"second/ordinary verified "+sha256("wrong")))])
+		assert.throws(()=>checkRustPairOrder(invalid));
+});
 test("Rust field credit requires both Box members of the actual borrowed and returned Gauge.Pair",()=>{
 	const record="lean:Gauge.Pair",box="host:meter.Box",fields=["lead","sample","sequence","spare"].map((name,i)=>({name,mutability:"immutable",
 		type:i===0||i===3?named(box):{kind:"primitive",name:i===1?"bytes":"nat"}}));
