@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,178 of 6,732 cases**. Of the 554 without an installed receipt, 520 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,184 of 6,732 cases**. Of the 548 without an installed receipt, 514 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [managed dependent-bound job](https://github.com/seanmorris/lean-bridge/actions/runs/48268816464/job/148181034597) adds six signatures. Java, Kotlin and C# callers supplied a 130-bit value: the same value failed when it equaled the bound and succeeded when the caller raised the bound by one. Both clean builds on each authoring route produced identical Maven and NuGet archives; the clients still returned the same results after relocation. The [receipt](managed-dependent.json) records each installation. Replay the four original handoffs and the control upload with `node scripts/replay-candidate-managed-dependent.mjs "$CANDIDATE_CHECKOUT" build/replayed-managed-dependent.json`, using a new output path.
 
 The [Java and Kotlin field job](https://github.com/seanmorris/lean-bridge/actions/runs/48267844555/job/148177717955) adds four host-object field cases. Both callers checked that `Gauge.flip` returned the same two objects in opposite fields, and both compilers rejected a record containing the wrong object type. Maven selected the component JAR, its POM and its dependencies offline. The compiled callers then ran from a second location with only those JARs and a Java runtime, after the test removed its original project and repository. The [receipt](jvm-host-fields.json) covers two independent builds on each authoring route. Replay with `node scripts/replay-candidate-jvm-host-fields.mjs build/replayed-jvm-fields.json`.
 

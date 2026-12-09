@@ -62,9 +62,9 @@ export async function replayManagedSignatureClients(opts)
 	return {packages,rows: c.runs,tools: c.tools,contract,unavailable: c.unavailable};
 }
 /** Open both native packages and bind every original archive member to the first build's exact model. */
-export async function inspectManagedHandoff({root,receipt,identity,modelBytes,settings,artifact,namespace})
+export async function inspectManagedHandoff({root,handoff,receipt,identity,modelBytes,settings,artifact,namespace})
 {
-	const packages=await readManagedPackages({root,receipt,identity,modelBytes,settings,artifact,namespace});
+	const packages=await readManagedPackages({root,handoff,receipt,identity,modelBytes,settings,artifact,namespace});
 	assert.equal(packages.maven.runtime,packages.nuget.runtime);assert.equal(packages.maven.component,packages.nuget.component);
 	return packages;
 }
@@ -74,14 +74,14 @@ export async function inspectRecursiveNugetPackage(root,receipt,identity,modelBy
 	const settings={nuget:{name:"Lean.Structured",version:"1.0.0"}};
 	return (await readManagedPackages({root,receipt,identity,modelBytes,settings})).nuget;
 }
-async function readManagedPackages({root,receipt,identity,modelBytes,settings,artifact,namespace})
+async function readManagedPackages({root,handoff=join(root,"handoff"),receipt,identity,modelBytes,settings,artifact,namespace})
 {
 	const packages={},model=JSON.parse(modelBytes);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(settings).sort());
 	for(const p of receipt.packages)
 	{
 		const target=p.target,jvm=target==="maven",prefix=jvm?"META-INF/lean-bridge/":"lean-bridge/",ext=jvm?".jar":".nupkg";
 		assert.deepEqual([p.name,p.version,p.profile,p.role,p.ecosystem,p.runtimeDelivery,p.requires,p.artifacts.length],[settings[target].name,settings[target].version,"native-library-v1","component",target,"embedded",[],jvm?2:1]);
-		const ar=p.artifacts.find(a=>a.path.endsWith(ext)),bytes=await readFile(join(root,"handoff",ar.path));assert.deepEqual([bytes.length,sha256(bytes)],[ar.bytes,ar.sha256]);
+		const ar=p.artifacts.find(a=>a.path.endsWith(ext)),bytes=await readFile(join(handoff,ar.path));assert.deepEqual([bytes.length,sha256(bytes)],[ar.bytes,ar.sha256]);
 		const files=readClosedPackageZip(bytes),member=k=>{assert.ok(files.has(k),k);return files.get(k);},inner=member(prefix+"package-receipt.json"),m=JSON.parse(inner);
 		const names=[...files.keys()].sort();assert.deepEqual(names,[...Object.keys(m.files),prefix+"package-receipt.json"].sort());
 		for(const [k,v] of Object.entries(m.files))
@@ -93,7 +93,7 @@ async function readManagedPackages({root,receipt,identity,modelBytes,settings,ar
 		const facts={archive: ar.sha256,manifest: sha256(inner),fileSet: hash(names),runtime: p.runtimeIdentity,component: sha256(component)};
 		if(jvm)
 		{
-			const pom=p.artifacts.find(a=>a.path.endsWith(".pom")),raw=member("META-INF/maven/org.leanbridge/"+artifact+"/pom.xml");assert.deepEqual(raw,await readFile(join(root,"handoff",pom.path)));assert.equal(sha256(raw),pom.sha256);
+			const pom=p.artifacts.find(a=>a.path.endsWith(".pom")),raw=member("META-INF/maven/org.leanbridge/"+artifact+"/pom.xml");assert.deepEqual(raw,await readFile(join(handoff,pom.path)));assert.equal(sha256(raw),pom.sha256);
 			assert.match(raw.toString(),/<artifactId>kotlin-stdlib<\/artifactId><version>2\.2\.0<\/version>/u);facts.pom=pom.sha256;
 			facts.api=Object.fromEntries(["/Api.class","/kotlin/Api.class"].map(s=>{const k=namespace+s;return [k,sha256(member(k))];}));
 		}
