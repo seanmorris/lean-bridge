@@ -5,6 +5,16 @@ const marker=Buffer.from("__LEAN_BRIDGE_OWNED_XS_SHA256__");
 export function perlWorkerSealedEntry(manifest,source,xs){
 	assert.ok(["LeanBridge::Workshop","LeanBridge::Peer"].includes(manifest.module));
 	assert.equal(manifest.hostImports?.profile,"native-perl-task-v1");assert.ok(!manifest.ownedValues);
+	return sealedEntry(manifest,source,xs);
+}
+/** The frozen generic CPAN tracer already checks this owned-value loader when it installs TariffQuotes. */
+export function perlTariffSealedEntry(manifest,source,xs){
+	assert.equal(manifest.module,"LeanBridge::TariffQuotes");assert.ok(!manifest.hostImports);
+	assert.equal(manifest.ownedValues?.callbackArgumentIdentity,"canonical-while-live");
+	assert.deepEqual(manifest.ownedValues.hostInputRecords,[{type:"lean:Owned.Tariff",input:"LeanBridge::TariffQuotes::TariffInput",fields:["quote"],lifetime:"call"}]);
+	return sealedEntry(manifest,source,xs);
+}
+function sealedEntry(manifest,source,xs){
 	const path=manifest.module.replaceAll("::","/")+".pm",sourceSha256=manifest.files["lib/"+path];
 	assert.ok(Buffer.isBuffer(source));assert.equal(sha256(source),sourceSha256);
 	const at=source.indexOf(marker);assert.ok(at>=0&&at===source.lastIndexOf(marker),"expected exactly one XS digest marker");

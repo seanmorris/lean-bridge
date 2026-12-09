@@ -1,7 +1,13 @@
 /** Distinct source and runtime controls for borrowed Perl functions, owned closures, and Ticket exchanges. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import test from "node:test";
+import {sha256} from "../../src/capsule/node.mjs";
+import {traceCpanInstall} from "../../src/release/cpan-install-trace.mjs";
+import {perlTariffSealedEntry,perlWorkerSealedEntry} from "../../scripts/lib/candidate-perl-worker-seal.mjs";
 import {leasedClosureFieldReviewedIr} from "./owned-aggregate-fixture.mjs";
 import {checkPerlEvidenceModule} from "../../scripts/lib/candidate-perl-proof.mjs";
 import {perlTariffClients,perlTariffSites,checkTariffRuntime,tariffOptions} from "../../scripts/lib/candidate-perl-tariff.mjs";
@@ -28,4 +34,22 @@ test("reject skipped lifetime observations, changed runtime identities, or missi
 	for(const alter of [v=>v.application.splice(6,1),v=>v.incoming[4][1]++,v=>v.host.settled.pop(),v=>v.fields.staleVisits++,v=>v.fields.threads="unthreaded"]){
 		const v=structuredClone(x);alter(v);assert.throws(()=>checkTariffRuntime(v,identity));
 	}
+});
+test("the Tariff loader trace matches the frozen owned-value tracer and rejects changed bytes",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"cpan-tariff-trace-"));t.after(()=>rm(root,{recursive:true,force:true}));
+	const pkg=join(root,"package"),lib=join(root,"installed"),rel="LeanBridge/TariffQuotes",xs=Buffer.from("test extension"),outputSha256=sha256(xs);
+	const marker="__LEAN_BRIDGE_OWNED_XS_SHA256__",source=Buffer.from("expected="+marker+"\n"),path=rel+".pm",pre="prebuilt/x.so",abi={api_version:"36",useithreads:"define"};
+	const m={module:"LeanBridge::TariffQuotes",runtimeIdentity:"1".repeat(64),ownedValues:{callbackArgumentIdentity:"canonical-while-live",
+		hostInputRecords:[{type:"lean:Owned.Tariff",input:"LeanBridge::TariffQuotes::TariffInput",fields:["quote"],lifetime:"call"}]},
+		files:{["lib/"+path]:sha256(source),[pre]:outputSha256},prebuilt:[{abi,path:pre}]};
+	await Promise.all([mkdir(join(pkg,"lib/LeanBridge"),{recursive:true}),mkdir(join(lib,rel),{recursive:true}),mkdir(join(lib,"auto",rel),{recursive:true})]);
+	await writeFile(join(pkg,"lean-bridge-package.json"),JSON.stringify(m));await writeFile(join(pkg,"lib",path),source);
+	await writeFile(join(lib,rel,"install-receipt.json"),JSON.stringify({operation:"prebuilt-xs",abi,outputSha256}));
+	await writeFile(join(lib,"auto",rel,"TariffQuotes.so"),xs);await writeFile(join(lib,path),"expected="+outputSha256+"\n");
+	const entry=perlTariffSealedEntry(m,source,outputSha256);
+	const trace=await traceCpanInstall({packageRoot:pkg,installRoot:lib});assert.deepEqual(trace.files[0],entry);
+	assert.throws(()=>perlWorkerSealedEntry(m,source,outputSha256));
+	assert.throws(()=>perlTariffSealedEntry({...m,module:"LeanBridge::Runtime"},source,outputSha256));
+	assert.throws(()=>perlTariffSealedEntry(m,Buffer.from("other bytes"),outputSha256));
+	await writeFile(join(lib,path),"expected="+outputSha256+"\nchanged");await assert.rejects(traceCpanInstall({packageRoot:pkg,installRoot:lib}));
 });
