@@ -1,6 +1,7 @@
 /** @file Inspect an original Cargo component and verify its exact transitive runtime dependency. */
 import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
+import {hostPublicHash} from "../../src/analyze/host-records.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {readOwnedPerlCallbackVariantTar as readTar} from "../../tests/helpers/owned-perl-callback-result-variant-archives.mjs";
 import {rustLockPackages} from "../../tests/helpers/rust-task-install.mjs";
@@ -17,7 +18,14 @@ const one=xs=>{assert.equal(xs.length,1);return xs[0];};
  */
 export function rustWorkerCrate(bytes,receipt,name)
 {
-	assert.ok(["workshop","peer"].includes(name));assert.equal(receipt.packages.length,2);
+	assert.ok(["workshop","peer"].includes(name));
+	const {facts,files,ir,ev}=openRustHostCrate(bytes,receipt,name,true);
+	assert.equal(ev.selection.staticTaskOwner,"rust");
+	return {...facts,api:rustWorkerApi(files.get("src/lib.rs"),ir),workers:sha256(files.get("lean-bridge/generated-workers.lean"))};
+}
+/** Authenticate a host crate's registry dependency, inventory, native payloads and public IR. */
+export function openRustHostCrate(bytes,receipt,name,worker){
+	assert.equal(typeof worker,"boolean");assert.ok(["workshop","peer","inspector"].includes(name));assert.equal(receipt.packages.length,2);
 	const component=one(receipt.packages.filter(p=>p.role==="component")),provider=one(receipt.packages.filter(p=>p.role==="runtime"));
 	const runtime="lean-bridge-task-runtime",profile="native-rust-host-v1";
 	const [a,r]=[component,provider].map(p=>{assert.deepEqual([p.target,p.ecosystem,p.profile],["cargo","cargo",profile]);return one(p.artifacts);});
@@ -33,16 +41,19 @@ export function rustWorkerCrate(bytes,receipt,name)
 	assert.deepEqual(receipt.component,{id: name+"@1.0.0",name,version: "1.0.0"});
 	assert.match(meta.componentIdentity,/^[0-9a-f]{64}$/u);assert.match(meta.supportId,/^[0-9a-f]{64}$/u);
 	assert.equal(provider.version,"1.0.0-r"+meta.supportId);assert.equal(component.runtimeIdentity,provider.runtimeIdentity);
-	assert.deepEqual(one(receipt.profiles),{id: profile,runtimeIdentity: meta.runtimeIdentity,bindingIrSha256: hashBindingIr(ir)});
-	assert.equal(meta.runtimeIdentity,component.runtimeIdentity);assert.equal(meta.bindingIrSha256,hashBindingIr(ir));
-	assert.equal(ev.selection.staticTaskOwner,"rust");assert.equal(ev.hostImportsSourceSha256,sha256(files.get("lean-bridge/host-imports.json")));
+	const binding=worker?hashBindingIr(ir):hostPublicHash(ir);
+	assert.deepEqual(one(receipt.profiles),{id: profile,runtimeIdentity: meta.runtimeIdentity,bindingIrSha256: binding});
+	assert.equal(meta.runtimeIdentity,component.runtimeIdentity);assert.equal(meta.bindingIrSha256,binding);
+	assert.equal(ev.hostImportsSourceSha256,sha256(files.get("lean-bridge/host-imports.json")));
 	assert.equal(ev.sourceTreeSha256,receipt.source.treeSha256);assert.match(ev.compilerSha256,/^[0-9a-f]{64}$/u);
 	const lock=one(rustLockPackages(files.get("Cargo.lock").toString()).filter(p=>p.name===runtime));
 	assert.deepEqual(lock,{name: runtime,version: provider.version,source: "registry+https://github.com/rust-lang/crates.io-index",checksum: r.sha256});
 	const manifest=files.get("Cargo.toml").toString();
-	assert.equal(one(manifest.split("\n").filter(l=>l.startsWith(runtime+" = "))),runtime+' = { version = "='+provider.version+'", features = ["host-objects"] }');
-	const libs=[...files.keys()].filter(p=>p.startsWith("native/")).sort();assert.equal(libs.length,3);
-	for(const stem of ["rust_host","rust_host_domain","task_resources"])
+	assert.equal(one(manifest.split("\n").filter(l=>l.startsWith(runtime+" = "))),runtime+' = { version = "='+provider.version+'", '+(worker?"":"default-features = false, ")+'features = ["host-objects"] }');
+	assert.equal(files.has("lean-bridge/generated-workers.lean"),worker);
+	const stems=["rust_host","rust_host_domain",...worker?["task_resources"]:[]];
+	const libs=[...files.keys()].filter(p=>p.startsWith("native/")).sort();assert.equal(libs.length,stems.length);
+	for(const stem of stems)
 	{
 		const path=one(libs.filter(p=>new RegExp("^native/linux-x64/liblb_"+stem+"_[a-f0-9]{64}\\.so$","u").test(p)));
 		if(stem==="rust_host")assert.equal(path,"native/linux-x64/liblb_rust_host_"+meta.componentIdentity+".so");
@@ -51,6 +62,6 @@ export function rustWorkerCrate(bytes,receipt,name)
 		const elf=files.get(path);assert.deepEqual([...elf.subarray(0,6)],[127,69,76,70,2,1]);
 		assert.equal(elf.readUInt16LE(16),3);assert.equal(elf.readUInt16LE(18),62);
 	}
-	const api=rustWorkerApi(files.get("src/lib.rs"),ir);
-	return {api,component: a,runtime: r,componentIdentity: meta.componentIdentity,support: meta.supportId,binding: meta.bindingIrSha256,publicIr: meta.files["lean-bridge/binding-ir.json"].sha256,compiler: ev.compilerSha256,source: ev.sourceTreeSha256,reviewed: ev.reviewedSourceSha256,workers: meta.files["lean-bridge/generated-workers.lean"].sha256,libraries: Object.fromEntries(libs.map(p=>[p,meta.files[p].sha256]))};
+	return {files,ir,ev,facts:{component:a,runtime:r,componentIdentity:meta.componentIdentity,support:meta.supportId,binding:meta.bindingIrSha256,publicIr:meta.files["lean-bridge/binding-ir.json"].sha256,
+		compiler:ev.compilerSha256,source:ev.sourceTreeSha256,reviewed:ev.reviewedSourceSha256,libraries:Object.fromEntries(libs.map(p=>[p,meta.files[p].sha256]))}};
 }
