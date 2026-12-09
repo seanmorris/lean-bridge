@@ -5,13 +5,24 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addZendSignatureCells,zendSignatureKeys} from "../../scripts/lib/candidate-zend-signature-cells.mjs";
 import {addZendPacketCells,zendPacketKeys} from "../../scripts/lib/candidate-zend-packet-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
-test("the successful Zend packet suite counts each field once per author, never once per launch",()=>{
-	const m=new Map(),expected=["php-wasm/alias/ordinary-source/field","php-wasm/alias/reviewed-ir/field"];
-	assert.equal(addZendPacketCells(m,{},()=>assert.fail()),0);assert.equal(addZendPacketCells(m,ledger,read),2);assert.deepEqual([...m.keys()].sort(),expected);
-	const old=new Map([[expected[1],"existing"]]);assert.throws(()=>addZendPacketCells(old,ledger,read));assert.deepEqual([...old],[[expected[1],"existing"]]);
+test("each successful Zend packet field counts once per author, never once per launch or retry",()=>{
+	const m=new Map(),expected=["alias","list","variant"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"php-wasm/"+s+"/"+r+"/field"));
+	assert.equal(addZendPacketCells(m,{},()=>assert.fail()),0);assert.equal(addZendPacketCells(m,ledger,read),6);assert.deepEqual([...m.keys()].sort(),expected);
+	const old=new Map([[expected[5],"existing"]]);assert.throws(()=>addZendPacketCells(old,ledger,read));assert.deepEqual([...old],[[expected[5],"existing"]]);
+	const variantOnly={...ledger};delete variantOnly.zendPacketAliases;assert.equal(addZendPacketCells(new Map(),variantOnly,read),4);
 	const name="zend-packet-aliases";for(const edit of [r=>{r.rows[0].calls[0]=r.rows[0].calls[1];},r=>{r.packages["reviewed-ir"].coordinates.component.version="2.0.0";},r=>{r.rows[1].packet.members[0].member="other";}]){
 		const r=JSON.parse(read(name));edit(r);r.comparison=sha256(canonicalJson({candidate:r.candidate,verifier:r.verifier,suite:r.suite,test:r.test,rows:r.rows}));
 		assert.throws(()=>zendPacketKeys(r,"aliases"));
+	}
+});
+test("a substituted variant library, wrong member, lost launch, or the original failed job cannot justify the retry",()=>{
+	for(const mutate of [
+		r=>{delete r.packages["ordinary-source"].libs[Object.keys(r.packages["ordinary-source"].libs)[0]];},
+		r=>{r.rows[0].packet.members[1].shape="variant";},r=>{r.rows[1].calls.pop();},
+		r=>{r.rows[1].installed.checks=100;},r=>{r.hosted.job=148313525601;}
+	]){
+		const r=JSON.parse(read("zend-packet-variants"));mutate(r);r.comparison=sha256(canonicalJson({candidate:r.candidate,verifier:r.verifier,suite:r.suite,test:r.test,rows:r.rows}));
+		assert.throws(()=>zendPacketKeys(r,"variants"));
 	}
 });
 test("credit exactly the successful PHP-Wasm suites; overlap cannot partly alter the ledger",()=>{

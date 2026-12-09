@@ -44,7 +44,10 @@ export function zendPacketKeys(r,id){
 	}
 	assert.deepEqual([receipts.size,components.size],[2,2]);return keys;
 }
-const accepted={aliases:["zendPacketAliases","9ec492337a69ca82ffe3f2b4c37e3e3e0ab5c5a70a3ae67dc6ef47c1ea26409b"]};
+const accepted={
+	aliases:["zendPacketAliases","9ec492337a69ca82ffe3f2b4c37e3e3e0ab5c5a70a3ae67dc6ef47c1ea26409b"],
+	variants:["zendPacketVariants","55b65d5862fcbadf31fd485833122683f63928166e1d2ff27c73859cf55f7055"]
+};
 export function addZendPacketCells(exact,ledger,read){
 	return addPinnedSuiteCells(exact,ledger,read,{accepted,prefix:"zend-packet-",keys:zendPacketKeys});
 }

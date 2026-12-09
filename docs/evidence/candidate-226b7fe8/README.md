@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,314 of 6,732 cases**. Of the 418 without an installed receipt, 384 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,318 of 6,732 cases**. Of the 414 without an installed receipt, 380 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [PHP-Wasm variants retry](https://github.com/seanmorris/lean-bridge/actions/runs/48309775409/job/148323541342) adds four [packet-field cases](zend-packet-variants.json). The PHP caller round-tripped a variant in `Packet.current` and a list of variants in `Packet.events`. The two authoring routes each passed 37,701 assertions per execution mode using the installed Node and Chromium clients before and after relocation. Replay with `node scripts/replay-candidate-zend-packets.mjs "$CANDIDATE_CHECKOUT" variants build/zend-packet-variants-replay.json`.
 
 The [CPAN job](https://github.com/seanmorris/lean-bridge/actions/runs/48303958429/job/148303338891) adds ten Perl signatures. The [defaults caller](cpan-defaults.json) distinguished an omitted argument from explicit `undef` and zero. The [dependent caller](cpan-dependent.json) passed and failed a 130-bit value by changing its bound. The [specialization caller](cpan-specializations.json) checked Lean’s chosen instance and that Perl exposes only concrete calls. Each suite ran on threaded and unthreaded Perl 5.36.3 and 5.38.2, with both prebuilt XS and the XS-only fallback, before and after relocation. Replay a suite with `node scripts/replay-candidate-perl-signatures.mjs "$CANDIDATE_CHECKOUT" defaults build/cpan-defaults-replay.json`; substitute `dependent` or `specializations` and use a new output file for each.
 
