@@ -1,0 +1,99 @@
+{
+  "accepted": "b4b76e0af734bca9e02b93858f6c1b9432291292fba5af08d80d4903c6759592",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "rows": [
+    {
+      "api": "70b0474c8901a1d102dc26dc9727f473cef4c94b7ff88e039fc5f39d2778f19f",
+      "binding": "ef743120b5ae594616b901aa74a2fb266a81e8ac992119d8f4f4780eb6fae1c0",
+      "callback": {
+        "argument": "proved Claim",
+        "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+        "export": "lean:OwnedCheckedRecords.withClaimCallback",
+        "reply": "OwnedCheckedRecords.mkClaim"
+      },
+      "caller": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+      "composer": "74f7736f6364f7b75f7de091322b6a60056f97bb873d5a3c2f9f0c8e67f5f035",
+      "constructor": "OwnedCheckedRecords.mkClaim",
+      "erased": "bounded",
+      "fields": [
+        "holder",
+        "quota"
+      ],
+      "npm": "cae4c04e1ffbf909d52552b1e3c473d877205fd4cf19b6a53e3c586ffe35136b",
+      "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+      "receipt": "40bc4facfb174039e17f0742ae27f529f499f92357f2014e8bc187157cb5cd9c",
+      "record": "lean:OwnedCheckedRecords.Claim",
+      "route": "ordinary-full",
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "cd6e0db3ef233f544f0b4c283f3b95e2b123785f3dd6970205d3b77ccb4c821c"
+    },
+    {
+      "api": "369c764304342f3da2852c5959951dd29c63af39752fce82bd598a884850747a",
+      "binding": "475a9cccf3196ae11b0c0fb59f4a9a2322332813390e6d6019edeb447ab7932e",
+      "callback": null,
+      "caller": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+      "composer": "ccd9c9e91ac7b84e89f2ef2dbe38ef8575f829dd43913767e5fc19a6fa7f6eb0",
+      "constructor": null,
+      "erased": "bounded",
+      "fields": [
+        "holder",
+        "quota"
+      ],
+      "npm": "2979e8907d46c858eb2faa189ee52a5bac7d0173504b04c0c744eba9c886b872",
+      "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+      "receipt": "c047af28f74bb255b80f8865bb19699369bbc05767ddcf10f75fc9f9c03835ea",
+      "record": "lean:OwnedCheckedRecords.Claim",
+      "route": "ordinary-result-only",
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "58e9a02d09499cf3d265c663c390b952d36633e612c171551c9f5ed37defa819"
+    },
+    {
+      "api": "70b0474c8901a1d102dc26dc9727f473cef4c94b7ff88e039fc5f39d2778f19f",
+      "binding": "9183cbec6189a9f76291a2b30ab44444bd2d6a0f0cb0cbc0aab7a9ceb51a003c",
+      "callback": {
+        "argument": "proved Claim",
+        "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+        "export": "lean:OwnedCheckedRecords.withClaimCallback",
+        "reply": "OwnedCheckedRecords.mkClaim"
+      },
+      "caller": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+      "composer": "37daa3303144c55535eb9bec540c68aff5544d45698adfa468e680e4e5a94ccb",
+      "constructor": "OwnedCheckedRecords.mkClaim",
+      "erased": "bounded",
+      "fields": [
+        "holder",
+        "quota"
+      ],
+      "npm": "a369a43bda19a833538d3c5c9ec5e69aacefa2b91e4780c9f8d78a8f739e625f",
+      "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+      "receipt": "052e06062b264feb7cbd7348692931ecaee1e79d5fc75dc5c8a8f9a062ab136b",
+      "record": "lean:OwnedCheckedRecords.Claim",
+      "route": "reviewed-full",
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "76a30c294d5bc4f41a687304ac0c77949160ab9f09ce5cf98cc3fdd7423f14a0"
+    },
+    {
+      "api": "369c764304342f3da2852c5959951dd29c63af39752fce82bd598a884850747a",
+      "binding": "d39a8b6c4658aab04158365128076df65708dd84e8f2133fffcf334d09e4a8a5",
+      "callback": null,
+      "caller": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+      "composer": "baa5856e7ef93047704e64b25ff033f47e38d97639336e5e0c585488a756e466",
+      "constructor": null,
+      "erased": "bounded",
+      "fields": [
+        "holder",
+        "quota"
+      ],
+      "npm": "91ca01e66a4b9857b1daf47625a603aba426b3bab433995c22ca43de71ae487f",
+      "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+      "receipt": "bc5e35879636806c12eba72dfd71808c155f411dc83764ed60a1d8504624995a",
+      "record": "lean:OwnedCheckedRecords.Claim",
+      "route": "reviewed-result-only",
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "23b6515c47037c5f9648c809d5744e60752d40edaa3129004a2638f7e960912f"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "owned-php-wasm-installed-proof-field",
+  "shapes": "e0a2929c2c7a3f80419d3edb7cffd61703c2e918b03917f58d2c7af2d35502e8"
+}

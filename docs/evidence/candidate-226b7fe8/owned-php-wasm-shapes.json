@@ -1,0 +1,90 @@
+{
+  "accepted": "b4b76e0af734bca9e02b93858f6c1b9432291292fba5af08d80d4903c6759592",
+  "callers": {
+    "contexts": "2bfb8fcae2fc04f1941d10a8b151c99d63e4805ad885dd133c2d97d2032d9638",
+    "full": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+    "result-only": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "originalReport": "588a66dd1d4b7710f528a0723f54fac74b774f4197cfb36675869814d919a616",
+  "rows": [
+    {
+      "binding": "ef743120b5ae594616b901aa74a2fb266a81e8ac992119d8f4f4780eb6fae1c0",
+      "checks": 194,
+      "chromium": 32,
+      "contexts": "46979debb135dca31c0ce66b1e800ecb79080680f2c86bfcb78c93728b817980",
+      "node": 32,
+      "peerReceipt": "7f573c6cfe5f580ec1a2d3815664e8fb261ee6246c5ae63aecaec2998c6aeff7",
+      "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+      "receipt": "40bc4facfb174039e17f0742ae27f529f499f92357f2014e8bc187157cb5cd9c",
+      "rejections": 45,
+      "route": "ordinary-full",
+      "runner": "12144e11b6b2d60cea57d8af368e8a12d16f90c85ac3e095d0b2c024eed656db",
+      "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+      "sites": {
+        "parameter": "serial/0",
+        "resourceField": "Claim.holder",
+        "result": "newTicket/result",
+        "subtypeField": "Grant.weight"
+      }
+    },
+    {
+      "binding": "9183cbec6189a9f76291a2b30ab44444bd2d6a0f0cb0cbc0aab7a9ceb51a003c",
+      "checks": 194,
+      "chromium": 32,
+      "contexts": "0ed4d49f5853e12327a6bd03a849b4a6c97ba3af5c3ea3f9e7e556641801e11a",
+      "node": 32,
+      "peerReceipt": "47753f04a98564c20208550a9cf07d6b40c69b1e6d3f9e7b1ca29d89b9fc3307",
+      "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+      "receipt": "052e06062b264feb7cbd7348692931ecaee1e79d5fc75dc5c8a8f9a062ab136b",
+      "rejections": 45,
+      "route": "reviewed-full",
+      "runner": "e3e80098513927f84464689c4a813f69960db70e94dc7ba85c44cc74ab27b97b",
+      "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+      "sites": {
+        "parameter": "serial/0",
+        "resourceField": "Claim.holder",
+        "result": "newTicket/result",
+        "subtypeField": "Grant.weight"
+      }
+    },
+    {
+      "binding": "475a9cccf3196ae11b0c0fb59f4a9a2322332813390e6d6019edeb447ab7932e",
+      "checks": 31,
+      "chromium": 32,
+      "contexts": "68548bea3887bb0d4a7a7a5fd9ef6311db57b808efe3eacf9f5c87ecec1634f0",
+      "node": 32,
+      "peerReceipt": "7f573c6cfe5f580ec1a2d3815664e8fb261ee6246c5ae63aecaec2998c6aeff7",
+      "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+      "receipt": "c047af28f74bb255b80f8865bb19699369bbc05767ddcf10f75fc9f9c03835ea",
+      "rejections": 12,
+      "route": "ordinary-result-only",
+      "runner": "7afab9352bcfbd8944ad6ead5f0dfaaa0f92035ac41e9e353c3066b7ffbae9d7",
+      "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+      "sites": {
+        "parameter": "serial/0",
+        "result": "newTicket/result"
+      }
+    },
+    {
+      "binding": "d39a8b6c4658aab04158365128076df65708dd84e8f2133fffcf334d09e4a8a5",
+      "checks": 31,
+      "chromium": 32,
+      "contexts": "b4dac7fb7560404ca71475c38ba1f4af23197b5d55383e35a105d356d396336c",
+      "node": 32,
+      "peerReceipt": "47753f04a98564c20208550a9cf07d6b40c69b1e6d3f9e7b1ca29d89b9fc3307",
+      "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+      "receipt": "bc5e35879636806c12eba72dfd71808c155f411dc83764ed60a1d8504624995a",
+      "rejections": 12,
+      "route": "reviewed-result-only",
+      "runner": "2c3c3b83747d49075ebdcc36e56b3181a8edc086d0d4efe66549fc3b7d0285d3",
+      "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+      "sites": {
+        "parameter": "serial/0",
+        "result": "newTicket/result"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "owned-php-wasm-installed-shapes"
+}

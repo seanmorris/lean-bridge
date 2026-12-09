@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
-import {ownedPhpWasmAllPositions,ownedPhpWasmPositions} from "../../scripts/lib/candidate-owned-php-wasm-positions.mjs";
+import {addOwnedPhpWasmCells,ownedPhpWasmAllPositions,ownedPhpWasmPositions} from "../../scripts/lib/candidate-owned-php-wasm-positions.mjs";
 import {erasedClaim,erasedClaimCallback} from "../../scripts/lib/candidate-owned-php-wasm-proof.mjs";
 import {ownedPhpWasmModelSites} from "../../scripts/lib/candidate-owned-php-wasm-shapes.mjs";
 
@@ -16,6 +16,19 @@ const control = {
 	report: "27eee3000472fe596f424541f3c718ffdd80f8442103ced1b1d4b9c0dbb66f56",
 	tap: "74d4e61f8b7ec6424469fc7c26b6049d3fbc4a2b5746146edec5d0d3c5c8d2ab"
 };
+
+test("the release ledger credits only the 24 independent PHP-Wasm cases linked from the original upload",()=>{
+	const root=new URL("../../docs/evidence/candidate-226b7fe8/",import.meta.url),read=name=>readFileSync(new URL(name+".json",root)),ledger=JSON.parse(read("ledger"));
+	assert.equal(ledger.ownedPhpWasm.origin.archive,"20c524faf73303bb24a4122adc3cbb65a2385e915c4ae64dbad74ba5a175a0f4");
+	const exact=new Map();assert.equal(addOwnedPhpWasmCells(exact,ledger,read),24);
+	for(const path of ["ordinary-source","reviewed-ir"]) {
+		const at=(shape,pos)=>exact.get(["php-wasm",shape,path,pos].join("/"))?.evidence;
+		assert.equal(at("checked-record","parameter"),"owned-php-wasm");assert.equal(at("subtype","field"),"owned-php-wasm-shapes");
+		assert.equal(at("proof","callback-result"),"owned-php-wasm-proof");assert.equal(at("resource","callback-result"),undefined);assert.equal(at("proof","result"),undefined);
+	}
+	assert.throws(()=>addOwnedPhpWasmCells(exact,ledger,read));assert.equal(exact.size,24);
+	const stale=new Map();assert.throws(()=>addOwnedPhpWasmCells(stale,ledger,n=>n==="owned-php-wasm"?bytes:read(n)));assert.equal(stale.size,0);
+});
 
 test("a Ticket inside a Claim is not a direct Ticket parameter or a Ticket callback", () => {
 	const ticket = {kind: "resource", name: "OwnedCheckedRecords.Ticket", lean: "OwnedCheckedRecords.Ticket"};

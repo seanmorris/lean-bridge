@@ -174,19 +174,17 @@ node scripts/replay-candidate-perl-callables.mjs --structured 48101585950 147602
 
 ### Collecting the remaining owned checked-record evidence
 
-The [PHP-Wasm original run](https://github.com/seanmorris/lean-bridge/actions/runs/48194794341) builds
-ordinary and reviewed packages in full and result-only modes. After it succeeds, authenticate and
-replay the original upload in a new directory:
+The [PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48194794341/job/147931636462) built and tested ordinary and reviewed packages in full and result-only modes. Its authenticated upload adds **24 cases**: 10 [checked-record cases](owned-php-wasm.json), 6 resource and 2 subtype [cases](owned-php-wasm-shapes.json), and 6 [proof-erasure cases](owned-php-wasm-proof.json). To reproduce them in a new directory:
 
 ```sh
 node scripts/check-php-wasm-candidate.mjs --with-shapes 226b7fe8db2bfef130b0587bcfabd9b218e1f759 48194794341 build/checked-php-wasm-48194794341
 ```
 
-The replay checks Composer and npm archives, both CLI builds, the compiled Lean source, and the installed PHP callers in Node and Chromium. The [position check](../../../scripts/lib/candidate-owned-php-wasm-positions.mjs) binds the resulting compact receipt to its original job and upload. It covers checked records only: parameter, result, field and both callback directions. A historical receipt or a successful CI step without the verified upload adds no cases.
+The replay checks Composer and npm archives, both CLI builds, the compiled Lean source, and the installed PHP callers in Node and Chromium. The [position check](../../../scripts/lib/candidate-owned-php-wasm-positions.mjs) binds each receipt to that job and upload. The primary receipt covers checked records in parameters, results, fields and both callback directions.
 
 `--with-shapes` also writes `owned-shapes.json` from those same original bytes. It distinguishes the Ticket returned by `newTicket`, the Ticket passed directly to `serial`, and the Ticket inside `Claim.holder`. The independent component supplies wrong-owner inputs; closing it invalidates its own Tickets without invalidating its peer's. The caller also distinguishes a zero `Grant.weight` from a valid weight that violates the outer grant limit. This checks the subtype field, not a standalone subtype parameter or a Ticket callback.
 
-The same command writes `owned-proof.json` for `Claim.bounded`, Lean's proof that the quota does not exceed the ticket's serial number. The installed caller constructs a claim with just the holder and quota; Lean rejects an excessive quota. The replay checks the original Lean module, the erased-field entry in the packaged binding, and the identical PHP class in the Composer ZIP and npm tarball. The result-only API can return a claim but cannot test an incoming one. Both author routes need their full and result-only packages. None of these cases count until the candidate's own receipts pass.
+The same command writes `owned-proof.json` for `Claim.bounded`, Lean's proof that the quota does not exceed the ticket's serial number. The installed caller constructs a claim with just the holder and quota; Lean rejects an excessive quota. The replay checks the original Lean module, the erased-field entry in the packaged binding, and the identical PHP class in the Composer ZIP and npm tarball. The result-only API can return a claim but cannot test an incoming one.
 
 The full API also passes that proof-free claim to a PHP callback. PHP reads the holder and returns a new quota; Lean runs `mkClaim` on the reply and rejects it if the quota is too high. This covers proof erasure on both sides of the callback. It does not export a standalone proof result, and the callback takes a claim, not a bare ticket.
 
