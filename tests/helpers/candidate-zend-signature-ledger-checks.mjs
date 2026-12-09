@@ -3,7 +3,17 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addZendSignatureCells,zendSignatureKeys} from "../../scripts/lib/candidate-zend-signature-cells.mjs";
+import {addZendPacketCells,zendPacketKeys} from "../../scripts/lib/candidate-zend-packet-cells.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+test("the successful Zend packet suite counts each field once per author, never once per launch",()=>{
+	const m=new Map(),expected=["php-wasm/alias/ordinary-source/field","php-wasm/alias/reviewed-ir/field"];
+	assert.equal(addZendPacketCells(m,{},()=>assert.fail()),0);assert.equal(addZendPacketCells(m,ledger,read),2);assert.deepEqual([...m.keys()].sort(),expected);
+	const old=new Map([[expected[1],"existing"]]);assert.throws(()=>addZendPacketCells(old,ledger,read));assert.deepEqual([...old],[[expected[1],"existing"]]);
+	const name="zend-packet-aliases";for(const edit of [r=>{r.rows[0].calls[0]=r.rows[0].calls[1];},r=>{r.packages["reviewed-ir"].coordinates.component.version="2.0.0";},r=>{r.rows[1].packet.members[0].member="other";}]){
+		const r=JSON.parse(read(name));edit(r);r.comparison=sha256(canonicalJson({candidate:r.candidate,verifier:r.verifier,suite:r.suite,test:r.test,rows:r.rows}));
+		assert.throws(()=>zendPacketKeys(r,"aliases"));
+	}
+});
 test("credit exactly the successful PHP-Wasm suites; overlap cannot partly alter the ledger",()=>{
 	const m=new Map(),want=["optional-parameter","dependent","generic","implicit","instance"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"php-wasm/"+s+"/"+r+"/signature")).sort();
 	assert.equal(addZendSignatureCells(m,{},()=>assert.fail()),0);assert.equal(addZendSignatureCells(m,ledger,read),10);assert.deepEqual([...m.keys()].sort(),want);

@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,300 of 6,732 cases**. Of the 432 without an installed receipt, 398 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,302 of 6,732 cases**. Of the 430 without an installed receipt, 396 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [wasm32 PHP alias job](https://github.com/seanmorris/lean-bridge/actions/runs/48306895716/job/148313525601) supplies two [alias-field cases](zend-packet-aliases.json). Its installed PHP clients passed a packet into Lean and checked that its count increased without changing the original. Both author routes were built twice; the applications ran in Node and Chromium using the shipped npm and Composer packages. Replay with `node scripts/replay-candidate-zend-packets.mjs "$CANDIDATE_CHECKOUT" aliases build/zend-packet-aliases-replay.json`. The variant step in this job failed a verifier check and does not count.
 
 The [Java and Kotlin async-iterator receipt](jvm-async-iterators.json) covers four cases from the [installed Maven runs](https://github.com/seanmorris/lean-bridge/actions/runs/48272087269/job/148192240287). Java requested one item at a time and checked exhaustion and typed pull failures. Kotlin collected the same Lean cursor as a Flow, stopped early, and checked that a closed publisher failed. Both applications ran before and after relocation with either package loaded first. Replay the original releases with `node scripts/replay-candidate-jvm-worker-delivery.mjs "$CANDIDATE_CHECKOUT" build/jvm-cursors-replay.json --async-iterator`. This receipt does not cover synchronous iteration.
 

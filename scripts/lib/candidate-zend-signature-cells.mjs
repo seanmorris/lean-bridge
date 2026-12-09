@@ -13,6 +13,7 @@ import {composerDeclarations,composerSignatures} from "./candidate-composer-sign
 import {zendSignaturePins,zendSignatureSettings,zendSignatureHost as host} from "./candidate-zend-signatures.mjs";
 import {zendProducerFor} from "./candidate-zend-signature-origin.mjs";
 import {checkZendSignatureClient} from "./candidate-zend-signature-replay.mjs";
+import {addPinnedSuiteCells} from "./candidate-pinned-suite-cells.mjs";
 
 const hash=x=>sha256(canonicalJson(x)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),pos=n=>assert.ok(Number.isSafeInteger(n)&&n>0);
 const shapes={defaults:["optional-parameter"],dependent:["dependent"],specializations:["generic","implicit","instance"]};
@@ -62,12 +63,5 @@ const accepted={
 	specializations:["zendFiniteSignatures","10a794d90473e622b94ad11a9c93c22fc2d4bfd4a37ec440e4e0c903a872f23e"]
 };
 export function addZendSignatureCells(exact,ledger,read){
-	const additions=new Map();
-	for(const [id,[key,pinned]] of Object.entries(accepted)){
-		const p=ledger[key];if(!p)continue;assert.equal(ledger.candidate,corpusCandidate);
-		const name="zend-"+id,b=read(name),r=JSON.parse(b);assert.equal(b.toString(),canonicalJson(r));assert.equal(sha256(b),pinned);assert.equal(p.sha256,pinned);
-		assert.deepEqual([p.comparison,p.hosted,p.log],[r.comparison,r.hosted,r.log]);pos(p.voComment);
-		for(const k of zendSignatureKeys(r,id)){assert.ok(!exact.has(k)&&!additions.has(k),k);additions.set(k,{evidence:name,voComment:p.voComment});}
-	}
-	for(const [k,v] of additions)exact.set(k,v);return additions.size;
+	return addPinnedSuiteCells(exact,ledger,read,{accepted,prefix:"zend-",keys:zendSignatureKeys});
 }

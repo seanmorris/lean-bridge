@@ -15,10 +15,12 @@ import {checkContainerAuthor} from "./lib/candidate-native-container-author.mjs"
 import {openZendPackages,checkInstalledZendDeployment} from "./lib/candidate-zend-direct-fin-replay.mjs";
 import {checkPhpWasmBuild} from "./lib/candidate-php-wasm-build.mjs";
 import {zendPacketMembers,zendPacketSuites} from "./lib/candidate-zend-packet-fields.mjs";
-import {checkZendPacketOrigin,zendPacketProducer as lane,zendPacketUpload} from "./lib/candidate-zend-packet-origin.mjs";
+import {checkZendPacketOrigin,zendPacketProducerFor,zendPacketUpload} from "./lib/candidate-zend-packet-origin.mjs";
+import {zendPacketKeys} from "./lib/candidate-zend-packet-cells.mjs";
 
 const [checkout,id,out,saved,...extra]=process.argv.slice(2),suite="php-wasm-"+id;
 assert.ok(checkout&&out&&!extra.length&&Object.hasOwn(zendPacketSuites,suite),"Expected CHECKOUT aliases|variants NEW_RECEIPT [ORIGINAL_ZIP]");
+const lane=zendPacketProducerFor(id);
 const cwd=await realpath(checkout),output=resolve(out),zip=saved&&await realpath(saved);
 const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href),helper=n=>load("tests/helpers/"+n+".mjs");
 const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
@@ -70,5 +72,5 @@ await withBoundedCandidateArchive(a,zip,240,async root=>{
 	assert.notEqual(c.rows[0].receipt,c.rows[1].receipt);assert.notEqual(packages[routes[0]].archives.component,packages[routes[1]].archives.component);
 	assert.deepEqual(members[routes[0]],members[routes[1]]);clean();
 	const compact={...c,schemaVersion:1,scope:"installed-php-wasm-packet-fields",source:sha256(source),originals,packages,comparison,log:sha256(log),hosted:{run:run.id,attempt:1,job:job.id,conclusion:job.conclusion,upload:a.id,digest:a.digest,bytes:a.size_in_bytes}};
-	await writeFile(output,canonicalJson(compact),{flag:"wx"});console.log(suite+" original archive: "+hash(compact));
+	zendPacketKeys(compact,id);await writeFile(output,canonicalJson(compact),{flag:"wx"});console.log(suite+" original archive: "+hash(compact));
 });
