@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,174 of 6,732 cases**. Of the 558 without an installed receipt, 524 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+The ledger records installed behavior for **6,178 of 6,732 cases**. Of the 554 without an installed receipt, 520 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. This measures behavior coverage, not release readiness.
+
+The [Java and Kotlin field job](https://github.com/seanmorris/lean-bridge/actions/runs/48267844555/job/148177717955) adds four host-object field cases. Both callers checked that `Gauge.flip` returned the same two objects in opposite fields, and both compilers rejected a record containing the wrong object type. Maven selected the component JAR, its POM and its dependencies offline. The compiled callers then ran from a second location with only those JARs and a Java runtime, after the test removed its original project and repository. The [receipt](jvm-host-fields.json) covers two independent builds on each authoring route. Replay with `node scripts/replay-candidate-jvm-host-fields.mjs build/replayed-jvm-fields.json`.
 
 The [C# field job](https://github.com/seanmorris/lean-bridge/actions/runs/48265693332/job/148170407564) adds two host-object field cases. On both authoring routes, `Gauge.flip` returned the original C# objects in opposite fields. A caller using the wrong object type failed to compile. Four offline NuGet installs took place after removing the author project; each compiled app moved again and ran without an SDK. The [receipt](clr-host-fields.json) ties the deployed assemblies and native libraries to their package bytes. Verify the five original uploads with `node scripts/replay-candidate-clr-host-fields.mjs build/replayed-clr-fields.json`.
 
