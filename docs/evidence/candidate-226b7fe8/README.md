@@ -146,6 +146,16 @@ It requires both original uploads from the [targeted run](https://github.com/sea
 Use `--preflight` in place of the output path to check just the author inputs.
 Preflight does not qualify an installed package.
 
+The paired C11/GMP and C++20 [archive replay](../../../scripts/replay-candidate-native-recursive.mjs)
+checks each language's shipped header and shared libraries. It also checks the process
+that linked both packages: loading C first and loading C++ first must each initialize
+the runtime once. To check the [original paired run](https://github.com/seanmorris/lean-bridge/actions/runs/48242569201)
+after it uploads its packages:
+
+```sh
+node scripts/replay-candidate-native-recursive.mjs "$CANDIDATE_CHECKOUT" build/native-recursive-replay.json
+```
+
 The [portable specialization receipt](portable-specializations.json) adds **18 signature cases**:
 generic functions, implicit arguments and instance selection in Python, Ruby and Rust,
 from both ordinary Lean source and a separately supplied binding. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48178908106/job/147876255207)
