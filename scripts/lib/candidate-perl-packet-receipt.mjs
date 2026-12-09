@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {addPinnedSuiteCells} from "./candidate-pinned-suite-cells.mjs";
 import {packetOrigin,packetSpec,checkPacketTrial} from "./candidate-perl-packet-replay.mjs";
 import {perlPacketPins,perlPacketSpec} from "./candidate-perl-packet-fields.mjs";
 const hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[a-f0-9]{64}$/u);
@@ -54,4 +55,11 @@ export function perlPacketReceiptKeys(r){
 	assert.equal(receipts.size,6);assert.deepEqual(comparison,r.comparison);
 	assert.equal(hash({builds,comparison,uploads,log:r.log,hosted:r.hosted}),packetHostedHash,"original CPAN run/ABI evidence mismatch");
 	assert.equal(keys.length,10);assert.equal(new Set(keys).size,10);return keys;
+}
+export const packetReceiptHash="0f4cf8c4962d6d162bcf83b832bca5858d66d1b1fdb431e9933996f438acb324";
+export const packetVerification={run:48406125757,job:148668753659,artifact:16337730074,bytes:81541,
+	zip:"sha256:3bfd103dcde4efa536e4c173c4383a1fee24677e97254c31f5335ee1aa96a370",log:"aa52379dcf66a562de46d38d228a22a5b6ec2c8bdfb8f01ae0ef9ecd3fb803cb"};
+export function addPerlPacketCells(exact,ledger,read){
+	if(ledger.perlPacketFields)assert.deepEqual(ledger.perlPacketFields.verification,packetVerification);
+	return addPinnedSuiteCells(exact,ledger,read,{accepted:{"perl-packet-fields":["perlPacketFields",packetReceiptHash]},prefix:"",keys:perlPacketReceiptKeys});
 }

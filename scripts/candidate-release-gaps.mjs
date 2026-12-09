@@ -102,6 +102,7 @@ import {addJvmRecursiveFieldCells} from "./lib/candidate-jvm-recursive-field-cel
 import {addClrImmediateCells} from "./lib/candidate-clr-immediate-cells.mjs";
 import {addDirectSubtypeCells} from "./lib/candidate-direct-subtype-receipts.mjs";
 import {addEnvelopeCells} from "./lib/candidate-envelope-receipts.mjs";
+import {addPerlPacketCells} from "./lib/candidate-perl-packet-receipt.mjs";
 import {addPythonHostFieldCells} from "./lib/candidate-python-host-field-cells.mjs";
 import {addPortableOwnedFieldCells} from "./lib/candidate-portable-owned-field-cells.mjs";
 import {addPerlWorkerCells} from "./lib/candidate-perl-worker-cells.mjs";
@@ -248,6 +249,7 @@ if(key==="226b7fe8")
 	addClrImmediateCells(exact,ledger,read);
 	addDirectSubtypeCells(exact,ledger,read);
 	addEnvelopeCells(exact,ledger,read);
+	addPerlPacketCells(exact,ledger,read);
 	addPythonHostFieldCells(exact,ledger,read);
 	addPortableOwnedFieldCells(exact,ledger,read);
 	addPerlWorkerCells(exact,ledger,read);

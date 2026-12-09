@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
-import {perlPacketReceiptKeys} from "./lib/candidate-perl-packet-receipt.mjs";
+import {perlPacketReceiptKeys,packetReceiptHash,packetVerification as verified} from "./lib/candidate-perl-packet-receipt.mjs";
 const [dest,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
 const spec={verifier:"76892e19adde38efb3648bbd0b743d9dbb683470",tag:"ci/vo1224-perl-packet-fields-replay/",workflow:"candidate-perl-packet-fields-replay.yml",
 	title:"Reopen both CPAN packet handoffs and reinstall on four Perl ABIs",
@@ -16,7 +16,8 @@ const spec={verifier:"76892e19adde38efb3648bbd0b743d9dbb683470",tag:"ci/vo1224-p
 		const ordered=["compounds","aliases","variants"].flatMap(s=>["ordinary-source","reviewed-ir"].map(route=>s+"/"+route+": authenticated both CPAN handoffs and reran all eight installed callers"));
 		ordered.push(complete[0]);assert.deepEqual(events.filter(e=>ordered.includes(e)),ordered);return {series:{},comparison};
 	}};
-const ids={run:48406125757,job:148668753659},origin=fetchCandidateTrialOrigin(spec,ids),a=origin.uploads.receipt;
+const ids={run:verified.run,job:verified.job},origin=fetchCandidateTrialOrigin(spec,ids),a=origin.uploads.receipt;
+assert.deepEqual([a.id,a.size_in_bytes,a.digest,origin.log,origin.comparison],[verified.artifact,verified.bytes,verified.zip,verified.log,packetReceiptHash]);
 const bytes=await withBoundedCandidateArchive(a,null,16,async root=>{
 	assert.deepEqual(await readdir(root),["receipt.json"]);const raw=await readFile(join(root,"receipt.json")),r=JSON.parse(raw);
 	assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),origin.comparison);
