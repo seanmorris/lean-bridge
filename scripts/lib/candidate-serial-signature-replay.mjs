@@ -37,6 +37,7 @@ export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,
 		if(reviewed){const v=model.sourceIdentity.reviewedBindingIr;assert.deepEqual([v.path,v.sourceSha256,v.source],["api.binding-ir.json",pins.reviewSha,canonicalJson(review)]);}
 		let contract=declarations(model.bindingIr);
 		if(lane.checkModel)lane.checkModel(model,contract);
+		if(lane.contractFromModel)contract=lane.contractFromModel(model,route);
 		if(defaults){
 			contract=await lane.defaults({dir,model,reviewed});
 		}else if(id==="dependent"){

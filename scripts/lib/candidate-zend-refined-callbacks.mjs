@@ -89,8 +89,9 @@ export async function zendCallbackInputs(cwd,suite){
 		check(model,review,routes[route]);
 		const found=zendRefinedCallbackSites(suite,model);assert.equal(hash(found),zendCallbackPins[suite].sites);return found;
 	};
+	const configFor=route=>{assert.ok(Object.hasOwn(routes,route));return helper[s.prefix+"PhpWasmConfiguration"](routes[route]);};
 	const configure=async(root,route)=>{
-		assert.ok(Object.hasOwn(routes,route));const config=helper[s.prefix+"PhpWasmConfiguration"](routes[route]);
+		const config=configFor(route);
 		await cp(join(cwd,dir),root,{recursive:true,errorOnExist:true,force:false});
 		await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(config),{flag:"wx"});
 		if(route==="reviewed-ir")await writeFile(join(root,"api.binding-ir.json"),canonicalJson(review),{flag:"wx"});
@@ -100,7 +101,7 @@ export async function zendCallbackInputs(cwd,suite){
 	sources["verifier:installed-boundary.php"]=sha256(boundary);
 	assert.equal(hash(sources),zendCallbackInstallSources[suite]);
 	const symbol=s.prefix==="callbackFin"?"CallbackFin":"CallbackSubtype";
-	return {sources,review,source,helper,load,configure,checkModel,client:{"php-wasm":source},bounds:{"php-wasm":boundary},
+	return {sources,review,source,helper,load,configure,config:configFor,checkModel,client:{"php-wasm":source},bounds:{"php-wasm":boundary},
 		request:helper[s.prefix+"PhpWasmRequest"],settings:{"php-wasm":helper[s.prefix+"PhpWasmSettings"]},
 		adapt:(b,mode)=>helper["adapt"+symbol+"PhpWasm"](b.toString(),mode),checkOriginal:helper["check"+symbol+"PhpWasmExecutions"]};
 }
