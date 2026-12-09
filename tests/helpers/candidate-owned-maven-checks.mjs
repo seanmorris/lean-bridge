@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {addOwnedManagedCells} from "../../scripts/lib/candidate-owned-installed-cells.mjs";
 import {mavenOwnedCaller,mavenOwnedSignatures} from "../../scripts/lib/candidate-owned-maven-api.mjs";
 
 /**
@@ -40,6 +42,28 @@ test("JVM callback and payload descriptors belong to the selected compiled facad
 			, listing(p==="java"?"kotlin":"java",true)
 			, limited])assert.throws(()=>mavenOwnedSignatures(p,true,invalid));
 		assert.throws(()=>mavenOwnedSignatures(p,false,full));
+	}
+});
+
+test("the original Maven archives add twenty distinct Java/Kotlin positions and cannot swap installed callers",()=>{
+	const load=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const ledger=JSON.parse(load("ledger")),raw=load("owned-maven"),m=new Map();
+	assert.equal(addOwnedManagedCells(m,ledger,load,"jvm"),20);
+	for(const p of ["java","kotlin"]) for(const route of ["ordinary-source","reviewed-ir"])
+	{
+		assert.ok(m.has(p+"/resource/"+route+"/field"));assert.ok(m.has(p+"/proof/"+route+"/callback-result"));
+		assert.ok(!m.has(p+"/resource/"+route+"/result"));
+	}
+	for(const mutate of [
+		r=>{r.sites.rows[0].clients.java=r.sites.rows[0].clients.kotlin;}
+		, r=>{r.hosted.job++;}
+		, r=>{r.observations[1].routes[2]=r.observations[1].routes[0];}
+		, r=>{r.sites.rows[0].contract.callback=null;}
+	])
+	{
+		const r=JSON.parse(raw);mutate(r);
+		const changed=Buffer.from(canonicalJson(r)),pin={...ledger.ownedMaven,receipt: sha256(changed)},none=new Map();
+		assert.throws(()=>addOwnedManagedCells(none,{...ledger,ownedMaven: pin},()=>changed,"jvm"));assert.equal(none.size,0);
 	}
 });
 

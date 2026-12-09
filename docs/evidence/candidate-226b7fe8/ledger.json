@@ -1,6 +1,41 @@
 {
   "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
   "inventoryBlob": "9d53f1ca9575d4c2b518f2d8ed9e8762df976538",
+  "ownedMaven": {
+    "run": 48206874813,
+    "job": 147972868632,
+    "receipt": "b4ebc5ab8c7086f1cebb96a5e74f0cfcd0c898055e18a97c43d108d777a9f8c9",
+    "log": "997ba4f69b6adc84e6d639d6f6a795087163cb9eb969f04eee747fbd151ebe71",
+    "comparison": "63f54a689db368318e075c370c2a1607c9e9730fd9a4a5a8409c989c4ffbdd68",
+    "uploads": {
+      "observations": {
+        "bytes": 15093,
+        "digest": "sha256:96e359b5770ddcfafe8cc7b9f49ca7cdac3310bed9f6cc9e7f488a24f38b2837",
+        "id": 16240360321
+      },
+      "ordinary-full": {
+        "bytes": 54200214,
+        "digest": "sha256:04d4d0c073b9fc57e706243cd4b032fb23a44a3e6aef86440a0c44f8b3fe21f4",
+        "id": 16238034869
+      },
+      "ordinary-result-only": {
+        "bytes": 54028879,
+        "digest": "sha256:d92449879fa8f65b1feb722d9dc776a543da27efa3313a29feaf3c6f02c743b9",
+        "id": 16240586199
+      },
+      "reviewed-full": {
+        "bytes": 54204188,
+        "digest": "sha256:ff13dd625e16315478b3b158bdd6575430135c969594a42ce73e7669caf4449a",
+        "id": 16240461028
+      },
+      "reviewed-result-only": {
+        "bytes": 54032155,
+        "digest": "sha256:7450dc92b017bbac099a6c7684af95e2ff651070bf21c90d91fc18ae44a2a35c",
+        "id": 16239985749
+      }
+    },
+    "voComment": 6171
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

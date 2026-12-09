@@ -2,6 +2,8 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
+The [Java and Kotlin receipt](owned-maven.json) adds 20 positions across ordinary Lean source and reviewed binding IR: a resource-valued field, checked records entering and leaving callbacks, and erased proofs on both sides of a callback. The [hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/48206874813/job/147972868632) rebuilt four Maven packages twice. Independent replay checked the JAR and POM contents, bytecode signatures, and Java and Kotlin callers against both installed trials. Reproduce it with `node scripts/replay-candidate-managed-owned-checks.mjs jvm 48206874813 147972868632 build/owned-maven-replay.json`.
+
 ## What is left for #1224?
 
 The [Ruby and Rust subtype replay](portable-checked.md) adds four direct export
