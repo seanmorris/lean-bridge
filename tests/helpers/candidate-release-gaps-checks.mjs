@@ -6,6 +6,7 @@ import test from "node:test";
 import { candidateGapRows,checkedCandidateSlices,nominalCandidateSlices } from "../../scripts/lib/candidate-release-gaps.mjs";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import {addPortableSignatureCells} from "../../scripts/lib/candidate-portable-signature-cells.mjs";
+import {addDirectSubtypeCells,directSubtypeKeys} from "../../scripts/lib/candidate-direct-subtype-receipts.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
 import { addOracleCells } from "../../scripts/lib/candidate-oracle-cells.mjs";
@@ -614,17 +615,40 @@ test("Python credit requires the exact four wheel selections on both interpreter
 	}
 });
 
+test("direct Subtype credits only parameters, with two original builds and a fresh installed caller per author route",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),m=new Map(),routes=["ordinary-source","reviewed-ir"];
+	assert.equal(addDirectSubtypeCells(m,{},receiptBytes),0);
+	assert.equal(addDirectSubtypeCells(m,l,receiptBytes),10);
+	assert.deepEqual([...m.keys()].sort(),["dotnet","ruby","rust","php-native","perl"].flatMap(h=>routes.map(r=>h+"/subtype/"+r+"/parameter")).sort());
+	const collision=new Map([["perl/subtype/reviewed-ir/parameter",42]]);
+	assert.throws(()=>addDirectSubtypeCells(collision,l,receiptBytes));assert.equal(collision.size,1);
+	for(const lane of ["native","perl"]){
+		const raw=receiptBytes(lane+"-direct-subtype"),r=JSON.parse(raw),route=routes[0];
+		const changes=[v=>{v.candidate=v.producer;},v=>{v.hosted.attempt++;},v=>{v.log=v.comparison;},v=>{delete v.records["reviewed-ir"];},
+			v=>{v.records[route].upload=v.records["reviewed-ir"].upload;},v=>{v.records[route].release.sourceTree=r.candidate;},
+			v=>{const x=v.records[route];x.originals.second=x.originals.first;x.group.trials[1]=x.group.trials[0];}];
+		if(lane==="native")changes.push(v=>{delete v.records[route].fresh.ruby;},v=>{v.records[route].fresh.rust.observations[1].outputs[1]="0\n";},
+			v=>{v.records[route].fresh["php-native"].observations[1].cold.strict="forged";},v=>{v.records[route].packages.nuget.archive=r.comparison;});
+		else changes.push(v=>{v.records[route].fresh.installs.pop();},v=>{v.records[route].fresh.installs[1].mode="prebuilt-only";},
+			v=>{v.records[route].fresh.installs[3].traces.runtime.operation="prebuilt-xs";},v=>{v.records[route].packages.component.requires=[];},
+			v=>{v.records[route].fresh.installs[7].relocated[1]="ok\n";});
+		for(const change of changes){const bad=structuredClone(r);change(bad);assert.throws(()=>directSubtypeKeys(bad,lane));}
+		const p=structuredClone(l);p[lane+"DirectSubtype"].verification.artifact++;
+		const out=new Map();assert.throws(()=>addDirectSubtypeCells(out,p,receiptBytes));assert.equal(out.size,0);
+	}
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
-	assert.equal(families["checked-value"].withCandidateSlice,598);
+	assert.equal(families["checked-value"].withCandidateSlice,608);
 	assert.equal(families.generic.withCandidateSlice,152);
 	assert.equal(families.primitive.withCandidateSlice,3230);
 	assert.equal(families.collection.withCandidateSlice,1496);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6446);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),286);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6456);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),276);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,584],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);

@@ -1987,6 +1987,44 @@
       "artifact": 16322958326
     }
   },
+  "nativeDirectSubtype": {
+    "comparison": "c8b30d5a4ef3602636e4560f5c5ec48639fe399cc7904659f884668e2e399d07",
+    "hosted": {
+      "attempt": 1,
+      "job": 148589052425,
+      "run": 48383912466
+    },
+    "log": "8c8033c7e174f520fd3e568083046ee58ca29fa21075bcd9c953500249d9a338",
+    "sha256": "06f9c782406b1b3326985670876947f79a0b2e1680d90df6c97dd736d5ddb29b",
+    "verification": {
+      "run": 48389529064,
+      "job": 148609178403,
+      "artifact": 16327441703,
+      "bytes": 20402,
+      "zip": "sha256:f9990e31d544b5410559a1de28619cfd824545abad48bdd24ffcc6d954bc50a7",
+      "log": "0d5589e9a8bf73aad7b78ba4783c26715dd8f6b0326da1d67b866bae0ead28a3"
+    },
+    "voComment": 6343
+  },
+  "perlDirectSubtype": {
+    "comparison": "6d320a1c585894e419d237b6a18794bb47e1fe3a094de4ec154061b33c19e22b",
+    "hosted": {
+      "attempt": 1,
+      "job": 148595323639,
+      "run": 48385662783
+    },
+    "log": "65f3c10b17f31d44f2faf2ae5e922528876f52f19af3c62171556039de90a1e9",
+    "sha256": "bdb477554302968e7fb930f595729a7a227d9c88898bc9cf2d13cf5611e6b81b",
+    "verification": {
+      "run": 48389530432,
+      "job": 148609182919,
+      "artifact": 16329910171,
+      "bytes": 12356,
+      "zip": "sha256:c74a870d6cb795ec6317c6e76d28ab273584075ac3a9d000a3d3a9ab48b14d03",
+      "log": "72d4c48eb7f143c80508da38ab7acb04a2639852b9aba38ea052bf169eda9c98"
+    },
+    "voComment": 6343
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",

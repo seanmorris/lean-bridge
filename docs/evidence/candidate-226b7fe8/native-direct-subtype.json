@@ -1,0 +1,3139 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "c8b30d5a4ef3602636e4560f5c5ec48639fe399cc7904659f884668e2e399d07",
+  "freshTools": {
+    "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+    "dotnet": "8.0.424",
+    "php": {
+      "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+      "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+      "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+      "version": "8.3.6"
+    },
+    "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148589052425,
+    "run": 48383912466
+  },
+  "log": "8c8033c7e174f520fd3e568083046ee58ca29fa21075bcd9c953500249d9a338",
+  "producer": "420b8e8df8f6afab48e2d05f979070f830cc4787",
+  "records": {
+    "ordinary-source": {
+      "fresh": {
+        "dotnet": {
+          "archive": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100",
+          "checks": 4119,
+          "observations": [
+            {
+              "closure": {
+                "buildInputsSha256": "cc407e52900bb3a93c30228a50fe8b542aad56eca8b6ac7c7e65aa66f77e29e9",
+                "cacheFilesSha256": "1db5169bc88d66d6db47032024879be88e4ab565d569bc9d7137ba3e1a6c2e86",
+                "deployedFilesSha256": "f6f9c623b78a81eec550e72ab6f3f291e71bed65e51ff84a1c6cc1c204331a1b",
+                "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "receiptSha256": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4"
+              },
+              "id": "original",
+              "original": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+              "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+              "source": "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410"
+            },
+            {
+              "closure": {
+                "buildInputsSha256": "15a5b10c8e0a1298463c37605f5fe183f0bfda587bfd96bd388c3f49a23d8f36",
+                "cacheFilesSha256": "bdad1ebc9b369c92438842f1721bebbe0a5160287555cfa9d7b463fd6e1039f1",
+                "deployedFilesSha256": "a4ab1b88dc2e87fcd3cb2a75f6ba38857d061e1fa9569a4c312ce21390c3a8f5",
+                "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "receiptSha256": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4"
+              },
+              "id": "boundary",
+              "original": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+              "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+              "source": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec"
+            }
+          ]
+        },
+        "php-native": {
+          "archive": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9",
+          "observations": [
+            {
+              "closure": {
+                "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                "generatedFilesSha256": "ac9f1c3ecdf119fe059d09cb639d6bc55386fd8538b47a1fc875d743d4a92421",
+                "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                "receiptSha256": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+                "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                "vendorFilesSha256": "f13d195bc6284a6c1087592706ff44ad16111c31cdd4a119ff116972f6dc2685"
+              },
+              "cold": {
+                "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+              },
+              "feed": {
+                "brick-math-1.0.0.zip": {
+                  "bytes": 48201,
+                  "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                },
+                "brick-math/LICENSE": {
+                  "bytes": 1089,
+                  "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                },
+                "brick-math/composer.json": {
+                  "bytes": 816,
+                  "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                },
+                "brick-math/src/BigDecimal.php": {
+                  "bytes": 38820,
+                  "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                },
+                "brick-math/src/BigInteger.php": {
+                  "bytes": 47781,
+                  "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                },
+                "brick-math/src/BigNumber.php": {
+                  "bytes": 31254,
+                  "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                },
+                "brick-math/src/BigRational.php": {
+                  "bytes": 18121,
+                  "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                },
+                "brick-math/src/Exception/DivisionByZeroException.php": {
+                  "bytes": 1296,
+                  "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                },
+                "brick-math/src/Exception/IntegerOverflowException.php": {
+                  "bytes": 1174,
+                  "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                },
+                "brick-math/src/Exception/InvalidArgumentException.php": {
+                  "bytes": 2957,
+                  "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                },
+                "brick-math/src/Exception/MathException.php": {
+                  "bytes": 179,
+                  "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                },
+                "brick-math/src/Exception/NegativeNumberException.php": {
+                  "bytes": 1316,
+                  "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                },
+                "brick-math/src/Exception/NoInverseException.php": {
+                  "bytes": 658,
+                  "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                },
+                "brick-math/src/Exception/NumberFormatException.php": {
+                  "bytes": 3718,
+                  "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                },
+                "brick-math/src/Exception/PlatformException.php": {
+                  "bytes": 1283,
+                  "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                },
+                "brick-math/src/Exception/RandomSourceException.php": {
+                  "bytes": 1343,
+                  "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                },
+                "brick-math/src/Exception/RoundingNecessaryException.php": {
+                  "bytes": 3878,
+                  "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                },
+                "brick-math/src/Internal/Calculator.php": {
+                  "bytes": 20316,
+                  "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                },
+                "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                  "bytes": 2078,
+                  "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                },
+                "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                  "bytes": 3668,
+                  "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                },
+                "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                  "bytes": 14245,
+                  "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                },
+                "brick-math/src/Internal/CalculatorRegistry.php": {
+                  "bytes": 1887,
+                  "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                },
+                "brick-math/src/Internal/DecimalHelper.php": {
+                  "bytes": 4779,
+                  "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                },
+                "brick-math/src/Internal/Safe.php": {
+                  "bytes": 1645,
+                  "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                },
+                "brick-math/src/NumberSyntax.php": {
+                  "bytes": 1705,
+                  "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                },
+                "brick-math/src/RoundingMode.php": {
+                  "bytes": 5370,
+                  "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                },
+                "component.zip": {
+                  "bytes": 51414390,
+                  "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                }
+              },
+              "id": "original",
+              "relocated": {
+                "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+              },
+              "source": "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+              "strict": "df54ae7c726c91512f23e6146c8858a79fd777022badc4096f2923213dfaa493",
+              "tools": {
+                "/usr/bin/composer": {
+                  "bytes": 3156,
+                  "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                },
+                "/usr/bin/php8.3": {
+                  "bytes": 5837264,
+                  "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                },
+                "/usr/lib/php/20230831/ctype.so": {
+                  "bytes": 14600,
+                  "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                },
+                "/usr/lib/php/20230831/ffi.so": {
+                  "bytes": 178440,
+                  "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                },
+                "/usr/lib/php/20230831/iconv.so": {
+                  "bytes": 55560,
+                  "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                },
+                "/usr/lib/php/20230831/mbstring.so": {
+                  "bytes": 1217408,
+                  "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                },
+                "/usr/lib/php/20230831/phar.so": {
+                  "bytes": 293128,
+                  "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                },
+                "/usr/lib/php/20230831/tokenizer.so": {
+                  "bytes": 35080,
+                  "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                }
+              }
+            },
+            {
+              "closure": {
+                "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                "generatedFilesSha256": "1d0c38249856b9434c0537f785d53e16666ed672a07610e9c1c90b905e6309a9",
+                "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                "receiptSha256": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+                "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                "vendorFilesSha256": "de83f3193de8143491998f98ed394b95ea2efd8fb3bd2be2e4cc57ea3dac019b"
+              },
+              "cold": {
+                "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              },
+              "feed": {
+                "brick-math-1.0.0.zip": {
+                  "bytes": 48201,
+                  "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                },
+                "brick-math/LICENSE": {
+                  "bytes": 1089,
+                  "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                },
+                "brick-math/composer.json": {
+                  "bytes": 816,
+                  "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                },
+                "brick-math/src/BigDecimal.php": {
+                  "bytes": 38820,
+                  "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                },
+                "brick-math/src/BigInteger.php": {
+                  "bytes": 47781,
+                  "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                },
+                "brick-math/src/BigNumber.php": {
+                  "bytes": 31254,
+                  "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                },
+                "brick-math/src/BigRational.php": {
+                  "bytes": 18121,
+                  "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                },
+                "brick-math/src/Exception/DivisionByZeroException.php": {
+                  "bytes": 1296,
+                  "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                },
+                "brick-math/src/Exception/IntegerOverflowException.php": {
+                  "bytes": 1174,
+                  "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                },
+                "brick-math/src/Exception/InvalidArgumentException.php": {
+                  "bytes": 2957,
+                  "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                },
+                "brick-math/src/Exception/MathException.php": {
+                  "bytes": 179,
+                  "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                },
+                "brick-math/src/Exception/NegativeNumberException.php": {
+                  "bytes": 1316,
+                  "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                },
+                "brick-math/src/Exception/NoInverseException.php": {
+                  "bytes": 658,
+                  "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                },
+                "brick-math/src/Exception/NumberFormatException.php": {
+                  "bytes": 3718,
+                  "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                },
+                "brick-math/src/Exception/PlatformException.php": {
+                  "bytes": 1283,
+                  "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                },
+                "brick-math/src/Exception/RandomSourceException.php": {
+                  "bytes": 1343,
+                  "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                },
+                "brick-math/src/Exception/RoundingNecessaryException.php": {
+                  "bytes": 3878,
+                  "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                },
+                "brick-math/src/Internal/Calculator.php": {
+                  "bytes": 20316,
+                  "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                },
+                "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                  "bytes": 2078,
+                  "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                },
+                "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                  "bytes": 3668,
+                  "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                },
+                "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                  "bytes": 14245,
+                  "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                },
+                "brick-math/src/Internal/CalculatorRegistry.php": {
+                  "bytes": 1887,
+                  "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                },
+                "brick-math/src/Internal/DecimalHelper.php": {
+                  "bytes": 4779,
+                  "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                },
+                "brick-math/src/Internal/Safe.php": {
+                  "bytes": 1645,
+                  "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                },
+                "brick-math/src/NumberSyntax.php": {
+                  "bytes": 1705,
+                  "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                },
+                "brick-math/src/RoundingMode.php": {
+                  "bytes": 5370,
+                  "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                },
+                "component.zip": {
+                  "bytes": 51414390,
+                  "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                }
+              },
+              "id": "boundary",
+              "relocated": {
+                "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              },
+              "source": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+              "strict": "007391520afeb356fe6acb3d4a014e761b7feea13ecc34a731b5e9a47ff942b3",
+              "tools": {
+                "/usr/bin/composer": {
+                  "bytes": 3156,
+                  "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                },
+                "/usr/bin/php8.3": {
+                  "bytes": 5837264,
+                  "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                },
+                "/usr/lib/php/20230831/ctype.so": {
+                  "bytes": 14600,
+                  "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                },
+                "/usr/lib/php/20230831/ffi.so": {
+                  "bytes": 178440,
+                  "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                },
+                "/usr/lib/php/20230831/iconv.so": {
+                  "bytes": 55560,
+                  "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                },
+                "/usr/lib/php/20230831/mbstring.so": {
+                  "bytes": 1217408,
+                  "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                },
+                "/usr/lib/php/20230831/phar.so": {
+                  "bytes": 293128,
+                  "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                },
+                "/usr/lib/php/20230831/tokenizer.so": {
+                  "bytes": 35080,
+                  "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                }
+              }
+            }
+          ]
+        },
+        "ruby": {
+          "archive": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a",
+          "bounds": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "source": "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee"
+        },
+        "rust": {
+          "archive": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a",
+          "bounds": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2",
+          "executables": {
+            "bounds": "7a2866fdcc29a3f585d1d7d6be9986adc0f6c4b17df1f4c5c404753dc424dcf1",
+            "consumer": "cce803fb05c4b0cace2d3d9c49d71de062071630c5e94969fe00098d6ae0c47e"
+          },
+          "lock": "a90e0d8d38036bb8479cd647fe1792059f590cbcc6e1c908ecea2886c6e9e0a4",
+          "observations": [
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "source": "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+          "sourceRemoved": true
+        }
+      },
+      "group": {
+        "bounds": {
+          "dotnet": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec",
+          "php-native": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+          "ruby": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+          "rust": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "tests/fixtures/onboarding/structural-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean": "a5c559c1122a1bdc2a2264b2d1a0f5987b71fcbb1fddd400948f34a0cb211a5f",
+          "tests/fixtures/onboarding/structural-subtypes/lakefile.toml": "16a51fbc493627ffd1a5beebdccbe577039cc22ce333e4233417444417cf188f",
+          "tests/fixtures/onboarding/structural-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/structural-subtypes/package.json": "5cc3610c19032e010e0c18c017695d0a2f16b46828effec79bb5089ccf1932df",
+          "tests/fixtures/structural-subtype-consumers/dotnet.cs": "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410",
+          "tests/fixtures/structural-subtype-consumers/php-native.php": "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+          "tests/fixtures/structural-subtype-consumers/ruby.rb": "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee",
+          "tests/fixtures/structural-subtype-consumers/rust.rs": "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/fin-container-edge-ruby-closure.mjs": "76556c24a4d540695aed2fd5dcb20cb25d98a7da0ceabff99ad291a92c444a5c",
+          "tests/helpers/structural-subtype-dotnet-fixture.mjs": "edc59879388785a9211d1b1fea885b467f730d62e305326ca3ba322c6a131370",
+          "tests/helpers/structural-subtype-installed-fixture.mjs": "16d18c3362aa99625c20f82ba6662990483b6ac4f845e34de79605085c96fbed",
+          "tests/helpers/structural-subtype-php-fixture.mjs": "14c23b9b82296307d2fef72b7fe5db13526b99a98b94effc843759a599608f97",
+          "tests/helpers/structural-subtype-ruby-fixture.mjs": "4ed656316148575ab6ef49e6fb808cbf9ac5cdc52c97f47746963f2ce4748c08",
+          "tests/helpers/structural-subtype-rust-fixture.mjs": "a2efef5ef598ec45197b0141140e7d9f551cd43d5917d6fac12adac93dcd7064",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+          "verifier:Boundary.cs": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec",
+          "verifier:boundary.php": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+          "verifier:boundary.rb": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+          "verifier:boundary.rs": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2"
+        },
+        "tools": {
+          "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+          "dotnet": "8.0.424",
+          "php": {
+            "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "version": "8.3.6"
+          },
+          "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+          "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+        },
+        "trials": [
+          {
+            "original": "b5ce6d56a888860cb38233d16dd36e7fbb6b94765100594bd62a5913a203ccbc",
+            "semantic": "4e37a066854de7458936eb7f6cd691ffbbd45590a6c83b08787744b93d51c0b2"
+          },
+          {
+            "original": "787475ad417273670538a1fd6d9c7706e44e437908e94d55cf51005c8e7711d3",
+            "semantic": "4e37a066854de7458936eb7f6cd691ffbbd45590a6c83b08787744b93d51c0b2"
+          }
+        ],
+        "verifier": "420b8e8df8f6afab48e2d05f979070f830cc4787"
+      },
+      "originals": {
+        "first": {
+          "dotnet": {
+            "archive": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100",
+            "checks": 4119,
+            "observations": [
+              {
+                "closure": {
+                  "buildInputsSha256": "aa86f4d2b6b9df2cfacbe5d79cf5e40290d3d6518d8f13a7de2f3f3ca7c291f7",
+                  "cacheFilesSha256": "967478f55b3fae8c44571032bef4f9dd5546a28ef8eed867792cbed9ec40bc3c",
+                  "deployedFilesSha256": "c9806457f5292c1d1b9a8fbd66c374bba29d7baf9c1cb119fa044569de98db24",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4"
+                },
+                "id": "original",
+                "original": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "source": "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410"
+              },
+              {
+                "closure": {
+                  "buildInputsSha256": "347dde8535895cf06ee4760c656ab5c8278e0e4147c69700bf3912c4d009120d",
+                  "cacheFilesSha256": "e3a4c5bc683f482c7d3afd67dbb138ae27dd262be369d67de8e06652c8a76b03",
+                  "deployedFilesSha256": "28ba14c9a185c15d8f5fd53c688e476a72d45ff3b03f086f146943bce581445b",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4"
+                },
+                "id": "boundary",
+                "original": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "source": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec"
+              }
+            ]
+          },
+          "php-native": {
+            "archive": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9",
+            "observations": [
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "82fa6911958d227936b0e1bfc308e3c812b1393794595e42ac4a75e7c4ab305d",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "350818a3958881b9fd827786298b70b757d865099d4cb3682b516c59b21fe15c"
+                },
+                "cold": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51414390,
+                    "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                  }
+                },
+                "id": "original",
+                "relocated": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "source": "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+                "strict": "df54ae7c726c91512f23e6146c8858a79fd777022badc4096f2923213dfaa493",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              },
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "8418cbb1e2033089a08fc83fc3873a02eca783328613c103f49c98fab2098b88",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "1041ce794fde115d94b937f6a8e01d551dd8b94075b3d6e88de820777ee598d1"
+                },
+                "cold": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51414390,
+                    "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                  }
+                },
+                "id": "boundary",
+                "relocated": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "source": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+                "strict": "007391520afeb356fe6acb3d4a014e761b7feea13ecc34a731b5e9a47ff942b3",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              }
+            ]
+          },
+          "ruby": {
+            "archive": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a",
+            "bounds": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+            "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee"
+          },
+          "rust": {
+            "archive": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a",
+            "bounds": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2",
+            "executables": {
+              "bounds": "6e2d51a28fec297947ff4ebedc1441bea815abcba5804528f415709a65077e0e",
+              "consumer": "5dfe6815aeac579818131ff398eb2f5328ec6ad236593123af6a8ed187a088a4"
+            },
+            "lock": "a90e0d8d38036bb8479cd647fe1792059f590cbcc6e1c908ecea2886c6e9e0a4",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "source": "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+            "sourceRemoved": true
+          }
+        },
+        "second": {
+          "dotnet": {
+            "archive": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100",
+            "checks": 4119,
+            "observations": [
+              {
+                "closure": {
+                  "buildInputsSha256": "7cd78e53647b62db991f96f538a5b8766c6b23660159de6fe451c369ad6947cc",
+                  "cacheFilesSha256": "5e2e6a4951cd4082077315eb8bd229ed84279413b5e743132f5fdbf7710fbbde",
+                  "deployedFilesSha256": "af46f4cb7d467005ad20e9afb0e5c92dbd75ccda821f3f5e9a59654c04163415",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4"
+                },
+                "id": "original",
+                "original": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "source": "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410"
+              },
+              {
+                "closure": {
+                  "buildInputsSha256": "1c6ffeff589b27602d525f75a3bed39380fb1bf833a3287472f9f67e0308ae63",
+                  "cacheFilesSha256": "6dc8089df8ea952e8a9db84e4a45cc5a409ce67769f5c9d965a39057ed80ae78",
+                  "deployedFilesSha256": "02f829b792ee8d10fd8614fe4ecd038cb7a549ef8fd90b8bcc58e06f0d80b2b2",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4"
+                },
+                "id": "boundary",
+                "original": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "source": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec"
+              }
+            ]
+          },
+          "php-native": {
+            "archive": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9",
+            "observations": [
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "e56aa41141835482d76d16a784459e776ff9e96b8eb40d9492e04c909fc55944",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "877ec100f73f9b1f2a5ebd34ff15e6477cb59afd43879cbc7b3358f22272e765"
+                },
+                "cold": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51414390,
+                    "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                  }
+                },
+                "id": "original",
+                "relocated": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "source": "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+                "strict": "df54ae7c726c91512f23e6146c8858a79fd777022badc4096f2923213dfaa493",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              },
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "6b5fd4f45d62b97df3524a0b38ed51542c03e10e6f551545bf574e70c2087f02",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "6efd4ca2aca1f84868a0ce6d15f243dfa28e7201e712a849979ad3bb7dca1f25"
+                },
+                "cold": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51414390,
+                    "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                  }
+                },
+                "id": "boundary",
+                "relocated": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "source": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+                "strict": "007391520afeb356fe6acb3d4a014e761b7feea13ecc34a731b5e9a47ff942b3",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              }
+            ]
+          },
+          "ruby": {
+            "archive": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a",
+            "bounds": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+            "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee"
+          },
+          "rust": {
+            "archive": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a",
+            "bounds": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2",
+            "executables": {
+              "bounds": "b879ea965bd80cc09f974d7eebb4ba5eb6d7b6ad0f12e43f64789d91adcc5e2b",
+              "consumer": "a84c16d61f1535f2072acbad96e97e49dbd68f83657f90b7f44dc186dc94b302"
+            },
+            "lock": "a90e0d8d38036bb8479cd647fe1792059f590cbcc6e1c908ecea2886c6e9e0a4",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "source": "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+            "sourceRemoved": true
+          }
+        }
+      },
+      "packages": {
+        "cargo": {
+          "api": "21fd3aeb479f66f19de17a1ff0eb61fa18ad787fcc98ff6cb8b8dcdf61bd4a38",
+          "archive": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a",
+          "files": "5bd14ad62c00eae0b0edc80c98b732a0cfd46027bab696127c347de1400b844f",
+          "inner": "66ba0d5d3b547dc2ae4ccf54be03190ab0ecb777f8e0bb87da9df0cb7c35f03f",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "5d39c4b71fdbcde97623069a18d77ba4c0e43ff3f7fea040f617ab15e2812ec7",
+            "packages": 14
+          }
+        },
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.Structuralsubtypes.dll": "ef851fa104337a1c60c46b0242d27bd4f45eab3edf872c5721b1b18d88d09e17"
+          },
+          "archive": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100",
+          "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+          "fileSet": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+          "manifest": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "php-native": {
+          "archive": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9",
+          "composer": {
+            "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+            "artifact": {
+              "bytes": 51414390,
+              "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+              "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+            },
+            "binding": "2bf01219a3502998ae109e877a466ca0f60ceac39ee9ca241020ac0ab5f5dc00",
+            "compiler": {
+              "artifacts.json": "72e67fc4f4fdb238a51b242462936426d83b38cd003f9ca8419b0e72dae4e613",
+              "binding-ir.json": "092f312e65f49ad5b96745b3740f29fc3bd41649a017df359f82419dbacbdb48",
+              "generated.lean": "8f0fc1af5723e8e417433f9d5fd70f39820908a174d352df12b1d322455581f1",
+              "metadata.json": "3e369d7972cb008bad1de1c9348027b0c25e79c8ace5883d3143e85f612d6d70",
+              "model.json": "0a3c2597230c44be4c64fcfe0345d2b512404ad6dacdaff8f091c6598d443547",
+              "native-component.json": "c99fe385918c7157985e5e0533a3aea1f037ad46207df6479c9384824b02a91d"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "46fe7eb467252f1be6a3dccfeabc065156e7514642c1c71ac81d0854e9e6e056",
+            "fileSet": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+            "libs": {
+              "native/linux-x64/libcomponent_85dc6ef3dd30a6b68269.so": {
+                "bytes": 122496,
+                "sha256": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "native/linux-x64/libstructuralsubtypes.so": {
+                "bytes": 77944,
+                "sha256": "ca622e7f75e4e450d8da88b6b69660937585ec95fd61a756a1e4046956d3be49"
+              }
+            },
+            "manifest": "37d70ffc109da7fdf23d4b1e0bf8e55335063929f8a4d428012f62ace97bd734",
+            "model": "0a3c2597230c44be4c64fcfe0345d2b512404ad6dacdaff8f091c6598d443547",
+            "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "9098d0671d80a8913f52131b9ec1c5f182c07c366fb9a47aedafa12284d46c92"
+          },
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rubygems": {
+          "api": "aa2c3c1a8c88d2a0c70f9e13b94130b3e3e1306764acbdaa358d61c4b8445a68",
+          "archive": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a",
+          "files": "99e62ef75ea38484706091bf5c0b70f741b68d3b5df5b0ba24f06e6a8f8ef8c3",
+          "inner": "1b131f8282b37fe2997e95c42b41b6b30f5da5e9ed6ebcad21dd8db06b97d633",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "release": {
+        "archives": {
+          "cargo": [
+            {
+              "bytes": 51404952,
+              "path": "archives/structuralsubtypes-1.0.0.crate",
+              "sha256": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a"
+            }
+          ],
+          "nuget": [
+            {
+              "bytes": 51428822,
+              "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+              "sha256": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100"
+            }
+          ],
+          "php-native": [
+            {
+              "bytes": 51414390,
+              "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+              "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+            }
+          ],
+          "rubygems": [
+            {
+              "bytes": 50148352,
+              "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+              "sha256": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a"
+            }
+          ]
+        },
+        "binding": "2bf01219a3502998ae109e877a466ca0f60ceac39ee9ca241020ac0ab5f5dc00",
+        "contract": {
+          "declaration": "StructuralSubtypes.scalar",
+          "site": {
+            "parameters": [
+              {
+                "constructor": "StructuralSubtypes.checkedPositive",
+                "kind": "subtype"
+              }
+            ],
+            "result": {
+              "constructor": null,
+              "kind": "subtype"
+            }
+          },
+          "vendor": {
+            "archive": "rust-dependencies.tar.gz",
+            "lockSha256": "5d39c4b71fdbcde97623069a18d77ba4c0e43ff3f7fea040f617ab15e2812ec7",
+            "packages": [
+              {
+                "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "directory": "autocfg-1.5.1",
+                "files": 22,
+                "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+              },
+              {
+                "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "directory": "block-buffer-0.10.4",
+                "files": 10,
+                "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+              },
+              {
+                "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                "directory": "cfg-if-1.0.4",
+                "files": 13,
+                "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+              },
+              {
+                "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "directory": "cpufeatures-0.2.17",
+                "files": 16,
+                "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+              },
+              {
+                "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "directory": "crypto-common-0.1.7",
+                "files": 9,
+                "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+              },
+              {
+                "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "directory": "digest-0.10.7",
+                "files": 21,
+                "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+              },
+              {
+                "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "directory": "generic-array-0.14.7",
+                "files": 16,
+                "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+              },
+              {
+                "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                "directory": "libc-0.2.189",
+                "files": 403,
+                "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+              },
+              {
+                "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "directory": "num-bigint-0.4.6",
+                "files": 50,
+                "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+              },
+              {
+                "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "directory": "num-integer-0.1.47",
+                "files": 16,
+                "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+              },
+              {
+                "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "directory": "num-traits-0.2.19",
+                "files": 28,
+                "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+              },
+              {
+                "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "directory": "sha2-0.10.9",
+                "files": 31,
+                "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+              },
+              {
+                "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "directory": "typenum-1.20.1",
+                "files": 24,
+                "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+              },
+              {
+                "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                "directory": "version_check-0.9.5",
+                "files": 12,
+                "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+              }
+            ],
+            "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+          }
+        },
+        "model": "0a3c2597230c44be4c64fcfe0345d2b512404ad6dacdaff8f091c6598d443547",
+        "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+        "sourceTree": "9098d0671d80a8913f52131b9ec1c5f182c07c366fb9a47aedafa12284d46c92"
+      },
+      "upload": {
+        "bytes": 206034566,
+        "digest": "sha256:5ec61acc2755b93fd9ffe790fac02ee84565841d9b44835992f0b333fe27deaf",
+        "id": 16326193145
+      }
+    },
+    "reviewed-ir": {
+      "fresh": {
+        "dotnet": {
+          "archive": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc",
+          "checks": 4119,
+          "observations": [
+            {
+              "closure": {
+                "buildInputsSha256": "b72395c3b1106621eba01bc4efbf1be51010f12555eb3e26ad0f76a2ac0fd481",
+                "cacheFilesSha256": "1d90cafb05a034575bc3318a7404ff728de544a46523be04b7539126aa1b7b92",
+                "deployedFilesSha256": "e26f3ae24cc913fcd6a74bcb6edb4b557e61de24779cff36ff7456cc4b306544",
+                "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "receiptSha256": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa"
+              },
+              "id": "original",
+              "original": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+              "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+              "source": "b7a297d24bf8ba81864f10037544d5035bdf988b3308562e59ba8a41a84a8716"
+            },
+            {
+              "closure": {
+                "buildInputsSha256": "036c5398b076aa23b1445f31a7c11b8fe4c93abddaf17c9d4d59accc34cc40be",
+                "cacheFilesSha256": "712b8fbdb0d70371bb7edf7813fa15bc977a4a0694b28c466354863759499938",
+                "deployedFilesSha256": "00bb80a202e462d00ea431dadadc0790cc0bbfadd426082c140410a7e1ed4227",
+                "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "receiptSha256": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa"
+              },
+              "id": "boundary",
+              "original": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+              "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+              "source": "25023d17a4e7c958a448c7c74e5e0a25d22a56a69f627d8d04136640cc3f2b22"
+            }
+          ]
+        },
+        "php-native": {
+          "archive": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1",
+          "observations": [
+            {
+              "closure": {
+                "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                "generatedFilesSha256": "cc38ac76f0718e40202c095f8a7f28228c7f648e8e89f36c6a15abb694824511",
+                "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                "receiptSha256": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+                "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                "vendorFilesSha256": "96fdf86ddb894a97affb2c81a6bdd08f1c5581a8b31a5f743734953c6a1bcd4b"
+              },
+              "cold": {
+                "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+              },
+              "feed": {
+                "brick-math-1.0.0.zip": {
+                  "bytes": 48201,
+                  "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                },
+                "brick-math/LICENSE": {
+                  "bytes": 1089,
+                  "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                },
+                "brick-math/composer.json": {
+                  "bytes": 816,
+                  "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                },
+                "brick-math/src/BigDecimal.php": {
+                  "bytes": 38820,
+                  "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                },
+                "brick-math/src/BigInteger.php": {
+                  "bytes": 47781,
+                  "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                },
+                "brick-math/src/BigNumber.php": {
+                  "bytes": 31254,
+                  "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                },
+                "brick-math/src/BigRational.php": {
+                  "bytes": 18121,
+                  "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                },
+                "brick-math/src/Exception/DivisionByZeroException.php": {
+                  "bytes": 1296,
+                  "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                },
+                "brick-math/src/Exception/IntegerOverflowException.php": {
+                  "bytes": 1174,
+                  "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                },
+                "brick-math/src/Exception/InvalidArgumentException.php": {
+                  "bytes": 2957,
+                  "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                },
+                "brick-math/src/Exception/MathException.php": {
+                  "bytes": 179,
+                  "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                },
+                "brick-math/src/Exception/NegativeNumberException.php": {
+                  "bytes": 1316,
+                  "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                },
+                "brick-math/src/Exception/NoInverseException.php": {
+                  "bytes": 658,
+                  "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                },
+                "brick-math/src/Exception/NumberFormatException.php": {
+                  "bytes": 3718,
+                  "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                },
+                "brick-math/src/Exception/PlatformException.php": {
+                  "bytes": 1283,
+                  "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                },
+                "brick-math/src/Exception/RandomSourceException.php": {
+                  "bytes": 1343,
+                  "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                },
+                "brick-math/src/Exception/RoundingNecessaryException.php": {
+                  "bytes": 3878,
+                  "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                },
+                "brick-math/src/Internal/Calculator.php": {
+                  "bytes": 20316,
+                  "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                },
+                "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                  "bytes": 2078,
+                  "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                },
+                "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                  "bytes": 3668,
+                  "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                },
+                "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                  "bytes": 14245,
+                  "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                },
+                "brick-math/src/Internal/CalculatorRegistry.php": {
+                  "bytes": 1887,
+                  "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                },
+                "brick-math/src/Internal/DecimalHelper.php": {
+                  "bytes": 4779,
+                  "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                },
+                "brick-math/src/Internal/Safe.php": {
+                  "bytes": 1645,
+                  "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                },
+                "brick-math/src/NumberSyntax.php": {
+                  "bytes": 1705,
+                  "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                },
+                "brick-math/src/RoundingMode.php": {
+                  "bytes": 5370,
+                  "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                },
+                "component.zip": {
+                  "bytes": 51418273,
+                  "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                }
+              },
+              "id": "original",
+              "relocated": {
+                "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+              },
+              "source": "cdb125125c9ec0a36cb86424b8fcc33d15e1e33b3a31865c587d23fd0c8b6e82",
+              "strict": "7b7c6b95f6fc411341be432f8e6b69fa981540a7a9b2a84fece71fcbefb334b0",
+              "tools": {
+                "/usr/bin/composer": {
+                  "bytes": 3156,
+                  "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                },
+                "/usr/bin/php8.3": {
+                  "bytes": 5837264,
+                  "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                },
+                "/usr/lib/php/20230831/ctype.so": {
+                  "bytes": 14600,
+                  "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                },
+                "/usr/lib/php/20230831/ffi.so": {
+                  "bytes": 178440,
+                  "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                },
+                "/usr/lib/php/20230831/iconv.so": {
+                  "bytes": 55560,
+                  "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                },
+                "/usr/lib/php/20230831/mbstring.so": {
+                  "bytes": 1217408,
+                  "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                },
+                "/usr/lib/php/20230831/phar.so": {
+                  "bytes": 293128,
+                  "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                },
+                "/usr/lib/php/20230831/tokenizer.so": {
+                  "bytes": 35080,
+                  "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                }
+              }
+            },
+            {
+              "closure": {
+                "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                "generatedFilesSha256": "ea7c369b829230738d8cfc28d9112d2652de4ae6ae2465883eeabe7429ba47ac",
+                "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                "receiptSha256": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+                "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                "vendorFilesSha256": "81cf2a833c26a1e1cf833aadebee93662dbb73180ea3bf1c57d65be4e77c6f14"
+              },
+              "cold": {
+                "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              },
+              "feed": {
+                "brick-math-1.0.0.zip": {
+                  "bytes": 48201,
+                  "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                },
+                "brick-math/LICENSE": {
+                  "bytes": 1089,
+                  "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                },
+                "brick-math/composer.json": {
+                  "bytes": 816,
+                  "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                },
+                "brick-math/src/BigDecimal.php": {
+                  "bytes": 38820,
+                  "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                },
+                "brick-math/src/BigInteger.php": {
+                  "bytes": 47781,
+                  "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                },
+                "brick-math/src/BigNumber.php": {
+                  "bytes": 31254,
+                  "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                },
+                "brick-math/src/BigRational.php": {
+                  "bytes": 18121,
+                  "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                },
+                "brick-math/src/Exception/DivisionByZeroException.php": {
+                  "bytes": 1296,
+                  "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                },
+                "brick-math/src/Exception/IntegerOverflowException.php": {
+                  "bytes": 1174,
+                  "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                },
+                "brick-math/src/Exception/InvalidArgumentException.php": {
+                  "bytes": 2957,
+                  "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                },
+                "brick-math/src/Exception/MathException.php": {
+                  "bytes": 179,
+                  "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                },
+                "brick-math/src/Exception/NegativeNumberException.php": {
+                  "bytes": 1316,
+                  "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                },
+                "brick-math/src/Exception/NoInverseException.php": {
+                  "bytes": 658,
+                  "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                },
+                "brick-math/src/Exception/NumberFormatException.php": {
+                  "bytes": 3718,
+                  "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                },
+                "brick-math/src/Exception/PlatformException.php": {
+                  "bytes": 1283,
+                  "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                },
+                "brick-math/src/Exception/RandomSourceException.php": {
+                  "bytes": 1343,
+                  "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                },
+                "brick-math/src/Exception/RoundingNecessaryException.php": {
+                  "bytes": 3878,
+                  "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                },
+                "brick-math/src/Internal/Calculator.php": {
+                  "bytes": 20316,
+                  "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                },
+                "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                  "bytes": 2078,
+                  "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                },
+                "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                  "bytes": 3668,
+                  "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                },
+                "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                  "bytes": 14245,
+                  "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                },
+                "brick-math/src/Internal/CalculatorRegistry.php": {
+                  "bytes": 1887,
+                  "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                },
+                "brick-math/src/Internal/DecimalHelper.php": {
+                  "bytes": 4779,
+                  "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                },
+                "brick-math/src/Internal/Safe.php": {
+                  "bytes": 1645,
+                  "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                },
+                "brick-math/src/NumberSyntax.php": {
+                  "bytes": 1705,
+                  "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                },
+                "brick-math/src/RoundingMode.php": {
+                  "bytes": 5370,
+                  "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                },
+                "component.zip": {
+                  "bytes": 51418273,
+                  "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                }
+              },
+              "id": "boundary",
+              "relocated": {
+                "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              },
+              "source": "8d14e8be4a4785d391601102cee453cad133557f1d2dd7dd5625ac9ef3acda63",
+              "strict": "3999a04c1246fb2a2737b6fdcaa4a21302669d68907d6d450187a32956c7c4ca",
+              "tools": {
+                "/usr/bin/composer": {
+                  "bytes": 3156,
+                  "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                },
+                "/usr/bin/php8.3": {
+                  "bytes": 5837264,
+                  "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                },
+                "/usr/lib/php/20230831/ctype.so": {
+                  "bytes": 14600,
+                  "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                },
+                "/usr/lib/php/20230831/ffi.so": {
+                  "bytes": 178440,
+                  "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                },
+                "/usr/lib/php/20230831/iconv.so": {
+                  "bytes": 55560,
+                  "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                },
+                "/usr/lib/php/20230831/mbstring.so": {
+                  "bytes": 1217408,
+                  "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                },
+                "/usr/lib/php/20230831/phar.so": {
+                  "bytes": 293128,
+                  "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                },
+                "/usr/lib/php/20230831/tokenizer.so": {
+                  "bytes": 35080,
+                  "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                }
+              }
+            }
+          ]
+        },
+        "ruby": {
+          "archive": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0",
+          "bounds": "722a5d4b93982282579218d03339893c899a3ed321903ace36f2262ceaf1e844",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "source": "a89bc95af16f082fce3a411b5231eb685728bd85222f74761fe40f2e5fc5112e"
+        },
+        "rust": {
+          "archive": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f",
+          "bounds": "c5fae0956235f19287f616579bad04b4e84aa2ff9ce43d721bfb36081802d938",
+          "executables": {
+            "bounds": "29a7507f2d0724201b47712a7209e112abd4fa0b355b1c871f12e4eae451a7a5",
+            "consumer": "69af6e76fe3903cc87292131142c4adac2fca041cf72563b4ff9f695a6090a6c"
+          },
+          "lock": "a90e0d8d38036bb8479cd647fe1792059f590cbcc6e1c908ecea2886c6e9e0a4",
+          "observations": [
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "source": "e5cb9192629c62f5f54b9ac17ab59d7315fc60fa77ef776b09b91e745bde1661",
+          "sourceRemoved": true
+        }
+      },
+      "group": {
+        "bounds": {
+          "dotnet": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec",
+          "php-native": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+          "ruby": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+          "rust": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "tests/fixtures/onboarding/structural-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean": "a5c559c1122a1bdc2a2264b2d1a0f5987b71fcbb1fddd400948f34a0cb211a5f",
+          "tests/fixtures/onboarding/structural-subtypes/lakefile.toml": "16a51fbc493627ffd1a5beebdccbe577039cc22ce333e4233417444417cf188f",
+          "tests/fixtures/onboarding/structural-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/structural-subtypes/package.json": "5cc3610c19032e010e0c18c017695d0a2f16b46828effec79bb5089ccf1932df",
+          "tests/fixtures/structural-subtype-consumers/dotnet.cs": "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410",
+          "tests/fixtures/structural-subtype-consumers/php-native.php": "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+          "tests/fixtures/structural-subtype-consumers/ruby.rb": "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee",
+          "tests/fixtures/structural-subtype-consumers/rust.rs": "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/fin-container-edge-ruby-closure.mjs": "76556c24a4d540695aed2fd5dcb20cb25d98a7da0ceabff99ad291a92c444a5c",
+          "tests/helpers/structural-subtype-dotnet-fixture.mjs": "edc59879388785a9211d1b1fea885b467f730d62e305326ca3ba322c6a131370",
+          "tests/helpers/structural-subtype-installed-fixture.mjs": "16d18c3362aa99625c20f82ba6662990483b6ac4f845e34de79605085c96fbed",
+          "tests/helpers/structural-subtype-php-fixture.mjs": "14c23b9b82296307d2fef72b7fe5db13526b99a98b94effc843759a599608f97",
+          "tests/helpers/structural-subtype-ruby-fixture.mjs": "4ed656316148575ab6ef49e6fb808cbf9ac5cdc52c97f47746963f2ce4748c08",
+          "tests/helpers/structural-subtype-rust-fixture.mjs": "a2efef5ef598ec45197b0141140e7d9f551cd43d5917d6fac12adac93dcd7064",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+          "verifier:Boundary.cs": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec",
+          "verifier:boundary.php": "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710",
+          "verifier:boundary.rb": "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b",
+          "verifier:boundary.rs": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2"
+        },
+        "tools": {
+          "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+          "dotnet": "8.0.424",
+          "php": {
+            "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "version": "8.3.6"
+          },
+          "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+          "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+        },
+        "trials": [
+          {
+            "original": "0d2e6637138fb8220a6962da8463388de487f9dc4d1c9d3e25a9ab454d3b44be",
+            "semantic": "0fc3bada8232b77bdbdec9fbce812707281b1f39662b5e92c97f6607b7cda0b6"
+          },
+          {
+            "original": "5421ed34257502a2531346462776a4754bc12fdd718ff56e35ec42a97a61208e",
+            "semantic": "0fc3bada8232b77bdbdec9fbce812707281b1f39662b5e92c97f6607b7cda0b6"
+          }
+        ],
+        "verifier": "420b8e8df8f6afab48e2d05f979070f830cc4787"
+      },
+      "originals": {
+        "first": {
+          "dotnet": {
+            "archive": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc",
+            "checks": 4119,
+            "observations": [
+              {
+                "closure": {
+                  "buildInputsSha256": "0b6c84856bfff426e241b5d1d22d7e9f05ed49f61213426045d35009bc5ba6d9",
+                  "cacheFilesSha256": "bec8bb7a5e8d6127ea740272cc99eaccc6f10dd1192ad5c8ea9fb24df1f7e6f6",
+                  "deployedFilesSha256": "97a2210f926c59ff4a1bbd301ca128b6704669bbbb63784be86246a05388a437",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa"
+                },
+                "id": "original",
+                "original": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "source": "b7a297d24bf8ba81864f10037544d5035bdf988b3308562e59ba8a41a84a8716"
+              },
+              {
+                "closure": {
+                  "buildInputsSha256": "317e1ff2546cb58a6428088d2d00333197e14bb083d2c85a5775d5eff2063260",
+                  "cacheFilesSha256": "51eefaee77fffea123bff2330946c73955e56b995c29f436e33409121093ce9b",
+                  "deployedFilesSha256": "cc21a6714510e480230f640cb9405b26dfb96d9430e5972b3bc008aa2765b3c0",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa"
+                },
+                "id": "boundary",
+                "original": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "source": "25023d17a4e7c958a448c7c74e5e0a25d22a56a69f627d8d04136640cc3f2b22"
+              }
+            ]
+          },
+          "php-native": {
+            "archive": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1",
+            "observations": [
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "fa4cf6d216585519f464d3164a4c78beb498f924815791ad070ccf6e88cf14bf",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "ca6e8a234c2058eddfc2312a697b939fff9101d3006dd7615333958996feacd7"
+                },
+                "cold": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51418273,
+                    "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                  }
+                },
+                "id": "original",
+                "relocated": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "source": "cdb125125c9ec0a36cb86424b8fcc33d15e1e33b3a31865c587d23fd0c8b6e82",
+                "strict": "7b7c6b95f6fc411341be432f8e6b69fa981540a7a9b2a84fece71fcbefb334b0",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              },
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "d78049e208ff5f6fe519fee8369f204d3123a549747388cd59fb64a91b63ef41",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "beeee4300af0744583b53893103d9e8c4e64daf872d85901cbaffebe12f3f874"
+                },
+                "cold": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51418273,
+                    "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                  }
+                },
+                "id": "boundary",
+                "relocated": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "source": "8d14e8be4a4785d391601102cee453cad133557f1d2dd7dd5625ac9ef3acda63",
+                "strict": "3999a04c1246fb2a2737b6fdcaa4a21302669d68907d6d450187a32956c7c4ca",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              }
+            ]
+          },
+          "ruby": {
+            "archive": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0",
+            "bounds": "722a5d4b93982282579218d03339893c899a3ed321903ace36f2262ceaf1e844",
+            "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "a89bc95af16f082fce3a411b5231eb685728bd85222f74761fe40f2e5fc5112e"
+          },
+          "rust": {
+            "archive": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f",
+            "bounds": "c5fae0956235f19287f616579bad04b4e84aa2ff9ce43d721bfb36081802d938",
+            "executables": {
+              "bounds": "96be6111549c628489b1de48b99259c4de97da3f9b7d8ac9d7921b697c829502",
+              "consumer": "fec5d86a394bc6606f8ede7d9509887636334b8303fe59333ed12337147e87f8"
+            },
+            "lock": "a90e0d8d38036bb8479cd647fe1792059f590cbcc6e1c908ecea2886c6e9e0a4",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "source": "e5cb9192629c62f5f54b9ac17ab59d7315fc60fa77ef776b09b91e745bde1661",
+            "sourceRemoved": true
+          }
+        },
+        "second": {
+          "dotnet": {
+            "archive": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc",
+            "checks": 4119,
+            "observations": [
+              {
+                "closure": {
+                  "buildInputsSha256": "c11905afedec02a09a11a27c8cd65188311d1b8c18e36d3809c0bdb57ddec0c8",
+                  "cacheFilesSha256": "93b6fa8ad330b5670f8b0ae1823692155ce8ec131dc7064e5df908cef7fc5258",
+                  "deployedFilesSha256": "350a25af4921f2fe4442d8784621e92a2210da02ff21f082caf4d28116596881",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa"
+                },
+                "id": "original",
+                "original": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "source": "b7a297d24bf8ba81864f10037544d5035bdf988b3308562e59ba8a41a84a8716"
+              },
+              {
+                "closure": {
+                  "buildInputsSha256": "adac65c630688554f1539a877604b32defd5b14ec00c1ef2d2838d26cdd895e6",
+                  "cacheFilesSha256": "abff4955191114d6eb07321870e45c8e278c64d3976e8e95d8ddcffa00ba87de",
+                  "deployedFilesSha256": "5b59e1be159770257441ea9fcb97fd711ae0269086f76d97d4980df5997fad5b",
+                  "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                  "packageFileSetSha256": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                  "receiptSha256": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa"
+                },
+                "id": "boundary",
+                "original": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "source": "25023d17a4e7c958a448c7c74e5e0a25d22a56a69f627d8d04136640cc3f2b22"
+              }
+            ]
+          },
+          "php-native": {
+            "archive": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1",
+            "observations": [
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "b567ad66ceb7b044a43e33b13cbb11d51cd3befb408795987c1038dbde4fd64b",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "2451ed698009218ab30bc8952de759206b60c61ad298357885897442e283c228"
+                },
+                "cold": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51418273,
+                    "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                  }
+                },
+                "id": "original",
+                "relocated": {
+                  "strict": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "weak": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                },
+                "source": "cdb125125c9ec0a36cb86424b8fcc33d15e1e33b3a31865c587d23fd0c8b6e82",
+                "strict": "7b7c6b95f6fc411341be432f8e6b69fa981540a7a9b2a84fece71fcbefb334b0",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              },
+              {
+                "closure": {
+                  "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                  "generatedFilesSha256": "e90ec6153bc34a9f4c5316a08e0f5a05edb950fa506ce207ba2edc62d7368840",
+                  "packageFileSetSha256": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+                  "receiptSha256": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+                  "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                  "vendorFilesSha256": "e372f7c381faa1c5ce54598f7c82d1bbfeb48641455ff642e0a51870a9df2af1"
+                },
+                "cold": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "feed": {
+                  "brick-math-1.0.0.zip": {
+                    "bytes": 48201,
+                    "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                  },
+                  "brick-math/LICENSE": {
+                    "bytes": 1089,
+                    "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                  },
+                  "brick-math/composer.json": {
+                    "bytes": 816,
+                    "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                  },
+                  "brick-math/src/BigDecimal.php": {
+                    "bytes": 38820,
+                    "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                  },
+                  "brick-math/src/BigInteger.php": {
+                    "bytes": 47781,
+                    "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                  },
+                  "brick-math/src/BigNumber.php": {
+                    "bytes": 31254,
+                    "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                  },
+                  "brick-math/src/BigRational.php": {
+                    "bytes": 18121,
+                    "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                  },
+                  "brick-math/src/Exception/DivisionByZeroException.php": {
+                    "bytes": 1296,
+                    "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                  },
+                  "brick-math/src/Exception/IntegerOverflowException.php": {
+                    "bytes": 1174,
+                    "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                  },
+                  "brick-math/src/Exception/InvalidArgumentException.php": {
+                    "bytes": 2957,
+                    "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                  },
+                  "brick-math/src/Exception/MathException.php": {
+                    "bytes": 179,
+                    "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                  },
+                  "brick-math/src/Exception/NegativeNumberException.php": {
+                    "bytes": 1316,
+                    "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                  },
+                  "brick-math/src/Exception/NoInverseException.php": {
+                    "bytes": 658,
+                    "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                  },
+                  "brick-math/src/Exception/NumberFormatException.php": {
+                    "bytes": 3718,
+                    "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                  },
+                  "brick-math/src/Exception/PlatformException.php": {
+                    "bytes": 1283,
+                    "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                  },
+                  "brick-math/src/Exception/RandomSourceException.php": {
+                    "bytes": 1343,
+                    "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                  },
+                  "brick-math/src/Exception/RoundingNecessaryException.php": {
+                    "bytes": 3878,
+                    "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                  },
+                  "brick-math/src/Internal/Calculator.php": {
+                    "bytes": 20316,
+                    "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                  },
+                  "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                    "bytes": 2078,
+                    "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                  },
+                  "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                    "bytes": 3668,
+                    "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                  },
+                  "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                    "bytes": 14245,
+                    "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                  },
+                  "brick-math/src/Internal/CalculatorRegistry.php": {
+                    "bytes": 1887,
+                    "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                  },
+                  "brick-math/src/Internal/DecimalHelper.php": {
+                    "bytes": 4779,
+                    "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                  },
+                  "brick-math/src/Internal/Safe.php": {
+                    "bytes": 1645,
+                    "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                  },
+                  "brick-math/src/NumberSyntax.php": {
+                    "bytes": 1705,
+                    "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                  },
+                  "brick-math/src/RoundingMode.php": {
+                    "bytes": 5370,
+                    "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                  },
+                  "component.zip": {
+                    "bytes": 51418273,
+                    "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                  }
+                },
+                "id": "boundary",
+                "relocated": {
+                  "strict": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "weak": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                },
+                "source": "8d14e8be4a4785d391601102cee453cad133557f1d2dd7dd5625ac9ef3acda63",
+                "strict": "3999a04c1246fb2a2737b6fdcaa4a21302669d68907d6d450187a32956c7c4ca",
+                "tools": {
+                  "/usr/bin/composer": {
+                    "bytes": 3156,
+                    "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                  },
+                  "/usr/bin/php8.3": {
+                    "bytes": 5837264,
+                    "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                  },
+                  "/usr/lib/php/20230831/ctype.so": {
+                    "bytes": 14600,
+                    "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                  },
+                  "/usr/lib/php/20230831/ffi.so": {
+                    "bytes": 178440,
+                    "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                  },
+                  "/usr/lib/php/20230831/iconv.so": {
+                    "bytes": 55560,
+                    "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                  },
+                  "/usr/lib/php/20230831/mbstring.so": {
+                    "bytes": 1217408,
+                    "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                  },
+                  "/usr/lib/php/20230831/phar.so": {
+                    "bytes": 293128,
+                    "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                  },
+                  "/usr/lib/php/20230831/tokenizer.so": {
+                    "bytes": 35080,
+                    "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                  }
+                }
+              }
+            ]
+          },
+          "ruby": {
+            "archive": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0",
+            "bounds": "722a5d4b93982282579218d03339893c899a3ed321903ace36f2262ceaf1e844",
+            "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "a89bc95af16f082fce3a411b5231eb685728bd85222f74761fe40f2e5fc5112e"
+          },
+          "rust": {
+            "archive": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f",
+            "bounds": "c5fae0956235f19287f616579bad04b4e84aa2ff9ce43d721bfb36081802d938",
+            "executables": {
+              "bounds": "5c1b7a1b91f24aa2aa30c60ee457e0a6976ba70158ce8b6a8b623e7ded0c62d4",
+              "consumer": "21a742f1ac5c6b5e482556154e76b00882be7be3bbc91557fcbdc4c84bf6e4af"
+            },
+            "lock": "a90e0d8d38036bb8479cd647fe1792059f590cbcc6e1c908ecea2886c6e9e0a4",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "source": "e5cb9192629c62f5f54b9ac17ab59d7315fc60fa77ef776b09b91e745bde1661",
+            "sourceRemoved": true
+          }
+        }
+      },
+      "packages": {
+        "cargo": {
+          "api": "1c117dcc08dade1c704d0072f5ac6dde9aafd03e08a1c5dbda507e96c3d78367",
+          "archive": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f",
+          "files": "d687f7724728494cde2f4ddab15658706c25ad3ffefa43fac5786bf083578ce5",
+          "inner": "2a2d7e8e07021cbb7c0c2fd7cb709aaeb55dc1e309edf1e557279b80784c36fd",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "5d39c4b71fdbcde97623069a18d77ba4c0e43ff3f7fea040f617ab15e2812ec7",
+            "packages": 14
+          }
+        },
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.Structuralsubtypes.dll": "b89b52a01903a91de3c9668641d750910d64a6c58b075e60e2e6b20d2e03be6b"
+          },
+          "archive": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc",
+          "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+          "fileSet": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+          "manifest": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "php-native": {
+          "archive": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1",
+          "composer": {
+            "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+            "artifact": {
+              "bytes": 51418273,
+              "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+              "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+            },
+            "binding": "a01f35f7f05d40040a575e3fdd25a6eeeb20826bc6f6bbfc7b5162936accaa53",
+            "compiler": {
+              "artifacts.json": "a4bdb3c71b4c40a2de259a21629cf9201bc3265257b762b0047b7922246cad48",
+              "binding-ir.json": "0f4bcffccb7b0c4d49502c8621c4c0d7d7fcbea689816151898d7f8e05469d07",
+              "generated.lean": "8f0fc1af5723e8e417433f9d5fd70f39820908a174d352df12b1d322455581f1",
+              "metadata.json": "b46b987d41f72e876eaacff13739d44803c879f9436d0ad5e0b9d447a48f10a7",
+              "model.json": "7a7e454e61aa603b7451d656662c16193ba10446714e520f78175849beea027a",
+              "native-component.json": "f52ff9450321e2d49ff53c0f9dc184f1dada306c7c4a3c6d505c01302788322c"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "713062d11b6abe670ef5e4eb8791ad27c5621240e455fd51002c50de93fd1400",
+            "fileSet": "54a73c906ee221fbf023090a0c8dcc23f0f723ef93dfc489e348b105770e9678",
+            "libs": {
+              "native/linux-x64/libcomponent_85dc6ef3dd30a6b68269.so": {
+                "bytes": 122496,
+                "sha256": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "native/linux-x64/libstructuralsubtypes.so": {
+                "bytes": 77944,
+                "sha256": "6523717a92f28a0552a5b297f33b3ee42279e795cc2b7d24c62ab760a0d2df8f"
+              }
+            },
+            "manifest": "d23a9d57c0dc6df4bef20f8016138512600e1a0f437f344a96640757fff8c286",
+            "model": "7a7e454e61aa603b7451d656662c16193ba10446714e520f78175849beea027a",
+            "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "707fca263bd1aefed48cfa3b122f2b3a5dea318e7cd8d79e0315fcd4b15fe578"
+          },
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rubygems": {
+          "api": "aa2c3c1a8c88d2a0c70f9e13b94130b3e3e1306764acbdaa358d61c4b8445a68",
+          "archive": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0",
+          "files": "4a15487a8b0a0fb1905ade7f18a625ac0502ae1c311c79ac7a5ecd5296a0fec5",
+          "inner": "e6e3daf9964d11f9e72a1bc3db51354eb46ee8321387a0165dd91b9d35153029",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "release": {
+        "archives": {
+          "cargo": [
+            {
+              "bytes": 51410738,
+              "path": "archives/structuralsubtypes-1.0.0.crate",
+              "sha256": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f"
+            }
+          ],
+          "nuget": [
+            {
+              "bytes": 51432722,
+              "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+              "sha256": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc"
+            }
+          ],
+          "php-native": [
+            {
+              "bytes": 51418273,
+              "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+              "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+            }
+          ],
+          "rubygems": [
+            {
+              "bytes": 50151936,
+              "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+              "sha256": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0"
+            }
+          ]
+        },
+        "binding": "a01f35f7f05d40040a575e3fdd25a6eeeb20826bc6f6bbfc7b5162936accaa53",
+        "contract": {
+          "declaration": "StructuralSubtypes.scalar",
+          "site": {
+            "parameters": [
+              {
+                "constructor": "StructuralSubtypes.checkedPositive",
+                "kind": "subtype"
+              }
+            ],
+            "result": {
+              "constructor": null,
+              "kind": "subtype"
+            }
+          },
+          "vendor": {
+            "archive": "rust-dependencies.tar.gz",
+            "lockSha256": "5d39c4b71fdbcde97623069a18d77ba4c0e43ff3f7fea040f617ab15e2812ec7",
+            "packages": [
+              {
+                "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "directory": "autocfg-1.5.1",
+                "files": 22,
+                "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+              },
+              {
+                "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "directory": "block-buffer-0.10.4",
+                "files": 10,
+                "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+              },
+              {
+                "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                "directory": "cfg-if-1.0.4",
+                "files": 13,
+                "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+              },
+              {
+                "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "directory": "cpufeatures-0.2.17",
+                "files": 16,
+                "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+              },
+              {
+                "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "directory": "crypto-common-0.1.7",
+                "files": 9,
+                "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+              },
+              {
+                "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "directory": "digest-0.10.7",
+                "files": 21,
+                "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+              },
+              {
+                "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "directory": "generic-array-0.14.7",
+                "files": 16,
+                "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+              },
+              {
+                "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                "directory": "libc-0.2.189",
+                "files": 403,
+                "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+              },
+              {
+                "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "directory": "num-bigint-0.4.6",
+                "files": 50,
+                "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+              },
+              {
+                "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "directory": "num-integer-0.1.47",
+                "files": 16,
+                "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+              },
+              {
+                "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "directory": "num-traits-0.2.19",
+                "files": 28,
+                "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+              },
+              {
+                "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "directory": "sha2-0.10.9",
+                "files": 31,
+                "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+              },
+              {
+                "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "directory": "typenum-1.20.1",
+                "files": 24,
+                "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+              },
+              {
+                "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                "directory": "version_check-0.9.5",
+                "files": 12,
+                "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+              }
+            ],
+            "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+          }
+        },
+        "model": "7a7e454e61aa603b7451d656662c16193ba10446714e520f78175849beea027a",
+        "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+        "sourceTree": "707fca263bd1aefed48cfa3b122f2b3a5dea318e7cd8d79e0315fcd4b15fe578"
+      },
+      "upload": {
+        "bytes": 206162179,
+        "digest": "sha256:3c769c8270225aa3258cdb8be546dcd94b9098b9763c7ef7b353fbb5995810c1",
+        "id": 16327027566
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-direct-subtype-inputs"
+}

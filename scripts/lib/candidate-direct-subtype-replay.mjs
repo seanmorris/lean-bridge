@@ -23,9 +23,14 @@ export function checkDirectTrial({route,pass,trial,receipt,modelBytes,inputs,cal
 	assert.equal(Boolean(m.sourceIdentity.reviewedBindingIr),route==="reviewed-ir");
 	if(route==="reviewed-ir")assert.equal(m.sourceIdentity.reviewedBindingIr.sourceSha256,subtypePins.review);
 	const release=t.release;assert.deepEqual([release.sourceTree,release.binding,release.model,release.receipt],[subtypePins.trees[route],m.bindingIrSha256,sha256(modelBytes),hash(receipt)]);
-	assert.deepEqual(Object.keys(subtypeHosts).sort(),Object.keys(t.clients).sort());const observations={};
+	const observations=checkDirectClients(route,t.clients,inputs,callerTools,packages);
+	return {semantic:hash({release,observations}),original:hash(t)};
+}
+/** Recheck both public callers against the exact opened package, even when reading a compact receipt. */
+export function checkDirectClients(route,clients,inputs,callerTools,packages){
+	assert.deepEqual(Object.keys(subtypeHosts).sort(),Object.keys(clients).sort());const observations={};
 	for(const [h,{target}] of Object.entries(subtypeHosts)){
-		const c=t.clients[h],p=packages[target],o=subtypeObserved(h,c);
+		const c=clients[h],p=packages[target],o=subtypeObserved(h,c);
 		const callers=[inputs.client[h],inputs.bounds[h]].map(b=>adaptSubtypeCaller(b,route));
 		assert.deepEqual(o.callers,callers.map(b=>sha256(b)));assert.equal(o.archive,p.archive);
 		if(h==="dotnet")checkManagedPackageTrace(h,c,p,null,o.callers);
@@ -39,7 +44,7 @@ export function checkDirectTrial({route,pass,trial,receipt,modelBytes,inputs,cal
 		if(h==="ruby")assert.match(c.interpreter,/^[0-9a-f]{64}$/u);
 		observations[h]=o;
 	}
-	return {semantic:hash({release,observations}),original:hash(t)};
+	return observations;
 }
 
 /** Unpack the original uploads, not a producer-provided summary of their contents. */
