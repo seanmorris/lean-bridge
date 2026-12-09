@@ -1035,6 +1035,53 @@
     "comparison": "c5da7e8bb4c56f4cd3550308e9efb6c41a6342ffc0c4ac3842af2a7d0b983e37",
     "voComment": 6266
   },
+  "composerSignatures": {
+    "sha256": "32b2d447c0bfc247a3ac884e38d050cba31fce6a35008810b2a9065b509f9b4c",
+    "hosted": {
+      "attempt": 1,
+      "job": 148229566310,
+      "run": 48282814093,
+      "uploads": {
+        "defaults-ordinary-source": {
+          "bytes": 102922655,
+          "digest": "sha256:62eefad393172ec02cb03df2ea2f0ca1d70ecbac21036e5fa6952497d72ffd2d",
+          "upload": 16272018330
+        },
+        "defaults-reviewed-ir": {
+          "bytes": 103015233,
+          "digest": "sha256:dd24e3432e740410f0f34af2cd77c6ea9ccca90bee743ede9800dadb3ea91d55",
+          "upload": 16273076895
+        },
+        "dependent-ordinary-source": {
+          "bytes": 102757383,
+          "digest": "sha256:8404d1179c51cf6da6e0269b103ddf6ff9b91d22d7cc9e7593d850ec2bd9fe34",
+          "upload": 16271899645
+        },
+        "dependent-reviewed-ir": {
+          "bytes": 102782387,
+          "digest": "sha256:d85aa9ee2339cf1a3d06e6e534de8755502785fad40122fe9943b35464da1723",
+          "upload": 16274096137
+        },
+        "specializations-ordinary-source": {
+          "bytes": 102858459,
+          "digest": "sha256:46bb55ad39d4d1dd8d282400b97392c59c2b5cb15f445c1bec115a9a6ec12b3c",
+          "upload": 16273752684
+        },
+        "specializations-reviewed-ir": {
+          "bytes": 102941639,
+          "digest": "sha256:eeb2a233771689d44e39dc166c51ebfa74f6409b98abdfd7dd793d7d20f96e7f",
+          "upload": 16273737613
+        }
+      }
+    },
+    "log": "0320b63d8c13348aa6bd7af755a60af8951ffc3865843d7a467456d937868615",
+    "comparison": {
+      "defaults": "7250c34c51f134a0a2fecf3b803760ba7e26231aabef5675c8ff6f2266d70ea3",
+      "dependent": "a0de861c785cd5e37bda1d9bbdbcdc3a5b280251295fffa5eeec1c051897ae9c",
+      "specializations": "7938ed0a26005728a70b78a7286aa0150e8693cb7cbca30d7fff658278c76a26"
+    },
+    "voComment": 6268
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
