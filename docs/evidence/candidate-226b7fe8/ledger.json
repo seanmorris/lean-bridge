@@ -236,6 +236,40 @@
     "receipt": "5fa2e6a1a17c69ab6a661197bb90de9c83831a6ede08280506b285b8f453ae5b",
     "voComment": 6194
   },
+  "managedDirectFin": {
+    "run": 48229426525,
+    "job": 148049192263,
+    "voComment": 6197,
+    "receipt": "c4eae519fe4ff6c640af211765b25eb070424c57649904100adbf169792757e8",
+    "log": "43957e70b9f294fb761a4fd07f710eb47f9412d6bab8a230fafb5060aa2d7019",
+    "comparison": "8bf3e69928607f6ae41ab035fd0d97eeb784722fac1a241ea93c77bc9ccddb47",
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 102821315,
+        "id": 16250321213,
+        "zip": "sha256:d759a1e45e32e712466863d2d26dedc2e99c3f959e2b1f3838971ce2d10b5e55"
+      },
+      "reviewed-ir": {
+        "bytes": 102876158,
+        "id": 16250286369,
+        "zip": "sha256:7c40e50379fcc214d80c9d3f0c46ea750ae443771acfcec4551c074140609586"
+      }
+    },
+    "originals": {
+      "ordinary-source": [
+        "e4ffd5d83dc4c6dbddea4376df965e060e7bd0e21e9afd698c57a79b0095e909",
+        "5f29e4c20a688aee9eeec9d59f70839fe5b4aa7c648493c6f9ab527795ca343c"
+      ],
+      "reviewed-ir": [
+        "54505763fe0fdbfcb2b9d5f0c93b87a6d08095925b6ff2d3f2344665f68d5a0f",
+        "9c2548f6d35267ffd2d68af75d2841291864321271533fcc8cd8bc8da83a04a7"
+      ]
+    },
+    "packageFacts": {
+      "ordinary-source": "88c9f8906bbcbb08f7c96394fb116f1ec9219f83caf64314b6888d4875ce12c2",
+      "reviewed-ir": "9fb002009585cdd4412f8ff1dfcd94849f52b689b7e5aaf14be131d90368899d"
+    }
+  },
   "ownedWit": {
     "pins": {
       "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
