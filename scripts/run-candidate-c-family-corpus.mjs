@@ -10,11 +10,16 @@ import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-c
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-php-recursive-header.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && only==="php-wasm-collections"),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
+if(profile==="perl-recursive"){
+	const {perlRecursiveTitle,checkPerlRecursiveBuild}=await import("./lib/candidate-perl-recursive-build.mjs");
+	suites={"perl-recursive-callables":["perl","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkPerlRecursiveBuild;
+	testFilter=["--test-name-pattern=^"+perlRecursiveTitle+"$"];
+}
 if(profile==="wit-recursive"){
 	const {witRecursiveTitle,checkWitRecursiveBuild}=await import("./lib/candidate-wit-recursive-build.mjs");
 	suites={"wit-recursive-callable-package":["wit","recursive-callables","RECURSIVE_CALLABLE_INSTALLED"]};checkBuild=checkWitRecursiveBuild;
@@ -106,7 +111,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 				// Drop only this fresh second build's identical archive after both bytes and execution match.
 				if(profile!=="php-wasm")
 				{
-					for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
+					for(const row of rows)for(const a of profile==="perl-recursive"?Object.values(row.packages).map(p=>p.archive):[row.archive])await unlink(join(folder,row.path,"handoff",a.path));
 					assert.deepEqual(await checkBuild(folder,suite,first),baseline);
 				}
 				clean(); const comparison=canonicalJson({
