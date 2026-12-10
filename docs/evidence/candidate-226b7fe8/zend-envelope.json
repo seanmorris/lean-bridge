@@ -1,0 +1,89 @@
+{
+  "builds": 4,
+  "caller": "9b5ecb40adb0016ac3652e3fc9737cf49ef96346d15f5af06b9ae71f1c3e0b03",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "driver": "390d510636a76de70b6483b1cdcd1fd4623a8285ea36b8fa05fe4d74ed3afa02",
+  "independentExecutions": 64,
+  "origin": {
+    "attempt": 1,
+    "bytes": 8522280,
+    "digest": "sha256:6cd34d07b6be2671a5038e45faad4f17c7c721321637a500002ae75c624099bb",
+    "job": 148883545524,
+    "log": "a8e254f6606564cb1fc652b8a90d3249d4a3337c42d945907401ac0d096057d7",
+    "run": 48467619020,
+    "upload": 16365313988
+  },
+  "regeneratedArchives": 12,
+  "routes": {
+    "ordinary-source": {
+      "archives": {
+        "api": "313c61eeec14a8d0dd0f7b24ca590c58cb558067f9be0a4d2da3d8eec6d603d9",
+        "component": "9cf9f493b4ea7b9af86fce1cc5cc395e3caf4709c5769adac32b96891945c53f",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "binding": "a8cd3035f7961a26b3037c897dbec53bd503026ff245bd2c043455593fe54493",
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "installed": "8769bd4c5ac3747768a504f5a649bdd3f02bcd03243a3b8ecf51a4e2b145fe6f",
+      "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+      "model": "305c80f6e8d1461e439c947300eaa805a1f30be1a4806b8808c518b2377cf6a6",
+      "receipt": "617106bb2b50a005a5d6429c15c894bb0f3c7c99a19779df596b88f570844abd",
+      "review": null,
+      "route": "ordinary-source",
+      "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+      "sites": [
+        {
+          "declaration": "lean:Recursive.envelope",
+          "member": "tree",
+          "position": "field",
+          "record": "lean:Recursive.Envelope",
+          "shape": "recursive"
+        }
+      ],
+      "source": "69402eaba7ec7eddd53767782327f8aeaafb429ee160208a74e9fea5201a9c11",
+      "tree": "52970157fe7d07da3d9de123af8eef376a93606acb156c10c3135063a338925a",
+      "wasm": "6c4ad8adffbf8a2596f87fc398f8ace483195afc11519a8bd2bc17b234b93e0d"
+    },
+    "reviewed-ir": {
+      "archives": {
+        "api": "cf731d2e6463de0693392db982e8da711863ccaac41fb442af5d8a7900239413",
+        "component": "565e3498a865c462046f307d31d4ef5d231a00c8a1b841f6bc68bcf7017ddb27",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "binding": "0beecba59d0d13775f43bc0b21e7469d0a8592e99cb352ff7505185f4a605dcf",
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "installed": "5d319e35f8bb018a0ad711c70b4d54d8771ac179f2d8591faf5628b1ef1ba772",
+      "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+      "model": "2ac24e2537baaf7b0d87c979a6e3a5782844b44bd3490f6116e309c2a970ce5d",
+      "receipt": "14c1c227fd409df300912cd6327df730bb7ff59893d2318cb56173796de545c1",
+      "review": "4a8ffb84aedf7343141afa6ad07ca7e2e7aa004611e49b205c88d1e35eb63511",
+      "route": "reviewed-ir",
+      "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+      "sites": [
+        {
+          "declaration": "lean:Recursive.envelope",
+          "member": "tree",
+          "position": "field",
+          "record": "lean:Recursive.Envelope",
+          "shape": "recursive"
+        }
+      ],
+      "source": "69402eaba7ec7eddd53767782327f8aeaafb429ee160208a74e9fea5201a9c11",
+      "tree": "2a53ec648028721af90e87514368c3792f85c0ed2ea258ce262bb6cf3f78bad8",
+      "wasm": "ce448a10015c9fc2d1da224d15ddd97b5afc1188e041dbb36f7d2f7797c16d17"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "hosted-php-wasm-recursive-field-replay",
+  "summary": "9feed7a819f96a4bfb64d5cffc05c07fcd978f1fcb90ca025ce7ffe4b90bc5d6",
+  "tools": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "chromium": "Google Chrome for Testing 151.0.7922.34 ",
+    "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.68 (ceee49d2ecdab36a3feb85a684f8e5a453dde910)",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "verifier": "840afcb1321711fb77b22df533b08139f7787ff8"
+  },
+  "verifier": "840afcb1321711fb77b22df533b08139f7787ff8"
+}
