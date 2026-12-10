@@ -14,7 +14,7 @@ const names=[...apps,runtime],run=promisify(execFile);
 const digest=b=>createHash("sha256").update(b).digest("hex");
 
 /** Verify the original receipt's bytes before exposing any package to npm. */
-export function zendNpmPackages(archives){
+export function zendNpmPackages(archives,profile="php-wasm-threaded-task-v1"){
 	assert.deepEqual(archives.map(a=>a.name).sort(),names);
 	const packages=archives.map(({name,version,bytes,sha256})=>{
 		assert.equal(digest(bytes),sha256,name);
@@ -28,7 +28,8 @@ export function zendNpmPackages(archives){
 		return {name,version,sha256,files,bytes,manifest,integrity};
 	});
 	const rt=packages.find(p=>p.name===runtime);
-	assert.match(rt.version,/^0\.0\.0-task1\.r[0-9a-f]{64}$/u);
+	assert.ok(["php-wasm-threaded-task-v1","php-wasm-zend-host-io-v1"].includes(profile));
+	assert.match(rt.version,profile==="php-wasm-threaded-task-v1"?/^0\.0\.0-task1\.r[0-9a-f]{64}$/u:/^0\.0\.0-abi2\.[0-9a-f]{64}$/u);
 	assert.deepEqual(rt.manifest.dependencies??{},{});
 	for(const p of packages.filter(p=>p!==rt)){
 		assert.equal(p.version,"1.0.0");
@@ -53,8 +54,8 @@ async function checkFiles(path,files){
 }
 
 /** Bootstrap a private cache; shut down its only registry before npm installs into the downstream app. */
-export async function installZendNpmByName(app,archives){
-	const packages=zendNpmPackages(archives);
+export async function installZendNpmByName(app,archives,profile="php-wasm-threaded-task-v1"){
+	const packages=zendNpmPackages(archives,profile);
 	assert.deepEqual(await readdir(app),[],"require an empty downstream project");
 	const cli=await realpath(join(dirname(process.execPath),"npm"));
 	const scratch=await mkdtemp(join(tmpdir(),"zend-npm-feed-"));

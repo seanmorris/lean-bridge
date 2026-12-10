@@ -1,0 +1,126 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "historicalReview": {
+    "receipt": "b9cb9ce537c14899fd2efc8b3ffbadea1216b516e7f3983b3e2ae551036ca575",
+    "sha256": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb"
+  },
+  "profile": "php-wasm-zend-host-io-v1",
+  "trials": {
+    "first": {
+      "ordinary": {
+        "archives": [
+          {
+            "role": "api",
+            "sha256": "553b1dd121ef1bea225c70176e72a8c59a46db46dbad5e584d442168f318c72b"
+          },
+          {
+            "role": "component",
+            "sha256": "253d5db2a87a0c23bf99abca8e1a03fd559518ea40c03fe2b9e01dc2bf2f35a5"
+          },
+          {
+            "role": "runtime",
+            "sha256": "f63c256445107d7cc9bc92672adef14f6d3c06291f815e3860dd8a180ae80139"
+          }
+        ],
+        "installed": "1335f65f2473da920c242375c22210554b1ef12245c27d4ea31c20778d8065e6",
+        "receipt": "cdbfcb75935188aeeee4d7e6ebcd622b46af37f5a08029910de01e761ee6673f",
+        "tree": "28c9cc96ada2c0e709a92609949be640e001f23484adf2513935eac32cd2e30b"
+      },
+      "peer": {
+        "archives": [
+          {
+            "role": "api",
+            "sha256": "90d9a331d2111c09e639dd793bc9801e71b7791b0ae8d01fe1157d1dc6a0f428"
+          },
+          {
+            "role": "component",
+            "sha256": "27983ec1b6468e91e6d0cee4ecc662c50f458bb20454f2e030dd40f54348971d"
+          },
+          {
+            "role": "runtime",
+            "sha256": "f63c256445107d7cc9bc92672adef14f6d3c06291f815e3860dd8a180ae80139"
+          }
+        ],
+        "receipt": "5536ff54d33785d74978688350f1ba1d9eccc3fb7d294560813bd1cef30ce240",
+        "tree": "19e4f44339d1896d71b7f89c2f3755a969ca8d97ed0d219aee4b5b6e5ad3ce21"
+      },
+      "reviewed": {
+        "archives": [
+          {
+            "role": "api",
+            "sha256": "4e4f2d9382cc3d098c26d031696bf9a105ac228c528d4498792388e490dd9832"
+          },
+          {
+            "role": "component",
+            "sha256": "57b25c24b998de75f21db0dce56406806b5bc507282cfb6edd76a742ec958445"
+          },
+          {
+            "role": "runtime",
+            "sha256": "f63c256445107d7cc9bc92672adef14f6d3c06291f815e3860dd8a180ae80139"
+          }
+        ],
+        "installed": "d97a6856606ee1ea97c7dad062ef352f461679f098dcc463492596e3ec7db08f",
+        "receipt": "2d0670db7485e427af5e4fcf9734868746ee8798e81f8518b37cc4101c326997",
+        "tree": "1884e25ca169039326da2093a241be0afc4f688748dd6530e79417f3eed76956"
+      }
+    },
+    "second": {
+      "ordinary": {
+        "archives": [
+          {
+            "role": "api",
+            "sha256": "553b1dd121ef1bea225c70176e72a8c59a46db46dbad5e584d442168f318c72b"
+          },
+          {
+            "role": "component",
+            "sha256": "253d5db2a87a0c23bf99abca8e1a03fd559518ea40c03fe2b9e01dc2bf2f35a5"
+          },
+          {
+            "role": "runtime",
+            "sha256": "f63c256445107d7cc9bc92672adef14f6d3c06291f815e3860dd8a180ae80139"
+          }
+        ],
+        "installed": "1335f65f2473da920c242375c22210554b1ef12245c27d4ea31c20778d8065e6",
+        "receipt": "cdbfcb75935188aeeee4d7e6ebcd622b46af37f5a08029910de01e761ee6673f",
+        "tree": "28c9cc96ada2c0e709a92609949be640e001f23484adf2513935eac32cd2e30b"
+      },
+      "peer": {
+        "archives": [
+          {
+            "role": "api",
+            "sha256": "90d9a331d2111c09e639dd793bc9801e71b7791b0ae8d01fe1157d1dc6a0f428"
+          },
+          {
+            "role": "component",
+            "sha256": "27983ec1b6468e91e6d0cee4ecc662c50f458bb20454f2e030dd40f54348971d"
+          },
+          {
+            "role": "runtime",
+            "sha256": "f63c256445107d7cc9bc92672adef14f6d3c06291f815e3860dd8a180ae80139"
+          }
+        ],
+        "receipt": "5536ff54d33785d74978688350f1ba1d9eccc3fb7d294560813bd1cef30ce240",
+        "tree": "19e4f44339d1896d71b7f89c2f3755a969ca8d97ed0d219aee4b5b6e5ad3ce21"
+      },
+      "reviewed": {
+        "archives": [
+          {
+            "role": "api",
+            "sha256": "4e4f2d9382cc3d098c26d031696bf9a105ac228c528d4498792388e490dd9832"
+          },
+          {
+            "role": "component",
+            "sha256": "57b25c24b998de75f21db0dce56406806b5bc507282cfb6edd76a742ec958445"
+          },
+          {
+            "role": "runtime",
+            "sha256": "f63c256445107d7cc9bc92672adef14f6d3c06291f815e3860dd8a180ae80139"
+          }
+        ],
+        "installed": "d97a6856606ee1ea97c7dad062ef352f461679f098dcc463492596e3ec7db08f",
+        "receipt": "2d0670db7485e427af5e4fcf9734868746ee8798e81f8518b37cc4101c326997",
+        "tree": "1884e25ca169039326da2093a241be0afc4f688748dd6530e79417f3eed76956"
+      }
+    }
+  }
+}

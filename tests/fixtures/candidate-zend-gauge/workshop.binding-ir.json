@@ -1,0 +1,1673 @@
+{
+  "aggregatePolicy": {
+    "cycles": "reject",
+    "disposal": "required",
+    "fallback": "none",
+    "ownership": "lease"
+  },
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "workshop@1.0.0",
+    "name": "workshop",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Closures.identityReader."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Closures.identityReader",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "identity_reader",
+      "overloadKey": "Closures.identityReader",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "captured",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "bridge:LeanClosureb83e9cba84466426cd06",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Closures.identityReader",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.identity"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Closures.reader."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Closures.reader",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "reader",
+      "overloadKey": "Closures.reader",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "captured",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "bridge:LeanClosure53159abb0536e25a08c0",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Closures.reader",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Closures.remember."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Closures.remember",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "remember",
+      "overloadKey": "Closures.remember",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "captured",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "bridge:LeanClosure129a6bd176b7ad622c7a",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Closures.remember",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.choose."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.choose",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "choose",
+      "overloadKey": "Gauge.choose",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "pair",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "bridge:LeanClosure1f49b06c3bfcc838c690",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.choose",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.createPair."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.createPair",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "create_pair",
+      "overloadKey": "Gauge.createPair",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Gauge.Pair",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.createPair",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.duplicateSample."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.duplicateSample",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "duplicate_sample",
+      "overloadKey": "Gauge.duplicateSample",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "bytes",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Gauge.Reading",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.duplicateSample",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.flip."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.flip",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "flip",
+      "overloadKey": "Gauge.flip",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "pair",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Gauge.Pair",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.flip",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Gauge.sumRead."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Gauge.sumRead",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "sum_read",
+      "overloadKey": "Gauge.sumRead",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "left",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "right",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Gauge.Pair",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Gauge.sumRead",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous EIO entry Workshop.checked."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:EIO.Workshop.checked"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.checked",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "checked",
+      "overloadKey": "Workshop.checked",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "b",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.checked",
+        "extensions": {
+          "lean-bridge.dev/error-payload-site": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          },
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "EIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pure entry Workshop.either."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.either",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "either",
+      "overloadKey": "Workshop.either",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "b",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          ],
+          "constructor": "result",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.either",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "pure"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.fromClass."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "host-call",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.fromClass",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "from_class",
+      "overloadKey": "Workshop.fromClass",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "v",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.fromClass",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.fromValue"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.getLevel."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.getLevel",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "get_level",
+      "overloadKey": "Workshop.getLevel",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.getLevel",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.getLevel"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.makeBox."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "host-call",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.makeBox",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "make_box",
+      "overloadKey": "Workshop.makeBox",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "v",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.makeBox",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.create"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.recoverRead."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.recoverRead",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "recover_read",
+      "overloadKey": "Workshop.recoverRead",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.recoverRead",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.sameBox."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.sameBox",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "same_box",
+      "overloadKey": "Workshop.sameBox",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.sameBox",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.identity"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.setLevel."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "writes-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.setLevel",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "set_level",
+      "overloadKey": "Workshop.setLevel",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "v",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "unit"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.setLevel",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "11799649e373dc002e5d1b346dd333ea2df6286c186ea1f34f660e8827c41fa9",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.setLevel"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled host-object API for workshop."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "An exception raised by a bound PHP object and propagated through the original Lean IO error."
+      },
+      "id": "error:PhpHostException",
+      "name": "PhpHostException",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Typed synchronous failure of Workshop.checked."
+      },
+      "id": "error:EIO.Workshop.checked",
+      "name": "EIO_Workshop_checked",
+      "payload": {
+        "id": "host:meter.Box",
+        "kind": "named"
+      }
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 4,
+  "types": [
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "host-call",
+          "nondeterministic",
+          "reads-resource"
+        ],
+        "failure": {
+          "errors": [
+            "error:IO.Error",
+            "error:PhpHostException"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "value",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "uint32"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A returned Lean function. Closing its creating host binding revokes it."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:LeanClosureb83e9cba84466426cd06",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "LeanClosureb83e9cba84466426cd06",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Closures.identityReader",
+        "extensions": {
+          "lean-bridge.dev/closure-owner": "php-wasm-zend-binding",
+          "lean-bridge.dev/required-capabilities": []
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "host-call",
+          "nondeterministic",
+          "reads-resource"
+        ],
+        "failure": {
+          "errors": [
+            "error:IO.Error",
+            "error:PhpHostException"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "value",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "uint32"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A returned Lean function. Closing its creating host binding revokes it."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:LeanClosure53159abb0536e25a08c0",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "LeanClosure53159abb0536e25a08c0",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Closures.reader",
+        "extensions": {
+          "lean-bridge.dev/closure-owner": "php-wasm-zend-binding",
+          "lean-bridge.dev/required-capabilities": []
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "host-call",
+          "nondeterministic",
+          "reads-resource"
+        ],
+        "failure": {
+          "errors": [
+            "error:IO.Error",
+            "error:PhpHostException"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "mutability": "write",
+            "name": "value",
+            "optional": false,
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A returned Lean function. Closing its creating host binding revokes it."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:LeanClosure129a6bd176b7ad622c7a",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "LeanClosure129a6bd176b7ad622c7a",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Closures.remember",
+        "extensions": {
+          "lean-bridge.dev/closure-owner": "php-wasm-zend-binding",
+          "lean-bridge.dev/required-capabilities": []
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "nondeterministic"
+        ],
+        "failure": {
+          "errors": [
+            "error:IO.Error"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "value",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "bool"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A returned Lean function. Closing its creating host binding revokes it."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:LeanClosure1f49b06c3bfcc838c690",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "LeanClosure1f49b06c3bfcc838c690",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Gauge.choose",
+        "extensions": {
+          "lean-bridge.dev/closure-owner": "php-wasm-zend-binding",
+          "lean-bridge.dev/required-capabilities": []
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A PHP object with a read method."
+      },
+      "fields": [],
+      "host": {
+        "dynamic": false,
+        "identity": "weak-canonical",
+        "targets": [
+          "php"
+        ]
+      },
+      "id": "host:meter.Box",
+      "kind": "resource",
+      "mutability": "write",
+      "name": "Box",
+      "representation": "identity",
+      "resource": {
+        "cycles": "explicit-cut",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "kindId": "resource:meter.Box"
+      },
+      "source": {
+        "declaration": "LeanBridge.Host.Php.Box",
+        "extensions": {},
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "The application's original Zend object."
+          },
+          "mutability": "immutable",
+          "name": "lead",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Pair.sample."
+          },
+          "mutability": "immutable",
+          "name": "sample",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Pair.sequence."
+          },
+          "mutability": "immutable",
+          "name": "sequence",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Pair.spare."
+          },
+          "mutability": "immutable",
+          "name": "spare",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Gauge.Pair",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Pair",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Gauge.Pair",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Gauge.Pair.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Reading.held."
+          },
+          "mutability": "immutable",
+          "name": "held",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Reading.sourceMeter."
+          },
+          "mutability": "immutable",
+          "name": "source_meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Gauge.Reading.spareBytes."
+          },
+          "mutability": "immutable",
+          "name": "spare_bytes",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Gauge.Reading",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Reading",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Gauge.Reading",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Gauge.Reading.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}

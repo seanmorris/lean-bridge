@@ -17,14 +17,16 @@ export const zendWorkerOutputs={embedded:"embedded: "+stdout,composer:"composer:
 const depend=p=>({ecosystem:p.ecosystem,name:p.name,version:p.version});
 
 /** Resolve both release receipts, insisting on one byte-identical runtime and two independent components. */
-export async function zendWorkerDeployInputs(primary,peer){
+export async function zendWorkerDeployInputs(primary,peer,profile="php-wasm-threaded-task-v1"){
+	assert.ok(["php-wasm-threaded-task-v1","php-wasm-zend-host-io-v1"].includes(profile));
 	const npm=new Map(),composer=[];
 	for(const [n,dir] of [primary,peer].entries()){
 		const {receipt}=await readVerifiedPackageSetReceipt({receiptPath:join(dir,"package-set-receipt.json")});
 		const roles=Object.fromEntries(receipt.packages.map(p=>[p.role,p]));
 		assert.deepEqual(Object.keys(roles).sort(),["api","component","runtime"]);assert.equal(receipt.packages.length,3);
 		const {api,component,runtime}=roles;
-		for(const p of receipt.packages) assert.deepEqual([p.target,p.profile,p.artifacts.length],["php-wasm","php-wasm-threaded-task-v1",1]);
+		assert.deepEqual(receipt.profiles.map(p=>p.id),[profile]);
+		for(const p of receipt.packages) assert.deepEqual([p.target,p.profile,p.artifacts.length],["php-wasm",profile,1]);
 		assert.deepEqual([component.name,api.name,api.version,runtime.name],[names[n],names[n].slice(1),"1.0.0","@lean-bridge/runtime"]);
 		assert.deepEqual(component.requires,[depend(runtime)]);
 		assert.deepEqual(api.requires.map(d=>d.name).sort(),[component.name,runtime.name].sort());
@@ -40,8 +42,8 @@ export async function zendWorkerDeployInputs(primary,peer){
 }
 
 /** Install the genuine npm and Composer releases and verify the files the two PHP loading modes use. */
-export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl}){
-	const inputs=await zendWorkerDeployInputs(primary,peer),npm=await installZendNpmByName(app,inputs.npm);
+export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile="php-wasm-threaded-task-v1"}){
+	const inputs=await zendWorkerDeployInputs(primary,peer,profile),npm=await installZendNpmByName(app,inputs.npm,profile);
 	await mkdir(feed);await mkdir(home);
 	const packages=[],filesByName=new Map();
 	for(const p of inputs.composer){

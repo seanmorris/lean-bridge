@@ -34,6 +34,14 @@ test("reject missing or extra roles, changed bytes, mismatched runtime pins, or 
 		[app,peer,archive(rt,{dependencies:{other:"1.0.0"}})],[app,peer,archive(rt,{scripts:{install:"unused"}})]])
 		assert.throws(()=>zendNpmPackages(x));
 });
+test("standalone Zend and pthread consumers reject each other's runtime, even when the package names match",()=>{
+	const standalone="0.0.0-abi2."+"b".repeat(64),profile="php-wasm-zend-host-io-v1";
+	const releases=[...apps.map(n=>archive(n,{dependencies:{[rt]:standalone}})),archive(rt,{version:standalone})];
+	assert.equal(zendNpmPackages(releases,profile).length,3);
+	assert.throws(()=>zendNpmPackages(releases));
+	assert.throws(()=>zendNpmPackages([...apps,rt].map(n=>archive(n)),profile));
+	assert.throws(()=>zendNpmPackages(releases,"unknown"));
+});
 test("Zend worker claims require the exact public PHP assertions and a wasm worker, not the native or standalone profile",()=>{
 	const get=p=>readFileSync(new URL("../../"+p,import.meta.url));
 	assert.equal(Object.keys(zendWorkerCallerPins(get)).length,6);
