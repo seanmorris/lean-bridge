@@ -1,4 +1,5 @@
 /** @file One accepted Fin profile, not one credit per ABI, fallback-mode or public assertion. */
+import "./candidate-perl-fin-boundary-checks.mjs";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";

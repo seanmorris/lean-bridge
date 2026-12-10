@@ -180,6 +180,9 @@ test("matrix preflight returns a blocked status with disjoint row IDs, independe
 	assert.equal(native.failed.length,24);assert.equal(native.contributesInstalledRows,0);
 	assert.equal(v.localSynchronousIterator.status,"blocked");assert.equal(v.localSynchronousIterator.contributesInstalledRows,0);
 	const cursors=v.localNativeSynchronousIterators;
+	const fin=v.localPerlFinReplies;
+	assert.deepEqual([fin.status,fin.installs,fin.failures.length,fin.contributesInstalledRows],["blocked",32,32,0]);
+	for(const id of fin.affectedPositions)assert.ok(v.cells.missingInstalledReceipt.includes(id));
 	assert.equal(cursors.status,"blocked");assert.equal(cursors.contributesInstalledRows,0);
 	assert.equal(cursors.failures.length,12);assert.equal(cursors.affectedPositions.length,4);
 	assert.ok(cursors.affectedPositions.every(id=>v.cells.missingInstalledReceipt.includes(id)));
@@ -228,6 +231,8 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
+	const lostReply=matrixPreflight(doc,rows,audit,inventory,null,{status: "passed",failures: ["continuation-ran"]});
+	assert.equal(lostReply.status,"blocked");assert.equal(lostReply.unresolved,0);
 	const startup=matrixPreflight(doc,rows,{...audit,nativeDials: {status: "passed",failures: ["failed installed executable"]}},inventory);
 	assert.equal(startup.status,"blocked");assert.equal(startup.unresolved,0);
 	const oracleFailure=matrixPreflight(doc,rows,{...audit,oracle: {status: "passed",failed: ["moved"]}},inventory);

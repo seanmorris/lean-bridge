@@ -149,6 +149,7 @@ import {inventoryPreflight,matrixPreflight} from "./lib/candidate-matrix-preflig
 import {inventoryImpact,producerRepointCheck} from "./lib/candidate-inventory-impact.mjs";
 import {checkRecordFiles} from "./lib/candidate-inventory-record-files.mjs";
 import {frozenPullsInstall} from "./lib/candidate-pulls-install-verdict.mjs";
+import {frozenPerlFinReplies} from "./lib/candidate-perl-fin-matrix.mjs";
 import {relocationWorklist} from "./lib/candidate-relocation-worklist.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
@@ -369,7 +370,8 @@ if(mode==="--deployment-audit")console.log(JSON.stringify(systemDeploymentAudit(
 if(preflight)
 {
 	const audit=systemDeploymentAudit(systemRows,read,(rev,file)=>git("show",rev+":"+file));
-	const bytes=read("inventory-live-drift"),verdict=matrixPreflight(doc,checkRows,audit,inventoryPreflight(bytes,ledger.candidate),frozenPullsInstall(read));
+	const perl=frozenPerlFinReplies(read("perl-option-fin-boundaries"),ledger.perlFinReplyDiagnosisSha256);
+	const bytes=read("inventory-live-drift"),verdict=matrixPreflight(doc,checkRows,audit,inventoryPreflight(bytes,ledger.candidate),frozenPullsInstall(read),perl);
 	const report=impact?inventoryImpact(doc,JSON.parse(bytes),checkRows,verdict,selector):worklist?relocationWorklist(checkRows,verdict,audit,selector):verdict;
 	const batch=(args,input)=>execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),input,maxBuffer: 64<<20});
 	if(impact&&!selector)report.wholeRecordAtProducer=producerRepointCheck(report,doc,batch);

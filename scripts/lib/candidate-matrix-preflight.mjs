@@ -53,8 +53,9 @@ function disposition(row,audit)
  * @param audit - Deployment review of those same rows.
  * @param inventory - Verified inventory diagnosis.
  * @param phpWasmIterators - Paired package-build and named-install verdict for a matrix containing PHP-Wasm.
+ * @param perlFinReplies - Installed application callback result verdict for a matrix containing Perl.
  */
-export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
+export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null,perlFinReplies=null)
 {
 	const profiles=Object.fromEntries(doc.profiles.map(p=>[p.id,{required: 0,excluded: 0,withInstalledReceipt: 0}]));
 	const cells={missingInstalledReceipt: [],compilerRefusal: [],missingDefaultRelocationWitness: [],unreviewedSystemWitness: []};
@@ -93,9 +94,16 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 	const failedLocalMoves=audit.cursorInvestigation.observed.filter(r=>r.afterMove==="loader-failure");
 	const failedInstallTreeCases=audit.installTree.results.filter(r=>r.built!==0||r.installed!==0||r.moved!==0);
 	if(Object.hasOwn(profiles,"php-wasm"))assert.ok(phpWasmIterators,"Missing PHP-Wasm iterator package comparison");
+	if(Object.hasOwn(profiles,"perl"))
+	{
+		assert.ok(perlFinReplies,"Missing CPAN optional Fin callback result diagnosis");
+		assert.deepEqual(perlFinReplies.affectedPositions,["perl/fin/ordinary-source/callback-result","perl/fin/reviewed-ir/callback-result"]);
+		for(const id of perlFinReplies.affectedPositions)assert.ok(seen.has(id));
+	}
+	const failedPerl=perlFinReplies!==null&&(perlFinReplies.status!=="passed"||perlFinReplies.failures.length>0);
 	const failedPhp=phpWasmIterators!==null&&(phpWasmIterators.status!=="passed-local-check"||Object.keys(phpWasmIterators.changed).length>0);
 	const blocked=unresolved>0||failedDefaultLaunches.length>0||failedLocalMoves.length>0||audit.defaultDeployment.status!=="passed"
-		||failedPhp||audit.oracle.status!=="passed"||audit.oracle.failed.length>0||audit.witSdk.status!=="passed"||audit.witSdk.failed.length>0
+		||failedPhp||failedPerl||audit.oracle.status!=="passed"||audit.oracle.failed.length>0||audit.witSdk.status!=="passed"||audit.witSdk.failed.length>0
 		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"||audit.dials.status!=="passed"||audit.dials.blocked.length>0
 		||audit.nativeDials.status!=="passed"||audit.nativeDials.failures.length>0
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
@@ -112,5 +120,6 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 		, localSynchronousIterator: audit.dials
 		, localNativeSynchronousIterators: audit.nativeDials
 		, localPhpWasmIterators: phpWasmIterators
+		, localPerlFinReplies: perlFinReplies
 	};
 }
