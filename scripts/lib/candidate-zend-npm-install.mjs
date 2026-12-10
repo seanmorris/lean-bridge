@@ -45,21 +45,59 @@ async function checkFiles(path,files){
 			const rel=prefix+e.name;
 			if(e.isDirectory()){await walk(join(dir,e.name),rel+"/");continue;}
 			assert.ok(e.isFile(),rel);assert.ok(files.has(rel),rel);
-			assert.ok(files.get(rel).equals(await readFile(join(dir,e.name))),rel);
+			const expected=files.get(rel),bytes=await readFile(join(dir,e.name));
+			if(Buffer.isBuffer(expected)) assert.ok(expected.equals(bytes),rel);
+			else assert.equal(digest(bytes),expected,rel);
 			found.push(rel);
 		}
 	}
 	await walk(path,"");assert.deepEqual(found.sort(),[...files.keys()].sort());
-	return digest(JSON.stringify(found.map(f=>[f,digest(files.get(f))])));
+	return digest(JSON.stringify(found.map(f=>[f,Buffer.isBuffer(files.get(f))?digest(files.get(f)):files.get(f)])));
 }
 
 /** Bootstrap a private cache; shut down its only registry before npm installs into the downstream app. */
 export async function installZendNpmByName(app,archives,profile="php-wasm-threaded-task-v1"){
 	const packages=zendNpmPackages(archives,profile);
+	return installByName(app,packages,Object.fromEntries(apps.map(name=>[name,"1.0.0"])));
+}
+
+export const copiedEngineIntegrity="sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==";
+const copiedApp="@lean-bridge-test/recursive-php-wasm",copiedRuntime="@lean-bridge/php-wasm-copied-runtime";
+/** Require the original copied-profile tarballs, exact transitive runtime and a real PHP interpreter peer. */
+export function copiedEnvelopePackages(archives){
+	assert.deepEqual(archives.map(p=>p.name).sort(),[copiedApp,copiedRuntime].sort());
+	const pkgs=archives.map(({name,version,sha256,bytes})=>{
+		assert.equal(digest(bytes),sha256,name);
+		const files=readClosedPackageTarGz(bytes,{root:"package",maxInput:24<<20,maxBytes:72<<20});
+		const manifest=JSON.parse(files.get("package.json"));assert.deepEqual([manifest.name,manifest.version],[name,version]);
+		for(const k of ["scripts","bin","optionalDependencies","bundleDependencies","bundledDependencies","workspaces","overrides","peerDependenciesMeta"])
+			assert.equal(manifest[k],undefined,name+" "+k);
+		return {name,version,sha256,bytes,files,manifest,integrity:"sha512-"+createHash("sha512").update(bytes).digest("base64")};
+	});
+	const app=pkgs.find(p=>p.name===copiedApp),rt=pkgs.find(p=>p.name===copiedRuntime);
+	assert.match(rt.version,/^0\.0\.0-copied1\.[0-9a-f]{64}$/u);
+	assert.deepEqual([rt.manifest.dependencies??{},rt.manifest.peerDependencies??{}],[{},{}]);
+	assert.deepEqual([app.version,app.manifest.dependencies,app.manifest.peerDependencies],["1.0.0",{[copiedRuntime]:rt.version},{"php-wasm":"0.1.0"}]);
+	return pkgs;
+}
+
+/** Only the application is direct; npm must install both the pinned runtime and the upstream peer. */
+export async function installEnvelopeNpmByName(app,archives,engine){
+	const pkgs=copiedEnvelopePackages(archives);
+	assert.equal("sha512-"+createHash("sha512").update(engine.bytes).digest("base64"),copiedEngineIntegrity);
+	const m=engine.manifest;assert.deepEqual([m.name,m.version,m.dependencies??{},m.optionalDependencies??{},m.peerDependencies??{}],["php-wasm","0.1.0",{},{},{}]);
+	const files=new Map(Object.entries(engine.inventory).map(([p,f])=>[p,f.sha256]));
+	assert.equal(files.get("package.json"),digest(engine.manifestBytes));assert.deepEqual(m,JSON.parse(engine.manifestBytes));
+	pkgs.push({name:m.name,version:m.version,sha256:digest(engine.bytes),integrity:copiedEngineIntegrity,bytes:engine.bytes,files,manifest:m});
+	return installByName(app,pkgs,{[copiedApp]:"1.0.0"});
+}
+
+async function installByName(app,packages,direct){
+	const names=packages.map(p=>p.name).sort();
 	assert.deepEqual(await readdir(app),[],"require an empty downstream project");
 	const cli=await realpath(join(dirname(process.execPath),"npm"));
 	const scratch=await mkdtemp(join(tmpdir(),"zend-npm-feed-"));
-	const manifest={name:"zend-consumer",version:"1.0.0",private:true,dependencies:Object.fromEntries(apps.map(name=>[name,"1.0.0"]))};
+	const manifest={name:"zend-consumer",version:"1.0.0",private:true,dependencies:direct};
 	const seed=join(scratch,"seed"),cache=join(scratch,"cache"),home=join(scratch,"home");
 	const requests=new Set(),unexpected=[];
 	let registry;
@@ -101,6 +139,8 @@ export async function installZendNpmByName(app,archives,profile="php-wasm-thread
 		for(const p of packages){
 			const role=lock.packages["node_modules/"+p.name];
 			assert.deepEqual([role.version,role.integrity,role.resolved,role.dependencies??{}],[p.version,p.integrity,registry+tarPath(p),p.manifest.dependencies??{}]);
+			assert.deepEqual(role.peerDependencies??{},p.manifest.peerDependencies??{});
+			if(p.name==="php-wasm") assert.equal(role.peer,true,"the host must be resolved as a peer, not manually installed");
 			evidence[p.name]={version:p.version,archive:p.sha256,integrity:p.integrity,dependencies:role.dependencies??{},
 				files:await checkFiles(join(app,"node_modules",p.name),p.files)};
 		}

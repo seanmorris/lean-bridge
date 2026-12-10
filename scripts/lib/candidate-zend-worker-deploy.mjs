@@ -44,9 +44,18 @@ export async function zendWorkerDeployInputs(primary,peer,profile="php-wasm-thre
 /** Install the genuine npm and Composer releases and verify the files the two PHP loading modes use. */
 export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile="php-wasm-threaded-task-v1"}){
 	const inputs=await zendWorkerDeployInputs(primary,peer,profile),npm=await installZendNpmByName(app,inputs.npm,profile);
+	const composer=await installZendComposerByName({app,feed,home,archives:inputs.composer,brickMathRepository,composerFileUrl});
+	for(const p of inputs.composer) for(const [path,data] of readClosedPackageZip(p.bytes))
+		if(path.startsWith("src/")) assert.ok(data.equals(await readFile(join(app,"node_modules","@"+p.name,"php",path))),path);
+	return {npm,composer};
+}
+
+/** Resolve only the requested Composer package names and check installed files against their original ZIPs. */
+export async function installZendComposerByName({app,feed,home,archives,brickMathRepository,composerFileUrl}){
 	await mkdir(feed);await mkdir(home);
 	const packages=[],filesByName=new Map();
-	for(const p of inputs.composer){
+	for(const p of archives){
+		assert.equal(digest(p.bytes),p.sha256);
 		const files=readClosedPackageZip(p.bytes),m=JSON.parse(files.get("composer.json"));
 		assert.deepEqual([m.name,m.version,m.require],[p.name,p.version,{"brick/math":"1.0.0",php:">=8.4 <8.5"}]);
 		const path=join(feed,p.sha256+".zip");await writeFile(path,p.bytes,{flag:"wx"});
@@ -54,7 +63,7 @@ export async function installZendWorkerPair({app,feed,home,primary,peer,brickMat
 		packages.push(m);filesByName.set(p.name,files);
 	}
 	const brick=(await brickMathRepository(feed)).package;packages.push(brick);
-	const direct=Object.fromEntries(inputs.composer.map(p=>[p.name,p.version]));
+	const direct=Object.fromEntries(archives.map(p=>[p.name,p.version]));
 	const manifest={name:"local/zend-consumer",config:{platform:{php:"8.4.1"}},require:direct,repositories:[...packages.map(p=>({type:"package",package:p})),{packagist:false}]};
 	await writeFile(join(app,"composer.json"),JSON.stringify(manifest),{flag:"wx"});
 	await run("composer",["--no-plugins","--no-scripts","--no-interaction","--no-cache","install","--prefer-dist"],
@@ -68,10 +77,9 @@ export async function installZendWorkerPair({app,feed,home,primary,peer,brickMat
 		composer[p.name]={version:p.version,shasum:p.dist.shasum};
 		for(const [path,data] of filesByName.get(p.name)??[]){
 			assert.ok(data.equals(await readFile(join(app,"vendor",p.name,path))),path);
-			if(path.startsWith("src/")) assert.ok(data.equals(await readFile(join(app,"node_modules","@"+p.name,"php",path))),path);
 		}
 	}
-	return {npm,composer:{direct,packages:composer}};
+	return {direct,packages:composer};
 }
 
 /** Execute original public clients on one installed app. No producer tree or feed is available to the callers. */

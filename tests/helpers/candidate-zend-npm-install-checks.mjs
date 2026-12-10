@@ -8,7 +8,7 @@ import {join} from "node:path";
 import {createRequire} from "node:module";
 import test from "node:test";
 import {createDeterministicTarGzFromFiles} from "../../src/release/deterministic-archive.mjs";
-import {installZendNpmByName,zendNpmPackages} from "../../scripts/lib/candidate-zend-npm-install.mjs";
+import {copiedEnvelopePackages,installEnvelopeNpmByName,installZendNpmByName,zendNpmPackages} from "../../scripts/lib/candidate-zend-npm-install.mjs";
 import {inspectZendWorkerArchive,zendWorkerCallerPins,zendWorkerSites} from "../../scripts/lib/candidate-zend-worker-archive.mjs";
 import {readClosedPackageTarGz} from "./closed-package-tar.mjs";
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -19,6 +19,17 @@ function archive(name,changes={}){
 	const bytes=createDeterministicTarGzFromFiles({sourceDateEpoch:1,files:Object.entries(entries).map(([path,body])=>({path:"package/"+path,mode:0o644,bytes:Buffer.from(body)}))});
 	return {name,version:manifest.version,bytes,sha256:sha(bytes)};
 }
+test("recursive copied packages require the exact transitive runtime and the genuine upstream interpreter peer",async()=>{
+	const r="@lean-bridge/php-wasm-copied-runtime",a="@lean-bridge-test/recursive-php-wasm",v="0.0.0-copied1."+"a".repeat(64);
+	const application=(over={})=>archive(a,{dependencies:{[r]:v},peerDependencies:{"php-wasm":"0.1.0"},...over});
+	const runtime=archive(r,{version:v,dependencies:{}});
+	assert.equal(copiedEnvelopePackages([application(),runtime]).length,2);
+	for(const invalid of [[application()],[application({peerDependencies:{}}),runtime],[application({peerDependencies:{"php-wasm":"*"}}),runtime],
+		[application({dependencies:{[r]:"*"}}),runtime],[application({peerDependenciesMeta:{"php-wasm":{optional:true}}}),runtime],
+		[application({scripts:{install:"unused"}}),runtime],[application(),{...runtime,sha256:"0".repeat(64)}]])
+		assert.throws(()=>copiedEnvelopePackages(invalid));
+	await assert.rejects(installEnvelopeNpmByName("unused",[application(),runtime],{bytes:Buffer.from("not the upstream release")}),{code:"ERR_ASSERTION"});
+});
 test("two application names resolve one byte-identical runtime in a fresh offline npm install",async t=>{
 	const app=await mkdtemp(join(tmpdir(),"zend-offline-app-"));t.after(()=>rm(app,{recursive:true,force:true}));
 	const archives=[...apps,rt].map(n=>archive(n)),result=await installZendNpmByName(app,archives);
