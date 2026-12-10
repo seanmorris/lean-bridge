@@ -1,0 +1,166 @@
+{
+  "binding": "1aa021581d3c2ebcd4748066eff020d0bfe235f76fbb5d1014661d064a661e21",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "clients": {
+    "driver": "3804ae994a66ed8af05f6ea3f1e15cf8011e9f1ff4550317d07d81e1f86165de",
+    "node": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+    "program": "d86209e401d4dae07720638021d288e0a1b329307da0d0969e59e6cfd2fdc613"
+  },
+  "review": "6c053115d2f5342683fcb6a8feb32a5bd5b82875107175f66bda4d8a0ef994be",
+  "routes": {
+    "ordinary-source": {
+      "builds": [
+        {
+          "archives": {
+            "api": "67fbcf3cc1031b761872af61eb301b7bf63a1d22df0f3a9c309b16bcc1646be7",
+            "component": "2189e114a02dfa8d340b2f6389b0bbc88582bbfb577ac769733ebc5a5576656f",
+            "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+          },
+          "consumerReport": "94450140181bb17c5ae39b18d32b63825f437d7ebafadeed9df8c91dff767e1a",
+          "extension": "0ff5b360f3ce26ed8452d129c948f9128c49d3ea5e7ec83cd12fe9bf6db1c144",
+          "packageSet": "ac4ba5fd583ba0b434b0db054115c940fc854d3150c2aa5185f57c3829475cc4",
+          "pass": "a"
+        },
+        {
+          "archives": {
+            "api": "67fbcf3cc1031b761872af61eb301b7bf63a1d22df0f3a9c309b16bcc1646be7",
+            "component": "669f84532c158a636a771138d7476e75f43d2b26841ac41a1eb78afe2b1b72ef",
+            "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+          },
+          "consumerReport": "ebbba948d6f94e722aa9b90268989abca9a2754fbfee25ae62a1d3a0cfab70c7",
+          "extension": "58258eb0d6df3b69b41493a736a7fa84392fe0ff93a577679322ed7b8e542223",
+          "packageSet": "0ebb2e86febb6375714a4953ac6e1c7ba4ecf0e4c22798f9cc772f33def11f8c",
+          "pass": "b"
+        }
+      ],
+      "changed": [
+        "compiled/artifacts.json",
+        "compiled/io/io-receipt.json",
+        "compiled/io/php8.4-lb_wasm_io_de4b6017f021ae1a43fc93cd1fc224dbff4185e28a9c244d19961139d854ab07.so"
+      ],
+      "configurations": [
+        "Chromium/composer/lazy/false",
+        "Chromium/composer/lazy/true",
+        "Chromium/composer/startup/false",
+        "Chromium/composer/startup/true",
+        "Chromium/embedded/lazy/false",
+        "Chromium/embedded/lazy/true",
+        "Chromium/embedded/startup/false",
+        "Chromium/embedded/startup/true",
+        "Node/composer/lazy/false",
+        "Node/composer/lazy/true",
+        "Node/composer/startup/false",
+        "Node/composer/startup/true",
+        "Node/embedded/lazy/false",
+        "Node/embedded/lazy/true",
+        "Node/embedded/startup/false",
+        "Node/embedded/startup/true"
+      ],
+      "header": {
+        "length": 156,
+        "offset": 50213,
+        "paths": [
+          "23b32d4d18fa5964dc64ba53dcf791a2a6b05eb39c2d6d8500dcf88e688606f0",
+          "ab9c0778cade88460a5e1254c3f4b0240529a164a16351fc0b035470b36b41be"
+        ],
+        "unchangedPrefix": "fc1281a3c15a357ff36300a7da9b5d3bb16b484ac238adca309f979fa366c916",
+        "unchangedSuffix": "4aa7e1f440f478cbf6b4d6f62449372e34a115e665a08a49370abd84e97745ba"
+      },
+      "source": "2c065ede5a6d72c6ede87c6df1f1b9b1b5142ce28b970df7f70161e993d0a48f"
+    },
+    "reviewed-ir": {
+      "builds": [
+        {
+          "archives": {
+            "api": "cd5fb06687c34e31e8c5efe45ecb07162996453c60308dedc97b76c3699aa3e6",
+            "component": "9fc0513c8940b4310b9555cc393e6bfafb9d3fd2d2647397500acd02c261e0ea",
+            "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+          },
+          "consumerReport": "432010833f9b8da9e64c2163906c693d56b25b3654770e4266e5cf62be182c2c",
+          "extension": "fd8653b58bfe69080a06a25ada3f30492c5c330b14ac6e66e2873784b0b2e3b2",
+          "packageSet": "0cce15be2739e0a5dde8b7b97e2a87f9b53619cff2162c18f16b035d10b6eaf0",
+          "pass": "a"
+        },
+        {
+          "archives": {
+            "api": "cd5fb06687c34e31e8c5efe45ecb07162996453c60308dedc97b76c3699aa3e6",
+            "component": "157048408d8d3b09860bffe584b05c515d54ffda93eed104b2999aec29b9cd86",
+            "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+          },
+          "consumerReport": "c2229bdac941894320df083fb0c94f748805a7e1ac571515cdc69b68aa1fc997",
+          "extension": "7feb289a6263b510124222bb05dccb4b244978e58db1e04d0f1f1bf595426534",
+          "packageSet": "ab433b66706e4ce3f13ea75bb5f5d2405d1318d766e529d394486dcac59b0b05",
+          "pass": "b"
+        }
+      ],
+      "changed": [
+        "compiled/artifacts.json",
+        "compiled/io/io-receipt.json",
+        "compiled/io/php8.4-lb_wasm_io_93bfc5199e00fde5996309e86b888fafd9528e2ff9ba239a3aea4b728a1a5bf2.so"
+      ],
+      "configurations": [
+        "Chromium/composer/lazy/false",
+        "Chromium/composer/lazy/true",
+        "Chromium/composer/startup/false",
+        "Chromium/composer/startup/true",
+        "Chromium/embedded/lazy/false",
+        "Chromium/embedded/lazy/true",
+        "Chromium/embedded/startup/false",
+        "Chromium/embedded/startup/true",
+        "Node/composer/lazy/false",
+        "Node/composer/lazy/true",
+        "Node/composer/startup/false",
+        "Node/composer/startup/true",
+        "Node/embedded/lazy/false",
+        "Node/embedded/lazy/true",
+        "Node/embedded/startup/false",
+        "Node/embedded/startup/true"
+      ],
+      "header": {
+        "length": 152,
+        "offset": 50213,
+        "paths": [
+          "2140241ef0fb9f9bd889db4085b5b8065678be4af377c1c58cd46c7bd8010f2f",
+          "411990d65741377ae3a9c7d58b34cbb58b8528232d23ec72aa0448bf6527fe79"
+        ],
+        "unchangedPrefix": "df85b324d250fb25a1823b8571a3ed621c81b5b67299e6aaef54a182fb5f0bfb",
+        "unchangedSuffix": "da70f842511260ab102ddbaf72d2fc951bba192b4b02639cd3701eeca92c2773"
+      },
+      "source": "3d1bdffb126bc31b5028193de81292a43fae47a27b78675ff490f688c569e18f"
+    }
+  },
+  "scope": "local installed behavior; nonreproducible npm component; no matrix credit",
+  "trace": {
+    "afterBreak": "402",
+    "afterShutdown": "1208",
+    "beforeShutdown": "1207",
+    "closeTwice": [
+      "1207",
+      "1207"
+    ],
+    "exhausted": [],
+    "nestedResult": [
+      "value λ",
+      "1"
+    ],
+    "openError": [
+      "Pulls.checked",
+      "open"
+    ],
+    "sequence": [
+      "0",
+      "1"
+    ],
+    "stepError": [
+      "Pulls.nextChecked",
+      "pull λ"
+    ],
+    "unit": [
+      [
+        null
+      ],
+      "Pulls.nextUnit",
+      "unit step"
+    ]
+  }
+}
