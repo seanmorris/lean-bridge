@@ -7,9 +7,48 @@ import {fileURLToPath} from "node:url";
 import {inventoryPreflight,matrixPreflight} from "../../scripts/lib/candidate-matrix-preflight.mjs";
 import {inventoryImpact,producerRepointCheck} from "../../scripts/lib/candidate-inventory-impact.mjs";
 import {checkRecordFiles} from "../../scripts/lib/candidate-inventory-record-files.mjs";
+import {relocationWorklist} from "../../scripts/lib/candidate-relocation-worklist.mjs";
+import {oracleDeploymentVerdict} from "../../scripts/lib/candidate-oracle-deployment-verdict.mjs";
 
 const cli=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
 const check=(...args)=>spawnSync(process.execPath,[cli,...args],{encoding: "utf8",maxBuffer: 4<<20});
+
+test("native-oracle deployment needs both libraries on both routes; a package or behavioral substitution is not a pass",()=>{
+	const load=name=>JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url)));
+	const source=load("native-oracle-corpus"),observed=load("native-oracle-deployment");
+	for(const corrupt of [
+		r=>{r.trials[0]=r.trials[1];}
+		, r=>{r.trials[0].archive=r.trials[1].archive;}
+		, r=>{r.trials[0].unchangedExecutables=false;}
+		, r=>{r.trials[0].installed.pkgConfig.observation="0".repeat(64);}
+		, r=>{r.trials[0].control.outcome="missing-packaged-library";}
+	]) {
+		const invalid=structuredClone(observed);corrupt(invalid);
+		assert.throws(()=>oracleDeploymentVerdict(source,invalid));
+	}
+	const repaired=structuredClone(observed);
+	for(const t of repaired.trials)for(const s of [t.installed,t.relocated])for(const k of Object.keys(s))s[k]=t.control;
+	assert.equal(oracleDeploymentVerdict(source,repaired).status,"passed"); // Synthetic verdict only, not installed evidence.
+});
+
+test("relocation leads retain mandatory companion receipts and never count overlapping alternatives twice",()=>{
+	const pair={evidence: "main",alsoEvidence: "peer"},single={evidence: "other"};
+	const row=(id,profile,path,candidateSlices)=>({id,profile,path,candidateSlices});
+	const rows=[row("a","c","ordinary",[pair,pair]),row("b","cpp","ordinary",[pair,single]),row("c","c","reviewed",[single]),row("d","c","ordinary",[])];
+	const gate={candidate: "v",cells: {missingDefaultRelocationWitness: ["a","b"],unreviewedSystemWitness: ["c"]}};
+	const audit={candidate: "v",defaultWitnessById: {d: "qualified"},groups: {main: {kind: "relinked"}}};
+	const summary=relocationWorklist(rows,gate,audit);
+	assert.equal(summary.openPositions,3);assert.equal(summary.positionsWithAlternatives,1);
+	assert.equal(summary.receiptBundles,2);assert.equal(summary.mandatoryBundles,2);assert.equal(summary.coveredByMandatoryBundles,3);
+	assert.deepEqual(summary.byHostRoute,{"c/ordinary": 1,"cpp/ordinary": 1,"c/reviewed": 1});
+	const detail=relocationWorklist(rows,gate,audit,"main");assert.deepEqual(detail.entry.receipts,["main","peer"]);
+	assert.equal(detail.entry.sole,1);assert.equal(detail.entry.positions,2);assert.deepEqual(detail.entry.sourceReview,audit.groups.main);
+	assert.deepEqual(detail.rows[1],{id: "b",assigned: true,options: ["main+peer","other"]});
+	assert.equal(relocationWorklist(rows,gate,audit,"other").entry.assigned,1);
+	assert.throws(()=>relocationWorklist(rows.slice(1),gate,audit));assert.throws(()=>relocationWorklist([...rows,rows[0]],gate,audit));
+	assert.throws(()=>relocationWorklist(rows,gate,{...audit,defaultWitnessById: {a: "qualified"}}));
+	assert.throws(()=>relocationWorklist(rows,gate,audit,"peer"));
+});
 
 test("historical installed events, alternate evidence, and current acceptance are distinct sets",()=>{
 	const rev="1".repeat(40),other="2".repeat(40),candidate="3".repeat(40),want="a".repeat(64),later="b".repeat(64),path="src/demo.c";
@@ -92,6 +131,10 @@ test("matrix preflight returns a blocked status with disjoint row IDs, independe
 	assert.ok(v.defaultDeployment.failedDefaultLaunches.every(r=>r.isDefault&&r.first===0&&r.moved===127));
 	assert.equal(v.localCMakeInstall.failedInstallTreeCases.length,10);
 	assert.equal(v.localCMakeInstall.failedInstallTreeCases.filter(r=>r.installed===127).length,4);
+	const native=v.localNativeOracleDeployment;
+	assert.equal(native.status,"blocked");assert.equal(native.sdks,8);
+	assert.deepEqual(native.passed,{buildTree: 8,pkgInstalled: 8,cmakeInstalled: 0,pkgMoved: 0,cmakeMoved: 0});
+	assert.equal(native.failed.length,24);assert.equal(native.contributesInstalledRows,0);
 	assert.equal(v.localSynchronousIterator.status,"blocked");assert.equal(v.localSynchronousIterator.contributesInstalledRows,0);
 	assert.deepEqual(v.localSynchronousIterator.blocked.map(b=>b.route),["ordinary","reviewed"]);
 	assert.equal(v.localPhpWasmIterators.installedRuns,64);assert.equal(v.localPhpWasmIterators.status,"blocked");
@@ -132,9 +175,12 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 		, installTree: {status: "passed",results: [{built: 0,installed: 0,moved: 0}]}
 		, cursorInvestigation: {observed: []}
 		, dials: {status: "passed",blocked: []}
+		, oracle: {status: "passed",failed: []}
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
+	const oracleFailure=matrixPreflight(doc,rows,{...audit,oracle: {status: "passed",failed: ["moved"]}},inventory);
+	assert.equal(oracleFailure.status,"blocked");assert.equal(oracleFailure.unresolved,0);
 	for(const status of ["blocked","passed-local-check"])
 	{
 		const v=matrixPreflight(doc,rows,audit,inventory,{status,changed: {"reviewed-ir": ["component"]}});

@@ -95,7 +95,7 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 	if(Object.hasOwn(profiles,"php-wasm"))assert.ok(phpWasmIterators,"Missing PHP-Wasm iterator package comparison");
 	const failedPhp=phpWasmIterators!==null&&(phpWasmIterators.status!=="passed-local-check"||Object.keys(phpWasmIterators.changed).length>0);
 	const blocked=unresolved>0||failedDefaultLaunches.length>0||failedLocalMoves.length>0||audit.defaultDeployment.status!=="passed"
-		||failedPhp
+		||failedPhp||audit.oracle.status!=="passed"||audit.oracle.failed.length>0
 		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"||audit.dials.status!=="passed"||audit.dials.blocked.length>0
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
 	const {receipt,status}=audit.defaultDeployment;
@@ -105,6 +105,7 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 		, required,withInstalledReceipt,unresolved,profiles,cells,inventory
 		, defaultDeployment: {receipt,status,failedDefaultLaunches}
 		, localCMakeInstall: {receipt: audit.installTree.receipt,status: audit.installTree.status,failedInstallTreeCases}
+		, localNativeOracleDeployment: audit.oracle
 		, localCursorMoves: {receipt: audit.cursorInvestigation.receipt,failedLocalMoves}
 		, localSynchronousIterator: audit.dials
 		, localPhpWasmIterators: phpWasmIterators

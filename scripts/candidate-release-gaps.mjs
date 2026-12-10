@@ -149,6 +149,7 @@ import {inventoryPreflight,matrixPreflight} from "./lib/candidate-matrix-preflig
 import {inventoryImpact,producerRepointCheck} from "./lib/candidate-inventory-impact.mjs";
 import {checkRecordFiles} from "./lib/candidate-inventory-record-files.mjs";
 import {frozenPullsInstall} from "./lib/candidate-pulls-install-verdict.mjs";
+import {relocationWorklist} from "./lib/candidate-relocation-worklist.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -157,10 +158,10 @@ const args = process.argv.slice(2);
 const key = args[0]==="--candidate" ? args.splice(0,2)[1] : "226b7fe8";
 assert.ok(["95fcc027","226b7fe8"].includes(key),"Expected a known candidate: 95fcc027 or 226b7fe8");
 const [mode = "--summary",selector,...extra] = args;
-const impact=mode==="--inventory-impact",preflight=mode==="--check"||impact;
-const filter=impact?undefined:selector;
+const impact=mode==="--inventory-impact",worklist=mode==="--relocation-worklist",preflight=mode==="--check"||impact||worklist;
+const filter=impact||worklist?undefined:selector;
 const verifyFiles=impact&&selector&&extra.length===1&&extra[0]==="--verify-files";
-assert.ok(["--summary","--rows","--gaps","--deployment-audit","--check","--inventory-impact"].includes(mode) && (!extra.length||verifyFiles),"Usage: candidate-release-gaps [--candidate <short SHA>] [--summary|--rows|--gaps] [profile], --deployment-audit, --check, or --inventory-impact [evidence-id [--verify-files]]");
+assert.ok(["--summary","--rows","--gaps","--deployment-audit","--check","--inventory-impact","--relocation-worklist"].includes(mode) && (!extra.length||verifyFiles),"Usage: candidate-release-gaps [--candidate <short SHA>] [--summary|--rows|--gaps] [profile], --deployment-audit, --check, --relocation-worklist [receipt], or --inventory-impact [evidence-id [--verify-files]]");
 if(mode==="--deployment-audit"||preflight)assert.ok(key==="226b7fe8"&&!filter,"This check requires the complete pinned candidate 226b7fe8 without a profile filter");
 const dir = new URL("../docs/evidence/candidate-"+key+"/",import.meta.url);
 const ledger = JSON.parse(readFileSync(new URL("ledger.json",dir)));
@@ -369,7 +370,7 @@ if(preflight)
 {
 	const audit=systemDeploymentAudit(systemRows,read,(rev,file)=>git("show",rev+":"+file));
 	const bytes=read("inventory-live-drift"),verdict=matrixPreflight(doc,checkRows,audit,inventoryPreflight(bytes,ledger.candidate),frozenPullsInstall(read));
-	const report=impact?inventoryImpact(doc,JSON.parse(bytes),checkRows,verdict,selector):verdict;
+	const report=impact?inventoryImpact(doc,JSON.parse(bytes),checkRows,verdict,selector):worklist?relocationWorklist(checkRows,verdict,audit,selector):verdict;
 	const batch=(args,input)=>execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),input,maxBuffer: 64<<20});
 	if(impact&&!selector)report.wholeRecordAtProducer=producerRepointCheck(report,doc,batch);
 	if(verifyFiles)
@@ -378,5 +379,5 @@ if(preflight)
 		report.fileComparison=checkRecordFiles(record,ledger.candidate,batch);
 	}
 	console.log(JSON.stringify(report,null,2));
-	if(!impact&&verdict.status==="blocked")process.exitCode=2;
+	if(mode==="--check"&&verdict.status==="blocked")process.exitCode=2;
 }

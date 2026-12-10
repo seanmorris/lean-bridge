@@ -1,13 +1,13 @@
 /** @file Test a downstream CMake build, installation, and physical deployment as three separate operations. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {createHash} from "node:crypto";
-import {createReadStream} from "node:fs";
 import {lstat,mkdir,mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {systemsHostNull} from "./candidate-systems-null-packages.mjs";
+import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
+export {deploymentFileHash};
 
 const offline={LANG: "C",LC_ALL: "C",PATH: "/no-build-tools"};
 const command=(bin,args,cwd,env)=>{
@@ -17,15 +17,6 @@ const command=(bin,args,cwd,env)=>{
 const ok=(bin,args,cwd,env)=>{
 	const x=command(bin,args,cwd,env);assert.equal(x.status,0,x.stderr);return x.stdout;
 };
-/**
- * Hash large original archives without holding the whole release in RAM.
- *
- * @param path - Local artifact.
- */
-export async function deploymentFileHash(path)
-{
-	const h=createHash("sha256");for await(const b of createReadStream(path))h.update(b);return h.digest("hex");
-}
 
 /**
  * Use the published imported target as an ordinary downstream app would.

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
+import {oracleDeploymentVerdict} from "./candidate-oracle-deployment-verdict.mjs";
 import {addWitMeterCells} from "./candidate-wit-meter-cells.mjs";
 import {addWitExchangeCells} from "./candidate-wit-exchange-cells.mjs";
 import {addWitImmediateCells,immediateRevision} from "./candidate-wit-immediate-cells.mjs";
@@ -225,5 +226,8 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	assert.equal(profiles["wit-wasi"].relocatedShippedLauncher,qualified.size+supplemental.size);
 	const defaultWitnessById=Object.fromEntries([...qualified].map(([id,q])=>[id,q.evidence]));
 	for(const [id,name] of supplemental)defaultWitnessById[id]=name;
-	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),profiles,groups,defaultWitnessById};
+	const source=read("native-oracle-corpus"),probe=read("native-oracle-deployment");
+	assert.equal(sha256(source),ledger.nativeOracle.sha256);assert.equal(sha256(probe),ledger.nativeOracle.deploymentSha256);
+	const oracle=oracleDeploymentVerdict(JSON.parse(source),JSON.parse(probe));
+	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),oracle,profiles,groups,defaultWitnessById};
 }
