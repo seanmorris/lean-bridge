@@ -11,6 +11,7 @@ import {relocationWorklist} from "../../scripts/lib/candidate-relocation-worklis
 import {oracleDeploymentVerdict} from "../../scripts/lib/candidate-oracle-deployment-verdict.mjs";
 import {witSdkVerdict} from "../../scripts/lib/candidate-wit-sdk-verdict.mjs";
 import {nativeDialsVerdict} from "../../scripts/lib/candidate-native-dials-verdict.mjs";
+import "./candidate-callback-sdk-move-checks.mjs";
 
 const cli=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
 const check=(...args)=>spawnSync(process.execPath,[cli,...args],{encoding: "utf8",maxBuffer: 4<<20});
@@ -180,6 +181,8 @@ test("matrix preflight returns a blocked status with disjoint row IDs, independe
 	assert.equal(native.failed.length,24);assert.equal(native.contributesInstalledRows,0);
 	assert.equal(v.localSynchronousIterator.status,"blocked");assert.equal(v.localSynchronousIterator.contributesInstalledRows,0);
 	const cursors=v.localNativeSynchronousIterators;
+	const callbacks=v.localNativeCallbackDeployment;
+	assert.deepEqual([callbacks.status,callbacks.packages,callbacks.failed.length,callbacks.distinctPositions,callbacks.contributesInstalledRows],["blocked",8,24,260,0]);
 	const fin=v.localPerlFinReplies;
 	assert.deepEqual([fin.status,fin.installs,fin.failures.length,fin.contributesInstalledRows],["blocked",32,32,0]);
 	for(const id of fin.affectedPositions)assert.ok(v.cells.missingInstalledReceipt.includes(id));
@@ -226,11 +229,14 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 		, cursorInvestigation: {observed: []}
 		, dials: {status: "passed",blocked: []}
 		, nativeDials: {status: "passed",failures: []}
+		, nativeCallbacks: {status: "passed",failed: []}
 		, oracle: {status: "passed",failed: []}
 		, witSdk: {status: "passed",failed: []}
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
+	const callbackFailure=matrixPreflight(doc,rows,{...audit,nativeCallbacks: {status: "passed",failed: ["missing packaged library"]}},inventory);
+	assert.equal(callbackFailure.status,"blocked");assert.equal(callbackFailure.unresolved,0);
 	const lostReply=matrixPreflight(doc,rows,audit,inventory,null,{status: "passed",failures: ["continuation-ran"]});
 	assert.equal(lostReply.status,"blocked");assert.equal(lostReply.unresolved,0);
 	const startup=matrixPreflight(doc,rows,{...audit,nativeDials: {status: "passed",failures: ["failed installed executable"]}},inventory);

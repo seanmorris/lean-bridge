@@ -2,6 +2,8 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
+The [C/C++ callback SDK replay](native-callback-sdk-moves.md) identifies a packaging failure shared by 260 open deployment positions. The [Perl callback replay](perl-option-fin-boundaries.md) identifies a different issue: an invalid reply turns into a successful enclosing call.
+
 The ledger records installed behavior for **6,522 of 6,732 cases**. Of the 210 without an installed receipt, 176 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
 
 Run `npm run --silent candidate:gate` for the full matrix preflight. It emits JSON and exits **2** when evidence blocks acceptance; invalid inputs or a failed evidence check exit **1**. The read-only `candidate:gaps` reports still exit **0** when they generate successfully. The gate accepts neither a profile filter nor a substitute candidate. It does not build, publish, or merge.

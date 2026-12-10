@@ -106,6 +106,7 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null,p
 		||failedPhp||failedPerl||audit.oracle.status!=="passed"||audit.oracle.failed.length>0||audit.witSdk.status!=="passed"||audit.witSdk.failed.length>0
 		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"||audit.dials.status!=="passed"||audit.dials.blocked.length>0
 		||audit.nativeDials.status!=="passed"||audit.nativeDials.failures.length>0
+		||audit.nativeCallbacks.status!=="passed"||audit.nativeCallbacks.failed.length>0
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
 	const {receipt,status}=audit.defaultDeployment;
 	return {
@@ -115,6 +116,7 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null,p
 		, defaultDeployment: {receipt,status,failedDefaultLaunches}
 		, localCMakeInstall: {receipt: audit.installTree.receipt,status: audit.installTree.status,failedInstallTreeCases}
 		, localNativeOracleDeployment: audit.oracle
+		, localNativeCallbackDeployment: audit.nativeCallbacks
 		, localWitSdkDeployment: audit.witSdk
 		, localCursorMoves: {receipt: audit.cursorInvestigation.receipt,failedLocalMoves}
 		, localSynchronousIterator: audit.dials
