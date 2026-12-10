@@ -46,8 +46,27 @@ export async function perlCursorInputs(cwd)
  */
 export function checkPerlCursorObservation(result,arch,files)
 {
-	const {loaded,...behavior}=result,ns="LeanBridge::Dials::";
-	assert.deepEqual(behavior,{
+	const {loaded,...behavior}=result;
+	checkCursorBehavior(behavior);
+	assert.ok(["x86_64-linux","x86_64-linux-thread-multi"].includes(arch));
+	const paths=["Runtime","Dials"].flatMap(role=>["LeanBridge/"+role+".pm","auto/LeanBridge/"+role+"/"+role+".so"]);
+	assert.deepEqual(Object.keys(loaded).sort(),paths.sort());
+	for(const p of paths)
+	{
+		const f=files["lib/perl5/"+arch+"/"+p];assert.ok(f,p);assert.match(f.sha256,/^[0-9a-f]{64}$/u);
+		assert.equal(loaded[p],f.sha256,p);
+	}
+	return behavior;
+}
+
+/**
+ * Check the public values, protocol errors, finalization and recovery from an installed caller.
+ *
+ * @param behavior - The caller's observations without its host-specific installed paths.
+ */
+export function checkCursorBehavior(behavior)
+{
+	const ns="LeanBridge::Dials::";assert.deepEqual(behavior,{
 		counts: [0,10000,10101,10101]
 		, empty: []
 		, units: [[null],[null],[],[]]
@@ -59,15 +78,6 @@ export function checkPerlCursorObservation(result,arch,files)
 		, ticket: [ns+"StepError::tickets","TicketPulls.nextTicket",1,1,83,1]
 		, recovered: [0,1],state: "closed",async_loaded: 0
 	});
-	assert.ok(["x86_64-linux","x86_64-linux-thread-multi"].includes(arch));
-	const paths=["Runtime","Dials"].flatMap(role=>["LeanBridge/"+role+".pm","auto/LeanBridge/"+role+"/"+role+".so"]);
-	assert.deepEqual(Object.keys(loaded).sort(),paths.sort());
-	for(const p of paths)
-	{
-		const f=files["lib/perl5/"+arch+"/"+p];assert.ok(f,p);assert.match(f.sha256,/^[0-9a-f]{64}$/u);
-		assert.equal(loaded[p],f.sha256,p);
-	}
-	return behavior;
 }
 
 /**

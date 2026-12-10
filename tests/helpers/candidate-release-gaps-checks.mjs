@@ -13,6 +13,7 @@ import {addStationCells,stationReceiptKeys} from "../../scripts/lib/candidate-st
 import {addRustPairCells,rustPairReceiptKeys} from "../../scripts/lib/candidate-rust-pair-receipt.mjs";
 import {addPerlEnvelopeCells,verifyPerlEnvelopeReceipt} from "../../scripts/lib/candidate-perl-envelope-receipt.mjs";
 import {addPerlPairFieldCells,perlPairFieldKeys} from "../../scripts/lib/candidate-perl-pair-cells.mjs";
+import {addPerlCursorCells,perlCursorKeys} from "../../scripts/lib/candidate-perl-immediate-cells.mjs";
 import {addZendCallbackCells,verifyZendCallbackSuite} from "../../scripts/lib/candidate-zend-callback-cells.mjs";
 import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
@@ -756,6 +757,24 @@ test("Gauge and Inspector add exactly two Perl field positions after both comple
 	assert.throws(()=>addPerlPairFieldCells(new Map(),wrong,receiptBytes));
 });
 
+test("CPAN synchronous cursors require both archives, every forced XS installation, and the independent replay", () => {
+	const ledger=JSON.parse(receiptBytes("ledger")),r=JSON.parse(receiptBytes("perl-immediate")),accepted=new Map();
+	const keys=["perl/iterator/ordinary-source/signature","perl/iterator/reviewed-ir/signature"];
+	assert.equal(addPerlCursorCells(accepted,{},()=>assert.fail("not proposed")),0);
+	assert.equal(addPerlCursorCells(accepted,ledger,receiptBytes),2);assert.deepEqual([...accepted.keys()],keys);
+	const collision=new Map([[keys[1],"prior"]]);assert.throws(()=>addPerlCursorCells(collision,ledger,receiptBytes));assert.deepEqual([...collision],[[keys[1],"prior"]]);
+	for(const change of [
+		v=>{v.installs.pop();}
+		, v=>{v.installs.reverse();}
+		, v=>{v.behavior.observation.units=[];}
+		, v=>{v.installs[1].roles[1].Dials.operation="prebuilt-xs";}
+		, v=>{v.installs[0].fresh="0".repeat(64);}
+		, v=>{v.facts["reviewed-ir"].packs.Dials=v.facts["ordinary-source"].packs.Dials;}
+		, v=>{v.uploads.second=v.uploads.first;}
+	]){const bad=structuredClone(r);change(bad);assert.throws(()=>perlCursorKeys(bad));}
+	const stale=structuredClone(ledger);stale.perlImmediate.verification.job=r.job;assert.throws(()=>addPerlCursorCells(new Map(),stale,receiptBytes));
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
@@ -765,9 +784,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.collection.withCandidateSlice,1512);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6488);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),244);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,592],[0,102,96],[0,136,120]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6490);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),242);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,592],[0,102,96],[0,136,122]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
 	const [covered,required,missing]=totals,refused=families.proof.expectedCompilerRefusals;

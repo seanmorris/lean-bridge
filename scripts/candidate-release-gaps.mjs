@@ -110,6 +110,7 @@ import {addPythonHostFieldCells} from "./lib/candidate-python-host-field-cells.m
 import {addPortableOwnedFieldCells} from "./lib/candidate-portable-owned-field-cells.mjs";
 import {addPerlWorkerCells} from "./lib/candidate-perl-worker-cells.mjs";
 import {addPerlPairFieldCells} from "./lib/candidate-perl-pair-cells.mjs";
+import {addPerlCursorCells} from "./lib/candidate-perl-immediate-cells.mjs";
 import {addZendWorkerCells} from "./lib/candidate-zend-worker-cells.mjs";
 import {addPerlTariffCells} from "./lib/candidate-perl-tariff-cells.mjs";
 import {addComposerSignatureCells} from "./lib/candidate-composer-signature-cells.mjs";
@@ -262,6 +263,7 @@ if(key==="226b7fe8")
 	addPortableOwnedFieldCells(exact,ledger,read);
 	addPerlWorkerCells(exact,ledger,read);
 	addPerlPairFieldCells(exact,ledger,read);
+	addPerlCursorCells(exact,ledger,read);
 	addZendWorkerCells(exact,ledger,read);
 	addPerlTariffCells(exact,ledger,read);
 	addComposerSignatureCells(exact,ledger,read);
