@@ -12,6 +12,7 @@ import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
 import {readPairDeployment} from "./candidate-wit-pair.mjs";
 import {readWitReturnDeployment} from "./candidate-wit-return-deployment.mjs";
+import {readWitCallbackDeployment} from "./candidate-wit-callback-deployment.mjs";
 import {readScalarDeployment,readU32Deployment} from "./candidate-wit-scalar-deployment.mjs";
 import {frozenDialsFinding} from "./candidate-wit-dials-verdict.mjs";
 
@@ -183,6 +184,7 @@ export function systemDeploymentAudit(rows,read,gitSource)
 		, ["wit-pair-deployment",readPairDeployment(read)]
 		, ["wit-scalar-deployment",readScalarDeployment(read)]
 		, ["wit-uint32-deployment",readU32Deployment(read)]
+		, ["wit-callback-deployment",readWitCallbackDeployment(read)]
 		, ...["wit-closure-deployment","wit-uint64-deployment"].map(name=>[name,readWitReturnDeployment(name,read)])
 	];
 	for(const [name,ids] of supplements)

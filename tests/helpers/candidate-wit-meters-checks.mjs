@@ -8,6 +8,25 @@ import {addWitMeterCells,witMeterKeys} from "../../scripts/lib/candidate-wit-met
 import {readFileSync} from "node:fs";
 import {pairDeploymentIds,readPairDeployment} from "../../scripts/lib/candidate-wit-pair.mjs";
 import {readWitReturnDeployment,witReturnIds} from "../../scripts/lib/candidate-wit-return-deployment.mjs";
+import {readWitCallbackDeployment,witCallbackIds} from "../../scripts/lib/candidate-wit-callback-deployment.mjs";
+
+test("relocated Workshop checks release during callback, re-entry, typed failure and retry only at the declared parameter",()=>{
+	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
+	const r=JSON.parse(read("wit-callback-deployment")),origin=JSON.parse(read("wit-exchange"));
+	assert.deepEqual(readWitCallbackDeployment(read),["wit-wasi/callback/ordinary-source/parameter","wit-wasi/callback/reviewed-ir/parameter"]);
+	for(const [file,digest] of Object.entries(r.sources))assert.equal(sha256(readFileSync(new URL("../../"+file,import.meta.url))),digest);
+	for(const change of [
+		x=>{delete x.routes.reviewed;}
+		, x=>{x.routes.ordinary.archive=x.routes.reviewed.archive;}
+		, x=>{x.routes.ordinary.cases.swap=x.routes.ordinary.cases.echo;}
+		, x=>{x.routes.reviewed.cases["wrong-type"].diagnostic="another resource failed";}
+		, x=>{x.routes.ordinary.cases["wrong-count"].consumer=x.routes.ordinary.cases.echo.consumer;}
+		, x=>{delete x.routes.reviewed.cases["wrong-count"];}
+		, x=>{x.scope="callback-result";}
+	]){
+		const v=structuredClone(r);change(v);assert.throws(()=>witCallbackIds(v,origin));
+	}
+});
 
 for(const [name,shape] of [["wit-closure-deployment","closure"],["wit-uint64-deployment","uint64"]])
 	test(name+" checks type, value and recovery before supplementing exactly two result positions",()=>{
