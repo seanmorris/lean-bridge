@@ -90,7 +90,9 @@ export function matrixPreflight(doc,rows,audit,inventory)
 	const unresolved=Object.values(cells).reduce((n,ids)=>n+ids.length,0);
 	const failedDefaultLaunches=audit.defaultDeployment.results.filter(r=>r.isDefault&&(r.first!==0||r.moved!==0));
 	const failedLocalMoves=audit.cursorInvestigation.observed.filter(r=>r.afterMove==="loader-failure");
+	const failedInstallTreeCases=audit.installTree.results.filter(r=>r.built!==0||r.installed!==0||r.moved!==0);
 	const blocked=unresolved>0||failedDefaultLaunches.length>0||failedLocalMoves.length>0||audit.defaultDeployment.status!=="passed"
+		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
 	const {receipt,status}=audit.defaultDeployment;
 	return {
@@ -98,6 +100,7 @@ export function matrixPreflight(doc,rows,audit,inventory)
 		, candidate: audit.candidate,status: blocked?"blocked":"passed"
 		, required,withInstalledReceipt,unresolved,profiles,cells,inventory
 		, defaultDeployment: {receipt,status,failedDefaultLaunches}
+		, localCMakeInstall: {receipt: audit.installTree.receipt,status: audit.installTree.status,failedInstallTreeCases}
 		, localCursorMoves: {receipt: audit.cursorInvestigation.receipt,failedLocalMoves}
 	};
 }

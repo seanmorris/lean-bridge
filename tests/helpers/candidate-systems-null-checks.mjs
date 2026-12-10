@@ -7,9 +7,43 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addSystemsNullCells} from "../../scripts/lib/candidate-systems-null-cells.mjs";
 import {linkageModes,linkageProject} from "../../scripts/lib/candidate-systems-null-linkage.mjs";
-import {defaultSystemDeployment} from "../../scripts/lib/candidate-system-deployment-audit.mjs";
+import {defaultSystemDeployment,installedSystemDeployment} from "../../scripts/lib/candidate-system-deployment-audit.mjs";
+import {installedCMakeProject} from "../../scripts/lib/candidate-systems-cmake-install.mjs";
+import {installedHandoffVerdict} from "../../scripts/lib/candidate-systems-install-handoff.mjs";
 import {chooseDeploymentIds} from "../../scripts/lib/candidate-wit-choose.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("stock CMake install and relocation are independent; equal binary identity and all discovery modes are mandatory",()=>{
+	const raw=readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/systems-cmake-install.json",import.meta.url));
+	const report=JSON.parse(raw),control=installedSystemDeployment(raw);
+	assert.equal(control.results.filter(r=>r.built===0&&r.installed===127).length,4);
+	assert.equal(control.results.filter(r=>r.installed===0&&r.moved===127).length,6);
+	const rows=structuredClone(report.routes.ordinary.results);
+	// Per-run executable hashes depend on the temp root. Simulate matching identities for validator unit tests.
+	for(const r of Object.values(rows))for(const k of ["built","installed","relocated"])r[k].executable="a".repeat(64);
+	assert.deepEqual(installedHandoffVerdict(rows).results,report.routes.ordinary.results);
+	for(const mutation of [
+		r=>{delete r["cpp/config"];}
+		, r=>{r["c/config"].relocated.executable="b".repeat(64);}
+		, r=>{r["c/config"].relocated.exit=0;}
+		, r=>{r["c/pkg-config"].installed.selected={};}
+		, r=>{r["c/config"].caller=r["cpp/config"].caller;}
+		, r=>{r["c/config"].project="b".repeat(64);}
+		, r=>{delete r["c/pkg-config"].built.search;}
+	]){
+		const copy=structuredClone(rows);mutation(copy);assert.throws(()=>installedHandoffVerdict(copy));
+	}
+	for(const [id,row] of Object.entries(rows))
+	{
+		const [host,mode]=id.split("/"),project=installedCMakeProject(host,mode);
+		assert.match(project,/install\(TARGETS consumer RUNTIME DESTINATION bin\)/u);
+		assert.doesNotMatch(project,/RPATH|LD_LIBRARY_PATH|-Wl,|target_link_options/u);
+		row.installed=structuredClone(row.built);row.relocated=structuredClone(row.built);
+	}
+	assert.equal(installedHandoffVerdict(rows).status,"passed");
+	report.routes.ordinary.status="passed";
+	assert.throws(()=>installedSystemDeployment(canonicalJson(report)),/Wrong CMake install-tree control/u);
+});
 
 test("a passing opt-in CMake client and green TAP do not clear the default deployment gate",()=>{
 	const raw=readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/systems-link-audit.json",import.meta.url));

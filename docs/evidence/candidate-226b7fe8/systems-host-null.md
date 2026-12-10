@@ -45,6 +45,51 @@ node scripts/check-candidate-systems-link-audit.mjs linkage.json
 cmp linkage.json docs/evidence/candidate-226b7fe8/systems-link-audit.json
 ```
 
+### What happens after `cmake --install`?
+
+The hosted linker test moved executables from the build directory. A separate
+[local install test](systems-cmake-install.json) took both original hosted ZIPs
+and used CMake 3.25.1 to install the caller into the SDK prefix. It deleted the
+source and build tree, ran the installed program, moved the entire prefix, and
+ran the **same installed binary** again. No step supplied a runtime search path.
+
+| CMake discovery interface | Build tree | Installed at original prefix | After moving prefix |
+| --- | --- | --- | --- |
+| Shipped CMake config (C and C++, both routes) | Pass | Exit 127 | Exit 127 |
+| Imported pkg-config target (C, C++, WIT/WASI, both routes) | Pass | Pass | Exit 127 |
+
+For the config target, installation removed CMake's build-tree search path;
+the installed executable had no ELF runtime search path. For the pkg-config
+target, the installed binary retained a path to the original prefix. The
+loader selected the expected packaged libraries while that prefix existed.
+After the move it could not find the adapter. Finding a target at configure
+time and running from the build tree therefore test neither installed case.
+The frozen generators that write these package files are
+[native-c-family.mjs](https://github.com/seanmorris/lean-bridge/blob/226b7fe8db2bfef130b0587bcfabd9b218e1f759/src/release/native-c-family.mjs#L139-L172)
+and [native-wasi.mjs](https://github.com/seanmorris/lean-bridge/blob/226b7fe8db2bfef130b0587bcfabd9b218e1f759/src/release/native-wasi.mjs#L76-L85).
+
+To reproduce on x86-64 Linux with glibc, CMake, pkg-config, GCC/G++, binutils,
+tar and unzip, put GitHub Actions artifacts `16210521459` and `16209971963`
+in a directory as `ordinary.zip` and `reviewed.zip`. Use an **absent** output
+path. Exit 2 means the test completed and found deployment failures; exit 1
+means it could not verify the inputs or complete the probe.
+
+```sh
+node scripts/check-candidate-systems-cmake-install.mjs --original "$ZIP_DIR" install.json
+# With the recorded toolchain, this comparison passes even though the probe exits 2.
+cmp install.json docs/evidence/candidate-226b7fe8/systems-cmake-install.json
+```
+
+For a rebuilt `host-null-demo@1.0.0` test handoff, supply its independently
+authenticated package-set receipt digest. Run once per authoring route. Exit 0 requires all
+five public interfaces to pass before installation, after installation, and
+after relocation, with the loaded libraries matching the package bytes.
+That clears this control only; the full matrix still needs its own evidence.
+
+```sh
+node scripts/check-candidate-systems-cmake-install.mjs --handoff "$HANDOFF" "$RECEIPT_SHA256" tested.json
+```
+
 ### Which package generators need review?
 
 The frozen candidate has **seven** release writers that put the discovered installation directory in the caller's runtime search path. Fixing only the writer that produced Watch leaves six other emitters unchanged. From the verifier checkout, enumerate the actual strings at the candidate, independently of the branch currently checked out:

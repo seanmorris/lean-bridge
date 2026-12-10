@@ -35,6 +35,31 @@ export function defaultSystemDeployment(raw)
 	return {status: "blocked",case: "host-null",receipt: "systems-link-audit",sha256: controlDigest,run: r.run,job: r.job,results};
 }
 
+/**
+ * Read the independent local install-tree replay. Never count it as hosted evidence or as new matrix rows.
+ *
+ * @param raw - Original receipt for both public CMake interfaces on the shipped packages.
+ */
+export function installedSystemDeployment(raw)
+{
+	const digest="4f707f12a0c69cb0c39407c231995ce21b1ea3718b44b989b252e4df4028730f";
+	assert.equal(sha256(raw),digest,"Wrong CMake install-tree control");
+	const r=JSON.parse(raw),results=[];
+	assert.deepEqual([r.scope,r.candidate,Object.keys(r.routes).sort()],["local-default-cmake-install",candidate,routes]);
+	for(const route of routes)
+	{
+		const row=r.routes[route].results;
+		assert.deepEqual(Object.keys(row).sort(),["c/config","c/pkg-config","cpp/config","cpp/pkg-config","wit-wasi/pkg-config"]);
+		for(const [id,v] of Object.entries(row))
+		{
+			assert.equal(v.sameInstalledBinary,true);const [host,mode]=id.split("/");
+			results.push({route,host,mode,built: v.built.exit,installed: v.installed.exit,moved: v.relocated.exit});
+		}
+	}
+	assert.equal(r.status,results.every(v=>v.built===0&&v.installed===0&&v.moved===0)?"passed":"blocked");
+	return {receipt: "systems-cmake-install",sha256: digest,status: r.status,results};
+}
+
 // Each entry records a reviewed execution path, not a search through today's helpers.
 // 'candidate' locations refer to the original installed tests; others to the verifier pinned by the receipt.
 const V=(file,code)=>({file: "scripts/"+file+".mjs",code}),C=(file,code)=>({candidate: true,file: "tests/helpers/"+file+".mjs",code});
@@ -172,5 +197,5 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	assert.equal(profiles["wit-wasi"].relocatedShippedLauncher,qualified.size+supplemental.size);
 	const defaultWitnessById=Object.fromEntries([...qualified].map(([id,q])=>[id,q.evidence]));
 	for(const [id,name] of supplemental)defaultWitnessById[id]=name;
-	return {candidate,defaultDeployment: control,cursorInvestigation: cursorDeployment(read("wit-cursors-local")),profiles,groups,defaultWitnessById};
+	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),profiles,groups,defaultWitnessById};
 }
