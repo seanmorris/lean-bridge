@@ -6,9 +6,37 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {checkExchangeReports} from "../../scripts/lib/candidate-wit-exchange-reports.mjs";
 import {addWitExchangeCells,witExchangeKeys} from "../../scripts/lib/candidate-wit-exchange-cells.mjs";
 import {addWitImmediateCells,immediateKeys} from "../../scripts/lib/candidate-wit-immediate-cells.mjs";
+import {addWitDeliveryCells,witDeliveryKeys} from "../../scripts/lib/candidate-wit-delivery-cells.mjs";
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const base=JSON.parse(read("../../docs/evidence/candidate-226b7fe8/wit-exchange-local.json"));
+test("Workshop task and stream signatures require exact packages, typed errors, close-before-unblock and a real cancellation",()=>{
+	const receipt=id=>read("../../docs/evidence/candidate-226b7fe8/"+id+".json");
+	const r=JSON.parse(receipt("wit-delivery")),origin=JSON.parse(receipt("wit-exchange")),ledger=JSON.parse(receipt("ledger"));
+	const keys=["ordinary-source","reviewed-ir"].flatMap(route=>["task","async-iterator","cancellation"].map(s=>"wit-wasi/"+s+"/"+route+"/signature"));
+	assert.deepEqual(witDeliveryKeys(r,origin),keys);
+	for(const kind of ["future","stream"])assert.equal(sha256(read("../fixtures/candidate-wit-exchange/"+kind+"-delivery.wat.in")),r.fixtures[kind]);
+	assert.equal(sha256(read("../../scripts/replay-candidate-wit-delivery.mjs")),r.replay);
+	assert.equal(sha256(read("../../scripts/lib/candidate-workshop-delivery-replay.mjs")),r.helper);
+	const map=new Map();assert.equal(addWitDeliveryCells(map,{},()=>assert.fail()),0);
+	assert.equal(addWitDeliveryCells(map,ledger,receipt),6);assert.deepEqual([...map.keys()],keys);
+	const prior=new Map([[keys.at(-1),"existing"]]);assert.throws(()=>addWitDeliveryCells(prior,ledger,receipt));assert.equal(prior.size,1);
+	assert.throws(()=>addWitDeliveryCells(new Map(),ledger,()=>receipt("wit-exchange")));
+	assert.throws(()=>witDeliveryKeys(r,{...origin,candidate: "substituted"}));
+	for(const change of [
+		v=>{delete v.routes.reviewed;}
+		, v=>{v.routes.ordinary.receipt=v.routes.reviewed.receipt;}
+		, v=>{v.upload="different archive";}
+		, v=>{v.routes.ordinary.results.cancel.guest=v.routes.ordinary.results.stream.guest;}
+		, v=>{for(const q of Object.values(v.routes))q.results.future.observation=-1;}
+		, v=>{for(const q of Object.values(v.routes))q.results.cancel.observation=q.results.stream.observation;}
+		, v=>{for(const q of Object.values(v.routes))delete q.results["wrong-close-count"];}
+		, v=>{for(const q of Object.values(v.routes))q.results["missing-cancel"].diagnostic=q.results["wrong-stream-error"].diagnostic;}
+		, v=>{for(const q of Object.values(v.routes))q.results["wrong-stream-import"].diagnostic=q.results["wrong-future-import"].diagnostic;}
+	]) {
+		const mutated=structuredClone(r);change(mutated);assert.throws(()=>witDeliveryKeys(mutated,origin));
+	}
+});
 test("Workshop immediate signatures need exact archives, typed payloads, recovery and a distinct provider trap",()=>{
 	const receipt=id=>read("../../docs/evidence/candidate-226b7fe8/"+id+".json");
 	const r=JSON.parse(receipt("wit-immediate")),hosted=JSON.parse(receipt("wit-exchange")),ledger=JSON.parse(receipt("ledger"));

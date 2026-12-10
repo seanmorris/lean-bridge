@@ -5,6 +5,7 @@ import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
 import {addWitMeterCells} from "./candidate-wit-meter-cells.mjs";
 import {addWitExchangeCells} from "./candidate-wit-exchange-cells.mjs";
 import {addWitImmediateCells,immediateRevision} from "./candidate-wit-immediate-cells.mjs";
+import {addWitDeliveryCells,witDeliveryRevision} from "./candidate-wit-delivery-cells.mjs";
 import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
 import {readPairDeployment} from "./candidate-wit-pair.mjs";
@@ -75,6 +76,7 @@ const selectWit=C("type-corpus-native",'await installedWitCorpus('),selectC=C("t
 const shippedLauncher="relocated-shipped-launcher";
 const entries=[
 	[["wit-immediate"],immediateRevision,shippedLauncher,[V("replay-candidate-wit-immediate","await rename(join(stage,stem),sdk)"),V("replay-candidate-wit-immediate",'PATH: "/no-author-tools"'),V("replay-candidate-wit-immediate","run(join(sdk,pkg.runner)")]]
+	, [["wit-delivery"],witDeliveryRevision,shippedLauncher,[V("lib/candidate-workshop-delivery-replay","await rename(join(stage,stem),sdk)"),V("lib/candidate-workshop-delivery-replay",'PATH: "/no-author-tools"'),V("lib/candidate-workshop-delivery-replay","run(runner,")]]
 	, [["wit-meters"],"a6b4e28f72a7a3d9de8ab187473dcf74bf158bae",shippedLauncher,[V("run-candidate-wit-meters","await rename(archived,dir)"),V("run-candidate-wit-meters",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-meters","standalone: await runGuest(join(dir,packages[route].command)")]]
 	, [["wit-exchange"],"34fd7e8f86f8ab85651187957d5dc8d96030cade",shippedLauncher,[V("run-candidate-wit-exchange","await rename(join(stage,stem),moved)"),V("run-candidate-wit-exchange",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-exchange","await run(join(moved,runner)")]]
 	, [["c-family-c-callables","c-family-cpp-callables","c-family-c-structured-callables","c-family-cpp-structured-callables","c-family-native-compounds"],"8e267953ec7246f836a462921b2123f1d51b0209","relinked",[stage,V("lib/candidate-handoff-observer","await observeCFamilyConsumer(options,observed,"),adjust]]
@@ -113,6 +115,14 @@ const entries=[
 function checkReceiptRevision(n,verifier,read,gitSource)
 {
 	const raw=read(nominal.includes(n)?"nominal-subtype-native":n),r=JSON.parse(raw);
+	if(n==="wit-delivery")
+	{
+		assert.equal(verifier,witDeliveryRevision);assert.deepEqual(gitSource(verifier,"docs/evidence/candidate-226b7fe8/wit-delivery.json"),raw);
+		assert.equal(sha256(gitSource(verifier,"scripts/replay-candidate-wit-delivery.mjs")),r.replay);
+		assert.equal(sha256(gitSource(verifier,"scripts/lib/candidate-workshop-delivery-replay.mjs")),r.helper);
+		for(const kind of ["future","stream"])assert.equal(sha256(gitSource(verifier,"tests/fixtures/candidate-wit-exchange/"+kind+"-delivery.wat.in")),r.fixtures[kind]);
+		return;
+	}
 	if(n==="wit-immediate")
 	{
 		assert.equal(verifier,immediateRevision);assert.deepEqual(gitSource(verifier,"docs/evidence/candidate-226b7fe8/wit-immediate.json"),raw);
@@ -161,6 +171,7 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	assert.equal(addWitMeterCells(qualified,ledger,read),2);
 	assert.equal(addWitExchangeCells(qualified,ledger,read),8);
 	assert.equal(addWitImmediateCells(qualified,ledger,read),6);
+	assert.equal(addWitDeliveryCells(qualified,ledger,read),6);
 	const supplemental=new Map();
 	for(const [name,ids] of [["wit-choose-deployment",readChooseDeployment(read)],["wit-pair-deployment",readPairDeployment(read)]])
 	{

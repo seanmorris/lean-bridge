@@ -64,7 +64,7 @@ test("the audit classifies original verifier receipts without turning unreviewed
 {
 		const f=d.profiles[p];assert.equal(f.onlyReviewedNonqualifyingWitnesses+f.hasUnreviewedWitness+f.relocatedShippedLauncher,f.observed);
 		assert.ok(f.onlyReviewedNonqualifyingWitnesses>0);
-		assert.equal(f.relocatedShippedLauncher,p==="wit-wasi"?26:0);
+		assert.equal(f.relocatedShippedLauncher,p==="wit-wasi"?32:0);
 }
 	assert.equal(d.defaultDeployment.status,"blocked");
 	for(const path of ["ordinary-source","reviewed-ir"])
@@ -79,6 +79,8 @@ test("the audit classifies original verifier receipts without turning unreviewed
 		assert.equal(d.defaultWitnessById["wit-wasi/nat/"+path+"/parameter"],undefined);
 		assert.equal(d.defaultWitnessById["wit-wasi/bytes/"+path+"/result"],undefined);
 		for(const shape of ["io","eio","declared-error"])assert.equal(d.defaultWitnessById["wit-wasi/"+shape+"/"+path+"/signature"],"wit-immediate");
+		for(const shape of ["task","async-iterator","cancellation"])assert.equal(d.defaultWitnessById["wit-wasi/"+shape+"/"+path+"/signature"],"wit-delivery");
+		assert.equal(d.defaultWitnessById["wit-wasi/iterator/"+path+"/signature"],undefined);
 }
 	assert.deepEqual([d.groups["wit-meters"].kind,d.groups["wit-meters"].positions,d.groups["wit-exchange"].kind,d.groups["wit-exchange"].positions],
 		["relocated-shipped-launcher",2,"relocated-shipped-launcher",8]);
