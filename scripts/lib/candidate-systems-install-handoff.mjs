@@ -15,6 +15,24 @@ const callerHashes={
 const cases=["c/config","c/pkg-config","cpp/config","cpp/pkg-config","wit-wasi/pkg-config"];
 const digest=/^[a-f0-9]{64}$/u;
 
+// HostNull installs the caller in prefix/bin. Each search directory must travel
+// with that prefix, even when another mechanism also finds the correct library.
+const portableSearch=search=>search.length>0&&search.every(entry=>entry.paths.length>0&&entry.paths.every(path=>{
+	const [head,...parts]=path.split("/");if(!["$ORIGIN","${ORIGIN}"].includes(head))return false;
+	let depth=1;
+	for(const part of parts)
+	{
+		if(part==="..")
+		{if(--depth<0)return false;}
+		else if(part&&part!==".")
+		{
+			if(part.includes("$"))return false;
+			depth++;
+		}
+	}
+	return true;
+}));
+
 /**
  * Validate all five complete executions, then report where each installed application first failed.
  * Executable hashes can vary between builds because CMake embeds the unique absolute build path.
@@ -61,9 +79,10 @@ export function installedHandoffVerdict(rows)
 			stages[name]=observed;
 		}
 		const firstFailure=installed.exit!==0?"install":relocated.exit!==0?"move":null;
-		results[id]={archive: r.archive,caller: r.caller,project: r.project,sameInstalledBinary: true,firstFailure,...stages};
+		const nonportableSearch=firstFailure===null&&!portableSearch(installed.search);
+		results[id]={archive: r.archive,caller: r.caller,project: r.project,sameInstalledBinary: true,firstFailure,...nonportableSearch?{nonportableSearch}: {},...stages};
 	}
-	return {status: Object.values(results).every(r=>r.firstFailure===null)?"passed":"blocked",results};
+	return {status: Object.values(results).every(r=>r.firstFailure===null&&!r.nonportableSearch)?"passed":"blocked",results};
 }
 
 /**

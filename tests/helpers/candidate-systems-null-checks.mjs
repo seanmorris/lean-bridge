@@ -10,8 +10,54 @@ import {linkageModes,linkageProject} from "../../scripts/lib/candidate-systems-n
 import {defaultSystemDeployment,installedSystemDeployment} from "../../scripts/lib/candidate-system-deployment-audit.mjs";
 import {installedCMakeProject} from "../../scripts/lib/candidate-systems-cmake-install.mjs";
 import {installedHandoffVerdict} from "../../scripts/lib/candidate-systems-install-handoff.mjs";
+import {installBaseline,layouts,summarizeLayouts} from "../../scripts/lib/candidate-layout-verdict.mjs";
 import {chooseDeploymentIds} from "../../scripts/lib/candidate-wit-choose.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("the metadata experiment distinguishes the moved SDK from a stale prefix containing identical bytes",()=>{
+	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
+	const b=read("systems-cmake-install"),base=JSON.parse(b),r=JSON.parse(read("systems-layout-experiment"));
+	assert.equal(sha256(b),installBaseline);
+	assert.deepEqual([r.scope,r.contributesInstalledRows,r.originalInstallControl,r.candidate],["metadata-only-layout-experiment",0,installBaseline,base.candidate]);
+	assert.deepEqual(Object.keys(r.routes).sort(),["ordinary","reviewed"]);
+	for(const [route,d] of Object.entries(r.routes))
+	{
+		const ref=base.routes[route];assert.deepEqual(d.upload,ref.upload);
+		assert.deepEqual(Object.keys(d.profiles).sort(),["c","cpp","wit-wasi"]);
+		for(const [profile,value] of Object.entries(d.profiles))
+		{
+			const control=ref.results[profile+"/pkg-config"],trials={};
+			for(const layout of layouts)
+			{
+				const v=value.cases[layout],rows={};
+				for(const [mode,row] of Object.entries(v.rows))
+				{
+					const raw={sameBinary: row.sameInstalledBinary,reoccupied: row.reoccupied};
+					for(const k of ["installed","relocated"])
+					{
+						const {selection,...s}=row[k];raw[k]={...s,search: row.search};
+						if(s.exit===0)
+						{
+							assert.equal(selection,sha256(canonicalJson(control.built.selected)));
+							raw[k].selected=control.built.selected;
+						}
+					}
+					rows[mode]=raw;
+				}
+				trials[layout]={caller: value.caller,archive: value.archive,edits: v.edits,rows};
+			}
+			assert.deepEqual(summarizeLayouts(profile,control,trials),value);
+			for(const change of [
+				v=>{v["stale-first"].rows.direct.reoccupied="moved-sdk";}
+				, v=>{v["response-file"].rows.direct.relocated.selected={};}
+				, v=>{v.inline.rows["pkg-config"].installed.search=v.inline.rows.direct.installed.search;}
+				, v=>{delete v.original.rows.direct;}
+			]) {
+				const copy=structuredClone(trials);change(copy);assert.throws(()=>summarizeLayouts(profile,control,copy));
+			}
+		}
+	}
+});
 
 test("stock CMake install and relocation are independent; equal binary identity and all discovery modes are mandatory",()=>{
 	const raw=readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/systems-cmake-install.json",import.meta.url));
@@ -39,8 +85,17 @@ test("stock CMake install and relocation are independent; equal binary identity 
 		assert.match(project,/install\(TARGETS consumer RUNTIME DESTINATION bin\)/u);
 		assert.doesNotMatch(project,/RPATH|LD_LIBRARY_PATH|-Wl,|target_link_options/u);
 		row.installed=structuredClone(row.built);row.relocated=structuredClone(row.built);
+		for(const stage of [row.installed,row.relocated])stage.search=[{tag: "RUNPATH",paths: ["${ORIGIN}/../lib"]}];
 	}
 	assert.equal(installedHandoffVerdict(rows).status,"passed");
+	for(const bad of ["<trial>/previous-sdk/lib","", "$$ORIGIN/../lib","$ORIGIN/../../outside/lib","lib"])
+	{
+		const copy=structuredClone(rows),row=copy["c/pkg-config"];
+		for(const stage of [row.installed,row.relocated])stage.search[0].paths.push(bad);
+		const v=installedHandoffVerdict(copy);
+		assert.equal(v.status,"blocked");assert.equal(v.results["c/pkg-config"].firstFailure,null);
+		assert.equal(v.results["c/pkg-config"].nonportableSearch,true);
+	}
 	report.routes.ordinary.status="passed";
 	assert.throws(()=>installedSystemDeployment(canonicalJson(report)),/Wrong CMake install-tree control/u);
 });

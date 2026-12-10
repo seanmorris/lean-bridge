@@ -1,0 +1,1707 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "contributesInstalledRows": 0,
+  "layout": "prefix/bin/caller with prefix/lib, moved together",
+  "originalInstallControl": "4f707f12a0c69cb0c39407c231995ce21b1ea3718b44b989b252e4df4028730f",
+  "routes": {
+    "ordinary": {
+      "profiles": {
+        "c": {
+          "archive": "ddaf31de132e047c3cb109e1f31436d89df764fb94e864b09b6df8eb92108fa1",
+          "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+          "cases": {
+            "inline": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 491,
+                  "sha256": "1eafb22093b379004c8b5e67fa048e7c6e6003e8cbee1e1a8bfaac894a56abab"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 248,
+                  "sha256": "98d1996038770e32d6e4a4a74b07775425c736aa5ac0dc20a81a47db2d586cf7"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "original": {
+              "edits": {},
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": []
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "response-file": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 511,
+                  "sha256": "196aa8b492b48cda3af96c87a2c78d8eaa64a5d8482442a1dad4a02b4a6b74f7"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 260,
+                  "sha256": "b968424d227f04f4a9ecef0185c76067305fe0d7dc7dd5ccf2d6a320cc2f47ab"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "stale-first": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 540,
+                  "sha256": "dbaec5ec8c228e88d42fa53e016149c5e612d391f65473d02fe67009039f7078"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 281,
+                  "sha256": "60c5e5499bd525e2d2d08ad8907b74a857e2060a8c1edd6a0fd53e59821ab870"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+        },
+        "cpp": {
+          "archive": "626fa41151d2b39b74ad54a261294665b136125003b567d69cae2f3810dc117a",
+          "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+          "cases": {
+            "inline": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 493,
+                  "sha256": "76e2fc87d5d24e7f448a9e585c9d42ff0c3c36df098324101ce3907be7092b0c"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 250,
+                  "sha256": "cd1cb9c6b0db8cd5ac503dfc901189e63b0d8be7d3696ae6120694ba1c928af9"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "original": {
+              "edits": {},
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": []
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "response-file": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 513,
+                  "sha256": "cb6d8a70c6de46cdc6fa1f83ca63ae3997c17981e5d6b6058ed0e3e4d6926f79"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 262,
+                  "sha256": "13a3b3360877f3a2047496698e3551c3bbf767adb30ada7fa397917fa49954b6"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "stale-first": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 542,
+                  "sha256": "56362acc7fba6e3f728e6a6931471cf772060b8ebe83c72f8a2d7d86c3dc1127"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 283,
+                  "sha256": "e6dd2307b7ec5098681c66648be5e9c971448c328fdb9e235221542b4a6e774c"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+        },
+        "wit-wasi": {
+          "archive": "f5234d98a06857781514e64dacb12f5cddd6f0c928170b213d2854b37a465126",
+          "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+          "cases": {
+            "inline": {
+              "edits": {
+                "lib/pkgconfig/host-null-demo-wit.pc": {
+                  "bytes": 282,
+                  "sha256": "cac8793122bd497c6020f7cd6d1a6bcfc6b15b0869aa7b46648a612a181a6c73"
+                }
+              },
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "original": {
+              "edits": {},
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "response-file": {
+              "edits": {
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo-wit.pc": {
+                  "bytes": 294,
+                  "sha256": "f631804aa9b9259a0aaded59db9c24a552b3eaeab12b06ae7090474e31f8ef6f"
+                }
+              },
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "stale-first": {
+              "edits": {
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo-wit.pc": {
+                  "bytes": 315,
+                  "sha256": "ffb0524c2b2417c019ee9ddb782bcbbeabb5b21acbb8b86f1b66fd0ecb581031"
+                }
+              },
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "selection": "7283ba2a3344f3819a44629d39725432e732725cbd96cd486ea936420934dfba"
+        }
+      },
+      "upload": {
+        "bytes": 214732308,
+        "digest": "sha256:7dd239d74029964f3e7d8de324961507ce497e53435313005fb11e1e17fbe74f",
+        "id": 16210521459
+      }
+    },
+    "reviewed": {
+      "profiles": {
+        "c": {
+          "archive": "569b00e5f5a3d292fd25f65b6059b879d9dfb796c88eb2e23d78a3abea0c33c9",
+          "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+          "cases": {
+            "inline": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 491,
+                  "sha256": "1eafb22093b379004c8b5e67fa048e7c6e6003e8cbee1e1a8bfaac894a56abab"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 248,
+                  "sha256": "98d1996038770e32d6e4a4a74b07775425c736aa5ac0dc20a81a47db2d586cf7"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "original": {
+              "edits": {},
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": []
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "response-file": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 511,
+                  "sha256": "196aa8b492b48cda3af96c87a2c78d8eaa64a5d8482442a1dad4a02b4a6b74f7"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 260,
+                  "sha256": "b968424d227f04f4a9ecef0185c76067305fe0d7dc7dd5ccf2d6a320cc2f47ab"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "stale-first": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 540,
+                  "sha256": "dbaec5ec8c228e88d42fa53e016149c5e612d391f65473d02fe67009039f7078"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 281,
+                  "sha256": "60c5e5499bd525e2d2d08ad8907b74a857e2060a8c1edd6a0fd53e59821ab870"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 38,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+        },
+        "cpp": {
+          "archive": "fe97bdd1df9733953a89fb4064b720db71342b9c6591437ee918c5d921ba904a",
+          "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+          "cases": {
+            "inline": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 493,
+                  "sha256": "76e2fc87d5d24e7f448a9e585c9d42ff0c3c36df098324101ce3907be7092b0c"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 250,
+                  "sha256": "cd1cb9c6b0db8cd5ac503dfc901189e63b0d8be7d3696ae6120694ba1c928af9"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "original": {
+              "edits": {},
+              "rows": {
+                "config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": []
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "response-file": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 513,
+                  "sha256": "cb6d8a70c6de46cdc6fa1f83ca63ae3997c17981e5d6b6058ed0e3e4d6926f79"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 262,
+                  "sha256": "13a3b3360877f3a2047496698e3551c3bbf767adb30ada7fa397917fa49954b6"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "stale-first": {
+              "edits": {
+                "lib/cmake/LeanBridgeHostNullDemo/LeanBridgeHostNullDemoConfig.cmake": {
+                  "bytes": 542,
+                  "sha256": "56362acc7fba6e3f728e6a6931471cf772060b8ebe83c72f8a2d7d86c3dc1127"
+                },
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo.pc": {
+                  "bytes": 283,
+                  "sha256": "e6dd2307b7ec5098681c66648be5e9c971448c328fdb9e235221542b4a6e774c"
+                }
+              },
+              "rows": {
+                "config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "direct": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "relocated": {
+                    "checks": 19,
+                    "exit": 0,
+                    "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "selection": "46f72d4d19be2f3d57825c2f6b96aa7530eea5513517661e59a1c6145cdcd192"
+        },
+        "wit-wasi": {
+          "archive": "56bfc1175f2ae36d884fe33125ef257deb9871dcff5e5fcfb631a225b34d566b",
+          "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+          "cases": {
+            "inline": {
+              "edits": {
+                "lib/pkgconfig/host-null-demo-wit.pc": {
+                  "bytes": 282,
+                  "sha256": "cac8793122bd497c6020f7cd6d1a6bcfc6b15b0869aa7b46648a612a181a6c73"
+                }
+              },
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "original": {
+              "edits": {},
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "exit": 127,
+                    "missing": "libhost_null_demo_wasmtime.so"
+                  },
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "response-file": {
+              "edits": {
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo-wit.pc": {
+                  "bytes": 294,
+                  "sha256": "f631804aa9b9259a0aaded59db9c24a552b3eaeab12b06ae7090474e31f8ef6f"
+                }
+              },
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "reoccupied": "moved-sdk",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            },
+            "stale-first": {
+              "edits": {
+                "lib/lean-bridge-bin-layout.rsp": {
+                  "bytes": 26,
+                  "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+                },
+                "lib/pkgconfig/host-null-demo-wit.pc": {
+                  "bytes": 315,
+                  "sha256": "ffb0524c2b2417c019ee9ddb782bcbbeabb5b21acbb8b86f1b66fd0ecb581031"
+                }
+              },
+              "rows": {
+                "direct": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                },
+                "pkg-config": {
+                  "installed": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "relocated": {
+                    "checks": 51,
+                    "exit": 0,
+                    "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+                  },
+                  "reoccupied": "previous-prefix",
+                  "sameInstalledBinary": true,
+                  "search": [
+                    {
+                      "paths": [
+                        "<trial>/initial sdk/lib/pkgconfig/../../lib",
+                        "$ORIGIN/../lib"
+                      ],
+                      "tag": "RUNPATH"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "selection": "0edc937d0faf687960f05bf66d8e934813bd9a8760008d8a465b3dbbac3a43d7"
+        }
+      },
+      "upload": {
+        "bytes": 214740171,
+        "digest": "sha256:39b60a347aff809484ae346750c296dc51ffb51c0772a84a1ddf80c8c8540efe",
+        "id": 16209971963
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "metadata-only-layout-experiment",
+  "tools": {
+    "c++": "c++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "cc": "cc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "cmake": "cmake version 3.25.1",
+    "ld": "GNU ld (GNU Binutils for Debian) 2.40",
+    "pkg-config": "1.8.1"
+  }
+}

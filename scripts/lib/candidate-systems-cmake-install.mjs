@@ -51,6 +51,12 @@ export function installedCMakeProject(profile,mode)
 	].join("\n");
 }
 
+/**
+ * Compare every declared file with its digest, length and expected on-disk location.
+ *
+ * @param sdk - Absolute directory containing the installed SDK.
+ * @param manifest - Expected files and hashes.
+ */
 const verifySDK=async(sdk,manifest)=>{
 	for(const [name,entry] of Object.entries(manifest.files))
 	{
@@ -59,6 +65,16 @@ const verifySDK=async(sdk,manifest)=>{
 		assert.ok(f.isFile());assert.equal(f.size,entry.bytes);assert.equal(await deploymentFileHash(path),entry.sha256,name);
 	}
 };
+/**
+ * Run a public caller without loader overrides and verify the files actually selected by glibc.
+ *
+ * @param bin - Installed executable.
+ * @param sdk - Expected origin of the selected package libraries.
+ * @param libs - Pinned package library hashes.
+ * @param profile - Public language/ABI under test.
+ * @param cwd - Unrelated working directory.
+ * @param root - Temporary probe root to normalize in the report.
+ */
 const observe=async(bin,sdk,libs,profile,cwd,root)=>{
 	const elf=ok("/usr/bin/readelf",["-dW",bin],cwd,offline);
 	const search=[...elf.matchAll(/\((RPATH|RUNPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m=>({tag: m[1],paths: m[2].split(":").map(s=>s.replaceAll(root,"<trial>"))}));
@@ -82,6 +98,10 @@ const observe=async(bin,sdk,libs,profile,cwd,root)=>{
 	for(const lib of ["lib/libleanshared.so","lib/liblean_bridge_native.so"])assert.ok(selected[lib],lib);
 	return {executable,search,exit: 0,checks: systemsHostNull[profile].checks,selected};
 };
+
+// Read-only helpers shared by the metadata experiment. The exact-handoff verifier
+// always uses the unmodified manifest and has no experiment or override argument.
+export {observe as inspectInstalledExecutable,verifySDK as verifyInstalledFiles};
 
 /**
  * Examine one release using the same binary first installed and then moved; do not relink it.

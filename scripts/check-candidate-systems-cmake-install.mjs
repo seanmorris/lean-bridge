@@ -49,5 +49,6 @@ else
 await writeFile(out,canonicalJson(result),{flag: "wx"});
 const groups=mode==="--original"?Object.values(result.routes):[result];
 const cases=groups.flatMap(r=>Object.values(r.results)),passed=k=>cases.filter(r=>r[k].exit===0).length+"/"+cases.length;
-console.log(result.status+": build "+passed("built")+", installed "+passed("installed")+", moved "+passed("relocated")+"; "+out);
+const unsafe=cases.filter(r=>r.nonportableSearch).length;
+console.log(result.status+": build "+passed("built")+", installed "+passed("installed")+", moved "+passed("relocated")+(unsafe?"; "+unsafe+" nonportable installed search path(s)":"")+"; "+out);
 if(result.status!=="passed")process.exitCode=2;
