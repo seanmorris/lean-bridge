@@ -12,6 +12,7 @@ import {addPerlPacketCells,perlPacketReceiptKeys} from "../../scripts/lib/candid
 import {addStationCells,stationReceiptKeys} from "../../scripts/lib/candidate-station-receipt.mjs";
 import {addRustPairCells,rustPairReceiptKeys} from "../../scripts/lib/candidate-rust-pair-receipt.mjs";
 import {addPerlEnvelopeCells,verifyPerlEnvelopeReceipt} from "../../scripts/lib/candidate-perl-envelope-receipt.mjs";
+import {addPerlPairFieldCells,perlPairFieldKeys} from "../../scripts/lib/candidate-perl-pair-cells.mjs";
 import {addZendCallbackCells,verifyZendCallbackSuite} from "../../scripts/lib/candidate-zend-callback-cells.mjs";
 import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
@@ -733,6 +734,28 @@ test("PHP-Wasm credits only callback parameters and results from both independen
 	assert.throws(()=>addZendCallbackCells(failed,ledger,switchSuite));assert.equal(failed.size,0);
 });
 
+test("Gauge and Inspector add exactly two Perl field positions after both complete install matrices",()=>{
+	const l=JSON.parse(receiptBytes("ledger")),r=JSON.parse(receiptBytes("perl-pair-fields"));
+	const keys=["perl/host-object/ordinary-source/field","perl/host-object/reviewed-ir/field"],accepted=new Map();
+	assert.equal(addPerlPairFieldCells(accepted,{},()=>assert.fail("not proposed")),0);
+	assert.equal(addPerlPairFieldCells(accepted,l,receiptBytes),2);assert.deepEqual([...accepted.keys()],keys);
+	const collision=new Map([[keys[1],"prior"]]);assert.throws(()=>addPerlPairFieldCells(collision,l,receiptBytes));
+	assert.deepEqual([...collision],[[keys[1],"prior"]]);
+	const changes=[
+		v=>{v.installs.pop();}
+		, v=>{v.installs[1].loc=v.installs[0].loc;}
+		, v=>{v.installs[0].roles[1].Gauge.xs=v.installs[0].roles[1].Inspector.xs;}
+		, v=>{v.installs[1].roles[0].Runtime.operation="prebuilt-xs";}
+		, v=>{v.installs[0].loaded.reverse();v.installs[0].loaded[1]="0".repeat(64);}
+		, v=>{v.behavior[1]=v.behavior[0];}
+		, v=>{v.facts["reviewed-ir"].sites.position="callback-result";}
+		, v=>{v.uploads.second=v.uploads.first;}
+	];
+	for(const change of changes){const v=structuredClone(r);change(v);assert.throws(()=>perlPairFieldKeys(v));}
+	const wrong=structuredClone(l);wrong.perlPairFields.verification.job=r.job;
+	assert.throws(()=>addPerlPairFieldCells(new Map(),wrong,receiptBytes));
+});
+
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
@@ -742,9 +765,9 @@ test("the release gap report counts individual required positions, not browser e
 	assert.equal(families.collection.withCandidateSlice,1512);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6486);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),246);
-	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,590],[0,102,96],[0,136,120]]);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6488);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),244);
+	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,592],[0,102,96],[0,136,120]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
 	const [covered,required,missing]=totals,refused=families.proof.expectedCompilerRefusals;
