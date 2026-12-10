@@ -22,6 +22,8 @@ const protocols=[["sequence","next","BaseIO"],["checked","checkedNext","EIO"],["
 export const dialsRoutes=["ordinary-source","reviewed-ir"];
 const ticket={protocol:{open:"TicketPulls.tickets",next:"TicketPulls.nextTicket",close:"TicketPulls.closeTicket"},effect:"EIO"};
 const ticketExports=["TicketPulls.issue","TicketPulls.readTicket","TicketPulls.tickets","TicketPulls.closedTickets"];
+const hasTicket=target=>["maven","nuget","cpan"].includes(target);
+export const perlDialsReviewSha="d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1";
 export function checkDialsProtocols(observed){assert.deepEqual(observed,protocols);}
 export function checkManagedDialsProtocols(observed){assert.deepEqual(observed,[...protocols,ticket]);}
 export {checkManagedDialsProtocols as checkJvmDialsProtocols};
@@ -29,7 +31,7 @@ export const dialsOrdinaryRubyTree="a87cecf8fae6d24dff2f17cd1ff2f1d984dce9eff8a4
 export function dialsSites(ir,target){
 	assert.equal(ir.schemaVersion,3);
 	const byName=new Map(ir.declarations.map(d=>[d.source.declaration,d]));
-	const managed=target==="maven"||target==="nuget",names=["Dials.checked","Dials.counts","Dials.sequence","Dials.units",...managed?ticketExports:[]];
+	const names=["Dials.checked","Dials.counts","Dials.sequence","Dials.units",...hasTicket(target)?ticketExports:[]];
 	assert.equal(ir.declarations.length,names.length);assert.deepEqual([...byName.keys()].sort(),names.sort());
 	assert.ok(byName.get("Dials.counts").resultMode!=="iterator");
 	for(const {protocol:p,effect} of protocols){
@@ -39,7 +41,7 @@ export function dialsSites(ir,target){
 		assert.deepEqual(x["lean-bridge.dev/native-effects-v1"],{close:["capability:native.filesystem"]});
 	}
 	const error="error:Step.Dials.checked";assert.ok(byName.get("Dials.checked").failure.errors.includes(error)&&ir.errors.some(e=>e.id===error));
-	if(managed){
+	if(hasTicket(target)){
 		const d=byName.get(ticket.protocol.open),x=d.source.extensions,id="error:Step.TicketPulls.tickets";
 		assert.deepEqual([d.id,d.resultMode,d.source.producer,d.effects.includes("async"),d.result.ownership],["lean:"+ticket.protocol.open,"iterator","lean",false,"lease"]);
 		assert.deepEqual(x["lean-bridge.dev/pull-protocol"],ticket.protocol);assert.equal(x["lean-bridge.dev/pull-effect"],ticket.effect);
@@ -53,7 +55,7 @@ export function dialsSites(ir,target){
 export const rubyCursorBoundary={snapshots:[0,10000,10101,10101],first:0,factory:["Dials.checked","factory"],step:["Dials.checkedNext","step"],
 	units:[true,true],first_unit:true,io:["Dials.nextUnit","unit step"],recovered:[0,1],state:"closed"};
 export async function dialsInputs(cwd,target="rubygems"){
-	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"],nuget:["clr",null,"dotnet-io-package","Acme.Dials"]};
+	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"],nuget:["clr",null,"dotnet-io-package","Acme.Dials"],cpan:["perl","pl","perl-io-package","LeanBridge::Dials"]};
 	assert.ok(Object.hasOwn(targets,target));const [language,ext,producer,name]=targets[target];
 	assert.equal(await realpath(process.cwd()),await realpath(cwd));
 	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
@@ -67,8 +69,8 @@ export async function dialsInputs(cwd,target="rubygems"){
 	if(target==="php-native")for(const p of ["tests/helpers/php-io-install.mjs","tests/helpers/brick-math.mjs"])await read(p);
 	assert.deepEqual(config.iterators,protocols.map(v=>v.protocol));assert.deepEqual(config.nativeEffects,["filesystem"]);
 	assert.deepEqual(config.exports,["Dials.sequence","Dials.checked","Dials.units","Dials.counts"]);
-	const clients={};let boundary;
-	if(managed){
+	const clients={};let boundary,independentReview;
+	if(hasTicket(target)){
 		files["TicketPulls.lean"]=await read(base+"TicketPulls.lean");
 		files["lakefile.toml"]=Buffer.concat([files["lakefile.toml"],Buffer.from('\n[[lean_lib]]\nname = "TicketPulls"\n')]);
 		config.modules.push("TicketPulls");config.resources=["TicketPulls.Ticket"];config.exports.push(...ticketExports);config.iterators.push(ticket.protocol);
@@ -88,8 +90,16 @@ export async function dialsInputs(cwd,target="rubygems"){
 		const file=language+"-immediate/observations."+ext;
 		boundary=await readFile(new URL("../../tests/fixtures/candidate-"+file,import.meta.url));sources["verifier:"+file.split("/")[1]]=sha256(boundary);
 	}
-	return {sources,client,clients,boundary,load:p=>import(pathToFileURL(join(cwd,p))),async configure(root,route,review){
-		assert.ok(dialsRoutes.includes(route));const cfg={...config,targets:{[target]:{name,version:"1.0.0"}}};
+	if(target==="cpan"){
+		for(const path of ["tests/helpers/native-immediate-perl.mjs","src/release/cpan-install.mjs","src/backends/perl/direct-xs.mjs"])await read(path);
+		const bytes=await readFile(new URL("../../tests/fixtures/candidate-perl-immediate/Dials.binding-ir.json",import.meta.url));
+		independentReview=JSON.parse(bytes);assert.equal(bytes.toString(),canonicalJson(independentReview));
+		assert.equal(sha256(bytes),perlDialsReviewSha);sources["verifier:Dials.binding-ir.json"]=perlDialsReviewSha;
+		dialsSites(independentReview,target);checkDialsTicket(independentReview);
+	}
+	return {sources,client,clients,boundary,independentReview,load:p=>import(pathToFileURL(join(cwd,p))),async configure(root,route,review){
+		assert.ok(dialsRoutes.includes(route));const cfg={...config,targets:{[target]:target==="cpan"?{module:name,version:"0.001"}:{name,version:"1.0.0"}}};
+		if(target==="cpan"&&route==="reviewed-ir")assert.equal(sha256(canonicalJson(review)),perlDialsReviewSha);
 		await mkdir(root);for(const [name,b] of Object.entries(files))await writeFile(join(root,name),b,{flag:"wx"});
 		if(route==="reviewed-ir"){dialsSites(review,target);delete cfg.exports;await writeFile(join(root,"dials.binding-ir.json"),canonicalJson(review),{flag:"wx"});}
 		else assert.equal(review,undefined);

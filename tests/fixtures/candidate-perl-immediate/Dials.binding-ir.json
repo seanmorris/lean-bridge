@@ -1,0 +1,619 @@
+{
+  "assurance": [],
+  "capabilities": [
+    {
+      "category": "runtime",
+      "documentation": {
+        "details": "",
+        "summary": "Read or change files, directories, or their metadata."
+      },
+      "id": "capability:native.filesystem",
+      "requirement": "required"
+    }
+  ],
+  "component": {
+    "id": "dials@1.0.0",
+    "name": "dials",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [
+        "capability:native.filesystem"
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Dials.checked; close on exhaustion or early exit."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:EIO.Dials.checked",
+          "error:Step.Dials.checked"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.checked",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "checked",
+      "overloadKey": "Dials.checked",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "limit",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Dials.checked",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/native-effects-v1": {
+            "close": [
+              "capability:native.filesystem"
+            ]
+          },
+          "lean-bridge.dev/pull-effect": "EIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Dials.finish",
+            "next": "Dials.checkedNext",
+            "open": "Dials.checked"
+          },
+          "lean-lang.org/effect": "EIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry Dials.counts."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.counts",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "counts",
+      "overloadKey": "Dials.counts",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Dials.counts",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [
+        "capability:native.filesystem"
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Dials.sequence; close on exhaustion or early exit."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.sequence",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "sequence",
+      "overloadKey": "Dials.sequence",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "limit",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Dials.sequence",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/native-effects-v1": {
+            "close": [
+              "capability:native.filesystem"
+            ]
+          },
+          "lean-bridge.dev/pull-effect": "BaseIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Dials.finish",
+            "next": "Dials.next",
+            "open": "Dials.sequence"
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [
+        "capability:native.filesystem"
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Dials.units; close on exhaustion or early exit."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:Step.Dials.units"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.units",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "units",
+      "overloadKey": "Dials.units",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "limit",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "unit"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Dials.units",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/native-effects-v1": {
+            "close": [
+              "capability:native.filesystem"
+            ]
+          },
+          "lean-bridge.dev/pull-effect": "IO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Dials.finish",
+            "next": "Dials.nextUnit",
+            "open": "Dials.units"
+          },
+          "lean-bridge.dev/step-failure": "IO.Error",
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry TicketPulls.closedTickets."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:TicketPulls.closedTickets",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "closed_tickets",
+      "overloadKey": "TicketPulls.closedTickets",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "TicketPulls.closedTickets",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry TicketPulls.issue."
+      },
+      "effects": [
+        "allocates",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:TicketPulls.issue",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "issue",
+      "overloadKey": "TicketPulls.issue",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "n",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:TicketPulls.Ticket",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "TicketPulls.issue",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry TicketPulls.readTicket."
+      },
+      "effects": [
+        "nondeterministic",
+        "reads-resource",
+        "writes-resource"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:TicketPulls.readTicket",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "read_ticket",
+      "overloadKey": "TicketPulls.readTicket",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "write",
+          "name": "t",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:TicketPulls.Ticket",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "TicketPulls.readTicket",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from TicketPulls.tickets; close on exhaustion or early exit."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "nondeterministic",
+        "reads-resource",
+        "writes-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:Step.TicketPulls.tickets"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:TicketPulls.tickets",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "tickets",
+      "overloadKey": "TicketPulls.tickets",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "write",
+          "name": "t",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:TicketPulls.Ticket",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:TicketPulls.Ticket",
+          "kind": "named"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "TicketPulls.tickets",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-effect": "EIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "TicketPulls.closeTicket",
+            "next": "TicketPulls.nextTicket",
+            "open": "TicketPulls.tickets"
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled synchronous IO API for dials."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Typed synchronous failure of Dials.checked."
+      },
+      "id": "error:EIO.Dials.checked",
+      "name": "EIO_Dials_checked",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Dials.checked."
+      },
+      "id": "error:Step.Dials.checked",
+      "name": "Step_Dials_checked",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Dials.units."
+      },
+      "id": "error:Step.Dials.units",
+      "name": "Step_Dials_units",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from TicketPulls.tickets."
+      },
+      "id": "error:Step.TicketPulls.tickets",
+      "name": "Step_TicketPulls_tickets",
+      "payload": {
+        "id": "lean:TicketPulls.Ticket",
+        "kind": "named"
+      }
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": [
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "An independently disposable lease of TicketPulls.Ticket."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:TicketPulls.Ticket",
+      "kind": "resource",
+      "mutability": "write",
+      "name": "Ticket",
+      "representation": "identity",
+      "resource": {
+        "cycles": "explicit-cut",
+        "disposal": "required",
+        "fallback": "none",
+        "kindId": "resource:TicketPulls.Ticket/a926fc30c117689746275340ae3ecd026c5936f3e26e3bafb7fe55e6e2b43506"
+      },
+      "source": {
+        "declaration": "TicketPulls.Ticket",
+        "extensions": {
+          "lean-bridge.dev/resource-identity": "a926fc30c117689746275340ae3ecd026c5936f3e26e3bafb7fe55e6e2b43506"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}
