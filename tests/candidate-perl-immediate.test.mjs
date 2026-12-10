@@ -13,6 +13,9 @@ import {checkPerlCursorObservation,runPerlCursorClients} from "../scripts/lib/ca
 import {perlCursorSealedEntry,observeCursorPerlTrace} from "../scripts/lib/candidate-perl-worker-seal.mjs";
 import {corpusCandidate} from "../scripts/lib/candidate-npm-corpus.mjs";
 import {checkPerlWorkerSealOracle} from "./helpers/candidate-perl-worker-seal-oracle.mjs";
+import {checkCursorControl} from "../scripts/lib/candidate-perl-cursor-replay.mjs";
+import {perlCursorTrees} from "../scripts/lib/candidate-perl-immediate.mjs";
+import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
 
 test("the CPAN cursor interface includes a synchronous leased item and typed step error",()=>{
 	const bytes=readFileSync(new URL("./fixtures/candidate-perl-immediate/Dials.binding-ir.json",import.meta.url)),ir=JSON.parse(bytes);
@@ -103,4 +106,32 @@ test("an earlier process cannot supply the shutdown marker for the next CPAN cur
 		assert.deepEqual(modes,["iterate","fork","shutdown"]);
 }finally
 {await rm(dir,{recursive: true});}
+});
+test("CPAN cursor replay rejects omitted, reordered or relabelled ABI trials and stale terminal logs",()=>{
+	const verifier="a".repeat(40),sources={input: sha256("fixture")},events=[],hash=v=>sha256(canonicalJson(v));
+	const tools=Object.fromEntries(perlProofConfigs.map(k=>[k,sha256(k)]));
+	const trials=["first","second"].map(pass=>{
+		const facts={},installs={};
+		for(const [route,tree] of Object.entries(perlCursorTrees))
+{
+			const fact={tree,ir: perlDialsReviewSha,packs: {Runtime: {},Dials: {}}};facts[route]=fact;
+			events.push(pass+"/"+route+" verified CPAN cursor handoff "+hash(fact));
+			installs[route]=perlProofConfigs.flatMap(configuration=>perlProofModes.map(mode=>{
+				const row={configuration,mode};
+				events.push([pass,route,configuration,mode].join("/")+" exercised cold and relocated CPAN cursors "+hash(row));return row;
+			}));
+}
+		return {pass,facts,installs};
+	});
+	const c={candidate: corpusCandidate,schemaVersion: 1,verifier,sources,tools,trials};
+	events.push("Verified CPAN Dials on both author routes and all four ABIs in both modes "+hash(c));
+	assert.equal(checkCursorControl(c,verifier,sources,events).length,32);
+	const rows=v=>v.trials[1].installs["reviewed-ir"];
+	for(const change of [v=>rows(v).pop(),v=>rows(v).reverse(),v=>{rows(v)[1].mode="prebuilt-only";},v=>{v.trials[1].facts["ordinary-source"].ir=sha256("other");}])
+{
+		const v=structuredClone(c);change(v);assert.throws(()=>checkCursorControl(v,verifier,sources,events));
+}
+	assert.throws(()=>checkCursorControl(c,verifier,sources,events.slice(1)));
+	assert.throws(()=>checkCursorControl(c,verifier,sources,[events[0],...events]));
+	assert.throws(()=>checkCursorControl(c,verifier,sources,events.toReversed()));
 });
