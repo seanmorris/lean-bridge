@@ -17,6 +17,7 @@ import {addPerlCursorCells,perlCursorKeys} from "../../scripts/lib/candidate-per
 import {addZendCallbackCells,verifyZendCallbackSuite} from "../../scripts/lib/candidate-zend-callback-cells.mjs";
 import "./candidate-zend-tile-field-checks.mjs";
 import "./candidate-matrix-preflight-checks.mjs";
+import "./candidate-watch-verdict-checks.mjs";
 import "./candidate-zend-pulls-checks.mjs";
 import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";

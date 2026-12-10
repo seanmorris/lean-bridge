@@ -9,11 +9,12 @@ import {promisify} from "node:util";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,output,...extra]=process.argv.slice(2);
-assert.ok(checkout && output && !extra.length);
+const [checkout,output,flag,revision=corpusCandidate,...extra]=process.argv.slice(2);
+assert.ok(checkout && output && !extra.length && (flag===undefined||flag==="--revision"&&process.argv.length===6));
+assert.match(revision,/^[0-9a-f]{40}$/u);
 const candidate=await realpath(checkout),dest=resolve(output),run=promisify(execFile);
 const git=async(...args)=>(await run("git",args,{cwd: candidate})).stdout;
-assert.equal((await git("rev-parse","HEAD")).trim(),corpusCandidate);
+assert.equal((await git("rev-parse","HEAD")).trim(),revision);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
 process.chdir(candidate);
 const load=p=>import(pathToFileURL(join(candidate,p)));
@@ -30,7 +31,7 @@ for(const [mode,profile] of [["pollable","native-wit-task-v1"],["canonical","nat
 {
 	const canonical=mode==="canonical",counts=canonical?"Watch.closedNow":"Watch.closed";
 	const review=new URL("../tests/fixtures/candidate-wit-cursors/"+mode+".binding-ir.json",import.meta.url);
-	const original=JSON.parse(await git("show",corpusCandidate+":docs/evidence/wit-async-installed-20261126/"+profile+"-reviewed.json")).release;
+	const original=JSON.parse((await run("git",["show",corpusCandidate+":docs/evidence/wit-async-installed-20261126/"+profile+"-reviewed.json"],{cwd: new URL("../",import.meta.url)})).stdout).release;
 	assert.deepEqual([original.profile,original.route,original.name,original.reviewedSourceSha256],[profile,"reviewed","watch",sha256(await readFile(review))]);
 	reviews[mode]={archive: original.archiveSha256,receipt: original.receiptSha256,source: original.reviewedSourceSha256,api: original.bindingIrSha256};
 	for(const route of ["ordinary","reviewed"])
@@ -72,4 +73,4 @@ for(const [mode,profile] of [["pollable","native-wit-task-v1"],["canonical","nat
 }
 assert.equal(new Set(Object.values(rows).map(r=>r.archive)).size,4);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
-await writeFile(join(dest,"author.json"),canonicalJson({candidate: corpusCandidate,reviews,rows}),{flag: "wx"});
+await writeFile(join(dest,"author.json"),canonicalJson({candidate: revision,reviews,rows}),{flag: "wx"});

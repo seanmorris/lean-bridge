@@ -42,3 +42,23 @@ for round in first second; do
 done
 diff -qr "$PARENT/first" "$PARENT/second"
 ```
+
+### Check a repair without changing the expected result
+
+The historical observation above records what failed. The [two-build deployment check](../../../scripts/check-candidate-watch-deployment.mjs) asks a different question: did **every** unchanged caller work after the move, using the libraries in the SDK that moved with it? It requires both authoring routes and both WIT ABIs. Relinking at the destination is diagnostic only.
+
+The [frozen-candidate control](wit-cursors-deployment.json) came from eight fresh package builds. At startup, each application selected four package files: the Watch adapter, the Lean Bridge native library, the Lean shared library, and Wasmtime. The canonical launchers selected the same four file digests after relocation. In the two pollable routes the original executable failed before it could run; there is no successful post-move library list for either. These results concern startup dependencies, not libraries a different application might open later.
+
+From the verifier checkout, use a clean producer checkout at the **full** commit you want to check. Use the author tools listed above and a new build directory for each round:
+
+```sh
+revision=$(git -C "$PRODUCER" rev-parse HEAD)
+for round in first second; do
+  node scripts/build-candidate-wit-cursors.mjs "$PRODUCER" "$WORK/$round" --revision "$revision"
+done
+node scripts/check-candidate-watch-deployment.mjs "$revision" "$WORK/first" "$WORK/second" "$WORK/deployment.json"
+```
+
+The last command takes the handoffs, **not** the producer checkout. On Linux x86-64 it needs Node, a downstream C toolchain, pkg-config, readelf, tar, glibc's loader, and wasm-tools. It verifies the archives, runs from an unrelated directory without loader overrides, and compares the actual startup paths and SHA-256s to the shipped manifests. It retains both raw observations in `deployment.json.reports/` beside the verdict.
+
+A repair passes only if both independent builds agree and all four routes pass. Exit **2** reports the known relocation failure, a nonportable search path, or disagreement; an invalid handoff or unexpected execution error exits **1**. Distinct directories alone do not establish two clean builds: keep the independent author build logs for a hosted qualification. This local check assigns no release-matrix credit.
