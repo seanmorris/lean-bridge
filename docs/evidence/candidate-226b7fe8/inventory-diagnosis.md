@@ -38,13 +38,13 @@ Of the 318 records, 313 are cited by a passing historical installed-execution st
 
 | Current state of a position with an affected historical citation | Positions |
 | --- | ---: |
-| Installed receipt, no open issue for this position | 4,634 |
-| Installed receipt, still needs evidence that the default installation works after moving | 910 |
+| Installed receipt, no open issue for this position | 4,638 |
+| Installed receipt, still needs evidence that the default installation works after moving | 906 |
 | Missing current installed receipt | 63 |
 | Compiler refuses a proof-valued result | 34 |
 | **Distinct positions** | **5,641** |
 
-This is not a list of 5,641 tests to rerun. Of the 1,170 open candidate positions, 1,007 appear here and 163 do not. The per-record lists overlap; do not add them. To see which source versions and installed receipts support a particular claim:
+This is not a list of 5,641 tests to rerun. Of the 1,166 open candidate positions, 1,003 appear here and 163 do not. The per-record lists overlap; do not add them. To see which source versions and installed receipts support a particular claim:
 
 ```sh
 node scripts/candidate-release-gaps.mjs --inventory-impact

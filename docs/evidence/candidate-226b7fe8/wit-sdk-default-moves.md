@@ -12,7 +12,7 @@ We tested the public native Wasmtime host included with each package. For each S
 
 The [receipt](wit-sdk-default-moves.json) records the public caller, original archive and receipt hashes, selected author route, library-set digest and ELF search path for each stage. The loader trace was compared against every packaged shared library. For callers that also enumerate loaded libraries in-process, both sources agreed.
 
-| Original suite | Checks per successful call of the test program | Open deployment positions covered by this receipt bundle |
+| Original suite | Checks per successful call of the test program | Open deployment positions covered at the time of this replay |
 | --- | ---: | ---: |
 | [Primitive callables](https://github.com/seanmorris/lean-bridge/actions/runs/48047995329/job/147414039821) | 4,905 | 92 |
 | [Structured callables](https://github.com/seanmorris/lean-bridge/actions/runs/48050198292) | 470,573 | 40 |

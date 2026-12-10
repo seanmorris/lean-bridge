@@ -190,6 +190,10 @@ test("the audit classifies original verifier receipts without turning unreviewed
 	for(const path of ["ordinary-source","reviewed-ir"])
 {
 		assert.equal(d.defaultWitnessById["wit-wasi/bool/"+path+"/parameter"],"wit-choose-deployment");
+		assert.equal(d.defaultWitnessById["wit-wasi/closure/"+path+"/result"],"wit-closure-deployment");
+		assert.equal(d.defaultWitnessById["wit-wasi/uint64/"+path+"/result"],"wit-uint64-deployment");
+		for(const shape of ["uint64","record","callback","closure"])for(const pos of ["field","parameter","callback-parameter","callback-result"])
+			assert.ok(!["wit-closure-deployment","wit-uint64-deployment"].includes(d.defaultWitnessById["wit-wasi/"+shape+"/"+path+"/"+pos]));
 		for(const pos of ["parameter","result"])assert.equal(d.defaultWitnessById["wit-wasi/uint32/"+path+"/"+pos],"wit-uint32-deployment");
 		for(const pos of ["field","callback-parameter","callback-result"])assert.notEqual(d.defaultWitnessById["wit-wasi/uint32/"+path+"/"+pos],"wit-uint32-deployment");
 		assert.equal(d.defaultWitnessById["wit-wasi/result/"+path+"/result"],"wit-choose-deployment");

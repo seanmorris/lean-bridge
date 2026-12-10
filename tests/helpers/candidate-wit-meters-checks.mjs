@@ -7,6 +7,25 @@ import {meterReports} from "../../scripts/lib/candidate-wit-meters-replay.mjs";
 import {addWitMeterCells,witMeterKeys} from "../../scripts/lib/candidate-wit-meter-cells.mjs";
 import {readFileSync} from "node:fs";
 import {pairDeploymentIds,readPairDeployment} from "../../scripts/lib/candidate-wit-pair.mjs";
+import {readWitReturnDeployment,witReturnIds} from "../../scripts/lib/candidate-wit-return-deployment.mjs";
+
+for(const [name,shape] of [["wit-closure-deployment","closure"],["wit-uint64-deployment","uint64"]])
+	test(name+" checks type, value and recovery before supplementing exactly two result positions",()=>{
+		const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
+		const fn=shape==="closure",r=JSON.parse(read(name)),o=JSON.parse(read(fn?"wit-meters":"wit-exchange")),prior=JSON.parse(read("wit-delivery"));
+		assert.deepEqual(readWitReturnDeployment(name,read),["ordinary-source","reviewed-ir"].map(p=>"wit-wasi/"+shape+"/"+p+"/result"));
+		if(fn)assert.equal(sha256(readFileSync(new URL("../fixtures/candidate-wit-meters/closure-lifecycle.wat.in",import.meta.url))),r.source);
+		for(const change of [
+			x=>{delete x.routes.reviewed;}
+			, x=>{x.routes.ordinary.receipt=x.routes.reviewed.receipt;}
+			, x=>{x.routes.reviewed.cases[fn?"captured":"cancel"].output="19";}
+			, x=>{x.routes.ordinary.cases[fn?"wrong-closed":"signed"].diagnostic="wrong error";}
+			, x=>{delete x.routes.reviewed.cases[fn?"wrong-closure":"truncated"];}
+			, x=>{x.routes.ordinary.cases[fn?"wrong-value":"truncated"].guest=x.routes.ordinary.cases[fn?"wrong-closed":"signed"].guest;}
+		]) {
+			const bad=structuredClone(r);change(bad);assert.throws(()=>witReturnIds(name,bad,o,prior));
+		}
+	});
 
 test("relocated Pair fields and the duplicateSample argument have separate position and rejection evidence",()=>{
 	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
