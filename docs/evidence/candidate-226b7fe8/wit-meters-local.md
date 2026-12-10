@@ -20,7 +20,14 @@ This is the default **object IO** profile for an author configuration with
 `hostImports`. It does not use the C/C++ downstream linker flags or the
 opt-in canonical task ABI. It does not clear the separately observed
 pkg-config/CMake relocation failures. No matrix row is credited by this
-local receipt alone.
+local receipt alone. The [independent hosted-archive replay](wit-meters.json)
+supplies the evidence for the two field positions. To repeat that replay,
+use a clean checkout of the same candidate, an authenticated GitHub CLI,
+and the pinned wasm-tools. From the verifier checkout:
+
+```sh
+node scripts/replay-candidate-wit-meters.mjs "$CANDIDATE_CHECKOUT" "$PARENT/replay.json" "$ORIGINAL_UPLOAD_ZIP"
+```
 
 To repeat with the SDKs in [the publisher guide](../../publish/wit-wasi.md),
 provide a clean checkout of candidate `226b7fe8` and an empty parent

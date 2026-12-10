@@ -1,0 +1,55 @@
+/** @file Guard the WIT guest-owned record control against crossed routes, substitute consumers and missing executions. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {sha256} from "../../src/capsule/node.mjs";
+import {meterReports} from "../../scripts/lib/candidate-wit-meters-replay.mjs";
+import {addWitMeterCells,witMeterKeys} from "../../scripts/lib/candidate-wit-meter-cells.mjs";
+import {readFileSync} from "node:fs";
+
+const baseline=JSON.parse(await readFile(new URL("../../docs/evidence/candidate-226b7fe8/wit-meters-local.json",import.meta.url)));
+test("WIT meter comparison requires both source routes and both independently built installations",()=>{
+	const args=[baseline.author,baseline.author,baseline.installed,baseline.installed,baseline].map(x=>structuredClone(x));
+	meterReports(...args);
+	for(const change of [
+		x=>{x[1].rows.ordinary.archive=x[1].rows.reviewed.archive;}
+		, x=>{for(const c of x.slice(2,4))delete c.cases.ordinary.peerFirst;}
+		, x=>{for(const c of x.slice(2,4))c.packages.ordinary.runpath="/publisher/lib";}
+		, x=>{for(const c of x.slice(2,4))c.packages.ordinary.hostDomain=c.packages.ordinary.hostDomain.replace("6838","7891");}
+		, x=>{for(const c of x.slice(2,4))for(const p of Object.values(c.packages))p.hostDomain="native.so";}
+		, x=>{for(const c of x.slice(2,4))c.guests.solo=c.guests.peers;}
+		, x=>{for(const c of x.slice(0,2))c.rows.reviewed.configuration=c.rows.ordinary.configuration;}
+		, x=>{for(const c of x.slice(0,2))c.profile="native-wit-canonical-task-v1";}
+		, x=>{for(const c of x.slice(2,4))c.client="0".repeat(64);}
+	]) {
+		const altered=structuredClone(args);change(altered);assert.throws(()=>meterReports(...altered));
+	}
+});
+test("WIT meter inputs match the independent archived review and the executed caller",async()=>{
+	const asset=name=>readFile(new URL("../fixtures/candidate-wit-meters/"+name,import.meta.url));
+	assert.equal(sha256(await asset("public.binding-ir.json")),baseline.author.historicalReview.sha256);
+	assert.equal(sha256(await asset("application.wat.in")),baseline.installed.client);
+});
+test("only the two guest-owned fields are backed by the exact moved WIT launchers",()=>{
+	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
+	const ledger=JSON.parse(read("ledger")),r=JSON.parse(read("wit-meters")),keys=["wit-wasi/host-object/ordinary-source/field","wit-wasi/host-object/reviewed-ir/field"];
+	assert.deepEqual(witMeterKeys(r,baseline),keys);
+	const exact=new Map();assert.equal(addWitMeterCells(exact,{},()=>assert.fail()),0);
+	assert.equal(addWitMeterCells(exact,ledger,read),2);assert.deepEqual([...exact.keys()],keys);
+	const conflict=new Map([[keys[1],"prior"]]);assert.throws(()=>addWitMeterCells(conflict,ledger,read));assert.deepEqual([...conflict],[[keys[1],"prior"]]);
+	for(const edit of [
+		a=>{a.origin.upload--;}
+		, a=>{a.independent.installedExecutions--;}
+		, a=>{a.scope="local";}
+		, a=>{a.routes.peer.inner=a.routes.ordinary.inner;}
+		, a=>{a.routes.reviewed.domainLibrary="0".repeat(64);}
+		, a=>{a.routes.ordinary.hostDomain=baseline.installed.packages.ordinary.hostDomain;}
+		, a=>{a.routes.ordinary.archive=a.routes.reviewed.archive;}
+		, a=>{a.routes.reviewed.members--;}
+		, a=>{delete a.routes.reviewed;}
+	]) {
+		const changed=structuredClone(r);edit(changed);assert.throws(()=>witMeterKeys(changed,baseline));
+	}
+	assert.throws(()=>addWitMeterCells(new Map(),ledger,id=>read(id==="wit-meters"?"wit-meters-local":id)));
+	const stale=structuredClone(ledger);stale.witMeterFields.voComment--;assert.throws(()=>addWitMeterCells(new Map(),stale,read));
+});
