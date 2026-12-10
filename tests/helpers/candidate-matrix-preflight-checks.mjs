@@ -10,9 +10,36 @@ import {checkRecordFiles} from "../../scripts/lib/candidate-inventory-record-fil
 import {relocationWorklist} from "../../scripts/lib/candidate-relocation-worklist.mjs";
 import {oracleDeploymentVerdict} from "../../scripts/lib/candidate-oracle-deployment-verdict.mjs";
 import {witSdkVerdict} from "../../scripts/lib/candidate-wit-sdk-verdict.mjs";
+import {nativeDialsVerdict} from "../../scripts/lib/candidate-native-dials-verdict.mjs";
 
 const cli=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
 const check=(...args)=>spawnSync(process.execPath,[cli,...args],{encoding: "utf8",maxBuffer: 4<<20});
+
+test("native iterator acceptance distinguishes build, install and unchanged relocation on every route",()=>{
+	const r=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/native-dials-deployment.json",import.meta.url)));
+	const verdict=x=>nativeDialsVerdict(x.builds,x.runs);
+	assert.deepEqual(verdict(r),{status: "blocked",failures: r.failures});assert.equal(r.failures.length,12);
+	for(const mutate of [
+		x=>{delete x.runs.cpp.second;}
+		, x=>{for(const run of Object.values(x.runs.c))run.reviewed.receipt=run.ordinary.receipt;}
+		, x=>{for(const run of Object.values(x.runs.cpp))run.ordinary.buildTree.finalizer="";}
+		, x=>{for(const run of Object.values(x.runs.c))run.reviewed.relocated.config.missing="unrelated.so";}
+		, x=>{for(const run of Object.values(x.runs.cpp))run.ordinary.unchangedExecutables=false;}
+	]) {
+		const bad=structuredClone(r);mutate(bad);assert.throws(()=>verdict(bad));
+	}
+	// Synthetic success exercises the successor path, never credited as an execution.
+	const good=structuredClone(r);
+	for(const build of Object.values(good.runs))for(const pass of Object.values(build))for(const run of Object.values(pass))
+	{
+		for(const via of ["pkg","config"])for(const stage of ["installed","relocated"])
+			run[stage][via]={...run.buildTree,search: [{tag: "RUNPATH",paths: ["$ORIGIN/../lib"]}]};
+	}
+	assert.deepEqual(verdict(good),{status: "passed",failures: []});
+	for(const pass of Object.values(good.runs.c))for(const stage of ["installed","relocated"])
+		pass.ordinary[stage].pkg.search=[{tag: "RUNPATH",paths: ["/old/sdk/lib","$ORIGIN/../lib"]}];
+	assert.deepEqual(verdict(good).failures,[{target: "c",route: "ordinary",via: "pkg",stage: "relocated",reason: "nonportable-search"}]);
+});
 
 test("a correct WIT answer from the wrong route cannot qualify; verifier-only controls never upgrade the verdict",()=>{
 	const load=name=>JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url)));
@@ -152,6 +179,10 @@ test("matrix preflight returns a blocked status with disjoint row IDs, independe
 	assert.deepEqual(native.passed,{buildTree: 8,pkgInstalled: 8,cmakeInstalled: 0,pkgMoved: 0,cmakeMoved: 0});
 	assert.equal(native.failed.length,24);assert.equal(native.contributesInstalledRows,0);
 	assert.equal(v.localSynchronousIterator.status,"blocked");assert.equal(v.localSynchronousIterator.contributesInstalledRows,0);
+	const cursors=v.localNativeSynchronousIterators;
+	assert.equal(cursors.status,"blocked");assert.equal(cursors.contributesInstalledRows,0);
+	assert.equal(cursors.failures.length,12);assert.equal(cursors.affectedPositions.length,4);
+	assert.ok(cursors.affectedPositions.every(id=>v.cells.missingInstalledReceipt.includes(id)));
 	assert.deepEqual(v.localSynchronousIterator.blocked.map(b=>b.route),["ordinary","reviewed"]);
 	assert.equal(v.localPhpWasmIterators.installedRuns,64);assert.equal(v.localPhpWasmIterators.status,"blocked");
 	for(const path of ["ordinary-source","reviewed-ir"])
@@ -191,11 +222,14 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 		, installTree: {status: "passed",results: [{built: 0,installed: 0,moved: 0}]}
 		, cursorInvestigation: {observed: []}
 		, dials: {status: "passed",blocked: []}
+		, nativeDials: {status: "passed",failures: []}
 		, oracle: {status: "passed",failed: []}
 		, witSdk: {status: "passed",failed: []}
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
+	const startup=matrixPreflight(doc,rows,{...audit,nativeDials: {status: "passed",failures: ["failed installed executable"]}},inventory);
+	assert.equal(startup.status,"blocked");assert.equal(startup.unresolved,0);
 	const oracleFailure=matrixPreflight(doc,rows,{...audit,oracle: {status: "passed",failed: ["moved"]}},inventory);
 	assert.equal(oracleFailure.status,"blocked");assert.equal(oracleFailure.unresolved,0);
 	const staleSdk=matrixPreflight(doc,rows,{...audit,witSdk: {status: "passed",failed: ["wrong SDK"]}},inventory);

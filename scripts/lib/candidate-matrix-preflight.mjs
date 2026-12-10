@@ -97,6 +97,7 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 	const blocked=unresolved>0||failedDefaultLaunches.length>0||failedLocalMoves.length>0||audit.defaultDeployment.status!=="passed"
 		||failedPhp||audit.oracle.status!=="passed"||audit.oracle.failed.length>0||audit.witSdk.status!=="passed"||audit.witSdk.failed.length>0
 		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"||audit.dials.status!=="passed"||audit.dials.blocked.length>0
+		||audit.nativeDials.status!=="passed"||audit.nativeDials.failures.length>0
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
 	const {receipt,status}=audit.defaultDeployment;
 	return {
@@ -109,6 +110,7 @@ export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 		, localWitSdkDeployment: audit.witSdk
 		, localCursorMoves: {receipt: audit.cursorInvestigation.receipt,failedLocalMoves}
 		, localSynchronousIterator: audit.dials
+		, localNativeSynchronousIterators: audit.nativeDials
 		, localPhpWasmIterators: phpWasmIterators
 	};
 }

@@ -15,6 +15,7 @@ import {readWitReturnDeployment} from "./candidate-wit-return-deployment.mjs";
 import {readWitCallbackDeployment} from "./candidate-wit-callback-deployment.mjs";
 import {readScalarDeployment,readU32Deployment} from "./candidate-wit-scalar-deployment.mjs";
 import {frozenDialsFinding} from "./candidate-wit-dials-verdict.mjs";
+import {frozenNativeDials} from "./candidate-native-dials-verdict.mjs";
 
 const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
 const controlDigest="8b83a580cfe944381caa3f66730286192e96563125362706e4ae8c23678e3b1f";
@@ -234,5 +235,5 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	const source=read("native-oracle-corpus"),probe=read("native-oracle-deployment");
 	assert.equal(sha256(source),ledger.nativeOracle.sha256);assert.equal(sha256(probe),ledger.nativeOracle.deploymentSha256);
 	const oracle=oracleDeploymentVerdict(JSON.parse(source),JSON.parse(probe));
-	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),oracle,witSdk: frozenWitSdkMoves(read,ledger),profiles,groups,defaultWitnessById};
+	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),nativeDials: frozenNativeDials(read("native-dials-deployment")),oracle,witSdk: frozenWitSdkMoves(read,ledger),profiles,groups,defaultWitnessById};
 }
