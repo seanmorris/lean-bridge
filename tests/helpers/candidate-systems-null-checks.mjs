@@ -26,10 +26,14 @@ test("the audit classifies original verifier receipts without turning unreviewed
 	const script=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
 	const d=JSON.parse(execFileSync(process.execPath,[script,"--deployment-audit"],{encoding:"utf8"}));
 	for(const p of ["c","cpp","wit-wasi"]){
-		const f=d.profiles[p];assert.equal(f.onlyReviewedNonqualifyingWitnesses+f.hasUnreviewedWitness,f.observed);
+		const f=d.profiles[p];assert.equal(f.onlyReviewedNonqualifyingWitnesses+f.hasUnreviewedWitness+f.relocatedShippedLauncher,f.observed);
 		assert.ok(f.onlyReviewedNonqualifyingWitnesses>0);
+		assert.equal(f.relocatedShippedLauncher,p==="wit-wasi"?10:0);
 	}
 	assert.equal(d.defaultDeployment.status,"blocked");
+	assert.deepEqual([d.groups["wit-meters"].kind,d.groups["wit-meters"].positions,d.groups["wit-exchange"].kind,d.groups["wit-exchange"].positions],
+		["relocated-shipped-launcher",2,"relocated-shipped-launcher",8]);
+	assert.equal(d.cursorInvestigation.contributesInstalledRows,0);
 	for(const [group,kind] of [["native-recursive","relinked"],["wit-direct-fin","relinked"],["journal-c","loader-environment"],["workshop-cpp","linked-after-install"]]){
 		const g=d.groups[group];assert.equal(g.kind,kind);assert.ok(g.positions>0);
 		for(const l of g.locations){assert.match(l.revision,/^[a-f0-9]{40}$/u);assert.ok(l.line>0);}

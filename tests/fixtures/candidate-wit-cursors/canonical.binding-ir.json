@@ -1,0 +1,230 @@
+{
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "watch@1.0.0",
+    "name": "watch",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Watch.business; close on exhaustion or early exit."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:AsyncStep.Watch.business"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Watch.business",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "business",
+      "overloadKey": "Watch.business",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ],
+          "constructor": "result",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "async-iterator",
+      "source": {
+        "declaration": "Watch.business",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Watch.businessClose",
+            "next": "Watch.businessPull",
+            "open": "Watch.business"
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry Watch.closedNow."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Watch.closedNow",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "closed_now",
+      "overloadKey": "Watch.closedNow",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Watch.closedNow",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Watch.feed; close on exhaustion or early exit."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:AsyncStep.Watch.feed"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Watch.feed",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "feed",
+      "overloadKey": "Watch.feed",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "failing",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "bool"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ],
+          "constructor": "result",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "async-iterator",
+      "source": {
+        "declaration": "Watch.feed",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Watch.close",
+            "next": "Watch.pull",
+            "open": "Watch.feed"
+          },
+          "lean-bridge.dev/step-failure": "IO.Error",
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled task API for watch."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Watch.business."
+      },
+      "id": "error:AsyncStep.Watch.business",
+      "name": "AsyncStep_Watch_business",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Watch.feed."
+      },
+      "id": "error:AsyncStep.Watch.feed",
+      "name": "AsyncStep_Watch_feed",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": []
+}

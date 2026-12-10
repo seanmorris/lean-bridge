@@ -2,6 +2,9 @@
 import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
+import {addWitMeterCells} from "./candidate-wit-meter-cells.mjs";
+import {addWitExchangeCells} from "./candidate-wit-exchange-cells.mjs";
+import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 
 const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
 const controlDigest="8b83a580cfe944381caa3f66730286192e96563125362706e4ae8c23678e3b1f";
@@ -33,7 +36,10 @@ const corpusWit=C("type-corpus-wit",'...flags.slice(3), "-Wl,-rpath,$ORIGIN/lib"
 const corpusC=C("type-corpus-c-family",'...flags.filter(flag => !flag.startsWith("-Wl,-rpath,")), "-Wl,-rpath,$ORIGIN/lib"');
 const nominal=routes.flatMap(r=>["full","result-only"].map(m=>"nominal-primitive-subtype-native-"+r+"-"+m+"-installed"));
 const selectWit=C("type-corpus-native",'await installedWitCorpus('),selectC=C("type-corpus-native",'await installedCFamilyCorpus(');
+const shippedLauncher="relocated-shipped-launcher";
 const entries=[
+	[["wit-meters"],"a6b4e28f72a7a3d9de8ab187473dcf74bf158bae",shippedLauncher,[V("run-candidate-wit-meters","await rename(archived,dir)"),V("run-candidate-wit-meters",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-meters","standalone: await runGuest(join(dir,packages[route].command)")]],
+	[["wit-exchange"],"34fd7e8f86f8ab85651187957d5dc8d96030cade",shippedLauncher,[V("run-candidate-wit-exchange","await rename(join(stage,stem),moved)"),V("run-candidate-wit-exchange",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-exchange","await run(join(moved,runner)")]],
 	[["c-family-c-callables","c-family-cpp-callables","c-family-c-structured-callables","c-family-cpp-structured-callables","c-family-native-compounds"],"8e267953ec7246f836a462921b2123f1d51b0209","relinked",[stage,V("lib/candidate-handoff-observer","await observeCFamilyConsumer(options,observed,"),adjust]],
 	[["native-recursive"],"1815812c01aebebae57d866f8144ead8fcbc2cb9","relinked",[stage,V("lib/candidate-handoff-observer","await observe(options,observed,"),adjust]],
 	[["native-specializations"],"c4e6a803173565b79580cec16e1cbc33c9795755","relinked",[V("run-candidate-native-specializations","await observeCFamilyConsumer("),adjust]],
@@ -86,6 +92,9 @@ function checkReceiptRevision(n,verifier,read,gitSource){
 }
 export function systemDeploymentAudit(rows,read,gitSource){
 	const control=defaultSystemDeployment(read("systems-link-audit")),byEvidence=new Map(),groups={},profiles={};
+	const qualified=new Map(),ledger=JSON.parse(read("ledger"));
+	assert.equal(addWitMeterCells(qualified,ledger,read),2);
+	assert.equal(addWitExchangeCells(qualified,ledger,read),8);
 	const sources=new Map();
 	for(const [names,verifier,kind,refs] of entries){
 		const locations=refs.map(ref=>{
@@ -98,18 +107,21 @@ export function systemDeploymentAudit(rows,read,gitSource){
 			checkReceiptRevision(n,verifier,read,gitSource);assert.ok(!byEvidence.has(n));byEvidence.set(n,{sourceRevision:verifier,kind,locations});
 		}
 	}
-	for(const h of hosts)profiles[h]={observed:0,onlyReviewedNonqualifyingWitnesses:0,hasUnreviewedWitness:0};
+	for(const h of hosts)profiles[h]={observed:0,relocatedShippedLauncher:0,onlyReviewedNonqualifyingWitnesses:0,hasUnreviewedWitness:0};
 	const seen=new Set();for(const row of rows){
 		if(!hosts.includes(row.profile)||row.requirement==="reviewed-exclusion"||!row.candidateSlices.length)continue;
 		assert.ok(!seen.has(row.id),row.id);seen.add(row.id);
 		const profile=profiles[row.profile];profile.observed++;
-		const names=new Set(row.candidateSlices.map(s=>s.evidence));let allReviewed=true;
+		const names=new Set(row.candidateSlices.map(s=>s.evidence));let allReviewed=true,hasLauncher=false;
 		for(const n of names){
 			const review=byEvidence.get(n);if(!review)allReviewed=false;
+			if(review?.kind===shippedLauncher){assert.equal(qualified.get(row.id)?.evidence,n);hasLauncher=true;}
 			const group=groups[n]??={...(review??{kind:"unreviewed"}),positions:0};group.positions++;
 		}
-		if(allReviewed)profile.onlyReviewedNonqualifyingWitnesses++;else profile.hasUnreviewedWitness++;
+		if(hasLauncher)profile.relocatedShippedLauncher++;
+		else if(allReviewed)profile.onlyReviewedNonqualifyingWitnesses++;else profile.hasUnreviewedWitness++;
 	}
 	for(const n of byEvidence.keys())assert.ok(groups[n]?.positions,"Unused deployment review: "+n);
-	return {candidate,defaultDeployment:control,profiles,groups};
+	assert.equal(profiles["wit-wasi"].relocatedShippedLauncher,qualified.size);
+	return {candidate,defaultDeployment:control,cursorInvestigation:cursorDeployment(read("wit-cursors-local")),profiles,groups};
 }
