@@ -114,6 +114,7 @@ import {addPerlCursorCells} from "./lib/candidate-perl-immediate-cells.mjs";
 import {addZendWorkerCells} from "./lib/candidate-zend-worker-cells.mjs";
 import {addZendGaugeCells} from "./lib/candidate-zend-gauge-cells.mjs";
 import {addZendEnvelopeCells} from "./lib/candidate-zend-envelope-cells.mjs";
+import {addZendTicketCells} from "./lib/candidate-zend-ticket-cells.mjs";
 import {addPerlTariffCells} from "./lib/candidate-perl-tariff-cells.mjs";
 import {addComposerSignatureCells} from "./lib/candidate-composer-signature-cells.mjs";
 import {addZendSignatureCells} from "./lib/candidate-zend-signature-cells.mjs";
@@ -281,6 +282,7 @@ if(key==="226b7fe8")
 	addZendTileCells(exact,ledger,read);
 	addZendGaugeCells(exact,ledger,read);
 	addZendEnvelopeCells(exact,ledger,read);
+	addZendTicketCells(exact,ledger,read);
 	addManagedCheckedCells(exact,ledger,read);
 	addManagedReplyCells(exact,ledger,read);
 	addPerlCheckedCells(exact,ledger,read);
