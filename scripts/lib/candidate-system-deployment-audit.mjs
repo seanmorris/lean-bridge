@@ -9,7 +9,7 @@ import {addWitDeliveryCells,witDeliveryRevision} from "./candidate-wit-delivery-
 import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
 import {readPairDeployment} from "./candidate-wit-pair.mjs";
-import {readScalarDeployment} from "./candidate-wit-scalar-deployment.mjs";
+import {readScalarDeployment,readU32Deployment} from "./candidate-wit-scalar-deployment.mjs";
 import {frozenDialsFinding} from "./candidate-wit-dials-verdict.mjs";
 
 const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
@@ -175,7 +175,13 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	assert.equal(addWitImmediateCells(qualified,ledger,read),6);
 	assert.equal(addWitDeliveryCells(qualified,ledger,read),6);
 	const supplemental=new Map();
-	for(const [name,ids] of [["wit-choose-deployment",readChooseDeployment(read)],["wit-pair-deployment",readPairDeployment(read)],["wit-scalar-deployment",readScalarDeployment(read)]])
+	const supplements=[
+		["wit-choose-deployment",readChooseDeployment(read)]
+		, ["wit-pair-deployment",readPairDeployment(read)]
+		, ["wit-scalar-deployment",readScalarDeployment(read)]
+		, ["wit-uint32-deployment",readU32Deployment(read)]
+	];
+	for(const [name,ids] of supplements)
 	{
 		for(const id of ids)
 		{

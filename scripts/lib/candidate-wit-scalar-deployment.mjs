@@ -57,3 +57,56 @@ export function readScalarDeployment(read)
 	assert.equal(sha256(r),pin);assert.equal(sha256(o),workshopOriginHash);
 	return scalarDeploymentIds(JSON.parse(r),JSON.parse(o));
 }
+
+/**
+ * Require the unsigned value and type checks on each relocated package. Check the
+ * older guest separately so the observed UInt32 maximum cannot be a new constant oracle.
+ *
+ * @param v - Signedness replay of both installed packages.
+ * @param original - Workshop producer with independently reproduced packages.
+ * @param immediate - Earlier authenticated consumer that exercised these same boxes.
+ */
+export function u32DeploymentIds(v,original,immediate)
+{
+	assert.deepEqual([v.schemaVersion,v.scope,v.candidate,v.upload,v.baseline,v.fixture],[1,"relocated-workshop-uint32",original.candidate,exchangeUpload.digest,workshopOriginHash,immediate.fixture]);
+	assert.deepEqual(Object.keys(v.routes).sort(),["ordinary","reviewed"]);
+	const expected={
+		"high-bit": "0b329a212bb97b9e596d424d110767c6b8bba5d0745e4daeaac1e8838bd59cf1"
+		, "signed-parameter": "ef8fc6e8566f1604595f67a4323286fe2b1152ad5fd3f648834a23f82e0b9627"
+		, "signed-result": "e8c1c22260d700b1345b8e757bfd73c54e7ee92bc15f35adbc09e257c857fdc3"
+		, "wrong-bits": "11487dfbcff02043d7d5d7ef12489500a01f83bc9141ccde43e91167689b8ea8"
+	};
+	for(const [route,x] of Object.entries(v.routes))
+	{
+		const pkg=original.client.packages[route],r=x.results;
+		assert.deepEqual([x.archive,x.receipt,x.ir],[pkg.archive,pkg.receipt,pkg.publicIr]);
+		assert.deepEqual(Object.keys(r).sort(),[...Object.keys(expected),"maximum"].sort());
+		assert.deepEqual(r.maximum,immediate.routes[route].results.original);assert.equal(r.maximum.observation,0xffffffff);
+		assert.deepEqual(r["high-bit"],{guest: expected["high-bit"],observation: 0x80000000});
+		for(const id of ["signed-parameter","signed-result","wrong-bits"])
+		{
+			const {diagnostic,...rest}=r[id];assert.deepEqual(rest,{exit: 1,guest: expected[id]});
+			if(id==="wrong-bits")assert.match(diagnostic,/code!eq[\s\S]*wasm trap: wasm `unreachable` instruction executed/u);
+			else
+			{
+				assert.ok(diagnostic.includes("type mismatch in instance export `update`"));
+				assert.ok(diagnostic.includes(id==="signed-parameter"?"type mismatch in function parameter `value`":"type mismatch with result type"));
+				assert.ok(diagnostic.includes("expected primitive `s32` found primitive `u32`"));
+			}
+		}
+	}
+	assert.deepEqual(v.routes.ordinary.results,v.routes.reviewed.results);
+	return ["ordinary-source","reviewed-ir"].flatMap(route=>["parameter","result"].map(p=>"wit-wasi/uint32/"+route+"/"+p));
+}
+
+/**
+ * Read original and supplemental receipts without widening the earlier scalar witness.
+ *
+ * @param read - Reader of named receipt bytes.
+ */
+export function readU32Deployment(read)
+{
+	const raw=read("wit-uint32-deployment"),o=read("wit-exchange"),i=read("wit-immediate");
+	assert.equal(sha256(raw),"39aa706b15ce4497755e9542b8410aac694fbb0cd8dd71f26208a72699d2fe3a");assert.equal(sha256(o),workshopOriginHash);
+	const v=JSON.parse(raw);assert.equal(v.immediate,sha256(i));return u32DeploymentIds(v,JSON.parse(o),JSON.parse(i));
+}

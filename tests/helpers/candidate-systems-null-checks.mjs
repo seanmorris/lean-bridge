@@ -12,7 +12,7 @@ import {installedCMakeProject} from "../../scripts/lib/candidate-systems-cmake-i
 import {installedHandoffVerdict} from "../../scripts/lib/candidate-systems-install-handoff.mjs";
 import {installBaseline,layouts,summarizeLayouts} from "../../scripts/lib/candidate-layout-verdict.mjs";
 import {chooseDeploymentIds} from "../../scripts/lib/candidate-wit-choose.mjs";
-import {readScalarDeployment,scalarDeploymentIds} from "../../scripts/lib/candidate-wit-scalar-deployment.mjs";
+import {readScalarDeployment,readU32Deployment,scalarDeploymentIds,u32DeploymentIds} from "../../scripts/lib/candidate-wit-scalar-deployment.mjs";
 import {dialsDeploymentVerdict,frozenDialsFinding} from "../../scripts/lib/candidate-wit-dials-verdict.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
 
@@ -59,6 +59,23 @@ test("the exact Workshop scalar guest checks both original archives; a wrong sig
 		, x=>{x.routes.reviewed.results["negative-zero"].diagnostic=x.routes.reviewed.results["nat-padding"].diagnostic;}
 	]){
 		const copy=structuredClone(v);change(copy);assert.throws(()=>scalarDeploymentIds(copy,original));
+	}
+});
+
+test("both UInt32 routes preserve the high bit and reject signed arguments and signed results independently",()=>{
+	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
+	const r=JSON.parse(read("wit-uint32-deployment")),original=JSON.parse(read("wit-exchange")),immediate=JSON.parse(read("wit-immediate"));
+	assert.deepEqual(readU32Deployment(read),["wit-wasi/uint32/ordinary-source/parameter","wit-wasi/uint32/ordinary-source/result","wit-wasi/uint32/reviewed-ir/parameter","wit-wasi/uint32/reviewed-ir/result"]);
+	for(const [key,file] of [["replay","scripts/replay-candidate-wit-u32.mjs"],["helper","scripts/lib/candidate-workshop-delivery-replay.mjs"],["fixture","tests/fixtures/candidate-wit-exchange/immediate.wat.in"]])
+		assert.equal(sha256(readFileSync(new URL("../../"+file,import.meta.url))),r[key]);
+	for(const change of [
+		x=>{delete x.routes.reviewed;}
+		, x=>{x.routes.reviewed.archive=x.routes.ordinary.archive;}
+		, x=>{x.routes.ordinary.results["high-bit"].observation=-2147483648;}
+		, x=>{x.routes.reviewed.results["signed-result"].diagnostic=x.routes.reviewed.results["signed-parameter"].diagnostic;}
+		, x=>{x.routes.ordinary.results["wrong-bits"].exit=0;}
+	]){
+		const copy=structuredClone(r);change(copy);assert.throws(()=>u32DeploymentIds(copy,original,immediate));
 	}
 });
 
@@ -167,12 +184,14 @@ test("the audit classifies original verifier receipts without turning unreviewed
 {
 		const f=d.profiles[p];assert.equal(f.onlyReviewedNonqualifyingWitnesses+f.hasUnreviewedWitness+f.relocatedShippedLauncher,f.observed);
 		assert.ok(f.onlyReviewedNonqualifyingWitnesses>0);
-		assert.equal(f.relocatedShippedLauncher,p==="wit-wasi"?46:0);
+		assert.equal(f.relocatedShippedLauncher,Object.keys(d.defaultWitnessById).filter(id=>id.startsWith(p+"/")).length);
 }
 	assert.equal(d.defaultDeployment.status,"blocked");
 	for(const path of ["ordinary-source","reviewed-ir"])
 {
 		assert.equal(d.defaultWitnessById["wit-wasi/bool/"+path+"/parameter"],"wit-choose-deployment");
+		for(const pos of ["parameter","result"])assert.equal(d.defaultWitnessById["wit-wasi/uint32/"+path+"/"+pos],"wit-uint32-deployment");
+		for(const pos of ["field","callback-parameter","callback-result"])assert.notEqual(d.defaultWitnessById["wit-wasi/uint32/"+path+"/"+pos],"wit-uint32-deployment");
 		assert.equal(d.defaultWitnessById["wit-wasi/result/"+path+"/result"],"wit-choose-deployment");
 		assert.equal(d.defaultWitnessById["wit-wasi/bool/"+path+"/result"],undefined);
 		assert.equal(d.defaultWitnessById["wit-wasi/result/"+path+"/parameter"],undefined);
