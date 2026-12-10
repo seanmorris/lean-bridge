@@ -148,6 +148,7 @@ import {defaultSystemDeployment,systemDeploymentAudit} from "./lib/candidate-sys
 import {inventoryPreflight,matrixPreflight} from "./lib/candidate-matrix-preflight.mjs";
 import {inventoryImpact,producerRepointCheck} from "./lib/candidate-inventory-impact.mjs";
 import {checkRecordFiles} from "./lib/candidate-inventory-record-files.mjs";
+import {frozenPullsInstall} from "./lib/candidate-pulls-install-verdict.mjs";
 import {addPerlCollectionExports} from "./lib/candidate-perl-collection-exports.mjs";
 import { addNugetCells } from "./lib/candidate-nuget-positions.mjs";
 import { addRustCells } from "./lib/candidate-rust-positions.mjs";
@@ -367,7 +368,7 @@ if(mode==="--deployment-audit")console.log(JSON.stringify(systemDeploymentAudit(
 if(preflight)
 {
 	const audit=systemDeploymentAudit(systemRows,read,(rev,file)=>git("show",rev+":"+file));
-	const bytes=read("inventory-live-drift"),verdict=matrixPreflight(doc,checkRows,audit,inventoryPreflight(bytes,ledger.candidate));
+	const bytes=read("inventory-live-drift"),verdict=matrixPreflight(doc,checkRows,audit,inventoryPreflight(bytes,ledger.candidate),frozenPullsInstall(read));
 	const report=impact?inventoryImpact(doc,JSON.parse(bytes),checkRows,verdict,selector):verdict;
 	const batch=(args,input)=>execFileSync("git",args,{cwd: fileURLToPath(new URL("../",import.meta.url)),input,maxBuffer: 64<<20});
 	if(impact&&!selector)report.wholeRecordAtProducer=producerRepointCheck(report,doc,batch);

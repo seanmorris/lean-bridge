@@ -94,6 +94,12 @@ test("matrix preflight returns a blocked status with disjoint row IDs, independe
 	assert.equal(v.localCMakeInstall.failedInstallTreeCases.filter(r=>r.installed===127).length,4);
 	assert.equal(v.localSynchronousIterator.status,"blocked");assert.equal(v.localSynchronousIterator.contributesInstalledRows,0);
 	assert.deepEqual(v.localSynchronousIterator.blocked.map(b=>b.route),["ordinary","reviewed"]);
+	assert.equal(v.localPhpWasmIterators.installedRuns,64);assert.equal(v.localPhpWasmIterators.status,"blocked");
+	for(const path of ["ordinary-source","reviewed-ir"])
+	{
+		assert.ok(v.cells.missingInstalledReceipt.includes("php-wasm/iterator/"+path+"/signature"));
+		assert.deepEqual(v.localPhpWasmIterators.changed[path],["component","extension","packageSet"]);
+	}
 	for(const path of ["ordinary-source","reviewed-ir"])assert.ok(v.cells.missingInstalledReceipt.includes("wit-wasi/iterator/"+path+"/signature"));
 	assert.equal(v.inventory.allEvidenceBytesVerified,false);assert.ok(v.inventory.mismatchedPaths.length>0);
 	assert.equal(check("--check","node-typescript").status,1);
@@ -129,6 +135,11 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
+	for(const status of ["blocked","passed-local-check"])
+	{
+		const v=matrixPreflight(doc,rows,audit,inventory,{status,changed: {"reviewed-ir": ["component"]}});
+		assert.equal(v.status,"blocked");assert.equal(v.unresolved,0);
+	}
 	for(const status of ["blocked","passed"])
 	{
 		const failing=structuredClone(audit);failing.dials={status,blocked: [{route: "reviewed",reason: "loader"}]};

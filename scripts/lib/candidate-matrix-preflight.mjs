@@ -52,8 +52,9 @@ function disposition(row,audit)
  * @param rows - Complete output of the authenticated candidate joins (no profile filter).
  * @param audit - Deployment review of those same rows.
  * @param inventory - Verified inventory diagnosis.
+ * @param phpWasmIterators - Paired package-build and named-install verdict for a matrix containing PHP-Wasm.
  */
-export function matrixPreflight(doc,rows,audit,inventory)
+export function matrixPreflight(doc,rows,audit,inventory,phpWasmIterators=null)
 {
 	const profiles=Object.fromEntries(doc.profiles.map(p=>[p.id,{required: 0,excluded: 0,withInstalledReceipt: 0}]));
 	const cells={missingInstalledReceipt: [],compilerRefusal: [],missingDefaultRelocationWitness: [],unreviewedSystemWitness: []};
@@ -91,7 +92,10 @@ export function matrixPreflight(doc,rows,audit,inventory)
 	const failedDefaultLaunches=audit.defaultDeployment.results.filter(r=>r.isDefault&&(r.first!==0||r.moved!==0));
 	const failedLocalMoves=audit.cursorInvestigation.observed.filter(r=>r.afterMove==="loader-failure");
 	const failedInstallTreeCases=audit.installTree.results.filter(r=>r.built!==0||r.installed!==0||r.moved!==0);
+	if(Object.hasOwn(profiles,"php-wasm"))assert.ok(phpWasmIterators,"Missing PHP-Wasm iterator package comparison");
+	const failedPhp=phpWasmIterators!==null&&(phpWasmIterators.status!=="passed-local-check"||Object.keys(phpWasmIterators.changed).length>0);
 	const blocked=unresolved>0||failedDefaultLaunches.length>0||failedLocalMoves.length>0||audit.defaultDeployment.status!=="passed"
+		||failedPhp
 		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"||audit.dials.status!=="passed"||audit.dials.blocked.length>0
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
 	const {receipt,status}=audit.defaultDeployment;
@@ -103,5 +107,6 @@ export function matrixPreflight(doc,rows,audit,inventory)
 		, localCMakeInstall: {receipt: audit.installTree.receipt,status: audit.installTree.status,failedInstallTreeCases}
 		, localCursorMoves: {receipt: audit.cursorInvestigation.receipt,failedLocalMoves}
 		, localSynchronousIterator: audit.dials
+		, localPhpWasmIterators: phpWasmIterators
 	};
 }
