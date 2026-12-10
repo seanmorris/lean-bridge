@@ -14,4 +14,13 @@ cdbfcb75935188aeeee4d7e6ebcd622b46af37f5a08029910de01e761ee6673f
 5536ff54d33785d74978688350f1ba1d9eccc3fb7d294560813bd1cef30ce240
 ```
 
-The local result covers the standalone Zend record-field case, not the threaded worker or the separate synchronous iterator implementation. The two `php-wasm/host-object/*/field` matrix cells still require a verified hosted artifact. The [dedicated CI job](../../../.github/workflows/candidate-zend-gauge.yml) retains both complete sets of archives, client reports, tool versions and the interpreter lock for replay.
+The local result alone does not establish a release claim. The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/48460942014/job/148860865349) subsequently built the same projects, and its [independent replay receipt](zend-gauge.json) now covers both `php-wasm/host-object/*/field` positions. The threaded worker and synchronous iterator are separate.
+
+To repeat the hosted check, use the verifier checkout with its dependencies installed, a clean checkout of producer `226b7fe8`, the pinned Lean 4.32.2 toolchain, Chromium, Composer 2, and an installation of `php-wasm@0.1.0` with npm's installation lock. GitHub CLI access is needed to authenticate the first-attempt job, upload and digest, even if you supply a previously downloaded ZIP:
+
+```sh
+node scripts/replay-candidate-zend-gauge.mjs --hosted \
+  "$candidate" "$php_host" "$output" "$original_zip"
+```
+
+`php_host` names the installed `node_modules/php-wasm` directory; `output` must not already exist. Omit the last argument to download the original upload while it remains available. The verifier reconstructs the public interface, reproduces the archives from the shipped Wasm, reinstalls them, and compares the new executions with the hosted observations. It never replaces the producer's evidence.
