@@ -2,7 +2,9 @@
 
 The [primitive and collection map](primitive-collection-map.md) links 4,760 required cells to their tests and package identities. It distinguishes accepted receipts from candidate work still to run.
 
-The ledger records installed behavior for **6,492 of 6,732 cases**. Of the 240 without an installed receipt, 206 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+The ledger records installed behavior for **6,494 of 6,732 cases**. Of the 238 without an installed receipt, 204 need consumer evidence; the other 34 are proof-valued results the compiler refuses to export. The [deployment audit](../../../scripts/candidate-release-gaps.mjs) also records ten failures when C, C++ and WIT applications move and run with their default settings.
+
+**PHP objects in record fields.** The PHP caller passed two meter objects to Lean and received the same objects back in swapped fields. It distinguished two references to the same meter from two distinct meters, rejected an invalid field, and made a valid call afterward. The [hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/48460942014/job/148860865349) built both the ordinary Lean project and the independently reviewed interface twice. The [independent replay](zend-gauge.json) reproduced all 18 package archives and repeated the 16 installed calls in Node and Chromium, with both the embedded and Composer loaders. This covers the two host-object field positions; it does not cover resource callbacks.
 
 **PHP-Wasm synchronous iterators.** All 64 relocated PHP calls to the iterator test program passed. The npm component nevertheless changed between clean builds on both author routes: its extension embeds a temporary header path. [Reproduction and byte comparison](zend-pulls-local.md). Both signatures remain open.
 
