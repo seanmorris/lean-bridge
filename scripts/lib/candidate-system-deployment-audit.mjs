@@ -6,6 +6,7 @@ import {addWitMeterCells} from "./candidate-wit-meter-cells.mjs";
 import {addWitExchangeCells} from "./candidate-wit-exchange-cells.mjs";
 import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
+import {readPairDeployment} from "./candidate-wit-pair.mjs";
 
 const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
 const controlDigest="8b83a580cfe944381caa3f66730286192e96563125362706e4ae8c23678e3b1f";
@@ -126,8 +127,15 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	const qualified=new Map(),ledger=JSON.parse(read("ledger"));
 	assert.equal(addWitMeterCells(qualified,ledger,read),2);
 	assert.equal(addWitExchangeCells(qualified,ledger,read),8);
-	const supplemental=new Set(readChooseDeployment(read));
-	for(const id of supplemental)assert.ok(!qualified.has(id),id);
+	const supplemental=new Map();
+	for(const [name,ids] of [["wit-choose-deployment",readChooseDeployment(read)],["wit-pair-deployment",readPairDeployment(read)]])
+	{
+		for(const id of ids)
+		{
+			assert.ok(!qualified.has(id)&&!supplemental.has(id),id);
+			supplemental.set(id,name);
+		}
+	}
 	const sources=new Map();
 	for(const [names,verifier,kind,refs] of entries)
 	{
@@ -160,9 +168,9 @@ export function systemDeploymentAudit(rows,read,gitSource)
 		else if(allReviewed)profile.onlyReviewedNonqualifyingWitnesses++;else profile.hasUnreviewedWitness++;
 	}
 	for(const n of byEvidence.keys())assert.ok(groups[n]?.positions,"Unused deployment review: "+n);
-	for(const id of supplemental)assert.ok(seen.has(id),"No original installed row: "+id);
+	for(const id of supplemental.keys())assert.ok(seen.has(id),"No original installed row: "+id);
 	assert.equal(profiles["wit-wasi"].relocatedShippedLauncher,qualified.size+supplemental.size);
 	const defaultWitnessById=Object.fromEntries([...qualified].map(([id,q])=>[id,q.evidence]));
-	for(const id of supplemental)defaultWitnessById[id]="wit-choose-deployment";
+	for(const [id,name] of supplemental)defaultWitnessById[id]=name;
 	return {candidate,defaultDeployment: control,cursorInvestigation: cursorDeployment(read("wit-cursors-local")),profiles,groups,defaultWitnessById};
 }

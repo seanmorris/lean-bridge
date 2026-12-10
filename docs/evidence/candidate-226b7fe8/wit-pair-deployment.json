@@ -1,0 +1,85 @@
+{
+  "baseline": "d7d4085675bdb749d1525b1a6ddacfcdcbdf1f72e1599f04850a14c2c773f733",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": {
+    "ordinary": {
+      "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+      "cases": {
+        "canonical-one": {
+          "guest": "1d33a89f5d11ecac854b9adf44f88aa55745bb8fe7ee5b0420cd26d9f1a36cd1",
+          "value": 201
+        },
+        "carry64": {
+          "guest": "7924c6eb51fe6bc4800ff6712b7ec89e849757a96583ba82344e789116d3caa4",
+          "value": 503
+        },
+        "empty": {
+          "guest": "54ecddae11a333dddccf28077a2898f87c2a84ca87189f543c1ed0bd2e21f6c9",
+          "value": 101
+        },
+        "input-sign": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `duplicate-sample`\ntype mismatch in function parameter `bytes`\nexpected primitive `s8` found primitive `u8` (at offset 0x986e)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "6cc4c02822c02cd4a31247f2a2206d0dcc893ee2cbff2476a68e88562a2ca1a3"
+        },
+        "noncanonical": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x461c - wit-component-shim-module!<wasm function 8>\n    1:   0x4230 - main!<wasm function 48>\n    2:    0x68b - <unknown>!<wasm function 37>\n    3:   0x8b64 - <unknown>!<wasm function 1>\n    4:   0x8889 - <unknown>!<wasm function 15>\n\nCaused by:\n    invalid WIT argument or conversion limit: lb-pair-make\n\nWIT application failed",
+          "exit": 1,
+          "guest": "586c7f275a6ffea123c18e92098a8bdce36f60c49a509ed3fff566508d531a51"
+        },
+        "sample-sign": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `[method]pair.sample`\ntype mismatch with result type\nexpected primitive `s8` found primitive `u8` (at offset 0x986e)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "0d787590dcf3fc149c70d596b340fb94c68152294150c26d3a291becbdb54320"
+        },
+        "wide": {
+          "guest": "61ffa29990754a6c7c3589d9e3ac2359b89dac20281c1153ffb9aff3e6e38e5b",
+          "value": 607
+        }
+      },
+      "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153"
+    },
+    "reviewed": {
+      "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+      "cases": {
+        "canonical-one": {
+          "guest": "1d33a89f5d11ecac854b9adf44f88aa55745bb8fe7ee5b0420cd26d9f1a36cd1",
+          "value": 201
+        },
+        "carry64": {
+          "guest": "7924c6eb51fe6bc4800ff6712b7ec89e849757a96583ba82344e789116d3caa4",
+          "value": 503
+        },
+        "empty": {
+          "guest": "54ecddae11a333dddccf28077a2898f87c2a84ca87189f543c1ed0bd2e21f6c9",
+          "value": 101
+        },
+        "input-sign": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `duplicate-sample`\ntype mismatch in function parameter `bytes`\nexpected primitive `s8` found primitive `u8` (at offset 0x986e)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "6cc4c02822c02cd4a31247f2a2206d0dcc893ee2cbff2476a68e88562a2ca1a3"
+        },
+        "noncanonical": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x461c - wit-component-shim-module!<wasm function 8>\n    1:   0x4230 - main!<wasm function 48>\n    2:    0x68b - <unknown>!<wasm function 37>\n    3:   0x8b64 - <unknown>!<wasm function 1>\n    4:   0x8889 - <unknown>!<wasm function 15>\n\nCaused by:\n    invalid WIT argument or conversion limit: lb-pair-make\n\nWIT application failed",
+          "exit": 1,
+          "guest": "586c7f275a6ffea123c18e92098a8bdce36f60c49a509ed3fff566508d531a51"
+        },
+        "sample-sign": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `[method]pair.sample`\ntype mismatch with result type\nexpected primitive `s8` found primitive `u8` (at offset 0x986e)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "0d787590dcf3fc149c70d596b340fb94c68152294150c26d3a291becbdb54320"
+        },
+        "wide": {
+          "guest": "61ffa29990754a6c7c3589d9e3ac2359b89dac20281c1153ffb9aff3e6e38e5b",
+          "value": 607
+        }
+      },
+      "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "relocated-wit-meter-values",
+  "source": "f24b11e4c2286aeafac9f7fd372c4d219a0d969b720cb58d038820d20c6e9aa8",
+  "upload": "13b56f39d4ec9dfdff2726f1aac660a03818b8bb538cdb14db113b2a5f2da7ec",
+  "wasmTools": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)"
+}

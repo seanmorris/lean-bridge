@@ -6,6 +6,26 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {meterReports} from "../../scripts/lib/candidate-wit-meters-replay.mjs";
 import {addWitMeterCells,witMeterKeys} from "../../scripts/lib/candidate-wit-meter-cells.mjs";
 import {readFileSync} from "node:fs";
+import {pairDeploymentIds,readPairDeployment} from "../../scripts/lib/candidate-wit-pair.mjs";
+
+test("relocated Pair fields and the duplicateSample argument have separate position and rejection evidence",()=>{
+	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
+	const v=JSON.parse(read("wit-pair-deployment")),original=JSON.parse(read("wit-meters"));
+	assert.equal(sha256(readFileSync(new URL("../fixtures/candidate-wit-meters/pair-values.wat.in",import.meta.url))),v.source);
+	const ids=readPairDeployment(read);
+	assert.deepEqual(ids,["ordinary-source","reviewed-ir"].flatMap(p=>["wit-wasi/bytes/"+p+"/field","wit-wasi/bytes/"+p+"/parameter","wit-wasi/nat/"+p+"/field"]));
+	for(const change of [
+		x=>{delete x.routes.ordinary.cases["canonical-one"];}
+		, x=>{x.routes.reviewed.receipt=x.routes.ordinary.receipt;}
+		, x=>{x.routes.reviewed.cases.wide.value=601;}
+		, x=>{x.routes.ordinary.cases.noncanonical={value: 1001};}
+		, x=>{x.routes.ordinary.cases.noncanonical.diagnostic="guest assertion failed";}
+		, x=>{x.routes.reviewed.cases["input-sign"]=x.routes.reviewed.cases["sample-sign"];}
+		, x=>{x.routes.ordinary.cases.carry64.guest=x.routes.reviewed.cases.wide.guest;}
+	]){
+		const b=structuredClone(v);change(b);assert.throws(()=>pairDeploymentIds(b,original));
+	}
+});
 
 const baseline=JSON.parse(await readFile(new URL("../../docs/evidence/candidate-226b7fe8/wit-meters-local.json",import.meta.url)));
 test("WIT meter comparison requires both source routes and both independently built installations",()=>{
