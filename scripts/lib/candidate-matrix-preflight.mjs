@@ -38,9 +38,9 @@ function disposition(row,audit)
 	}
 	if(!row.candidateSlices.length)return "missingInstalledReceipt";
 	if(!Object.hasOwn(audit.profiles,row.profile))return null;
-	// The source audit checks exact eligible IDs before assigning the launcher category.
+	// Rows may have an additional deployment witness without changing the original behavioral receipt.
+	if(Object.hasOwn(audit.defaultWitnessById,row.id))return null;
 	const kinds=row.candidateSlices.map(s=>audit.groups[s.evidence]?.kind);
-	if(kinds.includes("relocated-shipped-launcher"))return null;
 	if(kinds.some(k=>!k||k==="unreviewed"))return "unreviewedSystemWitness";
 	return "missingDefaultRelocationWitness";
 }

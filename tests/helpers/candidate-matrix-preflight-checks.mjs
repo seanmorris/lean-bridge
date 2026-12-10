@@ -44,12 +44,19 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 	const results=[{isDefault: true,first: 0,moved: 0}];
 	const audit={
 		candidate: "example",groups: {trial: {kind: "relocated-shipped-launcher"}}
+		, defaultWitnessById: Object.fromEntries(rows.map(r=>[r.id,"trial"]))
 		, profiles: Object.fromEntries(names.map(n=>[n,profile]))
 		, defaultDeployment: {status: "passed",results}
 		, cursorInvestigation: {observed: []}
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
+	// An otherwise qualified group cannot lend a passing deployment to an unlisted position.
+	const missing=structuredClone(audit);
+	delete missing.defaultWitnessById[rows[0].id];
+	missing.profiles[names[0]]={...profile,onlyReviewedNonqualifyingWitnesses: 1};
+	const partial=matrixPreflight(doc,rows,missing,inventory);
+	assert.equal(partial.status,"blocked");assert.deepEqual(partial.cells.missingDefaultRelocationWitness,[rows[0].id]);
 	for(const fact of [{missingTargets: ["cpp"]},{mismatchedPaths: ["path"]},{allEvidenceBytesVerified: false}])
 		assert.equal(matrixPreflight(doc,rows,audit,{...inventory,...fact}).status,"blocked");
 	audit.defaultDeployment.results[0].moved=127;
