@@ -545,6 +545,8 @@ To plan the outstanding default deployments, run `node scripts/candidate-release
 
 The [Shop and Telemetry deployment replay](native-oracle-deployment.md) tests the largest bundle, covering 164 C/C++ positions. Both projects work from the build tree. Neither integration can find the packaged library after moving the installed application and SDK together.
 
+The [WIT SDK relocation replay](wit-sdk-default-moves.md) covers another 178 open positions. Every stock caller failed if its old installation was gone. If the old location held the other author route's SDK, every caller returned the expected result **from the wrong release**. The gate checks selected library paths and hashes as well as answers.
+
 For each family, `withCandidateSlice` counts cases verified through an installed package and `withoutCandidateReceipt` counts the remainder. The proof family has one exception to the host testing queue: its `expectedCompilerRefusals` are 34 proof-valued results (17 profiles × two authoring routes). Lean refuses to export these, so there is no installed function to call. The report keeps the rows in the raw remainder and links each to the **same** [verified compiler control](proof-refusal-control.json); it does not count 34 host executions. Subtract these 34 from the raw remainder when planning installed package tests.
 
 The pinned inventory records 5,888 historical installed passes. Three later reviews identify installed callers for the remaining 844 positions:

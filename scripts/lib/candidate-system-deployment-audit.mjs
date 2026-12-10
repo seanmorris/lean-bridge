@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
 import {oracleDeploymentVerdict} from "./candidate-oracle-deployment-verdict.mjs";
+import {frozenWitSdkMoves} from "./candidate-wit-sdk-verdict.mjs";
 import {addWitMeterCells} from "./candidate-wit-meter-cells.mjs";
 import {addWitExchangeCells} from "./candidate-wit-exchange-cells.mjs";
 import {addWitImmediateCells,immediateRevision} from "./candidate-wit-immediate-cells.mjs";
@@ -229,5 +230,5 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	const source=read("native-oracle-corpus"),probe=read("native-oracle-deployment");
 	assert.equal(sha256(source),ledger.nativeOracle.sha256);assert.equal(sha256(probe),ledger.nativeOracle.deploymentSha256);
 	const oracle=oracleDeploymentVerdict(JSON.parse(source),JSON.parse(probe));
-	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),oracle,profiles,groups,defaultWitnessById};
+	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),oracle,witSdk: frozenWitSdkMoves(read,ledger),profiles,groups,defaultWitnessById};
 }

@@ -9,9 +9,25 @@ import {inventoryImpact,producerRepointCheck} from "../../scripts/lib/candidate-
 import {checkRecordFiles} from "../../scripts/lib/candidate-inventory-record-files.mjs";
 import {relocationWorklist} from "../../scripts/lib/candidate-relocation-worklist.mjs";
 import {oracleDeploymentVerdict} from "../../scripts/lib/candidate-oracle-deployment-verdict.mjs";
+import {witSdkVerdict} from "../../scripts/lib/candidate-wit-sdk-verdict.mjs";
 
 const cli=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
 const check=(...args)=>spawnSync(process.execPath,[cli,...args],{encoding: "utf8",maxBuffer: 4<<20});
+
+test("a correct WIT answer from the wrong route cannot qualify; verifier-only controls never upgrade the verdict",()=>{
+	const load=name=>JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url)));
+	const replay=load("wit-sdk-default-moves"),sources=Object.fromEntries(Object.keys(replay.suites).map(id=>[id,load(id)]));
+	const summary=witSdkVerdict(replay,sources);assert.equal(summary.status,"blocked");assert.equal(summary.contributesInstalledRows,0);
+	assert.equal(summary.wrongSdk.length,8);assert.equal(summary.failed.length,16);assert.deepEqual(summary.controlFailures,[]);
+	const invalid=structuredClone(replay),trials=invalid.suites["native-wit-callables"].trials;
+	trials[0].reoccupied.stock.outcome="matched";assert.throws(()=>witSdkVerdict(invalid,sources));
+	trials[0].reoccupied.stock.selectedRoute=trials[0].route;assert.throws(()=>witSdkVerdict(invalid,sources));
+	trials[0]=trials[1];assert.throws(()=>witSdkVerdict(invalid,sources));
+	const synthetic=structuredClone(replay);
+	for(const s of Object.values(synthetic.suites))for(const t of s.trials)for(const stage of ["relocated","reoccupied"])
+		t[stage].stock=structuredClone(t[stage].control);
+	const corrected=witSdkVerdict(synthetic,sources);assert.equal(corrected.status,"passed");assert.equal(corrected.contributesInstalledRows,0);
+});
 
 test("native-oracle deployment needs both libraries on both routes; a package or behavioral substitution is not a pass",()=>{
 	const load=name=>JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url)));
@@ -176,11 +192,14 @@ test("a complete row set cannot mask missing provenance or a failed launch; filt
 		, cursorInvestigation: {observed: []}
 		, dials: {status: "passed",blocked: []}
 		, oracle: {status: "passed",failed: []}
+		, witSdk: {status: "passed",failed: []}
 	};
 	const inventory={missingTargets: [],mismatchedPaths: [],allEvidenceBytesVerified: true};
 	assert.equal(matrixPreflight(doc,rows,audit,inventory).status,"passed");
 	const oracleFailure=matrixPreflight(doc,rows,{...audit,oracle: {status: "passed",failed: ["moved"]}},inventory);
 	assert.equal(oracleFailure.status,"blocked");assert.equal(oracleFailure.unresolved,0);
+	const staleSdk=matrixPreflight(doc,rows,{...audit,witSdk: {status: "passed",failed: ["wrong SDK"]}},inventory);
+	assert.equal(staleSdk.status,"blocked");assert.equal(staleSdk.unresolved,0);
 	for(const status of ["blocked","passed-local-check"])
 	{
 		const v=matrixPreflight(doc,rows,audit,inventory,{status,changed: {"reviewed-ir": ["component"]}});
