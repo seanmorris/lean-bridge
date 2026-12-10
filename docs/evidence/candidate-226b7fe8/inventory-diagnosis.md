@@ -24,6 +24,36 @@ The [source witness list](inventory-source-witnesses.json) identifies a commit a
 
 Of the 1,319 distinct cited revision/path pairs, 28 match at the stated revision. For 1,272 the matching versions found on this history are descendants of that revision. For the other 19 the witness history diverges. In particular, for 78 paths *every* citation has only a later first-parent witness. To repair an execution claim, link its original run, archive and inputs, or rerun the acceptance on the candidate. Do not repoint the citation to a later commit or credit an installed position from this list.
 
+### Can we point each record at its producer commit?
+
+No. None of the 318 affected records has all its listed files at the stated producer commit with the stated hashes. For 317 records, one of the 99 changed paths already rules that out. Across producer revisions, 69 paths contain more than one version: for example, the citations for `.github/workflows/consumer-matrix.yml` span 87 distinct file versions at 89 revisions.
+
+The remaining record illustrates the problem. In `npm-scalar-fin-rejection-installed`, the runtime matches at the producer. Of the other ten files, nine differ and the [retained report](../npm-scalar-fin-rejection-20261007.md) is absent. At the candidate, the report and nine other files match, but the runtime differs. Neither revision describes the whole record. That does not invalidate the ten independently tested candidate `Fin` positions.
+
+For a replacement record, distinguish **inputs used by the producer** (commit, path and digest) from **outputs retained after the run** (run, artifact and digest). Record current integration checks separately. Link those parts to the same execution before relying on the record. Finding identical bytes elsewhere in Git cannot make that link.
+
+### Which installed claims does the drift touch?
+
+Of the 318 records, 313 are cited by a passing historical installed-execution stage for at least one required position. The other five do not support such a claim. Counting each position once across records gives:
+
+| Current state of a position with an affected historical citation | Positions |
+| --- | ---: |
+| Installed receipt, no open issue for this position | 4,630 |
+| Installed receipt, still needs evidence that the default installation works after moving | 914 |
+| Missing current installed receipt | 63 |
+| Compiler refuses a proof-valued result | 34 |
+| **Distinct positions** | **5,641** |
+
+This is not a list of 5,641 tests to rerun. Of the 1,174 open candidate positions, 1,011 appear here and 163 do not. The per-record lists overlap; do not add them. To see which source versions and installed receipts support a particular claim:
+
+```sh
+node scripts/candidate-release-gaps.mjs --inventory-impact
+node scripts/candidate-release-gaps.mjs --inventory-impact hosted-direct-proof-erasure-complete
+node scripts/candidate-release-gaps.mjs --inventory-impact npm-scalar-fin-rejection-installed --verify-files
+```
+
+The last command compares every file in the selected record at the candidate and producer revisions. It checks sizes first and skips the content comparison if the distinct blobs exceed 32 MiB; skipped files are not matches. These commands diagnose historical references without changing the candidate or granting release credit. Use `--check` for the release verdict.
+
 ### A dependent record is not a dependent function argument
 
 The inventory requires the public call `dependent(bound, value)` to reject `value >= bound`. The [browser workflow referenced by the aggregate](../../../.github/workflows/dependent-signature-complete.yml) runs the [dependent **record** suite](../../../scripts/run-dependent-checked-record-browser-ci.sh). Its client passes one record to `dependentTotal({bound, below})`. Even when both programs reject the same numbers, the record check does not exercise a function whose second parameter has type `Fin bound`.

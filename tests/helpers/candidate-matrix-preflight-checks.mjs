@@ -1,13 +1,84 @@
 /** @file The exact-archive check is a decision, not a successful report-generation exit. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
+import {execFileSync,spawnSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {fileURLToPath} from "node:url";
 import {inventoryPreflight,matrixPreflight} from "../../scripts/lib/candidate-matrix-preflight.mjs";
+import {inventoryImpact,producerRepointCheck} from "../../scripts/lib/candidate-inventory-impact.mjs";
+import {checkRecordFiles} from "../../scripts/lib/candidate-inventory-record-files.mjs";
 
 const cli=fileURLToPath(new URL("../../scripts/candidate-release-gaps.mjs",import.meta.url));
 const check=(...args)=>spawnSync(process.execPath,[cli,...args],{encoding: "utf8",maxBuffer: 4<<20});
+
+test("historical installed events, alternate evidence, and current acceptance are distinct sets",()=>{
+	const rev="1".repeat(40),other="2".repeat(40),candidate="3".repeat(40),want="a".repeat(64),later="b".repeat(64),path="src/demo.c";
+	const records=[["old",rev],["new",other],["generation-only",other]].map(([id,revision])=>({id,revision,kind: "installed",files: [{path,sha256: want}]}));
+	const observations=[
+		{id: "one",stages: {installedExecution: {state: "passed",evidence: ["old","new","unaffected"]}}}
+		, {id: "two",stages: {generation: {state: "passed",evidence: ["generation-only"]},installedExecution: {state: "unreviewed",evidence: []}}}
+		, {id: "three",stages: {installedExecution: {state: "passed",evidence: ["old"]}}}
+	];
+	const doc={evidence: records,observations};
+	const citations=[
+		{ref: rev+":"+path,actual: want,producer: "match",records: ["old"]}
+		, {ref: other+":"+path,actual: later,producer: "mismatch",records: ["new","generation-only"]}
+	];
+	const drift={candidate,mismatches: [{paths: [path],expected: want,actual: later,citations}]};
+	const rows=doc.observations.map(o=>({id: o.id,observation: o.id,requirement: "required",profile: "c",historicalEvidence: o.stages.installedExecution.evidence,installedState: o.stages.installedExecution.state,candidateSlices: o.id==="three"?[]:[{evidence: "installed-now",alsoEvidence: "companion"}]}));
+	const verdict={candidate,required: 3,unresolved: 1,cells: {missingInstalledReceipt: ["three"],compilerRefusal: [],missingDefaultRelocationWitness: [],unreviewedSystemWitness: []}};
+	const summary=inventoryImpact(doc,drift,rows,verdict);
+	assert.deepEqual([summary.multipleProducerVersions,summary.affectedRecords,summary.recordsWithoutHistoricalInstalledPass,summary.uniqueHistoricalInstalledPositions],[1,3,1,2]);
+	assert.equal(summary.alsoHasOtherHistoricalRecord.noOpenCellReason,1);assert.equal(summary.onlyAffectedHistoricalRecords.missingInstalledReceipt,1);
+	assert.deepEqual(summary.recordsWhoseChangedFilesMatchAtProducer,["old"]);
+	const detail=inventoryImpact(doc,drift,rows,verdict,"old").record;
+	assert.deepEqual(detail.installedClaims.map(r=>[r.id,r.currentStatus,r.currentReceipts]),[["one","noOpenCellReason",["companion","installed-now"]],["three","missingInstalledReceipt",[]]]);
+	assert.throws(()=>inventoryImpact(doc,drift,rows,verdict,"unaffected"));
+	for(const change of [
+		x=>{x.mismatches[0].citations[0].records=[];}
+		, x=>{x.mismatches[0].citations[1].ref=rev+":"+path;}
+		, x=>{x.mismatches[0].citations[1].records.push("unknown");}
+		, x=>{x.mismatches[0].citations[1].producer="match";}
+	]){
+		const changed=structuredClone(drift);change(changed);assert.throws(()=>inventoryImpact(doc,changed,rows,verdict));
+	}
+	assert.throws(()=>inventoryImpact(doc,drift,rows.slice(1),verdict));assert.throws(()=>inventoryImpact(doc,drift,[rows[0],rows[0],rows[2]],verdict));
+});
+
+test("one matching drifted source does not authenticate a whole producer record; over-budget reads never fetch contents",()=>{
+	const candidate="226b7fe8db2bfef130b0587bcfabd9b218e1f759",revision="9743855bacf6bcf98652240d6f419fcc0a0113cc";
+	const drift=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/inventory-live-drift.json",import.meta.url)));
+	const v=drift.mismatches.find(x=>x.paths.includes("src/release/component-runtime.mjs"));
+	const files=[
+		{path: "src/release/component-runtime.mjs",sha256: v.expected}
+		, {path: "docs/evidence/npm-scalar-fin-rejection-20261007.md",sha256: "cb3d91f3db93f255488e3a50981e48d23a4b558a9986c923676144a1f8994850"}
+	];
+	const r={id: "probe",revision,files};
+	const cmds=[],git=(args,input)=>{cmds.push(args[1]);return execFileSync("git",args,{input,cwd: fileURLToPath(new URL("../../",import.meta.url))});};
+	assert.equal(checkRecordFiles(r,candidate,git,0).status,"not-read-budget");assert.ok(!cmds.includes("--batch"));
+	const a=checkRecordFiles(r,candidate,git);assert.equal(a.status,"compared");assert.equal(a.uniqueBlobs,3);
+	assert.deepEqual(a.files.map(f=>[f.atCandidate.status,f.atProducer.status]),[["different","match"],["match","absent"]]);
+	const impact={candidate,affectedRecords: 2,recordsWhoseChangedFilesMatchAtProducer: ["probe"]},summary=producerRepointCheck(impact,{evidence: [r]},git);
+	assert.deepEqual([summary.contradicted,summary.allPinsMatch,summary.unverified],[2,0,0]);
+	assert.throws(()=>checkRecordFiles(r,candidate,(args,input)=>{
+		const data=git(args,input);if(args[1]==="--batch")data[data.indexOf(10)+1]^=1;return data;
+	}));
+	assert.throws(()=>checkRecordFiles({...r,files: [r.files[0],r.files[0]]},candidate,git));
+});
+
+test("inventory CLI diagnoses immutable producer files without granting candidate credit",()=>{
+	const result=check("--inventory-impact");assert.equal(result.status,0,result.stderr);
+	const report=JSON.parse(result.stdout),whole=report.wholeRecordAtProducer;
+	assert.equal(report.scope,"historical-citation-impact-no-credit");assert.ok(report.candidateUnresolved>0);
+	assert.equal(report.affectedRecords,318);assert.equal(whole.contradicted,report.affectedRecords);
+	assert.equal(whole.allPinsMatch+whole.unverified,0);assert.equal(whole.ruledOutFromChangedFiles,317);
+	const id="npm-scalar-fin-rejection-installed",detail=check("--inventory-impact",id,"--verify-files");
+	assert.equal(detail.status,0,detail.stderr);const {record,fileComparison}=JSON.parse(detail.stdout);
+	assert.equal(record.id,id);assert.equal(fileComparison.paths,11);
+	assert.deepEqual(fileComparison.atProducer,{match: 1,different: 9,absent: 1});
+	assert.equal(check("--candidate","95fcc027","--inventory-impact").status,1);
+	assert.equal(check("--inventory-impact",id,"--unknown").status,1);
+});
 
 test("matrix preflight returns a blocked status with disjoint row IDs, independent of published execution counts",()=>{
 	const result=check("--check");assert.equal(result.signal,null);assert.equal(result.status,2,result.stderr);
