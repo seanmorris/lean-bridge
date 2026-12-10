@@ -12,10 +12,11 @@ export async function checkPerlWorkerSealOracle({manifest,loader,installer,platf
 		await mkdir(join(root,"inc/LeanBridge/Runtime"),{recursive:true});await mkdir(join(root,"lib",rel),{recursive:true});
 		await writeFile(join(root,"inc/LeanBridge/Runtime/Platform.pm"),platform);await writeFile(join(root,"LeanBridgeBuild.pm"),installer);
 		await writeFile(join(root,path),loader);await writeFile(join(root,"lib",rel,"install-receipt.json"),"{}");
-		const code='my ($rel,$xs)=@ARGV; my $file=LeanBridgeBuild::seal_owned_loader({hostImports=>1,files=>{}},$rel,{outputSha256=>$xs}); die unless $file eq "_owned-install/lib/$rel.pm";';
+		const field=manifest.syncIO?"syncIO":"hostImports";
+		const code='my ($rel,$xs,$field)=@ARGV; my $file=LeanBridgeBuild::seal_owned_loader({$field=>1,files=>{}},$rel,{outputSha256=>$xs}); die unless $file eq "_owned-install/lib/$rel.pm";';
 		for(const v of manifest.prebuilt){
 			const xs=manifest.files[v.path],entry=seal(manifest,loader,xs);
-			execFileSync("/usr/bin/perl",["-I.","-MLeanBridgeBuild","-e",code,rel,xs],{cwd:root,env:{PATH:"/unavailable"},timeout:10000});
+			execFileSync("/usr/bin/perl",["-I.","-MLeanBridgeBuild","-e",code,rel,xs,field],{cwd:root,env:{PATH:"/unavailable"},timeout:10000});
 			const installed=await readFile(join(root,"_owned-install",path));assert.equal(sha256(installed),entry.sha256);
 			assert.deepEqual(await readFile(join(root,path)),loader);assert.notEqual(entry.sha256,entry.sourceSha256);
 		}

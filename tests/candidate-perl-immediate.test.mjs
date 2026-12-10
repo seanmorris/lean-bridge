@@ -1,10 +1,18 @@
 /** @file Check the public CPAN immediate-cursor contract without awarding installed credit. */
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
+import {mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import test from "node:test";
+import {renderPerlIOBuild} from "../src/backends/perl/sync-io.mjs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkDialsTicket,dialsSites,perlDialsReviewSha} from "../scripts/lib/candidate-dials.mjs";
-import {checkPerlCursorObservation} from "../scripts/lib/candidate-perl-immediate.mjs";
+import {checkPerlCursorObservation,runPerlCursorClients} from "../scripts/lib/candidate-perl-immediate.mjs";
+import {perlCursorSealedEntry,observeCursorPerlTrace} from "../scripts/lib/candidate-perl-worker-seal.mjs";
+import {corpusCandidate} from "../scripts/lib/candidate-npm-corpus.mjs";
+import {checkPerlWorkerSealOracle} from "./helpers/candidate-perl-worker-seal-oracle.mjs";
 
 test("the CPAN cursor interface includes a synchronous leased item and typed step error",()=>{
 	const bytes=readFileSync(new URL("./fixtures/candidate-perl-immediate/Dials.binding-ir.json",import.meta.url)),ir=JSON.parse(bytes);
@@ -60,4 +68,39 @@ test("Perl distinguishes undef, EOF, error stages, ownership, recovery and insta
 		const bad=structuredClone(r);change(bad);assert.throws(()=>checkPerlCursorObservation(bad,arch,files));
 	}
 	assert.throws(()=>checkPerlCursorObservation(r,"x86_64-linux-thread-multi",files));
+});
+test("the frozen synchronous installer binds exactly the shipped Dials loader to the installed XS",async()=>{
+	const get=name=>execFileSync("git",["show",corpusCandidate+":src/backends/perl/"+name]);
+	const mod="LeanBridge::Dials",rel="LeanBridge/Dials",lib="liblbc_perl_"+sha256(mod)+".so",xs=sha256("xs");
+	const l=sha256("ledger"),ledger={id: l,library: "liblb_task_resources_"+l+".so",sha256: sha256("native")};
+	const path=rel+".pm",native=rel+"/native/"+ledger.library,loader=Buffer.from("my $xs='__LEAN_BRIDGE_OWNED_XS_SHA256__';\n");
+	const manifest={module: mod,syncIO: {profile: "native-perl-io-v1",resourceLedger: ledger},files: {["lib/"+path]: sha256(loader),["lib/"+native]: ledger.sha256,"prebuilt/xs": xs},prebuilt: [{path: "prebuilt/xs"}]};
+	await checkPerlWorkerSealOracle({manifest,loader,platform: get("Platform.pm"),seal: perlCursorSealedEntry,installer: renderPerlIOBuild(get("Build.pm").toString(),mod,lib,false,ledger)});
+	const sealed=perlCursorSealedEntry(manifest,loader,xs);
+	const files={[path]: {sha256: sealed.sha256},[native]: {sha256: ledger.sha256},["auto/"+rel+"/Dials.so"]: {sha256: xs}};
+	const inspect=()=>observeCursorPerlTrace(manifest,{outputSha256: xs,operation: "prebuilt-xs"},files,"",loader);
+	assert.deepEqual(inspect().files[0],sealed);files[path].sha256=sha256(loader);assert.throws(inspect);
+	for(const change of [
+		m=>{m.module="LeanBridge::Peer";}
+		, m=>{m.hostImports={};}
+		, m=>{m.taskDelivery={};}
+		, m=>{m.syncIO.profile="native-perl-task-v1";}
+		, m=>{delete m.syncIO.resourceLedger;}
+		, m=>{m.files["lib/"+native]=xs;}
+	]){
+		const m=structuredClone(manifest);change(m);assert.throws(()=>perlCursorSealedEntry(m,loader,xs));
+	}
+});
+test("an earlier process cannot supply the shutdown marker for the next CPAN cursor caller",async()=>{
+	const dir=await mkdtemp(join(tmpdir(),"lb-perl-cursor-state-"));
+	try
+{
+		const modes=[];
+		await assert.rejects(runPerlCursorClients(dir,async(name,[mode])=>{
+			assert.equal(name,"consumer.pl");modes.push(mode);assert.equal(await readFile(join(dir,"state"),"utf8"),"open");
+			if(mode!=="shutdown")await writeFile(join(dir,"state"),"closed");return mode+" passed\n";
+		},"x86_64-linux",{}),/consumer.pl shutdown/);
+		assert.deepEqual(modes,["iterate","fork","shutdown"]);
+}finally
+{await rm(dir,{recursive: true});}
 });

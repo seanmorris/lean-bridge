@@ -12,6 +12,17 @@ export function perlPairSealedEntry(manifest,source,xs){
 	assert.equal(manifest.hostImports?.profile,"native-perl-host-v1");assert.ok(!manifest.hostImports.resourceLedger&&!manifest.ownedValues);
 	return sealedEntry(manifest,source,xs);
 }
+export function perlCursorSealedEntry(manifest,source,xs){
+	assert.equal(manifest.module,"LeanBridge::Dials");
+	assert.equal(manifest.syncIO?.profile,"native-perl-io-v1");
+	assert.ok(!manifest.hostImports&&!manifest.taskDelivery&&!manifest.ownedValues);
+	const ledger=manifest.syncIO.resourceLedger;
+	assert.match(ledger.id,/^[a-f0-9]{64}$/u);
+	assert.equal(ledger.library,"liblb_task_resources_"+ledger.id+".so");
+	assert.match(ledger.sha256,/^[a-f0-9]{64}$/u);
+	assert.equal(manifest.files["lib/LeanBridge/Dials/native/"+ledger.library],ledger.sha256);
+	return sealedEntry(manifest,source,xs);
+}
 /** The frozen generic CPAN tracer already checks this owned-value loader when it installs TariffQuotes. */
 export function perlTariffSealedEntry(manifest,source,xs){
 	assert.equal(manifest.module,"LeanBridge::TariffQuotes");assert.ok(!manifest.hostImports);
@@ -33,6 +44,9 @@ export function observeWorkerPerlTrace(manifest,installation,files,base,loader){
 }
 export function observePairPerlTrace(manifest,installation,files,base,loader){
 	return observeTrace(manifest,installation,files,base,perlPairSealedEntry(manifest,loader,installation.outputSha256));
+}
+export function observeCursorPerlTrace(manifest,installation,files,base,loader){
+	return observeTrace(manifest,installation,files,base,perlCursorSealedEntry(manifest,loader,installation.outputSha256));
 }
 function observeTrace(manifest,installation,files,base,sealed){
 	const relative=manifest.module.replaceAll("::","/");
