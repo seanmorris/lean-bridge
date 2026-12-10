@@ -66,5 +66,5 @@ describe the tested GNU/Linux toolchain, not all generators, linkers, or OSes.
 successor candidate, include the response file in each package's manifest,
 and rebuild. Run the exact-handoff install check on unchanged archives from
 that producer; include Watch and every affected generator and layout. This
-experiment does not qualify any of the frozen candidate's 978 positions
-that lack default-relocation evidence.
+experiment does not qualify any frozen package. The [candidate ledger](README.md)
+tracks how many positions still lack default-relocation evidence.

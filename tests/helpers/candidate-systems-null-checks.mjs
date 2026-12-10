@@ -12,7 +12,25 @@ import {installedCMakeProject} from "../../scripts/lib/candidate-systems-cmake-i
 import {installedHandoffVerdict} from "../../scripts/lib/candidate-systems-install-handoff.mjs";
 import {installBaseline,layouts,summarizeLayouts} from "../../scripts/lib/candidate-layout-verdict.mjs";
 import {chooseDeploymentIds} from "../../scripts/lib/candidate-wit-choose.mjs";
+import {readScalarDeployment,scalarDeploymentIds} from "../../scripts/lib/candidate-wit-scalar-deployment.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("the exact Workshop scalar guest checks both original archives; a wrong sign or swapped error cannot qualify",()=>{
+	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
+	const original=JSON.parse(read("wit-exchange")),v=JSON.parse(read("wit-scalar-deployment"));
+	const ids=readScalarDeployment(read);assert.equal(ids.length,14);assert.equal(new Set(ids).size,14);
+	for(const [key,file] of [["replay","scripts/replay-candidate-wit-scalars.mjs"],["fixture","tests/fixtures/candidate-wit-exchange/scalars.wat.in"],["helper","scripts/lib/candidate-workshop-delivery-replay.mjs"]])
+		assert.equal(sha256(readFileSync(new URL("../../"+file,import.meta.url))),v[key]);
+	for(const change of [
+		x=>{x.routes.ordinary.archive=x.routes.reviewed.archive;}
+		, x=>{delete x.routes.reviewed.results.empty;}
+		, x=>{x.routes.ordinary.results.wide.observation=0;}
+		, x=>{x.routes.reviewed.results["wrong-sign"].guest=x.routes.reviewed.results.positive.guest;}
+		, x=>{x.routes.reviewed.results["negative-zero"].diagnostic=x.routes.reviewed.results["nat-padding"].diagnostic;}
+	]){
+		const copy=structuredClone(v);change(copy);assert.throws(()=>scalarDeploymentIds(copy,original));
+	}
+});
 
 test("the metadata experiment distinguishes the moved SDK from a stale prefix containing identical bytes",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
@@ -119,7 +137,7 @@ test("the audit classifies original verifier receipts without turning unreviewed
 {
 		const f=d.profiles[p];assert.equal(f.onlyReviewedNonqualifyingWitnesses+f.hasUnreviewedWitness+f.relocatedShippedLauncher,f.observed);
 		assert.ok(f.onlyReviewedNonqualifyingWitnesses>0);
-		assert.equal(f.relocatedShippedLauncher,p==="wit-wasi"?32:0);
+		assert.equal(f.relocatedShippedLauncher,p==="wit-wasi"?46:0);
 }
 	assert.equal(d.defaultDeployment.status,"blocked");
 	for(const path of ["ordinary-source","reviewed-ir"])
@@ -131,8 +149,9 @@ test("the audit classifies original verifier receipts without turning unreviewed
 		assert.equal(d.defaultWitnessById["wit-wasi/bytes/"+path+"/parameter"],"wit-pair-deployment");
 		assert.equal(d.defaultWitnessById["wit-wasi/bytes/"+path+"/field"],"wit-pair-deployment");
 		assert.equal(d.defaultWitnessById["wit-wasi/nat/"+path+"/field"],"wit-pair-deployment");
-		assert.equal(d.defaultWitnessById["wit-wasi/nat/"+path+"/parameter"],undefined);
-		assert.equal(d.defaultWitnessById["wit-wasi/bytes/"+path+"/result"],undefined);
+		for(const shape of ["nat","int","string"])for(const pos of ["parameter","result"])
+			assert.equal(d.defaultWitnessById["wit-wasi/"+shape+"/"+path+"/"+pos],"wit-scalar-deployment");
+		assert.equal(d.defaultWitnessById["wit-wasi/bytes/"+path+"/result"],"wit-scalar-deployment");
 		for(const shape of ["io","eio","declared-error"])assert.equal(d.defaultWitnessById["wit-wasi/"+shape+"/"+path+"/signature"],"wit-immediate");
 		for(const shape of ["task","async-iterator","cancellation"])assert.equal(d.defaultWitnessById["wit-wasi/"+shape+"/"+path+"/signature"],"wit-delivery");
 		assert.equal(d.defaultWitnessById["wit-wasi/iterator/"+path+"/signature"],undefined);

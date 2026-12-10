@@ -1,0 +1,198 @@
+{
+  "baseline": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "fixture": "81c8e04f787e5277d2e8bcdc0e8ee5518607c5255c8e1e3918273dc89ae049f3",
+  "helper": "b6e62d36ca42d613f984b70df05a6fa2b5f54d335d2514cfe278c393057bcf2c",
+  "replay": "52e40b44200e9c290004798411214260dd02960a051aac52a333632db2ceba91",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+      "results": {
+        "empty": {
+          "guest": "e8931400b8983a9cf68ba119065f26b95baa99f7bb35d0f3641e5332697b1595",
+          "observation": 0
+        },
+        "int-padding": {
+          "diagnostic": [
+            "invalid WIT argument or conversion limit: shift"
+          ],
+          "exit": 1,
+          "guest": "f2e403ae041de9225583f6b54c9231aee73bb165ea08dd539818e0ff43e7969c"
+        },
+        "malformed-utf8": {
+          "diagnostic": [
+            "invalid utf8 encoding"
+          ],
+          "exit": 1,
+          "guest": "2db40c11b92cba691e9e4f32f03a71e0404870cfd282c35077c7731333b7ff0a"
+        },
+        "maximum32": {
+          "guest": "a1ed5719f413b8aab41df2ae5b14bae4049ebea4e065a25cc9b08bb40afe0f8b",
+          "observation": 17041931
+        },
+        "nat-padding": {
+          "diagnostic": [
+            "invalid WIT argument or conversion limit: natural"
+          ],
+          "exit": 1,
+          "guest": "4c7ee69afd84c4b25968838ed9f9b269830a5a5bec46a61fa5804a474096357e"
+        },
+        "negative-zero": {
+          "diagnostic": [
+            "invalid WIT argument or conversion limit: shift"
+          ],
+          "exit": 1,
+          "guest": "a8de700d87ced39f3ba7643bb6c96ee890572bdf5b7a05a4c2db0f4bf44c48f2"
+        },
+        "positive": {
+          "guest": "33fb6181ea5b3f1f43dd35b8b49b03a0f931ed3391ed481364511ca0ef34c916",
+          "observation": 51122699
+        },
+        "wide": {
+          "guest": "abfe9ac92fe853084c31238ca877b2b1f5b56bb9ba2453486661a2b623223473",
+          "observation": 119287326
+        },
+        "wrong-byte-content": {
+          "diagnostic": [
+            "client!eq",
+            "client!check",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "f9cf79c467a7c78f8b0165dfcefe5e0182a1e0adbf4e0492e43fe58222b80db7"
+        },
+        "wrong-byte-result": {
+          "diagnostic": [
+            "type mismatch in instance export `bytes`",
+            "expected primitive `s8` found primitive `u8`"
+          ],
+          "exit": 1,
+          "guest": "1b6d3668bbefe86bb9a0a4fdb3de9dfa5e865892dd3d4f1091c1c6a343651fd1"
+        },
+        "wrong-natural-result": {
+          "diagnostic": [
+            "type mismatch in instance export `natural`",
+            "expected primitive `s32` found primitive `u32`"
+          ],
+          "exit": 1,
+          "guest": "4bac5bcf9ca1b8c61b0350e6f1758841a03bbc7d3d62dc42dba9bc4c11fb3233"
+        },
+        "wrong-sign": {
+          "diagnostic": [
+            "client!eq",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "27c695c1fbe708c018e5dfcd63d2b75c5a66d1c782cd98e8b4c3862981c49062"
+        },
+        "wrong-text-content": {
+          "diagnostic": [
+            "client!eq",
+            "client!check",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "ca0b55fd07a703896ba4d22c3a1118cd4aa4f5d3d25a96486403c39aa4d559ff"
+        }
+      }
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+      "results": {
+        "empty": {
+          "guest": "e8931400b8983a9cf68ba119065f26b95baa99f7bb35d0f3641e5332697b1595",
+          "observation": 0
+        },
+        "int-padding": {
+          "diagnostic": [
+            "invalid WIT argument or conversion limit: shift"
+          ],
+          "exit": 1,
+          "guest": "f2e403ae041de9225583f6b54c9231aee73bb165ea08dd539818e0ff43e7969c"
+        },
+        "malformed-utf8": {
+          "diagnostic": [
+            "invalid utf8 encoding"
+          ],
+          "exit": 1,
+          "guest": "2db40c11b92cba691e9e4f32f03a71e0404870cfd282c35077c7731333b7ff0a"
+        },
+        "maximum32": {
+          "guest": "a1ed5719f413b8aab41df2ae5b14bae4049ebea4e065a25cc9b08bb40afe0f8b",
+          "observation": 17041931
+        },
+        "nat-padding": {
+          "diagnostic": [
+            "invalid WIT argument or conversion limit: natural"
+          ],
+          "exit": 1,
+          "guest": "4c7ee69afd84c4b25968838ed9f9b269830a5a5bec46a61fa5804a474096357e"
+        },
+        "negative-zero": {
+          "diagnostic": [
+            "invalid WIT argument or conversion limit: shift"
+          ],
+          "exit": 1,
+          "guest": "a8de700d87ced39f3ba7643bb6c96ee890572bdf5b7a05a4c2db0f4bf44c48f2"
+        },
+        "positive": {
+          "guest": "33fb6181ea5b3f1f43dd35b8b49b03a0f931ed3391ed481364511ca0ef34c916",
+          "observation": 51122699
+        },
+        "wide": {
+          "guest": "abfe9ac92fe853084c31238ca877b2b1f5b56bb9ba2453486661a2b623223473",
+          "observation": 119287326
+        },
+        "wrong-byte-content": {
+          "diagnostic": [
+            "client!eq",
+            "client!check",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "f9cf79c467a7c78f8b0165dfcefe5e0182a1e0adbf4e0492e43fe58222b80db7"
+        },
+        "wrong-byte-result": {
+          "diagnostic": [
+            "type mismatch in instance export `bytes`",
+            "expected primitive `s8` found primitive `u8`"
+          ],
+          "exit": 1,
+          "guest": "1b6d3668bbefe86bb9a0a4fdb3de9dfa5e865892dd3d4f1091c1c6a343651fd1"
+        },
+        "wrong-natural-result": {
+          "diagnostic": [
+            "type mismatch in instance export `natural`",
+            "expected primitive `s32` found primitive `u32`"
+          ],
+          "exit": 1,
+          "guest": "4bac5bcf9ca1b8c61b0350e6f1758841a03bbc7d3d62dc42dba9bc4c11fb3233"
+        },
+        "wrong-sign": {
+          "diagnostic": [
+            "client!eq",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "27c695c1fbe708c018e5dfcd63d2b75c5a66d1c782cd98e8b4c3862981c49062"
+        },
+        "wrong-text-content": {
+          "diagnostic": [
+            "client!eq",
+            "client!check",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "ca0b55fd07a703896ba4d22c3a1118cd4aa4f5d3d25a96486403c39aa4d559ff"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "relocated-workshop-scalars",
+  "upload": "sha256:54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5"
+}

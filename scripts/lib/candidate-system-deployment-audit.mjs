@@ -9,6 +9,7 @@ import {addWitDeliveryCells,witDeliveryRevision} from "./candidate-wit-delivery-
 import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
 import {readPairDeployment} from "./candidate-wit-pair.mjs";
+import {readScalarDeployment} from "./candidate-wit-scalar-deployment.mjs";
 
 const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
 const controlDigest="8b83a580cfe944381caa3f66730286192e96563125362706e4ae8c23678e3b1f";
@@ -173,7 +174,7 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	assert.equal(addWitImmediateCells(qualified,ledger,read),6);
 	assert.equal(addWitDeliveryCells(qualified,ledger,read),6);
 	const supplemental=new Map();
-	for(const [name,ids] of [["wit-choose-deployment",readChooseDeployment(read)],["wit-pair-deployment",readPairDeployment(read)]])
+	for(const [name,ids] of [["wit-choose-deployment",readChooseDeployment(read)],["wit-pair-deployment",readPairDeployment(read)],["wit-scalar-deployment",readScalarDeployment(read)]])
 	{
 		for(const id of ids)
 		{
