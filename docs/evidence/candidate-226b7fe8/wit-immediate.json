@@ -1,0 +1,73 @@
+{
+  "baseline": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "fixture": "7f3a1bc14a202a34cc516a5f738ce5492b90564fb9384b26c1765785ca088028",
+  "replay": "bcc575991b9b4eb0921d1cf40eb5823c0f4885f1ba395ce8d8bb42adffa4a014",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+      "results": {
+        "original": {
+          "guest": "03368f6ce791d37add81010bff37b6fdaa83dd7ef51e5c4eac405e52323617f1",
+          "observation": 4294967295
+        },
+        "provider-trap": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x16a0 - <unknown>!read\n    1:    0x558 - <unknown>!<wasm function 34>\n    2:   0xa243 - body!<wasm function 19>\n    3:    0xa78 - <unknown>!<wasm function 60>\n    4:   0xd9ff - body!drive\n    5:   0xea18 - body!<wasm function 113>\n    6:   0x1e98 - <unknown>!<wasm function 69>\n    7:   0x591a - wit-component-shim-module!<wasm function 12>\n    8:   0x54a7 - main!<wasm function 55>\n    9:    0x853 - <unknown>!<wasm function 35>\n   10:  0x1ed39 - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "owner": "233978384fb11141f5e9ec03bd48bb23ec2b010cc52e65907550c15db5f3d1d1"
+        },
+        "wrong-import": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `mapped`\ntype mismatch with result type\ntype mismatch in err variant\nexpected primitive `u64` found primitive `string` (at offset 0x1f033)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "88d99cbb3bc7376f918bacc9d11e8b61ecfb4037bc99a6258be81931bbee42a2"
+        },
+        "wrong-io-message": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec94 - code!eq\n    1:  0x1ece0 - code!string\n    2:  0x1ed5d - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "c197920155e22c962d441bc6e0c3741ab03402d221d28a4a5e10acfdc8f29f2f"
+        },
+        "wrong-message": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec94 - code!eq\n    1:  0x1ece0 - code!string\n    2:  0x1ed90 - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "4867fb14a717640931689401fbb2f2778c2e800941c84852e60b67fb83bb67c9"
+        }
+      }
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+      "results": {
+        "original": {
+          "guest": "03368f6ce791d37add81010bff37b6fdaa83dd7ef51e5c4eac405e52323617f1",
+          "observation": 4294967295
+        },
+        "provider-trap": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x16a0 - <unknown>!read\n    1:    0x558 - <unknown>!<wasm function 34>\n    2:   0xa243 - body!<wasm function 19>\n    3:    0xa78 - <unknown>!<wasm function 60>\n    4:   0xd9ff - body!drive\n    5:   0xea18 - body!<wasm function 113>\n    6:   0x1e98 - <unknown>!<wasm function 69>\n    7:   0x591a - wit-component-shim-module!<wasm function 12>\n    8:   0x54a7 - main!<wasm function 55>\n    9:    0x853 - <unknown>!<wasm function 35>\n   10:  0x1ed39 - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "owner": "233978384fb11141f5e9ec03bd48bb23ec2b010cc52e65907550c15db5f3d1d1"
+        },
+        "wrong-import": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `mapped`\ntype mismatch with result type\ntype mismatch in err variant\nexpected primitive `u64` found primitive `string` (at offset 0x1f033)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "88d99cbb3bc7376f918bacc9d11e8b61ecfb4037bc99a6258be81931bbee42a2"
+        },
+        "wrong-io-message": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec94 - code!eq\n    1:  0x1ece0 - code!string\n    2:  0x1ed5d - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "c197920155e22c962d441bc6e0c3741ab03402d221d28a4a5e10acfdc8f29f2f"
+        },
+        "wrong-message": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec94 - code!eq\n    1:  0x1ece0 - code!string\n    2:  0x1ed90 - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "4867fb14a717640931689401fbb2f2778c2e800941c84852e60b67fb83bb67c9"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-wit-immediate-effects",
+  "upload": "sha256:54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5"
+}
