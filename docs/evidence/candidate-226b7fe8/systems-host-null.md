@@ -45,6 +45,23 @@ node scripts/check-candidate-systems-link-audit.mjs linkage.json
 cmp linkage.json docs/evidence/candidate-226b7fe8/systems-link-audit.json
 ```
 
+### Which package generators need review?
+
+The frozen candidate has **seven** release writers that put the discovered installation directory in the caller's runtime search path. Fixing only the writer that produced Watch leaves six other emitters unchanged. From the verifier checkout, enumerate the actual strings at the candidate, independently of the branch currently checked out:
+
+```sh
+git grep -n 'Libs:.*-Wl,-rpath,' 226b7fe8 -- src/release
+```
+
+| Family | Files under `src/release/` |
+| --- | --- |
+| C and C++ | `native-c-family.mjs`, `owned-c-package.mjs`, `c-host-package.mjs`, `c-task-package.mjs` |
+| WIT/WASI C callers | `native-wasi.mjs`, `owned-wasi.mjs`, `wit-sync-io-package.mjs` |
+
+The separate `c-family-package.mjs` also writes a `.pc` file but does **not** emit that rpath flag. It is not an eighth instance of the same defect. A CMake imported target can also record an installation path without copying any `.pc` flags, so checking these seven strings cannot certify CMake. Conversely, the already-working shipped WIT launchers should keep their executable-relative search paths.
+
+For a repair, declare the supported installed layout for a downstream executable and its SDK. Link with the published defaults, run once, remove build inputs, move the executable **and** SDK together, confirm the old prefix is absent, and run the unchanged binary again. Test pkg-config and the published CMake interfaces separately on both author routes. Start with HostNull and Watch; their failure modes and positive controls are known. These source locations guide that work; they do not prove seven installed failures or qualify the 988 positions.
+
 The [stored receipt](systems-host-null.json) includes all outcomes, the Cargo
 dependency lock, and the inspected archive and runtime hashes. To reproduce
 from the verifier checkout using an immutable candidate checkout at
