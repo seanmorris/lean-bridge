@@ -15,6 +15,7 @@ import {addPerlEnvelopeCells,verifyPerlEnvelopeReceipt} from "../../scripts/lib/
 import {addPerlPairFieldCells,perlPairFieldKeys} from "../../scripts/lib/candidate-perl-pair-cells.mjs";
 import {addPerlCursorCells,perlCursorKeys} from "../../scripts/lib/candidate-perl-immediate-cells.mjs";
 import {addZendCallbackCells,verifyZendCallbackSuite} from "../../scripts/lib/candidate-zend-callback-cells.mjs";
+import "./candidate-zend-tile-field-checks.mjs";
 import {rustPairAuthority} from "../../scripts/lib/candidate-rust-pair-verification.mjs";
 import { nominalPrimitiveSubtypeNativeCounts } from "./nominal-primitive-subtype-native-fixture.mjs";
 import { loggedJvmCandidateReport } from "../../scripts/lib/nominal-jvm-candidate.mjs";
@@ -778,14 +779,14 @@ test("CPAN synchronous cursors require both archives, every forced XS installati
 test("the release gap report counts individual required positions, not browser engines, builds or assertions", () => {
 	const {candidate,families} = JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--summary"]));
 	assert.equal(candidate,"226b7fe8db2bfef130b0587bcfabd9b218e1f759");
-	assert.equal(families["checked-value"].withCandidateSlice,616);
+	assert.equal(families["checked-value"].withCandidateSlice,618);
 	assert.equal(families.generic.withCandidateSlice,152);
 	assert.equal(families.primitive.withCandidateSlice,3230);
 	assert.equal(families.collection.withCandidateSlice,1512);
 	assert.equal(families.proof.withCandidateSlice,170);
 	assert.equal(families.proof.expectedCompilerRefusals,34);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6490);
-	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),242);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withCandidateSlice,0),6492);
+	assert.equal(Object.values(families).reduce((n,f)=>n+f.withoutCandidateReceipt,0),240);
 	assert.deepEqual([families.identity,families.effect,families.delivery].map(f=>[f.historicalInstalledPassed,f.additionalPreviouslyQualified,f.withCandidateSlice]),[[74,606,592],[0,102,96],[0,136,122]]);
 	const readme=readFileSync(new URL("README.md",current),"utf8");
 	const totals=Object.values(families).reduce((t,f)=>[t[0]+f.withCandidateSlice,t[1]+f.required,t[2]+f.withoutCandidateReceipt],[0,0,0]);
