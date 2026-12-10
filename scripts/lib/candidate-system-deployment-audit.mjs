@@ -10,6 +10,7 @@ import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
 import {readPairDeployment} from "./candidate-wit-pair.mjs";
 import {readScalarDeployment} from "./candidate-wit-scalar-deployment.mjs";
+import {frozenDialsFinding} from "./candidate-wit-dials-verdict.mjs";
 
 const hosts=["c","cpp","wit-wasi"],routes=["ordinary","reviewed"];
 const controlDigest="8b83a580cfe944381caa3f66730286192e96563125362706e4ae8c23678e3b1f";
@@ -218,5 +219,5 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	assert.equal(profiles["wit-wasi"].relocatedShippedLauncher,qualified.size+supplemental.size);
 	const defaultWitnessById=Object.fromEntries([...qualified].map(([id,q])=>[id,q.evidence]));
 	for(const [id,name] of supplemental)defaultWitnessById[id]=name;
-	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),profiles,groups,defaultWitnessById};
+	return {candidate,defaultDeployment: control,installTree: installedSystemDeployment(read("systems-cmake-install")),cursorInvestigation: cursorDeployment(read("wit-cursors-local")),dials: frozenDialsFinding(read("wit-dials-deployment")),profiles,groups,defaultWitnessById};
 }

@@ -92,7 +92,7 @@ export function matrixPreflight(doc,rows,audit,inventory)
 	const failedLocalMoves=audit.cursorInvestigation.observed.filter(r=>r.afterMove==="loader-failure");
 	const failedInstallTreeCases=audit.installTree.results.filter(r=>r.built!==0||r.installed!==0||r.moved!==0);
 	const blocked=unresolved>0||failedDefaultLaunches.length>0||failedLocalMoves.length>0||audit.defaultDeployment.status!=="passed"
-		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"
+		||failedInstallTreeCases.length>0||audit.installTree.status!=="passed"||audit.dials.status!=="passed"||audit.dials.blocked.length>0
 		||inventory.missingTargets.length>0||inventory.mismatchedPaths.length>0||inventory.allEvidenceBytesVerified!==true;
 	const {receipt,status}=audit.defaultDeployment;
 	return {
@@ -102,5 +102,6 @@ export function matrixPreflight(doc,rows,audit,inventory)
 		, defaultDeployment: {receipt,status,failedDefaultLaunches}
 		, localCMakeInstall: {receipt: audit.installTree.receipt,status: audit.installTree.status,failedInstallTreeCases}
 		, localCursorMoves: {receipt: audit.cursorInvestigation.receipt,failedLocalMoves}
+		, localSynchronousIterator: audit.dials
 	};
 }

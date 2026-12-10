@@ -15,9 +15,12 @@ const callerHashes={
 const cases=["c/config","c/pkg-config","cpp/config","cpp/pkg-config","wit-wasi/pkg-config"];
 const digest=/^[a-f0-9]{64}$/u;
 
-// HostNull installs the caller in prefix/bin. Each search directory must travel
-// with that prefix, even when another mechanism also finds the correct library.
-const portableSearch=search=>search.length>0&&search.every(entry=>entry.paths.length>0&&entry.paths.every(path=>{
+/**
+ * For a caller in prefix/bin, every search directory must travel with the SDK.
+ *
+ * @param search - ELF dynamic search tags and their individual path entries.
+ */
+export const portableSearch=search=>search.length>0&&search.every(entry=>entry.paths.length>0&&entry.paths.every(path=>{
 	const [head,...parts]=path.split("/");if(!["$ORIGIN","${ORIGIN}"].includes(head))return false;
 	let depth=1;
 	for(const part of parts)

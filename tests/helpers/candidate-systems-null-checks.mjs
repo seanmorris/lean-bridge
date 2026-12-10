@@ -13,7 +13,37 @@ import {installedHandoffVerdict} from "../../scripts/lib/candidate-systems-insta
 import {installBaseline,layouts,summarizeLayouts} from "../../scripts/lib/candidate-layout-verdict.mjs";
 import {chooseDeploymentIds} from "../../scripts/lib/candidate-wit-choose.mjs";
 import {readScalarDeployment,scalarDeploymentIds} from "../../scripts/lib/candidate-wit-scalar-deployment.mjs";
+import {dialsDeploymentVerdict,frozenDialsFinding} from "../../scripts/lib/candidate-wit-dials-verdict.mjs";
 import {checkSystemsNullCalls,systemsHostNull,systemsPositions,systemsNullLibraries} from "../../scripts/lib/candidate-systems-null-packages.mjs";
+
+test("Dials rejects a stale prefix, mismatched builds and a relink-only success; the derivative cannot qualify the original",()=>{
+	const raw=readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/wit-dials-deployment.json",import.meta.url));
+	const r=JSON.parse(raw);assert.equal(frozenDialsFinding(raw).status,"blocked");
+	for(const [pass,route] of [["first","ordinary"],["first","reviewed"],["second","ordinary"],["second","reviewed"]])
+	{
+		const row=r.runs[pass][route];
+		assert.equal(row.relocated.outcomes.external.exit,127);assert.equal(row.experiment.moved.outcomes.external.exit,0);
+		assert.equal(row.experiment.moved.outcomes.trap.finalizer,false);assert.equal(row.relinked.outcomes.abandoned.finalizer,true);
+	}
+	for(const change of [
+		x=>{x.author.rows.first.ordinary.binding=x.author.rows.first.ordinary.receipt;}
+		, x=>{delete x.runs.second.reviewed;}
+		, x=>{for(const p of Object.values(x.runs))p.ordinary.sameInstalledBinary=false;}
+		, x=>{for(const p of Object.values(x.runs))p.ordinary.relocated.outcomes.trap=p.ordinary.initial.outcomes.trap;}
+		, x=>{for(const p of Object.values(x.runs))p.reviewed.relinked.outcomes.trap.finalizer=true;}
+		, x=>{for(const p of Object.values(x.runs))p.reviewed.experiment.moved.selected={};}
+	]){
+		const x=structuredClone(r);change(x);assert.throws(()=>dialsDeploymentVerdict(x.author,x.runs));
+	}
+	const clean=structuredClone(r);
+	for(const pass of Object.values(clean.runs))for(const row of Object.values(pass))
+	{
+		row.initial=row.relocated=structuredClone(row.experiment.moved);delete row.experiment;
+	}
+	assert.equal(dialsDeploymentVerdict(clean.author,clean.runs).status,"passed");
+	for(const pass of Object.values(clean.runs))pass.ordinary.relocated.search[0].paths.push("/former/prefix/lib");
+	assert.deepEqual(dialsDeploymentVerdict(clean.author,clean.runs).blocked,[{route: "ordinary",reason: "nonportable-search"}]);
+});
 
 test("the exact Workshop scalar guest checks both original archives; a wrong sign or swapped error cannot qualify",()=>{
 	const read=id=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+id+".json",import.meta.url));
