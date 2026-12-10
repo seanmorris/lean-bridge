@@ -4,9 +4,35 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../../src/capsule/node.mjs";
 import {checkExchangeReports} from "../../scripts/lib/candidate-wit-exchange-reports.mjs";
+import {addWitExchangeCells,witExchangeKeys} from "../../scripts/lib/candidate-wit-exchange-cells.mjs";
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const base=JSON.parse(read("../../docs/evidence/candidate-226b7fe8/wit-exchange-local.json"));
+test("only the replayed host-object parameter, result and callback positions enter the ledger",()=>{
+	const receipt=id=>read("../../docs/evidence/candidate-226b7fe8/"+id+".json");
+	const r=JSON.parse(receipt("wit-exchange")),ledger=JSON.parse(receipt("ledger"));
+	const keys=["ordinary-source","reviewed-ir"].flatMap(route=>["parameter","result","callback-parameter","callback-result"].map(pos=>"wit-wasi/host-object/"+route+"/"+pos));
+	assert.deepEqual(witExchangeKeys(r,base),keys);
+	const exact=new Map();assert.equal(addWitExchangeCells(exact,{},()=>assert.fail()),0);
+	assert.equal(addWitExchangeCells(exact,ledger,receipt),8);assert.deepEqual([...exact.keys()],keys);
+	const conflict=new Map([[keys[7],"previous"]]);assert.throws(()=>addWitExchangeCells(conflict,ledger,receipt));
+	assert.deepEqual([...conflict],[[keys[7],"previous"]]);
+	assert.throws(()=>addWitExchangeCells(new Map(),ledger,id=>receipt(id==="wit-exchange"?"wit-exchange-local":id)));
+	for(const edit of [
+		x=>{x.origin.upload--;}
+		, x=>{x.routes.reviewed.inner=x.routes.ordinary.inner;}
+		, x=>{x.routes.ordinary.hostDomain=x.routes.reviewed.hostDomain="liblb_wit_wasi_host_domain_"+"0".repeat(64)+".so";}
+		, x=>{x.routes.reviewed.domainLibrary="0".repeat(64);}
+		, x=>{x.routes.ordinary.members--;}
+		, x=>{x.routes.reviewed.archive=x.routes.ordinary.archive;}
+		, x=>{x.tools.attempt="2";}
+		, x=>{x.independent.installedExecutions--;}
+		, x=>{x.client.cases.reviewed[1].result=101;}
+		, x=>{x.scope="local";}
+	]) {
+		const changed=structuredClone(r);edit(changed);assert.throws(()=>witExchangeKeys(changed,base));
+	}
+});
 test("WIT Workshop uses the independent review and the executed caller",()=>{
 	assert.equal(sha256(read("../fixtures/candidate-wit-exchange/workshop.binding-ir.json")),base.author.historical.review);
 	assert.equal(sha256(read("../fixtures/candidate-wit-exchange/application.wat.in")),base.installed.client);

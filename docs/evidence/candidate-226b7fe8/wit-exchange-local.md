@@ -34,6 +34,11 @@ done
 diff -qr "$PARENT/first" "$PARENT/second"
 ```
 
-This control covers the public object parameter, result, callback parameter
-and callback result on the two source routes. It does not credit any matrix
-position before independent replay of the exact hosted archives.
+The [independent hosted receipt](wit-exchange.json) covers the public
+object parameter, result, callback parameter and callback result on the
+two source routes. To verify it with an authenticated GitHub CLI, repeat
+the replay against the original upload (omit the ZIP argument to download it):
+
+```sh
+node scripts/replay-candidate-wit-exchange.mjs "$CANDIDATE_CHECKOUT" "$PARENT/replay.json" "$ORIGINAL_UPLOAD_ZIP"
+```
