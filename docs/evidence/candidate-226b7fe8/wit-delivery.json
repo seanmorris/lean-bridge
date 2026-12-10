@@ -1,0 +1,171 @@
+{
+  "baseline": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "fixtures": {
+    "future": "83922f4565ccb2a277167e2beb4df64e817009bf97407b17d427b654b1598dc6",
+    "stream": "d0b790efdad5f142e43d57fc6f0ae85a37767ac20bc59c04f236ae7e02f2b95f"
+  },
+  "helper": "b6e62d36ca42d613f984b70df05a6fa2b5f54d335d2514cfe278c393057bcf2c",
+  "replay": "f0141142b1ce938f719b9edd9e342b81411acf9dc46326842087924f739cdeaa",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+      "results": {
+        "cancel": {
+          "guest": "f411f6f10d3e07b051e1f01e92afff8e74c320856e9fbb14c405b1eb5d6d58a0",
+          "observation": 12884901890
+        },
+        "future": {
+          "guest": "b814225f305e2dc22d84f2b0055970ebd74de97ba5325f9c4962b8d4c6e4bde2",
+          "observation": 4294967295
+        },
+        "missing-cancel": {
+          "diagnostic": [
+            "client!advance",
+            "cannot remove busy stream"
+          ],
+          "exit": 1,
+          "guest": "3f0e45769711e1b3087088c5ed53daa4460ede8e15415b153fb1c3d3459dfdd4"
+        },
+        "stream": {
+          "guest": "986713467c43ee38c75ab21de0201d56323804a8b7c883b293596cf2c27a17a6",
+          "observation": 8589934593
+        },
+        "wrong-close-count": {
+          "diagnostic": [
+            "client!stats",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "89ebd99cb1f14a11fc0236da5f1d37e3f5c31c182d0834e662b72344e2dc334e"
+        },
+        "wrong-future-error": {
+          "diagnostic": [
+            "client!tag",
+            "client!settled",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "d32da6af8e62c936c7976aa3bb90326a0911303f5edd78d8df0a0cb22b84d506"
+        },
+        "wrong-future-import": {
+          "diagnostic": [
+            "type mismatch in instance export `reject`",
+            "type mismatch in future",
+            "expected primitive `s32` found primitive `u32`"
+          ],
+          "exit": 1,
+          "guest": "fc6e49652d5f3a5da8d9e5aea44dc0c58cb5c70f5a2f26d87253804180a491e8"
+        },
+        "wrong-read-buffer": {
+          "diagnostic": [
+            "client!untouched",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "7b077f25f879ec8ef2de0785b952ee0755e436a9a1e26c07d8e75a5d0b511ac9"
+        },
+        "wrong-stream-error": {
+          "diagnostic": [
+            "client!terminal-error",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "554692fecfdf4d2ffc7fc1829a90566412b0cf20edd1b9206712eec6b9c0dbaa"
+        },
+        "wrong-stream-import": {
+          "diagnostic": [
+            "type mismatch in instance export `finite`",
+            "type mismatch in stream",
+            "expected u32, found own"
+          ],
+          "exit": 1,
+          "guest": "6b5e7e0cc35884d83a4ca2c596239b9768173e2dc9794a840a8052e630c2f733"
+        }
+      }
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+      "results": {
+        "cancel": {
+          "guest": "f411f6f10d3e07b051e1f01e92afff8e74c320856e9fbb14c405b1eb5d6d58a0",
+          "observation": 12884901890
+        },
+        "future": {
+          "guest": "b814225f305e2dc22d84f2b0055970ebd74de97ba5325f9c4962b8d4c6e4bde2",
+          "observation": 4294967295
+        },
+        "missing-cancel": {
+          "diagnostic": [
+            "client!advance",
+            "cannot remove busy stream"
+          ],
+          "exit": 1,
+          "guest": "3f0e45769711e1b3087088c5ed53daa4460ede8e15415b153fb1c3d3459dfdd4"
+        },
+        "stream": {
+          "guest": "986713467c43ee38c75ab21de0201d56323804a8b7c883b293596cf2c27a17a6",
+          "observation": 8589934593
+        },
+        "wrong-close-count": {
+          "diagnostic": [
+            "client!stats",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "89ebd99cb1f14a11fc0236da5f1d37e3f5c31c182d0834e662b72344e2dc334e"
+        },
+        "wrong-future-error": {
+          "diagnostic": [
+            "client!tag",
+            "client!settled",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "d32da6af8e62c936c7976aa3bb90326a0911303f5edd78d8df0a0cb22b84d506"
+        },
+        "wrong-future-import": {
+          "diagnostic": [
+            "type mismatch in instance export `reject`",
+            "type mismatch in future",
+            "expected primitive `s32` found primitive `u32`"
+          ],
+          "exit": 1,
+          "guest": "fc6e49652d5f3a5da8d9e5aea44dc0c58cb5c70f5a2f26d87253804180a491e8"
+        },
+        "wrong-read-buffer": {
+          "diagnostic": [
+            "client!untouched",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "7b077f25f879ec8ef2de0785b952ee0755e436a9a1e26c07d8e75a5d0b511ac9"
+        },
+        "wrong-stream-error": {
+          "diagnostic": [
+            "client!terminal-error",
+            "wasm trap: wasm `unreachable` instruction executed"
+          ],
+          "exit": 1,
+          "guest": "554692fecfdf4d2ffc7fc1829a90566412b0cf20edd1b9206712eec6b9c0dbaa"
+        },
+        "wrong-stream-import": {
+          "diagnostic": [
+            "type mismatch in instance export `finite`",
+            "type mismatch in stream",
+            "expected u32, found own"
+          ],
+          "exit": 1,
+          "guest": "6b5e7e0cc35884d83a4ca2c596239b9768173e2dc9794a840a8052e630c2f733"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-wit-task-stream-cancellation",
+  "upload": "sha256:54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5"
+}
