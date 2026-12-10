@@ -1,0 +1,344 @@
+{
+  "archives": {
+    "api": "4d0fc18253d12192ff15b8b0f29f0899001b00ebe2f556172d387cb8ed1a696d",
+    "component": "9b96df40a3765427800ff755dc6a4a0d516ae86cb325c009cdcbe0da3369e6ae",
+    "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+  },
+  "caller": "58b44ddb7b5cf7d60633c02df2f78cfc3a044c54374a3d8e2c8f392cd7f81522",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "composer": {
+    "direct": {
+      "example/tariff-quotes": "1.0.0"
+    },
+    "packages": {
+      "brick/math": {
+        "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+        "version": "1.0.0"
+      },
+      "example/tariff-quotes": {
+        "shasum": "80f313c6b5fe4b443f19b26ebc919ee9a2370c76",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "driver": "7402be450f7d819d81b45f7587cdfda3f8a10cd172770da95ebd393919092ca4",
+  "npm": {
+    "direct": {
+      "@example/tariff-quotes": "1.0.0"
+    },
+    "packages": {
+      "@example/tariff-quotes": {
+        "files": 64,
+        "integrity": "sha512-7y6KqsDauyfmqH2MsZdCYpAU2DuoXhcLqAsJ8OrSyyfFUAIcpsL7IaIk7AqK8lrZB5mHKevHPfRjwONroDj/eA==",
+        "sha256": "9b96df40a3765427800ff755dc6a4a0d516ae86cb325c009cdcbe0da3369e6ae",
+        "version": "1.0.0"
+      },
+      "@lean-bridge/php-wasm-copied-runtime": {
+        "files": 22,
+        "integrity": "sha512-nhdCN2/Z0L5RQWAVbjrCI+vgj4o640Hol2yw4NU1jcyYzierVVLBkim6TL6VhmogAZ3OeY2Baj7PSfx/mf2L/w==",
+        "sha256": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b",
+        "version": "0.0.0-copied1.944dc1e6fa2af18616b52267d72194dfd2775665f361baf0a4a29f4acbd0fd64"
+      },
+      "php-wasm": {
+        "files": 76,
+        "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+        "sha256": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "receipt": "48ab68269be451722881a86ae8de74c04d5ce6a0c62ec8c65ab73959f11692b6",
+  "route": "ordinary",
+  "runs": [
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": [
+        [
+          "0",
+          "42",
+          "42"
+        ],
+        [
+          "71",
+          "4294967295",
+          "4294967295"
+        ]
+      ],
+      "strict": false
+    }
+  ],
+  "scope": "php-wasm-ticket-named-install",
+  "tree": "f665a78126b9de79ad6c69c552e7ea3c5b2ef4670d72a1f1512556ef639d488f"
+}
