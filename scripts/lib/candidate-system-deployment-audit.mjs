@@ -4,6 +4,7 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
 import {addWitMeterCells} from "./candidate-wit-meter-cells.mjs";
 import {addWitExchangeCells} from "./candidate-wit-exchange-cells.mjs";
+import {addWitImmediateCells,immediateRevision} from "./candidate-wit-immediate-cells.mjs";
 import {cursorDeployment} from "./candidate-wit-cursor-deployment.mjs";
 import {readChooseDeployment} from "./candidate-wit-choose.mjs";
 import {readPairDeployment} from "./candidate-wit-pair.mjs";
@@ -73,7 +74,8 @@ const nominal=routes.flatMap(r=>["full","result-only"].map(m=>"nominal-primitive
 const selectWit=C("type-corpus-native",'await installedWitCorpus('),selectC=C("type-corpus-native",'await installedCFamilyCorpus(');
 const shippedLauncher="relocated-shipped-launcher";
 const entries=[
-	[["wit-meters"],"a6b4e28f72a7a3d9de8ab187473dcf74bf158bae",shippedLauncher,[V("run-candidate-wit-meters","await rename(archived,dir)"),V("run-candidate-wit-meters",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-meters","standalone: await runGuest(join(dir,packages[route].command)")]]
+	[["wit-immediate"],immediateRevision,shippedLauncher,[V("replay-candidate-wit-immediate","await rename(join(stage,stem),sdk)"),V("replay-candidate-wit-immediate",'PATH: "/no-author-tools"'),V("replay-candidate-wit-immediate","run(join(sdk,pkg.runner)")]]
+	, [["wit-meters"],"a6b4e28f72a7a3d9de8ab187473dcf74bf158bae",shippedLauncher,[V("run-candidate-wit-meters","await rename(archived,dir)"),V("run-candidate-wit-meters",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-meters","standalone: await runGuest(join(dir,packages[route].command)")]]
 	, [["wit-exchange"],"34fd7e8f86f8ab85651187957d5dc8d96030cade",shippedLauncher,[V("run-candidate-wit-exchange","await rename(join(stage,stem),moved)"),V("run-candidate-wit-exchange",'env: {PATH: "/no-author-tools"'),V("run-candidate-wit-exchange","await run(join(moved,runner)")]]
 	, [["c-family-c-callables","c-family-cpp-callables","c-family-c-structured-callables","c-family-cpp-structured-callables","c-family-native-compounds"],"8e267953ec7246f836a462921b2123f1d51b0209","relinked",[stage,V("lib/candidate-handoff-observer","await observeCFamilyConsumer(options,observed,"),adjust]]
 	, [["native-recursive"],"1815812c01aebebae57d866f8144ead8fcbc2cb9","relinked",[stage,V("lib/candidate-handoff-observer","await observe(options,observed,"),adjust]]
@@ -111,6 +113,12 @@ const entries=[
 function checkReceiptRevision(n,verifier,read,gitSource)
 {
 	const raw=read(nominal.includes(n)?"nominal-subtype-native":n),r=JSON.parse(raw);
+	if(n==="wit-immediate")
+	{
+		assert.equal(verifier,immediateRevision);assert.deepEqual(gitSource(verifier,"docs/evidence/candidate-226b7fe8/wit-immediate.json"),raw);
+		assert.equal(sha256(gitSource(verifier,"scripts/replay-candidate-wit-immediate.mjs")),r.replay);
+		assert.equal(sha256(gitSource(verifier,"tests/fixtures/candidate-wit-exchange/immediate.wat.in")),r.fixture);return;
+	}
 	if(nominal.includes(n))
 	{
 		assert.equal(r.routes.find(o=>"nominal-primitive-subtype-native-"+o.route+"-"+o.mode+"-installed"===n)?.producerCommit,verifier);return;
@@ -152,6 +160,7 @@ export function systemDeploymentAudit(rows,read,gitSource)
 	const qualified=new Map(),ledger=JSON.parse(read("ledger"));
 	assert.equal(addWitMeterCells(qualified,ledger,read),2);
 	assert.equal(addWitExchangeCells(qualified,ledger,read),8);
+	assert.equal(addWitImmediateCells(qualified,ledger,read),6);
 	const supplemental=new Map();
 	for(const [name,ids] of [["wit-choose-deployment",readChooseDeployment(read)],["wit-pair-deployment",readPairDeployment(read)]])
 	{

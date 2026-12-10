@@ -5,9 +5,34 @@ import test from "node:test";
 import {sha256} from "../../src/capsule/node.mjs";
 import {checkExchangeReports} from "../../scripts/lib/candidate-wit-exchange-reports.mjs";
 import {addWitExchangeCells,witExchangeKeys} from "../../scripts/lib/candidate-wit-exchange-cells.mjs";
+import {addWitImmediateCells,immediateKeys} from "../../scripts/lib/candidate-wit-immediate-cells.mjs";
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const base=JSON.parse(read("../../docs/evidence/candidate-226b7fe8/wit-exchange-local.json"));
+test("Workshop immediate signatures need exact archives, typed payloads, recovery and a distinct provider trap",()=>{
+	const receipt=id=>read("../../docs/evidence/candidate-226b7fe8/"+id+".json");
+	const r=JSON.parse(receipt("wit-immediate")),hosted=JSON.parse(receipt("wit-exchange")),ledger=JSON.parse(receipt("ledger"));
+	const keys=["ordinary-source","reviewed-ir"].flatMap(route=>["io","eio","declared-error"].map(shape=>"wit-wasi/"+shape+"/"+route+"/signature"));
+	assert.deepEqual(immediateKeys(r,hosted),keys);
+	assert.equal(sha256(read("../fixtures/candidate-wit-exchange/immediate.wat.in")),r.fixture);
+	assert.equal(sha256(read("../../scripts/replay-candidate-wit-immediate.mjs")),r.replay);
+	const exact=new Map();assert.equal(addWitImmediateCells(exact,{},()=>assert.fail()),0);
+	assert.equal(addWitImmediateCells(exact,ledger,receipt),6);assert.deepEqual([...exact.keys()],keys);
+	const conflict=new Map([[keys.at(-1),"already credited"]]);
+	assert.throws(()=>addWitImmediateCells(conflict,ledger,receipt));assert.equal(conflict.size,1);
+	assert.throws(()=>addWitImmediateCells(new Map(),ledger,()=>receipt("wit-exchange")));
+	for(const edit of [
+		v=>{v.routes.reviewed.receipt=v.routes.ordinary.receipt;}
+		, v=>{delete v.routes.ordinary.results["wrong-io-message"];}
+		, v=>{v.routes.reviewed.results.original.observation=-1;}
+		, v=>{v.routes.ordinary.results["wrong-message"].guest=v.routes.ordinary.results.original.guest;}
+		, v=>{for(const x of Object.values(v.routes))x.results["provider-trap"].diagnostic=x.results["wrong-message"].diagnostic;}
+		, v=>{for(const x of Object.values(v.routes))x.results["wrong-import"].diagnostic=x.results["wrong-message"].diagnostic;}
+		, v=>{v.upload="hosted on a different run";}
+	]) {
+		const changed=structuredClone(r);edit(changed);assert.throws(()=>immediateKeys(changed,hosted));
+	}
+});
 test("only the replayed host-object parameter, result and callback positions enter the ledger",()=>{
 	const receipt=id=>read("../../docs/evidence/candidate-226b7fe8/"+id+".json");
 	const r=JSON.parse(receipt("wit-exchange")),ledger=JSON.parse(receipt("ledger"));
