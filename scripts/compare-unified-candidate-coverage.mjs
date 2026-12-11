@@ -9,6 +9,7 @@ import {callbackRun} from "./lib/successor-callback-runs.mjs";
 import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
 import {witQualification,witReference} from "./lib/successor-wit-fixtures.mjs";
 import {stockSubtypePositions,subtypeOrigin} from "./lib/successor-subtype-upload.mjs";
+import {pullsOrigin,verifiedPullsSignatures} from "./lib/successor-php-wasm-pulls.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -51,15 +52,18 @@ for(const [dir,ref,suites] of sdkRuns)for(const suite of suites)
 		return assigned;
 	}]);
 }
-const subtypeFile="native-callback-subtypes.json",pendingInstalledSuites=[];
-try
-{
-	await readFile(join(folder,subtypeFile));
-	slices.push([subtypeFile,subtypeOrigin.run,"installed",stockSubtypePositions]);
-}
-catch(error)
-{
-	if(error.code!=="ENOENT")throw error;pendingInstalledSuites.push("c-cpp-callback-subtypes");
+const pendingInstalledSuites=[];
+for(const [file,suite,run,positions] of [
+	["native-callback-subtypes.json","c-cpp-callback-subtypes",subtypeOrigin.run,stockSubtypePositions]
+	, ["php-wasm-iterator-hosted.json","php-wasm-iterators",pullsOrigin.run,verifiedPullsSignatures]
+]) {
+	try
+	{await readFile(join(folder,file));}
+	catch(error)
+	{
+		if(error.code!=="ENOENT")throw error;pendingInstalledSuites.push(suite);continue;
+	}
+	slices.push([file,run,"installed",positions]);
 }
 for(const [file,run,category,positions] of slices)
 {

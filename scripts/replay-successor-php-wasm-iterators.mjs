@@ -10,10 +10,12 @@ import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {pullsInstallVerdict} from "./lib/candidate-pulls-install-verdict.mjs";
 import {priorPullsProduct,pullsProduct} from "./lib/candidate-zend-pulls-project.mjs";
 import {singleAttemptJob,checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
+import {pullsOrigin,verifiedPullsSignatures} from "./lib/successor-php-wasm-pulls.mjs";
 
 const [tarball,output,mode,runId,...extra]=process.argv.slice(2);
 assert.ok(output && !extra.length && ((!mode&&!runId)||(mode==="--unified"&&/^[1-9]\d*$/u.test(runId)&&Number.isSafeInteger(Number(runId)))),"Expected original php-wasm npm tarball and a new receipt path [--unified RUN_ID]");
-const product=mode?pullsProduct:priorPullsProduct,verifier=mode?"192d526332af79c73b0728b6d54139b0d37ac057":"2d2fe6ba673695ed8e0bfc3bdc05e43660c26c84",id=mode?Number(runId):48863225420;
+const product=mode?pullsProduct:priorPullsProduct,verifier=mode?pullsOrigin.verifier:"2d2fe6ba673695ed8e0bfc3bdc05e43660c26c84",id=mode?pullsOrigin.run:48863225420;
+if(mode)assert.equal(Number(runId),id,"Wrong unified PHP-Wasm iterator run");
 const get=p=>JSON.parse(corpusApi(p)),run=get("runs/"+id),repo="seanmorris/lean-bridge",tag="ci/vo1224-"+(mode?"unified-zend-pulls":"zend-pulls-successor")+"/"+verifier;
 assert.deepEqual([run.id,run.run_attempt,run.status,run.conclusion,run.event,run.head_sha,run.head_branch,run.path],
 	[id,1,"completed","success","create",verifier,tag,".github/workflows/candidate-zend-envelope.yml"]);
@@ -29,6 +31,7 @@ assert.deepEqual([a.name,a.expired,a.workflow_run.id,a.workflow_run.head_sha,a.w
 let events;
 if(mode)
 {
+	assert.equal(job.id,pullsOrigin.job);
 	assert.ok(job.labels.includes("ubuntu-24.04"));assert.equal(job.runner_group_name,"GitHub Actions");
 	const log=corpusApi("jobs/"+job.id+"/logs").toString();
 	events=log.split(/\r?\n/u).filter(l=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(l)).map(l=>l.slice(l.indexOf("Z ")+2));
@@ -62,6 +65,7 @@ await withBoundedCandidateArchive(a,null,160,async root=>{
 		, trace: host.trace,clients: host.clients,reports: host.reports
 		, signatures: ["php-wasm/iterator/ordinary-source/signature","php-wasm/iterator/reviewed-ir/signature"]
 	};
+	if(mode)verifiedPullsSignatures(receipt);
 	await writeFile(resolve(output),canonicalJson(receipt),{flag: "wx"});
 	console.log("64 independently repeated installed observations agree with the 64 hosted observations");
 });
