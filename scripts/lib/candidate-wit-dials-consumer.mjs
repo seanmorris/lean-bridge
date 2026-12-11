@@ -132,8 +132,9 @@ async function repairExperiment({sdk,root,cwd,trap,manifest,caller,previous})
  * @param options.caller - Original public application source.
  * @param options.wasm - Downstream wasm-tools executable (only builds the trap control).
  * @param options.probeRepair - Also exercise a derivative metadata layout after finishing exact archive checks.
+ * @param options.occupy - Also exercise the original, unchanged binary with a genuine SDK at the former location.
  */
-export async function dialsDeploymentTrial({handoff,route,ref,review,caller,wasm,probeRepair=false})
+export async function dialsDeploymentTrial({handoff,route,ref,review,caller,wasm,probeRepair=false,occupy=false})
 {
 	const input=join(handoff,"package-set-receipt.json");assert.equal(sha256(await readFile(input)),ref.receipt);
 	const verified=await readVerifiedPackageSetReceipt({receiptPath: input}),{receipt}=verified,[pkg]=receipt.packages,[a]=pkg.artifacts;
@@ -158,12 +159,22 @@ export async function dialsDeploymentTrial({handoff,route,ref,review,caller,wasm
 		const original=await deploymentFileHash(join(sdk,"bin/caller")),initial=await observe(sdk,cwd,root,trap,manifest);
 		await rename(sdk,moved);await absent(sdk);await verifyInstalledFiles(moved,manifest);assert.equal(await deploymentFileHash(join(moved,"bin/caller")),original);
 		const relocated=await observe(moved,cwd,root,trap,manifest);assert.deepEqual(initial.search,relocated.search);
+		let occupied;
+		if(occupy)
+		{
+			ok(run("/usr/bin/tar",["-xzf",archive,"--no-same-owner","--no-same-permissions","-C",root],cwd,{PATH: "/usr/bin:/bin",LC_ALL: "C"}));
+			await rename(join(root,stem),sdk);await verifyInstalledFiles(sdk,manifest);
+			assert.equal(await deploymentFileHash(join(moved,"bin/caller")),original);
+			occupied=await observe(moved,cwd,root,trap,manifest);assert.equal(occupied.outcomes.private.exit,0);assert.deepEqual(occupied,relocated);
+			await rm(sdk,{recursive: true});await absent(sdk);
+		}
 		// Rebuild *after* measuring the unchanged binary. The new binary is diagnostic and never qualifies a move.
 		await rename(join(moved,"bin/caller"),join(moved,"bin/original"));await linkClient(moved,join(moved,"bin/caller"),caller,root);
 		const relinked=await observe(moved,cwd,root,trap,manifest);
 		await absent(sdk);assert.equal(await deploymentFileHash(join(moved,"bin/original")),original);
 		assert.equal(await deploymentFileHash(archive),ref.archive);assert.ok((await lstat(trap)).isFile());
 		const row={installed,manifest: sha256(await readFile(join(moved,"lean-bridge-package.json"))),component: manifest.componentSha256,trap: await deploymentFileHash(trap),caller: sha256(caller),sameInstalledBinary: true,initial,relocated,relinked};
+		if(occupy)row.occupied=occupied;
 		if(probeRepair)row.experiment=await repairExperiment({sdk: moved,root,cwd,trap,manifest,caller,previous: initial});
 		assert.equal(await deploymentFileHash(archive),ref.archive);return row;
 	} finally

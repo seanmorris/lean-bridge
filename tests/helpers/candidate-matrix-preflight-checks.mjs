@@ -37,6 +37,11 @@ test("native iterator acceptance distinguishes build, install and unchanged relo
 			run[stage][via]={...run.buildTree,search: [{tag: "RUNPATH",paths: ["$ORIGIN/../lib"]}]};
 	}
 	assert.deepEqual(verdict(good),{status: "passed",failures: []});
+	assert.throws(()=>nativeDialsVerdict(good.builds,good.runs,true));
+	for(const build of Object.values(good.runs))for(const pass of Object.values(build))for(const row of Object.values(pass))row.occupied=structuredClone(row.relocated);
+	assert.equal(nativeDialsVerdict(good.builds,good.runs,true).status,"passed");
+	for(const pass of Object.values(good.runs.cpp))pass.reviewed.occupied.config.selected["lib/liblbc_dials.so"]="0".repeat(64);
+	assert.throws(()=>nativeDialsVerdict(good.builds,good.runs,true));
 	for(const pass of Object.values(good.runs.c))for(const stage of ["installed","relocated"])
 		pass.ordinary[stage].pkg.search=[{tag: "RUNPATH",paths: ["/old/sdk/lib","$ORIGIN/../lib"]}];
 	assert.deepEqual(verdict(good).failures,[{target: "c",route: "ordinary",via: "pkg",stage: "relocated",reason: "nonportable-search"}]);

@@ -20,8 +20,9 @@ const successful=x=>{
  *
  * @param builds - Producer identities from both independent compilations.
  * @param runs - Real observations for C and C++ and both author routes.
+ * @param occupied - Require the original location to have been repopulated with the package.
  */
-export function nativeDialsVerdict(builds,runs)
+export function nativeDialsVerdict(builds,runs,occupied=false)
 {
 	const failures=[];keys(builds,["c","cpp"]);keys(runs,["c","cpp"]);
 	for(const target of ["c","cpp"])
@@ -40,6 +41,11 @@ export function nativeDialsVerdict(builds,runs)
 			for(const k of ["archive","receipt","binding"])assert.equal(r[k],refs[route][k]);
 			for(const k of ["tree","receipt","archive","binding"])hash(refs[route][k]);
 			assert.deepEqual([r.caller,r.unchangedExecutables],[nativeDialsCallers[target],true]);successful(r.buildTree);
+			if(occupied)
+			{
+				assert.deepEqual(r.occupied,r.relocated);
+				for(const via of ["pkg","config"])successful(r.occupied[via]);
+			}
 			for(const stage of ["installed","relocated"])
 			{
 				keys(r[stage],["config","pkg"]);

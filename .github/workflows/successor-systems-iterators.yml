@@ -1,0 +1,104 @@
+name: Qualify installed successor iterator packages
+on: create
+permissions:
+  contents: read
+jobs:
+  packages:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-systems-iterators/{0}', github.sha) }}
+    name: Installed C, C++ and WIT iterator lifecycles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_NUM_THREADS: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned build and consumer tools
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node --input-type=module -e 'await import("../verifier/scripts/lib/candidate-native-dials-trial.mjs");await import("../verifier/scripts/lib/candidate-wit-dials-consumer.mjs");'
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          stage=$(mktemp -d "$RUNNER_TEMP/dials-wasmtime.XXXXXX")
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/release.tar.xz"
+          mkdir "$stage/sdk"
+          tar -xJf "$stage/release.tar.xz" --strip-components=1 -C "$stage/sdk"
+          test -s "$stage/sdk/lib/libwasmtime.so"
+          echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
+      - name: Build exact ordinary and reviewed iterator packages twice without cache
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          root="$GITHUB_WORKSPACE/results"
+          mkdir "$root"
+          for target in c cpp wit-wasi; do
+            node ../verifier/scripts/build-candidate-wit-dials.mjs "$PWD" "$root/$target" --target "$target" --revision "$CANDIDATE"
+          done
+          (cd "$root" && sha256sum c/author.json cpp/author.json wit-wasi/author.json)
+      - name: Exercise original installed, moved and old-prefix-occupied iterator clients
+        run: |
+          set -euo pipefail
+          export LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          root="$GITHUB_WORKSPACE/results"
+          pin() { sha256sum "$root/$1/author.json" | cut -d' ' -f1; }
+          node ../verifier/scripts/check-candidate-native-dials.mjs "$root" "$(pin c)" "$(pin cpp)" "$root/native.json" --occupied-origin
+          node ../verifier/scripts/check-candidate-wit-dials.mjs "$root/wit-wasi" "$(pin wit-wasi)" "$root/wit.json" --occupied-origin
+          (cd "$root" && sha256sum native.json wit.json)
+      - name: Retain original packages, both sets of receipts and observed lifecycles
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: successor-systems-iterators-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            results/
+            !results/*/${{ job.status == 'success' && 'second' || 'never-created' }}/*/archives/**
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0

@@ -25,8 +25,9 @@ function successful(s)
  *
  * @param author - Producer identities for two independent builds.
  * @param runs - Observations from four freshly installed archives.
+ * @param occupied - Require exact, unmodified deployment with an SDK at the former location.
  */
-export function dialsDeploymentVerdict(author,runs)
+export function dialsDeploymentVerdict(author,runs,occupied=false)
 {
 	assert.match(author.candidate,/^[0-9a-f]{40}$/u);hash(author.review);hash(author.reviewSource);
 	for(const record of [author.rows,runs])assert.deepEqual(Object.keys(record).sort(),["first","second"]);
@@ -42,6 +43,10 @@ export function dialsDeploymentVerdict(author,runs)
 			[dialsCaller,true,"dials","native-wit-io-v1",route,ref.receipt,ref.archive,ref.binding,route==="reviewed"?author.review:null]);
 		for(const key of ["manifest","component","trap"])hash(r[key]);
 		successful(r.initial);successful(r.relinked);assert.deepEqual(r.relinked.selected,r.initial.selected);
+		if(occupied)
+		{
+			assert.equal(r.experiment,undefined);assert.deepEqual(r.occupied,r.relocated);successful(r.occupied);
+		}
 		if(r.experiment)
 		{
 			const x=r.experiment;assert.deepEqual([x.scope,x.sameInstalledBinary],["private-metadata-experiment",true]);

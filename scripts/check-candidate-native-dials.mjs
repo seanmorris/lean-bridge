@@ -6,7 +6,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {nativeDialsTrial} from "./lib/candidate-native-dials-trial.mjs";
 import {nativeDialsCallers,nativeDialsVerdict} from "./lib/candidate-native-dials-verdict.mjs";
 
-const [root,cPin,cppPin,out,...extra]=process.argv.slice(2);assert.ok(root&&out&&!extra.length,"Expected build root, C and C++ author.json SHAs, and new output file");
+const [root,cPin,cppPin,out,flag,...extra]=process.argv.slice(2);assert.ok(root&&out&&!extra.length&&[undefined,"--occupied-origin"].includes(flag),"Expected build root, C and C++ author.json SHAs, new output file and optional --occupied-origin");
 const dir=await realpath(root),pins={c: cPin,cpp: cppPin},builds={},runs={},inodes=new Set();
 await assert.rejects(lstat(resolve(out)),{code: "ENOENT"});
 for(const target of ["c","cpp"])
@@ -18,11 +18,11 @@ for(const target of ["c","cpp"])
 	{
 		const handoff=join(dir,target,pass,route),archive=join(handoff,"archives/dials-1.0.0-"+target+".tar.gz");assert.equal(await realpath(archive),archive);
 		const stat=await lstat(archive,{bigint: true}),id=stat.dev+":"+stat.ino;assert.ok(stat.isFile()&&stat.nlink===1n&&!inodes.has(id));inodes.add(id);
-		const row=await nativeDialsTrial(handoff,author.rows[pass][route],target,caller);
+		const row=await nativeDialsTrial(handoff,author.rows[pass][route],target,caller,flag==="--occupied-origin");
 		(runs[target][pass]??={})[route]=row;
 		console.log([target,pass,route,"installed pkg/config",row.installed.pkg.exit,row.installed.config.exit,"moved pkg/config",row.relocated.pkg.exit,row.relocated.config.exit].join(" "));
 	}
 }
-const result=nativeDialsVerdict(builds,runs);
+const result=nativeDialsVerdict(builds,runs,flag==="--occupied-origin");
 await writeFile(resolve(out),canonicalJson({schemaVersion: 1,scope: "native-synchronous-cursor-deployment",builds,runs,...result}),{flag: "wx"});
 if(result.status==="blocked")process.exitCode=2;

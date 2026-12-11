@@ -41,6 +41,11 @@ test("Dials rejects a stale prefix, mismatched builds and a relink-only success;
 		row.initial=row.relocated=structuredClone(row.experiment.moved);delete row.experiment;
 	}
 	assert.equal(dialsDeploymentVerdict(clean.author,clean.runs).status,"passed");
+	assert.throws(()=>dialsDeploymentVerdict(clean.author,clean.runs,true));
+	for(const pass of Object.values(clean.runs))for(const row of Object.values(pass))row.occupied=structuredClone(row.relocated);
+	assert.equal(dialsDeploymentVerdict(clean.author,clean.runs,true).status,"passed");
+	for(const pass of Object.values(clean.runs))pass.reviewed.occupied.outcomes.trap.finalizer=true;
+	assert.throws(()=>dialsDeploymentVerdict(clean.author,clean.runs,true));
 	for(const pass of Object.values(clean.runs))pass.ordinary.relocated.search[0].paths.push("/former/prefix/lib");
 	assert.deepEqual(dialsDeploymentVerdict(clean.author,clean.runs).blocked,[{route: "ordinary",reason: "nonportable-search"}]);
 });

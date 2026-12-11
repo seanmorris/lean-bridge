@@ -92,8 +92,9 @@ async function build(root,sdk,target,caller)
  * @param ref - Pinned producer receipt, tree, binding and archive identities.
  * @param target - C11 or C++20 consumer.
  * @param caller - Frozen public application source.
+ * @param occupy - Also restore the original SDK and reject a loader that selects it.
  */
-export async function nativeDialsTrial(handoff,ref,target,caller)
+export async function nativeDialsTrial(handoff,ref,target,caller,occupy=false)
 {
 	assert.ok(["c","cpp"].includes(target));const stem="dials-1.0.0-"+target,member="archives/"+stem+".tar.gz";
 	const receiptPath=join(handoff,"package-set-receipt.json");assert.equal(await deploymentFileHash(receiptPath),ref.receipt);
@@ -128,8 +129,20 @@ export async function nativeDialsTrial(handoff,ref,target,caller)
 			const bin=join(moved,"bin",name);assert.equal(await deploymentFileHash(bin),fingerprints[name]);
 			relocated[name]=await observe(bin,moved,root,manifest);assert.deepEqual(relocated[name].search,installed[name].search);
 		}
-		assert.equal(await deploymentFileHash(archive),ref.archive);
-		return {archive: artifact.sha256,receipt: ref.receipt,binding: hashBindingIr(ir),caller: sha256(caller),manifest: await deploymentFileHash(join(moved,"lean-bridge-package.json")),unchangedExecutables: true,buildTree,installed,relocated};
+		const row={archive: artifact.sha256,receipt: ref.receipt,binding: hashBindingIr(ir),caller: sha256(caller),manifest: await deploymentFileHash(join(moved,"lean-bridge-package.json")),unchangedExecutables: true,buildTree,installed,relocated};
+		if(occupy)
+		{
+			ok(exec("/usr/bin/tar",["-xzf",archive,"--no-same-owner","--no-same-permissions","-C",root],root,{PATH: "/usr/bin:/bin",LC_ALL: "C"}));
+			await rename(join(root,stem),sdk);await verifyInstalledFiles(sdk,manifest);
+			row.occupied={};
+			for(const name of bins)
+			{
+				const bin=join(moved,"bin",name);assert.equal(await deploymentFileHash(bin),fingerprints[name]);
+				row.occupied[name]=await observe(bin,moved,root,manifest);assert.equal(row.occupied[name].exit,0);
+			}
+			assert.deepEqual(row.occupied,relocated);
+		}
+		assert.equal(await deploymentFileHash(archive),ref.archive);return row;
 	}
 	finally
 	{await rm(root,{recursive: true});}
