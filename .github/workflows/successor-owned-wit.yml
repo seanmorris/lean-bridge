@@ -4,14 +4,16 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-owned-wit/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-recursive-wit/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-recursive-wit/') && 'Stock Wasmtime recursive callers on both author routes' || 'Stock Wasmtime ownership callers on both author routes' }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-owned-wit/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-recursive-wit/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-functions/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-functions/') && 'Installed C, C++ and Wasmtime application functions' || startsWith(github.event.ref, 'ci/vo1224-unified-recursive-wit/') && 'Stock Wasmtime recursive callers on both author routes' || 'Stock Wasmtime ownership callers on both author routes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       RECURSIVE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-recursive-wit/') }}
       HARNESS: b1ba5508940a8bc2af97183e6b7aaca2e556c8e2
+      FUNCTIONS: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-functions/') }}
+      FUNCTIONS_HARNESS: 15e9028eb93e37dcbd9ebddb91cfa022d9c49418
       LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
       LEAN_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -53,6 +55,23 @@ jobs:
             /tests/helpers/pkg-config-arguments.mjs
             /tests/helpers/owned-native-relocation.mjs
             /tests/helpers/stock-native-callers.mjs
+      - name: Check out the installed function application harness
+        if: env.FUNCTIONS == 'true'
+        uses: actions/checkout@v6
+        with:
+          path: function-harness
+          ref: ${{ env.FUNCTIONS_HARNESS }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /schema/
+            /config/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
       - name: Check out the immutable product
         uses: actions/checkout@v6
         with:
@@ -79,7 +98,10 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          if [[ "$RECURSIVE" == true ]]; then
+          if [[ "$FUNCTIONS" == true ]]; then
+            ln -s "$PWD/node_modules" ../function-harness/node_modules
+            node ../verifier/scripts/qualify-successor-native-functions.mjs . ../function-harness --preflight
+          elif [[ "$RECURSIVE" == true ]]; then
             node ../verifier/scripts/qualify-successor-recursive-wit.mjs . ../harness --preflight
           else
             node --input-type=module -e 'import {readFileSync} from "node:fs";import {createHash} from "node:crypto";import assert from "node:assert/strict";import {ownedTest,ownedTestSha,witOwnedReference} from "../verifier/scripts/lib/successor-wit-owned.mjs";assert.equal(createHash("sha256").update(readFileSync(ownedTest)).digest("hex"),ownedTestSha);await witOwnedReference();'
@@ -94,7 +116,7 @@ jobs:
           tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/sdk"
           test -s "$stage/sdk/lib/libwasmtime.so"
           echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
-      - name: ${{ env.RECURSIVE == 'true' && 'Build recursive SDKs twice and execute the original stock callers' || 'Build the four ownership SDKs twice and exercise both stock consumers' }}
+      - name: ${{ env.FUNCTIONS == 'true' && 'Build six SDKs twice and run their installed application functions' || env.RECURSIVE == 'true' && 'Build recursive SDKs twice and execute the original stock callers' || 'Build the four ownership SDKs twice and exercise both stock consumers' }}
         run: |
           set -euo pipefail
           node_bin=$(dirname "$(command -v node)")
@@ -102,15 +124,17 @@ jobs:
           export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
-          if [[ "$RECURSIVE" == true ]]; then
+          if [[ "$FUNCTIONS" == true ]]; then
+            node ../verifier/scripts/qualify-successor-native-functions.mjs . ../function-harness "$GITHUB_WORKSPACE/results"
+          elif [[ "$RECURSIVE" == true ]]; then
             node ../verifier/scripts/qualify-successor-recursive-wit.mjs . ../harness "$GITHUB_WORKSPACE/results"
           else
             node ../verifier/scripts/qualify-successor-owned-wit.mjs . "$GITHUB_WORKSPACE/results"
           fi
-      - name: ${{ env.RECURSIVE == 'true' && 'Retain recursive deployments and verified package handoffs' || 'Retain ownership observations and verified package handoffs' }}
+      - name: ${{ env.FUNCTIONS == 'true' && 'Retain installed application observations and six prepared SDKs' || env.RECURSIVE == 'true' && 'Retain recursive deployments and verified package handoffs' || 'Retain ownership observations and verified package handoffs' }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.RECURSIVE == 'true' && 'recursive-wit-sdk' || 'owned-wit-sdk' }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: ${{ env.FUNCTIONS == 'true' && 'native-functions' || env.RECURSIVE == 'true' && 'recursive-wit-sdk' || 'owned-wit-sdk' }}-${{ env.CANDIDATE }}-${{ github.sha }}
           path: results/
           retention-days: 14
           compression-level: 0
