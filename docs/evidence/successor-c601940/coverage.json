@@ -5,22 +5,18 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 842,
-      "withoutSuccessorMatch": 112
+      "verifiedOnSuccessor": 862,
+      "withoutSuccessorMatch": 92
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 52,
-      "withoutSuccessorMatch": 124
+      "verifiedOnSuccessor": 82,
+      "withoutSuccessorMatch": 94
     }
   },
-  "distinctPreviouslyOpen": 894,
-  "pendingInstalledSuites": [
-    "c-cpp-wit-application-functions"
-  ],
-  "pendingSdkSuites": [
-    "c-cpp-nested-records"
-  ],
+  "distinctPreviouslyOpen": 944,
+  "pendingInstalledSuites": [],
+  "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -65,6 +61,20 @@
       "positions": 40,
       "run": 48879891829,
       "sha256": "04cf4aa809609918b0a4998c2e2e4251619092a597c43c834dd5bfafc738c466"
+    },
+    "native-functions-hosted.json": {
+      "additional": 30,
+      "category": "installed",
+      "positions": 30,
+      "run": 48897154439,
+      "sha256": "425ec319e1d3f59300a900e24a43df6c85f011deb2f6072bb6d8b12170372924"
+    },
+    "native-nested-sdk-hosted.json": {
+      "additional": 20,
+      "category": "deployment",
+      "positions": 20,
+      "run": 48898103608,
+      "sha256": "58ec790833904182ea35b845a6f8810078fc74365e2744dda551047d37ee31bb"
     },
     "native-oracle-coverage.json": {
       "additional": 164,
