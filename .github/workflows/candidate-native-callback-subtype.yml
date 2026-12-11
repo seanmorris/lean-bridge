@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-native-callback-subtype/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-callback-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-subtype/{0}', github.sha)) }}
     name: Installed C11 and C++20 callback Subtypes
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -29,7 +29,9 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            schema
             tests/helpers
+            tests/fixtures
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -58,7 +60,9 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-native-subtype-relocation-checks.mjs
-          node ../verifier/scripts/run-candidate-native-callback-subtype.mjs "$PWD" --preflight
+          mode=()
+          if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--successor); fi
+          node ../verifier/scripts/run-candidate-native-callback-subtype.mjs "$PWD" --preflight "${mode[@]}"
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Run both independent builds and both relocated native callers
         id: builds
@@ -70,7 +74,9 @@ jobs:
           export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-native-callback-subtype.mjs "$PWD" "$GITHUB_WORKSPACE/native"
+          mode=()
+          if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--successor); fi
+          node ../verifier/scripts/run-candidate-native-callback-subtype.mjs "$PWD" "$GITHUB_WORKSPACE/native" "${mode[@]}"
       - name: Retain the native comparison, original callers and relocation logs
         if: ${{ !cancelled() && (steps.builds.outcome == 'success' || steps.builds.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
@@ -107,7 +113,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: native-callback-subtype-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
-          path: native/second/evidence/ordinary/handoff/
+          path: native/second/evidence/ordinary/handoff/${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'package-set-receipt.json*' || '' }}
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
@@ -116,7 +122,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: native-callback-subtype-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
-          path: native/second/evidence/reviewed/handoff/
+          path: native/second/evidence/reviewed/handoff/${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'package-set-receipt.json*' || '' }}
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
