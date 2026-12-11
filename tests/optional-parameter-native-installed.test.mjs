@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
-	access, lstat, mkdir, mkdtemp, readFile, rename, rm
+	access, lstat, mkdir, mkdtemp, readFile, rm
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -18,6 +18,7 @@ import {
 	copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment
 	, runCopied
 } from "./helpers/copied-fixture-install.mjs";
+import { moveCopiedClient } from "./helpers/copied-native-loader.mjs";
 import { verifyFinContainerEdgeArchiveClosure } from "./helpers/fin-container-edge-closure.mjs";
 import {
 	optionalParameterNativeProfiles
@@ -78,6 +79,7 @@ for(const route of routes) test(
 			const outputRoot = join(prepared.directory, "release");
 			const built = await buildCanonicalProject({
 				projectRoot: prepared.projectRoot, outputRoot
+				, cache: {policy: "off", directory: null}
 				, targets: optionalParameterNativeProfiles, environment
 			}).catch(error => {
 				error.message += `: ${JSON.stringify(error.details)}`;
@@ -139,8 +141,8 @@ for(const route of routes) test(
 			const root = join(consumerRoot, profile);
 			const executableSha256 = sha256(await readFile(join(root, "consumer")));
 			const relocated = join(consumerRoot, `${profile}-relocated`);
-			await rename(root, relocated);
-			await assert.rejects(access(root), { code: "ENOENT" });
+			const deployment = await moveCopiedClient(root, relocated, `${pkg.name}-${pkg.version}-${profile}`
+				, `optional-parameter-${profile}:${checks[profile]}\n`);
 			const installed = join(relocated
 				, `${pkg.name}-${pkg.version}-${profile}`);
 			const closure = await verifyFinContainerEdgeArchiveClosure({
@@ -155,12 +157,6 @@ for(const route of routes) test(
 				? /#define defaults_present\(\.\.\.\).*defaults_present_default_0/u
 				: optionalParameterCppPattern(route);
 			assert.match(header.toString(), expectedHeader);
-			const run = await runCopied(join(relocated, "consumer"), [], relocated, {
-				...copiedCleanEnvironment, LD_LIBRARY_PATH: join(installed, "lib")
-			});
-			assert.equal(run.stderr, "");
-			assert.equal(run.stdout
-				, `optional-parameter-${profile}:${checks[profile]}\n`);
 			assert.equal(sha256(await readFile(join(relocated, "consumer")))
 				, executableSha256);
 			assert.equal(await readFile(join(relocated, `consumer.${extension}`), "utf8")
@@ -201,7 +197,7 @@ for(const route of routes) test(
 				, offlineInstall: observation.offlineInstall
 				, compilerFreePath: observation.compilerFreePath
 				, consumerSha256: sha256(source), headerSha256: sha256(header)
-				, executableSha256, explicitHostNull
+				, executableSha256, deployment, explicitHostNull
 				, ...closure
 				, executions: [
 					{ checks: checks[profile], relocated: false }

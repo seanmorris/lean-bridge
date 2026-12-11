@@ -10,7 +10,7 @@ import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
-import { runCopiedNativeClient } from "./helpers/copied-native-loader.mjs";
+import { moveCopiedClient, runCopiedNativeClient } from "./helpers/copied-native-loader.mjs";
 import { variantRun } from "./helpers/variant-sdk-relocation.mjs";
 
 test("copied native replays use the real bin/lib layout without a fixture-supplied loader path", {skip: process.platform!=="linux"||process.arch!=="x64"},async t=>{
@@ -19,7 +19,7 @@ test("copied native replays use the real bin/lib layout without a fixture-suppli
 	for(const dir of [lib,join(share,"component"),join(app,"bin")])await mkdir(dir,{recursive: true});
 	await symlink("package/lib",join(app,"lib"));await symlink("bin/consumer",join(app,"consumer"));
 	const compile=args=>execFileSync("/usr/bin/cc",args,{cwd: root,env: {PATH: "/usr/bin:/bin"},timeout: 30000});
-	const names=["libcomponent_fixture.so","libadapter.so","libleanshared.so","liblean_bridge_native.so"],files={};
+	const names=["libcomponent_fixture.so","libadapter.so","libleanshared.so","liblean_bridge_native.so","libfixture_wasmtime.so","libwasmtime.so"],files={};
 	for(const [i,name] of names.entries())
 	{
 		await writeFile(join(root,"unit.c"),"int value"+i+"(void){return "+i+";}\n");
@@ -31,11 +31,15 @@ test("copied native replays use the real bin/lib layout without a fixture-suppli
 	await writeFile(join(share,"native-c-adapter.json"),JSON.stringify({library: names[1]}));
 	await writeFile(join(root,"main.c"),"extern int value1(void);int main(void){return value1()!=1;}\n");
 	compile(["main.c","-Wl,--no-as-needed","-L",lib,...names.map(n=>"-l:"+n),"-Wl,-rpath,$ORIGIN/../lib","-o",join(app,"bin/consumer")]);
-	assert.equal((await runCopiedNativeClient(app,sdk)).stderr,"");await rename(app,moved);
-	assert.equal((await runCopiedNativeClient(moved,join(moved,"package"))).stderr,"");
-	await mkdir(join(app,"package/lib"),{recursive: true});
-	for(const n of names)await link(join(moved,"package/lib",n),join(app,"package/lib",n));
-	assert.equal((await runCopiedNativeClient(moved,join(moved,"package"))).stderr,"");
+	assert.equal((await runCopiedNativeClient(app,sdk)).stderr,"");
+	await writeFile(join(sdk,"lean-bridge-package.json"),JSON.stringify({ecosystem: "wit-wasi",kind: "lean-bridge-ordinary-wit-package",files}));
+	await writeFile(join(sdk,"native-wit-adapter.json"),JSON.stringify({library: "missing.so"}));
+	await assert.rejects(runCopiedNativeClient(app,sdk),/Missing provider missing.so/u);
+	await writeFile(join(sdk,"native-wit-adapter.json"),JSON.stringify({library: names[4]}));
+	const stages=await moveCopiedClient(app,moved,"package","");
+	assert.deepEqual(stages.moved,stages.reoccupied);
+	assert.equal(stages.installed.providers[names[5]].file,"original app/package/lib/libwasmtime.so");
+	assert.equal(stages.moved.providers[names[5]].file,"moved app/package/lib/libwasmtime.so");
 	compile(["main.c","-L",join(app,"package/lib"),"-l:libadapter.so","-Wl,-rpath,"+join(app,"package/lib"),"-o",join(moved,"bin/consumer")]);
 	await assert.rejects(runCopiedNativeClient(moved,join(moved,"package")),/ORIGIN/u);
 });
