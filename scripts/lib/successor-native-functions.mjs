@@ -15,22 +15,31 @@ export const functionsTest="tests/helpers/c-wit-application-installed.mjs",funct
 export const functionsTrees={ordinary: "633f04dc4cfdb1a48928e1ff6fd56aca82c0edfb0ac8762a60f85c172a156472",reviewed: "09727ad7f8181bdb4bcc3da507f86b504391db3202f0f7554640fa3e7c85648f"};
 export const functionsAuthor="a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
+const publicSources={
+	"tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe"
+	, "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+	, "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6"
+	, "tariff-application.cpp": "2b60b91cd0cea6bf6a02ed098255835ce63b44f726d2b4b7aa21473eba1f779c"
+	, "tariff-cpp-probe.cpp": "a3b8242370c8225e4e760f9f6eee302959deb097aa481a76df2df3da9cb9625f"
+};
 const expected=cpp=>(cpp?["expired","forwarded:42","forward","after-failure:43","nested","ticket:42:43","ticket42","ticket:71:72","ticket71","fresh","identities:1,1,1,1,1,1,0"]:["expired:1","forward:1","reply:1","nested:1","failure:1","control:1","exchange:42:43","ticket42:1","exchange:71:72","ticket71:1","afterShutdown:0"]).join("\n");
 /**
  * Verify both toolchains executed the unmodified public consumer and resolved the intended SDK at every move.
  *
  * @param row - One producer observation.
  * @param m - Manifest from the actual installed tarball.
- * @param read - Read a public source file from the immutable product.
+ * @param read - Additionally compare original public Git sources during initial receipt replay.
  */
 export function checkFunctionsDeployment(row,m,read)
 {
 	const host=row.target,cpp=host==="cpp",wit=host==="wit-wasi",out=expected(cpp);assert.ok(functionsHosts.includes(host));
 	const names=cpp?["tariff-application.cpp","tariff-cpp-probe.cpp"]:["tariff-application-function.c","tariff-ticket-exchange.c","tariff-application-observer.c"];
-	const src=Object.fromEntries(names.map(n=>[n,sha256(read("tests/fixtures/structured-types/"+n))]));
+	const src=Object.fromEntries(names.map(n=>[n,publicSources[n]]));
+	if(read)for(const n of names)assert.equal(sha256(read("tests/fixtures/structured-types/"+n)),src[n]);
 	if(cpp)src["CMakeLists.txt"]=row.deployment.cmakeSha256;
 	assert.deepEqual(row.sources,src);assert.equal(row.output,out);hex(row.deployment.cmakeSha256);
 	const files=Object.keys(m.files).filter(p=>/^lib\/[^/]+\.so(?:\.\d+)*$/u.test(p)).sort();assert.equal(files.length,wit?6:5);
+	for(const f of files)hex(m.files[f].sha256);
 	assert.ok(files.includes("lib/libgmp.so.10")&&files.includes("lib/liblean_bridge_native.so")&&files.includes("lib/libleanshared.so"));
 	assert.equal(files.filter(p=>/^lib\/libcomponent_[0-9a-f]{20}\.so$/u.test(p)).length,1);if(wit)assert.ok(files.includes("lib/libwasmtime.so"));
 	assert.equal(row.clientSha256,row.deployment.binaries.pkgConfig);assert.deepEqual(Object.keys(row.deployment.binaries).sort(),["cmake","pkgConfig"]);

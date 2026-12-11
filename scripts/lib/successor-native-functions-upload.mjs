@@ -6,7 +6,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {leasedClosureFieldReviewedIr} from "../../tests/helpers/owned-aggregate-fixture.mjs";
 import {managedExchangeContract} from "./candidate-exchange-placements.mjs";
-import {functionsHarness,functionsHosts,functionsProduct,functionsRoutes,functionsTest,functionsTrees,inspectNativeFunctions} from "./successor-native-functions.mjs";
+import {checkFunctionsDeployment,functionsHarness,functionsHosts,functionsProduct,functionsRoutes,functionsTest,functionsTrees,inspectNativeFunctions} from "./successor-native-functions.mjs";
 
 export const nativeFunctionsLane={
 	verifier: "87afce88b7c29edeebcb4ef82f1b08a93a4706d8"
@@ -65,11 +65,13 @@ export async function replayNativeFunctions(root,events,read)
 {
 	const bytes=await readFile(join(root,"comparison.json")),c=JSON.parse(bytes),lane=nativeFunctionsLane;
 	assert.equal(bytes.toString(),canonicalJson(c));assert.deepEqual([c.product,c.harness,c.verifier,c.test],[functionsProduct,functionsHarness,lane.verifier,sha256(read(functionsHarness,functionsTest))]);
-	const inventory=["comparison.json"],order=[],taps={};
+	const inventory=["comparison.json"],order=[],taps={},observations={};
 	for(const pass of passes)
 	{
 		const dir=join(root,pass),rows=await inspectNativeFunctions(dir,p=>read(functionsProduct,p),join(root,"first"));
 		assert.deepEqual(rows,c.rows.map((r,i)=>({...r,report: c.reports[pass][i]})));
+		observations[pass]=await Promise.all(rows.map(r=>readFile(join(dir,"reports",r.route+"."+r.host+".json"),"utf8").then(JSON.parse)));
+		assert.deepEqual(observations[pass].map(hash),c.reports[pass]);
 		taps[pass]=sha256(await readFile(join(dir,"run.tap")));inventory.push(join(pass,"run.tap"),join(pass,"reports/pair.json"));
 		for(const route of functionsRoutes)
 		{
@@ -89,7 +91,7 @@ export async function replayNativeFunctions(root,events,read)
 	}
 	const comparison=sha256(bytes);order.push("Native functions paired "+comparison);
 	assert.deepEqual(events.filter(l=>/^Native functions (first |second |paired )/u.test(l)),order);
-	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());return {...c,taps,comparison,positions: nativeFunctionPositions(c.rows)};
+	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());return {...c,taps,comparison,observations,positions: nativeFunctionPositions(c.rows)};
 }
 /**
  * Recheck the exact original run identity, sealed comparison and only the five measured sites for each SDK.
@@ -103,11 +105,19 @@ export function verifiedNativeFunctionPositions(r)
 	assert.match(hosted.digest,/^sha256:[0-9a-f]{64}$/u);hex(hosted.log);hex(test);
 	assert.ok(Number.isSafeInteger(hosted.upload)&&hosted.upload>0&&Number.isSafeInteger(hosted.bytes)&&hosted.bytes>0&&hosted.bytes<=lane.maxMiB*1024**2);
 	assert.equal(hash({product,harness,verifier,test,roots,rows,reports}),r.comparison);
-	for(const obj of [r.taps,roots,reports])assert.deepEqual(Object.keys(obj).sort(),passes);
+	for(const obj of [r.taps,roots,reports,r.observations])assert.deepEqual(Object.keys(obj).sort(),passes);
 	for(const pass of passes)
 	{
 		hex(r.taps[pass]);assert.equal(reports[pass].length,6);reports[pass].forEach(hex);
 		assert.deepEqual(Object.keys(roots[pass]).sort(),functionsRoutes);Object.values(roots[pass]).forEach(hex);
+		assert.deepEqual(r.observations[pass].map(hash),reports[pass]);
+		for(const [i,obs] of r.observations[pass].entries())
+		{
+			const row=rows[i],providers=r.observations.first[i].deployment.stages.installed.pkgConfig.providers;
+			const files=Object.fromEntries(Object.entries(providers).map(([name,lib])=>["lib/"+name,{sha256: lib.sha256}]));
+			assert.deepEqual([obs.route,obs.target,obs.archive,obs.receiptSha256,obs.bindingIrSha256,obs.runtimeIdentity],[row.route,row.host,row.archive,row.receipt,row.binding,row.runtime]);
+			checkFunctionsDeployment(obs,{files});
+		}
 	}
 	assert.equal(new Set(passes.flatMap(p=>Object.values(roots[p]))).size,4);
 	const ids=nativeFunctionPositions(rows);assert.deepEqual(r.positions,ids);return ids;
