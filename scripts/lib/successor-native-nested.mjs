@@ -39,20 +39,45 @@ export async function nestedReference(route)
 export async function inspectNestedSdk(folder,route,read,visit,blobs=folder)
 {
 	const ref=await nestedReference(route),expected=review("full"),configuration=config(route,"full");
+	return inspectStockValueSdk(folder,route,visit,blobs,{
+		name: pkgName,expected,configuration,tree: nestedTrees[route]
+		, module: "NestedCheckedRecords"
+		, lean: read("tests/fixtures/onboarding/nested-checked-records/NestedCheckedRecords.lean")
+		, source: nestedFieldLean
+		, witness: (ir,profile,header)=>{
+			assert.equal(hashBindingIr(ir),ref.build.bindingIrSha256);
+			const caller=Buffer.from((route==="reviewed"?'#define NESTED_PARAMETER_PREFIX "value"\n':"")+read("tests/fixtures/nested-checked-record-consumers/"+profile+"."+profile).toString());
+			const sites=nativeNestedWitness(ir,profile,"full",header.toString(),caller.toString()),old=ref.callers[profile],values=counts[profile].full;
+			assert.deepEqual([sha256(caller),sha256(header),sites,values],[old.source,old.header,old.positions,ref.facts.counts[profile]]);
+			return {caller,sites,values,stdout: canonicalJson(values),checks: values.checks};
+		}
+	});
+}
+/**
+ * Bind one author model, its two complete prepared packages and their stock C/C++ executions.
+ *
+ * @param folder - This author's independent build folder.
+ * @param route - Ordinary or reviewed author.
+ * @param visit - Run or replay the public clients.
+ * @param blobs - Physical archive folder, after second-build deduplication.
+ * @param spec - Pinned inputs and the API-specific caller/signature check.
+ */
+export async function inspectStockValueSdk(folder,route,visit,blobs,spec)
+{
+	const {name,expected,configuration}=spec;
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(folder,"handoff/package-set-receipt.json"),artifactRoot: join(blobs,"handoff")});
 	assert.deepEqual(receipt.packages.map(p=>p.target).sort(),nestedHosts);assert.equal(result.archives,2);
 	const modelBytes=await readFile(join(folder,"model.json")),model=JSON.parse(modelBytes),ir=model.bindingIr,si=model.sourceIdentity;
-	assert.equal(si.sourceTreeSha256,nestedTrees[route]);
+	assert.equal(si.sourceTreeSha256,spec.tree);
 	assert.equal(modelBytes.toString(),canonicalJson(model));assert.equal(reviewedContractDifference(expected,ir),null);
-	assert.equal(model.bindingIrSha256,ref.build.bindingIrSha256);assert.equal(hashBindingIr(ir),model.bindingIrSha256);
+	assert.equal(hashBindingIr(ir),model.bindingIrSha256);
 	assert.deepEqual([si.sourceTreeSha256,si.exportConfigurationSource,si.reviewedBindingIr?.source??null],[receipt.source.treeSha256,canonicalJson(configuration),route==="ordinary"?null:canonicalJson(expected)]);
-	const lean=read("tests/fixtures/onboarding/nested-checked-records/NestedCheckedRecords.lean");
-	assert.equal(sha256(lean),nestedFieldLean);assert.deepEqual(si.modules.filter(x=>x.module==="NestedCheckedRecords").map(x=>x.source.sha256),[nestedFieldLean]);
+	assert.equal(sha256(spec.lean),spec.source);assert.deepEqual(si.modules.filter(x=>x.module===spec.module).map(x=>x.source.sha256),[spec.source]);
 	const rows=[];
 	for(const pkg of receipt.packages)
 	{
-		const profile=pkg.target,c=profile==="c",[a]=pkg.artifacts,stem=pkgName+"-1.0.0-"+profile;
-		assert.deepEqual([pkg.name,pkg.version,pkg.ecosystem,pkg.profile,pkg.role,pkg.runtimeDelivery,pkg.requires,pkg.artifacts.length,a.path],[pkgName,"1.0.0",profile,"native-library-v1","component","embedded",[],1,"archives/"+stem+".tar.gz"]);
+		const profile=pkg.target,c=profile==="c",[a]=pkg.artifacts,stem=name+"-1.0.0-"+profile;
+		assert.deepEqual([pkg.name,pkg.version,pkg.ecosystem,pkg.profile,pkg.role,pkg.runtimeDelivery,pkg.requires,pkg.artifacts.length,a.path],[name,"1.0.0",profile,"native-library-v1","component","embedded",[],1,"archives/"+stem+".tar.gz"]);
 		const archive=await readFile(join(blobs,"handoff",a.path)),files=readClosedPackageTarGz(archive,{root: stem});
 		const raw=files.get("lean-bridge-package.json"),m=JSON.parse(raw),share="share/lean-bridge/";
 		assert.deepEqual([m.name,m.version,m.ecosystem,m.glibcMinimumVersion,m.bindingIrSha256,m.runtimeIdentity],[pkg.name,pkg.version,profile,"2.38",model.bindingIrSha256,pkg.runtimeIdentity]);
@@ -61,17 +86,14 @@ export async function inspectNestedSdk(folder,route,read,visit,blobs=folder)
 		{const b=files.get(p);assert.deepEqual({bytes: b.length,sha256: sha256(b)},id,p);}
 		assert.deepEqual(files.get(share+"component/model.json"),modelBytes);assert.deepEqual(JSON.parse(files.get(share+"component/binding-ir.json")),ir);
 		assert.equal(sha256(files.get(share+"runtime.json")),pkg.runtimeIdentity);
-		const header=files.get(c?"include/detail/nestedcheckedrecords_gmp.h":"include/nestedcheckedrecords.hpp");
-		const caller=Buffer.from((route==="reviewed"?'#define NESTED_PARAMETER_PREFIX "value"\n':"")+read("tests/fixtures/nested-checked-record-consumers/"+profile+"."+profile).toString());
-		const sites=nativeNestedWitness(ir,profile,"full",header.toString(),caller.toString()),old=ref.callers[profile];
-		assert.deepEqual([sha256(caller),sha256(header),sites],[old.source,old.header,old.positions]);
+		const header=files.get(c?"include/detail/"+name+"_gmp.h":"include/"+name+".hpp");
+		const {caller,sites,values,stdout,checks}=spec.witness(ir,profile,header);
 		const loaded=Object.keys(m.files).filter(p=>/^lib\/libcomponent_[0-9a-f]{20}\.so$/u.test(p));assert.equal(loaded.length,1);
-		const libraries=[basename(loaded[0]),"libnestedcheckedrecords.so","liblean_bridge_native.so","libleanshared.so",...c?["libnestedcheckedrecords_gmp.so","libgmp.so.10"]:[]].sort();
-		const selected=Object.fromEntries(libraries.map(n=>[n,m.files["lib/"+n].sha256])),values=counts[profile].full;
-		assert.deepEqual(values,ref.facts.counts[profile]);
-		const row={profile,path: route==="ordinary"?"ordinary-source":"reviewed-ir",archive: a,receipt: result.receiptSha256,tree: si.sourceTreeSha256,model: sha256(modelBytes),caller: old.source,header: old.header,binding: model.bindingIrSha256,runtime: pkg.runtimeIdentity,manifest: sha256(raw),libraries,sites,checks: values.checks,stdout: sha256(canonicalJson(values))};
+		const libraries=[basename(loaded[0]),"lib"+name+".so","liblean_bridge_native.so","libleanshared.so",...c?["lib"+name+"_gmp.so","libgmp.so.10"]:[]].sort();
+		const selected=Object.fromEntries(libraries.map(n=>[n,m.files["lib/"+n].sha256]));
+		const row={profile,path: route==="ordinary"?"ordinary-source":"reviewed-ir",archive: a,receipt: result.receiptSha256,tree: si.sourceTreeSha256,model: sha256(modelBytes),caller: sha256(caller),header: sha256(header),binding: model.bindingIrSha256,runtime: pkg.runtimeIdentity,manifest: sha256(raw),libraries,sites,checks,stdout: sha256(stdout)};
 		files.clear();const trial=await visit({row,archive,caller,values});
-		checkValueTrial(trial,row,"nested-records",selected);rows.push({row,trial});
+		checkValueTrial(trial,row,name,selected);rows.push({row,trial});
 	}
 	return rows;
 }
