@@ -7,13 +7,13 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'Reproducible PHP-Wasm iterator packages in Node and Chromium' || 'Install the recursive record by name in Node and Chromium' }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-zend-pulls/{0}', github.sha)) }}
+    name: ${{ !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'Reproducible PHP-Wasm iterator packages in Node and Chromium' || 'Install the recursive record by name in Node and Chromium' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
-      PULLS: ${{ startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'yes' || 'no' }}
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      PULLS: ${{ !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'yes' || 'no' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-zend-pulls/') && 'c601940973e36c37c08b118f29538180f435b2ae' || startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -46,8 +46,8 @@ jobs:
         with:
           path: candidate
           ref: ${{ env.CANDIDATE }}
-          # Seven changes since the original fixture pin; no full checkout of history or evidence.
-          fetch-depth: ${{ env.PULLS == 'yes' && 8 || 1 }}
+          # The five author inputs are independently content-pinned; no historical checkout.
+          fetch-depth: 1
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -72,6 +72,7 @@ jobs:
           if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          if [[ "$PULLS" = yes ]]; then node ../verifier/scripts/check-zend-pulls-authors.mjs . "$CANDIDATE"; fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-npm-install-checks.mjs
       - name: Install the locked PHP-Wasm SDK and Chromium
@@ -167,7 +168,9 @@ jobs:
           export LEAN_BRIDGE_PHP_INPUTS="$PWD/build/zend-compiler/php-wasm-compiler-inputs"
           tarball="$RUNNER_TEMP/php-wasm-0.1.0.tgz"
           curl --fail --silent --show-error --retry 2 --proto '=https' --max-time 180 --max-filesize 150000000 -o "$tarball" https://registry.npmjs.org/php-wasm/-/php-wasm-0.1.0.tgz
-          node ../verifier/scripts/qualify-successor-php-wasm-iterators.mjs . "$GITHUB_WORKSPACE/zend-pulls" "$tarball"
+          mode=()
+          if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--unified); fi
+          node ../verifier/scripts/qualify-successor-php-wasm-iterators.mjs . "$GITHUB_WORKSPACE/zend-pulls" "$tarball" "${mode[@]}"
       - name: Retain iterator package sets, original producer logs and installed checks
         if: ${{ !cancelled() && env.PULLS == 'yes' }}
         uses: actions/upload-artifact@v7

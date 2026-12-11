@@ -5,10 +5,12 @@ import {mkdir,readFile,realpath,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {priorPullsProduct,pullsProduct} from "./lib/candidate-zend-pulls-project.mjs";
 
-const [product,output,tarball,...extra]=process.argv.slice(2);
-assert.ok(product && output && tarball && !extra.length,"Expected product checkout, new output directory and original php-wasm npm tarball");
-const revision="a80084ffba10e1209dadb752e57b35220d083a51",cwd=await realpath(product),out=resolve(output);
+const [product,output,tarball,mode,...extra]=process.argv.slice(2);
+assert.ok(product && output && tarball && !extra.length && (mode===undefined||mode==="--unified"),"Expected product checkout, new output directory and original php-wasm npm tarball [--unified]");
+const revision=mode?pullsProduct:priorPullsProduct,cwd=await realpath(product),out=resolve(output);
+assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),revision);
 const scripts=fileURLToPath(new URL(".",import.meta.url)),pins={revision,routes: {}};
 await mkdir(out);
 for(const route of ["ordinary-source","reviewed-ir"])
