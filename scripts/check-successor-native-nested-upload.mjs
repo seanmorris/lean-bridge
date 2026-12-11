@@ -1,0 +1,18 @@
+/** @file Verify complete original nested record releases and both physically moved C/C++ clients. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {writeFile} from "node:fs/promises";
+import {resolve} from "node:path";
+import {fileURLToPath} from "node:url";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
+import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
+import {nestedProduct} from "./lib/successor-native-nested.mjs";
+import {nestedSdkLane as lane,replayNestedSdk,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
+
+const [out,zip,...extra]=process.argv.slice(2);assert.ok(out&&!extra.length,"Expected a new receipt path and optionally an original ZIP");
+const {a,events,log}=singleSuccessorUpload(lane),repo=fileURLToPath(new URL("..",import.meta.url)),read=p=>execFileSync("git",["-C",repo,"show",nestedProduct+":"+p]);
+const checked=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>replayNestedSdk(root,events,read));
+const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
+const result={scope: "successor-stock-nested-records",hosted,...checked};await verifiedNestedSdkPositions(result);
+await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log("Verified 20 nested C and C++ deployment positions");

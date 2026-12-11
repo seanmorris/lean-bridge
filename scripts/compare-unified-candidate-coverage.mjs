@@ -17,6 +17,7 @@ import {variantOrigin,verifiedVariantPositions} from "./lib/successor-variant-sd
 import {ownedWitOrigin,verifiedOwnedWitPositions} from "./lib/successor-owned-wit-upload.mjs";
 import {recursiveWitOrigin,verifiedRecursiveWitPositions} from "./lib/successor-recursive-wit-upload.mjs";
 import {nativeFunctionsLane,verifiedNativeFunctionPositions} from "./lib/successor-native-functions-upload.mjs";
+import {nestedSdkLane,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const listRemaining=output==="--remaining";if(listRemaining)assert.equal(mode,undefined);
@@ -71,6 +72,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["wit-ownership-hosted.json","wit-ownership","deployment",ownedWitOrigin.run,verifiedOwnedWitPositions]
 	, ["wit-recursive-sdk-hosted.json","wit-recursive-sdk","deployment",recursiveWitOrigin.run,verifiedRecursiveWitPositions]
 	, ["native-functions-hosted.json","c-cpp-wit-application-functions","installed",nativeFunctionsLane.run,verifiedNativeFunctionPositions]
+	, ["native-nested-sdk-hosted.json","c-cpp-nested-records","deployment",nestedSdkLane.run,verifiedNestedSdkPositions]
 ]) {
 	try
 	{await readFile(join(folder,file));}
