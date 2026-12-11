@@ -3,7 +3,7 @@
  *
  * @file
  */
-import { nativeCType, nativeObjectType, nativeTypeKey, nativeCallbackDefault, nativeResourceReplyArgument, nativeAcceptsHostCallback } from "../../build/native-model.mjs";
+import { nativeCType, nativeObjectType, nativeTypeKey, nativeCallbackDefault, nativeResourceReplyArgument, nativeAcceptsHostCallback, nativeReplyRejectedSymbol } from "../../build/native-model.mjs";
 import { validateNativeRepresentation } from "../../analyze/native-types.mjs";
 import { fixedPlatformInteger } from "../../abi/component-scalars.mjs";
 import { perlCopiedAliases, perlAliasApiDocs, perlAliasPod } from "./copied-aliases.mjs";
@@ -554,7 +554,7 @@ const structuralConstructorGuard = (type, refinement, value, symbol, name, depth
 	if(type.kind === "result") return `{ lean_inc(${value}); if (lb_t${nativeTypeKey(type)}_has(${value})) { ${project(0)} } else { ${project(1)} } }`;
 	throw new TypeError(`${name}: unsupported structural constructor transport`);
 };
-const publicXsub = (name, symbol, parameters, result, refinements = null, names = []) => {
+const publicXsub = (name, symbol, parameters, result, refinements, names, finish) => {
 	const refined = (refinements?.parameters ?? []).map((refinement, index) => [refinement, index]).filter(([refinement]) => refinement);
 	const parameterContext = {
 		values: parameters.map((_, index) => `a${index}`), names
@@ -598,7 +598,7 @@ ${name}(...)
     ${parameters.map((type, i) => retain(type, `a${i}`)).join(" ")}
     ${call}
     ${nativeObjectType(result) ? "lbp_keep(scope, result);" : ""}
-    lbp_finish(aTHX_ scope);
+    ${finish}(aTHX_ scope);
     lbp_component_ready(aTHX);
     SV *out = ${write(result)}(aTHX_ scope, result);
     lbp_component_ready(aTHX);
@@ -669,7 +669,17 @@ export const generatePerlBindingPackage = (model, receipt) => {
 	const structuredCallables = model.types.some(type => type.kind === "callback"
 		&& [...type.parameters, type.result].some(value =>
 			["array", "host-null", "list", "option", "result", "tuple", "record", "variant"].includes(value.kind)));
+	const takeRejected = model.types.some(t => t.kind === "callback" && t.reply) ? nativeReplyRejectedSymbol(model) : null;
+	const replyError = '"Lean rejected a host callback result outside its Fin bound"';
+	const finish = takeRejected ? "lbp_finish_checked" : "lbp_finish";
 	const lines = ['#include "runtime.h"', '#include "component.h"'
+		, ...takeRejected ? [`extern int ${takeRejected}(void);
+static void lbp_finish_checked(pTHX_ lbp_scope *scope) {
+  /* Consume even when finish rethrows an earlier Perl exception. */
+  int rejected = ${takeRejected}();
+  lbp_finish(aTHX_ scope);
+  if (rejected) croak(${replyError});
+}`] : []
 		, `static void lbp_component_ready(pTHX) {
   if (!lean_bridge_native_component_ready(${q(`${model.component.id}:${receipt.nativeLibrary.sha256}`)})) croak("Lean runtime is not ready or has been retired");
 }`
@@ -698,7 +708,7 @@ export const generatePerlBindingPackage = (model, receipt) => {
     }`);
 	}
 	lines.push(`MODULE = ${model.moduleName}    PACKAGE = ${model.moduleName}`, "PROTOTYPES: DISABLE", "");
-	for(const item of model.exports) lines.push(publicXsub(item.publicName, item.symbol, item.parameters.map(p => p.type), item.result, item.refinements ?? null, perlParameterNames(model, item)));
+	for(const item of model.exports) lines.push(publicXsub(item.publicName, item.symbol, item.parameters.map(p => p.type), item.result, item.refinements ?? null, perlParameterNames(model, item), finish));
 	for(const type of hostTrampolines)
 	{
 		lines.push(`
@@ -707,7 +717,9 @@ _callback_${type.key}(...)
   PPCODE:
     lbp_invocation *invocation = lbp_callback_current(aTHX);
     lbp_component_ready(aTHX);
-    if (invocation->callback->invoker != cv) croak("wrong generated callback converter");
+    if (invocation->callback->invoker != cv) croak("wrong generated callback converter");${takeRejected ? `
+    /* The runtime catches this converter exception before any application code runs. */
+    if (${takeRejected}()) croak(${replyError});` : ""}
     lb_callback_frame_${type.key} *frame = invocation->frame;
     LBP_ENTER();
     ${type.parameters.map((p, i) => p.kind === "resource"
@@ -737,7 +749,7 @@ _callback_${type.key}(...)
 		lines.push(`MODULE = ${model.moduleName}    PACKAGE = ${typeClass(model, type)}`
 			, publicXsub("call", `lb_t${type.key}_call`, [type, ...type.parameters]
 				, type.result, refinements
-				, ["closure", ...type.parameters.map((_, index) => `arg${index}`)]));
+				, ["closure", ...type.parameters.map((_, index) => `arg${index}`)], finish));
 	}
 	lines.push(`BOOT:\n  lbp_check_interpreter(aTHX);\n  extern lean_object *${receipt.initializer}(uint8_t);\n  if (!lean_bridge_native_component_initialize(${q(`${model.component.id}:${receipt.nativeLibrary.sha256}`)}, (lean_bridge_native_initializer)${receipt.initializer})) croak("Lean component initialization failed");\n`);
 	const pm = [`package ${model.moduleName};`

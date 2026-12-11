@@ -6,8 +6,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { generatePerlBindingPackage, validatePerlModel } from "../src/backends/perl/generate.mjs";
-import { nativeTypeKey } from "../src/build/native-model.mjs";
-import { finCallbackCompilerModel } from "./helpers/fin-callback-model.mjs";
+import { nativeReplyRejectedSymbol, nativeTypeKey } from "../src/build/native-model.mjs";
+import { finCallback, finCallbackBound, finCallbackCompilerModel, finCallbackNat } from "./helpers/fin-callback-model.mjs";
 
 const receipt = {
 	library: "libcomponent.so"
@@ -15,6 +15,23 @@ const receipt = {
 	, runtimeIdentity: "c".repeat(64)
 	, initializer: "initialize_FinCallbacks"
 };
+
+test("only components with checked replies observe Lean rejection, before dispatch and after the final call", () => {
+	const nat = finCallbackNat;
+	const reply = {kind: "option", element: finCallbackBound("5"), abi: {...nat.abi, heap: true}};
+	const compiled = finCallbackCompilerModel({maybe: [finCallback([nat], reply), nat], plain: [finCallback([nat], nat), nat]});
+	const render = m => generatePerlBindingPackage({...m, moduleName: "LeanBridge::Digits",
+		exports: m.exports.map(x => ({...x, publicName: x.name.split(".").at(-1)}))}, receipt)["Component.xs"];
+	const xs = render(compiled), take = nativeReplyRejectedSymbol(compiled) + "()";
+	assert.ok(xs.includes("int rejected = " + take + ";\n  lbp_finish(aTHX_ scope);"));
+	for(const converter of xs.split(/\n_callback_[a-f0-9]+\(\.\.\.\)/u).slice(1))
+	{
+		const observe = converter.indexOf("if (" + take + ") croak(");
+		assert.ok(observe >= 0 && observe < converter.indexOf("call_sv(invocation->callback->code"));
+	}
+	assert.match(xs, /\nmaybe\(\.\.\.\)[\s\S]*?lbp_finish_checked\(aTHX_ scope\);/u);
+	assert.ok(!render(finCallbackCompilerModel()).includes("_reply_take_rejected"));
+});
 
 test("Perl admits compiler-checked callback Fin annotations without widening its native schema", () => {
 	const model = finCallbackCompilerModel();
