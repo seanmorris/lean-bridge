@@ -1,0 +1,1566 @@
+{
+  "baseline": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "formerlyMissingInstalled": [
+    "c/host-null/ordinary-source/callback-parameter",
+    "c/host-null/ordinary-source/callback-result",
+    "c/host-null/ordinary-source/field",
+    "c/host-null/ordinary-source/parameter",
+    "c/host-null/ordinary-source/result",
+    "c/host-null/reviewed-ir/callback-parameter",
+    "c/host-null/reviewed-ir/callback-result",
+    "c/host-null/reviewed-ir/field",
+    "c/host-null/reviewed-ir/parameter",
+    "c/host-null/reviewed-ir/result",
+    "cpp/host-null/ordinary-source/callback-parameter",
+    "cpp/host-null/ordinary-source/callback-result",
+    "cpp/host-null/ordinary-source/field",
+    "cpp/host-null/ordinary-source/parameter",
+    "cpp/host-null/ordinary-source/result",
+    "cpp/host-null/reviewed-ir/callback-parameter",
+    "cpp/host-null/reviewed-ir/callback-result",
+    "cpp/host-null/reviewed-ir/field",
+    "cpp/host-null/reviewed-ir/parameter",
+    "cpp/host-null/reviewed-ir/result",
+    "wit-wasi/host-null/ordinary-source/callback-parameter",
+    "wit-wasi/host-null/ordinary-source/callback-result",
+    "wit-wasi/host-null/ordinary-source/field",
+    "wit-wasi/host-null/ordinary-source/parameter",
+    "wit-wasi/host-null/ordinary-source/result",
+    "wit-wasi/host-null/reviewed-ir/callback-parameter",
+    "wit-wasi/host-null/reviewed-ir/callback-result",
+    "wit-wasi/host-null/reviewed-ir/field",
+    "wit-wasi/host-null/reviewed-ir/parameter",
+    "wit-wasi/host-null/reviewed-ir/result"
+  ],
+  "observed": [
+    "c/host-null/ordinary-source/callback-parameter",
+    "c/host-null/ordinary-source/callback-result",
+    "c/host-null/ordinary-source/field",
+    "c/host-null/ordinary-source/parameter",
+    "c/host-null/ordinary-source/result",
+    "c/host-null/reviewed-ir/callback-parameter",
+    "c/host-null/reviewed-ir/callback-result",
+    "c/host-null/reviewed-ir/field",
+    "c/host-null/reviewed-ir/parameter",
+    "c/host-null/reviewed-ir/result",
+    "cpp/host-null/ordinary-source/callback-parameter",
+    "cpp/host-null/ordinary-source/callback-result",
+    "cpp/host-null/ordinary-source/field",
+    "cpp/host-null/ordinary-source/parameter",
+    "cpp/host-null/ordinary-source/result",
+    "cpp/host-null/reviewed-ir/callback-parameter",
+    "cpp/host-null/reviewed-ir/callback-result",
+    "cpp/host-null/reviewed-ir/field",
+    "cpp/host-null/reviewed-ir/parameter",
+    "cpp/host-null/reviewed-ir/result",
+    "rust/host-null/ordinary-source/callback-parameter",
+    "rust/host-null/ordinary-source/callback-result",
+    "rust/host-null/ordinary-source/field",
+    "rust/host-null/ordinary-source/parameter",
+    "rust/host-null/ordinary-source/result",
+    "rust/host-null/reviewed-ir/callback-parameter",
+    "rust/host-null/reviewed-ir/callback-result",
+    "rust/host-null/reviewed-ir/field",
+    "rust/host-null/reviewed-ir/parameter",
+    "rust/host-null/reviewed-ir/result",
+    "wit-wasi/host-null/ordinary-source/callback-parameter",
+    "wit-wasi/host-null/ordinary-source/callback-result",
+    "wit-wasi/host-null/ordinary-source/field",
+    "wit-wasi/host-null/ordinary-source/parameter",
+    "wit-wasi/host-null/ordinary-source/result",
+    "wit-wasi/host-null/reviewed-ir/callback-parameter",
+    "wit-wasi/host-null/reviewed-ir/callback-result",
+    "wit-wasi/host-null/reviewed-ir/field",
+    "wit-wasi/host-null/reviewed-ir/parameter",
+    "wit-wasi/host-null/reviewed-ir/result"
+  ],
+  "provenance": {
+    "attempt": 1,
+    "deploymentUpload": {
+      "bytes": 5595,
+      "digest": "sha256:6f74add139712a1ce8431a6e1bbe1a2833a62d634fb45db5b5bf3caa9ab64a42",
+      "id": 16571227211
+    },
+    "job": 150311450523,
+    "logSha256": "84c88d1b73ea2b08ced85856e6ce43d93fb3d949ce179afc45c6d1476b67e3f4",
+    "run": 48877917885
+  },
+  "records": {
+    "ordinary": {
+      "builds": [
+        {
+          "cache": {
+            "output": "72baf85aacfd872c905680abdae0ed91964990ee752fa795359213014b7bed5a",
+            "policy": "off",
+            "receipt": "9e95dc83bb214cb5ac5f9d87ee952da477e740e5ed89e23083d1ca01139b40da",
+            "root": "cd4cee2a239551e1bd3ab324e7fbe5182b331fc8d534a22e505365359c1dc53b"
+          },
+          "report": "be1212e93c14f865608baff8b208b5519ab1f5f240a5c6bf8837b568d4150323",
+          "tap": "f4fc3501526dfe2a1a38c6ac1c762e88e3d3752f6f7e7a2b329082abed1b3452"
+        },
+        {
+          "cache": {
+            "output": "d9523dc0174b4e2e044af538013f0a8adf8ff38c70acaadff2ef1656ebfa99df",
+            "policy": "off",
+            "receipt": "9e95dc83bb214cb5ac5f9d87ee952da477e740e5ed89e23083d1ca01139b40da",
+            "root": "e3e1f3ec2dba4537bea5a0f47c25cfac4d2ab83549bfda85da64b0e63b38660f"
+          },
+          "report": "be1212e93c14f865608baff8b208b5519ab1f5f240a5c6bf8837b568d4150323",
+          "tap": "a3418808313efc68b5623bdfd5ce8a45394d3bb48ab0cdf5b206777a8319c9fc"
+        }
+      ],
+      "comparison": "d33daa40b656e5d29f67b8f56e430cfe437991bc25a8de557f6998bdd88e160d",
+      "facts": {
+        "artifacts": {
+          "dependency-handoff/rust-dependencies.tar.gz": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "handoff/archives/host-null-demo-1.0.0-c.tar.gz": "c1984c32abd66741c3363b2b6aefcb4d925da20f9c3f9d0d5c7b46cc9264b3e0",
+          "handoff/archives/host-null-demo-1.0.0-cpp.tar.gz": "87fd403876689d2e7edbd8311e8aec7aace0e3114d831a7e55e477cd589cd285",
+          "handoff/archives/host-null-demo-1.0.0-wit-wasi.tar.gz": "5c52b28f4f776c068ed9a37614f905d4d3af29eb31f357a9c3d36a7018c4dfed",
+          "handoff/archives/host-null-demo-1.0.0.crate": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+          "handoff/package-set-receipt.json": "9e95dc83bb214cb5ac5f9d87ee952da477e740e5ed89e23083d1ca01139b40da",
+          "handoff/package-set-receipt.json.sha256": "49d92ed3cf79ece9610d8c3bcab0e2805630f96c541a34f24dd3afc391a45e0b"
+        },
+        "binding": "e03e2c2babb75ec6a3c1225e2784f4d1edf101152be94019b0eff611f6630fa4",
+        "model": "753286a6e5ca152122738310adda7ede857e46d6ae509eaa125b0925611a1e2a",
+        "receipt": "9e95dc83bb214cb5ac5f9d87ee952da477e740e5ed89e23083d1ca01139b40da",
+        "semantic": "ea3c9a16213e2637a9aef2daebff213123e59438bd5de66c6baf129697f49e58",
+        "tree": "50708b5f852847f4c217833e69da2aeaa2c80dfd786325aa6363fba72cf49365"
+      },
+      "local": {
+        "cmake": {
+          "receipt": "9e95dc83bb214cb5ac5f9d87ee952da477e740e5ed89e23083d1ca01139b40da",
+          "results": {
+            "c/config": {
+              "archive": "c1984c32abd66741c3363b2b6aefcb4d925da20f9c3f9d0d5c7b46cc9264b3e0",
+              "built": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "firstFailure": null,
+              "installed": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "4ea36d958a961b509b1dc59ff9378f99626fdae5f7ad9e47f5528caabc447a0f",
+              "relocated": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "c/pkg-config": {
+              "archive": "c1984c32abd66741c3363b2b6aefcb4d925da20f9c3f9d0d5c7b46cc9264b3e0",
+              "built": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "firstFailure": null,
+              "installed": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "fdcaeb48a81539511d64737cdbfe3628fc958356d77cc9b0bf29ccc1fba6b523",
+              "relocated": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "cpp/config": {
+              "archive": "87fd403876689d2e7edbd8311e8aec7aace0e3114d831a7e55e477cd589cd285",
+              "built": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "firstFailure": null,
+              "installed": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "c4810bcbd19c02d534d9c6afcdac5fa9f6916ac7f992d0e6a8e409a07c2f69bf",
+              "relocated": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "cpp/pkg-config": {
+              "archive": "87fd403876689d2e7edbd8311e8aec7aace0e3114d831a7e55e477cd589cd285",
+              "built": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "firstFailure": null,
+              "installed": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "31afb7254968c29f840f478bb2bf900a154be699f2861f13f381594ca047a27e",
+              "relocated": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "wit-wasi/pkg-config": {
+              "archive": "5c52b28f4f776c068ed9a37614f905d4d3af29eb31f357a9c3d36a7018c4dfed",
+              "built": {
+                "checks": 51,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+              "firstFailure": null,
+              "installed": {
+                "checks": 51,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "project": "da472884bcdf6b32fd836283019b6732ca1896506c8ad1154caa038467f196ab",
+              "relocated": {
+                "checks": 51,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "sameInstalledBinary": true
+            }
+          },
+          "status": "passed"
+        },
+        "direct": {
+          "c": {
+            "archive": "c1984c32abd66741c3363b2b6aefcb4d925da20f9c3f9d0d5c7b46cc9264b3e0",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-c:38\n"
+            },
+            "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+            "executable": "3d7a1ed35730087d3ab3cfa3554b26069239598110873f1be56970dc8ca48b87",
+            "first": 38,
+            "packageFileSetSha256": "0a6b8a1494905f62cbb3b1a36213c473430b2c7eba61dc14bd151ab7eda90e04",
+            "program": "consumer",
+            "receiptSha256": "92ba523065d150086d7d5183ec4448a84890d43c87ba3eab44027e4601977844",
+            "stock": {
+              "relocated": {
+                "checks": 38,
+                "executable": "3d7a1ed35730087d3ab3cfa3554b26069239598110873f1be56970dc8ca48b87",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-c/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-c/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-c/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-c/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "reoccupied": {
+                "checks": 38,
+                "executable": "3d7a1ed35730087d3ab3cfa3554b26069239598110873f1be56970dc8ca48b87",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-c/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-c/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-c/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-c/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-c:38\n"
+            }
+          },
+          "cpp": {
+            "archive": "87fd403876689d2e7edbd8311e8aec7aace0e3114d831a7e55e477cd589cd285",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-cpp:19\n"
+            },
+            "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+            "executable": "3be173479c3eeaa839ff200bdfa3579a969d9e374e378d34308e71d4287ef0b1",
+            "first": 19,
+            "packageFileSetSha256": "82e4f304fa2323626c9109f6e13b0b316811d995a6710dc55e316c2e8bc4a54f",
+            "program": "consumer",
+            "receiptSha256": "b6763d86e1222392275a3b85f2110cdc8ddca4e2749b861afb9000db00e5894a",
+            "stock": {
+              "relocated": {
+                "checks": 19,
+                "executable": "3be173479c3eeaa839ff200bdfa3579a969d9e374e378d34308e71d4287ef0b1",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-cpp/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-cpp/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-cpp/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-cpp/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "reoccupied": {
+                "checks": 19,
+                "executable": "3be173479c3eeaa839ff200bdfa3579a969d9e374e378d34308e71d4287ef0b1",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-cpp/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-cpp/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-cpp/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-cpp/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-cpp:19\n"
+            }
+          },
+          "rust": {
+            "archive": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            },
+            "caller": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+            "executable": "49e90fca99513610249e8a16746d4470d0c781f7d692779317fa0e92faa75e9f",
+            "first": 17,
+            "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+            "program": "consumer",
+            "receiptSha256": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+            "stock": {
+              "embedded": {
+                "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "standalone": true
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            }
+          },
+          "wit-wasi": {
+            "archive": "5c52b28f4f776c068ed9a37614f905d4d3af29eb31f357a9c3d36a7018c4dfed",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            },
+            "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+            "executable": "f4d94cad109c78710fc9764265f3b79848f53c70e82a0c128494955ca4dd40d9",
+            "first": 51,
+            "packageFileSetSha256": "4d0ff18eb253e1fc7a7375edc2385e587a7513a711c08938fa836c028eb089a3",
+            "program": "consumer",
+            "receiptSha256": "1367f6cbaf72be8ce30243d986eb6ddd5f211b5526c71fda93948b846f304e77",
+            "stock": {
+              "relocated": {
+                "checks": 51,
+                "executable": "f4d94cad109c78710fc9764265f3b79848f53c70e82a0c128494955ca4dd40d9",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo.so",
+                  "lib/libhost_null_demo_wasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo_wasmtime.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libleanshared.so",
+                  "lib/libwasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libwasmtime.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "reoccupied": {
+                "checks": 51,
+                "executable": "f4d94cad109c78710fc9764265f3b79848f53c70e82a0c128494955ca4dd40d9",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo.so",
+                  "lib/libhost_null_demo_wasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo_wasmtime.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libleanshared.so",
+                  "lib/libwasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libwasmtime.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              }
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            }
+          }
+        }
+      },
+      "packages": {
+        "c": {
+          "api": "d3837118fcadb7845219a2742f33476085660fe324258f6f9ae51c0d66eadff9",
+          "archive": "c1984c32abd66741c3363b2b6aefcb4d925da20f9c3f9d0d5c7b46cc9264b3e0",
+          "fileSet": "0a6b8a1494905f62cbb3b1a36213c473430b2c7eba61dc14bd151ab7eda90e04",
+          "inner": "92ba523065d150086d7d5183ec4448a84890d43c87ba3eab44027e4601977844",
+          "libraries": {
+            "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "cpp": {
+          "api": "af82328f2750e418071c17da6c4db433215e3dab5a3136904f106f129aa65814",
+          "archive": "87fd403876689d2e7edbd8311e8aec7aace0e3114d831a7e55e477cd589cd285",
+          "fileSet": "82e4f304fa2323626c9109f6e13b0b316811d995a6710dc55e316c2e8bc4a54f",
+          "inner": "b6763d86e1222392275a3b85f2110cdc8ddca4e2749b861afb9000db00e5894a",
+          "libraries": {
+            "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rust": {
+          "api": "34c1a91f3af637065229e522a24521da88d043d4c4bb08b877564cb8bb36c2a5",
+          "archive": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+          "fileSet": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+          "inner": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+          "libraries": {
+            "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "wit-wasi": {
+          "api": "cf6cd5c1322f316bf27c2a236a464e360edda8717ca30ef335ba5112bdb2693f",
+          "archive": "5c52b28f4f776c068ed9a37614f905d4d3af29eb31f357a9c3d36a7018c4dfed",
+          "fileSet": "4d0ff18eb253e1fc7a7375edc2385e587a7513a711c08938fa836c028eb089a3",
+          "inner": "1367f6cbaf72be8ce30243d986eb6ddd5f211b5526c71fda93948b846f304e77",
+          "libraries": {
+            "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "lib/libhost_null_demo_wasmtime.so": "acdaf278144817a692025936961388c30a41c74eca96d447323e35591f5a3527",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "wit": {
+            "component": "e8bc2036d05800237a06d5a3107a45d383b24334399c664fbf154e1a8246f7bf",
+            "interface": "d3e815c3592a51268731d0eebd07751267c220e15744b5c4f5bf1ebde6de7522",
+            "wasmtime": "42.0.1"
+          }
+        }
+      },
+      "positions": [
+        "c/host-null/ordinary-source/callback-parameter",
+        "c/host-null/ordinary-source/callback-result",
+        "c/host-null/ordinary-source/field",
+        "c/host-null/ordinary-source/parameter",
+        "c/host-null/ordinary-source/result",
+        "cpp/host-null/ordinary-source/callback-parameter",
+        "cpp/host-null/ordinary-source/callback-result",
+        "cpp/host-null/ordinary-source/field",
+        "cpp/host-null/ordinary-source/parameter",
+        "cpp/host-null/ordinary-source/result",
+        "rust/host-null/ordinary-source/callback-parameter",
+        "rust/host-null/ordinary-source/callback-result",
+        "rust/host-null/ordinary-source/field",
+        "rust/host-null/ordinary-source/parameter",
+        "rust/host-null/ordinary-source/result",
+        "wit-wasi/host-null/ordinary-source/callback-parameter",
+        "wit-wasi/host-null/ordinary-source/callback-result",
+        "wit-wasi/host-null/ordinary-source/field",
+        "wit-wasi/host-null/ordinary-source/parameter",
+        "wit-wasi/host-null/ordinary-source/result"
+      ],
+      "upload": {
+        "bytes": 214736478,
+        "digest": "sha256:18bcf550024d8b537af21acc333dc7215b498f73638d384bdcccd54fb3081dd9",
+        "id": 16571910680
+      }
+    },
+    "reviewed": {
+      "builds": [
+        {
+          "cache": {
+            "output": "40eaa71c7a97b5bea2aa057122828035d37fe86861630acc215d696a003bd1a2",
+            "policy": "off",
+            "receipt": "c49e7158e65771f0d5aa01d43d6dc56f19e5525a2f43575ca47efbca4549afef",
+            "root": "0de4923c64e71d345635c8eb3a1ba2e715ec914e7fd522c367f174a7f1ed187f"
+          },
+          "report": "4fd994cfd24ebe9db88f7b1e467a93439e4389bdb36d6d052d8083c93a81ff39",
+          "tap": "f4fc3501526dfe2a1a38c6ac1c762e88e3d3752f6f7e7a2b329082abed1b3452"
+        },
+        {
+          "cache": {
+            "output": "daf8a1cafed33576cdc04c8945f7c2e5b68e7a90e9d9a3e35f713c9ad8816437",
+            "policy": "off",
+            "receipt": "c49e7158e65771f0d5aa01d43d6dc56f19e5525a2f43575ca47efbca4549afef",
+            "root": "426b0ce37036482c32a2f4a522a995743f12c980b4ecc6e910573f49e08321df"
+          },
+          "report": "4fd994cfd24ebe9db88f7b1e467a93439e4389bdb36d6d052d8083c93a81ff39",
+          "tap": "a3418808313efc68b5623bdfd5ce8a45394d3bb48ab0cdf5b206777a8319c9fc"
+        }
+      ],
+      "comparison": "60099946c035d54d7d8cd5e3b7bd80b1b8f26a6d40932fea40d57ddf6e2028b3",
+      "facts": {
+        "artifacts": {
+          "dependency-handoff/rust-dependencies.tar.gz": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "handoff/archives/host-null-demo-1.0.0-c.tar.gz": "4c0c8d3ce95d353e30c7e6fa7ac39da36834ae2738fd01373a5989bc485d37ff",
+          "handoff/archives/host-null-demo-1.0.0-cpp.tar.gz": "e497b81c8255fc5b32ca27fd5749a655454292cdd146d79e90cacc1b7fb9162d",
+          "handoff/archives/host-null-demo-1.0.0-wit-wasi.tar.gz": "c47ed04a319b49c03479d96b2db5a70319a195b8b3d6c48bc3ad5dc0bcd44e72",
+          "handoff/archives/host-null-demo-1.0.0.crate": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+          "handoff/package-set-receipt.json": "c49e7158e65771f0d5aa01d43d6dc56f19e5525a2f43575ca47efbca4549afef",
+          "handoff/package-set-receipt.json.sha256": "90c3e157da6dd697e575b22c606c16dcfba66bec053b27d4f1f072cc580af711"
+        },
+        "binding": "30a292460d5c4381dd3f522bcca2b909a1d3fa11476a40c6cf85d0a5a62494bb",
+        "model": "50f4b5662bead6afcaeb45487c0d6a8a388d656448eff0808da5690a46a84235",
+        "receipt": "c49e7158e65771f0d5aa01d43d6dc56f19e5525a2f43575ca47efbca4549afef",
+        "semantic": "ea3c9a16213e2637a9aef2daebff213123e59438bd5de66c6baf129697f49e58",
+        "tree": "0be50ee17ed2c25469daf029b814453c0e9a20a7e4e563757db27f7cbaa73c1b"
+      },
+      "local": {
+        "cmake": {
+          "receipt": "c49e7158e65771f0d5aa01d43d6dc56f19e5525a2f43575ca47efbca4549afef",
+          "results": {
+            "c/config": {
+              "archive": "4c0c8d3ce95d353e30c7e6fa7ac39da36834ae2738fd01373a5989bc485d37ff",
+              "built": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "firstFailure": null,
+              "installed": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "4ea36d958a961b509b1dc59ff9378f99626fdae5f7ad9e47f5528caabc447a0f",
+              "relocated": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "c/pkg-config": {
+              "archive": "4c0c8d3ce95d353e30c7e6fa7ac39da36834ae2738fd01373a5989bc485d37ff",
+              "built": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+              "firstFailure": null,
+              "installed": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "fdcaeb48a81539511d64737cdbfe3628fc958356d77cc9b0bf29ccc1fba6b523",
+              "relocated": {
+                "checks": 38,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "cpp/config": {
+              "archive": "e497b81c8255fc5b32ca27fd5749a655454292cdd146d79e90cacc1b7fb9162d",
+              "built": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "firstFailure": null,
+              "installed": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "c4810bcbd19c02d534d9c6afcdac5fa9f6916ac7f992d0e6a8e409a07c2f69bf",
+              "relocated": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "cpp/pkg-config": {
+              "archive": "e497b81c8255fc5b32ca27fd5749a655454292cdd146d79e90cacc1b7fb9162d",
+              "built": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+              "firstFailure": null,
+              "installed": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "project": "31afb7254968c29f840f478bb2bf900a154be699f2861f13f381594ca047a27e",
+              "relocated": {
+                "checks": 19,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "sameInstalledBinary": true
+            },
+            "wit-wasi/pkg-config": {
+              "archive": "c47ed04a319b49c03479d96b2db5a70319a195b8b3d6c48bc3ad5dc0bcd44e72",
+              "built": {
+                "checks": 51,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib",
+                      "<trial>/prefix/lib",
+                      ""
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+              "firstFailure": null,
+              "installed": {
+                "checks": 51,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "project": "da472884bcdf6b32fd836283019b6732ca1896506c8ad1154caa038467f196ab",
+              "relocated": {
+                "checks": 51,
+                "exit": 0,
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "sameInstalledBinary": true
+            }
+          },
+          "status": "passed"
+        },
+        "direct": {
+          "c": {
+            "archive": "4c0c8d3ce95d353e30c7e6fa7ac39da36834ae2738fd01373a5989bc485d37ff",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-c:38\n"
+            },
+            "caller": "feccb60da9d585d35d45760f96e77be2d5b1e1b5feb59b5e96461e5f98d977f6",
+            "executable": "3d7a1ed35730087d3ab3cfa3554b26069239598110873f1be56970dc8ca48b87",
+            "first": 38,
+            "packageFileSetSha256": "0a6b8a1494905f62cbb3b1a36213c473430b2c7eba61dc14bd151ab7eda90e04",
+            "program": "consumer",
+            "receiptSha256": "4589bbb626b1c026df6424faef7ee6ad64331bc04ddb9dfcf6ccf367d1d5cb2d",
+            "stock": {
+              "relocated": {
+                "checks": 38,
+                "executable": "3d7a1ed35730087d3ab3cfa3554b26069239598110873f1be56970dc8ca48b87",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-c/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-c/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-c/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-c/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "reoccupied": {
+                "checks": 38,
+                "executable": "3d7a1ed35730087d3ab3cfa3554b26069239598110873f1be56970dc8ca48b87",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-c/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-c/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-c/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-c/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-c:38\n"
+            }
+          },
+          "cpp": {
+            "archive": "e497b81c8255fc5b32ca27fd5749a655454292cdd146d79e90cacc1b7fb9162d",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-cpp:19\n"
+            },
+            "caller": "18fcf54dd8c944a5b60c819147c0f1fab6dfe9d1a9e08053841e1bdf61b01d59",
+            "executable": "3be173479c3eeaa839ff200bdfa3579a969d9e374e378d34308e71d4287ef0b1",
+            "first": 19,
+            "packageFileSetSha256": "82e4f304fa2323626c9109f6e13b0b316811d995a6710dc55e316c2e8bc4a54f",
+            "program": "consumer",
+            "receiptSha256": "4133a071d87d01cf0b45e087cc8b06bb0e263eef0ac1d402d333752ab16375ec",
+            "stock": {
+              "relocated": {
+                "checks": 19,
+                "executable": "3be173479c3eeaa839ff200bdfa3579a969d9e374e378d34308e71d4287ef0b1",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-cpp/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-cpp/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-cpp/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-cpp/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "reoccupied": {
+                "checks": 19,
+                "executable": "3be173479c3eeaa839ff200bdfa3579a969d9e374e378d34308e71d4287ef0b1",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-cpp/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-cpp/lib/libhost_null_demo.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-cpp/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-cpp/lib/libleanshared.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-cpp:19\n"
+            }
+          },
+          "rust": {
+            "archive": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            },
+            "caller": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+            "executable": "f7d5b5985625f1eb4ca756840e6facaf2f7ae94c1cf8e78eb276ebe43241104f",
+            "first": 17,
+            "packageFileSetSha256": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+            "program": "consumer",
+            "receiptSha256": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+            "stock": {
+              "embedded": {
+                "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "standalone": true
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-rust:17\n"
+            }
+          },
+          "wit-wasi": {
+            "archive": "c47ed04a319b49c03479d96b2db5a70319a195b8b3d6c48bc3ad5dc0bcd44e72",
+            "assisted": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            },
+            "caller": "a7788b5d0b9ba3300cd35932d9deaffdd5fd51c722243ade7757f8c88e3e868a",
+            "executable": "f4d94cad109c78710fc9764265f3b79848f53c70e82a0c128494955ca4dd40d9",
+            "first": 51,
+            "packageFileSetSha256": "4d0ff18eb253e1fc7a7375edc2385e587a7513a711c08938fa836c028eb089a3",
+            "program": "consumer",
+            "receiptSha256": "35365c28078c796b264acdaf7162f6cb1bc871b87195c2680448b5e0736edf17",
+            "stock": {
+              "relocated": {
+                "checks": 51,
+                "executable": "f4d94cad109c78710fc9764265f3b79848f53c70e82a0c128494955ca4dd40d9",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo.so",
+                  "lib/libhost_null_demo_wasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo_wasmtime.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libleanshared.so",
+                  "lib/libwasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libwasmtime.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              },
+              "reoccupied": {
+                "checks": 51,
+                "executable": "f4d94cad109c78710fc9764265f3b79848f53c70e82a0c128494955ca4dd40d9",
+                "exit": 0,
+                "providers": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libcomponent_67ab891ce5944b59bd05.so",
+                  "lib/libhost_null_demo.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo.so",
+                  "lib/libhost_null_demo_wasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libhost_null_demo_wasmtime.so",
+                  "lib/liblean_bridge_native.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+                  "lib/libleanshared.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libleanshared.so",
+                  "lib/libwasmtime.so": "deployed/host-null-demo-1.0.0-wit-wasi/lib/libwasmtime.so"
+                },
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+                  "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+                  "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                }
+              }
+            },
+            "unaided": {
+              "code": 0,
+              "stderr": "",
+              "stdout": "host-null-wit-wasi:51\n"
+            }
+          }
+        }
+      },
+      "packages": {
+        "c": {
+          "api": "4a2dc4bbf097afecc82f032ba4251b85889812b3fe403d7615eb76fd6b352b31",
+          "archive": "4c0c8d3ce95d353e30c7e6fa7ac39da36834ae2738fd01373a5989bc485d37ff",
+          "fileSet": "0a6b8a1494905f62cbb3b1a36213c473430b2c7eba61dc14bd151ab7eda90e04",
+          "inner": "4589bbb626b1c026df6424faef7ee6ad64331bc04ddb9dfcf6ccf367d1d5cb2d",
+          "libraries": {
+            "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "cpp": {
+          "api": "8fe781ed00cada7a81b066bb2758d5fd0a67abd90afdccdb87ebd7d9da1611d0",
+          "archive": "e497b81c8255fc5b32ca27fd5749a655454292cdd146d79e90cacc1b7fb9162d",
+          "fileSet": "82e4f304fa2323626c9109f6e13b0b316811d995a6710dc55e316c2e8bc4a54f",
+          "inner": "4133a071d87d01cf0b45e087cc8b06bb0e263eef0ac1d402d333752ab16375ec",
+          "libraries": {
+            "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rust": {
+          "api": "404f302b1145ac045b44b360bd68e06becd9928ff90074fc061e66f644ec32db",
+          "archive": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+          "fileSet": "0052fb059771d9e7e0a37e0795b9fadc7f20f9ec4fd0a1c69ba76071698d3a8c",
+          "inner": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+          "libraries": {
+            "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "wit-wasi": {
+          "api": "cf6cd5c1322f316bf27c2a236a464e360edda8717ca30ef335ba5112bdb2693f",
+          "archive": "c47ed04a319b49c03479d96b2db5a70319a195b8b3d6c48bc3ad5dc0bcd44e72",
+          "fileSet": "4d0ff18eb253e1fc7a7375edc2385e587a7513a711c08938fa836c028eb089a3",
+          "inner": "35365c28078c796b264acdaf7162f6cb1bc871b87195c2680448b5e0736edf17",
+          "libraries": {
+            "lib/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+            "lib/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+            "lib/libhost_null_demo_wasmtime.so": "07c4b33a13da184fd352db9a161b0ccfef4b0e18e0805cad66f500320a0172eb",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "field",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "wit": {
+            "component": "ca95265fcb7d0a748f73ede8897cd1258b9f409db12cfeeb12ac1b29c9ebac51",
+            "interface": "e5af1d76848873cd118b4295876c7bf0a9dd63276d6d52ee22758349179a1fbf",
+            "wasmtime": "42.0.1"
+          }
+        }
+      },
+      "positions": [
+        "c/host-null/reviewed-ir/callback-parameter",
+        "c/host-null/reviewed-ir/callback-result",
+        "c/host-null/reviewed-ir/field",
+        "c/host-null/reviewed-ir/parameter",
+        "c/host-null/reviewed-ir/result",
+        "cpp/host-null/reviewed-ir/callback-parameter",
+        "cpp/host-null/reviewed-ir/callback-result",
+        "cpp/host-null/reviewed-ir/field",
+        "cpp/host-null/reviewed-ir/parameter",
+        "cpp/host-null/reviewed-ir/result",
+        "rust/host-null/reviewed-ir/callback-parameter",
+        "rust/host-null/reviewed-ir/callback-result",
+        "rust/host-null/reviewed-ir/field",
+        "rust/host-null/reviewed-ir/parameter",
+        "rust/host-null/reviewed-ir/result",
+        "wit-wasi/host-null/reviewed-ir/callback-parameter",
+        "wit-wasi/host-null/reviewed-ir/callback-result",
+        "wit-wasi/host-null/reviewed-ir/field",
+        "wit-wasi/host-null/reviewed-ir/parameter",
+        "wit-wasi/host-null/reviewed-ir/result"
+      ],
+      "upload": {
+        "bytes": 214744486,
+        "digest": "sha256:5a9b39a71a47afc3c988f3c316bc539bd3984995e966103b450a658cf641edc6",
+        "id": 16571885698
+      }
+    }
+  },
+  "verifier": "1cc436d32215258e851b8c27629f4c914f12ab45"
+}
