@@ -4,7 +4,7 @@ import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {access,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {basename,dirname,join} from "node:path";
+import {basename,dirname,join,relative} from "node:path";
 import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
 
 const off={LANG: "C",LC_ALL: "C",PATH: "/no-author-tools"},build={...off,PATH: "/usr/bin:/bin",MAKEFLAGS: "-j1"};
@@ -25,24 +25,25 @@ const ok=(bin,args,cwd,env=build)=>{
  * @param sdk - Installed package prefix.
  * @param m - Validated package manifest.
  * @param profile - C or C++.
+ * @param callbacks - Link the system thread and loader APIs used by the callback caller.
  */
-async function compile(app,sdk,m,profile)
+async function compile(app,sdk,m,profile,callbacks)
 {
 	const cpp=profile==="cpp",file="consumer."+profile,standard=cpp?20:11,lang=cpp?"CXX":"C";
 	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",m.pkgConfig],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
 	const args=JSON.parse(ok("/usr/bin/python3",["-c","import json,shlex,sys;print(json.dumps(shlex.split(sys.argv[1])))",flags],app));
 	await mkdir(join(sdk,"bin"),{recursive: true});
-	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",file,...args,"-pthread","-ldl","-o",join(sdk,"bin/pkg")],app);
+	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",file,...args,...(callbacks?["-pthread","-ldl"]:[]),"-o",join(sdk,"bin/pkg")],app);
 	for(const v of [m.cmakePackage,m.cmakeTarget])assert.match(v,/^[A-Za-z0-9_:]+$/u);
 	const cmake=[
 		"cmake_minimum_required(VERSION 3.20)"
 		, "project(VerifiedConsumer LANGUAGES "+lang+")"
 		, "find_package("+m.cmakePackage+" "+m.version+" EXACT CONFIG REQUIRED)"
-		, "find_package(Threads REQUIRED)"
+		, ...(callbacks?["find_package(Threads REQUIRED)"]:[])
 		, "add_executable(config "+file+")"
 		, "target_compile_options(config PRIVATE -Wall -Wextra -Werror -UNDEBUG)"
 		, "target_compile_features(config PRIVATE "+(cpp?"cxx_std_":"c_std_")+standard+")"
-		, "target_link_libraries(config PRIVATE "+m.cmakeTarget+" Threads::Threads ${CMAKE_DL_LIBS})"
+		, "target_link_libraries(config PRIVATE "+m.cmakeTarget+(callbacks?" Threads::Threads ${CMAKE_DL_LIBS}":"")+")"
 		, "install(TARGETS config RUNTIME DESTINATION bin)"
 	];
 	await writeFile(join(app,"CMakeLists.txt"),cmake.join("\n")+"\n");
@@ -57,8 +58,9 @@ async function compile(app,sdk,m,profile)
  * @param root - Private trial directory.
  * @param row - Original installed behavior and expected libraries.
  * @param manifest - Authenticated package file hashes.
+ * @param stock - Retain actual provider paths and optionally normalize path-bearing output.
  */
-async function observe(bin,sdk,root,row,manifest)
+async function observe(bin,sdk,root,row,manifest,stock)
 {
 	const cwd=join(root,"unrelated"),elf=ok("/usr/bin/readelf",["-dW",bin],cwd,off);
 	const search=[...elf.matchAll(/\((RPATH|RUNPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m=>({tag: m[1],paths: m[2].replaceAll(root,"<trial>").split(":")}));
@@ -72,15 +74,17 @@ async function observe(bin,sdk,root,row,manifest)
 		return {status: "missing-library",exit: 127,library: lib,search};
 	}
 	const loaded=new Map([...loader.stdout.matchAll(/^[\t ]*(\S+) => (.+?) \(0x[a-f0-9]+\)$/gmu)].map(m=>[m[1],m[2]])),selected={};
+	const providers={};
 	for(const name of row.libraries)
 	{
 		assert.ok(loaded.has(name),"Loader did not select "+name+": "+loader.stdout);
 		const file=await realpath(loaded.get(name));assert.equal(dirname(file),join(sdk,"lib"),"Loader selected a foreign SDK: "+name);
+		if(stock)providers[name]=relative(root,file);
 		selected[name]=await deploymentFileHash(file);assert.equal(selected[name],manifest.files["lib/"+name].sha256);
 	}
 	const call=cmd(bin,[],cwd,off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
-	const stdout=callbackBytes(call.stdout);assert.equal(stdout,row.stdout);
-	return {status: "passed",exit: 0,checks: row.checks,stdout,search,selected};
+	const stdout=callbackBytes(stock?.normalize?await stock.normalize(call.stdout,sdk):call.stdout);assert.equal(stdout,row.stdout);
+	return {status: "passed",exit: 0,checks: row.checks,stdout,search,selected,...(stock?{providers}:{})};
 }
 /**
  * Use trusted original package bytes; no source checkout, runtime-path overrides or relinking after a move.
@@ -88,8 +92,10 @@ async function observe(bin,sdk,root,row,manifest)
  * @param row - Hosted receipt for this profile and author route.
  * @param archive - Exact tar.gz bytes.
  * @param caller - Original public caller.
+ * @param stock - For value callers, omit callback-specific link libraries, check public stdout,
+ * and run the moved binaries again with a byte-identical library set in the original prefix.
  */
-export async function callbackSdkMove(row,archive,caller)
+export async function callbackSdkMove(row,archive,caller,stock)
 {
 	assert.equal(callbackBytes(caller),row.caller);assert.equal(callbackBytes(archive),row.archive.sha256);assert.equal(archive.length,row.archive.bytes);
 	const root=await mkdtemp(join(tmpdir(),"callback-sdk-")),app=join(root,"app"),sdk=join(root,"installed sdk"),moved=join(root,"moved sdk");
@@ -105,13 +111,21 @@ export async function callbackSdkMove(row,archive,caller)
 			for(const [path,id] of Object.entries(manifest.files))assert.equal(await deploymentFileHash(join(dir,path)),id.sha256,path);
 		};
 		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,"consumer."+row.profile),caller);
-		await compile(app,sdk,manifest,row.profile);const buildTree=await observe(join(app,"build/config"),sdk,root,row,manifest);
+		await compile(app,sdk,manifest,row.profile,!stock);const buildTree=await observe(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
-		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observe(join(dir,"bin",n),dir,root,row,manifest)])));
+		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observe(join(dir,"bin",n),dir,root,row,manifest,stock)])));
 		const hashes=async dir=>Promise.all(binaries.map(n=>deploymentFileHash(join(dir,"bin",n))));
 		const original=await hashes(sdk),installed=await stage(sdk);await rename(sdk,moved);await assert.rejects(access(sdk),{code: "ENOENT"});
 		assert.deepEqual(await hashes(moved),original);await verify(moved);const relocated=await stage(moved);
-		return {binding: row.binding,receipt: row.receipt,archive: row.archive.sha256,caller: row.caller,manifest: row.manifest,unchangedExecutables: true,buildTree,installed,relocated};
+		const trial={binding: row.binding,receipt: row.receipt,archive: row.archive.sha256,caller: row.caller,manifest: row.manifest,unchangedExecutables: true,buildTree,installed,relocated};
+		if(stock)
+		{
+			await writeFile(tar,archive,{flag: "wx"});ok("/usr/bin/tar",["--no-same-owner","--no-same-permissions","-xzf",tar],root);
+			await rename(join(root,stem),sdk);await verify(sdk);await rm(tar);
+			trial.reoccupied=await stage(moved);assert.deepEqual(await hashes(moved),original);
+			trial.binaries=Object.fromEntries(binaries.map((n,i)=>[n,original[i]]));
+		}
+		return trial;
 	}
 	finally
 	{await rm(root,{recursive: true});}
