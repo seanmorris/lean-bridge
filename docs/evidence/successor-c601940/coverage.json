@@ -10,13 +10,12 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 36,
-      "withoutSuccessorMatch": 140
+      "verifiedOnSuccessor": 44,
+      "withoutSuccessorMatch": 132
     }
   },
-  "distinctPreviouslyOpen": 790,
+  "distinctPreviouslyOpen": 798,
   "pendingInstalledSuites": [
-    "c-cpp-callback-subtypes",
     "php-wasm-iterators"
   ],
   "pendingSdkSuites": [],
@@ -29,6 +28,13 @@
       "positions": 56,
       "run": 48873820878,
       "sha256": "d95ae4ba7355a3522f785840231da691d5fb72cd870295fb54caa3e955fcffa1"
+    },
+    "native-callback-subtypes.json": {
+      "additional": 8,
+      "category": "installed",
+      "positions": 8,
+      "run": 48884544379,
+      "sha256": "2d22c8573b61ce6b745e731e0fea77f211251b67589534e0545951d14e890d80"
     },
     "native-callbacks/c-callables-hosted.json": {
       "additional": 90,
