@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 320,
-      "withoutSuccessorMatch": 634
+      "verifiedOnSuccessor": 498,
+      "withoutSuccessorMatch": 456
     },
     "installed": {
       "baseline": 176,
@@ -14,7 +14,15 @@
       "withoutSuccessorMatch": 140
     }
   },
-  "distinctPreviouslyOpen": 356,
+  "distinctPreviouslyOpen": 534,
+  "pendingSdkSuites": [
+    "c-callables",
+    "c-structured-callables",
+    "cpp-structured-callables",
+    "wit-structured-callables",
+    "wit-compounds",
+    "wit-collections"
+  ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -24,6 +32,13 @@
       "positions": 56,
       "run": 48873820878,
       "sha256": "d95ae4ba7355a3522f785840231da691d5fb72cd870295fb54caa3e955fcffa1"
+    },
+    "native-callbacks/cpp-callables-hosted.json": {
+      "additional": 90,
+      "category": "deployment",
+      "positions": 90,
+      "run": 48879891829,
+      "sha256": "811ac357fca88a514add3d66978c8ca156ce3ba4d294ce08e6b5f5a74e025fa1"
     },
     "native-oracle-coverage.json": {
       "additional": 164,
@@ -52,6 +67,13 @@
       "positions": 6,
       "run": 48879036841,
       "sha256": "e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151"
+    },
+    "wit-sdk/wit-callables-hosted.json": {
+      "additional": 88,
+      "category": "deployment",
+      "positions": 88,
+      "run": 48880632401,
+      "sha256": "7597167edfddddb86c32203e52aeb4475df373f66b803de85f8c158a74dc14cd"
     }
   }
 }

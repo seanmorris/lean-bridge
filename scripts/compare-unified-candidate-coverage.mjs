@@ -1,12 +1,15 @@
 /** @file Count exact successor evidence against, but never change, the frozen release verdict. */
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
-import {readFile,writeFile} from "node:fs/promises";
-import {join,resolve} from "node:path";
+import {execFileSync,spawnSync} from "node:child_process";
+import {mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
+import {dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {callbackRun} from "./lib/successor-callback-runs.mjs";
+import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
+import {witQualification,witReference} from "./lib/successor-wit-fixtures.mjs";
 
-const [folder,output,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length,"Expected authenticated evidence directory and new output file");
+const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
 const cwd=fileURLToPath(new URL("..",import.meta.url)),result=spawnSync(process.execPath,["scripts/candidate-release-gaps.mjs","--check"],{cwd,encoding: "utf8",maxBuffer: 16<<20});
 assert.ifError(result.error);assert.equal(result.status,2,result.stderr);const gate=JSON.parse(result.stdout);
@@ -21,6 +24,32 @@ const slices=[
 	, ["systems-host-null.json",48877917885,"installed",r=>r.formerlyMissingInstalled]
 	, ["systems-iterators.json",48879036841,"installed",r=>r.positions]
 ];
+// Only already-reconciled uploads contribute. A partial matrix is explicitly a progress
+// report, not a complete suite or release verdict. Use actual assigned, directly observed IDs.
+const sdkRuns=[["native-callbacks",callbackRun("--unified"),Object.keys(callbackMovePins)],["wit-sdk",witQualification("--unified"),["wit-callables","wit-structured-callables","wit-compounds","wit-collections"]]];
+const rows=execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--rows"],{cwd,encoding: "utf8",maxBuffer: 64<<20}).trim().split("\n").map(line=>JSON.parse(line));
+const pending=[];
+for(const [dir,ref,suites] of sdkRuns)for(const suite of suites)
+{
+	const file=dir+"/"+suite+"-hosted.json";
+	try
+	{await readFile(join(folder,file));}
+	catch(error)
+	{
+		if(error.code!=="ENOENT")throw error;pending.push(suite);continue;
+	}
+	const evidence=dir==="wit-sdk"?(await witReference(suite)).id:"c-family-"+suite;
+	const assigned=rows.filter(row=>baselineIds.deployment.has(row.id)&&row.candidateSlices.some(s=>s.evidence===evidence)).map(row=>row.id);
+	slices.push([file,ref.runId,"deployment",r=>{
+		assert.deepEqual([r.suite,r.product,r.verifier,r.hosted.run,r.hosted.attempt],[suite,ref.product,ref.verifier,ref.runId,1]);
+		assert.deepEqual(Object.keys(r.routes).sort(),["ordinary-source","reviewed-ir"]);
+		assert.deepEqual(Object.keys(r.taps).sort(),["first","second"]);
+		assert.match(r.hosted.digest,/^sha256:[0-9a-f]{64}$/u);
+		assert.equal(new Set(r.observedPositions).size,r.observedPositions.length);
+		const observed=new Set(r.observedPositions);for(const id of assigned)assert.ok(observed.has(id),"No executed witness: "+id);
+		return assigned;
+	}]);
+}
 for(const [file,run,category,positions] of slices)
 {
 	const bytes=await readFile(join(folder,file)),r=JSON.parse(bytes),ids=positions(r);
@@ -36,5 +65,22 @@ for(const [file,run,category,positions] of slices)
 }
 const counts=Object.fromEntries(Object.entries(baselineIds).map(([k,set])=>[k,{baseline: set.size,verifiedOnSuccessor: covered[k].size,withoutSuccessorMatch: set.size-covered[k].size}]));
 const matched=new Set([...covered.deployment,...covered.installed]).size;
-await writeFile(resolve(output),canonicalJson({scope: "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",product,baseline,baselineStatus: gate.status,sources,counts,distinctPreviouslyOpen: matched,compilerRefusalsNotCredited: refused.size}),{flag: "wx"});
+const scope="successor-evidence-versus-frozen-open-positions-not-a-release-verdict";
+const record={scope,product,baseline,baselineStatus: gate.status,sources,counts,distinctPreviouslyOpen: matched,compilerRefusalsNotCredited: refused.size,pendingSdkSuites: pending};
+if(mode==="--refresh")
+{
+	assert.equal(resolve(output),resolve(folder,"coverage.json"));
+	const old=JSON.parse(await readFile(resolve(output)));
+	assert.deepEqual([old.scope,old.product,old.baseline],[scope,product,baseline]);
+	assert.ok(matched>=old.distinctPreviouslyOpen);
+	for(const [f,s] of Object.entries(old.sources))assert.equal(sources[f]?.sha256,s.sha256,"Previously recorded source missing or changed: "+f);
+	const stage=await mkdtemp(join(dirname(resolve(output)),".coverage-"));
+	try
+	{
+		const next=join(stage,"next.json");await writeFile(next,canonicalJson(record),{flag: "wx",flush: true});await rename(next,resolve(output));
+	}
+	finally
+	{await rm(stage,{recursive: true,force: true});}
+}
+else await writeFile(resolve(output),canonicalJson(record),{flag: "wx"});
 console.log(matched+" distinct previously open positions: "+covered.deployment.size+" deployment and "+covered.installed.size+" installed; no compiler refusal credited");
