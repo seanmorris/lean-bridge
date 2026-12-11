@@ -10,14 +10,16 @@ import { componentOracleAgreement } from "./lib/candidate-component-oracle.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
 const [checkout,id,route,destination,...extra]=process.argv.slice(2);
-assert.ok(destination && !extra.length && oracleLibraries.includes(id) && oracleRoutes.includes(route));
+const successor=extra.length===1 && extra[0]==="--successor";
+assert.ok(destination && (successor || !extra.length) && oracleLibraries.includes(id) && oracleRoutes.includes(route));
+const candidate=successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 const cwd=await realpath(checkout),dest=resolve(destination); process.chdir(cwd);
 const git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
 const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no"),"");
-assert.equal(git("rev-parse","HEAD"),corpusCandidate); clean();
+assert.equal(git("rev-parse","HEAD"),candidate); clean();
 const fromCandidate=p=>import(pathToFileURL(join(cwd,p)).href);
 const helper="tests/helpers/type-corpus-native.mjs",inventoryBlob=git("rev-parse","HEAD:docs/type-surface.v1.json");
-assert.equal(inventoryBlob,"9d53f1ca9575d4c2b518f2d8ed9e8762df976538");
+assert.equal(inventoryBlob,successor?"bfe005cf3e42b3bda30e08cf6d8860dc26bbaae8":"9d53f1ca9575d4c2b518f2d8ed9e8762df976538");
 const {corpusProfiles,validateCorpusObservation}=await fromCandidate("tests/helpers/type-corpus.mjs");
 const {corpusLibraries,corpusCases,corpusHostCase}=await fromCandidate("tests/fixtures/type-corpus/cases.mjs");
 const {validatePhpEvidence}=await fromCandidate("tests/helpers/type-corpus-php.mjs");
@@ -31,7 +33,7 @@ for(const p of componentOracleTargets)
 const stop=observeOracleBuilds(cwd,async(built,opts)=>{
 	assert.equal(basename(built.output),"release-"+copies.length); assert.ok(copies.length<2);
 	copies.push(await retainOracleBuild(built,opts.projectRoot,dest,id,route,componentOracleTargets));
-});
+},successor);
 const cleanup=[]; try
 {
 	const {runNativeCorpusLibrary}=await fromCandidate(helper);
@@ -50,7 +52,7 @@ const cleanup=[]; try
 		}
 		const summary=canonicalJson({
 			schemaVersion: 1
-			, candidate: corpusCandidate
+			, candidate
 			, verifier
 			, inventoryBlob
 			, id

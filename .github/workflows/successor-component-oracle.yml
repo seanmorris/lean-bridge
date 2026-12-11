@@ -1,0 +1,94 @@
+name: Qualify successor Composer and WIT oracle packages
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-component-oracle/{0}', github.sha) }}
+    name: ${{ matrix.library }} / ${{ matrix.route }} – public Composer and Wasmtime callers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        library: [shop, telemetry]
+        route: [ordinary-source, reviewed-ir]
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LIBRARY: ${{ matrix.library }}
+      ROUTE: ${{ matrix.route }}
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      MAKEFLAGS: -j2
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/component-oracle-*.json
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned build and consumer tools
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake composer php-cli php-common php-mbstring php-zip libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXX")
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/dist.tar.xz"
+          mkdir "$stage/sdk"
+          tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/sdk"
+          test -s "$stage/sdk/lib/libwasmtime.so"
+          echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
+      - name: Build both exact packages twice and run the public Composer and Wasmtime callers
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          export LEAN_BRIDGE_PHP=/usr/bin/php LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+          node ../verifier/scripts/run-candidate-component-oracle.mjs . "$LIBRARY" "$ROUTE" "$GITHUB_WORKSPACE/results" --successor
+          node ../verifier/scripts/check-successor-component-sdk.mjs "$LIBRARY" "$ROUTE" "$GITHUB_WORKSPACE/results" "$GITHUB_WORKSPACE/results/deployment.json"
+      - name: Retain original packages, both receipts and three deployment observations
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: component-${{ matrix.library }}-${{ matrix.route }}-${{ env.CANDIDATE }}
+          path: results/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: warn
