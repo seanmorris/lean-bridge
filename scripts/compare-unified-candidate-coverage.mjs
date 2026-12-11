@@ -10,6 +10,7 @@ import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
 import {witQualification,witReference} from "./lib/successor-wit-fixtures.mjs";
 import {stockSubtypePositions,subtypeOrigin} from "./lib/successor-subtype-upload.mjs";
 import {pullsOrigin,verifiedPullsSignatures} from "./lib/successor-php-wasm-pulls.mjs";
+import {ownerOrigin,verifiedOwnershipPositions} from "./lib/successor-owned-native.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -53,17 +54,18 @@ for(const [dir,ref,suites] of sdkRuns)for(const suite of suites)
 	}]);
 }
 const pendingInstalledSuites=[];
-for(const [file,suite,run,positions] of [
-	["native-callback-subtypes.json","c-cpp-callback-subtypes",subtypeOrigin.run,stockSubtypePositions]
-	, ["php-wasm-iterator-hosted.json","php-wasm-iterators",pullsOrigin.run,verifiedPullsSignatures]
+for(const [file,suite,category,run,positions] of [
+	["native-callback-subtypes.json","c-cpp-callback-subtypes","installed",subtypeOrigin.run,stockSubtypePositions]
+	, ["php-wasm-iterator-hosted.json","php-wasm-iterators","installed",pullsOrigin.run,verifiedPullsSignatures]
+	, ["native-ownership-hosted.json","c-cpp-ownership","deployment",ownerOrigin.run,verifiedOwnershipPositions]
 ]) {
 	try
 	{await readFile(join(folder,file));}
 	catch(error)
 	{
-		if(error.code!=="ENOENT")throw error;pendingInstalledSuites.push(suite);continue;
+		if(error.code!=="ENOENT")throw error;(category==="installed"?pendingInstalledSuites:pending).push(suite);continue;
 	}
-	slices.push([file,run,"installed",positions]);
+	slices.push([file,run,category,positions]);
 }
 for(const [file,run,category,positions] of slices)
 {

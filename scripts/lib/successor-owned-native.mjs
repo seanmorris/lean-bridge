@@ -5,9 +5,11 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {inspectOwnedSites} from "./candidate-owned-native-perl-sites.mjs";
+import {nativePerlNewPositions} from "./candidate-native-perl-pair-cells.mjs";
 import {ownedCheckedRecordHostedRoutes as routes} from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 
 export const ownerProduct="c601940973e36c37c08b118f29538180f435b2ae",ownerHarness="d7f160b6cda6eba676657681d5064084b48ba4e0";
+export const ownerOrigin={run: 48887029649,job: 150343437017,verifier: "392529eba8c998c97c73739300a0d82df5152be0"};
 const hash=o=>sha256(canonicalJson(o));
 
 /**
@@ -80,4 +82,26 @@ export async function inspectOwnerBuild(root,read,blobs=root)
 		for(const h of ["c","cpp"])for(const k of ["caller","checks","api",...(h==="cpp"?["cpp"]:[])])assert.deepEqual(v.clients[h][k],orig.clients[h][k],h+" "+k);
 	}
 	return {sets,sites: sites.rows,moves,tap: sha256(tap),report: sha256(raw)};
+}
+
+/**
+ * Accept the 28 assigned positions only after both builds verified both profiles on all four route variants.
+ *
+ * @param r - Independently replayed hosted receipt.
+ */
+export function verifiedOwnershipPositions(r)
+{
+	const h=r.hosted;
+	assert.deepEqual([r.scope,r.product,r.harness,r.verifier,h.run,h.job,h.attempt],["successor-stock-native-ownership",ownerProduct,ownerHarness,ownerOrigin.verifier,ownerOrigin.run,ownerOrigin.job,1]);
+	assert.match(h.digest,/^sha256:[0-9a-f]{64}$/u);assert.match(h.log,/^[a-f0-9]{64}$/u);assert.notEqual(r.roots.first,r.roots.second);
+	assert.deepEqual(r.results.first.sets,r.results.second.sets);assert.deepEqual(r.results.first.sites,r.results.second.sites);
+	for(const pass of ["first","second"])
+	{
+		const v=r.results[pass];assert.deepEqual(v.moves.map(m=>[m.route,m.host,m.assertions,m.sanitizer]),routes.flatMap(route=>{
+			const full=route.endsWith("-full");return [[route,"c",full?928:14,false],[route,"cpp",full?197:3,full]];
+		}));
+		assert.deepEqual(v.sites.map(s=>s.route),routes);assert.equal(new Set(v.sites.map(s=>s.tree)).size,4);
+		for(const m of v.moves)assert.match(m.deployment,/^[a-f0-9]{64}$/u);
+	}
+	const ids=nativePerlNewPositions("native").sort();assert.deepEqual(r.positions,ids);return ids;
 }
