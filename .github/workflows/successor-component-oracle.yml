@@ -35,6 +35,7 @@ jobs:
             /*
             !/*/
             /src/
+            /schema/
             /scripts/
             /tests/helpers/
             /tests/fixtures/
@@ -65,6 +66,7 @@ jobs:
           sudo apt-get install -y build-essential cmake composer php-cli php-common php-mbstring php-zip libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node --input-type=module -e 'await import("../verifier/scripts/lib/successor-component-oracle.mjs")'
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-toolchains.sh --wasm-tools-only
           stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXX")
@@ -92,3 +94,47 @@ jobs:
           retention-days: 14
           compression-level: 0
           if-no-files-found: warn
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-component-oracle-replay/{0}', github.sha) }}
+    name: ${{ matrix.library }} / ${{ matrix.route }} – original upload replay
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        library: [shop, telemetry]
+        route: [ordinary-source, reviewed-ir]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /schema/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/component-oracle-*.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate original upload and run unchanged installed caller
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIBRARY: ${{ matrix.library }}
+          ROUTE: ${{ matrix.route }}
+        run: node scripts/replay-successor-component-upload.mjs "$LIBRARY" "$ROUTE" replay.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: replay-${{ matrix.library }}-${{ matrix.route }}
+          path: replay.json
+          if-no-files-found: error
+          retention-days: 14

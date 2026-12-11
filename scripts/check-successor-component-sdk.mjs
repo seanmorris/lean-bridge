@@ -8,9 +8,10 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {deploymentFileHash as hash} from "./lib/candidate-deployment-digest.mjs";
 import {checkComponentDeployment,checkComponentOracle,componentProduct} from "./lib/successor-component-oracle.mjs";
 
-const [lib,route,input,dest,...more]=process.argv.slice(2);assert.ok(dest && !more.length);
+const [lib,route,input,dest,producer,...more]=process.argv.slice(2);assert.ok(dest && !more.length);
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
-const q=await checkComponentOracle(resolve(input),lib,route,verifier),m=q.witManifest;
+if(producer)assert.match(producer,/^[a-f0-9]{40}$/u);
+const q=await checkComponentOracle(resolve(input),lib,route,producer??verifier),m=q.witManifest;
 const clean={PATH: "/no-author-tools",LANG: "C",LC_ALL: "C",RAYON_NUM_THREADS: "1"},build={...clean,PATH: "/usr/bin:/bin"};
 const scratch=await realpath(await mkdtemp(join(tmpdir(),"stock-component-"))),prefix=join(scratch,"original"),moved=join(scratch,"moved application"),client=join(scratch,"client");
 const run=(cmd,args,env=build)=>execFileSync(cmd,args,{cwd: client,env,encoding: "utf8",maxBuffer: 16<<20,timeout: 180000});
@@ -54,7 +55,7 @@ try
 	await observe("installed",prefix);await rename(prefix,moved);await observe("relocated",moved);
 	// Reinstall the separately authenticated, byte-identical second build. Digest alone cannot distinguish its location.
 	await install();await observe("reoccupied",moved);
-	const result={product: componentProduct,verifier,lib,route,receipt: q.copy.receipt,archive: q.copy.archives[1].archive.sha256,caller: sha256(q.source),binary,oracle: q.oracle,refusals: q.refusals,stages};
+	const result={product: componentProduct,verifier,...(producer?{producer}:{}),lib,route,receipt: q.copy.receipt,archive: q.copy.archives[1].archive.sha256,caller: sha256(q.source),binary,oracle: q.oracle,refusals: q.refusals,stages};
 	checkComponentDeployment(q,result,{verifier,lib,route});
 	await writeFile(resolve(dest),canonicalJson(result),{flag: "wx"});console.log(lib+"/"+route+": "+q.expected.results.length+" public cases, "+q.expected.errors.length+" runtime errors; all six libraries selected from this SDK in all three states");
 }
