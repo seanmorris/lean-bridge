@@ -92,6 +92,7 @@ const result=await withBoundedCandidateArchive(a,saved,320,async root=>{
 			const kind=corpusHostCase(entry,r.profile).expectation.kind;
 			if(!corpusCaseSupported(l,entry,r.profile)||kind==="compile-rejection")continue;
 			assert.equal(only(obs.results.filter(x=>x.id===entry.id)).status,kind==="lean-oracle"?"matched":"rejected-as-expected");
+			if(kind!=="lean-oracle")continue;
 			for(const c of entry.coverage)for(const p of c.positions)positions.add([r.profile,c.shape,route,p].join("/"));
 		}
 		native[r.profile]={...projection,results: obs.results.length,errors: obs.errors.length};
