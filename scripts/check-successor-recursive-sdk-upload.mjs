@@ -1,0 +1,55 @@
+/** @file Reconcile the four independent recursive author builds with the original hosted uploads and execution events. */
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {nativeArtifactPaths} from "../src/build/native-artifacts.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
+import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
+import {inspectRecursiveSdk,recursiveOrigin,recursiveRoutes,recursiveSdkFixture,recursiveSdkProduct as product,recursiveSdkSuite,verifiedRecursiveSdkPositions} from "./lib/successor-recursive-sdk.mjs";
+
+const [output,saved,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length);
+const lane={
+	...recursiveOrigin,artifactPrefix: "",artifactProduct: product
+	, tag: "unified-recursive-sdk",only: recursiveSdkSuite
+	, workflow: "successor-recursive-sdk.yml"
+	, title: "Recursive C and C++ callers using pkg-config and CMake"
+	, setup: ["Check out the verifier and historical caller identities","Check out the immutable product","Install Lean and verify both original author fixtures"]
+	, execution: "Build twice and run unchanged callers before and after relocating the SDKs"
+	, uploadStep: "Retain original SDKs, receipts and provider traces"
+	, requireSuccess: true,maxMiB: 285
+};
+const {a,log,events}=singleSuccessorUpload(lane),fixture=await recursiveSdkFixture();
+const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
+	const raw=await readFile(join(root,"comparison.json")),r=JSON.parse(raw),inventory=["comparison.json"],order=[],trials={};
+	assert.equal(raw.toString(),canonicalJson(r));assert.deepEqual([r.product,r.verifier],[product,lane.verifier]);let build=0;
+	for(const pass of ["first","second"])
+	{
+		trials[pass]={};const rows=[];
+		for(const route of recursiveRoutes)
+		{
+			order.push("Recursive "+pass+" "+route+" building "+r.roots[build++]);
+			const path=join(pass,route),dir=join(root,path),first=join(root,"first",route);
+			for(const file of ["package-set-receipt.json","package-set-receipt.json.sha256","model.json"])
+			{
+				inventory.push(join(path,file));
+				if(pass==="second")assert.deepEqual(await readFile(join(dir,file)),await readFile(join(first,file)));
+			}
+			rows.push(...await inspectRecursiveSdk(dir,first,route,fixture,async row=>{
+				const name=row.profile+"-deployment.json",bytes=await readFile(join(dir,name)),value=JSON.parse(bytes);
+				assert.equal(bytes.toString(),canonicalJson(value));inventory.push(join(path,name));
+				if(pass==="first")inventory.push(join(path,row.archive.path));
+				order.push("Recursive "+pass+" "+route+" "+row.profile+" "+row.checks+" "+row.archive.sha256);
+				trials[pass][route+"/"+row.profile]=value;return value;
+			}));
+		}
+		assert.deepEqual(rows,r.rows);
+	}
+	order.push("Recursive paired "+sha256(raw));
+	assert.deepEqual(events.filter(s=>/^Recursive (first |second |paired )/u.test(s)),order);
+	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
+	return {...r,comparison: sha256(raw),trials};
+});
+const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
+const receipt={...observed,scope: "successor-stock-recursive-sdk",hosted};await verifiedRecursiveSdkPositions(receipt);
+await writeFile(output,canonicalJson(receipt),{flag: "wx"});console.log("Verified 24 deployed recursive and nested alias positions; no recursive field was credited");

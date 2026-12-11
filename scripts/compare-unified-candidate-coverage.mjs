@@ -12,6 +12,7 @@ import {stockSubtypePositions,subtypeOrigin} from "./lib/successor-subtype-uploa
 import {pullsOrigin,verifiedPullsSignatures} from "./lib/successor-php-wasm-pulls.mjs";
 import {ownerOrigin,verifiedOwnershipPositions} from "./lib/successor-owned-native.mjs";
 import {perlFinOrigin,verifiedPerlFinPositions} from "./lib/successor-perl-fin.mjs";
+import {recursiveOrigin,verifiedRecursiveSdkPositions} from "./lib/successor-recursive-sdk.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -60,6 +61,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["php-wasm-iterator-hosted.json","php-wasm-iterators","installed",pullsOrigin.run,verifiedPullsSignatures]
 	, ["native-ownership-hosted.json","c-cpp-ownership","deployment",ownerOrigin.run,verifiedOwnershipPositions]
 	, ["perl-fin-replies-hosted.json","perl-optional-fin-replies","installed",perlFinOrigin.run,verifiedPerlFinPositions]
+	, ["native-recursive-sdk-hosted.json","c-cpp-recursive-sdk","deployment",recursiveOrigin.run,verifiedRecursiveSdkPositions]
 ]) {
 	try
 	{await readFile(join(folder,file));}
@@ -71,7 +73,7 @@ for(const [file,suite,category,run,positions] of [
 }
 for(const [file,run,category,positions] of slices)
 {
-	const bytes=await readFile(join(folder,file)),r=JSON.parse(bytes),ids=positions(r);
+	const bytes=await readFile(join(folder,file)),r=JSON.parse(bytes),ids=await positions(r);
 	assert.equal(r.product??r.successor??r.candidate,product);if(r.baseline!==undefined)assert.equal(r.baseline,baseline);
 	assert.equal(r.run??r.hosted?.run??r.provenance?.run,run);
 	assert.ok(ids.length>0);assert.equal(new Set(ids).size,ids.length);const before=covered[category].size;
