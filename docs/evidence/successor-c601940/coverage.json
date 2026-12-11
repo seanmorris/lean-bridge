@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 830,
-      "withoutSuccessorMatch": 124
+      "verifiedOnSuccessor": 842,
+      "withoutSuccessorMatch": 112
     },
     "installed": {
       "baseline": 176,
@@ -14,11 +14,9 @@
       "withoutSuccessorMatch": 124
     }
   },
-  "distinctPreviouslyOpen": 882,
+  "distinctPreviouslyOpen": 894,
   "pendingInstalledSuites": [],
-  "pendingSdkSuites": [
-    "wit-recursive-sdk"
-  ],
+  "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -133,6 +131,13 @@
       "positions": 24,
       "run": 48893306868,
       "sha256": "543e0415612a16d82b87703277885ca29198b99cd8393b98be1ef90625cc59f0"
+    },
+    "wit-recursive-sdk-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48895088338,
+      "sha256": "57402d96bad8d891c76323d4a92ee2af726acc9d19454dcfc8ca1cf5003856e3"
     },
     "wit-sdk/wit-callables-hosted.json": {
       "additional": 88,
