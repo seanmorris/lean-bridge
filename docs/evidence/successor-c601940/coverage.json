@@ -1,0 +1,57 @@
+{
+  "baseline": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "baselineStatus": "blocked",
+  "compilerRefusalsNotCredited": 34,
+  "counts": {
+    "deployment": {
+      "baseline": 954,
+      "verifiedOnSuccessor": 320,
+      "withoutSuccessorMatch": 634
+    },
+    "installed": {
+      "baseline": 176,
+      "verifiedOnSuccessor": 36,
+      "withoutSuccessorMatch": 140
+    }
+  },
+  "distinctPreviouslyOpen": 356,
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
+  "sources": {
+    "component-oracle/coverage.json": {
+      "additional": 56,
+      "category": "deployment",
+      "positions": 56,
+      "run": 48873820878,
+      "sha256": "d95ae4ba7355a3522f785840231da691d5fb72cd870295fb54caa3e955fcffa1"
+    },
+    "native-oracle-coverage.json": {
+      "additional": 164,
+      "category": "deployment",
+      "positions": 164,
+      "run": 48869299929,
+      "sha256": "7102811a631e91ee55f029f6194f3a608fb2ec3587a09ca3fea7ee67cce4fbb4"
+    },
+    "native-values/coverage.json": {
+      "additional": 100,
+      "category": "deployment",
+      "positions": 100,
+      "run": 48874426941,
+      "sha256": "431821402c8875c367338de4b50890738c693538df64c671e92ffc547628edad"
+    },
+    "systems-host-null.json": {
+      "additional": 30,
+      "category": "installed",
+      "positions": 30,
+      "run": 48877917885,
+      "sha256": "3684a6cc86bfc6f2ceeea4cf51a71bb5df77a32e3e79140a5414305b80049672"
+    },
+    "systems-iterators.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48879036841,
+      "sha256": "e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151"
+    }
+  }
+}
