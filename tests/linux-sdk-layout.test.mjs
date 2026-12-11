@@ -8,6 +8,7 @@ import test from "node:test";
 import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "../src/release/linux-sdk-layout.mjs";
 import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
+import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 
 test("custom fixture layouts distinguish current and historical SDK flags", () => {
 	const lib = "/sdk/lib", abs = "-Wl,-rpath,/sdk/lib", rsp = "@/sdk/lib/lean-bridge-bin-layout.rsp";
@@ -58,8 +59,8 @@ test("installed applications prefer the moved SDK even when another release occu
 		, "target_link_libraries(pc PRIVATE PkgConfig::DemoPC)"
 		, "install(TARGETS config pc RUNTIME DESTINATION bin)"
 	].join("\n"));
-	const flags = run("pkg-config", ["--libs", "demo"]);
-	const argv = JSON.parse(run("python3", ["-c", "import json,shlex,sys; print(json.dumps(shlex.split(sys.argv[1])))", flags]));
+	const argv = await pkgConfigArguments((tool,args,cwd,env)=>({stdout: execFileSync(tool,args,{cwd,env,encoding: "utf8"})}), "demo", root, env);
+	assert.ok(argv.some(arg=>arg.startsWith("@") && arg.includes("original sdk/")), "response-file path must remain one argument");
 	run("cc", [join(src, "client.c"), ...argv, "-o", join(sdk, "bin/direct")]);
 	run("cmake", ["-S", src, "-B", build, "-DCMAKE_PREFIX_PATH=" + sdk]);
 	run("cmake", ["--build", build, "--parallel", "1"]);

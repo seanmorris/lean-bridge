@@ -15,6 +15,7 @@ import { corpusCases, corpusHostCase } from "../fixtures/type-corpus/cases.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { captureCorpusCompiler } from "./type-corpus-compiler.mjs";
 import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
+import { pkgConfigArguments } from "./pkg-config-arguments.mjs";
 import { corpusCFamilyRejection, corpusCFamilySignatures, corpusCFamilySource, validateCFamilyDiagnostic } from "./type-corpus-c-source.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
@@ -64,7 +65,7 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 	await saveLakeFile(project, sourceFile, source);
 	await saveLakeFile(project, "src/c-family.h", await readFile(join(repository, "tests/fixtures/type-corpus/consumers/c-family.h")));
 	const config = { ...compile, PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
-	const flags = (await run("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], project, config)).stdout.trim().split(/\s+/);
+	const flags = await pkgConfigArguments(run, receipt.pkgConfig, project, config);
 	assert.equal(flags.length, 5);
 	if(cpp) assert.ok(flags.includes("-DBOOST_MP_STANDALONE"));
 	const integration = flags.filter(flag => flag !== "-DBOOST_MP_STANDALONE");

@@ -13,6 +13,7 @@ import { verifyNativeFiles } from "../../src/build/native-artifacts.mjs";
 import { installCpanArchive } from "../../src/release/cpan-install.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { brickMathRepository } from "./brick-math.mjs";
+import { pkgConfigArguments } from "./pkg-config-arguments.mjs";
 
 
 /**
@@ -99,7 +100,7 @@ export const installCopiedConsumer = async ({ profile, consumer, handoff, packag
 			const wit = (await runCopied(wasmTools, ["component", "wit", join(installed, `component/${pkg.name}.wasm`)], root)).stdout;
 			for(const pattern of fixture.wit) assert.match(wit, pattern);
 		}
-		const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", profile === "wit-wasi" ? `${pkg.name}-wit` : receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
+		const flags = await pkgConfigArguments(runCopied, profile === "wit-wasi" ? `${pkg.name}-wit` : receipt.pkgConfig, root, compile);
 		// Keep the package-owned inventory pristine while deploying the public bin/lib layout.
 		await mkdir(join(root, "bin"));
 		await symlink(`${pkg.name}-${pkg.version}-${profile}/lib`, join(root, "lib"));

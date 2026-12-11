@@ -4,8 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { withFixtureRpath } from "./sdk-fixture-layout.mjs";
-import { mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
+import { mkdir, readFile, realpath, rename, rm, symlink } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { nativeArtifactPaths, verifyNativeFiles } from "../../src/build/native-artifacts.mjs";
@@ -14,6 +13,7 @@ import { boostIdentity } from "../../src/backends/cpp/boost.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { copiedCleanEnvironment, runCopied } from "./copied-fixture-install.mjs";
 import { nativeCollectionConsumer } from "./native-collection-consumers.mjs";
+import { pkgConfigArguments } from "./pkg-config-arguments.mjs";
 
 /**
  * Compile the independent host caller, then return execution after handoff removal.
@@ -52,21 +52,25 @@ export const prepareNativeCollections = async ({ profile, consumer, handoff, pac
 	const tools = join(root, "tools"); await mkdir(tools);
 	for(const name of ["as", "ld"]) await symlink(`/usr/bin/${name}`, join(tools, name));
 	const compile = { ...copiedCleanEnvironment, PATH: tools, PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
-	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
+	const flags = await pkgConfigArguments(runCopied, receipt.pkgConfig, root, compile);
 	if(profile === "cpp") assert.ok(flags.includes("-DBOOST_MP_STANDALONE"));
-	const relativeFlags = withFixtureRpath(flags, installed, `$ORIGIN/${directory}/lib`);
+	// The package advertises a sibling bin/lib layout. Leave its inventory pristine
+	// while using exactly the arguments a downstream consumer receives.
+	await mkdir(join(root, "bin")); await symlink(directory + "/lib", join(root, "lib"));
 	await runCopied(profile === "c" ? "/usr/bin/cc" : "/usr/bin/c++", [`-std=${profile === "c" ? "c11" : "c++20"}`
 		, "-Wall", "-Wextra", "-Werror", "-UNDEBUG"
-		, `consumer.${extension}`, ...relativeFlags
-		, "-o", "consumer"], root, compile);
-	const executableSha256 = sha256(await readFile(join(root, "consumer")));
+		, `consumer.${extension}`, ...flags
+		, "-o", "bin/consumer"], root, compile);
+	const executableSha256 = sha256(await readFile(join(root, "bin/consumer")));
+	const dynamic = (await runCopied("/usr/bin/readelf", ["-dW", "bin/consumer"], root)).stdout;
+	assert.deepEqual([...dynamic.matchAll(/\((?:RUNPATH|RPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m => m[1]), ["$ORIGIN/../lib"]);
 	await rm(tools, { recursive: true, force: true }); await rm(join(root, `consumer.${extension}`));
 	const relocated = join(consumer, "relocated"); await rename(root, relocated);
 	return async () => {
 		const runs = [];
 		for(let attempt = 0; attempt < 2; ++attempt)
 		{
-			const result = await runCopied(join(relocated, "consumer"), [], relocated);
+			const result = await runCopied(join(relocated, "bin/consumer"), [], consumer);
 			assert.equal(result.stderr, "");
 			const lines = result.stdout.trim().split("\n"), match = /^collection-ok:(\d+):(\d+):(\d+):(\d+)$/.exec(lines.shift());
 			assert.ok(match, result.stdout);
@@ -76,16 +80,17 @@ export const prepareNativeCollections = async ({ profile, consumer, handoff, pac
 			const loadedLibraries = [];
 			for(const line of lines)
 			{
-				assert.ok(line.startsWith("library:")); const file = line.slice(8), name = relative(join(relocated, directory), file);
+				assert.ok(line.startsWith("library:/")); const file = await realpath(line.slice(8)), name = relative(join(relocated, directory), file);
 				assert.ok(name.startsWith("lib/") && !name.includes(".."), file);
 				assert.equal(sha256(await readFile(file)), receipt.files[name].sha256);
 				loadedLibraries.push({ path: name, ...receipt.files[name] });
 			}
 			loadedLibraries.sort((a, b) => a.path.localeCompare(b.path));
 			assert.equal(loadedLibraries.length, profile === "c" ? 6 : 4);
+			assert.equal(new Set(loadedLibraries.map(lib => lib.path)).size, loadedLibraries.length);
 			await verifyNativeFiles(join(relocated, directory), receipt.files);
 			assert.deepEqual(await nativeArtifactPaths(join(relocated, directory)), paths);
-			assert.equal(sha256(await readFile(join(relocated, "consumer"))), executableSha256);
+			assert.equal(sha256(await readFile(join(relocated, "bin/consumer"))), executableSha256);
 			runs.push({ checks, calls, rejected, allocationFailures, loadedLibraries });
 		}
 		assert.deepEqual(runs[0], runs[1]);
