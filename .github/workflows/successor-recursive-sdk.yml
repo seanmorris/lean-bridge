@@ -1,0 +1,82 @@
+name: Recursive values through stock C and C++ SDKs
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-recursive-sdk/{0}', github.sha) }}
+    name: Recursive C and C++ callers using pkg-config and CMake
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier and historical caller identities
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /scripts/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/native-recursive.json
+      - name: Check out the immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install Lean and verify both original author fixtures
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/qualify-successor-recursive-sdk.mjs . --preflight
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Build twice and run unchanged callers before and after relocating the SDKs
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/qualify-successor-recursive-sdk.mjs . "$GITHUB_WORKSPACE/results"
+      - name: Retain original SDKs, receipts and provider traces
+        uses: actions/upload-artifact@v7
+        with:
+          name: recursive-native-sdk-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            results/
+            !results/second/*/archives/**
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
