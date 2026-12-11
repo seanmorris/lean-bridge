@@ -15,6 +15,10 @@ const off={LANG: "C",LC_ALL: "C",PATH: "/no-author-tools"},build={...off,PATH: "
  */
 export const callbackBytes=b=>createHash("sha256").update(b).digest("hex");
 const cmd=(bin,args,cwd,env)=>spawnSync(bin,args,{cwd,env,encoding: "utf8",timeout: 180000,maxBuffer: 4<<20});
+const sourceName=profile=>{
+	assert.ok(["c","cpp","wit-wasi"].includes(profile),"Unsupported stock consumer: "+profile);
+	return profile==="cpp"?"consumer.cpp":"consumer.c";
+};
 const ok=(bin,args,cwd,env=build)=>{
 	const t=cmd(bin,args,cwd,env);assert.ifError(t.error);assert.equal(t.signal,null);assert.equal(t.status,0,bin+": "+t.stderr);return t.stdout;
 };
@@ -29,7 +33,7 @@ const ok=(bin,args,cwd,env=build)=>{
  */
 async function compile(app,sdk,m,profile,callbacks)
 {
-	const cpp=profile==="cpp",file="consumer."+profile,standard=cpp?20:11,lang=cpp?"CXX":"C";
+	const cpp=profile==="cpp",file=sourceName(profile),standard=cpp?20:11,lang=cpp?"CXX":"C";
 	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",m.pkgConfig],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
 	const args=JSON.parse(ok("/usr/bin/python3",["-c","import json,shlex,sys;print(json.dumps(shlex.split(sys.argv[1])))",flags],app));
 	await mkdir(join(sdk,"bin"),{recursive: true});
@@ -110,7 +114,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 		const verify=async dir=>{
 			for(const [path,id] of Object.entries(manifest.files))assert.equal(await deploymentFileHash(join(dir,path)),id.sha256,path);
 		};
-		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,"consumer."+row.profile),caller);
+		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,sourceName(row.profile)),caller);
 		await compile(app,sdk,manifest,row.profile,!stock);const buildTree=await observe(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
 		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observe(join(dir,"bin",n),dir,root,row,manifest,stock)])));

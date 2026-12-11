@@ -1,0 +1,93 @@
+name: Verify installed ownership-aware Wasmtime SDKs
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-owned-wit/{0}', github.sha) }}
+    name: Stock Wasmtime ownership callers on both author routes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out verifier and frozen ownership identities
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /schema/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/owned-wit-sites.json
+      - name: Check out the immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify the original fixture and install pinned Lean and Wasmtime tools
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --input-type=module -e 'import {readFileSync} from "node:fs";import {createHash} from "node:crypto";import assert from "node:assert/strict";import {ownedTest,ownedTestSha,witOwnedReference} from "../verifier/scripts/lib/successor-wit-owned.mjs";assert.equal(createHash("sha256").update(readFileSync(ownedTest)).digest("hex"),ownedTestSha);await witOwnedReference();'
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXX")
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/dist.tar.xz"
+          mkdir "$stage/sdk"
+          tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/sdk"
+          test -s "$stage/sdk/lib/libwasmtime.so"
+          echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
+      - name: Build the four ownership SDKs twice and exercise both stock consumers
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          node ../verifier/scripts/qualify-successor-owned-wit.mjs . "$GITHUB_WORKSPACE/results"
+      - name: Retain ownership observations and verified package handoffs
+        uses: actions/upload-artifact@v7
+        with:
+          name: owned-wit-sdk-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: results/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error

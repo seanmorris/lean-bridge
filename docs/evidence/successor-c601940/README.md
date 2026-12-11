@@ -16,3 +16,5 @@ The command checks the published counts against their source receipts and writes
 - `compilerRefusals`: separate proof-result cases. A compiler refusal is not a successful installed call.
 
 This comparison does not qualify the entire release. The full gate also checks the rest of the required matrix, reproducible release archives, unsupported inputs, shared runtime identity and agreement across hosts.
+
+For the ownership-aware Wasmtime SDK, `scripts/qualify-successor-owned-wit.mjs <product-checkout> <new-output-directory>` runs four configurations: full and result-only, each from ordinary Lean source and reviewed binding IR. Each configuration gets two fresh cache-disabled builds. The unchanged C caller is linked through pkg-config and CMake, then executed after installation, after moving the SDK, and with the old install path occupied again. The verifier checks the actual paths and hashes of all six loaded libraries. Passing an optional third argument such as `ordinary-result-only` runs a single diagnostic; it does not produce a qualification receipt.

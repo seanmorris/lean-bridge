@@ -18,6 +18,17 @@ const callers={
 };
 const once=xs=>{assert.equal(xs.length,1);return xs[0];};
 /**
+ * Adapt only public symbol names and the output label, as the original WIT fixture does.
+ *
+ * @param raw - Independently authored C fixture.
+ * @param full - Whether this is the full export surface.
+ */
+export function installedWitCallerSource(raw,full)
+{
+	return raw.toString().replaceAll("owned_checked_records","owned_checked_records_wasmtime").replaceAll("OWNED_CHECKED_RECORDS","OWNED_CHECKED_RECORDS_WASMTIME")
+		.replace("owned-checked-record-"+(full?"":"result-only-")+"c:","owned-checked-record-"+(full?"":"result-only-")+"wit-wasi:");
+}
+/**
  * Reconstruct the caller whose digest is recorded in the hosted installation.
  *
  * @param group - The selected WIT, PHP or .NET host.
@@ -69,8 +80,7 @@ export function installedOwnedCaller(group,full,read)
 				, "both grant rejections preserve owner"]
 				:["$claim = claim_for($ticket)","$claim->value->quota->isEqualTo(0)","serial($claim->value->holder)->isEqualTo(17)"]);
 	for(const term of witnesses)assert.ok(text.includes(term),term);
-	const installed=wit?text.replaceAll("owned_checked_records","owned_checked_records_wasmtime").replaceAll("OWNED_CHECKED_RECORDS","OWNED_CHECKED_RECORDS_WASMTIME")
-		.replace("owned-checked-record-"+(full?"":"result-only-")+"c:","owned-checked-record-"+(full?"":"result-only-")+"wit-wasi:"):text;
+	const installed=wit?installedWitCallerSource(raw,full):text;
 	return {source: sha256(raw),installed: sha256(installed)};
 }
 
