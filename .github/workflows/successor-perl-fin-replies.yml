@@ -1,0 +1,109 @@
+name: Exact installed Perl optional Fin callback replies
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-perl-fin/{0}', github.sha) }}
+    name: Two CPAN release builds across four ABIs and both installation modes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_NUM_THREADS: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier and frozen negative control
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /schema/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/perl-option-fin-boundaries.json
+      - name: Check out the immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install Lean and check the original rejected-bound controls
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --test ../verifier/tests/helpers/candidate-perl-fin-boundary-checks.mjs
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Restore the four existing interpreter builds
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build each Perl version and threading mode
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Build both author routes twice and run all 32 installs before and after moving
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          root="$GITHUB_WORKSPACE/results"
+          mkdir "$root"
+          perls="$GITHUB_WORKSPACE/.toolchains/perl"
+          node ../verifier/scripts/build-candidate-perl-fin-replies.mjs . "$perls" "$root/releases" "$CANDIDATE"
+          pin=$(sha256sum "$root/releases/author.json" | cut -d' ' -f1)
+          echo "Perl Fin author $pin"
+          node ../verifier/scripts/check-candidate-perl-fin-replies.mjs "$root/releases" "$pin" "$perls" "$root/report.json"
+          digest=$(sha256sum "$root/report.json" | cut -d' ' -f1)
+          echo "Perl Fin report $digest"
+      - name: Retain verified release bytes, both receipts and all XS traces
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-fin-replies-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            results/report.json
+            results/report.json.installs/
+            results/releases/author.json
+            results/releases/*/*/package-set-receipt.json*
+            results/releases/first/*/archives/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
