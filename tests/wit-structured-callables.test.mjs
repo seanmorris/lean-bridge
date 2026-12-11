@@ -4,9 +4,9 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { cp, mkdtemp, readFile, realpath, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
@@ -75,7 +75,8 @@ test("installed WIT structured callbacks preserve eight shapes and source-free c
 		const libraries = {};
 		for(const name of observed.result.libraries)
 		{
-			const file = resolve(name);
+			if(!isAbsolute(name)) continue; // The kernel's virtual DSO has no filesystem path.
+			const file = await realpath(name);
 			if(!file.startsWith(installed + "/")) continue;
 			const relative = file.slice(installed.length + 1);
 			libraries[basename(file)] = { path: relative, sha256: sha256(await readFile(file)) };
@@ -97,6 +98,6 @@ test("installed WIT structured callbacks preserve eight shapes and source-free c
 			, repeatedExecution: JSON.parse(repeated.stdout) });
 		t.diagnostic(JSON.stringify(observed.result)); await rm(consumer, { recursive: true, force: true });
 	}
-	const reportPath = resolve("build/structured-callables/wit.json");
+	const reportPath = resolve(process.env.LEAN_BRIDGE_WIT_STRUCTURED_CALLABLE_REPORT ?? "build/structured-callables/wit.json");
 	await saveLakeFile(dirname(reportPath), reportPath.split("/").at(-1), canonicalJson({ schemaVersion: 1, reports }));
 });
