@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-native-values/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-values/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha)) }}
     runs-on: ubuntu-24.04
     name: ${{ matrix.suite }} – stock pkg-config and CMake
     timeout-minutes: 60
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        suite: [collections, compounds]
+        suite: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-unified-native-nested/') && '["nested-records"]' || '["collections","compounds"]') }}
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       SUITE: ${{ matrix.suite }}
@@ -37,6 +37,8 @@ jobs:
             /tests/fixtures/
             /docs/evidence/candidate-226b7fe8/native-collections.json
             /docs/evidence/candidate-226b7fe8/c-family-native-compounds.json
+            /docs/evidence/candidate-226b7fe8/native-nested-ordinary-full.json
+            /docs/evidence/candidate-226b7fe8/native-nested-reviewed-full.json
       - uses: actions/checkout@v6
         with:
           path: candidate
@@ -59,7 +61,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node --input-type=module -e 'const {nativeValueReference}=await import("../verifier/scripts/lib/successor-native-values.mjs");await nativeValueReference(process.env.SUITE)'
+          if [[ "$SUITE" == nested-records ]]; then
+            node ../verifier/scripts/qualify-successor-native-nested.mjs . --preflight
+          else
+            node --input-type=module -e 'const {nativeValueReference}=await import("../verifier/scripts/lib/successor-native-values.mjs");await nativeValueReference(process.env.SUITE)'
+          fi
           sudo apt-get update
           sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -70,12 +76,16 @@ jobs:
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/qualify-successor-native-values.mjs . "$SUITE" "$GITHUB_WORKSPACE/results"
+          if [[ "$SUITE" == nested-records ]]; then
+            node ../verifier/scripts/qualify-successor-native-nested.mjs . "$GITHUB_WORKSPACE/results"
+          else
+            node ../verifier/scripts/qualify-successor-native-values.mjs . "$SUITE" "$GITHUB_WORKSPACE/results"
+          fi
       - name: Retain both original runs and the distinct release archives
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: native-values-${{ matrix.suite }}-${{ env.CANDIDATE }}
+          name: ${{ matrix.suite == 'nested-records' && format('native-nested-sdk-{0}-{1}', env.CANDIDATE, github.sha) || format('native-values-{0}-{1}', matrix.suite, env.CANDIDATE) }}
           path: |
             results/
             !results/${{ job.status == 'success' && 'second' || 'never-created' }}/*/handoff/archives/**
