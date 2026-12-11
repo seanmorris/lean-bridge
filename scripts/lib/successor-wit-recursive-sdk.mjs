@@ -1,8 +1,15 @@
 /** @file Check the unchanged public recursive WIT programs and the library choices at each deployment prefix. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {basename} from "node:path";
-import {sha256} from "../../src/capsule/node.mjs";
+import {basename,join} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
+import {nativeRecursiveCallableReviewedIr,nativeRecursiveCallableExports,nativeRecursiveCallableArities} from "../../tests/helpers/native-recursive-callable-fixture.mjs";
+import {checkWitRecursiveBuild} from "./candidate-wit-recursive-build.mjs";
+
+export const recursiveWitProduct="c601940973e36c37c08b118f29538180f435b2ae",recursiveWitHarness="b1ba5508940a8bc2af97183e6b7aaca2e556c8e2";
+export const recursiveWitSuite="wit-recursive-callable-package",recursiveWitTest="tests/"+recursiveWitSuite+".test.mjs";
+export const recursiveWitOverlay=["wit-recursive-callable-packages","pkg-config-arguments","owned-native-relocation","stock-native-callers"].map(n=>"tests/helpers/"+n+".mjs");
 
 /** Read the original public call contracts; archive and executable identities change on a new build. */
 export async function recursiveWitReference()
@@ -43,4 +50,33 @@ export function checkRecursiveWitDeployment(r,prior)
 		const selected=Object.fromEntries(paths.map(p=>[basename(p),{file: prefix+"/"+p,sha256: manifest.files[p].sha256}]));
 		for(const m of methods)assert.deepEqual(providers[m],selected,m+" "+stage);
 	}
+}
+
+/**
+ * Authenticate both package sets and both corresponding author inputs before attributing any deployments.
+ *
+ * @param folder - One retained original build.
+ * @param shared - Independently checked original archive root after deduplicating the second build.
+ */
+export async function inspectRecursiveWitBuild(folder,shared)
+{
+	const ref=await recursiveWitReference(),raw=await readFile(join(folder,"report.json")),report=JSON.parse(raw);
+	assert.equal(raw.toString(),canonicalJson(report));assert.deepEqual(report.observations.map(v=>v.reviewed),[false,true]);
+	const rows=await checkWitRecursiveBuild(folder,recursiveWitSuite,shared,(b,root)=>readClosedPackageTarGz(b,{root}));
+	for(const [i,row] of rows.entries())
+	{
+		const prior=ref[i],obs=report.observations[i],dir=join(folder,row.path),identity=obs.model.sourceIdentity;
+		checkRecursiveWitDeployment(obs,prior);
+		for(const k of ["tree","source","contract","programs","typed","values","faults","documentation"])assert.deepEqual(row[k],prior[k],k);
+		const cfg={schemaVersion: 1,modules: ["Structured"],targets: {"wit-wasi": {name: "structured",version: "1.0.0"}},...i===0?{exports: nativeRecursiveCallableExports,arities: nativeRecursiveCallableArities}:{}};
+		const source=canonicalJson(cfg);assert.equal(await readFile(join(dir,"lean-bridge.exports.json"),"utf8"),source);
+		assert.deepEqual([identity.exportConfigurationSource,identity.exportConfigurationSha256],[source,sha256(source)]);
+		if(i===1)
+		{
+			const review=canonicalJson(nativeRecursiveCallableReviewedIr());assert.equal(await readFile(join(dir,"reviewed.binding-ir.json"),"utf8"),review);
+			assert.deepEqual([identity.reviewedBindingIr.path,identity.reviewedBindingIr.source,identity.reviewedBindingIr.sourceSha256],["reviewed.binding-ir.json",review,sha256(review)]);
+		}
+		row.stages=obs.installed.stages;
+	}
+	return rows;
 }

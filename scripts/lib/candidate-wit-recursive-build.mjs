@@ -23,7 +23,7 @@ export function witRecursivePrograms(ir,typed,docs){
 	assert.equal(typed.split("/* GENERATED_BINDINGS */").length,2);
 	return {contract,programs:Object.fromEntries(Object.entries({consumer:typed.replace("/* GENERATED_BINDINGS */",bindings),values:witRecursiveCallableValues(projection),documentation:docs.example.source,boundary:witRecursiveCallableMalformed(projection)}).map(([k,v])=>[k,sha256(v)]))};
 }
-export async function checkWitRecursiveBuild(folder,suite,shared){
+export async function checkWitRecursiveBuild(folder,suite,shared,readSdk=readTar){
 	assert.equal(suite,"wit-recursive-callable-package");checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),witRecursiveTitle);
 	const r=JSON.parse(await readFile(join(folder,"report.json")));assert.deepEqual([r.schemaVersion,r.mixed,r.compiledLean,r.installedPackage,r.observations.map(x=>x.reviewed)],[1,false,true,true,[false,true]]);
 	const docs=await witRecursiveCallableDocumentation(),typed=await readFile(witRecursiveTyped,"utf8"),rows=[];
@@ -32,7 +32,7 @@ export async function checkWitRecursiveBuild(folder,suite,shared){
 		const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json"),artifactRoot:from});
 		const {package:pkg,installed:v}=s;assert.deepEqual(receipt.packages,[pkg]);const [archive]=pkg.artifacts,base="structured-1.0.0-wit-wasi";
 		assert.deepEqual([pkg.name,pkg.version,pkg.ecosystem,pkg.target,pkg.role,pkg.runtimeDelivery,pkg.requires,pkg.artifacts.length,archive.path],["structured","1.0.0","wit-wasi","wit-wasi","component","embedded",[],1,"archives/"+base+".tar.gz"]);
-		const files=readTar(await readFile(join(from,archive.path)),base),manifest=files.get("lean-bridge-package.json"),m=JSON.parse(manifest);
+		const files=readSdk(await readFile(join(from,archive.path)),base),manifest=files.get("lean-bridge-package.json"),m=JSON.parse(manifest);
 		assert.equal(manifest.toString(),canonicalJson(m));assert.deepEqual(m,v.packageReceipt);
 		assert.deepEqual([...files.keys()].sort(),["lean-bridge-package.json",...Object.keys(m.files)].sort());
 		for(const [k,id] of Object.entries(m.files)){const b=files.get(k);assert.deepEqual({sha256:sha256(b),bytes:b.length},id);}
