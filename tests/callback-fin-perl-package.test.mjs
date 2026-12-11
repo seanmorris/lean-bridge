@@ -20,11 +20,13 @@ test("only components with checked replies observe Lean rejection, before dispat
 	const nat = finCallbackNat;
 	const reply = {kind: "option", element: finCallbackBound("5"), abi: {...nat.abi, heap: true}};
 	const compiled = finCallbackCompilerModel({maybe: [finCallback([nat], reply), nat], plain: [finCallback([nat], nat), nat]});
-	const render = m => generatePerlBindingPackage({...m, moduleName: "LeanBridge::Digits",
-		exports: m.exports.map(x => ({...x, publicName: x.name.split(".").at(-1)}))}, receipt)["Component.xs"];
+	const render = m => generatePerlBindingPackage({...m, moduleName: "LeanBridge::Digits"
+		, exports: m.exports.map(x => ({...x, publicName: x.name.split(".").at(-1)}))}, receipt)["Component.xs"];
 	const xs = render(compiled), take = nativeReplyRejectedSymbol(compiled) + "()";
 	assert.ok(xs.includes("int rejected = " + take + ";\n  lbp_finish(aTHX_ scope);"));
-	for(const converter of xs.split(/\n_callback_[a-f0-9]+\(\.\.\.\)/u).slice(1))
+	const converters = xs.split(/\n_callback_[a-f0-9]+\(\.\.\.\)/u).slice(1);
+	assert.equal(converters.length, 2);
+	for(const converter of converters)
 	{
 		const observe = converter.indexOf("if (" + take + ") croak(");
 		assert.ok(observe >= 0 && observe < converter.indexOf("call_sv(invocation->callback->code"));

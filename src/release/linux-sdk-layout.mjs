@@ -6,5 +6,9 @@ const name = "lean-bridge-bin-layout.rsp";
 export const sdkLayoutFile = `lib/${name}`;
 export const sdkLayoutContents = "-Wl,-rpath,$ORIGIN/../lib\n";
 export const sdkPkgConfigOption = `@\${libdir}/${name}`;
-/** @param prefix - Literal prefix variable used by the generated CMake config. */
+/**
+ * Attach the same driver option to consumers of an imported CMake target.
+ *
+ * @param prefix - Literal prefix variable used by the generated CMake config.
+ */
 export const sdkCmakeLinkProperty = prefix => `INTERFACE_LINK_OPTIONS "@${prefix}/${sdkLayoutFile}"`;

@@ -100,10 +100,12 @@ export const installCopiedConsumer = async ({ profile, consumer, handoff, packag
 			for(const pattern of fixture.wit) assert.match(wit, pattern);
 		}
 		const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", profile === "wit-wasi" ? `${pkg.name}-wit` : receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
-		const linkFlags = profile === "wit-wasi" ? flags.map(flag => flag.startsWith("-Wl,-rpath,")
-			? `-Wl,-rpath,$ORIGIN/${pkg.name}-${pkg.version}-${profile}/lib` : flag) : flags;
-		command = join(root, "consumer");
-		await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc", [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${extension}`, ...linkFlags, "-o", command], root, compile);
+		// Keep the package-owned inventory pristine while deploying the public bin/lib layout.
+		await mkdir(join(root, "bin"));
+		await symlink(`${pkg.name}-${pkg.version}-${profile}/lib`, join(root, "lib"));
+		command = join(root, "bin/consumer");
+		await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc", [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${extension}`, ...flags, "-o", command], root, compile);
+		await symlink("bin/consumer", join(root, "consumer"));
 		args = [];
 	}
 	else if(profile === "ruby")
