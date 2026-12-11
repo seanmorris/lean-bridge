@@ -10,9 +10,10 @@ import {cRoutes,nativeCorpusSuites} from "./lib/candidate-c-family-corpus.mjs";
 import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,suite,destination,...extra]=process.argv.slice(2);
-assert.ok(destination && !extra.length && Object.hasOwn(callbackMovePins,suite),"Expected candidate checkout, callback suite, and fresh output directory");
-const candidate="626b0b4db7f6669e33599e392d447527f08a2cb6",cwd=await realpath(checkout),out=resolve(destination);
+const [checkout,suite,destination,productRevision,...extra]=process.argv.slice(2);
+const candidate=productRevision??"626b0b4db7f6669e33599e392d447527f08a2cb6";
+assert.ok(destination && !extra.length && Object.hasOwn(callbackMovePins,suite) && ["626b0b4db7f6669e33599e392d447527f08a2cb6","c601940973e36c37c08b118f29538180f435b2ae"].includes(candidate),"Expected candidate checkout, callback suite, fresh output directory and optional pinned successor revision");
+const cwd=await realpath(checkout),out=resolve(destination);
 const git=(...args)=>execFileSync("git",["-C",cwd,...args],{encoding: "utf8"}).trim();
 const clean=()=>{assert.equal(git("rev-parse","HEAD"),candidate);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
 clean();

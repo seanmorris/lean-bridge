@@ -4,17 +4,17 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-callback-sdk/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-successor-callback-sdk/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-callback-sdk/{0}', github.sha)) }}
     name: ${{ matrix.suite }} – compare two builds and run both installed routes
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-callback-sdk/') && 1 || 2 }}
       matrix:
         suite: [cpp-callables, c-callables, cpp-structured-callables, c-structured-callables]
     env:
-      CANDIDATE: 626b0b4db7f6669e33599e392d447527f08a2cb6
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-callback-sdk/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '626b0b4db7f6669e33599e392d447527f08a2cb6' }}
       SUITE: ${{ matrix.suite }}
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -31,6 +31,7 @@ jobs:
             /*
             !/*/
             /src/
+            /schema/
             /scripts/
             /tests/helpers/
             /tests/fixtures/
@@ -68,7 +69,7 @@ jobs:
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-successor-callback-qualification.mjs . "$SUITE" "$GITHUB_WORKSPACE/results"
+          node ../verifier/scripts/run-successor-callback-qualification.mjs . "$SUITE" "$GITHUB_WORKSPACE/results" "$CANDIDATE"
       - name: Retain exact packages, both original TAP logs, and deployment observations
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

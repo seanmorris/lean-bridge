@@ -1,5 +1,6 @@
 /** @file Reconcile a successful callback job with its authenticated package bytes and installed callers. */
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 import {readFile,writeFile} from "node:fs/promises";
 import {basename,join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
@@ -35,7 +36,8 @@ assert.equal(sha256(original),callbackMovePins[suite]);const previous=JSON.parse
 const result=await withBoundedCandidateArchive(a,null,230,async root=>{
 	const get=path=>readFile(join(root,path)),comparison=await get("comparison.json"),c=JSON.parse(comparison);
 	assert.deepEqual([c.candidate,c.verifier,c.suite,c.testSha256,c.passes,c.rows.map(r=>r.route)],[product,verifier,suite,previous.test,["first","second"],cRoutes]);
-	const originalRunner=await readFile(new URL("./run-successor-callback-qualification.mjs",import.meta.url));
+	// Bind the receipt to the producer that actually ran, not to future verifier edits.
+	const originalRunner=execFileSync("git",["show",verifier+":scripts/run-successor-callback-qualification.mjs"],{cwd: new URL("../",import.meta.url)});
 	assert.equal(c.verifierSourceSha256,sha256(originalRunner));
 	const routes={},taps={},positions=new Set();
 	for(const pass of ["first","second"])
