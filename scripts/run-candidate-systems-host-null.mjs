@@ -3,14 +3,15 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {createReadStream} from "node:fs";
-import {copyFile,cp,lstat,mkdir,mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
+import {copyFile,cp,lstat,mkdir,mkdtemp,open,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {dirname,join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {installedNullPositions} from "./lib/candidate-npm-contracts.mjs";
-import {checkCorpusTap,corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {checkCorpusTap,corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,destination,...rest]=process.argv.slice(2);assert.ok(checkout && destination && !rest.length);
+const [checkout,destination,mode,...rest]=process.argv.slice(2);assert.ok(checkout && destination && !rest.length && (!mode || mode==="--successor"));
+const candidate=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
@@ -29,7 +30,7 @@ assert.ok(git("show",candidate+":"+file).includes(Buffer.from('test("'+title+'"'
 if(destination==="--preflight")
 {console.log("Authenticated the systems author, four original clients, exact test and package checker");process.exit(0);}
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
-const output=resolve(destination);await mkdir(output);const byRoute={ordinary: [],reviewed: []};
+const output=resolve(destination);await mkdir(output);const byRoute={ordinary: [],reviewed: []},roots=new Set();
 const build=join(cwd,"build"),original=join(build,"host-null-systems-ci"),json=async p=>{
 	const b=await readFile(p),r=JSON.parse(b);assert.equal(b.toString(),canonicalJson(r));return r;
 };
@@ -38,7 +39,25 @@ for(const pass of ["first","second"])
 {
 	await assert.rejects(lstat(original),{code: "ENOENT"});await assert.rejects(lstat(original+".tap"),{code: "ENOENT"});
 	console.log(pass+": execute unchanged systems HostNull release and relocation checks");
-	execFileSync("bash",[runner],{cwd,stdio: "inherit",timeout: 3700000});
+	const marker=join(output,"cache-observer-"+pass);
+	if(!mode)execFileSync("bash",[runner],{cwd,stdio: "inherit",timeout: 3700000});
+	else
+	{
+		await mkdir(marker);await mkdir(build,{recursive: true});const log=await open(original+".tap","wx");
+		try
+		{
+			const args=["--import",new URL("./lib/successor-host-null-preload.mjs",import.meta.url).href,"--test","--test-concurrency=1","--test-reporter=tap",file];
+			const env={...process.env,LEAN_BRIDGE_NULLABLE_OBSERVER: marker,LEAN_BRIDGE_SYSTEMS_HOST_NULL_TEST: "1",LEAN_BRIDGE_SYSTEMS_HOST_NULL_OUTPUT: original,LEAN_BRIDGE_SYSTEMS_HOST_NULL_ROUTES: "ordinary,reviewed"};
+			execFileSync(process.execPath,args,{cwd,timeout: 3700000,stdio: ["ignore",log.fd,log.fd],env});
+		}
+		catch(error)
+		{console.error((await readFile(original+".tap","utf8")).slice(-8000));throw error;}
+		finally
+		{await log.close();}
+		await rename(original+".tap",join(original,"run.tap"));
+		const checked=execFileSync(process.execPath,["scripts/check-host-null-systems-ci.mjs","--producer",candidate,"--directory",original,"--tap",join(original,"run.tap")],{cwd});
+		await writeFile(join(original,"verified.json"),checked,{flag: "wx"});
+	}
 	const scratch=await mkdtemp(join(build,"systems-null-pass-")),product=join(scratch,"product");
 	try
 	{
@@ -67,12 +86,23 @@ for(const pass of ["first","second"])
 				const target=join(retained,n);await mkdir(dirname(target),{recursive: true});await copyFile(join(dir,n),target);
 			}
 			for(const n of ["run.tap","summary.json","verified.json"]) await copyFile(join(product,n),join(retained,n));
-			byRoute[route].push({pass,facts,report: sha256(canonicalJson(report)),summary: sha256(canonicalJson(summary)),tap: sha256(tap),originalCheck: sha256(canonicalJson(v))});
+			let cache;
+			if(mode)
+			{
+				const o=await json(join(marker,route+".json"));assert.deepEqual([o.receipt,o.source,o.binding],[facts.receipt,facts.tree,facts.binding]);
+				for(const path of [o.project,o.build])
+				{assert.ok(!roots.has(path));roots.add(path);await assert.rejects(lstat(path),{code: "ENOENT"});}
+				cache={policy: "off",root: sha256(o.project),output: sha256(o.build),receipt: o.receipt};
+				if(pass==="second")for(const file of ["package-set-receipt.json","package-set-receipt.json.sha256"])
+				{await mkdir(join(retained,"handoff"),{recursive: true});await copyFile(join(handoff,file),join(retained,"handoff",file));}
+			}
+			byRoute[route].push({pass,facts,report: sha256(canonicalJson(report)),summary: sha256(canonicalJson(summary)),tap: sha256(tap),originalCheck: sha256(canonicalJson(v)),...(cache?{cache}:{})});
 		}
 	}
 	finally
 	{await rm(scratch,{recursive: true});}
 	clean();
+	if(mode)await rm(marker,{recursive: true});
 }
 const a=byRoute.ordinary[0].facts,b=byRoute.reviewed[0].facts;assert.equal(a.semantic,b.semantic);for(const k of ["tree","binding","model","receipt"]) assert.notEqual(a[k],b[k]);
 for(const [route,builds] of Object.entries(byRoute))

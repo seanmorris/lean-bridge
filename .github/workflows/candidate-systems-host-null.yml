@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-systems-host-null/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-systems-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-successor-systems-null/{0}', github.sha)) }}
     name: Installed HostNull in C, C++, Rust and WIT/WASI
     runs-on: ubuntu-24.04
     timeout-minutes: 155
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-successor-systems-null/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_NUM_THREADS: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       OMP_NUM_THREADS: '1'
@@ -27,11 +27,16 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            tests/helpers
-            tests/fixtures
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/systems-host-null.json
       - name: Check out the exact candidate and its original callers
         uses: actions/checkout@v6
         with:
@@ -60,7 +65,10 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-systems-host-null.mjs "$PWD" --preflight
+          mode=()
+          if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--successor); fi
+          node ../verifier/scripts/run-candidate-systems-host-null.mjs "$PWD" --preflight "${mode[@]}"
+          node --input-type=module -e 'await import("../verifier/scripts/lib/successor-host-null.mjs");await import("../verifier/scripts/lib/candidate-systems-null-route.mjs")'
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-toolchains.sh --wasm-tools-only
           bash scripts/bootstrap-rust-ci.sh
@@ -79,7 +87,10 @@ jobs:
           export LEAN_BRIDGE_LEAN_PREFIX
           export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
           export LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
-          node ../verifier/scripts/run-candidate-systems-host-null.mjs "$PWD" "$GITHUB_WORKSPACE/systems-null"
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          mode=()
+          if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--successor); fi
+          node ../verifier/scripts/run-candidate-systems-host-null.mjs "$PWD" "$GITHUB_WORKSPACE/systems-null" "${mode[@]}"
       - name: Retain the ordinary systems release and both original results
         uses: actions/upload-artifact@v7
         with:
@@ -96,3 +107,21 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 30
+      - name: Independently run stock nullable consumers and installed CMake applications
+        if: ${{ startsWith(github.event.ref, 'ci/vo1224-successor-systems-null/') }}
+        run: |
+          set -euo pipefail
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api" LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          mkdir "$GITHUB_WORKSPACE/deployments"
+          for route in ordinary reviewed; do
+            node ../verifier/scripts/qualify-successor-host-null.mjs "$PWD" "$route" "$GITHUB_WORKSPACE/systems-null/$route" "$GITHUB_WORKSPACE/deployments/$route.json"
+          done
+      - name: Retain independent default deployment observations
+        if: ${{ startsWith(github.event.ref, 'ci/vo1224-successor-systems-null/') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: systems-null-deployment-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: deployments/
+          if-no-files-found: error
+          retention-days: 14

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {lstat,mkdir,mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {join,relative} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {systemsHostNull} from "./candidate-systems-null-packages.mjs";
 import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
@@ -65,8 +65,9 @@ const verifySDK=async(sdk,manifest)=>{
  * @param profile - Public language/ABI under test.
  * @param cwd - Unrelated working directory.
  * @param root - Temporary probe root to normalize in the report.
+ * @param recordProviders - Retain relative realpaths as well as digests when distinguishing identical package copies.
  */
-const observe=async(bin,sdk,libs,profile,cwd,root)=>{
+const observe=async(bin,sdk,libs,profile,cwd,root,recordProviders=false)=>{
 	const elf=ok("/usr/bin/readelf",["-dW",bin],cwd,offline);
 	const search=[...elf.matchAll(/\((RPATH|RUNPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m=>({tag: m[1],paths: m[2].split(":").map(s=>s.replaceAll(root,"<trial>"))}));
 	const executable=await deploymentFileHash(bin),x=command(bin,[],cwd,offline);
@@ -77,17 +78,20 @@ const observe=async(bin,sdk,libs,profile,cwd,root)=>{
 		assert.ok(m&&Object.hasOwn(libs,"lib/"+m[1]),x.stderr);return {executable,search,exit: 127,missing: m[1]};
 	}
 	assert.deepEqual([x.stdout,x.stderr],["host-null-"+profile+":"+systemsHostNull[profile].checks+"\n",""]);
-	const trace=ok("/lib64/ld-linux-x86-64.so.2",["--list",bin],cwd,offline),selected={};
+	// Invoking ld-linux directly on an alias can give $ORIGIN the alias directory;
+	// ordinary execve resolves the executable. Inspect that same ELF, not its launcher.
+	const trace=ok("/lib64/ld-linux-x86-64.so.2",["--list",await realpath(bin)],cwd,offline),selected={},providers={};
 	for(const line of trace.split("\n"))
 	{
 		const m=/^\s*(\S+) => (.+?) \(0x[a-f0-9]+\)$/u.exec(line);
 		if(!m||!Object.hasOwn(libs,"lib/"+m[1]))continue;
 		const key="lib/"+m[1];assert.ok(!Object.hasOwn(selected,key));
-		assert.equal(await realpath(m[2]),join(sdk,key));assert.equal(await deploymentFileHash(m[2]),libs[key]);selected[key]=libs[key];
+		const actual=await realpath(m[2]);assert.equal(actual,join(sdk,key));assert.equal(await deploymentFileHash(actual),libs[key]);selected[key]=libs[key];
+		if(recordProviders)providers[key]=relative(root,actual);
 	}
 	assert.ok(selected[profile==="wit-wasi"?"lib/libhost_null_demo_wasmtime.so":"lib/libhost_null_demo.so"]);
 	for(const lib of ["lib/libleanshared.so","lib/liblean_bridge_native.so"])assert.ok(selected[lib],lib);
-	return {executable,search,exit: 0,checks: systemsHostNull[profile].checks,selected};
+	return {executable,search,exit: 0,checks: systemsHostNull[profile].checks,selected,...(recordProviders?{providers}:{})};
 };
 
 // Read-only helpers shared by the metadata experiment. The exact-handoff verifier

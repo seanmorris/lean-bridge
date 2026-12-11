@@ -123,10 +123,12 @@ export async function retainOracleBuild(built,project,output,library,route,targe
  * @param candidate - Clean exact checkout.
  * @param receive - Called only after a real positive build completes.
  * @param cacheOff - Require independent compiler invocations in successor qualifications.
+ * @param fixture - The single authenticated test helper whose build calls will be observed.
  */
-export function observeOracleBuilds(candidate,receive,cacheOff=false)
+export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="type-corpus-native.mjs")
 {
-	const helper = pathToFileURL(resolve(candidate,"tests/helpers/type-corpus-native.mjs")).href;
+	assert.ok(["type-corpus-native.mjs","host-null-systems-installed.mjs"].includes(fixture));
+	const helper = pathToFileURL(resolve(candidate,"tests/helpers",fixture)).href;
 	const original = pathToFileURL(resolve(candidate,"src/build/canonical-build.mjs")).href;
 	const token = Symbol.for("lean-bridge-vo1224-positive-build-observer");
 	assert.ok(!Object.hasOwn(globalThis,token)); globalThis[token]=receive;

@@ -23,16 +23,22 @@ const digest=o=>sha256(canonicalJson(o));
  * @param opts.blob - Read a blob from the exact candidate commit.
  * @param opts.comparison - Comparison digest printed by the original job.
  * @param opts.execute - Optional clean downstream execution; never inferred from inspection alone.
+ * @param opts.release - Explicit product and verifier for the successor job.
  */
-export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,execute})
+export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,execute,release})
 {
+	const candidate=release?.candidate??corpusCandidate,verifier=release?.verifier??systemsNullJob.verifier;
+	if(release)
+	{
+		assert.equal(candidate,"c601940973e36c37c08b118f29538180f435b2ae");assert.match(verifier,/^[a-f0-9]{40}$/u);
+	}
 	const load=p=>import(pathToFileURL(join(cwd,p)).href);
 	const {hostNullReviewedIr,hostNullArities,hostNullProjection}=await load("tests/helpers/host-null-fixture.mjs");
 	const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
 	const {createComponentPrivateAbi}=await load("src/build/component-callable-adapters.mjs");
 	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 	const review=hostNullReviewedIr(),c=await json(join(root,"comparison.json")),targets=Object.fromEntries(profiles.map(p=>[systemsHostNull[p].target,{name: "host-null-demo",version: "1.0.0"}]));
-	assert.equal(digest(c),comparison);assert.deepEqual([c.schemaVersion,c.route,c.group,c.candidate,c.verifier,c.profiles,c.builds.map(x=>x.pass)],[1,route,"systems",corpusCandidate,systemsNullJob.verifier,profiles,["first","second"]]);
+	assert.equal(digest(c),comparison);assert.deepEqual([c.schemaVersion,c.route,c.group,c.candidate,c.verifier,c.profiles,c.builds.map(x=>x.pass)],[1,route,"systems",candidate,verifier,profiles,["first","second"]]);
 	const callers=Object.fromEntries(profiles.map(p=>[p,"tests/fixtures/host-null-consumers/"+p+"."+systemsHostNull[p].ext]));
 	const authorNames=["HostNullDemo.lean","lakefile.toml","lean-toolchain","package.json"];
 	const sources=["tests/systems-host-null.test.mjs","scripts/run-host-null-systems-ci.sh","scripts/check-host-null-systems-ci.mjs","tests/helpers/host-null-fixture.mjs","tests/helpers/host-null-systems-installed.mjs","tests/helpers/type-corpus-rust.mjs","tests/helpers/copied-fixture-install.mjs","tests/helpers/fin-container-edge-closure.mjs",...Object.values(callers),...authorNames.map(n=>fixture+n)];
@@ -54,7 +60,7 @@ export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,exec
 	const {facts}=c.builds[0];assert.deepEqual(c.builds[1].facts,facts);assert.deepEqual([facts.tree,facts.receipt],[tree,result.receiptSha256]);
 	const abi=createComponentPrivateAbi(review),by=key=>(a,b)=>a[key].localeCompare(b[key]);
 	assert.equal(facts.semantic,digest({...abi,types: abi.types.toSorted(by("id")),callbacks: abi.callbacks.toSorted(by("id")),exports: abi.exports.toSorted(by("bindingId"))}));
-	const [release]=receipt.profiles;assert.deepEqual(receipt.profiles,[{id: "native-library-v1",bindingIrSha256: facts.binding,runtimeIdentity: release.runtimeIdentity}]);
+	const [profileReceipt]=receipt.profiles;assert.deepEqual(receipt.profiles,[{id: "native-library-v1",bindingIrSha256: facts.binding,runtimeIdentity: profileReceipt.runtimeIdentity}]);
 	const data={},inventory=["comparison.json"],artifacts={},observations=[];let lock;
 	const first=await json(join(root,"first/report.json")),vendor=first.rustDependencies;
 	assert.deepEqual(await nativeArtifactPaths(dep),["rust-dependencies.tar.gz"]);
@@ -65,11 +71,30 @@ export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,exec
 		const path=d+"/"+n;inventory.push("first/"+path);artifacts[path]=sha256(await readFile(join(root,"first",path)));
 	}
 	assert.deepEqual(artifacts,facts.artifacts);
+	if(release)
+	{
+		const roots=new Set();
+		for(const b of c.builds)
+		{
+			assert.deepEqual([b.cache.policy,b.cache.receipt],["off",facts.receipt]);
+			for(const h of [b.cache.root,b.cache.output])
+			{
+				assert.match(h,/^[a-f0-9]{64}$/u);assert.ok(!roots.has(h));roots.add(h);
+			}
+		}
+		for(const n of ["package-set-receipt.json","package-set-receipt.json.sha256"])
+		{
+			const path="second/handoff/"+n;inventory.push(path);
+			assert.deepEqual(await readFile(join(root,path)),await readFile(join(handoff,n)));
+		}
+		const repeat=await readVerifiedPackageSetReceipt({receiptPath: join(root,"second/handoff/package-set-receipt.json"),artifactRoot: handoff});
+		assert.deepEqual(repeat.receipt,receipt);
+	}
 	for(const p of profiles)
 	{
 		const pkg=receipt.packages.find(x=>x.target===systemsHostNull[p].target);
 		const verified=await readSystemsNullPackage(handoff,pkg,p,{...facts,review: route==="reviewed"?canonicalJson(review):null});
-		assert.equal(verified.facts.runtime,release.runtimeIdentity);data[p]=verified.facts;if(p==="rust") lock=verified.lock;
+		assert.equal(verified.facts.runtime,profileReceipt.runtimeIdentity);data[p]=verified.facts;if(p==="rust") lock=verified.lock;
 	}
 	const registry=await checkFinVendor(dep,lock,vendor);
 	for(const b of c.builds)
@@ -77,10 +102,10 @@ export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,exec
 		const dir=join(root,b.pass),r=await json(join(dir,"report.json")),s=await json(join(dir,"summary.json")),v=await json(join(dir,"verified.json")),tap=await readFile(join(dir,"run.tap"));
 		assert.deepEqual([b.report,b.summary,b.originalCheck,b.tap],[digest(r),digest(s),digest(v),sha256(tap)]);
 		checkCorpusTap(tap.toString(),"installed systems HostNull preserves all five positions on both author routes");
-		assert.deepEqual(v,{producerCommit: corpusCandidate,routes,profiles,cells: 40,checks: 500,executions: 16});
-		assert.deepEqual([s.schemaVersion,s.producerCommit,s.routes.map(x=>x.route),s.cells],[1,corpusCandidate,routes,routes.flatMap(route=>profiles.flatMap(profile=>systemsPositions.map(position=>({route,profile,position}))))]);
+		assert.deepEqual(v,{producerCommit: candidate,routes,profiles,cells: 40,checks: 500,executions: 16});
+		assert.deepEqual([s.schemaVersion,s.producerCommit,s.routes.map(x=>x.route),s.cells],[1,candidate,routes,routes.flatMap(route=>profiles.flatMap(profile=>systemsPositions.map(position=>({route,profile,position}))))]);
 		assert.deepEqual(s.routes[routes.indexOf(route)],r);assert.deepEqual(r.rustDependencies,vendor);
-		assert.deepEqual([r.schemaVersion,r.route,r.profiles,r.producerCommit,r.receiptSha256,r.bindingIrSha256,r.bindingIrSemanticSha256,r.modelSha256,r.sourceTreeSha256,r.packages],[1,route,profiles,corpusCandidate,result.receiptSha256,facts.binding,facts.semantic,facts.model,tree,receipt.packages]);
+		assert.deepEqual([r.schemaVersion,r.route,r.profiles,r.producerCommit,r.receiptSha256,r.bindingIrSha256,r.bindingIrSemanticSha256,r.modelSha256,r.sourceTreeSha256,r.packages],[1,route,profiles,candidate,result.receiptSha256,facts.binding,facts.semantic,facts.model,tree,receipt.packages]);
 		for(const k of ["sourceRemovedBeforeInstallation","consumerSourceRemovedBeforeRelocatedExecution","installationHandoffRemovedBeforeRelocatedExecution","packageHandoffRetained","rustDependencyHandoffRetained","offlineInstall","compilerFreePath","relocatedInstallation"]) assert.equal(r[k],true,k);
 		assert.deepEqual(await json(join(dir,"configuration.json")),config);assert.deepEqual(await readFile(join(dir,"HostNullDemo.lean")),blob(fixture+"HostNullDemo.lean"));
 		const files=["summary.json","report.json","verified.json","run.tap","configuration.json","HostNullDemo.lean"];assert.deepEqual(r.observations.map(o=>o.profile),profiles);
