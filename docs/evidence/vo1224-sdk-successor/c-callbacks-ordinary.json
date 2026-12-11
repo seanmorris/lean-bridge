@@ -1,0 +1,133 @@
+{
+  "scope": "local-callback-sdk-handoff",
+  "suite": "c-callables",
+  "route": "ordinary-source",
+  "caller": "2ef9a04cb81915560c25fd5aafe9881089ec912eb48acfb1a027c0685a4f4a3b",
+  "packageSet": "5fd035f24bf3323ad7db773a5fceb65393cb9ebf0aecf8cf603507da84b1719c",
+  "trial": {
+    "binding": "0d849d06e3b23a294f1f6de3a4b490d26cceb5070605c45e3d4f6fa95d475d5d",
+    "receipt": "5fd035f24bf3323ad7db773a5fceb65393cb9ebf0aecf8cf603507da84b1719c",
+    "archive": "82ecf82a2798254b179dd47c9bb505d25aca1011179ca93305be6f235a74c116",
+    "caller": "2ef9a04cb81915560c25fd5aafe9881089ec912eb48acfb1a027c0685a4f4a3b",
+    "manifest": "c1c8327016fef1313c19aaf9d42c08bb52cc8bc8e87a01bb9f4533c05c310e00",
+    "unchangedExecutables": true,
+    "buildTree": {
+      "status": "passed",
+      "exit": 0,
+      "checks": 47037,
+      "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+      "search": [
+        {
+          "tag": "RUNPATH",
+          "paths": [
+            "$ORIGIN/../lib",
+            "<trial>/installed sdk/lib",
+            ""
+          ]
+        }
+      ],
+      "selected": {
+        "libcallables.so": "e308d0557d2b33e091125a0972de1b1f884ddefe35f4ffda926497dbe26957ca",
+        "libcallables_gmp.so": "40afdb0c01e46fcfaee332cad295e141225cd43ee74f695d5eb99499903b907b",
+        "libcomponent_70529187269721ee540b.so": "1dbce427dd80da1970c1ea5f175ebb57a15029d7952398da9e094244bb6a0074",
+        "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+        "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      }
+    },
+    "installed": {
+      "pkg": {
+        "status": "passed",
+        "exit": 0,
+        "checks": 47037,
+        "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+        "search": [
+          {
+            "tag": "RUNPATH",
+            "paths": [
+              "$ORIGIN/../lib"
+            ]
+          }
+        ],
+        "selected": {
+          "libcallables.so": "e308d0557d2b33e091125a0972de1b1f884ddefe35f4ffda926497dbe26957ca",
+          "libcallables_gmp.so": "40afdb0c01e46fcfaee332cad295e141225cd43ee74f695d5eb99499903b907b",
+          "libcomponent_70529187269721ee540b.so": "1dbce427dd80da1970c1ea5f175ebb57a15029d7952398da9e094244bb6a0074",
+          "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+          "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "config": {
+        "status": "passed",
+        "exit": 0,
+        "checks": 47037,
+        "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+        "search": [
+          {
+            "tag": "RUNPATH",
+            "paths": [
+              "$ORIGIN/../lib"
+            ]
+          }
+        ],
+        "selected": {
+          "libcallables.so": "e308d0557d2b33e091125a0972de1b1f884ddefe35f4ffda926497dbe26957ca",
+          "libcallables_gmp.so": "40afdb0c01e46fcfaee332cad295e141225cd43ee74f695d5eb99499903b907b",
+          "libcomponent_70529187269721ee540b.so": "1dbce427dd80da1970c1ea5f175ebb57a15029d7952398da9e094244bb6a0074",
+          "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+          "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      }
+    },
+    "relocated": {
+      "pkg": {
+        "status": "passed",
+        "exit": 0,
+        "checks": 47037,
+        "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+        "search": [
+          {
+            "tag": "RUNPATH",
+            "paths": [
+              "$ORIGIN/../lib"
+            ]
+          }
+        ],
+        "selected": {
+          "libcallables.so": "e308d0557d2b33e091125a0972de1b1f884ddefe35f4ffda926497dbe26957ca",
+          "libcallables_gmp.so": "40afdb0c01e46fcfaee332cad295e141225cd43ee74f695d5eb99499903b907b",
+          "libcomponent_70529187269721ee540b.so": "1dbce427dd80da1970c1ea5f175ebb57a15029d7952398da9e094244bb6a0074",
+          "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+          "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "config": {
+        "status": "passed",
+        "exit": 0,
+        "checks": 47037,
+        "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+        "search": [
+          {
+            "tag": "RUNPATH",
+            "paths": [
+              "$ORIGIN/../lib"
+            ]
+          }
+        ],
+        "selected": {
+          "libcallables.so": "e308d0557d2b33e091125a0972de1b1f884ddefe35f4ffda926497dbe26957ca",
+          "libcallables_gmp.so": "40afdb0c01e46fcfaee332cad295e141225cd43ee74f695d5eb99499903b907b",
+          "libcomponent_70529187269721ee540b.so": "1dbce427dd80da1970c1ea5f175ebb57a15029d7952398da9e094244bb6a0074",
+          "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+          "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      }
+    }
+  },
+  "failed": [],
+  "status": "passed"
+}

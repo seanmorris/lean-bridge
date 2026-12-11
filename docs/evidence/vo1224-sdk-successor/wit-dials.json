@@ -1,0 +1,591 @@
+{
+  "author": {
+    "candidate": "c3ff46348ecd6825b8754717b24734bb3f7564ec",
+    "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+    "reviewSource": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+    "rows": {
+      "first": {
+        "ordinary": {
+          "archive": "44270035f71f54960b48fb03e0d14747c019a713be158129eb4e055378c58b23",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "receipt": "2b7f58ded2606e5242b09980c1d483b7c34e03ec1115254651f5f86788dc0884",
+          "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+        },
+        "reviewed": {
+          "archive": "fe942bf28f03957af2ae60b65e8d3cbcaa89824fc2966fb336b2021175cfffb9",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "receipt": "bac3a0ab0d775fb3834c9fd9847893167448389d731b607316ccb03cca391eaf",
+          "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+        }
+      },
+      "second": {
+        "ordinary": {
+          "archive": "44270035f71f54960b48fb03e0d14747c019a713be158129eb4e055378c58b23",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "receipt": "2b7f58ded2606e5242b09980c1d483b7c34e03ec1115254651f5f86788dc0884",
+          "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+        },
+        "reviewed": {
+          "archive": "fe942bf28f03957af2ae60b65e8d3cbcaa89824fc2966fb336b2021175cfffb9",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "receipt": "bac3a0ab0d775fb3834c9fd9847893167448389d731b607316ccb03cca391eaf",
+          "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+        }
+      }
+    },
+    "source": {
+      "Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+      "lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+      "lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+    }
+  },
+  "blocked": [],
+  "producer": "6dbc122bfe577d50543a6dafcde6eee6d898dc85a7b1a40c5ee42c3e5cf98e59",
+  "runs": {
+    "first": {
+      "ordinary": {
+        "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+        "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+        "initial": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "533e7b6ab19d93530d4cead6b21dcdf30fe05a2516e1127e8e92c298715a92e6",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "installed": {
+          "archiveSha256": "44270035f71f54960b48fb03e0d14747c019a713be158129eb4e055378c58b23",
+          "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "name": "dials",
+          "profile": "native-wit-io-v1",
+          "receiptSha256": "2b7f58ded2606e5242b09980c1d483b7c34e03ec1115254651f5f86788dc0884",
+          "reviewedSourceSha256": null,
+          "route": "ordinary"
+        },
+        "manifest": "cebbb62644156bb2f7963f5c24969aaaa1291d8bf5fa6a581399f34c69e31e77",
+        "relinked": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "533e7b6ab19d93530d4cead6b21dcdf30fe05a2516e1127e8e92c298715a92e6",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "relocated": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "533e7b6ab19d93530d4cead6b21dcdf30fe05a2516e1127e8e92c298715a92e6",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "sameInstalledBinary": true,
+        "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+      },
+      "reviewed": {
+        "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+        "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+        "initial": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "3a7d473c5536e943afa402c3899d7352f5a826a8f547195a4eb83272eecd9cba",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "installed": {
+          "archiveSha256": "fe942bf28f03957af2ae60b65e8d3cbcaa89824fc2966fb336b2021175cfffb9",
+          "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "name": "dials",
+          "profile": "native-wit-io-v1",
+          "receiptSha256": "bac3a0ab0d775fb3834c9fd9847893167448389d731b607316ccb03cca391eaf",
+          "reviewedSourceSha256": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+          "route": "reviewed"
+        },
+        "manifest": "f383ea4012daea403e32e1b640dcf8d2030df18e28bb7be9ba59580bade00d57",
+        "relinked": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "3a7d473c5536e943afa402c3899d7352f5a826a8f547195a4eb83272eecd9cba",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "relocated": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "3a7d473c5536e943afa402c3899d7352f5a826a8f547195a4eb83272eecd9cba",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "sameInstalledBinary": true,
+        "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+      }
+    },
+    "second": {
+      "ordinary": {
+        "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+        "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+        "initial": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "533e7b6ab19d93530d4cead6b21dcdf30fe05a2516e1127e8e92c298715a92e6",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "installed": {
+          "archiveSha256": "44270035f71f54960b48fb03e0d14747c019a713be158129eb4e055378c58b23",
+          "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "name": "dials",
+          "profile": "native-wit-io-v1",
+          "receiptSha256": "2b7f58ded2606e5242b09980c1d483b7c34e03ec1115254651f5f86788dc0884",
+          "reviewedSourceSha256": null,
+          "route": "ordinary"
+        },
+        "manifest": "cebbb62644156bb2f7963f5c24969aaaa1291d8bf5fa6a581399f34c69e31e77",
+        "relinked": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "533e7b6ab19d93530d4cead6b21dcdf30fe05a2516e1127e8e92c298715a92e6",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "relocated": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "533e7b6ab19d93530d4cead6b21dcdf30fe05a2516e1127e8e92c298715a92e6",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "sameInstalledBinary": true,
+        "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+      },
+      "reviewed": {
+        "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+        "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+        "initial": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "3a7d473c5536e943afa402c3899d7352f5a826a8f547195a4eb83272eecd9cba",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "installed": {
+          "archiveSha256": "fe942bf28f03957af2ae60b65e8d3cbcaa89824fc2966fb336b2021175cfffb9",
+          "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "name": "dials",
+          "profile": "native-wit-io-v1",
+          "receiptSha256": "bac3a0ab0d775fb3834c9fd9847893167448389d731b607316ccb03cca391eaf",
+          "reviewedSourceSha256": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+          "route": "reviewed"
+        },
+        "manifest": "f383ea4012daea403e32e1b640dcf8d2030df18e28bb7be9ba59580bade00d57",
+        "relinked": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "3a7d473c5536e943afa402c3899d7352f5a826a8f547195a4eb83272eecd9cba",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "relocated": {
+          "outcomes": {
+            "abandoned": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:abandoned-at-exit"
+            },
+            "external": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "private": {
+              "exit": 0,
+              "finalizer": true,
+              "observation": "direct-wit:6 opens;8 pulls;6 closes"
+            },
+            "trap": {
+              "exit": 0,
+              "finalizer": false,
+              "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+            }
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "lib/libdials_wasmtime.so": "3a7d473c5536e943afa402c3899d7352f5a826a8f547195a4eb83272eecd9cba",
+            "lib/liblb_wit_cursor_brands_v1.so": "aee4600d00ba89b3496f0e52d52c0d2a0e5fa3e0cbd37b8d7dc00acff73587a8",
+            "lib/liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          }
+        },
+        "sameInstalledBinary": true,
+        "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "local-wit-synchronous-iterator-deployment",
+  "status": "passed",
+  "tools": {
+    "cc": "cc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "pkgConfig": "1.8.1",
+    "wasmTools": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)"
+  }
+}
