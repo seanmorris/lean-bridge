@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {subtypeProduct} from "./lib/successor-native-subtype.mjs";
-import {checkBuildMarker,checkSecondReceipt} from "./lib/successor-subtype-upload.mjs";
+import {checkBuildMarker,checkSecondReceipt,stockSubtypePositions,subtypeOrigin} from "./lib/successor-subtype-upload.mjs";
 import {callbackUploads} from "./lib/candidate-callback-upload-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {nativeSubtypeInputs,nativeSubtypeTitle as title,profiles,routes,checkNativeSubtypeHandoff} from "./lib/candidate-native-callback-subtype.mjs";
@@ -13,8 +13,8 @@ import {nativeSubtypeInputs,nativeSubtypeTitle as title,profiles,routes,checkNat
 const [checkout,runId,jobId,out,mode,...rest]=process.argv.slice(2);
 assert.ok(checkout&&out&&!rest.length&&(mode===undefined||mode==="--successor"));
 assert.ok([runId,jobId].every(v=>/^[1-9]\d*$/u.test(v)&&Number.isSafeInteger(Number(v))));
-if(!mode)assert.deepEqual([runId,jobId],["48256265884","148138640041"],"Wrong native Subtype source run");
-const candidate=mode?subtypeProduct:corpusCandidate,verifier=mode?"260c7ade15b7208d4d492af5dd640e3373ce7239":"78799d418ec1fe7a985361f31006404a8f9c6193",hash=v=>sha256(canonicalJson(v));
+assert.deepEqual([Number(runId),Number(jobId)],mode?[subtypeOrigin.run,subtypeOrigin.job]:[48256265884,148138640041],"Wrong native Subtype source run");
+const candidate=mode?subtypeProduct:corpusCandidate,verifier=mode?subtypeOrigin.verifier:"78799d418ec1fe7a985361f31006404a8f9c6193",hash=v=>sha256(canonicalJson(v));
 const source=await nativeSubtypeInputs(await realpath(checkout),candidate),{authors,inputs,contract}=source;
 assert.equal(hash(inputs),mode?"00d46b204f5235e131d48a3f3587c12dfc0bbd5d8283af7846111021ed5ea48f":"9114e8bf9babe4ea76c2140854373f33f7aeef428f91a599400e2b62d9483246");
 assert.deepEqual(routes.map(r=>authors[r].tree),["494371166b151afb8ec0d179357675da358fb0b1708872c8c78bc7f20fe695f6","64b3f7d23802e5ace3e3cd4a14afbcac41fd7656b12a2cd184f476864bc1aac3"]);
@@ -96,4 +96,5 @@ for(const route of routes)
 }
 source.clean();const positions=profiles.flatMap(h=>["ordinary-source","reviewed-ir"].flatMap(r=>contract.positions.map(p=>[h,contract.shape,r,p].join("/")))).sort();
 const raw=canonicalJson({...c,scope: mode?"successor-stock-c-family-callback-subtypes":"installed-c-family-callback-subtypes",comparison,hosted: {run: Number(runId),job: Number(jobId),attempt: 1,uploads: pins},log: sha256(log),observations,...(mode?{observedPositions: positions}:{})});
+if(mode)stockSubtypePositions(JSON.parse(raw));
 await writeFile(out,raw,{flag: "wx"});console.log("Verified native Subtype receipt "+sha256(raw));

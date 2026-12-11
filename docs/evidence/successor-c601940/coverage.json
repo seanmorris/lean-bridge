@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 684,
-      "withoutSuccessorMatch": 270
+      "verifiedOnSuccessor": 714,
+      "withoutSuccessorMatch": 240
     },
     "installed": {
       "baseline": 176,
@@ -14,10 +14,12 @@
       "withoutSuccessorMatch": 140
     }
   },
-  "distinctPreviouslyOpen": 720,
+  "distinctPreviouslyOpen": 750,
+  "pendingInstalledSuites": [
+    "c-cpp-callback-subtypes"
+  ],
   "pendingSdkSuites": [
-    "c-structured-callables",
-    "wit-collections"
+    "c-structured-callables"
   ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
@@ -84,6 +86,13 @@
       "positions": 88,
       "run": 48880632401,
       "sha256": "7597167edfddddb86c32203e52aeb4475df373f66b803de85f8c158a74dc14cd"
+    },
+    "wit-sdk/wit-collections-hosted.json": {
+      "additional": 30,
+      "category": "deployment",
+      "positions": 30,
+      "run": 48880632401,
+      "sha256": "da033d3625f1b8d3df3e36fa06ddcf880c28c75106230ac267a666383a13b4ad"
     },
     "wit-sdk/wit-compounds-hosted.json": {
       "additional": 16,

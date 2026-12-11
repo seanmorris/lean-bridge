@@ -8,6 +8,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackRun} from "./lib/successor-callback-runs.mjs";
 import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
 import {witQualification,witReference} from "./lib/successor-wit-fixtures.mjs";
+import {stockSubtypePositions,subtypeOrigin} from "./lib/successor-subtype-upload.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -50,6 +51,16 @@ for(const [dir,ref,suites] of sdkRuns)for(const suite of suites)
 		return assigned;
 	}]);
 }
+const subtypeFile="native-callback-subtypes.json",pendingInstalledSuites=[];
+try
+{
+	await readFile(join(folder,subtypeFile));
+	slices.push([subtypeFile,subtypeOrigin.run,"installed",stockSubtypePositions]);
+}
+catch(error)
+{
+	if(error.code!=="ENOENT")throw error;pendingInstalledSuites.push("c-cpp-callback-subtypes");
+}
 for(const [file,run,category,positions] of slices)
 {
 	const bytes=await readFile(join(folder,file)),r=JSON.parse(bytes),ids=positions(r);
@@ -66,7 +77,7 @@ for(const [file,run,category,positions] of slices)
 const counts=Object.fromEntries(Object.entries(baselineIds).map(([k,set])=>[k,{baseline: set.size,verifiedOnSuccessor: covered[k].size,withoutSuccessorMatch: set.size-covered[k].size}]));
 const matched=new Set([...covered.deployment,...covered.installed]).size;
 const scope="successor-evidence-versus-frozen-open-positions-not-a-release-verdict";
-const record={scope,product,baseline,baselineStatus: gate.status,sources,counts,distinctPreviouslyOpen: matched,compilerRefusalsNotCredited: refused.size,pendingSdkSuites: pending};
+const record={scope,product,baseline,baselineStatus: gate.status,sources,counts,distinctPreviouslyOpen: matched,compilerRefusalsNotCredited: refused.size,pendingSdkSuites: pending,pendingInstalledSuites};
 if(mode==="--refresh")
 {
 	assert.equal(resolve(output),resolve(folder,"coverage.json"));

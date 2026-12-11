@@ -1,0 +1,121 @@
+{
+  "comparison": "343ca7d13e86ae9730f85bf7497005cccecb4e44266af7dd0756cb8a7e8571b3",
+  "deployment": "c5c8c13ea7cfcd304a6f80690ea77727681cc06c46d3f465ff940714e304da91",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 123183037,
+    "digest": "sha256:fff8bd733fd442e9643fe9435d0ddf6f8965d89e87273e7b28b67276321a6f42",
+    "job": 150320933840,
+    "run": 48880632401,
+    "upload": 16573471652
+  },
+  "observedPositions": [
+    "wit-wasi/array/ordinary-source/field",
+    "wit-wasi/array/reviewed-ir/field",
+    "wit-wasi/bool/ordinary-source/field",
+    "wit-wasi/bool/reviewed-ir/field",
+    "wit-wasi/bytes/ordinary-source/field",
+    "wit-wasi/bytes/reviewed-ir/field",
+    "wit-wasi/char/ordinary-source/field",
+    "wit-wasi/char/reviewed-ir/field",
+    "wit-wasi/float32/ordinary-source/field",
+    "wit-wasi/float32/reviewed-ir/field",
+    "wit-wasi/float64/ordinary-source/field",
+    "wit-wasi/float64/reviewed-ir/field",
+    "wit-wasi/int/ordinary-source/field",
+    "wit-wasi/int/reviewed-ir/field",
+    "wit-wasi/int16/ordinary-source/field",
+    "wit-wasi/int16/reviewed-ir/field",
+    "wit-wasi/int32/ordinary-source/field",
+    "wit-wasi/int32/reviewed-ir/field",
+    "wit-wasi/int64/ordinary-source/field",
+    "wit-wasi/int64/reviewed-ir/field",
+    "wit-wasi/int8/ordinary-source/field",
+    "wit-wasi/int8/reviewed-ir/field",
+    "wit-wasi/isize/ordinary-source/field",
+    "wit-wasi/isize/reviewed-ir/field",
+    "wit-wasi/nat/ordinary-source/field",
+    "wit-wasi/nat/reviewed-ir/field",
+    "wit-wasi/record/ordinary-source/field",
+    "wit-wasi/record/reviewed-ir/field",
+    "wit-wasi/string/ordinary-source/field",
+    "wit-wasi/string/reviewed-ir/field",
+    "wit-wasi/uint16/ordinary-source/field",
+    "wit-wasi/uint16/reviewed-ir/field",
+    "wit-wasi/uint32/ordinary-source/field",
+    "wit-wasi/uint32/reviewed-ir/field",
+    "wit-wasi/uint64/ordinary-source/field",
+    "wit-wasi/uint64/reviewed-ir/field",
+    "wit-wasi/uint8/ordinary-source/field",
+    "wit-wasi/uint8/reviewed-ir/field",
+    "wit-wasi/unit/ordinary-source/field",
+    "wit-wasi/unit/reviewed-ir/field",
+    "wit-wasi/usize/ordinary-source/field",
+    "wit-wasi/usize/reviewed-ir/field"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": {
+    "ordinary-source": {
+      "archive": {
+        "bytes": 59411184,
+        "path": "archives/collections-1.0.0-wit-wasi.tar.gz",
+        "sha256": "82b3053dff31f412c8c1fac47e5c852ebbab828b3a8febd7164c729aab2fb9df"
+      },
+      "binaries": {
+        "first": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498",
+        "second": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498"
+      },
+      "binding": "97a781c51cdcc4e7195b2558f4b118e6e0e2ee8cdc42a75508b6d86438f31c40",
+      "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+      "checks": 800719,
+      "libraries": {
+        "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+        "lib/libcollections_wasmtime.so": "345f773c277228da83ac80c49b2f5da9d16b235b596fc0102feb94b77a51acdb",
+        "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+        "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "model": "a15f7b525cdca7b13c5a809ccc7f40b0d5ba043b2f413d4bb92ce95cef49139b",
+      "observation": "28d273a8c08e7d0ae7fb15a4188e9207934abe30e9cb52537f8b163fd83deeca",
+      "receipt": "7eeb986db47eb61fa2383e9d7eb44b42a878be0d36d5fec164ec2d040c717cef",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "cd5d34353c773f872ac7f38c77caee6fcb1234928db572c3085ba8153bcfac95"
+    },
+    "reviewed-ir": {
+      "archive": {
+        "bytes": 59420546,
+        "path": "archives/collections-1.0.0-wit-wasi.tar.gz",
+        "sha256": "ca909235a092ae98aec58d222c9d759a59168255abff015ed4e27f7d8cbeb064"
+      },
+      "binaries": {
+        "first": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498",
+        "second": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498"
+      },
+      "binding": "566e9567b5b118f8fc69228d3ee1629af2aab258da8d2581679a39f5c0b95b1f",
+      "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+      "checks": 800719,
+      "libraries": {
+        "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+        "lib/libcollections_wasmtime.so": "7a152d11b6484af62ec810c29ccab1198c2782f605ebaf695c76f88c287e6969",
+        "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+        "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "model": "ef628eed874643b28fa169bd5ff2ab2f70256ec190aab73a289b8c2f8c6a3adf",
+      "observation": "28d273a8c08e7d0ae7fb15a4188e9207934abe30e9cb52537f8b163fd83deeca",
+      "receipt": "49398a07bd3cbf06d0759c22ec85bb06676641b94d813e800e38556136f80c10",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "3f2e60abbf8d1453186ae999b13a634898b2190e2ce9ac9ea510eebcfb1e6883"
+    }
+  },
+  "suite": "wit-collections",
+  "taps": {
+    "first": "4ffb9b1a738c67913d545959de3d067332acf834d6b91fb9a499b2a24beecb2a",
+    "second": "9cda9f54672c7b36bbf59a662e352cf4090adbeea4e645f6055d3dfbeba3616c"
+  },
+  "verifier": "f63fbda68ebbd26802276e486e101bcde6b539b7"
+}
