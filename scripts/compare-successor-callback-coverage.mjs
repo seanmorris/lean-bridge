@@ -6,8 +6,10 @@ import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
+import {callbackRun} from "./lib/successor-callback-runs.mjs";
 
-const [input,output,...extra]=process.argv.slice(2);assert.ok(output && !extra.length,"Expected authenticated hosted receipt directory and new output file");
+const [input,output,mode,...extra]=process.argv.slice(2);assert.ok(output && !extra.length,"Expected authenticated hosted receipt directory and new output file");
+const {runId,product,verifier}=callbackRun(mode);
 const cwd=fileURLToPath(new URL("..",import.meta.url)),args=["scripts/candidate-release-gaps.mjs"];
 const opts={cwd,maxBuffer: 64<<20,encoding: "utf8"},baseline=spawnSync(process.execPath,[...args,"--check"],opts);
 assert.ifError(baseline.error);assert.equal(baseline.status,2,baseline.stderr);
@@ -19,7 +21,7 @@ const scopes={},witnessed=new Set(),attributed=new Set(),uploads=new Set();
 for(const suite of Object.keys(callbackMovePins))
 {
 	const raw=await readFile(join(input,suite+"-hosted.json")),r=JSON.parse(raw);
-	assert.deepEqual([r.suite,r.product,r.hosted.run],[suite,"626b0b4db7f6669e33599e392d447527f08a2cb6",48861555942]);
+	assert.deepEqual([r.suite,r.product,r.verifier,r.hosted.run],[suite,product,verifier,runId]);
 	assert.ok(!uploads.has(r.hosted.upload));uploads.add(r.hosted.upload);
 	const positions=new Set(r.observedPositions);assert.equal(positions.size,r.observedPositions.length);
 	const ids=rows.filter(x=>open.has(x.id) && x.candidateSlices.some(s=>s.evidence==="c-family-"+suite)).map(x=>x.id).sort();
@@ -34,8 +36,8 @@ for(const suite of Object.keys(callbackMovePins))
 assert.equal(attributed.size,frozen.localNativeCallbackDeployment.distinctPositions);
 const summary={
 	baseline: frozen.candidate
-	, successor: "626b0b4db7f6669e33599e392d447527f08a2cb6"
-	, run: 48861555942,frozenUnresolved: frozen.unresolved
+	, successor: product
+	, run: runId,frozenUnresolved: frozen.unresolved
 	, attributedDeploymentIds: attributed.size
 	, matchingOpenDeploymentIds: witnessed.size
 	, scopes

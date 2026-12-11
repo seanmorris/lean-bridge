@@ -14,11 +14,12 @@ import {cFamilyPositionFacts} from "./lib/candidate-c-family-positions.mjs";
 import {cRoutes,nativeCorpusSuites} from "./lib/candidate-c-family-corpus.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {callbackRun} from "./lib/successor-callback-runs.mjs";
 
-const [suite,dest,...extra]=process.argv.slice(2);
+const [suite,dest,mode,...extra]=process.argv.slice(2);
 assert.ok(dest && !extra.length && Object.hasOwn(callbackMovePins,suite),"Expected native callback suite and new receipt path");
-const runId=48861555942,verifier="adb74a3342a2463652343b7e01328eb324138005",product="626b0b4db7f6669e33599e392d447527f08a2cb6";
-const repo="seanmorris/lean-bridge",tag="ci/vo1224-successor-callback-sdk/"+verifier;
+const {runId,verifier,product,prefix}=callbackRun(mode);
+const repo="seanmorris/lean-bridge",tag=prefix+verifier;
 const json=p=>JSON.parse(corpusApi(p)),run=json("runs/"+runId),[profile,fixture,,title]=nativeCorpusSuites[suite];
 assert.deepEqual([run.id,run.run_attempt,run.event,run.head_branch,run.head_sha,run.path],[runId,1,"create",tag,verifier,".github/workflows/successor-callback-sdk.yml"]);
 assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,repo]);
