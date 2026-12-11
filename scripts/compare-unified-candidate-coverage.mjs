@@ -11,6 +11,7 @@ import {witQualification,witReference} from "./lib/successor-wit-fixtures.mjs";
 import {stockSubtypePositions,subtypeOrigin} from "./lib/successor-subtype-upload.mjs";
 import {pullsOrigin,verifiedPullsSignatures} from "./lib/successor-php-wasm-pulls.mjs";
 import {ownerOrigin,verifiedOwnershipPositions} from "./lib/successor-owned-native.mjs";
+import {perlFinOrigin,verifiedPerlFinPositions} from "./lib/successor-perl-fin.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -58,6 +59,7 @@ for(const [file,suite,category,run,positions] of [
 	["native-callback-subtypes.json","c-cpp-callback-subtypes","installed",subtypeOrigin.run,stockSubtypePositions]
 	, ["php-wasm-iterator-hosted.json","php-wasm-iterators","installed",pullsOrigin.run,verifiedPullsSignatures]
 	, ["native-ownership-hosted.json","c-cpp-ownership","deployment",ownerOrigin.run,verifiedOwnershipPositions]
+	, ["perl-fin-replies-hosted.json","perl-optional-fin-replies","installed",perlFinOrigin.run,verifiedPerlFinPositions]
 ]) {
 	try
 	{await readFile(join(folder,file));}

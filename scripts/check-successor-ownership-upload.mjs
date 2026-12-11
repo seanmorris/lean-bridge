@@ -5,9 +5,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {nativeArtifactPaths} from "../src/build/native-artifacts.mjs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {singleAttemptJob,checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
-import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
-import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
+import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {checkSecondReceipt} from "./lib/successor-subtype-upload.mjs";
 import {ownerProduct,ownerHarness,ownerOrigin,inspectOwnerBuild,verifiedOwnershipPositions} from "./lib/successor-owned-native.mjs";
@@ -25,12 +23,7 @@ const lane={
 	, uploadStep: "Retain original callers' results and the two package manifests"
 	, requireSuccess: true,maxMiB: 470
 };
-const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=singleAttemptJob(api,run);
-const list=api("runs/"+run.id+"/artifacts?per_page=100");assert.deepEqual([list.total_count,list.artifacts.length],[1,1]);
-const [a]=list.artifacts;checkInstalledSuiteOrigin(lane,selection,run,job,a);
-assert.equal(job.runner_group_name,"GitHub Actions");
-assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
-const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));checkUploadEvent(events,a);
+const {a,log,events,run,job}=singleSuccessorUpload(lane);
 const hash=v=>sha256(canonicalJson(v)),git=(id,p)=>execFileSync("git",["show",id+":"+p]),read=p=>git(ownerProduct,p);
 const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 	const raw=await readFile(join(root,"comparison.json")),r=JSON.parse(raw),inventory=["comparison.json"],order=[];
