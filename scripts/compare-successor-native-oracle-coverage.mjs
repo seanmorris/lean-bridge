@@ -8,6 +8,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {oracleLibraries,oracleRoutes} from "./lib/candidate-oracle-handoff.mjs";
 import {corpusLibraries,corpusCases,corpusHostCase} from "../tests/fixtures/type-corpus/cases.mjs";
 import {corpusCaseSupported} from "../tests/helpers/type-corpus.mjs";
+import {pairedOraclePositions} from "./lib/successor-oracle-intersection.mjs";
 
 const [dir,dest,...more]=process.argv.slice(2);assert.ok(dest && !more.length,"Expected verified upload receipts and new output");
 const product="c601940973e36c37c08b118f29538180f435b2ae",verifier="5aacc062c03e49ce9e27353113e48e0623754a48",run=48869299929;
@@ -31,8 +32,7 @@ for(const library of oracleLibraries)for(const route of oracleRoutes)
 	routes[id]=r.observedPositions.length;
 }
 for(const route of oracleRoutes)
-	for(const pos of selections.get("shop/"+route))
-		if(selections.get("telemetry/"+route).has(pos))witnessed.add(pos);
+	for(const pos of pairedOraclePositions(selections.get("shop/"+route),selections.get("telemetry/"+route),route))witnessed.add(pos);
 const attributed=work.rows.map(x=>x.id).sort();assert.equal(new Set(attributed).size,attributed.length);
 for(const id of attributed)assert.ok(witnessed.has(id),"Missing concrete installed witness: "+id);
 await writeFile(resolve(dest),canonicalJson({baseline: work.candidate,successor: product,run,inputs,routes,attributed,observedPositions: witnessed.size}),{flag: "wx"});

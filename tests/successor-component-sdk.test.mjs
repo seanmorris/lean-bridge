@@ -3,6 +3,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkComponentDeployment,componentProduct} from "../scripts/lib/successor-component-oracle.mjs";
+import {pairedOraclePositions} from "../scripts/lib/successor-oracle-intersection.mjs";
+
+test("overlapping cases require the same position and route in both real libraries",()=>{
+	const route="ordinary-source",common="c/bool/"+route+"/result",shopOnly="c/string/"+route+"/parameter";
+	const shop=new Set([common,shopOnly]),telemetry=new Set([common,"cpp/string/"+route+"/parameter"]);
+	assert.deepEqual([...pairedOraclePositions(shop,telemetry,route)],[common]);
+	assert.throws(()=>pairedOraclePositions(shop,new Set(["c/bool/reviewed-ir/result"]),route),/Mixed author routes/u);
+	assert.throws(()=>pairedOraclePositions(shop,new Set(),route));
+});
 
 test("stock SDK evidence rejects the old provider despite identical library digests and outputs",()=>{
 	const identity={verifier: "a".repeat(40),lib: "shop",route: "ordinary-source"},hash=sha256("same bytes");

@@ -9,6 +9,7 @@ import {corpusLibraries} from "../tests/fixtures/type-corpus/cases.mjs";
 import {oracleSelectionExpectations} from "./lib/candidate-component-oracle-cells.mjs";
 import {oracleLibraries,oracleRoutes} from "./lib/candidate-oracle-handoff.mjs";
 import {componentProduct} from "./lib/successor-component-oracle.mjs";
+import {pairedOraclePositions} from "./lib/successor-oracle-intersection.mjs";
 
 const [dir,output,...more]=process.argv.slice(2);assert.ok(output&&!more.length);
 const cwd=fileURLToPath(new URL("..",import.meta.url)),verifier="3f1d9828cb21d6d1a34265362e6bce90501e9110",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -28,7 +29,7 @@ for(const route of oracleRoutes)
 		assert.deepEqual(r.observedWitPositions,r.observedPositions.filter(x=>x.startsWith("wit-wasi/")));
 		matches.push(new Set(r.observedPositions));
 	}
-	const common=new Set([...matches[0]].filter(x=>matches[1].has(x)));paired.push(...common);
+	const common=pairedOraclePositions(matches[0],matches[1],route);paired.push(...common);
 	const names=oracleLibraries.map(x=>"component-oracle-"+x+"-"+route);
 	const w=JSON.parse(execFileSync(process.execPath,["scripts/candidate-release-gaps.mjs","--relocation-worklist",names[0]],{cwd,encoding: "utf8",maxBuffer: 16<<20}));
 	assert.equal(w.candidate,baseline);assert.deepEqual(w.entry.receipts,names);
