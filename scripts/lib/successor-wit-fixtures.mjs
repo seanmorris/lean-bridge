@@ -21,6 +21,18 @@ export function selectWitProduct(revision=witProduct)
 {
 	assert.ok([witProduct,unifiedWitProduct].includes(revision),"Unknown WIT evidence revision");return revision;
 }
+/**
+ * Select the immutable hosted producer, independently of the build environment.
+ *
+ * @param mode - Omit for the original receipt or select the unified candidate explicitly.
+ */
+export function witQualification(mode)
+{
+	assert.ok(mode===undefined||mode==="--unified","Unexpected WIT run selector");
+	return mode===undefined
+		? {product: witProduct,verifier: "040c82c3c50ca224b324c882fabb8bdc456e0970",runId: 48866862713,prefix: "ci/vo1224-successor-wit-sdk/"}
+		: {product: unifiedWitProduct,verifier: "f63fbda68ebbd26802276e486e101bcde6b539b7",runId: 48880632401,prefix: "ci/vo1224-unified-wit-sdk/"};
+}
 export const witRoutes=["ordinary-source","reviewed-ir"];
 const pins={
 	"wit-callables": "e478c3a1fece1a589f961c12f59a19f77cc8e7e6e3b8986196f1e4d2efd9ea78"

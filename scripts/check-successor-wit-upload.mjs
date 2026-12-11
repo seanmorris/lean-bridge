@@ -6,12 +6,13 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
-import {witProduct,witReference,witRoutes} from "./lib/successor-wit-fixtures.mjs";
+import {witQualification,witReference,witRoutes} from "./lib/successor-wit-fixtures.mjs";
 import {installWitSdk} from "./lib/successor-wit-install.mjs";
 
-const [suite,dest,saved,...more]=process.argv.slice(2);assert.ok(dest && !more.length,"Expected suite, new receipt path and optional original ZIP");
-const ref=await witReference(suite),verifier="040c82c3c50ca224b324c882fabb8bdc456e0970",runId=48866862713;
-const tag="ci/vo1224-successor-wit-sdk/"+verifier,repo="seanmorris/lean-bridge",json=p=>JSON.parse(corpusApi(p));
+const [suite,dest,...args]=process.argv.slice(2),mode=args.at(-1)==="--unified"?args.pop():undefined,[saved]=args;
+assert.ok(dest && args.length<=1 && !saved?.startsWith("--"),"Expected suite, new receipt path, optional original ZIP and optional --unified");
+const ref=await witReference(suite),{product: witProduct,verifier,runId,prefix}=witQualification(mode);
+const tag=prefix+verifier,repo="seanmorris/lean-bridge",json=p=>JSON.parse(corpusApi(p));
 const run=json("runs/"+runId),only=xs=>{assert.equal(xs.length,1);return xs[0];};
 assert.deepEqual([run.id,run.run_attempt,run.event,run.head_branch,run.head_sha,run.path],[runId,1,"create",tag,verifier,".github/workflows/successor-wit-sdk.yml"]);
 assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,repo]);
