@@ -9,6 +9,7 @@ import {readVerifiedNativeRuntime,validateNativeElf} from "../build/native-artif
 import {processBuildRunner} from "../build/process-runner.mjs";
 import {canonicalJson,sha256} from "../capsule/node.mjs";
 import {createDeterministicTarGzFromFiles} from "./deterministic-archive.mjs";
+import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 import {validateNativeCSettings} from "./native-c-family.mjs";
 import {writePackageSetReceipt} from "./package-set-receipt.mjs";
 
@@ -49,6 +50,7 @@ export const buildCHostPackage=async o=>{
 		for(const [path,bytes] of Object.entries(b.support??{})) files.set("include/"+path,bytes);
 		const big=cpp && b.publicHeader.includes("#include <boost/multiprecision/cpp_int.hpp>");
 		if(big) for(const [path,bytes] of Object.entries(boostSources())) files.set(path,bytes);
+		files.set(sdkLayoutFile, sdkLayoutContents);
 		files.set("lib/pkgconfig/"+name+".pc",[
 			"prefix=${pcfiledir}/../.."
 			, "libdir=${prefix}/lib"
@@ -56,7 +58,7 @@ export const buildCHostPackage=async o=>{
 			, "Name: "+name
 			, "Description: Compiled Lean application-owned "+(cpp?"C++":"C")+" members"
 			, "Version: "+version
-			, "Libs: -L${libdir} -Wl,-rpath,${libdir} -l:"+b.component+(cpp?" -l:"+b.domain:"")
+			, "Libs: -L${libdir} "+sdkPkgConfigOption+" -l:"+b.component+(cpp?" -l:"+b.domain:"")
 			, "Cflags: -I${includedir}"+(big?" -DBOOST_MP_STANDALONE":"")
 			, ""
 		].join("\n"));
@@ -65,7 +67,7 @@ export const buildCHostPackage=async o=>{
 			, '  get_filename_component(_lb_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)'
 			, "  add_library("+cmakeTarget+" SHARED IMPORTED)"
 			, ...cpp?['  set_target_properties('+cmakeTarget+' PROPERTIES INTERFACE_COMPILE_FEATURES "cxx_std_20" INTERFACE_LINK_LIBRARIES "${_lb_root}/lib/'+b.domain+'"'+(big?' INTERFACE_COMPILE_DEFINITIONS "BOOST_MP_STANDALONE"':'')+')']:[]
-			, '  set_target_properties('+cmakeTarget+' PROPERTIES IMPORTED_LOCATION "${_lb_root}/lib/'+b.component+'" INTERFACE_INCLUDE_DIRECTORIES "${_lb_root}/include")'
+			, '  set_target_properties('+cmakeTarget+' PROPERTIES '+sdkCmakeLinkProperty('${_lb_root}')+' IMPORTED_LOCATION "${_lb_root}/lib/'+b.component+'" INTERFACE_INCLUDE_DIRECTORIES "${_lb_root}/include")'
 			, "  unset(_lb_root)"
 			, "endif()"
 			, ""

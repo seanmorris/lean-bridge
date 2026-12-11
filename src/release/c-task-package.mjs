@@ -24,6 +24,7 @@ import { taskGmpKit } from "../build/task-gmp.mjs";
 import { compileTaskResourceLedger, taskResourceLedger } from "../build/task-resource-ledger.mjs";
 import { validateNativeCSettings } from "./native-c-family.mjs";
 import { createDeterministicTarGzFromFiles } from "./deterministic-archive.mjs";
+import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 import { writePackageSetReceipt } from "./package-set-receipt.mjs";
 import { writeRustTaskRelease } from "./rust-task-package.mjs";
 import { writeRubySyncRelease } from "./ruby-sync-package.mjs";
@@ -205,19 +206,20 @@ export const buildCTaskPackage = async options => {
 			await save("consumer-header.cpp", `#include "${p}.hpp"\n`);
 			await run(environment.CXX ?? "c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-I.", "consumer-header.cpp"], app);
 		}
+		files.set(sdkLayoutFile, sdkLayoutContents);
 		files.set(`lib/pkgconfig/${name}.pc`, `prefix=\${pcfiledir}/../..
 includedir=\${prefix}/include
 libdir=\${prefix}/lib
 Name: ${name}
 Description: Compiled Lean ${cpp ? "C++20" : "C11"} ${synchronous ? "synchronous calls" : "tasks"}
 Version: ${version}
-Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${p}${threads ? " -pthread" : gmp ? " -l:libgmp.so.10" : ""}
+Libs: -L\${libdir} ${sdkPkgConfigOption} -l${p}${threads ? " -pthread" : gmp ? " -l:libgmp.so.10" : ""}
 Cflags: -I\${includedir}${threads ? " -pthread" : ""}${boost ? " -DBOOST_MP_STANDALONE" : ""}
 `);
 		files.set(`lib/cmake/${cmakePackage}/${cmakePackage}Config.cmake`, `if(NOT TARGET ${cmakeTarget})${threads ? "\n  include(CMakeFindDependencyMacro)\n  find_dependency(Threads)" : ""}
   get_filename_component(_lb_root "\${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
   add_library(${cmakeTarget} SHARED IMPORTED)
-  set_target_properties(${cmakeTarget} PROPERTIES IMPORTED_LOCATION "\${_lb_root}/lib/${library}" INTERFACE_INCLUDE_DIRECTORIES "\${_lb_root}/include"${cpp ? ' INTERFACE_COMPILE_FEATURES "cxx_std_20"' : ""}${threads ? ' INTERFACE_LINK_LIBRARIES "Threads::Threads"' : gmp ? ' INTERFACE_LINK_LIBRARIES "${_lb_root}/lib/libgmp.so.10"' : ""}${boost ? ' INTERFACE_COMPILE_DEFINITIONS "BOOST_MP_STANDALONE"' : ""})
+  set_target_properties(${cmakeTarget} PROPERTIES ${sdkCmakeLinkProperty("${_lb_root}")} IMPORTED_LOCATION "\${_lb_root}/lib/${library}" INTERFACE_INCLUDE_DIRECTORIES "\${_lb_root}/include"${cpp ? ' INTERFACE_COMPILE_FEATURES "cxx_std_20"' : ""}${threads ? ' INTERFACE_LINK_LIBRARIES "Threads::Threads"' : gmp ? ' INTERFACE_LINK_LIBRARIES "${_lb_root}/lib/libgmp.so.10"' : ""}${boost ? ' INTERFACE_COMPILE_DEFINITIONS "BOOST_MP_STANDALONE"' : ""})
   unset(_lb_root)
 endif()
 `);

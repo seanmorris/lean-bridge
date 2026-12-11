@@ -117,8 +117,9 @@ Compile your application with a C compiler and pkg-config, then run it:
 
 ```sh
 export PKG_CONFIG_PATH="$COBALT_WIT_PACKAGE/lib/pkgconfig"
-cc main.c $(pkg-config --cflags --libs cobalt-api-wit) -o cobalt-example
-./cobalt-example
+mkdir -p "$COBALT_WIT_PACKAGE/bin"
+cc main.c $(pkg-config --cflags --libs cobalt-api-wit) -o "$COBALT_WIT_PACKAGE/bin/cobalt-example"
+"$COBALT_WIT_PACKAGE/bin/cobalt-example"
 ```
 
 The program prints `42`. It calls `echo-u32` through the embedded component. The archive also contains the same bytes as `component/cobalt-api.wasm`. Custom Wasmtime hosts can load that file and call `cobalt_wasmtime_link` to supply its native imports.

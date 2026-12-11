@@ -6,6 +6,8 @@ The walkthrough below uses Alpha's prepared example. For an ordinary-source rele
 
 ## Use a prepared release
 
+For a relocatable ordinary-source Linux SDK, install the executable in `bin/` beside the SDK’s `lib/` directory and move both together. The supplied pkg-config and CMake targets set the executable’s library search path; no loader environment variable is needed. If you deploy the application separately, configure library discovery for that layout.
+
 ### Requirements and package
 
 Use a C11 compiler, CMake 3.20 or newer, and tar on Linux x86-64 with glibc 2.38 or newer. The [support contract](../consumer-support.v1.json) records the tested profile.
