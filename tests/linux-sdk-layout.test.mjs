@@ -1,7 +1,7 @@
 /** @file Exercise the stock Linux consumer layout with the real GNU driver and CMake install step. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { link, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -9,6 +9,18 @@ import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOpt
 import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
+import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
+
+test("owned callers must load the moved library, even when the old path names the same inode",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"owned-sdk-provider-"));t.after(()=>rm(root,{recursive: true}));
+	const name="libexample.so",old=join(root,"installed sdk"),moved=join(root,"moved sdk"),lib=sdk=>join(sdk,"lib",name);
+	for(const sdk of [old,moved])await mkdir(join(sdk,"lib"),{recursive: true});
+	await writeFile(lib(moved),"identical bytes");await link(lib(moved),lib(old));
+	const id=sha256("identical bytes"),files={["lib/"+name]: {sha256: id}},trace=sdk=>"  "+name+" => "+lib(sdk)+" (0xabcdef)\n";
+	assert.deepEqual(await ownedProviderPaths(trace(moved),moved,root,files,[name]),{[name]: {file: "moved sdk/lib/"+name,sha256: id}});
+	await assert.rejects(ownedProviderPaths(trace(old),moved,root,files,[name]),/Foreign provider/u);
+	await assert.rejects(ownedProviderPaths("",moved,root,files,[name]),/Missing provider/u);
+});
 
 test("custom fixture layouts distinguish current and historical SDK flags", () => {
 	const lib = "/sdk/lib", abs = "-Wl,-rpath,/sdk/lib", rsp = "@/sdk/lib/lean-bridge-bin-layout.rsp";

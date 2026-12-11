@@ -4,18 +4,19 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { access, cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { access, cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
-import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
+import { canonicalJson } from "../src/capsule/node.mjs";
 import { generateOwnedCppPackage } from "../src/backends/cpp/owned-package.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 import { readVerifiedNativeComponent, readVerifiedNativeRuntime } from "../src/build/native-artifacts.mjs";
 import { packageOwnedNativeC } from "../src/release/owned-c-package.mjs";
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { ownedSubtypeCallbackPackageReviewedIr } from "./helpers/owned-aggregate-fixture.mjs";
-import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { relocateOwnedCaller } from "./helpers/owned-native-relocation.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import {
 	clearOwnedSubtypeRetainedPackages, retainOwnedSubtypeRoute
@@ -93,49 +94,9 @@ test("owned Subtype native acceptance is a required recurring workflow", async (
 	assert.doesNotMatch(source, /continue-on-error:\s*true/u);
 });
 
-const relocate = async ({ root, profile, pkg, source, success, sanitize = false }) => {
-	const installed = join(root, `${pkg.name}-${pkg.version}-${profile}`);
-	const relocated = join(root, "relocated-package"); await rename(installed, relocated);
-	const manifest = await json(join(relocated, "lean-bridge-package.json"));
-	const tools = join(root, "tools");
-	const environment = { ...copiedCleanEnvironment, PATH: tools
-		, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
-	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], root, environment))
-		.stdout.trim().split(/\s+/u);
-	const compiler = profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc";
-	const standard = profile === "cpp" ? "c++20" : "c11";
-	const extension = profile === "cpp" ? "cpp" : "c";
-	const executable = join(root, "relocated-consumer");
-	await runCopied(compiler, [
-		`-std=${standard}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG"
-		, `consumer.${extension}`, ...flags, "-o", executable], root, environment);
-	const relocatedRun = await runCopied(executable, [], root);
-	assert.equal(relocatedRun.stderr, ""); assert.match(relocatedRun.stdout, new RegExp(`^${success}:[0-9]+\\n$`, "u"));
-	let sanitizer = null;
-	if(sanitize)
-	{
-		const command = join(root, "sanitized-consumer");
-		await runCopied(compiler, [
-			`-std=${standard}`, "-O1", "-g", "-Wall", "-Wextra", "-Werror"
-			, "-UNDEBUG"
-			, "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-no-pie"
-			, `consumer.${extension}`, ...flags, "-o", command], root, environment);
-		const runtime = { ...copiedCleanEnvironment
-			, ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1"
-			, UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1"
-			, LSAN_OPTIONS: "exitcode=0" };
-		const cold = await runCopied(command, [], root, { ...runtime, LEAN_BRIDGE_OWNED_COLD_ONLY: "1" });
-		const exercised = await runCopied(command, [], root, runtime);
-		assert.equal(cold.stdout, "cold\n"); assert.match(exercised.stdout, new RegExp(`^${success}:[0-9]+\\n$`, "u"));
-		assert.doesNotMatch(exercised.stderr, /ERROR: AddressSanitizer|runtime error:/u);
-		const normalize = value => value.replace(/==\d+==/gu, "==PID==")
-			.replace(/0x[0-9a-f]+/gu, "ADDRESS").replaceAll(root, "<consumer>");
-		assert.equal(normalize(exercised.stderr), normalize(cold.stderr));
-		sanitizer = { coldStdout: cold.stdout, stdout: exercised.stdout
-			, startupStderr: normalize(cold.stderr) };
-	}
-	return { manifest, relocatedStdout: relocatedRun.stdout, sanitizer
-		, sourceSha256: sha256(source) };
+const relocate = async options => {
+	const {stdout,...rest}=await relocateOwnedCaller(options);
+	return {...rest,relocatedStdout: stdout};
 };
 
 for(const reviewed of [false, true]) test(`installed ${reviewed ? "reviewed" : "ordinary"} owned Subtypes execute through C and C++ archives`, {
@@ -160,6 +121,7 @@ for(const reviewed of [false, true]) test(`installed ${reviewed ? "reviewed" : "
 	const built = await buildCanonicalProject({
 		projectRoot: project, outputRoot: output
 		, targets: ["c", "cpp"], environment
+		, cache: {policy: "off",directory: null}
 		, onProgress: event => t.diagnostic(`${reviewed ? "reviewed" : "ordinary"}: ${event.message}`) })
 		.catch(error => { throw new Error(`${error.message}: ${JSON.stringify(error.details)}`, { cause: error }); });
 	assert.deepEqual(await lakeInputState(project), before);

@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { access, cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { access, cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -18,10 +18,11 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { packageOwnedNativeC } from "../src/release/owned-c-package.mjs";
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import {
-	copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment
+	installCopiedConsumer, nativeFixtureEnvironment
 	, runCopied
 } from "./helpers/copied-fixture-install.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
+import { relocateOwnedCaller as relocate } from "./helpers/owned-native-relocation.mjs";
 import { ownedCheckedRecordFixture } from "./helpers/owned-checked-record-fixture.mjs";
 import { ownedCheckedRecordJavaScriptSelection } from "./helpers/owned-checked-record-javascript-fixture.mjs";
 import {
@@ -39,7 +40,6 @@ assert.ok(routes.length && routes.every(route =>
 	ownedCheckedRecordNativeRoutes.includes(route)
 ));
 const reports = [];
-const json = async path => JSON.parse(await readFile(path, "utf8"));
 const packagingRoot = "build/owned-checked-record-native-packaging";
 const evidenceRoot = join(packagingRoot, "evidence");
 
@@ -143,58 +143,6 @@ const consumerSource = async (profile, resultOnly) => readFile(
 const successName = (profile, resultOnly) => `owned-checked-record-${resultOnly
 	? "result-only-" : ""}${profile}`;
 
-const relocate = async ({ root, profile, pkg, source, success, sanitize }) => {
-	const installed = join(root, `${pkg.name}-${pkg.version}-${profile}`);
-	const relocated = join(root, "relocated-package");
-	await rename(installed, relocated);
-	const manifest = await json(join(relocated, "lean-bridge-package.json"));
-	const tools = join(root, "tools");
-	const environment = { ...copiedCleanEnvironment, PATH: tools
-		, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig")
-		, PKG_CONFIG_PATH: "" };
-	const flags = (await runCopied("/usr/bin/pkg-config"
-		, ["--cflags", "--libs", manifest.pkgConfig], root, environment))
-		.stdout.trim().split(/\s+/u);
-	const compiler = profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc";
-	const standard = profile === "cpp" ? "c++20" : "c11";
-	const extension = profile === "cpp" ? "cpp" : "c";
-	const executable = join(root, "relocated-consumer");
-	await runCopied(compiler, [`-std=${standard}`, "-Wall", "-Wextra", "-Werror"
-		, "-UNDEBUG", `consumer.${extension}`, ...flags, "-o", executable]
-	, root, environment);
-	const run = await runCopied(executable, [], root);
-	assert.equal(run.stderr, "");
-	assert.match(run.stdout, new RegExp(`^${success}:[0-9]+\\n$`, "u"));
-	let sanitizer = null;
-	if(sanitize)
-	{
-		const command = join(root, "sanitized-consumer");
-		await runCopied(compiler, [`-std=${standard}`, "-O1", "-g", "-Wall"
-			, "-Wextra", "-Werror", "-UNDEBUG", "-fsanitize=address,undefined"
-			, "-fno-omit-frame-pointer", "-no-pie", `consumer.${extension}`
-			, ...flags, "-o", command], root, environment);
-		const runtime = { ...copiedCleanEnvironment
-			, ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1"
-			, UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1"
-			, LSAN_OPTIONS: "exitcode=0" };
-		const cold = await runCopied(command, [], root
-			, { ...runtime, LEAN_BRIDGE_OWNED_COLD_ONLY: "1" });
-		const exercised = await runCopied(command, [], root, runtime);
-		assert.equal(cold.stdout, "cold\n");
-		assert.match(exercised.stdout
-			, new RegExp(`^${success}:[0-9]+\\n$`, "u"));
-		assert.doesNotMatch(exercised.stderr
-			, /ERROR: AddressSanitizer|runtime error:/u);
-		const normalize = value => value.replace(/==\d+==/gu, "==PID==")
-			.replace(/0x[0-9a-f]+/gu, "ADDRESS")
-			.replaceAll(root, "<consumer>");
-		assert.equal(normalize(exercised.stderr), normalize(cold.stderr));
-		sanitizer = { coldStdout: cold.stdout, stdout: exercised.stdout
-			, startupStderr: normalize(cold.stderr) };
-	}
-	return { manifest, stdout: run.stdout, sanitizer
-		, sourceSha256: sha256(source) };
-};
 
 for(const route of routes)
 	test(`installed ${route} owned checked records execute through C and C++ archives`, {
@@ -219,6 +167,7 @@ for(const route of routes)
 		const environment = nativeFixtureEnvironment(["c", "cpp"]);
 		const built = await buildCanonicalProject({ projectRoot: project
 			, outputRoot: output, targets: ["c", "cpp"], environment
+			, cache: {policy: "off",directory: null}
 			, onProgress: event => t.diagnostic(`${route}: ${event.message}`) })
 			.catch(error => { throw new Error(
 				`${error.message}: ${JSON.stringify(error.details)}`
