@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 714,
-      "withoutSuccessorMatch": 240
+      "verifiedOnSuccessor": 754,
+      "withoutSuccessorMatch": 200
     },
     "installed": {
       "baseline": 176,
@@ -14,13 +14,11 @@
       "withoutSuccessorMatch": 140
     }
   },
-  "distinctPreviouslyOpen": 750,
+  "distinctPreviouslyOpen": 790,
   "pendingInstalledSuites": [
     "c-cpp-callback-subtypes"
   ],
-  "pendingSdkSuites": [
-    "c-structured-callables"
-  ],
+  "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -37,6 +35,13 @@
       "positions": 90,
       "run": 48879891829,
       "sha256": "16685fcc72f47e8494745549c219d02031535020ca59d43f09f55776851f3999"
+    },
+    "native-callbacks/c-structured-callables-hosted.json": {
+      "additional": 40,
+      "category": "deployment",
+      "positions": 40,
+      "run": 48879891829,
+      "sha256": "86bc64a1d89a4c142ead6078b739ecd8b31156bedf168569863a349296009877"
     },
     "native-callbacks/cpp-callables-hosted.json": {
       "additional": 90,
