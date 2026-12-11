@@ -8,6 +8,7 @@ import {checkValueTrial} from "./successor-native-values.mjs";
 import {inspectOwnedWit,ownedProduct,ownedRoutes,ownedTestSha,ownedWitDeploymentPositions,witOwnedReference} from "./successor-wit-owned.mjs";
 
 const hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),hash=v=>sha256(canonicalJson(v));
+export const ownedWitOrigin={verifier: "765448def415db369b1666ecc7c3edbfd958adb1",run: 48893306868,job: 150365248382};
 /** Select the named first-attempt producer. Never substitute an upload from a retry. */
 export const ownedWitLane={
 	artifactProduct: ownedProduct
@@ -35,7 +36,7 @@ export async function replayOwnedWitUpload(root,events,verifier,read)
 	const bytes=await readFile(join(root,"comparison.json")),c=JSON.parse(bytes);assert.equal(bytes.toString(),canonicalJson(c));
 	assert.deepEqual([c.product,c.verifier,c.test],[ownedProduct,verifier,ownedTestSha]);
 	assert.deepEqual(c.rows.map(r=>r.path),ownedRoutes);assert.equal(c.roots.length,8);assert.equal(new Set(c.roots).size,8);c.roots.forEach(hex);
-	const refs=await witOwnedReference(),inventory=["comparison.json"],order=[],taps={},reports={},trials={};
+	const refs=await witOwnedReference(),inventory=["comparison.json"],order=[],taps={},reports={},libraries={};
 	const pairs=["first","second"].flatMap(pass=>ownedRoutes.map(route=>[pass,route]));
 	assert.deepEqual(c.trials.map(v=>[v.pass,v.route]),pairs);
 	for(const [i,[pass,route]] of pairs.entries())
@@ -43,7 +44,8 @@ export async function replayOwnedWitUpload(root,events,verifier,read)
 		const key=join(pass,route),dir=join(root,key),first=join(root,"first",route),idx=ownedRoutes.indexOf(route);
 		const {row,providers}=await inspectOwnedWit(dir,refs[idx],read,first);assert.deepEqual(row,c.rows[idx]);assert.equal(row.glibc,"2.38");
 		const {trial}=c.trials[i];checkValueTrial(trial,row,"owned-wit",providers);
-		taps[key]=sha256(await readFile(join(dir,"run.tap")));reports[key]=sha256(await readFile(join(dir,"report.json")));trials[key]=hash(trial);
+		taps[key]=sha256(await readFile(join(dir,"run.tap")));reports[key]=sha256(await readFile(join(dir,"report.json")));
+		if(pass==="first")libraries[route]=providers;else assert.deepEqual(providers,libraries[route]);
 		inventory.push(join(key,"run.tap"),join(key,"report.json"));
 		for(const f of ["handoff/package-set-receipt.json","handoff/package-set-receipt.json.sha256"])
 		{
@@ -55,5 +57,26 @@ export async function replayOwnedWitUpload(root,events,verifier,read)
 	const comparison=sha256(bytes);order.push("Owned WIT paired "+comparison);
 	assert.deepEqual(events.filter(e=>/^Owned WIT (?:first |second |paired )/u.test(e)),order);
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
-	return {product: c.product,verifier,test: c.test,roots: c.roots,rows: c.rows,comparison,taps,reports,trials,positions: await ownedWitDeploymentPositions(c.rows)};
+	return {...c,comparison,taps,reports,libraries,positions: await ownedWitDeploymentPositions(c.rows)};
+}
+
+/**
+ * Derive the release checklist entries from the sealed comparison and both full deployment traces.
+ *
+ * @param r - Replayed original hosted upload and provenance.
+ */
+export async function verifiedOwnedWitPositions(r)
+{
+	const {product,verifier,test,roots,rows,trials,hosted}=r,{run,job}=ownedWitOrigin;
+	assert.deepEqual([r.scope,product,verifier,test,hosted.run,hosted.job,hosted.attempt],["successor-stock-owned-wit",ownedProduct,ownedWitOrigin.verifier,ownedTestSha,run,job,1]);
+	assert.match(hosted.digest,/^sha256:[a-f0-9]{64}$/u);hex(hosted.log);assert.ok(hosted.bytes>0&&hosted.bytes<=ownedWitLane.maxMiB*1024**2);
+	assert.equal(hash({product,verifier,test,roots,rows,trials}),r.comparison);assert.equal(roots.length,8);assert.equal(new Set(roots).size,8);roots.forEach(hex);
+	const pairs=["first","second"].flatMap(pass=>ownedRoutes.map(route=>[pass,route]));
+	assert.deepEqual(trials.map(v=>[v.pass,v.route]),pairs);
+	for(const {pass,route,trial} of trials)
+	{
+		const key=join(pass,route),row=rows[ownedRoutes.indexOf(route)];assert.equal(row.glibc,"2.38");
+		hex(r.taps[key]);hex(r.reports[key]);checkValueTrial(trial,row,"owned-wit",r.libraries[route]);
+	}
+	const ids=await ownedWitDeploymentPositions(rows);assert.deepEqual(r.positions,ids);return ids;
 }
