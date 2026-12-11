@@ -122,8 +122,9 @@ export async function retainOracleBuild(built,project,output,library,route,targe
  *
  * @param candidate - Clean exact checkout.
  * @param receive - Called only after a real positive build completes.
+ * @param cacheOff - Require independent compiler invocations in successor qualifications.
  */
-export function observeOracleBuilds(candidate,receive)
+export function observeOracleBuilds(candidate,receive,cacheOff=false)
 {
 	const helper = pathToFileURL(resolve(candidate,"tests/helpers/type-corpus-native.mjs")).href;
 	const original = pathToFileURL(resolve(candidate,"src/build/canonical-build.mjs")).href;
@@ -132,7 +133,7 @@ export function observeOracleBuilds(candidate,receive)
 	const proxy = "data:text/javascript,"+encodeURIComponent([
 		"import { buildCanonicalProject as build } from "+JSON.stringify(original)+";"
 		, "export async function buildCanonicalProject(options) {"
-		, "  const built = await build(options);"
+		, cacheOff ? '  const built = await build({...options,cache:{policy:"off",directory:null}});' : "  const built = await build(options);"
 		, "  await globalThis[Symbol.for('lean-bridge-vo1224-positive-build-observer')](built,options);"
 		, "  return built;"
 		, "}"

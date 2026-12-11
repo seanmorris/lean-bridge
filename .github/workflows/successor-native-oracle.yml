@@ -1,0 +1,91 @@
+name: Qualify successor Shop and Telemetry SDKs
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-native-oracle/{0}', github.sha) }}
+    name: ${{ matrix.library }} / ${{ matrix.route }} – original Lean oracle and stock native consumers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        library: [shop, telemetry]
+        route: [ordinary-source, reviewed-ir]
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LIBRARY: ${{ matrix.library }}
+      ROUTE: ${{ matrix.route }}
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      MAKEFLAGS: -j2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /scripts/
+            /docs/evidence/candidate-226b7fe8/native-oracle-corpus.json
+            /docs/evidence/candidate-226b7fe8/native-oracle-deployment.json
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - id: python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11.18"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.12"
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Prepare pinned producer and downstream tools
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Compare two fresh builds and execute installed clients against the independent Lean oracle
+        working-directory: candidate
+        env:
+          LEAN_BRIDGE_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          LEAN_BRIDGE_RUBY=$(command -v ruby)
+          LEAN_BRIDGE_GEM=$(command -v gem)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
+          node ../verifier/scripts/qualify-successor-native-oracle.mjs . "$LIBRARY" "$ROUTE" "$GITHUB_WORKSPACE/results"
+      - name: Retain content-addressed original packages and consumer observations
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: oracle-${{ matrix.library }}-${{ matrix.route }}-${{ env.CANDIDATE }}
+          path: results/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: warn
