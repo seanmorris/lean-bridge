@@ -122,6 +122,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 		const original=await hashes(sdk),installed=await stage(sdk);await rename(sdk,moved);await assert.rejects(access(sdk),{code: "ENOENT"});
 		assert.deepEqual(await hashes(moved),original);await verify(moved);const relocated=await stage(moved);
 		const trial={binding: row.binding,receipt: row.receipt,archive: row.archive.sha256,caller: row.caller,manifest: row.manifest,unchangedExecutables: true,buildTree,installed,relocated};
+		if(stock?.checkInstalledHeader)trial.controls=await stock.checkInstalledHeader(join(moved,"include"));
 		if(stock)
 		{
 			await writeFile(tar,archive,{flag: "wx"});ok("/usr/bin/tar",["--no-same-owner","--no-same-permissions","-xzf",tar],root);

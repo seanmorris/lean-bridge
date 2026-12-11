@@ -86,13 +86,13 @@ export async function inspectStockValueSdk(folder,route,visit,blobs,spec)
 		{const b=files.get(p);assert.deepEqual({bytes: b.length,sha256: sha256(b)},id,p);}
 		assert.deepEqual(files.get(share+"component/model.json"),modelBytes);assert.deepEqual(JSON.parse(files.get(share+"component/binding-ir.json")),ir);
 		assert.equal(sha256(files.get(share+"runtime.json")),pkg.runtimeIdentity);
-		const header=files.get(c?"include/detail/"+name+"_gmp.h":"include/"+name+".hpp");
+		const header=files.get(spec.header?.(profile)??(c?"include/detail/"+name+"_gmp.h":"include/"+name+".hpp"));
 		const {caller,sites,values,stdout,checks}=spec.witness(ir,profile,header);
 		const loaded=Object.keys(m.files).filter(p=>/^lib\/libcomponent_[0-9a-f]{20}\.so$/u.test(p));assert.equal(loaded.length,1);
 		const libraries=[basename(loaded[0]),"lib"+name+".so","liblean_bridge_native.so","libleanshared.so",...c?["lib"+name+"_gmp.so","libgmp.so.10"]:[]].sort();
 		const selected=Object.fromEntries(libraries.map(n=>[n,m.files["lib/"+n].sha256]));
 		const row={profile,path: route==="ordinary"?"ordinary-source":"reviewed-ir",archive: a,receipt: result.receiptSha256,tree: si.sourceTreeSha256,model: sha256(modelBytes),caller: sha256(caller),header: sha256(header),binding: model.bindingIrSha256,runtime: pkg.runtimeIdentity,manifest: sha256(raw),libraries,sites,checks,stdout: sha256(stdout)};
-		files.clear();const trial=await visit({row,archive,caller,values});
+		files.clear();const trial=await visit({row,archive,caller,values,stdout});if(spec.checkControls)await spec.checkControls(row,trial);
 		checkValueTrial(trial,row,name,selected);rows.push({row,trial});
 	}
 	return rows;
