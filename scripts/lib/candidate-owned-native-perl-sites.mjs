@@ -173,15 +173,32 @@ function checkPerlXs(manifest,file,prefix,e,files,pr,full)
  */
 export async function nativePerlSites(profile,root,acceptance,read)
 {
-	assert.ok(["native","perl"].includes(profile));const perl=profile==="perl",rows=[];
-	const p=acceptance.producer,raw=await readFile(join(root,"report.json")),report=JSON.parse(raw);
-	assert.equal(raw.toString(),canonicalJson(report));assert.equal(sha256(raw),p.reportSha256);
+	const p=acceptance.producer;
 	assert.deepEqual([p.producerCommit,p.lane,acceptance.scope],[acceptance.candidate,profile,profile+"-owned-checked-records"]);
-	checkNativePerlCandidateReport(profile,report,p.routes);
+	return inspectOwnedSites(profile,root,acceptance.candidate,p.reportSha256,p.routes,read);
+}
+
+/**
+ * Inspect a public ownership report and the actual shipped headers, callers and packages.
+ *
+ * @param profile - Native or Perl.
+ * @param root - Build's own report and receipt directory.
+ * @param candidate - Immutable product commit.
+ * @param reportSha - Digest authenticated by the producer.
+ * @param routes - Expected receipt hashes, authoring modes and execution counts.
+ * @param read - Reader of immutable source files.
+ * @param blobs - Verified archive root, which can be shared for two byte-identical releases.
+ */
+export async function inspectOwnedSites(profile,root,candidate,reportSha,routes,read,blobs=root)
+{
+	assert.ok(["native","perl"].includes(profile));const perl=profile==="perl",rows=[];
+	const raw=await readFile(join(root,"report.json")),report=JSON.parse(raw);
+	assert.equal(raw.toString(),canonicalJson(report));assert.equal(sha256(raw),reportSha);
+	checkNativePerlCandidateReport(profile,report,routes);
 	const lean=read("tests/fixtures/onboarding/owned-checked-records/OwnedCheckedRecords.lean");assert.equal(sha256(lean),ownedModuleSource);
 	for(const [i,e] of report.reports.entries())
 	{
-		const row=p.routes[i],route=row.route,full=route.endsWith("-full"),base=join(root,"evidence",route,"handoff");
+		const row=routes[i],route=row.route,full=route.endsWith("-full"),base=join(root,"evidence",route,"handoff"),archives=join(blobs,"evidence",route,"handoff");
 		const receiptRaw=await readFile(join(base,"package-set-receipt.json")),receipt=JSON.parse(receiptRaw);
 		assert.equal(sha256(receiptRaw),row.receiptSha256);assert.deepEqual(receipt,e.packageSetReceipt);
 		for(const flag of ["sourceUnchanged","sourceFreeInstallation","relocatedInstallation","deterministicReassembly"]) assert.equal(e[flag],true,flag);
@@ -201,7 +218,7 @@ export async function nativePerlSites(profile,root,acceptance,read)
 			const cname=h+".h",modelPath=componentPath+"model.json",pm="lib/LeanBridge/OwnedCheckedRecords.pm",irPath=componentPath+"binding-ir.json";
 			const paths=[cname,modelPath,irPath,"lean-bridge-package.json",...perl?[pm,"Component.xs"]:[]];
 			if(host==="cpp") paths.push(h+".hpp",h+"-conversions.hpp",h+"-values.hpp");
-			const files=members(join(base,a.path),prefix,paths),modelRaw=files.get(modelPath),m=JSON.parse(modelRaw);
+			const files=members(join(archives,a.path),prefix,paths),modelRaw=files.get(modelPath),m=JSON.parse(modelRaw);
 			assert.equal(sha256(modelRaw),component.modelSha256);assert.equal(m.bindingIrSha256,e.bindingIrSha256);
 			assert.equal(exchangeBindingHash(m.bindingIr),m.bindingIrSha256);assert.deepEqual(JSON.parse(files.get(irPath)),m.bindingIr);
 			assert.equal(m.sourceIdentity.sourceTreeSha256,receipt.source.treeSha256);assert.equal(Boolean(m.sourceIdentity.reviewedBindingIr),route.startsWith("reviewed-"));
@@ -216,7 +233,7 @@ export async function nativePerlSites(profile,root,acceptance,read)
 			if(perl)
 			{
 				client.perl=checkOwnedPerlRecords(files.get(pm),full);
-				client.xs=checkPerlXs(manifest,join(base,a.path),prefix,e,files,pr,full);
+				client.xs=checkPerlXs(manifest,join(archives,a.path),prefix,e,files,pr,full);
 			}
 			else assert.deepEqual(manifest,e.relocated[host].manifest);
 			clients[host]=client;
@@ -225,5 +242,5 @@ export async function nativePerlSites(profile,root,acceptance,read)
 	}
 	assert.equal(new Set(rows.map(r=>r.tree)).size,4);assert.equal(new Set(rows.map(r=>r.receipt)).size,4);
 	assert.equal(new Set(rows.map(r=>r.runtime)).size,1);
-	return {scope: "installed-owned-native-perl-sites",schemaVersion: 1,profile,candidate: acceptance.candidate,report: p.reportSha256,rows};
+	return {scope: "installed-owned-native-perl-sites",schemaVersion: 1,profile,candidate,report: reportSha,rows};
 }

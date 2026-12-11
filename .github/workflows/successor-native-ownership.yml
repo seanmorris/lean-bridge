@@ -1,0 +1,102 @@
+name: Exact native ownership SDK deployment
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-owned-native/{0}', github.sha) }}
+    name: C and C++ ownership from two independent package builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      HARNESS: d7f160b6cda6eba676657681d5064084b48ba4e0
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+      LEAN_NUM_THREADS: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier and frozen caller identities
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /schema/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/owned-native-pair-first-sites.json
+      - name: Check out only the repaired test harness
+        uses: actions/checkout@v6
+        with:
+          path: harness
+          ref: ${{ env.HARNESS }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tests/owned-checked-record-native-packaging.test.mjs
+            /tests/helpers/owned-native-relocation.mjs
+            /tests/helpers/copied-fixture-install.mjs
+            /tests/helpers/pkg-config-arguments.mjs
+      - name: Check out the immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Preflight product, harness and both author routes
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --test ../verifier/tests/helpers/successor-owned-stock-checks.mjs
+          node ../verifier/scripts/qualify-successor-owned-native.mjs . ../harness --preflight
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Build, install, move and recheck both package sets
+        timeout-minutes: 95
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/qualify-successor-owned-native.mjs . ../harness "$GITHUB_WORKSPACE/results"
+      - name: Retain original callers' results and the two package manifests
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-ownership-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            results/comparison.json
+            results/*/run.tap
+            results/*/report.json
+            results/*/evidence/*/handoff/package-set-receipt.json*
+            results/first/evidence/*/handoff/archives/*
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
