@@ -10,14 +10,12 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 48,
-      "withoutSuccessorMatch": 128
+      "verifiedOnSuccessor": 52,
+      "withoutSuccessorMatch": 124
     }
   },
-  "distinctPreviouslyOpen": 854,
-  "pendingInstalledSuites": [
-    "c-cpp-variant-fields"
-  ],
+  "distinctPreviouslyOpen": 858,
+  "pendingInstalledSuites": [],
   "pendingSdkSuites": [
     "wit-ownership"
   ],
@@ -93,6 +91,13 @@
       "positions": 100,
       "run": 48874426941,
       "sha256": "431821402c8875c367338de4b50890738c693538df64c671e92ffc547628edad"
+    },
+    "native-variant-fields-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48891130304,
+      "sha256": "c3acde6cb976fcbc50fae59e9d28c748c62719d2f38894dc85660d0d50a20969"
     },
     "perl-fin-replies-hosted.json": {
       "additional": 2,
