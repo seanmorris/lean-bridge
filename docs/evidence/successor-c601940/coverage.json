@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 628,
-      "withoutSuccessorMatch": 326
+      "verifiedOnSuccessor": 644,
+      "withoutSuccessorMatch": 310
     },
     "installed": {
       "baseline": 176,
@@ -14,11 +14,10 @@
       "withoutSuccessorMatch": 140
     }
   },
-  "distinctPreviouslyOpen": 664,
+  "distinctPreviouslyOpen": 680,
   "pendingSdkSuites": [
     "c-structured-callables",
     "cpp-structured-callables",
-    "wit-compounds",
     "wit-collections"
   ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -79,6 +78,13 @@
       "positions": 88,
       "run": 48880632401,
       "sha256": "7597167edfddddb86c32203e52aeb4475df373f66b803de85f8c158a74dc14cd"
+    },
+    "wit-sdk/wit-compounds-hosted.json": {
+      "additional": 16,
+      "category": "deployment",
+      "positions": 16,
+      "run": 48880632401,
+      "sha256": "242fb811330e6a6c0888a3b92f8887e19facb341349f6b558557ec5fa015df05"
     },
     "wit-sdk/wit-structured-callables-hosted.json": {
       "additional": 40,
