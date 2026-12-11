@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 644,
-      "withoutSuccessorMatch": 310
+      "verifiedOnSuccessor": 684,
+      "withoutSuccessorMatch": 270
     },
     "installed": {
       "baseline": 176,
@@ -14,10 +14,9 @@
       "withoutSuccessorMatch": 140
     }
   },
-  "distinctPreviouslyOpen": 680,
+  "distinctPreviouslyOpen": 720,
   "pendingSdkSuites": [
     "c-structured-callables",
-    "cpp-structured-callables",
     "wit-collections"
   ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -43,6 +42,13 @@
       "positions": 90,
       "run": 48879891829,
       "sha256": "811ac357fca88a514add3d66978c8ca156ce3ba4d294ce08e6b5f5a74e025fa1"
+    },
+    "native-callbacks/cpp-structured-callables-hosted.json": {
+      "additional": 40,
+      "category": "deployment",
+      "positions": 40,
+      "run": 48879891829,
+      "sha256": "04cf4aa809609918b0a4998c2e2e4251619092a597c43c834dd5bfafc738c466"
     },
     "native-oracle-coverage.json": {
       "additional": 164,
