@@ -11,14 +11,16 @@ export const pullsRoutes = [["sequence","next"],["checked","nextChecked"],["unit
 /**
  * Stage a new author directory without copying caches or taking a reviewed interface from the build.
  *
- * @param cwd - Frozen producer checkout.
+ * @param cwd - Clean producer checkout containing the original fixture objects.
  * @param project - Absent destination.
  * @param review - Independently saved reviewed document, or null for ordinary discovery.
+ * @param revision - Expected producer commit. The fixture bytes remain pinned to the frozen corpus.
  */
-export async function stageZendPulls(cwd, project, review = null)
+export async function stageZendPulls(cwd, project, review = null, revision = corpusCandidate)
 {
 	const git = (...args) => execFileSync("git", args, {cwd});
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.match(revision,/^[0-9a-f]{40}$/u);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),revision);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const frozen = async path => {
 		const bytes = git("show",corpusCandidate+":"+path);

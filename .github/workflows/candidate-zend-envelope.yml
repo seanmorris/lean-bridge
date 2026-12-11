@@ -1,4 +1,4 @@
-name: Exact installed PHP-Wasm recursive record fields
+name: Exact installed PHP-Wasm records and iterators
 on: create
 
 permissions:
@@ -7,12 +7,13 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) }}
-    name: Install the recursive record by name in Node and Chromium
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'Reproducible PHP-Wasm iterator packages in Node and Chromium' || 'Install the recursive record by name in Node and Chromium' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      PULLS: ${{ startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'yes' || 'no' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -31,16 +32,22 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            tests/helpers
-            tests/fixtures
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/zend-pulls-*.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
           path: candidate
           ref: ${{ env.CANDIDATE }}
+          # Seven changes since the original fixture pin; no full checkout of history or evidence.
+          fetch-depth: ${{ env.PULLS == 'yes' && 8 || 1 }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -110,6 +117,7 @@ jobs:
           test -s build/candidate-runtime/php-wasm-runtime/runtime.json
           df -h . "$RUNNER_TEMP"
       - name: Build and install each author route twice
+        if: env.PULLS == 'no'
         timeout-minutes: 80
         run: |
           set -euo pipefail
@@ -143,7 +151,39 @@ jobs:
             --arg node "$(node -v)" --arg npm "$(npm -v)" --arg chromium "$("$LEAN_BRIDGE_CHROMIUM" --version)" \
             --arg composer "$(composer --no-ansi --version)" --arg emcc "$("$LEAN_BRIDGE_PHP_EMSDK/upstream/emscripten/emcc" --version | sed -n '1p')" \
             '{candidate:$candidate,verifier:$verifier,lean:$lean,node:$node,npm:$npm,chromium:$chromium,composer:$composer,emcc:$emcc}' > "$out/toolchain.json"
+      - name: Verify successor iterator packages on both routes and hosts
+        if: env.PULLS == 'yes'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node scripts/build-php-wasm-compiler-inputs.mjs --runtime build/candidate-runtime/php-wasm-runtime --php-source build/php-wasm-sdk/php8.4-src --output build/zend-compiler
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          export LEAN_BRIDGE_LEAN_PREFIX CHROMIUM_PATH
+          export LEAN_BRIDGE_PHP_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
+          export LEAN_BRIDGE_PHP_INPUTS="$PWD/build/zend-compiler/php-wasm-compiler-inputs"
+          tarball="$RUNNER_TEMP/php-wasm-0.1.0.tgz"
+          curl --fail --silent --show-error --retry 2 --proto '=https' --max-time 180 --max-filesize 150000000 -o "$tarball" https://registry.npmjs.org/php-wasm/-/php-wasm-0.1.0.tgz
+          node ../verifier/scripts/qualify-successor-php-wasm-iterators.mjs . "$GITHUB_WORKSPACE/zend-pulls" "$tarball"
+      - name: Retain iterator package sets, original producer logs and installed checks
+        if: ${{ !cancelled() && env.PULLS == 'yes' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: successor-zend-pulls-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            zend-pulls/*.json
+            zend-pulls/*/producer.log
+            zend-pulls/*/project/
+            zend-pulls/*/release/package-set-receipt.json*
+            zend-pulls/*/release/packages/php-wasm/archives/*
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
       - name: Retain original packages, author inputs and all installed-call receipts
+        if: env.PULLS == 'no'
         uses: actions/upload-artifact@v7
         with:
           name: zend-envelope-${{ env.CANDIDATE }}-${{ github.sha }}

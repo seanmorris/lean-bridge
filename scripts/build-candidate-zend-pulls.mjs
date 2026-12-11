@@ -6,18 +6,18 @@ import {pathToFileURL} from "node:url";
 import {stageZendPulls} from "./lib/candidate-zend-pulls-project.mjs";
 import {checkPullsReview,pullsSource} from "./lib/candidate-zend-pulls-check.mjs";
 
-const [checkout,workspace,route,...extra] = process.argv.slice(2);
+const [checkout,workspace,route,revision,...extra] = process.argv.slice(2);
 assert.ok(checkout && workspace && !extra.length && ["ordinary-source","reviewed-ir"].includes(route));
 const cwd = await realpath(checkout), root = await realpath(workspace);
 const project = join(root,"project"), out = join(root,"release");
 const review = route==="reviewed-ir" ? await readFile(new URL("../tests/fixtures/candidate-zend-pulls/public.binding-ir.json",import.meta.url)) : null;
 if(review) checkPullsReview(review);
-await stageZendPulls(cwd,project,review);
+await stageZendPulls(cwd,project,review,revision);
 process.chdir(cwd);
 const load = path => import(pathToFileURL(join(cwd,path)));
 const {buildCanonicalProject} = await load("src/build/canonical-build.mjs");
 const {readVerifiedPackageSetReceipt} = await load("src/release/package-set-receipt.mjs");
-await buildCanonicalProject({projectRoot: project,outputRoot: out,targets: ["php-wasm"]})
+await buildCanonicalProject({projectRoot: project,outputRoot: out,targets: ["php-wasm"],cache: {policy: "off",directory: null}})
 	.catch(e=>{console.error(e.details);throw e;});
 const api = JSON.parse(await readFile(join(out,"php-wasm/component/io/binding-ir.json")));
 assert.deepEqual(api.declarations.filter(d=>d.resultMode==="iterator").map(d=>d.source.declaration).sort(),
