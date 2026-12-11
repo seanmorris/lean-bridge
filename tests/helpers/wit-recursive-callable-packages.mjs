@@ -5,8 +5,8 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { copyFile, mkdir, readFile, readdir, rename, rm, statfs, symlink } from "node:fs/promises";
-import { join } from "node:path";
+import { link, mkdir, readFile, readdir, rename, rm, statfs, symlink } from "node:fs/promises";
+import { basename, join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../../src/build/canonical-build.mjs";
 import { ordinaryWitEvidence } from "../../src/build/native-wit-artifacts.mjs";
@@ -18,6 +18,8 @@ import { nativeRecursiveCallableReviewedIr, nativeRecursiveCallableExports, nati
 import { saveLakeFile, lakeInputState } from "./lake-workspace.mjs";
 import { copyPackageSetHandoff } from "./package-set.mjs";
 import { copiedCleanEnvironment, nativeFixtureEnvironment, runCopied } from "./copied-fixture-install.mjs";
+import { pkgConfigArguments } from "./pkg-config-arguments.mjs";
+import { ownedProviderPaths } from "./owned-native-relocation.mjs";
 import { witRecursiveCallableValues } from "./wit-recursive-callable-values.mjs";
 import { witRecursiveMixedFixture, witRecursivePrimitiveConsumer } from "./wit-recursive-callable-mixed.mjs";
 import { witRecursiveCallableMalformed, witRecursiveResultFaultModes } from "./wit-recursive-callable-malformed.mjs";
@@ -106,7 +108,9 @@ const install = async ({ root, handoff, pkg, environment, mixed, documentation }
 	await mkdir(tools, { recursive: true });
 	for(const name of ["as", "ld"]) await symlink(`/usr/bin/${name}`, join(tools, name));
 	await runCopied("/usr/bin/tar", ["--use-compress-program=/usr/bin/gzip", "-xf", join(handoff, pkg.artifacts[0].path), "-C", project], project);
-	const installed = join(project, `${pkg.name}-${pkg.version}-wit-wasi`), receipt = await json(join(installed, "lean-bridge-package.json"));
+	const installed = join(root, "installed sdk");
+	await rename(join(project, `${pkg.name}-${pkg.version}-wit-wasi`), installed);
+	const receipt = await json(join(installed, "lean-bridge-package.json"));
 	assert.equal(receipt.kind, "lean-bridge-ordinary-wit-package");
 	assert.equal(receipt.runtimeIdentity, pkg.runtimeIdentity);
 	assert.deepEqual(await nativeArtifactPaths(installed), [...Object.keys(receipt.files), "lean-bridge-package.json"].sort());
@@ -125,40 +129,57 @@ const install = async ({ root, handoff, pkg, environment, mixed, documentation }
 	await runCopied(wasmTools, ["validate", "--features", "component-model", join(installed, "component/structured.wasm")], project, environment);
 	const compile = { ...copiedCleanEnvironment, PATH: tools
 		, PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
-	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", `${pkg.name}-wit`], project, compile)).stdout.trim().split(/\s+/);
-	assert.equal(flags.length, 5); assert.equal(flags[3], "-lstructured_wasmtime"); assert.equal(flags[4], "-lwasmtime");
+	const flags = await pkgConfigArguments(runCopied, `${pkg.name}-wit`, project, compile);
+	const includes = flags.filter(flag => flag.startsWith("-I")); assert.ok(includes.length);
+	await mkdir(join(installed, "bin"));
 	await saveLakeFile(project, "headers.c", '#include "structured_wasmtime.h"\n#include "structured_wasmtime.h"\n');
 	for(const [compiler, standard, language] of [["cc", "c11", "c"], ["c++", "c++20", "c++"]])
-		await runCopied(`/usr/bin/${compiler}`, [`-std=${standard}`, "-x", language, "-Wall", "-Wextra", "-Werror", flags[0], "-fsyntax-only", "headers.c"], project, compile);
+		await runCopied(`/usr/bin/${compiler}`, [`-std=${standard}`, "-x", language, "-Wall", "-Wextra", "-Werror", ...includes, "-fsyntax-only", "headers.c"], project, compile);
 	const probes = {};
 	for(const [name, contents] of [["consumer", source], ["values", valueSource], ["documentation", documentation.example.source], ["boundary", witRecursiveCallableMalformed(projection)], ...mixed ? [["primitives", await witRecursivePrimitiveConsumer(projection)]] : []])
 	{
 		await saveLakeFile(project, `${name}.c`, contents);
-		await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "-pthread", `${name}.c`, flags[0], flags[1], ...flags.slice(3), "-ldl", "-Wl,-rpath,$ORIGIN/lib", "-o", name], project, compile);
-		probes[name] = { sourceSha256: sha256(contents), executableSha256: await digest(join(project, name)) };
+		const exe = join(installed, "bin", name);
+		await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "-pthread", `${name}.c`, ...flags, "-ldl", "-o", exe], project, compile);
+		probes[name] = { sourceSha256: sha256(contents), executableSha256: await digest(exe) };
 	}
-	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "-fPIC", "-shared", "-DINJECT_RESULT", "boundary.c", flags[0], "-o", "boundary.so"], project, compile);
-	probes["boundary.so"] = { sourceSha256: probes.boundary.sourceSha256, executableSha256: await digest(join(project, "boundary.so")) };
+	const injector = join(installed, "bin/boundary.so");
+	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "-fPIC", "-shared", "-DINJECT_RESULT", "boundary.c", ...includes, "-o", injector], project, compile);
+	probes["boundary.so"] = { sourceSha256: probes.boundary.sourceSha256, executableSha256: await digest(injector) };
 	const libraries = Object.fromEntries(Object.entries(receipt.files).filter(([path]) => /^lib\/[^/]+\.so(?:\.\d+)*$/.test(path)));
 	assert.equal(Object.keys(libraries).length, 6);
 	const dynamic = (await runCopied("/usr/bin/readelf", ["-d", join(installed, "lib/libstructured_wasmtime.so")], project)).stdout;
 	assert.match(dynamic, /NODELETE/); assert.match(dynamic, /\$ORIGIN/); assert.doesNotMatch(dynamic, /\.lean-bridge-native-project-/);
-	await mkdir(join(deployment, "lib"), { recursive: true });
-	for(const path of Object.keys(libraries)) await copyFile(join(installed, path), join(deployment, path));
-	for(const name of Object.keys(probes)) await rename(join(project, name), join(deployment, name));
 	const compiled = await json(join(installed, "native-wit-adapter.json"));
 	const componentBase64 = (await readFile(join(installed, compiled.component))).toString("base64");
 	const readme = await readFile(join(installed, "README.md"), "utf8");
 	assert.match(readme, /callback.*_create helper/s); assert.match(readme, /original Lean declarations and proof metadata/);
 	await rm(project, { recursive: true, force: true }); await rm(handoff, { recursive: true, force: true });
-	assert.deepEqual(await readdir(root), ["relocated"]);
-	const observations = [];
-	for(let attempt = 0; attempt < 2; ++attempt)
+	assert.deepEqual(await readdir(root), ["installed sdk"]);
+	const observations = [], stages = {}, required = Object.keys(libraries).map(name => basename(name)).sort();
+	for(const stage of ["installed", "moved", "reoccupied"])
 	{
-		const result = await runCopied(join(deployment, "consumer"), [], deployment);
+		const sdk = stage === "installed" ? installed : deployment, bin = join(sdk, "bin");
+		if(stage === "moved") await rename(installed, deployment);
+		if(stage === "reoccupied")
+		{
+			await mkdir(join(installed, "lib"), { recursive: true });
+			for(const path of Object.keys(libraries)) await link(join(deployment, path), join(installed, path));
+		}
+		const providers = {};
+		for(const [name, probe] of Object.entries(probes))
+		{
+			const file = join(bin, name); assert.equal(await digest(file), probe.executableSha256);
+			if(name === "boundary.so") continue;
+			const elf = (await runCopied("/usr/bin/readelf", ["-dW", file], root)).stdout;
+			assert.deepEqual([...elf.matchAll(/\((?:RUNPATH|RPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m => m[1]), ["$ORIGIN/../lib"]);
+			const trace = (await runCopied("/lib64/ld-linux-x86-64.so.2", ["--list", file], root)).stdout;
+			providers[name] = await ownedProviderPaths(trace, sdk, root, libraries, required);
+		}
+		const result = await runCopied(join(bin, "consumer"), [], root);
 		assert.equal(result.stderr, ""); const observed = JSON.parse(result.stdout);
 		assert.deepEqual(observed, typedExpected);
-		const values = await runCopied(join(deployment, "values"), [], deployment);
+		const values = await runCopied(join(bin, "values"), [], root);
 		assert.equal(values.stderr, ""); const valueObserved = JSON.parse(values.stdout);
 		assert.equal(valueObserved.shapes, 9); assert.equal(valueObserved.aliases, 2);
 		assert.equal(valueObserved.callbacks, 758); assert.equal(valueObserved.releases, 110);
@@ -166,36 +187,39 @@ const install = async ({ root, handoff, pkg, environment, mixed, documentation }
 		assert.equal(valueObserved.optionCases, 7); assert.equal(valueObserved.resultCases, 15);
 		assert.equal(valueObserved.nestedCases, 7);
 		assert.ok(Number.isSafeInteger(valueObserved.checks) && valueObserved.checks >= valueObserved.callbacks + valueObserved.rejections);
-		const example = await runCopied(join(deployment, "documentation"), [], deployment);
+		const example = await runCopied(join(bin, "documentation"), [], root);
 		assert.equal(example.stderr, ""); assert.equal(example.stdout, documentation.example.stdout);
 		const observation = { typed: observed, values: valueObserved
 			, documentation: { verbatim: true, stdout: example.stdout } };
 		if(mixed)
 		{
-			const primitives = await runCopied(join(deployment, "primitives"), [], deployment);
+			const primitives = await runCopied(join(bin, "primitives"), [], root);
 			assert.equal(primitives.stderr, ""); observation.primitives = JSON.parse(primitives.stdout);
 			assert.equal(observation.primitives.primitives, 19); assert.equal(observation.primitives.variants, 114);
 			assert.equal(observation.primitives.wideUnit, 1); assert.equal(observation.primitives.nativeIdentities, 0);
 			assert.ok(observation.primitives.calls > 4800 && observation.primitives.callbacks > 4500 && observation.primitives.finalized > 3000);
 		}
-		observations.push(observation);
+		stages[stage] = { providers, observation };
+		if(stage !== "installed") observations.push(observation);
 	}
+	assert.deepEqual(stages.installed.observation, stages.moved.observation);
+	assert.deepEqual(stages.moved, stages.reoccupied);
 	assert.deepEqual(observations[0], observations[1]);
 	const resultFaults = [];
 	for(const mode of witRecursiveResultFaultModes)
 	{
-		const fault = await runCopied(join(deployment, "boundary"), [], deployment, { ...copiedCleanEnvironment
-			, LD_PRELOAD: join(deployment, "boundary.so")
+		const fault = await runCopied(join(deployment, "bin/boundary"), [], root, { ...copiedCleanEnvironment
+			, LD_PRELOAD: join(deployment, "bin/boundary.so")
 			, LEAN_BRIDGE_WIT_RESULT_FAULT: mode });
 		assert.equal(fault.stderr, ""); const observed = JSON.parse(fault.stdout);
 		assert.deepEqual(observed, { mode, runtimeRetired: !mode.startsWith("limit-"), twoSessionsChecked: true, outputUnchanged: true });
 		resultFaults.push(observed);
 	}
-	await verifyNativeFiles(deployment, libraries);
-	for(const [name, probe] of Object.entries(probes)) assert.equal(await digest(join(deployment, name)), probe.executableSha256);
+	await verifyNativeFiles(deployment, receipt.files);
+	for(const [name, probe] of Object.entries(probes)) assert.equal(await digest(join(deployment, "bin", name)), probe.executableSha256);
 	return { archiveSha256: pkg.artifacts[0].sha256, packageReceipt: receipt
 		, compiled, componentBase64, probes, libraries, repeatExecutions: 2
-		, observations, resultFaults
+		, observations, resultFaults, stages
 		, sourceFreeInstallation: true, compilerFreeExecution: true
 		, sourceAndHandoffRemovedBeforeExecution: true, publicHeadersOnly: true
 		, offline: true, nodelete: true };
