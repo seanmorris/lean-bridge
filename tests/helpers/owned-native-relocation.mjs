@@ -1,10 +1,10 @@
 /** @file Exercise installed ownership callers before and after moving their SDK, without relinking. */
 import assert from "node:assert/strict";
-import {access,link,mkdir,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
+import {access,link,mkdir,readFile,realpath,rename} from "node:fs/promises";
 import {basename,join,relative} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {copiedCleanEnvironment,runCopied} from "./copied-fixture-install.mjs";
-import {pkgConfigArguments} from "./pkg-config-arguments.mjs";
+import {compileStockCallers} from "./stock-native-callers.mjs";
 
 const json=async f=>JSON.parse(await readFile(f,"utf8"));
 const digest=async f=>sha256(await readFile(f));
@@ -45,39 +45,15 @@ export async function ownedProviderPaths(output,sdk,root,files,required)
  */
 export async function relocateOwnedCaller({root,profile,pkg,source,success,sanitize=false})
 {
-	assert.ok(["c","cpp"].includes(profile));const cpp=profile==="cpp";
+	assert.ok(["c","cpp"].includes(profile));
 	const installed=join(root,pkg.name+"-"+pkg.version+"-"+profile),moved=join(root,"moved sdk");
-	const bin=join(installed,"bin"),share=join(installed,"share/lean-bridge");
+	const share=join(installed,"share/lean-bridge");
 	const manifest=await json(join(installed,"lean-bridge-package.json"));
 	const adapter=(await json(join(share,"native-c-adapter.json"))).library;
 	const component=(await json(join(share,"component/native-component.json"))).library;
 	const wanted=[adapter,component,"liblean_bridge_native.so","libleanshared.so"];
 	for(const name of wanted)assert.ok(manifest.files["lib/"+name],name);
-	const app=join(root,"ownership-client"),build=join(app,"build");
-	await mkdir(app);await mkdir(bin,{recursive: true});
-	const filename="consumer."+profile;await writeFile(join(app,filename),source,{flag: "wx"});
-	const compiler=cpp?"/usr/bin/c++":"/usr/bin/cc",standard=cpp?"c++20":"c11";
-	const env={...copiedCleanEnvironment,PATH: join(root,"tools"),PKG_CONFIG_LIBDIR: join(installed,"lib/pkgconfig"),PKG_CONFIG_PATH: ""};
-	const flags=await pkgConfigArguments(runCopied,manifest.pkgConfig,app,env);
-	const compile=(name,extra)=>runCopied(compiler,["-std="+standard,"-Wall","-Wextra","-Werror","-UNDEBUG",...extra,filename,...flags,"-o",join(bin,name)],app,env);
-	await compile("ownership-pkg",[]);
-	if(sanitize)await compile("ownership-asan",["-O1","-g","-fsanitize=address,undefined","-fno-omit-frame-pointer","-no-pie"]);
-	const lang=cpp?"CXX":"C";
-	for(const s of [manifest.cmakePackage,manifest.cmakeTarget])assert.match(s,/^[A-Za-z0-9_:]+$/u);
-	await writeFile(join(app,"CMakeLists.txt"),[
-		"cmake_minimum_required(VERSION 3.20)"
-		, "project(OwnershipClient LANGUAGES "+lang+")"
-		, 'find_package('+manifest.cmakePackage+' '+pkg.version+' EXACT CONFIG REQUIRED PATHS "${CMAKE_PREFIX_PATH}" NO_DEFAULT_PATH)'
-		, "add_executable(ownership-config "+filename+")"
-		, "target_link_libraries(ownership-config PRIVATE "+manifest.cmakeTarget+")"
-		, "target_compile_features(ownership-config PRIVATE "+(cpp?"cxx_std_20":"c_std_11")+")"
-		, "target_compile_options(ownership-config PRIVATE -Wall -Wextra -Werror -UNDEBUG)"
-		, "install(TARGETS ownership-config RUNTIME DESTINATION bin)"
-	].join("\n")+"\n");
-	const cmake=args=>runCopied("/usr/bin/cmake",args,app,{...env,PATH: "/usr/bin:/bin"});
-	await cmake(["-S",app,"-B",build,"-DCMAKE_"+lang+"_COMPILER="+compiler,"-DCMAKE_PREFIX_PATH="+installed]);
-	await cmake(["--build",build,"--parallel","1"]);await cmake(["--install",build,"--prefix",installed]);
-	await rm(app,{recursive: true});
+	await compileStockCallers(root,installed,{manifest,pkg,source,profile,prefix: "ownership",sanitize});
 	const names=["ownership-pkg","ownership-config",...(sanitize?["ownership-asan"]:[])],binaries={},stages={};
 	const providers=async (file,sdk)=>{
 		const elf=(await runCopied("/usr/bin/readelf",["-dW",file],root)).stdout;

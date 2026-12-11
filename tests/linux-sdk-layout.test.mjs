@@ -10,6 +10,24 @@ import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
+import { variantRun } from "./helpers/variant-sdk-relocation.mjs";
+
+test("variant output must name each mapped SDK library exactly once at the correct prefix",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"variant-mappings-"));t.after(()=>rm(root,{recursive: true}));
+	const sdk=join(root,"moved sdk"),old=join(root,"old sdk"),names=["liba.so","libb.so"],files={};
+	for(const dir of [sdk,old])await mkdir(join(dir,"lib"),{recursive: true});
+	for(const name of names)
+	{
+		const file=join(sdk,"lib",name);await writeFile(file,name);await link(file,join(old,"lib",name));
+		files["lib/"+name]={bytes: name.length,sha256: sha256(name)};
+	}
+	const report=(prefix,libraries=names,line="c-variant-ok:1815:518:1")=>line+"\n"+libraries.map(n=>"library:"+join(prefix,"lib",n)+"\n").join("");
+	const read=raw=>variantRun(raw,sdk,files,"c",names);
+	assert.equal((await read(report(sdk))).calls,518);
+	await assert.rejects(read(report(old)),/Foreign mapped variant library/u);
+	await assert.rejects(read(report(sdk,["liba.so","liba.so"])));
+	await assert.rejects(read(report(sdk,names,"c-variant-ok:1815:518:0")));
+});
 
 test("owned callers must load the moved library, even when the old path names the same inode",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"owned-sdk-provider-"));t.after(()=>rm(root,{recursive: true}));
