@@ -6,6 +6,7 @@ import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkValueTrial} from "./successor-native-values.mjs";
 import {inspectNestedSdk,nestedDeploymentPositions,nestedHosts,nestedProduct,nestedRoutes,nestedTrees} from "./successor-native-nested.mjs";
+import {inspectSubtypeSite,subtypeSiteFamily,subtypeSitePositions} from "./successor-native-subtype-sites.mjs";
 
 export const nestedSdkLane={
 	verifier: "cfe57d689e76d6f1c527d414bc8de7f912581922"
@@ -24,24 +25,40 @@ export const nestedSdkLane={
 	, maxMiB: 255
 };
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),passes=["first","second"];
+const subtypeJobs={scalar: [48900230306,150389085846],field: [48900235450,150389103325]};
+/**
+ * Select the pinned producer and mathematical sites before reading its upload.
+ *
+ * @param suite - Which original fixture was deployed.
+ */
+export function stockSdkReplaySpec(suite)
+{
+	if(suite==="nested-records")return {lane: nestedSdkLane,scope: "successor-stock-nested-records",trees: nestedTrees,label: "Nested SDK",inspect: inspectNestedSdk,positions: nestedDeploymentPositions};
+	assert.ok(["subtype-scalar","subtype-field"].includes(suite));
+	const f=suite.slice(8),[run,job]=subtypeJobs[f];
+	const lane={...nestedSdkLane,verifier: "76d8c9ace62ff2af5764ac2655de64ae3fc145c9",run,job,only: "native-"+suite,tag: "unified-"+suite,title: suite+" – stock pkg-config and CMake"};
+	return {lane,scope: "successor-stock-"+suite,trees: subtypeSiteFamily(f).trees,label: suite+" SDK",inspect: (...args)=>inspectSubtypeSite(f,...args),positions: rows=>subtypeSitePositions(f,rows)};
+}
 /**
  * Read the closed ZIP inventory, actual archives, both sets of receipts, and per-executable loader observations.
  *
  * @param root - Digest-verified original upload root.
  * @param events - Lines emitted by the pinned job.
  * @param read - Read only immutable candidate source.
+ * @param suite - Original fixture, fixed by the caller, not selected by uploaded data.
  */
-export async function replayNestedSdk(root,events,read)
+export async function replayNestedSdk(root,events,read,suite="nested-records")
 {
+	const spec=stockSdkReplaySpec(suite),{label}=spec;
 	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw),inventory=["comparison.json"],order=[],deployments={};
-	assert.equal(raw.toString(),canonicalJson(c));assert.deepEqual([c.product,c.verifier,c.trees],[nestedProduct,nestedSdkLane.verifier,nestedTrees]);
+	assert.equal(raw.toString(),canonicalJson(c));assert.deepEqual([c.product,c.verifier,c.trees],[nestedProduct,spec.lane.verifier,spec.trees]);
 	for(const pass of passes)
 	{
 		const rows=[];deployments[pass]=[];
 		for(const route of nestedRoutes)
 		{
 			const dir=join(pass,route),folder=join(root,dir);inventory.push(join(dir,"model.json"));
-			const blobDir=join(root,"first",route),checked=await inspectNestedSdk(folder,route,read,async ({row})=>{
+			const blobDir=join(root,"first",route),checked=await spec.inspect(folder,route,read,async ({row})=>{
 				const file=row.profile+".json",b=await readFile(join(folder,file)),trial=JSON.parse(b);
 				assert.equal(b.toString(),canonicalJson(trial));inventory.push(join(dir,file));return trial;
 			},blobDir);
@@ -54,23 +71,24 @@ export async function replayNestedSdk(root,events,read)
 				if(pass==="first")inventory.push(join(dir,"handoff",row.archive.path));
 				rows.push(row);deployments[pass].push(trial);
 			}
-			order.push("Nested SDK "+pass+" "+route+" started "+c.roots[pass][route],"Nested SDK "+pass+" "+route+" verified "+hash(checked));
+			order.push(label+" "+pass+" "+route+" started "+c.roots[pass][route],label+" "+pass+" "+route+" verified "+hash(checked));
 		}
 		assert.deepEqual(rows,c.rows);assert.deepEqual(deployments[pass].map(hash),c.trials[pass]);
 	}
-	const comparison=sha256(raw);order.push("Nested SDK paired "+comparison);
-	assert.deepEqual(events.filter(s=>/^Nested SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
-	return {...c,comparison,deployments,positions: await nestedDeploymentPositions(c.rows)};
+	const comparison=sha256(raw);order.push(label+" paired "+comparison);
+	assert.deepEqual(events.filter(s=>/^(?:Nested|subtype-scalar|subtype-field) SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
+	return {...c,comparison,deployments,positions: await spec.positions(c.rows)};
 }
 /**
  * Keep stock, physically relocated C and C++ deployment distinct from a compiler refusal or a source-only check.
  *
  * @param r - Durable replay receipt, including all original observed provider paths.
+ * @param suite - Expected fixture, from the ledger.
  */
-export async function verifiedNestedSdkPositions(r)
+export async function verifiedNestedSdkPositions(r,suite="nested-records")
 {
-	const {product,verifier,trees,roots,rows,trials,hosted,deployments}=r,lane=nestedSdkLane;
-	assert.deepEqual([r.scope,product,verifier,trees,hosted.run,hosted.job,hosted.attempt],["successor-stock-nested-records",nestedProduct,lane.verifier,nestedTrees,lane.run,lane.job,1]);
+	const {product,verifier,trees,roots,rows,trials,hosted,deployments}=r,spec=stockSdkReplaySpec(suite),{lane}=spec;
+	assert.deepEqual([r.scope,product,verifier,trees,hosted.run,hosted.job,hosted.attempt],[spec.scope,nestedProduct,lane.verifier,spec.trees,lane.run,lane.job,1]);
 	assert.match(hosted.digest,/^sha256:[0-9a-f]{64}$/u);hex(hosted.log);assert.ok(Number.isSafeInteger(hosted.upload)&&hosted.upload>0&&Number.isSafeInteger(hosted.bytes)&&hosted.bytes>0&&hosted.bytes<=lane.maxMiB*1024**2);
 	assert.equal(hash({product,verifier,trees,roots,rows,trials}),r.comparison);for(const o of [roots,trials,deployments])assert.deepEqual(Object.keys(o).sort(),passes);
 	for(const pass of passes)
@@ -80,9 +98,9 @@ export async function verifiedNestedSdkPositions(r)
 		for(const [i,trial] of deployments[pass].entries())
 		{
 			const row=rows[i];assert.ok(nestedHosts.includes(row.profile));
-			checkValueTrial(trial,row,"nested-records",deployments.first[i].buildTree.selected);
+			checkValueTrial(trial,row,suite,deployments.first[i].buildTree.selected);
 		}
 	}
 	assert.equal(new Set(passes.flatMap(p=>Object.values(roots[p]))).size,4);
-	const ids=await nestedDeploymentPositions(rows);assert.deepEqual(r.positions,ids);return ids;
+	const ids=await spec.positions(rows);assert.deepEqual(r.positions,ids);return ids;
 }
