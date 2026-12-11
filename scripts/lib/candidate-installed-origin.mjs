@@ -62,8 +62,17 @@ export function perlFieldOrigin(run,job)
 export function perlStructuredOrigin(run,job)
 {
 	assert.ok([run,job].every(n=>Number.isSafeInteger(n) && n>0));
-	return {...installedSuiteLanes.perl,only:"perl-structured-callables",tag:"perl-structured-callables",scope:"installed-four-abi-perl-structured-callbacks",requireSuccess:true,
-		verifier:"ee9a6c39aa81680853236c37fd47da0f0bbe63c7",title:"Installed CPAN structured callbacks across four ABIs and two install modes",run,job};
+	return {
+		...installedSuiteLanes.perl
+		, only: "perl-structured-callables"
+		, tag: "perl-structured-callables"
+		, scope: "installed-four-abi-perl-structured-callbacks"
+		, requireSuccess: true
+		, verifier: "ee9a6c39aa81680853236c37fd47da0f0bbe63c7"
+		, title: "Installed CPAN structured callbacks across four ABIs and two install modes"
+		, run
+		, job
+	};
 }
 
 /**
@@ -78,8 +87,13 @@ export function witSuiteLane(suite)
 	return suite===witStructuredRetry.only ? witStructuredRetry : installedSuiteLanes.wit;
 }
 
-/** Established lanes name both candidate and verifier; newer pinned producers may name the verifier alone. */
-export const installedArtifactName=(lane,suite)=>(lane.artifactPrefix??"candidate-")+suite+"-"+(lane.verifierNamedUpload===true?"":corpusCandidate+"-")+lane.verifier;
+/**
+ * Established lanes name both candidate and verifier; newer pinned producers may name the verifier alone.
+ *
+ * @param lane - Pinned producer identity, never supplied by the uploaded archive.
+ * @param suite - Expected suite or package-set selection.
+ */
+export const installedArtifactName=(lane,suite)=>(lane.artifactPrefix??"candidate-")+suite+"-"+(lane.verifierNamedUpload===true?"":(lane.artifactProduct??corpusCandidate)+"-")+lane.verifier;
 
 /**
  * A sibling's successful comparison is not evidence for this suite.

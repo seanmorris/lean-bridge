@@ -1,8 +1,14 @@
 /** @file Regression controls for historical and stock native subtype deployments. */
 import assert from "node:assert/strict";
+import {mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import test from "node:test";
 import {checkNativeSubtypeExecutions} from "../../scripts/lib/candidate-native-callback-subtype.mjs";
 import {checkStockSubtype,subtypeProviders} from "../../scripts/lib/successor-native-subtype.mjs";
+import {checkBuildMarker,checkSecondReceipt} from "../../scripts/lib/successor-subtype-upload.mjs";
+import {installedArtifactName} from "../../scripts/lib/candidate-installed-origin.mjs";
+import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {sha256} from "../../src/capsule/node.mjs";
 test("C and C++ need a moved executable resolving its own adapter and runtime",()=>{
 	for(const [h,n,lib] of [["c",16,"libcallbacksubtypes_gmp.so"],["cpp",13,"libcallbacksubtypes.so"]])
@@ -45,4 +51,30 @@ test("progress requires both installed subtype clients and their real providers 
 	]){
 		const broken=structuredClone(t);breakIt(broken);assert.throws(()=>checkStockSubtype(broken,row,selected));
 	}
+});
+
+test("a cached or duplicate build cannot replace an independent package set",()=>{
+	const receipt=sha256("receipt"),marker={output: sha256("output"),project: sha256("project"),policy: "off",receipt};
+	const roots=new Set();checkBuildMarker(marker,structuredClone(marker),receipt,roots);
+	assert.throws(()=>checkBuildMarker(marker,marker,receipt,roots));
+	for(const field of ["project","output"])assert.throws(()=>checkBuildMarker({...marker,[field]: null},marker,receipt,new Set()));
+	const cached={...marker,policy: "read"};assert.throws(()=>checkBuildMarker(cached,cached,receipt,new Set()));
+	assert.throws(()=>checkBuildMarker(marker,marker,sha256("another receipt"),new Set()));
+	const pin={verifier: "test-verifier"},stem="native-callback-subtype-control";
+	assert.equal(installedArtifactName(pin,stem),"candidate-"+stem+"-"+corpusCandidate+"-test-verifier");
+	assert.equal(installedArtifactName({...pin,artifactPrefix: "",artifactProduct: "test-product"},stem),stem+"-test-product-test-verifier");
+});
+
+test("the small second upload must exactly match the independently verified first receipt and checksum",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-subtype-receipts-"));t.after(()=>rm(root,{recursive: true}));
+	const first=join(root,"first"),second=join(root,"second"),name="package-set-receipt.json",bytes="{}\n",hash=sha256(bytes);
+	for(const dir of [first,second])
+{
+		await mkdir(dir);await writeFile(join(dir,name),bytes);await writeFile(join(dir,name+".sha256"),hash+"\n");
+}
+	await checkSecondReceipt(first,second,hash);
+	await assert.rejects(checkSecondReceipt(first,second,sha256("another receipt")));
+	await writeFile(join(second,name+".sha256"),"stale");await assert.rejects(checkSecondReceipt(first,second,hash));
+	await writeFile(join(second,name+".sha256"),hash+"\n");await writeFile(join(second,"unclaimed"),"extra");
+	await assert.rejects(checkSecondReceipt(first,second,hash));
 });
