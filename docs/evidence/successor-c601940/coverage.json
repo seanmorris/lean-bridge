@@ -10,14 +10,12 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 44,
-      "withoutSuccessorMatch": 132
+      "verifiedOnSuccessor": 46,
+      "withoutSuccessorMatch": 130
     }
   },
-  "distinctPreviouslyOpen": 798,
-  "pendingInstalledSuites": [
-    "php-wasm-iterators"
-  ],
+  "distinctPreviouslyOpen": 800,
+  "pendingInstalledSuites": [],
   "pendingSdkSuites": [
     "c-cpp-ownership"
   ],
@@ -79,6 +77,13 @@
       "positions": 100,
       "run": 48874426941,
       "sha256": "431821402c8875c367338de4b50890738c693538df64c671e92ffc547628edad"
+    },
+    "php-wasm-iterator-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48885917102,
+      "sha256": "0f1be7b65ce985ceb93be620d803dec180749b743053d344075e5bbaf6b71921"
     },
     "systems-host-null.json": {
       "additional": 30,
