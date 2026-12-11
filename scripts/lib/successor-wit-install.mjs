@@ -11,7 +11,7 @@ import {witPositionFacts} from "./candidate-wit-positions.mjs";
 import {publicWitCaller} from "./successor-wit-fixtures.mjs";
 
 /**
- * Use the regular-file-only bounded archive reader; never trust an archive's filenames for extraction.
+ * Check package bytes in memory. Only materialize a validated SDK when running a local caller.
  *
  * @param options - Independent reference, build row, archived receipt and fresh destination.
  */
@@ -49,7 +49,10 @@ export async function installWitSdk(options)
 	for(const [file,data] of files)
 	{
 		if(file!=="lean-bridge-package.json")assert.deepEqual(m.files[file],{bytes: data.length,sha256: sha256(data)});
-		await mkdir(dirname(join(sdk,file)),{recursive: true});await writeFile(join(sdk,file),data,{flag: "wx"});
+		if(sdk)
+		{
+			await mkdir(dirname(join(sdk,file)),{recursive: true});await writeFile(join(sdk,file),data,{flag: "wx"});
+		}
 	}
 	const expected=structuredClone(report.observation??report.result??{checks: report.checks});
 	delete expected.libraries;delete expected.loadedLibraries;
