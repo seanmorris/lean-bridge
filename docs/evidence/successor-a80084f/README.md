@@ -8,6 +8,8 @@ The [installed consumer report](php-wasm-iterator-install.json) records 64 execu
 
 The test used prepared compiler-input manifest SHA-256 `30ca997151efdf111cefe2dcbce10c83e16e0da8aaf1d5f95e66055fe89acd2e`. Package and extension digests, installer source identities and host versions are in the report. This is local evidence for the synchronous PHP-Wasm iterator—not a pass for another host, profile or an earlier candidate.
 
+[GitHub run 48863225420](https://github.com/seanmorris/lean-bridge/actions/runs/48863225420) independently rebuilt both routes twice and passed all 64 installed checks. The [authenticated replay](php-wasm-iterator-hosted.json) checked its original upload and repeated those 64 observations in new local applications. The hosted job supplied a different shared runtime from the first local producer; each build pair reproduced with its own inputs. The independent replay used the **hosted bytes**, and matched the hosted dependency graphs, extension identities and observations. This establishes the ordinary and reviewed PHP-Wasm `iterator/signature` cases.
+
 ## Reproduce
 
 Use a clean product checkout at the commit above with the original fixture commit `226b7fe8` available (a depth of eight suffices), and a separate verifier checkout. Set the compiler-input, Lean and Emscripten paths [as for the original comparison](../candidate-226b7fe8/zend-pulls-local.md#reproduce). Provide Node 22, npm, Composer, Chromium (`CHROMIUM_PATH`), a verified upstream `php-wasm@0.1.0` tarball, and a temporary filesystem with 1 GiB free.
