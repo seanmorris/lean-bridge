@@ -5,7 +5,7 @@
  * @file
  */
 import { writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { canonicalJson } from "../capsule/node.mjs";
 import { compileHostSources } from "./host-elaboration.mjs";
 import { readVerifiedPhpWasmCopiedRuntime } from "./php-wasm-copied-artifacts.mjs";
@@ -52,7 +52,9 @@ export const compilePhpWasmIOCore = async options => {
 		, "-Werror=implicit-function-declaration"
 		, "-I"
 		, join(runtimeRoot, "include")
-		, `-ffile-prefix-map=${app}=/build/php-wasm-io`];
+		, `-ffile-prefix-map=${app}=/build/php-wasm-io`
+		, `-ffile-prefix-map=${runtimeRoot}=/build/php-wasm-runtime`
+		, `-ffile-prefix-map=${resolve(emsdkRoot)}=/toolchains/php-wasm`];
 	for(const file of [...built.objects, "checked-entry.c", "adapter.c", "host-wire.c"])
 	{
 		const object = join(app, file.slice(0, -2) + ".o");

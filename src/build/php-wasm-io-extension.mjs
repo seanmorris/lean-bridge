@@ -38,7 +38,7 @@ export const linkPhpWasmIOExtension = async options => {
 	{
 		const source = join(app, file + ".c"), object = join(app, file + ".o");
 		await writeFile(source, src, { flag: "wx" });
-		await compiler.run(compiler.emcc, [...flags, ...inc, "-c", source, "-o", object]); objects.push(object);
+		await compiler.run(compiler.emcc, [...flags, `-ffile-prefix-map=${phpSource}=/build/php-headers`, ...inc, "-c", source, "-o", object]); objects.push(object);
 	}
 	const library = join(app, gen.library);
 	await compiler.run(compiler.emcc, ["-O2", "-g0", "-fPIC", "-sSIDE_MODULE=2", "-sEXPORTED_FUNCTIONS=['_get_module']", "-Wl,--no-entry", ...objects, core.runtimeLibrary, "-o", library]);
