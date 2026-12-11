@@ -1,0 +1,95 @@
+name: Qualify successor WIT SDK relocation
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-wit-sdk/{0}', github.sha) }}
+    name: ${{ matrix.suite }} – two builds, two authoring routes, three deployment states
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        suite: [wit-callables, wit-structured-callables, wit-compounds, wit-collections]
+    env:
+      CANDIDATE: c668c046f43bbedf8744dc826828a4bc114862e1
+      SUITE: ${{ matrix.suite }}
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      MAKEFLAGS: -j2
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/native-wit-*.json
+            /docs/evidence/candidate-226b7fe8/wit-collections.json
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned build and consumer tools
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXX")
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/dist.tar.xz"
+          mkdir "$stage/sdk"
+          tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/sdk"
+          test -s "$stage/sdk/lib/libwasmtime.so"
+          echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
+      - name: Build authentic SDKs twice and exercise stock consumers after a physical move
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          node ../verifier/scripts/build-successor-wit-sdk.mjs . "$SUITE" "$GITHUB_WORKSPACE/results"
+          node ../verifier/scripts/check-successor-wit-sdk.mjs "$SUITE" "$GITHUB_WORKSPACE/results" "$GITHUB_WORKSPACE/results/deployment.json"
+      - name: Retain original handoffs, TAP, and library selections
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: successor-${{ matrix.suite }}-${{ env.CANDIDATE }}
+          # Omit byte-identical second archives only after both originals passed.
+          path: |
+            results/
+            !results/${{ job.status == 'success' && 'second' || 'never-created' }}/*/handoff/archives/**
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: warn
