@@ -1,0 +1,18 @@
+# Installed release evidence for c601940
+
+[coverage.json](coverage.json) compares the successor to positions that were open on the frozen release, `226b7fe8`. Each position is identified by host, type, author route and use in the public API. Multiple compilers, installation modes or builds can verify the same position; the total counts it once.
+
+To list exactly what still needs evidence, run this from the repository root:
+
+```sh
+node scripts/compare-unified-candidate-coverage.mjs docs/evidence/successor-c601940 --remaining
+```
+
+The command checks the published counts against their source receipts and writes JSON to stdout. It does not run a build or change a receipt.
+
+- `remaining.deployment`: an installed call was observed on the frozen release, but there is no matching successor witness for the package's normal library resolution after relocation.
+- `remaining.installed`: no successor receipt yet closes that specific missing installed call.
+- `previousSources`: names of earlier tests associated with a position. Use them to locate callers; they do not verify the successor.
+- `compilerRefusals`: separate proof-result cases. A compiler refusal is not a successful installed call.
+
+This comparison does not qualify the entire release. The full gate also checks the rest of the required matrix, reproducible release archives, unsupported inputs, shared runtime identity and agreement across hosts.

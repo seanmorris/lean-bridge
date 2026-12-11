@@ -16,6 +16,7 @@ import {recursiveOrigin,verifiedRecursiveSdkPositions} from "./lib/successor-rec
 import {variantOrigin,verifiedVariantPositions} from "./lib/successor-variant-sdk.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
+const listRemaining=output==="--remaining";if(listRemaining)assert.equal(mode,undefined);
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
 const cwd=fileURLToPath(new URL("..",import.meta.url)),result=spawnSync(process.execPath,["scripts/candidate-release-gaps.mjs","--check"],{cwd,encoding: "utf8",maxBuffer: 16<<20});
 assert.ifError(result.error);assert.equal(result.status,2,result.stderr);const gate=JSON.parse(result.stdout);
@@ -90,7 +91,21 @@ const counts=Object.fromEntries(Object.entries(baselineIds).map(([k,set])=>[k,{b
 const matched=new Set([...covered.deployment,...covered.installed]).size;
 const scope="successor-evidence-versus-frozen-open-positions-not-a-release-verdict";
 const record={scope,product,baseline,baselineStatus: gate.status,sources,counts,distinctPreviouslyOpen: matched,compilerRefusalsNotCredited: refused.size,pendingSdkSuites: pending,pendingInstalledSuites};
-if(mode==="--refresh")
+if(listRemaining)
+{
+	// Derive the checklist from exactly the same witnessed IDs as the published count.
+	// Historical source names locate potential callers; they are not successor passes.
+	const existing=JSON.parse(await readFile(join(folder,"coverage.json")));assert.deepEqual(existing,record,"Refresh the published coverage before listing unmatched cases");
+	const remaining={};
+	for(const [category,ids] of Object.entries(baselineIds))
+	{
+		const open=rows.filter(r=>ids.has(r.id)&&!covered[category].has(r.id));
+		assert.equal(open.length,counts[category].withoutSuccessorMatch);
+		remaining[category]=open.map(r=>({id: r.id,previousSources: [...new Set(r.candidateSlices.map(s=>s.evidence))].sort()}));
+	}
+	console.log(JSON.stringify({product,baseline,remaining,compilerRefusals: [...refused].sort()}));
+}
+else if(mode==="--refresh")
 {
 	assert.equal(resolve(output),resolve(folder,"coverage.json"));
 	const old=JSON.parse(await readFile(resolve(output)));
@@ -106,4 +121,4 @@ if(mode==="--refresh")
 	{await rm(stage,{recursive: true,force: true});}
 }
 else await writeFile(resolve(output),canonicalJson(record),{flag: "wx"});
-console.log(matched+" distinct previously open positions: "+covered.deployment.size+" deployment and "+covered.installed.size+" installed; no compiler refusal credited");
+if(!listRemaining)console.log(matched+" distinct previously open positions: "+covered.deployment.size+" deployment and "+covered.installed.size+" installed; no compiler refusal credited");
