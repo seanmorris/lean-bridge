@@ -42,12 +42,25 @@ export function checkRecursiveWitDeployment(r,prior)
 	assert.equal(paths.length,6);assert.equal(paths.filter(n=>/^lib\/libcomponent_[a-f0-9]{20}\.so$/u.test(n)).length,1);
 	for(const name of ["libstructured.so","libstructured_wasmtime.so","libwasmtime.so","libleanshared.so","liblean_bridge_native.so"])assert.ok(paths.includes("lib/"+name));
 	assert.deepEqual(v.libraries,Object.fromEntries(paths.map(p=>[p,manifest.files[p]])));
-	assert.deepEqual(Object.keys(v.stages).sort(),["installed","moved","reoccupied"]);
-	for(const [stage,{providers,observation}] of Object.entries(v.stages))
+	checkRecursiveWitStages(v.stages,v.libraries,methods,expected);
+}
+
+/**
+ * Check every method against the actual provider prefix, not only the SO name or digest.
+ *
+ * @param stages - Installed, moved and reoccupied observations.
+ * @param libraries - Complete verified SDK library inventory.
+ * @param methods - Public compiled programs.
+ * @param expected - Original typed, values and documentation behavior.
+ */
+export function checkRecursiveWitStages(stages,libraries,methods,expected)
+{
+	const paths=Object.keys(libraries);assert.deepEqual(Object.keys(stages).sort(),["installed","moved","reoccupied"]);
+	for(const [stage,{providers,observation}] of Object.entries(stages))
 	{
 		assert.deepEqual(observation,expected);assert.deepEqual(Object.keys(providers).sort(),methods);
 		const prefix=stage==="installed"?"installed sdk":"relocated";
-		const selected=Object.fromEntries(paths.map(p=>[basename(p),{file: prefix+"/"+p,sha256: manifest.files[p].sha256}]));
+		const selected=Object.fromEntries(paths.map(p=>[basename(p),{file: prefix+"/"+p,sha256: libraries[p].sha256}]));
 		for(const m of methods)assert.deepEqual(providers[m],selected,m+" "+stage);
 	}
 }

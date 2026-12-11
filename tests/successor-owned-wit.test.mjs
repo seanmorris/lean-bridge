@@ -6,6 +6,7 @@ import {sha256} from "../src/capsule/node.mjs";
 import {installedOwnedCaller,installedWitCallerSource} from "../scripts/lib/candidate-owned-installed-shapes.mjs";
 import {ownedWitDeploymentPositions,witOwnedReference} from "../scripts/lib/successor-wit-owned.mjs";
 import {checkRecursiveWitDeployment,recursiveWitReference} from "../scripts/lib/successor-wit-recursive-sdk.mjs";
+import {recursiveWitPositions} from "../scripts/lib/successor-recursive-wit-upload.mjs";
 
 test("WIT ownership sites require all four packages and do not count wrappers as direct resource callbacks",async ()=>{
 	const ref=await witOwnedReference(),rows=ref.map(p=>({path: p.route,profile: "wit-wasi",archive: {sha256: p.archive},receipt: p.receipt,source: p.tree,caller: p.caller.installed,checks: p.checks,sites: p.sites,contract: p.contract,api: p.api}));
@@ -54,5 +55,25 @@ test("recursive WIT requires the documented example, actual moved providers and 
 		, v=>{v.probes.values.sourceSha256=v.probes.consumer.sourceSha256;}
 	]){
 		const altered=structuredClone(r);change(altered.installed);assert.throws(()=>checkRecursiveWitDeployment(altered,old));
+	}
+});
+test("recursive WIT credit requires both authors and excludes a record field even when the tree contains nested arrays",async ()=>{
+	const ref=await recursiveWitReference(),rows=ref.map(r=>{
+		const observation={typed: r.typed,values: r.values,documentation: r.documentation},stages={};
+		for(const [s,prefix] of [["installed","installed sdk"],["moved","relocated"],["reoccupied","relocated"]])
+		{
+			const providers=Object.fromEntries(Object.keys(r.programs).map(method=>[method,Object.fromEntries(Object.entries(r.libraries).map(([k,v])=>[k.slice(4),{file: prefix+"/"+k,sha256: v.sha256}]))]));
+			stages[s]={observation,providers};
+		}
+		return {...r,stages};
+	});
+	const ids=await recursiveWitPositions(rows);assert.equal(ids.length,12);assert.ok(ids.every(id=>!id.endsWith("/field")));
+	for(const change of [
+		r=>r.pop()
+		, r=>{r[1].archive=r[0].archive;}
+		, r=>{r[0].contract.recursive.push("field");}
+		, r=>{r[1].stages.reoccupied.providers.documentation["libstructured.so"].file="installed sdk/lib/libstructured.so";}
+	]){
+		const bad=structuredClone(rows);change(bad);await assert.rejects(recursiveWitPositions(bad));
 	}
 });

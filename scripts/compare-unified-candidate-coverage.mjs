@@ -15,6 +15,7 @@ import {perlFinOrigin,verifiedPerlFinPositions} from "./lib/successor-perl-fin.m
 import {recursiveOrigin,verifiedRecursiveSdkPositions} from "./lib/successor-recursive-sdk.mjs";
 import {variantOrigin,verifiedVariantPositions} from "./lib/successor-variant-sdk.mjs";
 import {ownedWitOrigin,verifiedOwnedWitPositions} from "./lib/successor-owned-wit-upload.mjs";
+import {recursiveWitOrigin,verifiedRecursiveWitPositions} from "./lib/successor-recursive-wit-upload.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const listRemaining=output==="--remaining";if(listRemaining)assert.equal(mode,undefined);
@@ -67,6 +68,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["native-recursive-sdk-hosted.json","c-cpp-recursive-sdk","deployment",recursiveOrigin.run,verifiedRecursiveSdkPositions]
 	, ["native-variant-fields-hosted.json","c-cpp-variant-fields","installed",variantOrigin.run,verifiedVariantPositions]
 	, ["wit-ownership-hosted.json","wit-ownership","deployment",ownedWitOrigin.run,verifiedOwnedWitPositions]
+	, ["wit-recursive-sdk-hosted.json","wit-recursive-sdk","deployment",recursiveWitOrigin.run,verifiedRecursiveWitPositions]
 ]) {
 	try
 	{await readFile(join(folder,file));}
