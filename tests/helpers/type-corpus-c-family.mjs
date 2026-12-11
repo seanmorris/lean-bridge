@@ -4,19 +4,26 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import { copyFile, mkdir, readFile, readdir, realpath, rename, rm, symlink } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
-import { sha256 } from "../../src/capsule/node.mjs";
+import { basename, dirname, join, resolve } from "node:path";
+import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { verifyNativeFiles } from "../../src/build/native-artifacts.mjs";
 import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { corpusCases, corpusHostCase } from "../fixtures/type-corpus/cases.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { captureCorpusCompiler } from "./type-corpus-compiler.mjs";
+import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { corpusCFamilyRejection, corpusCFamilySignatures, corpusCFamilySource, validateCFamilyDiagnostic } from "./type-corpus-c-source.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
 const run = (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env, timeoutMs: 180_000 });
-const digest = async path => sha256(await readFile(path));
+const digest = async path => {
+	const hash = createHash("sha256");
+	for await(const chunk of createReadStream(path)) hash.update(chunk);
+	return hash.digest("hex");
+};
 
 /**
  * Compile only consumers of prepared public headers and relocate their binaries.
@@ -64,11 +71,11 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 	assert.equal(resolve(integration[0].slice(2)), join(installed, "include"));
 	assert.ok(integration[0].startsWith("-I")); assert.ok(integration[1].startsWith("-L"));
 	assert.equal(resolve(integration[1].slice(2)), join(installed, "lib"));
-	assert.equal(integration[2], `-Wl,-rpath,${integration[1].slice(2)}`);
+	assert.equal(integration[2], sdkFixtureOption(receipt.files, integration[1].slice(2)));
 	assert.equal(integration[3], `-l${library.cModule}${cpp ? "" : "_gmp"}`);
 	if(!cpp) assert.equal(integration[4], "-l:libgmp.so.10");
 	const standard = cpp ? "c++20" : "c11", options = [`-std=${standard}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG"];
-	await run(compiler, [...options, sourceFile, ...flags.filter(flag => !flag.startsWith("-Wl,-rpath,")), "-Wl,-rpath,$ORIGIN/lib", "-o", "consumer-pkg-config"], project, compile);
+	await run(compiler, [...options, sourceFile, ...flags, "-o", "consumer-pkg-config"], project, compile);
 	const negatives = corpusCases(library).map(entry => corpusHostCase(entry, profile)).filter(entry => entry.expectation.kind === "compile-rejection");
 	const negativeCompilerOptions = [...options, ...cpp ? [] : ["-Wconversion", "-Wsign-conversion"], "-fsyntax-only", "-fdiagnostics-format=json"];
 	const rejected = [];
@@ -90,10 +97,11 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 		rejected.push({ id: entry.id, status: "rejected-at-compile-time", sourceSha256: sha256(source), diagnostics });
 	}
 	const language = cpp ? "CXX" : "C";
-	const cmakeSource = `cmake_minimum_required(VERSION 3.20)\nproject(corpus LANGUAGES ${language})\nfind_package(${receipt.cmakePackage} ${pkg.version} EXACT CONFIG REQUIRED)\nadd_executable(consumer ${sourceFile})\ntarget_link_libraries(consumer PRIVATE ${receipt.cmakeTarget})\ntarget_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)\nset_target_properties(consumer PROPERTIES ${language}_STANDARD ${cpp ? "20" : "11"} ${language}_EXTENSIONS OFF BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "$ORIGIN/lib")\n`;
+	const cmakeSource = `cmake_minimum_required(VERSION 3.20)\nproject(corpus LANGUAGES ${language})\nfind_package(${receipt.cmakePackage} ${pkg.version} EXACT CONFIG REQUIRED)\nadd_executable(consumer ${sourceFile})\ntarget_link_libraries(consumer PRIVATE ${receipt.cmakeTarget})\ntarget_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)\nset_target_properties(consumer PROPERTIES ${language}_STANDARD ${cpp ? "20" : "11"} ${language}_EXTENSIONS OFF)\ninstall(TARGETS consumer RUNTIME DESTINATION bin)\n`;
 	await saveLakeFile(project, "CMakeLists.txt", cmakeSource);
 	await run("/usr/bin/cmake", ["-S", ".", "-B", "cmake-build", "-G", "Unix Makefiles", `-DCMAKE_${language}_COMPILER=${compiler}`, "-DCMAKE_MAKE_PROGRAM=/usr/bin/make", `-DCMAKE_PREFIX_PATH=${installed}`], project, compile);
 	await run("/usr/bin/cmake", ["--build", "cmake-build"], project, compile);
+	await run("/usr/bin/cmake", ["--install", "cmake-build", "--prefix", join(project, "cmake-install")], project, compile);
 	const cFamily = { compilerVersion, compilerSha256: await digest(compiler)
 		, compilerMacrosSha256: sha256(macros)
 		, standard, gccDiagnostics: true
@@ -114,11 +122,30 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 	for(const [path] of libraries)
 	{ await mkdir(dirname(join(deployment, path)), { recursive: true }); await copyFile(join(installed, path), join(deployment, path)); }
 	cFamily.libraries = Object.fromEntries(libraries);
-	const executables = {};
-	for(const [name, path] of [["pkg-config", "consumer-pkg-config"], ["cmake", "cmake-build/consumer"]])
+	const executables = {}, before = {}, stock = {};
+	const checkLoader = async (base, executable) => {
+		const trace = (await run("/lib64/ld-linux-x86-64.so.2", ["--list", executable], root, clean)).stdout;
+		const links = [...trace.matchAll(/^\s*(\S+) => (.+?) \(0x[\da-f]+\)\s*$/gmu)], selected = {};
+		for(const [path, identity] of libraries)
+		{
+			const matches = links.filter(m => m[1] === basename(path));
+			assert.equal(matches.length, 1, path);
+			const file = await realpath(matches[0][2]);
+			assert.equal(file, join(base, path), `Foreign library selected: ${path}`);
+			selected[path] = await digest(file); assert.equal(selected[path], identity.sha256);
+		}
+		return selected;
+	};
+	await mkdir(join(installed, "bin"), { recursive: true });
+	await mkdir(join(deployment, "bin"));
+	for(const [name, path] of [["pkg-config", "consumer-pkg-config"], ["cmake", "cmake-install/bin/consumer"]])
 	{
-		await rename(join(project, path), join(deployment, `consumer-${name}`));
-		executables[name] = await digest(join(deployment, `consumer-${name}`));
+		const executable = join(installed, "bin", `consumer-${name}`);
+		await rename(join(project, path), executable);
+		executables[name] = await digest(executable);
+		stock[name] = { installed: await checkLoader(installed, executable) };
+		before[name] = (await run(executable, [], root, clean)).stdout;
+		await rename(executable, join(deployment, "bin", `consumer-${name}`));
 	}
 	cFamily.executables = executables;
 	await rm(project, { recursive: true, force: true });
@@ -126,11 +153,19 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 	const observations = [];
 	for(const name of Object.keys(executables))
 	{
-		const executable = join(deployment, `consumer-${name}`);
-		const links = (await run("/usr/bin/ldd", [executable], deployment, { PATH: "/usr/bin:/bin" })).stdout;
-		for(const [path] of libraries) assert.ok(links.includes(join(deployment, path)), `Packaged library was not loaded locally: ${path}`);
-		for(let attempt = 0; attempt < 2; attempt++) observations.push(JSON.parse((await run(executable, [], deployment, clean)).stdout));
+		const executable = join(deployment, "bin", `consumer-${name}`);
+		assert.equal(await digest(executable), executables[name]);
+		stock[name].relocated = await checkLoader(deployment, executable);
+		assert.deepEqual(stock[name].relocated, stock[name].installed);
+		for(let attempt = 0; attempt < 2; attempt++)
+		{
+			const stdout = (await run(executable, [], root, clean)).stdout;
+			assert.equal(stdout, before[name]); observations.push(JSON.parse(stdout));
+		}
+		stock[name].stdout = sha256(before[name]);
+		stock[name].observation = sha256(canonicalJson(JSON.parse(before[name])));
 	}
+	cFamily.stockDeployment = stock;
 	for(const observation of observations) assert.deepEqual(observation, observations[0]);
 	await verifyNativeFiles(deployment, cFamily.libraries);
 	cFamily.repeatExecution = true;
