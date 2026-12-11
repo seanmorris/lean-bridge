@@ -5,6 +5,7 @@ import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {installedOwnedCaller,installedWitCallerSource} from "../scripts/lib/candidate-owned-installed-shapes.mjs";
 import {ownedWitDeploymentPositions,witOwnedReference} from "../scripts/lib/successor-wit-owned.mjs";
+import {checkRecursiveWitDeployment,recursiveWitReference} from "../scripts/lib/successor-wit-recursive-sdk.mjs";
 
 test("WIT ownership sites require all four packages and do not count wrappers as direct resource callbacks",async ()=>{
 	const ref=await witOwnedReference(),rows=ref.map(p=>({path: p.route,profile: "wit-wasi",archive: {sha256: p.archive},receipt: p.receipt,source: p.tree,caller: p.caller.installed,checks: p.checks,sites: p.sites,contract: p.contract,api: p.api}));
@@ -32,5 +33,26 @@ test("both independently authored ownership fixtures retain the exact Wasmtime c
 		assert.equal(sha256(c),installedOwnedCaller("wit",full,read).installed);
 		assert.ok(c.includes("owned_checked_records_wasmtime_session_open"));assert.ok(c.includes("wit-wasi:"));
 		assert.throws(()=>installedOwnedCaller("wit",full,()=>Buffer.from(c)));
+	}
+});
+test("recursive WIT requires the documented example, actual moved providers and every typed failure observation",async ()=>{
+	const [old]=await recursiveWitReference(),observation={typed: old.typed,values: old.values,documentation: old.documentation};
+	const r={reviewed: false,model: {sourceIdentity: {sourceTreeSha256: old.tree}},sourceSha256: old.source,documentation: {consumerSha256: old.programs.documentation},package: {artifacts: [old.archive]},checkedSourceUnchanged: true,witOnly: true,deterministicReassembly: true,compilerFreeReassembly: true,rejectsRegeneratedSourceDrift: 9};
+	const stages={};
+	for(const [stage,prefix] of [["installed","installed sdk"],["moved","relocated"],["reoccupied","relocated"]])
+	{
+		const paths=Object.fromEntries(Object.entries(old.libraries).map(([p,id])=>[p.slice(4),{file: prefix+"/"+p,sha256: id.sha256}]));
+		stages[stage]={observation,providers: Object.fromEntries(Object.keys(old.programs).map(n=>[n,structuredClone(paths)]))};
+	}
+	r.installed={sourceFreeInstallation: true,compilerFreeExecution: true,sourceAndHandoffRemovedBeforeExecution: true,publicHeadersOnly: true,offline: true,nodelete: true,archiveSha256: old.archive.sha256,repeatExecutions: 2,resultFaults: old.faults,observations: [observation,observation],libraries: old.libraries,packageReceipt: {files: old.libraries},probes: old.probes,stages};
+	checkRecursiveWitDeployment(r,old);
+	for(const change of [
+		v=>{v.stages.reoccupied.providers.values["libwasmtime.so"].file="installed sdk/lib/libwasmtime.so";}
+		, v=>{delete v.stages.installed.providers.documentation;}
+		, v=>{delete v.stages.moved;}
+		, v=>v.resultFaults.pop()
+		, v=>{v.probes.values.sourceSha256=v.probes.consumer.sourceSha256;}
+	]){
+		const altered=structuredClone(r);change(altered.installed);assert.throws(()=>checkRecursiveWitDeployment(altered,old));
 	}
 });
