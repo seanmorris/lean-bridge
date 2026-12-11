@@ -1,0 +1,934 @@
+{
+  "harness": "d7f160b6cda6eba676657681d5064084b48ba4e0",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 433848812,
+    "digest": "sha256:f4e73354f4a7413168bf2b653c938192464057245fadebe8b04457c7c40851df",
+    "job": 150343437017,
+    "log": "2412b121403d1a8cfe10bbff854676723d6ed0ff84b7ab1237ce05c980204d18",
+    "run": 48887029649,
+    "upload": 16576087241
+  },
+  "inputs": {
+    "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+    "tests/helpers/owned-native-relocation.mjs": "6bdaf178649f965e22432f8994d5d67fe9f9b94288b76508325178cd0591c8fe",
+    "tests/helpers/pkg-config-arguments.mjs": "ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0",
+    "tests/owned-checked-record-native-packaging.test.mjs": "c081a333564ec988affdc932e9f618b98105e43cf3cd8e35a80122d5d1b3680c"
+  },
+  "positions": [
+    "c/checked-record/ordinary-source/callback-parameter",
+    "c/checked-record/ordinary-source/callback-result",
+    "c/checked-record/reviewed-ir/callback-parameter",
+    "c/checked-record/reviewed-ir/callback-result",
+    "c/proof/ordinary-source/callback-parameter",
+    "c/proof/ordinary-source/callback-result",
+    "c/proof/reviewed-ir/callback-parameter",
+    "c/proof/reviewed-ir/callback-result",
+    "c/resource/ordinary-source/field",
+    "c/resource/ordinary-source/parameter",
+    "c/resource/ordinary-source/result",
+    "c/resource/reviewed-ir/field",
+    "c/resource/reviewed-ir/parameter",
+    "c/resource/reviewed-ir/result",
+    "cpp/checked-record/ordinary-source/callback-parameter",
+    "cpp/checked-record/ordinary-source/callback-result",
+    "cpp/checked-record/reviewed-ir/callback-parameter",
+    "cpp/checked-record/reviewed-ir/callback-result",
+    "cpp/proof/ordinary-source/callback-parameter",
+    "cpp/proof/ordinary-source/callback-result",
+    "cpp/proof/reviewed-ir/callback-parameter",
+    "cpp/proof/reviewed-ir/callback-result",
+    "cpp/resource/ordinary-source/field",
+    "cpp/resource/ordinary-source/parameter",
+    "cpp/resource/ordinary-source/result",
+    "cpp/resource/reviewed-ir/field",
+    "cpp/resource/reviewed-ir/parameter",
+    "cpp/resource/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "results": {
+    "first": {
+      "moves": [
+        {
+          "assertions": 928,
+          "deployment": "2f6066096597884737c5d63cd4f2f54aa8322bc61c42d8124c7e4de0f7364ecc",
+          "host": "c",
+          "route": "ordinary-full",
+          "sanitizer": false
+        },
+        {
+          "assertions": 197,
+          "deployment": "9fbe6ce8878bc88e64ef9efa48301853e054d16c8e97caacf07fd5bb9752f76f",
+          "host": "cpp",
+          "route": "ordinary-full",
+          "sanitizer": true
+        },
+        {
+          "assertions": 14,
+          "deployment": "1f3eeb328f307e6ed48b2825d4355a14e2ef97f6ad053fdba68ceec3e07a3e41",
+          "host": "c",
+          "route": "ordinary-result-only",
+          "sanitizer": false
+        },
+        {
+          "assertions": 3,
+          "deployment": "93ecbb800e8612341a2e82a4bfb12ddfb6f1437674bf4c9a721718ec1da3b544",
+          "host": "cpp",
+          "route": "ordinary-result-only",
+          "sanitizer": false
+        },
+        {
+          "assertions": 928,
+          "deployment": "e3a69ee72f58bd035c7348b0147f2d41afaf044c62c52f08012b19fa2bbfa1d3",
+          "host": "c",
+          "route": "reviewed-full",
+          "sanitizer": false
+        },
+        {
+          "assertions": 197,
+          "deployment": "9bbd648a2f5023ed0d85f972414ce1e5191ac0ff2967daed70dd66b40a2e925d",
+          "host": "cpp",
+          "route": "reviewed-full",
+          "sanitizer": true
+        },
+        {
+          "assertions": 14,
+          "deployment": "e443dd75edf050e51e1618c6eebd37ad33e61af287b3ff312adac5186dc00161",
+          "host": "c",
+          "route": "reviewed-result-only",
+          "sanitizer": false
+        },
+        {
+          "assertions": 3,
+          "deployment": "5594751eae98de6d17e1d0e23ec94e11b5ec1962e517dc6c646b5c58a33e014b",
+          "host": "cpp",
+          "route": "reviewed-result-only",
+          "sanitizer": false
+        }
+      ],
+      "report": "93bd7abdb94a02e8a08c478e63db3921f7b85aec3ea0531a1a65a3ec3322655c",
+      "sets": {
+        "ordinary-full": {
+          "archives": {
+            "c": {
+              "bytes": 53925336,
+              "path": "archives/owned-checked-records-1.0.0-c.tar.gz",
+              "sha256": "69335ff3ba18c32a7ff59156b723c850aa665ef5b0a423d288e94c2c8a7819c6"
+            },
+            "cpp": {
+              "bytes": 54346771,
+              "path": "archives/owned-checked-records-1.0.0-cpp.tar.gz",
+              "sha256": "2387bf589d316422c7d3f2c18f480656b62c2eb47d87eea92586f087ff6f4c62"
+            }
+          },
+          "receipt": "4c9a9dcb348fb062c2cca27ecf668fa117251622add3281127fd2fe3137c8d8d"
+        },
+        "ordinary-result-only": {
+          "archives": {
+            "c": {
+              "bytes": 53851278,
+              "path": "archives/owned-checked-records-result-only-1.0.0-c.tar.gz",
+              "sha256": "b1ea629f1746e2d9f1c0dd6f5a484fe3eae6c219fa86dfb327faed8222f9a478"
+            },
+            "cpp": {
+              "bytes": 54269386,
+              "path": "archives/owned-checked-records-result-only-1.0.0-cpp.tar.gz",
+              "sha256": "9a6fe66909a8beb0552388d2eb1ff1afa47fb6f4f2b5890a81d572dcb2fff8b4"
+            }
+          },
+          "receipt": "a1936009cd367a8d5745ec562eb7d33dd4ff6aa12afc0683bfd791d04e62f299"
+        },
+        "reviewed-full": {
+          "archives": {
+            "c": {
+              "bytes": 53927198,
+              "path": "archives/owned-checked-records-1.0.0-c.tar.gz",
+              "sha256": "e2b10d42cb7df7269fe5b1bd4dafead979b578f69103624131fcce8062f86699"
+            },
+            "cpp": {
+              "bytes": 54349425,
+              "path": "archives/owned-checked-records-1.0.0-cpp.tar.gz",
+              "sha256": "32b961784bcf36d6478785af0eb1682a2582e0920454188d4d384079bcf1563a"
+            }
+          },
+          "receipt": "7a33f9dcbf92c6df663a2b31ae354e3d6d229e2cadf44deb5dbca008cf783640"
+        },
+        "reviewed-result-only": {
+          "archives": {
+            "c": {
+              "bytes": 53852212,
+              "path": "archives/owned-checked-records-result-only-1.0.0-c.tar.gz",
+              "sha256": "88363b323add367eb42a86d271b8ae8704e782e46d6d6e394de5e87edff726ca"
+            },
+            "cpp": {
+              "bytes": 54270761,
+              "path": "archives/owned-checked-records-result-only-1.0.0-cpp.tar.gz",
+              "sha256": "d28ff6185b5cd6fd91f8c49f85fe658a31f6c919f656519b1c2880d24ef0ee62"
+            }
+          },
+          "receipt": "470e9064e67ddd2f1f803937db2250cc8f71f79da331762ae2ab794e0c47278c"
+        }
+      },
+      "sites": [
+        {
+          "binding": "4b5623b38bd8aa1baee5d03e6e4a31544b4e900960a23dbc85c9f8cf2359d675",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "69335ff3ba18c32a7ff59156b723c850aa665ef5b0a423d288e94c2c8a7819c6",
+              "caller": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7",
+              "checks": 928
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "2387bf589d316422c7d3f2c18f480656b62c2eb47d87eea92586f087ff6f4c62",
+              "caller": "374b91f33527c46fd5ea435e517d66b9056cc1842dd7591defb48c99e272a763",
+              "checks": 197,
+              "cpp": {
+                "api": "eb3fa734d25d545ce620bae78862a45c0618fe86219004323762b0ced2a57505",
+                "callbackType": "OwnedCallback3",
+                "conversions": "2d8e42ef3170908990ae1743a22a245c912d3ab12dd7b05b32de1e851e5726ff",
+                "values": "d07d7db7fe3bef9e315e2c2de6db4a2ffa02fef0d128a60de85f592b916a5a59"
+              }
+            }
+          },
+          "contract": {
+            "callback": {
+              "argument": "proved Claim",
+              "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+              "export": "lean:OwnedCheckedRecords.withClaimCallback",
+              "reply": "OwnedCheckedRecords.mkClaim"
+            },
+            "constructor": "OwnedCheckedRecords.mkClaim",
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "ee7101e3b8fc1e151d3e31c9477d2d90159c4fc43981238db99241c857b5e35c",
+          "receipt": "4c9a9dcb348fb062c2cca27ecf668fa117251622add3281127fd2fe3137c8d8d",
+          "route": "ordinary-full",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checkedField": "Booking.window",
+            "parameter": "serial/0",
+            "resourceField": "Claim.holder",
+            "result": "newTicket/result",
+            "subtypeField": "Grant.weight"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "57591afc66f2e7896dc7f1def26338c79d7779186423c4f8754d3c43c76e6e4c"
+        },
+        {
+          "binding": "e599ba1b652b487071e24f96921af7465c0c4a6a6dfea6a137e658af02742772",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "b1ea629f1746e2d9f1c0dd6f5a484fe3eae6c219fa86dfb327faed8222f9a478",
+              "caller": "d63e0f4fc99b804abcdf53582f29bd66cbbc81a737d57896b370bc78d1b9340f",
+              "checks": 14
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "9a6fe66909a8beb0552388d2eb1ff1afa47fb6f4f2b5890a81d572dcb2fff8b4",
+              "caller": "c97173d1b8c82cc061b67c50c242a9c8bab4dac302f480833a53ff5b8dd7ba03",
+              "checks": 3,
+              "cpp": {
+                "api": "664c41d25a8d4b3da36cd768d443dee430399296964708faee1822e881bc1776",
+                "callbackType": null,
+                "conversions": "bbcf90ce786fad8dfd8c16e7f57f890b62f95579bc2ff4a95ed57ea63c2098a4",
+                "values": "2867fdf314c35eb14fdba3a760624f25f45010c765b456d7cdd3846af4b9c8f1"
+              }
+            }
+          },
+          "contract": {
+            "callback": null,
+            "constructor": null,
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "65f127dc95132468c4b19e071d5c23161f9677c08a7e8f2aa14cc9d759402f36",
+          "receipt": "a1936009cd367a8d5745ec562eb7d33dd4ff6aa12afc0683bfd791d04e62f299",
+          "route": "ordinary-result-only",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "parameter": "serial/0",
+            "result": "newTicket/result"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "ea8de9f11a3c066cc29a998589f4dbb83b411031734cbadd5935b6e223dc43a5"
+        },
+        {
+          "binding": "28cb969d661e60663095518174564891f48f01a18a0415f5166735fbb34c6f57",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "e2b10d42cb7df7269fe5b1bd4dafead979b578f69103624131fcce8062f86699",
+              "caller": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7",
+              "checks": 928
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "32b961784bcf36d6478785af0eb1682a2582e0920454188d4d384079bcf1563a",
+              "caller": "374b91f33527c46fd5ea435e517d66b9056cc1842dd7591defb48c99e272a763",
+              "checks": 197,
+              "cpp": {
+                "api": "eb3fa734d25d545ce620bae78862a45c0618fe86219004323762b0ced2a57505",
+                "callbackType": "OwnedCallback3",
+                "conversions": "2d8e42ef3170908990ae1743a22a245c912d3ab12dd7b05b32de1e851e5726ff",
+                "values": "d07d7db7fe3bef9e315e2c2de6db4a2ffa02fef0d128a60de85f592b916a5a59"
+              }
+            }
+          },
+          "contract": {
+            "callback": {
+              "argument": "proved Claim",
+              "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+              "export": "lean:OwnedCheckedRecords.withClaimCallback",
+              "reply": "OwnedCheckedRecords.mkClaim"
+            },
+            "constructor": "OwnedCheckedRecords.mkClaim",
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "d5d59f3f16d859d5fb7483775a617f17eba4a4dc462e5f3dafa30ad21d5bc4ae",
+          "receipt": "7a33f9dcbf92c6df663a2b31ae354e3d6d229e2cadf44deb5dbca008cf783640",
+          "route": "reviewed-full",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checkedField": "Booking.window",
+            "parameter": "serial/0",
+            "resourceField": "Claim.holder",
+            "result": "newTicket/result",
+            "subtypeField": "Grant.weight"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "77ce02c08aa145ae62f0e2d322f292df127a6c805c8e359fe849af0e6c6526e1"
+        },
+        {
+          "binding": "e6f8d4ad00d4c461605810d6330477d427d87f20890e3310aa6346ac0575f403",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "88363b323add367eb42a86d271b8ae8704e782e46d6d6e394de5e87edff726ca",
+              "caller": "d63e0f4fc99b804abcdf53582f29bd66cbbc81a737d57896b370bc78d1b9340f",
+              "checks": 14
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "d28ff6185b5cd6fd91f8c49f85fe658a31f6c919f656519b1c2880d24ef0ee62",
+              "caller": "c97173d1b8c82cc061b67c50c242a9c8bab4dac302f480833a53ff5b8dd7ba03",
+              "checks": 3,
+              "cpp": {
+                "api": "664c41d25a8d4b3da36cd768d443dee430399296964708faee1822e881bc1776",
+                "callbackType": null,
+                "conversions": "bbcf90ce786fad8dfd8c16e7f57f890b62f95579bc2ff4a95ed57ea63c2098a4",
+                "values": "2867fdf314c35eb14fdba3a760624f25f45010c765b456d7cdd3846af4b9c8f1"
+              }
+            }
+          },
+          "contract": {
+            "callback": null,
+            "constructor": null,
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "86b98a0520096f511a8abb006be969a7539773b455499d923e2b0c11e3d90d69",
+          "receipt": "470e9064e67ddd2f1f803937db2250cc8f71f79da331762ae2ab794e0c47278c",
+          "route": "reviewed-result-only",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "parameter": "serial/0",
+            "result": "newTicket/result"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "8d95ec91d2e2e751e0ae7924f99393c59670ef1daeedf322cac3bd0a0054bbbc"
+        }
+      ],
+      "tap": "fe9277f6d35a8483c57b3b7db19ae2d8979c08e5e888352175a170c35b2bf45d"
+    },
+    "second": {
+      "moves": [
+        {
+          "assertions": 928,
+          "deployment": "fb9fda1acc607eac74911b26876f29ec73312a6aefceea32d86a669bca36bfd5",
+          "host": "c",
+          "route": "ordinary-full",
+          "sanitizer": false
+        },
+        {
+          "assertions": 197,
+          "deployment": "542f587c640f1d03905ebddf39ec05b5a5b20062d497f4f79bed83bd57e4a70f",
+          "host": "cpp",
+          "route": "ordinary-full",
+          "sanitizer": true
+        },
+        {
+          "assertions": 14,
+          "deployment": "40f61d366cd8598e59a7eab7fad274559b09f5ec09c59b9cd001797df00e8fe5",
+          "host": "c",
+          "route": "ordinary-result-only",
+          "sanitizer": false
+        },
+        {
+          "assertions": 3,
+          "deployment": "d54e36d5392afb02ad00a745e481068e5f40cd1b0921b4ae96cd6915113fa945",
+          "host": "cpp",
+          "route": "ordinary-result-only",
+          "sanitizer": false
+        },
+        {
+          "assertions": 928,
+          "deployment": "4180ba017be4fdf88e83797b24b12b4e9e468e0074404cdc0fdeaed47a8d46c0",
+          "host": "c",
+          "route": "reviewed-full",
+          "sanitizer": false
+        },
+        {
+          "assertions": 197,
+          "deployment": "082eaf965d7c05f3415347f8fa62ac8a6fd996a0f33e42aef76e42da8eb1639d",
+          "host": "cpp",
+          "route": "reviewed-full",
+          "sanitizer": true
+        },
+        {
+          "assertions": 14,
+          "deployment": "626682b4ffe056e527de8b5495581885d153f7db8dca0547f34ed6c33b992207",
+          "host": "c",
+          "route": "reviewed-result-only",
+          "sanitizer": false
+        },
+        {
+          "assertions": 3,
+          "deployment": "3f55b7d0710073cc00197adbcdfd6f49d2fa33dca04235eb345c266a3127d773",
+          "host": "cpp",
+          "route": "reviewed-result-only",
+          "sanitizer": false
+        }
+      ],
+      "report": "33186708c3b5b41975188f1c0b5772c1f3e1130f6f635c3d1cf52d7ed7e0ab0e",
+      "sets": {
+        "ordinary-full": {
+          "archives": {
+            "c": {
+              "bytes": 53925336,
+              "path": "archives/owned-checked-records-1.0.0-c.tar.gz",
+              "sha256": "69335ff3ba18c32a7ff59156b723c850aa665ef5b0a423d288e94c2c8a7819c6"
+            },
+            "cpp": {
+              "bytes": 54346771,
+              "path": "archives/owned-checked-records-1.0.0-cpp.tar.gz",
+              "sha256": "2387bf589d316422c7d3f2c18f480656b62c2eb47d87eea92586f087ff6f4c62"
+            }
+          },
+          "receipt": "4c9a9dcb348fb062c2cca27ecf668fa117251622add3281127fd2fe3137c8d8d"
+        },
+        "ordinary-result-only": {
+          "archives": {
+            "c": {
+              "bytes": 53851278,
+              "path": "archives/owned-checked-records-result-only-1.0.0-c.tar.gz",
+              "sha256": "b1ea629f1746e2d9f1c0dd6f5a484fe3eae6c219fa86dfb327faed8222f9a478"
+            },
+            "cpp": {
+              "bytes": 54269386,
+              "path": "archives/owned-checked-records-result-only-1.0.0-cpp.tar.gz",
+              "sha256": "9a6fe66909a8beb0552388d2eb1ff1afa47fb6f4f2b5890a81d572dcb2fff8b4"
+            }
+          },
+          "receipt": "a1936009cd367a8d5745ec562eb7d33dd4ff6aa12afc0683bfd791d04e62f299"
+        },
+        "reviewed-full": {
+          "archives": {
+            "c": {
+              "bytes": 53927198,
+              "path": "archives/owned-checked-records-1.0.0-c.tar.gz",
+              "sha256": "e2b10d42cb7df7269fe5b1bd4dafead979b578f69103624131fcce8062f86699"
+            },
+            "cpp": {
+              "bytes": 54349425,
+              "path": "archives/owned-checked-records-1.0.0-cpp.tar.gz",
+              "sha256": "32b961784bcf36d6478785af0eb1682a2582e0920454188d4d384079bcf1563a"
+            }
+          },
+          "receipt": "7a33f9dcbf92c6df663a2b31ae354e3d6d229e2cadf44deb5dbca008cf783640"
+        },
+        "reviewed-result-only": {
+          "archives": {
+            "c": {
+              "bytes": 53852212,
+              "path": "archives/owned-checked-records-result-only-1.0.0-c.tar.gz",
+              "sha256": "88363b323add367eb42a86d271b8ae8704e782e46d6d6e394de5e87edff726ca"
+            },
+            "cpp": {
+              "bytes": 54270761,
+              "path": "archives/owned-checked-records-result-only-1.0.0-cpp.tar.gz",
+              "sha256": "d28ff6185b5cd6fd91f8c49f85fe658a31f6c919f656519b1c2880d24ef0ee62"
+            }
+          },
+          "receipt": "470e9064e67ddd2f1f803937db2250cc8f71f79da331762ae2ab794e0c47278c"
+        }
+      },
+      "sites": [
+        {
+          "binding": "4b5623b38bd8aa1baee5d03e6e4a31544b4e900960a23dbc85c9f8cf2359d675",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "69335ff3ba18c32a7ff59156b723c850aa665ef5b0a423d288e94c2c8a7819c6",
+              "caller": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7",
+              "checks": 928
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "2387bf589d316422c7d3f2c18f480656b62c2eb47d87eea92586f087ff6f4c62",
+              "caller": "374b91f33527c46fd5ea435e517d66b9056cc1842dd7591defb48c99e272a763",
+              "checks": 197,
+              "cpp": {
+                "api": "eb3fa734d25d545ce620bae78862a45c0618fe86219004323762b0ced2a57505",
+                "callbackType": "OwnedCallback3",
+                "conversions": "2d8e42ef3170908990ae1743a22a245c912d3ab12dd7b05b32de1e851e5726ff",
+                "values": "d07d7db7fe3bef9e315e2c2de6db4a2ffa02fef0d128a60de85f592b916a5a59"
+              }
+            }
+          },
+          "contract": {
+            "callback": {
+              "argument": "proved Claim",
+              "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+              "export": "lean:OwnedCheckedRecords.withClaimCallback",
+              "reply": "OwnedCheckedRecords.mkClaim"
+            },
+            "constructor": "OwnedCheckedRecords.mkClaim",
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "ee7101e3b8fc1e151d3e31c9477d2d90159c4fc43981238db99241c857b5e35c",
+          "receipt": "4c9a9dcb348fb062c2cca27ecf668fa117251622add3281127fd2fe3137c8d8d",
+          "route": "ordinary-full",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checkedField": "Booking.window",
+            "parameter": "serial/0",
+            "resourceField": "Claim.holder",
+            "result": "newTicket/result",
+            "subtypeField": "Grant.weight"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "57591afc66f2e7896dc7f1def26338c79d7779186423c4f8754d3c43c76e6e4c"
+        },
+        {
+          "binding": "e599ba1b652b487071e24f96921af7465c0c4a6a6dfea6a137e658af02742772",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "b1ea629f1746e2d9f1c0dd6f5a484fe3eae6c219fa86dfb327faed8222f9a478",
+              "caller": "d63e0f4fc99b804abcdf53582f29bd66cbbc81a737d57896b370bc78d1b9340f",
+              "checks": 14
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "9a6fe66909a8beb0552388d2eb1ff1afa47fb6f4f2b5890a81d572dcb2fff8b4",
+              "caller": "c97173d1b8c82cc061b67c50c242a9c8bab4dac302f480833a53ff5b8dd7ba03",
+              "checks": 3,
+              "cpp": {
+                "api": "664c41d25a8d4b3da36cd768d443dee430399296964708faee1822e881bc1776",
+                "callbackType": null,
+                "conversions": "bbcf90ce786fad8dfd8c16e7f57f890b62f95579bc2ff4a95ed57ea63c2098a4",
+                "values": "2867fdf314c35eb14fdba3a760624f25f45010c765b456d7cdd3846af4b9c8f1"
+              }
+            }
+          },
+          "contract": {
+            "callback": null,
+            "constructor": null,
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "65f127dc95132468c4b19e071d5c23161f9677c08a7e8f2aa14cc9d759402f36",
+          "receipt": "a1936009cd367a8d5745ec562eb7d33dd4ff6aa12afc0683bfd791d04e62f299",
+          "route": "ordinary-result-only",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "parameter": "serial/0",
+            "result": "newTicket/result"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "ea8de9f11a3c066cc29a998589f4dbb83b411031734cbadd5935b6e223dc43a5"
+        },
+        {
+          "binding": "28cb969d661e60663095518174564891f48f01a18a0415f5166735fbb34c6f57",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "e2b10d42cb7df7269fe5b1bd4dafead979b578f69103624131fcce8062f86699",
+              "caller": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7",
+              "checks": 928
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr weight;",
+                  "mpz_srcptr limit;"
+                ],
+                "header": "7eaf7ec1cb5eee38d8f8bb58c6637c0b004d141c16dcba0a48233548813ee942",
+                "signatures": {
+                  "callback": "owned_checked_records_status (*call)(void *context, owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "cb": "owned_checked_records_status owned_checked_records_with_claim_callback(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_transfer_with_claim_callback_argument1_t_host const * a1, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "echo": "owned_checked_records_status owned_checked_records_echo_claim(owned_checked_records_session *session, owned_checked_records_claim_t const * a0, owned_checked_records_claim_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "32b961784bcf36d6478785af0eb1682a2582e0920454188d4d384079bcf1563a",
+              "caller": "374b91f33527c46fd5ea435e517d66b9056cc1842dd7591defb48c99e272a763",
+              "checks": 197,
+              "cpp": {
+                "api": "eb3fa734d25d545ce620bae78862a45c0618fe86219004323762b0ced2a57505",
+                "callbackType": "OwnedCallback3",
+                "conversions": "2d8e42ef3170908990ae1743a22a245c912d3ab12dd7b05b32de1e851e5726ff",
+                "values": "d07d7db7fe3bef9e315e2c2de6db4a2ffa02fef0d128a60de85f592b916a5a59"
+              }
+            }
+          },
+          "contract": {
+            "callback": {
+              "argument": "proved Claim",
+              "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+              "export": "lean:OwnedCheckedRecords.withClaimCallback",
+              "reply": "OwnedCheckedRecords.mkClaim"
+            },
+            "constructor": "OwnedCheckedRecords.mkClaim",
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "d5d59f3f16d859d5fb7483775a617f17eba4a4dc462e5f3dafa30ad21d5bc4ae",
+          "receipt": "7a33f9dcbf92c6df663a2b31ae354e3d6d229e2cadf44deb5dbca008cf783640",
+          "route": "reviewed-full",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checkedField": "Booking.window",
+            "parameter": "serial/0",
+            "resourceField": "Claim.holder",
+            "result": "newTicket/result",
+            "subtypeField": "Grant.weight"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "77ce02c08aa145ae62f0e2d322f292df127a6c805c8e359fe849af0e6c6526e1"
+        },
+        {
+          "binding": "e6f8d4ad00d4c461605810d6330477d427d87f20890e3310aa6346ac0575f403",
+          "clients": {
+            "c": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "88363b323add367eb42a86d271b8ae8704e782e46d6d6e394de5e87edff726ca",
+              "caller": "d63e0f4fc99b804abcdf53582f29bd66cbbc81a737d57896b370bc78d1b9340f",
+              "checks": 14
+            },
+            "cpp": {
+              "api": {
+                "claim": [
+                  "owned_checked_records_ticket_t holder;",
+                  "mpz_srcptr quota;"
+                ],
+                "grant": null,
+                "header": "c17c476f8284121588b5229f8df081cb1014db30c716923e6d7ddaccb3b8ba93",
+                "signatures": {
+                  "claimFor": "owned_checked_records_status owned_checked_records_claim_for(owned_checked_records_session *session, owned_checked_records_ticket_t a0, owned_checked_records_value_160ce821a84f6887bbfd_t *out, owned_checked_records_result **owner);",
+                  "input": "owned_checked_records_status owned_checked_records_serial(owned_checked_records_session *session, owned_checked_records_ticket_t a0, mpz_srcptr *out, owned_checked_records_result **owner);",
+                  "result": "owned_checked_records_status owned_checked_records_new_ticket(owned_checked_records_session *session, mpz_srcptr a0, owned_checked_records_scalar_string_t a1, owned_checked_records_ticket_t *out, owned_checked_records_result **owner);"
+                }
+              },
+              "archive": "d28ff6185b5cd6fd91f8c49f85fe658a31f6c919f656519b1c2880d24ef0ee62",
+              "caller": "c97173d1b8c82cc061b67c50c242a9c8bab4dac302f480833a53ff5b8dd7ba03",
+              "checks": 3,
+              "cpp": {
+                "api": "664c41d25a8d4b3da36cd768d443dee430399296964708faee1822e881bc1776",
+                "callbackType": null,
+                "conversions": "bbcf90ce786fad8dfd8c16e7f57f890b62f95579bc2ff4a95ed57ea63c2098a4",
+                "values": "2867fdf314c35eb14fdba3a760624f25f45010c765b456d7cdd3846af4b9c8f1"
+              }
+            }
+          },
+          "contract": {
+            "callback": null,
+            "constructor": null,
+            "erased": "bounded",
+            "fields": [
+              "holder",
+              "quota"
+            ],
+            "record": "lean:OwnedCheckedRecords.Claim"
+          },
+          "model": "86b98a0520096f511a8abb006be969a7539773b455499d923e2b0c11e3d90d69",
+          "receipt": "470e9064e67ddd2f1f803937db2250cc8f71f79da331762ae2ab794e0c47278c",
+          "route": "reviewed-result-only",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "parameter": "serial/0",
+            "result": "newTicket/result"
+          },
+          "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+          "tree": "8d95ec91d2e2e751e0ae7924f99393c59670ef1daeedf322cac3bd0a0054bbbc"
+        }
+      ],
+      "tap": "26dd8335071364a740dec7d832eb4978a641cc0761bfbf5398d246fec582c77b"
+    }
+  },
+  "roots": {
+    "first": "7d7c2b4ab66ec1404300f4597aecf18be4b4a637c518ebacea827b2474021bf9",
+    "second": "5b23477f91bc93b56262928f3271d5b4a41fab3645a527fe8e286994b18ee864"
+  },
+  "schemaVersion": 1,
+  "scope": "successor-stock-native-ownership",
+  "verifier": "392529eba8c998c97c73739300a0d82df5152be0"
+}
