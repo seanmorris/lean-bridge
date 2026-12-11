@@ -8,9 +8,10 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {deploymentFileHash as hash} from "./lib/candidate-deployment-digest.mjs";
 import {installWitSdk} from "./lib/successor-wit-install.mjs";
-import {witProduct,witRoutes,witReference} from "./lib/successor-wit-fixtures.mjs";
+import {selectWitProduct,witRoutes,witReference} from "./lib/successor-wit-fixtures.mjs";
 
 const [suite,folder,dest,mode,...rest]=process.argv.slice(2);
+const witProduct=selectWitProduct(process.env.LEAN_BRIDGE_WIT_EVIDENCE_REVISION);
 assert.ok(dest && !rest.length && (!mode || mode==="--deduplicated"),"Expected suite, evidence folder and new output file");
 const root=resolve(folder),ref=await witReference(suite),comparison=JSON.parse(await readFile(join(root,"comparison.json")));
 assert.deepEqual([comparison.suite,comparison.product,comparison.rows.map(r=>r.route)],[suite,witProduct,witRoutes]);

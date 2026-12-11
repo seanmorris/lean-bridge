@@ -8,9 +8,10 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
-import {witProduct,witRoutes,witReference} from "./lib/successor-wit-fixtures.mjs";
+import {selectWitProduct,witRoutes,witReference} from "./lib/successor-wit-fixtures.mjs";
 
 const [checkout,suite,dest,...extra]=process.argv.slice(2);assert.ok(dest && !extra.length,"Expected checkout, WIT suite and new destination");
+const witProduct=selectWitProduct(process.env.LEAN_BRIDGE_WIT_EVIDENCE_REVISION);
 const cwd=await realpath(checkout),out=resolve(dest),git=(...args)=>execFileSync("git",["-C",cwd,...args],{encoding: "utf8"}).trim();
 const clean=()=>{assert.equal(git("rev-parse","HEAD"),witProduct);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
 clean();const ref=await witReference(suite),[,,flag,title]=ref.options;

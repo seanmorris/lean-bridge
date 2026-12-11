@@ -11,6 +11,16 @@ import {witSuites} from "./candidate-wit-corpus.mjs";
 import {componentRecordSuites} from "./candidate-component-record-fields.mjs";
 
 export const witProduct="c668c046f43bbedf8744dc826828a4bc114862e1";
+export const unifiedWitProduct="c601940973e36c37c08b118f29538180f435b2ae";
+/**
+ * Keep unqualified callers on the original evidence revision; no floating revisions.
+ *
+ * @param revision - Optional exact product SHA chosen before running the producer.
+ */
+export function selectWitProduct(revision=witProduct)
+{
+	assert.ok([witProduct,unifiedWitProduct].includes(revision),"Unknown WIT evidence revision");return revision;
+}
 export const witRoutes=["ordinary-source","reviewed-ir"];
 const pins={
 	"wit-callables": "e478c3a1fece1a589f961c12f59a19f77cc8e7e6e3b8986196f1e4d2efd9ea78"
