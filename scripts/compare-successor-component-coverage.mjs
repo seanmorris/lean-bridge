@@ -11,8 +11,8 @@ import {oracleLibraries,oracleRoutes} from "./lib/candidate-oracle-handoff.mjs";
 import {componentProduct} from "./lib/successor-component-oracle.mjs";
 import {pairedOraclePositions} from "./lib/successor-oracle-intersection.mjs";
 
-const [dir,output,...more]=process.argv.slice(2);assert.ok(output&&!more.length);
-const cwd=fileURLToPath(new URL("..",import.meta.url)),verifier="3f1d9828cb21d6d1a34265362e6bce90501e9110",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
+const [dir,output,mode,...more]=process.argv.slice(2);assert.ok(output&&!more.length&&(!mode||mode==="--replay"));
+const cwd=fileURLToPath(new URL("..",import.meta.url)),verifier=mode?"a25744239d821616f143777b2261c50a1cdafbae":"3f1d9828cb21d6d1a34265362e6bce90501e9110",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
 const sources={},runs=new Set(),uploads=new Set(),paired=[],attributed=[];
 for(const route of oracleRoutes)
 {
@@ -21,6 +21,7 @@ for(const route of oracleRoutes)
 	{
 		const raw=await readFile(join(dir,lib+"-"+route+"-hosted.json")),r=JSON.parse(raw);
 		assert.deepEqual([r.product,r.verifier,r.lib,r.route],[componentProduct,verifier,lib,route]);
+		if(mode)assert.deepEqual([r.producer,r.original.run,r.hosted.run],["3f1d9828cb21d6d1a34265362e6bce90501e9110",48872208702,48873820878]);
 		runs.add(r.hosted.run);assert.ok(!uploads.has(r.hosted.upload));uploads.add(r.hosted.upload);
 		sources[lib+"/"+route]=sha256(raw);const l=corpusLibraries.find(x=>x.id===lib);
 		assert.deepEqual(r.observedPositions,[...oracleSelectionExpectations(l).positive].map(s=>{

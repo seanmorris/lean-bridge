@@ -8,6 +8,7 @@ const repo="seanmorris/lean-bridge",api=path=>JSON.parse(corpusApi(path));
 const only=xs=>{assert.equal(xs.length,1);return xs[0];};
 /**
  * Authenticate the run, terminal job, success marker and original ZIP before consuming it.
+ *
  * @param lib - Shop or Telemetry source library.
  * @param route - Ordinary source or reviewed binding IR.
  */
