@@ -17,11 +17,11 @@ import { nativeArtifactPaths } from "../../src/build/native-artifacts.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { verifyPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import {
-	copiedCleanEnvironment,
 	installCopiedConsumer,
 	nativeFixtureEnvironment,
 	runCopied
 } from "./copied-fixture-install.mjs";
+import {runCopiedNativeClient} from "./copied-native-loader.mjs";
 import { verifyFinContainerEdgeArchiveClosure } from "./fin-container-edge-closure.mjs";
 import { lakeInputState, saveLakeFile } from "./lake-workspace.mjs";
 import {
@@ -200,9 +200,7 @@ for(const route of routes) for(const mode of modes) test(
 					, archive: join(handoff, pkg.artifacts[0].path)
 					, archiveSha256: pkg.artifacts[0].sha256
 				});
-				const result = await runCopied(join(location, "consumer"), [], location, {
-					...copiedCleanEnvironment, LD_LIBRARY_PATH: join(installed, "lib")
-				});
+				const result = await runCopiedNativeClient(location, installed);
 				assert.equal(result.stderr, "");
 				assert.deepEqual(parseNestedCheckedRecordNativeResult(
 					result.stdout, profile, mode), observation.result);

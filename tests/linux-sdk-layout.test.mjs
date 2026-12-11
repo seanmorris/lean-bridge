@@ -1,7 +1,7 @@
 /** @file Exercise the stock Linux consumer layout with the real GNU driver and CMake install step. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { link, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { link, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -10,7 +10,35 @@ import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
+import { runCopiedNativeClient } from "./helpers/copied-native-loader.mjs";
 import { variantRun } from "./helpers/variant-sdk-relocation.mjs";
+
+test("copied native replays use the real bin/lib layout without a fixture-supplied loader path", {skip: process.platform!=="linux"||process.arch!=="x64"},async t=>{
+	const root=await mkdtemp(join(tmpdir(),"copied SDK "));t.after(()=>rm(root,{recursive: true}));
+	const app=join(root,"original app"),moved=join(root,"moved app"),sdk=join(app,"package"),lib=join(sdk,"lib"),share=join(sdk,"share/lean-bridge");
+	for(const dir of [lib,join(share,"component"),join(app,"bin")])await mkdir(dir,{recursive: true});
+	await symlink("package/lib",join(app,"lib"));await symlink("bin/consumer",join(app,"consumer"));
+	const compile=args=>execFileSync("/usr/bin/cc",args,{cwd: root,env: {PATH: "/usr/bin:/bin"},timeout: 30000});
+	const names=["libcomponent_fixture.so","libadapter.so","libleanshared.so","liblean_bridge_native.so"],files={};
+	for(const [i,name] of names.entries())
+	{
+		await writeFile(join(root,"unit.c"),"int value"+i+"(void){return "+i+";}\n");
+		compile(["-shared","-fPIC","unit.c","-Wl,-soname,"+name,"-o",join(lib,name)]);
+		const bytes=await readFile(join(lib,name));files["lib/"+name]={bytes: bytes.length,sha256: sha256(bytes)};
+	}
+	await writeFile(join(sdk,"lean-bridge-package.json"),JSON.stringify({ecosystem: "cpp",kind: "lean-bridge-native-c-package",files}));
+	await writeFile(join(share,"component/native-component.json"),JSON.stringify({library: names[0]}));
+	await writeFile(join(share,"native-c-adapter.json"),JSON.stringify({library: names[1]}));
+	await writeFile(join(root,"main.c"),"extern int value1(void);int main(void){return value1()!=1;}\n");
+	compile(["main.c","-Wl,--no-as-needed","-L",lib,...names.map(n=>"-l:"+n),"-Wl,-rpath,$ORIGIN/../lib","-o",join(app,"bin/consumer")]);
+	assert.equal((await runCopiedNativeClient(app,sdk)).stderr,"");await rename(app,moved);
+	assert.equal((await runCopiedNativeClient(moved,join(moved,"package"))).stderr,"");
+	await mkdir(join(app,"package/lib"),{recursive: true});
+	for(const n of names)await link(join(moved,"package/lib",n),join(app,"package/lib",n));
+	assert.equal((await runCopiedNativeClient(moved,join(moved,"package"))).stderr,"");
+	compile(["main.c","-L",join(app,"package/lib"),"-l:libadapter.so","-Wl,-rpath,"+join(app,"package/lib"),"-o",join(moved,"bin/consumer")]);
+	await assert.rejects(runCopiedNativeClient(moved,join(moved,"package")),/ORIGIN/u);
+});
 
 test("variant output must name each mapped SDK library exactly once at the correct prefix",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"variant-mappings-"));t.after(()=>rm(root,{recursive: true}));

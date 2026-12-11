@@ -16,7 +16,8 @@ import { reviewedContractDifference } from "../../src/analyze/reviewed-source.mj
 import { buildCanonicalProject } from "../../src/build/canonical-build.mjs";
 import { verifyPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { lakeInputState, saveLakeFile } from "./lake-workspace.mjs";
-import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./copied-fixture-install.mjs";
+import { installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./copied-fixture-install.mjs";
+import {runCopiedNativeClient} from "./copied-native-loader.mjs";
 import { copyPackageSetHandoff } from "./package-set.mjs";
 import { verifyFinContainerEdgeArchiveClosure } from "./fin-container-edge-closure.mjs";
 import { nominalPrimitiveSubtypeFixture, nominalPrimitiveSubtypeModule, nominalPrimitiveSubtypeReview } from "./nominal-primitive-subtype-fixture.mjs";
@@ -121,7 +122,7 @@ for(const route of routes) for(const mode of modes) test(`installed primitive-ba
 				, archive: join(handoff, pkg.artifacts[0].path)
 				, archiveSha256: pkg.artifacts[0].sha256 });
 			const closure = await verify();
-			const result = await runCopied(join(location, "consumer"), [], location, { ...copiedCleanEnvironment, LD_LIBRARY_PATH: join(installed, "lib") });
+			const result = await runCopiedNativeClient(location, installed);
 			assert.equal(result.stderr, ""); assert.deepEqual(parseNominalPrimitiveSubtypeNativeResult(result.stdout, profile, mode), observation.result);
 			assert.deepEqual(await verify(), closure);
 			assert.equal(sha256(await readFile(join(location, "consumer"))), executableSha256);
