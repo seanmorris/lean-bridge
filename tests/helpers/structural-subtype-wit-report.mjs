@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { execFileSync } from "node:child_process";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
@@ -154,7 +155,7 @@ export const checkStructuralSubtypeWitReport = async (read, { route, producerCom
 	for(const path of ["lib/libstructuralsubtypes_wasmtime.so", "lib/libstructuralsubtypes.so", "lib/libwasmtime.so"])
 		assert.ok(receipt.files[path]?.bytes > 0);
 	const pkgConfig = (await read("package/lib/pkgconfig/structuralsubtypes-wit.pc")).toString();
-	assert.equal(pkgConfig, "prefix=${pcfiledir}/../..\nincludedir=${prefix}/include\nlibdir=${prefix}/lib\n\nName: structuralsubtypes-wit\nDescription: Compiled Lean WIT API and Wasmtime 42.0.1 host\nVersion: 1.0.0\nLibs: -L${libdir} -Wl,-rpath,${libdir} -lstructuralsubtypes_wasmtime -lwasmtime\nCflags: -I${includedir}\n");
+	assert.equal(pkgConfig, "prefix=${pcfiledir}/../..\nincludedir=${prefix}/include\nlibdir=${prefix}/lib\n\nName: structuralsubtypes-wit\nDescription: Compiled Lean WIT API and Wasmtime 42.0.1 host\nVersion: 1.0.0\nLibs: -L${libdir} " + sdkFixtureOption(receipt.files, "${libdir}") + " -lstructuralsubtypes_wasmtime -lwasmtime\nCflags: -I${includedir}\n");
 	assert.equal(report.executable.runtimeSearchPath, "$ORIGIN/structuralsubtypes-1.0.0-wit-wasi/lib");
 	digest(report.executable.executableSha256);
 	const closure = {

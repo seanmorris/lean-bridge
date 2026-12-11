@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { wasmtimeCapiIdentity } from "../../src/build/native-wit-artifacts.mjs";
 import { recursiveCheckedRecordWitGenerator } from "./recursive-checked-record-wit-generators.mjs";
@@ -73,7 +74,7 @@ export const checkRecursiveCheckedRecordWitPackageRecords = async ({ read, json,
 	const library = layout.library.slice(3, -3);
 	const pkgConfig = "prefix=${pcfiledir}/../..\nincludedir=${prefix}/include\nlibdir=${prefix}/lib\n\n"
 		+ `Name: ${layout.pkgConfig}\nDescription: Compiled Lean WIT API and Wasmtime ${wasmtimeCapiIdentity.version} host\nVersion: ${layout.version}\n`
-		+ `Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${library} -lwasmtime\nCflags: -I\${includedir}\n`;
+		+ `Libs: -L\${libdir} ${sdkFixtureOption(packageReceipt.files, "${libdir}")} -l${library} -lwasmtime\nCflags: -I\${includedir}\n`;
 	assert.equal((await read(`package/lib/pkgconfig/${layout.pkgConfig}.pc`)).toString(), pkgConfig);
 	const closure = { receiptSha256: sha256(receiptBytes), packageFileSetSha256: sha256(canonicalJson(paths)) };
 	assert.deepEqual(packaged.closure, closure);

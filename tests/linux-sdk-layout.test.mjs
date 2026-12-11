@@ -1,0 +1,78 @@
+/** @file Exercise the stock Linux consumer layout with the real GNU driver and CMake install step. */
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "../src/release/linux-sdk-layout.mjs";
+import { sha256 } from "../src/capsule/node.mjs";
+import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
+
+test("custom fixture layouts distinguish current and historical SDK flags", () => {
+	const lib = "/sdk/lib", abs = "-Wl,-rpath,/sdk/lib", rsp = "@/sdk/lib/lean-bridge-bin-layout.rsp";
+	assert.equal(sdkFixtureOption({}, lib), abs);
+	assert.equal(sdkFixtureOption({[sdkLayoutFile]: {bytes: Buffer.byteLength(sdkLayoutContents), sha256: sha256(sdkLayoutContents)}}, lib), rsp);
+	assert.throws(() => sdkFixtureOption({[sdkLayoutFile]: {bytes: 0, sha256: sha256("")}}, lib));
+	for(const flag of [abs, rsp]) assert.deepEqual(withFixtureRpath(["-L/sdk/lib", flag, "-ldemo"], "/sdk", "$ORIGIN/custom"),
+		["-L/sdk/lib", "-Wl,-rpath,$ORIGIN/custom", "-ldemo"]);
+	for(const flags of [[], [rsp, abs], ["@/other/lib/lean-bridge-bin-layout.rsp"]])
+		assert.throws(() => withFixtureRpath(flags, "/sdk", "$ORIGIN/custom"));
+});
+
+test("installed applications prefer the moved SDK even when another release occupies the old prefix", {skip: process.platform !== "linux"}, async t => {
+	const root = await mkdtemp(join(tmpdir(), "sdk-layout-"));
+	t.after(() => rm(root, {recursive: true, force: true}));
+	const sdk = join(root, "original sdk"), moved = join(root, "moved sdk"), src = join(root, "src"), build = join(root, "build");
+	for(const dir of [src, join(sdk, "bin"), join(sdk, "lib/pkgconfig"), join(sdk, "lib/cmake/Demo")]) await mkdir(dir, {recursive: true});
+	const env = {PATH: "/usr/bin:/bin", LC_ALL: "C", PKG_CONFIG_LIBDIR: join(sdk, "lib/pkgconfig")};
+	const run = (tool, args) => execFileSync(tool, args, {cwd: root, env, encoding: "utf8", timeout: 30000});
+	const lib = async value => {
+		await writeFile(join(root, "value.c"), "int value(void) { return " + value + "; }");
+		run("cc", ["-shared", "-fPIC", "value.c", "-Wl,-soname,libdemo.so", "-o", join(sdk, "lib/libdemo.so")]);
+	};
+	await lib(42);
+	await writeFile(join(sdk, sdkLayoutFile), sdkLayoutContents);
+	await writeFile(join(sdk, "lib/pkgconfig/demo.pc"), [
+		"libdir=${pcfiledir}/.."
+		, "Name: demo"
+		, "Description: SDK layout fixture"
+		, "Version: 1.0"
+		, "Libs: -L${libdir} " + sdkPkgConfigOption + " -ldemo", ""
+	].join("\n"));
+	await writeFile(join(sdk, "lib/cmake/Demo/DemoConfig.cmake"), [
+		'get_filename_component(prefix "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)'
+		, "add_library(Demo::Demo SHARED IMPORTED)"
+		, 'set_target_properties(Demo::Demo PROPERTIES IMPORTED_LOCATION "${prefix}/lib/libdemo.so" ' + sdkCmakeLinkProperty("${prefix}") + ")"
+	].join("\n"));
+	await writeFile(join(src, "client.c"), '#include <stdio.h>\nint value(void);\nint main(void) { printf("%d\\n", value()); return 0; }\n');
+	await writeFile(join(src, "CMakeLists.txt"), [
+		"cmake_minimum_required(VERSION 3.20)"
+		, "project(sdk C)"
+		, "find_package(Demo REQUIRED CONFIG)"
+		, "find_package(PkgConfig REQUIRED)"
+		, "pkg_check_modules(DemoPC REQUIRED IMPORTED_TARGET demo)"
+		, "add_executable(config client.c)"
+		, "target_link_libraries(config PRIVATE Demo::Demo)"
+		, "add_executable(pc client.c)"
+		, "target_link_libraries(pc PRIVATE PkgConfig::DemoPC)"
+		, "install(TARGETS config pc RUNTIME DESTINATION bin)"
+	].join("\n"));
+	const flags = run("pkg-config", ["--libs", "demo"]);
+	const argv = JSON.parse(run("python3", ["-c", "import json,shlex,sys; print(json.dumps(shlex.split(sys.argv[1])))", flags]));
+	run("cc", [join(src, "client.c"), ...argv, "-o", join(sdk, "bin/direct")]);
+	run("cmake", ["-S", src, "-B", build, "-DCMAKE_PREFIX_PATH=" + sdk]);
+	run("cmake", ["--build", build, "--parallel", "1"]);
+	run("cmake", ["--install", build, "--prefix", sdk]);
+	for(const entry of ["direct","config","pc"]) assert.equal(run(join(sdk, "bin", entry), []), "42\n");
+	await rename(sdk, moved);
+	await rm(build, {recursive: true}); await rm(src, {recursive: true});
+	await mkdir(join(sdk, "lib"), {recursive: true}); await lib(17);
+	for(const entry of ["direct","config","pc"])
+{
+		const bin = join(moved, "bin", entry);
+		assert.equal(run(bin, []), "42\n");
+		const paths = [...run("readelf", ["-d", bin]).matchAll(/\((?:RUNPATH|RPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(match => match[1]);
+		assert.deepEqual(paths, ["$ORIGIN/../lib"]);
+}
+});

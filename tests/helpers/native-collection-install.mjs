@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { withFixtureRpath } from "./sdk-fixture-layout.mjs";
 import { mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { sha256 } from "../../src/capsule/node.mjs";
@@ -52,9 +53,8 @@ export const prepareNativeCollections = async ({ profile, consumer, handoff, pac
 	for(const name of ["as", "ld"]) await symlink(`/usr/bin/${name}`, join(tools, name));
 	const compile = { ...copiedCleanEnvironment, PATH: tools, PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
-	assert.equal(flags.filter(flag => flag.startsWith("-Wl,-rpath,")).length, 1);
 	if(profile === "cpp") assert.ok(flags.includes("-DBOOST_MP_STANDALONE"));
-	const relativeFlags = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? `-Wl,-rpath,$ORIGIN/${directory}/lib` : flag);
+	const relativeFlags = withFixtureRpath(flags, installed, `$ORIGIN/${directory}/lib`);
 	await runCopied(profile === "c" ? "/usr/bin/cc" : "/usr/bin/c++", [`-std=${profile === "c" ? "c11" : "c++20"}`
 		, "-Wall", "-Wextra", "-Werror", "-UNDEBUG"
 		, `consumer.${extension}`, ...relativeFlags
