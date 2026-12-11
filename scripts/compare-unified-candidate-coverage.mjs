@@ -13,6 +13,7 @@ import {pullsOrigin,verifiedPullsSignatures} from "./lib/successor-php-wasm-pull
 import {ownerOrigin,verifiedOwnershipPositions} from "./lib/successor-owned-native.mjs";
 import {perlFinOrigin,verifiedPerlFinPositions} from "./lib/successor-perl-fin.mjs";
 import {recursiveOrigin,verifiedRecursiveSdkPositions} from "./lib/successor-recursive-sdk.mjs";
+import {variantOrigin,verifiedVariantPositions} from "./lib/successor-variant-sdk.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
@@ -62,6 +63,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["native-ownership-hosted.json","c-cpp-ownership","deployment",ownerOrigin.run,verifiedOwnershipPositions]
 	, ["perl-fin-replies-hosted.json","perl-optional-fin-replies","installed",perlFinOrigin.run,verifiedPerlFinPositions]
 	, ["native-recursive-sdk-hosted.json","c-cpp-recursive-sdk","deployment",recursiveOrigin.run,verifiedRecursiveSdkPositions]
+	, ["native-variant-fields-hosted.json","c-cpp-variant-fields","installed",variantOrigin.run,verifiedVariantPositions]
 ]) {
 	try
 	{await readFile(join(folder,file));}

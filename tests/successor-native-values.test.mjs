@@ -7,6 +7,27 @@ import test from "node:test";
 import {checkValueTrial,collectionOutput} from "../scripts/lib/successor-native-values.mjs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {recursiveOrigin,recursiveSdkFixture,recursiveSdkProduct,verifiedRecursiveSdkPositions} from "../scripts/lib/successor-recursive-sdk.mjs";
+import {variantAuthor,variantDeployment,variantReferences} from "../scripts/lib/successor-variant-sdk.mjs";
+
+test("variant SDKs need both link methods, the form’s original caller, negative cases and the actual moved providers",async ()=>{
+	for(const host of ["c","cpp"])for(const prior of await variantReferences(host))
+	{
+		const r=structuredClone(prior),files=r.installedFiles,original=r.runs[0];
+		const paths=original.loadedLibraries.map(v=>v.path).sort();
+		const run={...original,loadedLibraries: paths.map(path=>({path,...files[path]}))};
+		r.runs=[run,run];
+		const make=prefix=>{
+			const providers=Object.fromEntries(run.loadedLibraries.map(v=>[v.path.slice(4),{file: prefix+"/"+v.path,sha256: v.sha256}]));
+			return Object.fromEntries(["variant-config","variant-pkg"].map(name=>[name,{providers,run}]));
+		};
+		const stages={installed: make("variants-1.0.0-"+host),moved: make("moved sdk"),reoccupied: make("moved sdk")};
+		r.deployment={stages,binaries: {"variant-config": sha256("second example"),"variant-pkg": r.executableSha256}};
+		variantAuthor(r.transport??"cpp",r.path);assert.equal(variantDeployment(r,prior,files).checks,original.checks);
+		const stale=structuredClone(r);stale.deployment.stages.reoccupied=stale.deployment.stages.installed;assert.throws(()=>variantDeployment(stale,prior,files));
+		const absent=structuredClone(r);delete absent.deployment.stages.moved["variant-config"];assert.throws(()=>variantDeployment(absent,prior,files));
+		const counts=structuredClone(r);counts.runs[0].rejected=0;assert.throws(()=>variantDeployment(counts,prior,files));
+	}
+});
 
 test("collection output rejects foreign providers, duplicates and changed counts",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"collection-provider-"));t.after(()=>rm(root,{recursive: true,force: true}));
