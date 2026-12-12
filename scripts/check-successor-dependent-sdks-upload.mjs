@@ -18,4 +18,5 @@ const read=(rev,p)=>execFileSync("git",["-C",repo,"show",rev+":"+p]);
 const checked=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>wit?replayWitSpecialUpload(root,events,lane,wit.suite):replayLiveSdks(root,events,lane.verifier,read));
 const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
 const result={scope: "successor-installed-dependent-sdks",hosted,...checked};const ids=wit?verifiedWitSpecialPositions(result,lane,wit.suite):verifiedLiveSdkPositions(result);
-await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log("Verified",ids.length,"installed signatures:",lane.only);
+await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});
+console.log("Verified",ids.length,lane.only==="fixed-fin-wit"?"deployment positions:":"installed signatures:",lane.only);

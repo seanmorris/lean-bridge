@@ -26,7 +26,7 @@ test("Unit admission binds both passes of each original release to the small Uni
 	const compilers=Object.fromEntries(["c","cpp"].map(h=>[h,{command: "/usr/bin/"+(h==="c"?"cc":"c++"),version: "13.3.0",sha256: sha256(h)}]));
 	const data={product,verifier: unitLane.verifier,compilers,rows},hosted={run: unitLane.run,job: unitLane.job,attempt: 1,upload: 1,bytes: 100,log: sha256("log"),digest: "sha256:"+sha256("zip")};
 	const receipt={...data,scope: unitScope,hosted,comparison: sha256(canonicalJson(data)),positions: ids};assert.deepEqual(await verifiedUnitPositions(receipt),ids);
-	await assert.rejects(verifiedUnitPositions({...receipt,hosted: {...hosted,job: 150428155833}}));
+	for(const job of [150428155833,150428649775])await assert.rejects(verifiedUnitPositions({...receipt,hosted: {...hosted,job}}));
 	await assert.rejects(verifiedUnitPositions({...receipt,comparison: sha256("other input")}));
 	for(const bad of [r=>{r[0].parent=r[2].parent;},r=>{r[1].trials.second.reoccupied=r[1].trials.second.installed;},r=>{delete r[3].trials.first;},r=>{r[0].row.checks=47037;}])
 	{const copy=structuredClone(rows);bad(copy);await assert.rejects(nativeUnitPositions(copy));}
