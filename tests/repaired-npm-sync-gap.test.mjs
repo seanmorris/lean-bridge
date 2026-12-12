@@ -2,8 +2,11 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {compareGapExecutions,compareNamedGap,syncGapParents} from "../scripts/lib/repaired-npm-gap-deliveries.mjs";
+import {repairedSyncGapInventory} from "../scripts/lib/repaired-npm-gap-inventory.mjs";
+import {repairedSyncGapProducer,repairedSyncGapJob} from "../scripts/lib/candidate-npm-gap-origin.mjs";
+import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url)),raw=read("package-repair-f3376a0/npm-sync-gap-install-controls.json");
 test("name-only installs resolve the runtime transitively and reproduce Node, typed, page, React and worker observations",()=>{
 	const b=JSON.parse(raw);assert.equal(sha256(raw),"3b827739f4e3c48eea6d158a293e5c8ecc2261ed36d11c82a6e86403e7d37e99");
@@ -36,5 +39,34 @@ test("an independent named execution must still match each real realm and every 
 		, r=>{r.node.reverse();}
 	]){
 		const bad=structuredClone(local);mutate(bad.groups);assert.throws(()=>compareGapExecutions(original,bad));
+	}
+});
+test("aggregate validation rejects partial runs, swapped package identities and errors shared by both replays",()=>{
+	// Model the receipt shape with actual historical caller outputs; never write this control to release evidence.
+	const previous={},suites={},historical=JSON.parse(raw).suites,product=workshopPackageProduct,verifier=repairedSyncGapProducer;
+	for(const [i,module] of Object.keys(syncGapParents).entries())
+	{
+		previous[module]=read("candidate-226b7fe8/npm-"+module.toLowerCase()+".json");
+		const {builds: rows}=JSON.parse(previous[module]).local.original,{node,browser}=historical[module];
+		const builds={schemaVersion: 1,scope: "twice-built-npm-"+module,candidate: product,verifier,rows};
+		const hosted={scope: "repaired-named-sync-clients",module,product,verifier,builds: sha256(canonicalJson(builds)),groups: {node,browser}};
+		const provenance={...repairedSyncGapJob,attempt: 1,upload: i+1,bytes: 100,digest: "sha256:"+sha256(module),log: sha256("control")};
+		suites[module]={scope: "replayed-repaired-named-sync-gap",module,product,verifier,provenance,builds,hosted,independent: structuredClone(hosted)};
+	}
+	const verify=x=>repairedSyncGapInventory(previous,x),ids=verify(suites);assert.equal(ids.length,20);
+	assert.equal(ids.filter(k=>k.includes("/host-object/")&&k.endsWith("/field")).length,10);
+	assert.equal(ids.filter(k=>k.includes("/iterator/")&&k.endsWith("/signature")).length,10);
+	for(const change of [
+		s=>{delete s.Gauge;}
+		, s=>{s.Pulls.provenance.upload=s.Gauge.provenance.upload;}
+		, s=>{s.Pulls.provenance.attempt++;}
+		, s=>{s.Pulls.provenance.log=sha256("another job");}
+		, s=>{s.Pulls.builds.rows.reverse();}
+		, s=>{s.Gauge.independent.groups.browser[1].engines.chromium.observations.worker=null;}
+		, s=>{for(const r of [s.Gauge.hosted,s.Gauge.independent])r.groups.node[1].receipt=r.groups.node[0].receipt;}
+		, s=>{for(const r of [s.Gauge.hosted,s.Gauge.independent])r.groups.browser[1].wasm=[s.Gauge.builds.rows[2].side];}
+		, s=>{for(const r of [s.Pulls.hosted,s.Pulls.independent])r.builds=sha256("unrelated archive");}
+	]){
+		const bad=structuredClone(suites);change(bad);assert.throws(()=>verify(bad));
 	}
 });

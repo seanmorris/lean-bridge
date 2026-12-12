@@ -497,10 +497,14 @@ done
 node scripts/assemble-npm-sync-gap-controls.mjs "$scratch" "$scratch/controls.json"
 ```
 
-After the repaired two-suite job has succeeded, use its first-attempt run and job IDs to replay either uploaded package:
+After the [two-suite producer](https://github.com/seanmorris/lean-bridge/actions/runs/48989918412/job/150681854777) succeeds, replay its original uploads into an empty scratch directory:
 
 ```sh
-node scripts/replay-repaired-npm-sync-gap.mjs Gauge "$RUN" "$JOB" "$PRODUCT" "$scratch/gauge.json"
+for module in Pulls Gauge; do
+  node scripts/replay-repaired-npm-sync-gap.mjs "$module" 48989918412 150681854777 \
+    "$PRODUCT" "$scratch/${module,,}.json" || exit 1
+done
+node scripts/assemble-repaired-npm-sync-gaps.mjs "$scratch" "$scratch/npm-sync-gaps.json"
 ```
 
 The replay authenticates the original upload and build logs, checks both independent builds, and repeats the installed JavaScript, TypeScript, page, React and worker calls. It requires the original browser engines to have run in CI and those same three engines to run independently.
