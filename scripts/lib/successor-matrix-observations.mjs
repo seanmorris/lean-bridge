@@ -111,6 +111,7 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	for(const id of jvm.positions)add(id,jvmFile);
 	const systemCorpora=[
 		["rust","cargo-corpus-hosted.json","41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e",16596854171,332989332,"sha256:ae91c884f45f3733925138402369ca66ae9eb97bec34d8404d177e15a182c797"]
+		, ["dotnet","nuget-corpus-hosted.json","c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5",16596824770,317757363,"sha256:0db809991a54a7bbf9fe9dd641d3e952192656ae3f5d0a47fd725d98ac0ea4b9"]
 	];
 	for(const [profile,file,digest,id,bytes,zip] of systemCorpora)
 	{
