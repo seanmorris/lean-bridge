@@ -8,18 +8,21 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {ownedCheckedRecordHostedLanes} from "../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 import {replayOwnedCheckedRecordHostedOutput} from "../tests/helpers/owned-checked-record-hosted-output.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
-import {fetchManagedOwnedOrigin,managedOwnedCounts,managedOwnedRoutes as routes,managedOwnedVerifier as verifier} from "./lib/candidate-managed-owned-origin.mjs";
+import {fetchManagedOwnedOrigin,managedOwnedCounts,managedOwnedRoutes as routes,managedOwnedVerifier,repairedManagedOwnedVerifier} from "./lib/candidate-managed-owned-origin.mjs";
 import {checkManagedOwnedPass,managedOwnedSelections} from "./lib/candidate-managed-owned-pass.mjs";
 import {ownedInstalledShapes} from "./lib/candidate-owned-installed-shapes.mjs";
 import {ownedMavenSites} from "./lib/candidate-owned-maven-sites.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {managedOwnerRoots} from "./lib/repaired-managed-owner-builds.mjs";
 import {assertCompileSteps} from "./lib/owned-clean-build-comparison.mjs";
 import {verifyManagedCandidateRoutes} from "./lib/owned-candidate-replay.mjs";
 
-const [group,run,job,file,...other]=process.argv.slice(2);
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const candidate=repair?"f3376a057d6bef9e0a88ea157d7e21c4245dfcf9":corpusCandidate,verifier=repair?repairedManagedOwnedVerifier:managedOwnedVerifier;
+const [group,run,job,file,...other]=args;
 assert.ok(Object.hasOwn(managedOwnedCounts,group) && /^\d+$/u.test(run) && /^\d+$/u.test(job) && file && !other.length,
-	"Expected: <php|jvm|dotnet> <run> <job> <new receipt path>");
-const origin=fetchManagedOwnedOrigin(group,{run: Number(run),job: Number(job)}),lane=ownedCheckedRecordHostedLanes[group];
+	"Expected: [--repair] <php|jvm|dotnet> <run> <job> <new receipt path>");
+const origin=fetchManagedOwnedOrigin(group,{run: Number(run),job: Number(job)},repair),lane=ownedCheckedRecordHostedLanes[group];
 const hash=obj=>sha256(canonicalJson(obj)), json=async p=>{const b=await readFile(p),o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
 const output=resolve(file), lookup=p=>execFileSync("git",["show",candidate+":"+p]);
 const selections=await managedOwnedSelections(group,lookup);
@@ -28,6 +31,8 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 	const c=await json(join(meta,"comparison.json"));assert.equal(hash(c),origin.comparison);
 	assert.deepEqual([c.schemaVersion,c.verifier,c.candidate,c.group],[1,verifier,candidate,group]);
 	assert.deepEqual(c.builds.map(hash),origin.builds);assert.deepEqual(c.builds[0],c.builds[1]);
+	if(repair)
+{assert.deepEqual(c.captures.map(hash),origin.captures);managedOwnerRoots(group,c.builds,c.captures);}
 	const work=await mkdtemp(join(tmpdir(),"managed-owned-checks-"));
 	try
 {
@@ -59,7 +64,7 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 		const uploads=Object.fromEntries(Object.entries(origin.uploads).map(([k,a])=>[k,{id: a.id,bytes: a.size_in_bytes,digest: a.digest}]));
 		return {
 			schemaVersion: 1
-			, scope: "managed-owned-checked-records"
+			, scope: repair?"repaired-managed-owned-checked-records":"managed-owned-checked-records"
 			, candidate
 			, verifier
 			, group
@@ -67,6 +72,7 @@ const compact=await withBoundedCandidateArchive(origin.uploads.observations,null
 			, log: origin.log
 			, comparison: origin.comparison
 			, builds: origin.builds
+			, ...repair?{captures: c.captures}:{}
 			, routes: c.builds[0]
 			, observations
 			, sites: group==="jvm"?await ownedMavenSites(candidate,root,shapeInputs,lookup):await ownedInstalledShapes(group,candidate,root,shapeInputs,lookup)};

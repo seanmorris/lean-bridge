@@ -31,12 +31,19 @@ export function checkTrialBuildOrder(events,groups,start,finish)
 	assert.deepEqual(events.filter(e=>order.includes(e)),order);
 	return {series,comparison};
 }
-/** Each suite restarts its pass names; bind its results to its own non-overlapping log window. */
+/**
+ * Each suite restarts its pass names; bind its results to its own non-overlapping log window.
+ *
+ * @param events - Original runner lines with timestamps removed.
+ * @param groups - Expected clean builds in each suite.
+ * @param batches - Verifier-defined start and end markers by suite.
+ */
 export function checkTrialBatches(events,groups,batches)
 {
 	const series={},comparison={};let previous=-1;
 	assert.ok(Object.keys(batches).length>0);
-	for(const [id,{start,finish}] of Object.entries(batches)){
+	for(const [id,{start,finish}] of Object.entries(batches))
+	{
 		const first=groups[0]+"/first: "+start,starts=[],ends=[];
 		events.forEach((e,i)=>{if(e===first)starts.push(i);if(e.startsWith(finish))ends.push(i);});
 		assert.equal(starts.length,1,first);assert.equal(ends.length,1,finish);
@@ -67,7 +74,7 @@ export function checkCandidateTrialOrigin(spec,ids,run,job,artifacts,log)
 	assert.equal(job.name,title);assert.ok(job.labels.includes("ubuntu-24.04"));
 	for(const name of steps) assert.deepEqual(job.steps.filter(s=>s.name===name).map(s=>s.conclusion),["success"],name);
 	const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
-	const {series,comparison}=spec.checkOrder?spec.checkOrder(events):spec.batches?checkTrialBatches(events,spec.groups,spec.batches):checkTrialBuildOrder(events,spec.groups??[group],start,finish);
+	const {series,comparison,captures}=spec.checkOrder?spec.checkOrder(events):spec.batches?checkTrialBatches(events,spec.groups,spec.batches):checkTrialBuildOrder(events,spec.groups??[group],start,finish);
 	const builds=spec.groups?series:series[group];
 	assert.equal(artifacts.length,Object.keys(uploads).length);assert.equal(new Set(artifacts.map(a=>a.id)).size,artifacts.length);
 	const original={};
@@ -80,7 +87,7 @@ export function checkCandidateTrialOrigin(spec,ids,run,job,artifacts,log)
 		assert.ok(Date.parse(job.started_at)<=Date.parse(a.created_at) && Date.parse(a.created_at)<=Date.parse(job.completed_at));
 		checkUploadEvent(events,a);original[key]=a;
 	}
-	return {builds,comparison,uploads: original,log: sha256(log),hosted: {...ids,attempt: 1}};
+	return {builds,comparison,...captures?{captures}:{},uploads: original,log: sha256(log),hosted: {...ids,attempt: 1}};
 }
 /**
  * Read immutable attempt details, not cached status from a neighboring job.
