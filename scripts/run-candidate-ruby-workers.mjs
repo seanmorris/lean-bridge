@@ -3,22 +3,25 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {copyFile,lstat,mkdir,mkdtemp,readFile,readdir,realpath,rm,writeFile} from "node:fs/promises";
 import {join,relative,resolve} from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkRubyWorkerBuilds} from "./lib/repaired-ruby-worker-builds.mjs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {checkRubyWorkerSources,checkRubyWorkerTap,checkRubyWorkerObservations,readRubyWorkerPackage,rubyWorkerRoutes} from "./lib/candidate-ruby-worker-evidence.mjs";
 
-const [checkout,destination,...extra]=process.argv.slice(2);
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const [checkout,destination,...extra]=args,product=repair?workshopPackageProduct:corpusCandidate;
 assert.ok(checkout && destination && !extra.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 };
 clean();
 const inputs=await checkRubyWorkerSources(async path=>{
 	const data=await readFile(join(cwd,path));
-	assert.deepEqual(data,git("show",corpusCandidate+":"+path));return data;
+	assert.deepEqual(data,git("show",product+":"+path));return data;
 });
 if(destination==="--preflight")
 {
@@ -35,7 +38,7 @@ const {retainPackageSetEvidence}=await import(pathToFileURL(join(cwd,"tests/help
 const {LEAN_BRIDGE_RUBY: ruby,LEAN_BRIDGE_LEAN_PREFIX: lean}=process.env;
 assert.ok(ruby?.startsWith("/") && lean?.startsWith("/"));
 assert.equal(execFileSync(ruby,["--disable-gems","-e",'print RUBY_ENGINE, " ", RUBY_VERSION']).toString(),"ruby 3.3.12");
-const trials=[];
+const trials=[],captures=[],hook=fileURLToPath(new URL("./observe-ruby-worker-build.mjs",import.meta.url));
 for(const pass of ["first","second"])
 {
 	const scratch=await mkdtemp(join(out,"ruby-"+pass+"-")),home=join(scratch,"home"),tmp=join(scratch,"tmp");
@@ -45,10 +48,11 @@ for(const pass of ["first","second"])
 	const gemEnv=["GEM_HOME","GEM_PATH","GEMRC","RUBYOPT","RUBYLIB","BUNDLE_GEMFILE","BUNDLE_PATH","RUBYGEMS_GEMDEPS"];
 	const workerEnv=["LEAN_BRIDGE_RUBY_POSITIONS_OUTPUT","LEAN_BRIDGE_RUBY_HOST_TASK_REPLAY","LEAN_BRIDGE_RUBY_HOST_TASK_OUTPUT"];
 	for(const v of [...gemEnv,...workerEnv]) delete env[v];
+	const capture=join(scratch,"cli-observations");if(repair){await mkdir(capture);env.LEAN_BRIDGE_CACHE="off";env.LEAN_BRIDGE_RUBY_WORKER_CAPTURES=capture;}
 	const run=(file,vars)=>{
 		try
 		{
-			return execFileSync(process.execPath,["--test","--test-reporter=tap","--test-concurrency=1","tests/helpers/"+file+".mjs"],
+			return execFileSync(process.execPath,[...repair&&file==="ruby-host-workers"?["--import",hook]:[],"--test","--test-reporter=tap","--test-concurrency=1","tests/helpers/"+file+".mjs"],
 				{cwd,env: {...env,...vars},maxBuffer: 12<<20,timeout: 65*60_000});
 		} catch(e)
 		{
@@ -89,11 +93,18 @@ for(const pass of ["first","second"])
 	const result={releases,observations};
 	if(pass==="second") assert.deepEqual(result,trials[0],"Two cleanly rebuilt gems or their installed behavior differ");
 	trials.push(result);
+	if(repair)
+	{
+		assert.deepEqual((await readdir(capture)).sort(),rubyWorkerRoutes.map(s=>s+".json").sort());
+		const builds=await Promise.all(rubyWorkerRoutes.map(async r=>JSON.parse(await readFile(join(capture,r+".json")))));
+		captures.push({pass,builds});console.log("Ruby worker CLI builds "+pass+" "+sha256(canonicalJson(builds)));
+	}
 	await writeFile(join(folder,"run.tap"),tap,{flag: "wx"});await writeFile(join(folder,"positions.tap"),pos,{flag: "wx"});
 	console.log("ruby/"+pass+" verified "+sha256(canonicalJson(result)));
 	await rm(scratch,{recursive: true});
 }
 clean();
-const comparison={schemaVersion: 1,candidate: corpusCandidate,verifier,inputs,trials};
+if(repair)checkRubyWorkerBuilds(captures,trials[0].releases);
+const comparison={schemaVersion: 1,candidate: product,verifier,inputs,trials,...repair?{captures}:{}};
 await writeFile(join(metadata,"comparison.json"),canonicalJson(comparison),{flag: "wx"});
 console.log("Verified two fresh Ruby worker trials: "+sha256(canonicalJson(comparison)));
