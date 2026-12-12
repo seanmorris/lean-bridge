@@ -251,6 +251,15 @@ node scripts/check-successor-scripted-corpus.mjs ruby 48970260033 150619229213 \
 
 ## Replaying the Python wheel install
 
+The worker-wheel check uses two public components, `lean-meter` and `lean-meter-peer`. Pip resolves their runtime from the local wheel directory. The consumer exercises ownership, callback errors, cursor cancellation and shutdown, then repeats the same calls after moving the install. Run it with independent CPython 3.11 and 3.12 installations:
+
+```sh
+export PY311=/absolute/path/to/python3.11 PY312=/absolute/path/to/python3.12
+node scripts/replay-candidate-python-workers.mjs --repair "$run" "$job" "$scratch/python-workers.json"
+```
+
+To test the installer against known wheels, use `--rehearse-repair 48221544832 148022705019` instead of `--repair "$run" "$job"`. The [recorded rehearsal](python-worker-install-control.json) passed on both CPython ABIs. It does not qualify the repaired release.
+
 Each corpus app names one distribution at version 1.0.0. Pip resolves it from a closed feed in a fresh venv. The verifier checks the archive pip selected, the installed module path and files, and the public caller's output before and after moving the app. For the structured package it also runs the published example, fault tests, and strict typing checks (including the original 13 invalid programs). It compares each interpreter with its own original output.
 
 Set `LEAN_BRIDGE_COLLECTION_PYTHONS` to a JSON array containing the absolute paths to CPython 3.11.18 and 3.12.16, in that order. Set `LEAN_BRIDGE_COLLECTION_MYPY_PYTHON` to a separate Python interpreter with the pinned mypy 2.3.1 toolchain; the application itself does not install mypy. To replay the earlier release:
@@ -842,7 +851,7 @@ The independent browser driver reads the page, worker and React applications and
 
 ## npm signatures and nullable values
 
-The last direct Subtype argument check uses `StructuralSubtypes.scalar`. Its argument is a Lean positive natural number, not a record containing one. The [structural npm producer](https://github.com/seanmorris/lean-bridge/actions/runs/49021491664/job/150783946536) builds both author routes twice and exercises the original public applications. To independently verify a completed run:
+The last direct Subtype argument check uses `StructuralSubtypes.scalar`. Its argument is a Lean positive natural number, not a record containing one. The [corrected structural npm producer](https://github.com/seanmorris/lean-bridge/actions/runs/49024476092/job/150793643841) checks both author routes against the emitted compiler plan and bundle manifest, then exercises the original public applications. The first attempt stopped in the verifier and supplied no evidence. To independently verify the corrected run:
 
 ```sh
 node scripts/reinstall-repaired-structural-npm.mjs "$PRODUCT" "$scratch/structural-npm.json"

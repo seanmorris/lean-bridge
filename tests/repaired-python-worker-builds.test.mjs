@@ -6,6 +6,7 @@ import {sha256} from "../src/capsule/node.mjs";
 import {checkPythonWorkerBuilds} from "../scripts/lib/repaired-python-worker-builds.mjs";
 import {repairedPythonWorkerSpec} from "../scripts/lib/repaired-python-worker-origin.mjs";
 import {repairedPythonWorkerPositions} from "../scripts/lib/repaired-python-worker-installs.mjs";
+import {checkNamedPythonWorkers} from "../scripts/lib/candidate-python-worker-client.mjs";
 test("Python workers require fresh paired CLI builds on both CPython ABIs for every primary and peer package",async()=>{
 	const bytes=await readFile(new URL("../docs/evidence/candidate-226b7fe8/python-workers.json",import.meta.url));
 	assert.equal(sha256(bytes),"f7aab1f68fc2865f370898d1c74e064b036226a09c0f8538227069b73714e9f2");
@@ -32,4 +33,16 @@ test("out-of-order build captures and historical Python evidence cannot qualify 
 	assert.throws(()=>spec.checkOrder(events.filter(e=>!e.startsWith("Worker CLI builds 311 first"))));
 	const old=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/python-workers.json",import.meta.url)));
 	await assert.rejects(repairedPythonWorkerPositions(old));
+});
+test("real offline Python installer controls include both applications before and after relocation, never release credit",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/python-worker-install-control.json",import.meta.url));
+	assert.equal(sha256(raw),"164ddeca05453a55647257eac72520cc49f4b99615f705dfc0e44102b5d48424");
+	const r=JSON.parse(raw),old=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/python-workers.json",import.meta.url)));
+	assert.deepEqual([r.hosted,r.log,r.comparison,r.client,r.inputs],[old.hosted,old.log,old.comparison,old.client,old.inputs]);
+	for(const floor of ["311","312"])for(const route of ["ordinary","reviewed"])
+	{
+		const probe=r.evidence[floor].independent[route];assert.deepEqual(probe.report.observed,old.evidence[floor].trial.clients[route].report.observed);
+		checkNamedPythonWorkers(probe.applications);const stale=structuredClone(probe.applications);delete stale["peers.py"].relocated;assert.throws(()=>checkNamedPythonWorkers(stale));
+	}
+	await assert.rejects(repairedPythonWorkerPositions(r));
 });
