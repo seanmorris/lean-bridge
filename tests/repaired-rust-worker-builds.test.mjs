@@ -37,3 +37,15 @@ test("the retained Cargo evidence cannot skip a build, substitute the peer or om
 	log.push(finish+r.comparison);assert.deepEqual(checkOrder(log).captures,Object.fromEntries(events.map(e=>[e.pass,hash(e.builds)])));
 	assert.throws(()=>checkOrder(log.filter((_,i)=>i!==1)));assert.throws(()=>checkOrder(log.toSpliced(2,0,log[1])));
 });
+test("the two independently compiled historical Cargo controls match the original installed programs but never qualify the repair",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/rust-worker-install-control.json",import.meta.url));
+	assert.equal(sha256(raw),"92bc8a79c203ee61ee481ddf3de5370a3ec574a2c15c06e8c96436dd9da1342a");
+	const {extraConsumers,...original}=JSON.parse(raw);assert.deepEqual(original,old);
+	assert.deepEqual(Object.keys(extraConsumers).sort(),["ordinary","reviewed"]);
+	for(const route of Object.keys(extraConsumers))
+	{
+		assert.match(extraConsumers[route].binary,/^[a-f0-9]{64}$/u);
+		assert.deepEqual(extraConsumers[route].evidence,old.semantic.observations[route]);
+	}
+	await assert.rejects(repairedRustWorkerPositions({...original,extraConsumers}));
+});

@@ -226,6 +226,8 @@ node scripts/warm-rust-task-deps.mjs
 node scripts/replay-candidate-rust-workers.mjs --repair 49028810635 150807628255 "$scratch/rust-workers.json"
 ```
 
+The [installer control](rust-worker-install-control.json) used the older 226b7fe8 crates. Two independent Cargo applications reproduced the original output before and after relocation, including the primary-to-peer object handoff, typed failure and cancellation. This validates the installer but does not count toward the repaired release. To repeat it, omit `--repair`, use run `48223698143` and job `148030006311`, and pass `--compile-client` after the new output filename.
+
 The [repaired Cargo job](https://github.com/seanmorris/lean-bridge/actions/runs/48968399790/job/150613361850) builds three crates through both authoring routes. Each consumer requests exactly one crate by name and version. Cargo resolves it offline, and the verifier checks the resolved crate and every registry dependency against the archived checksums.
 
 Set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to the absolute paths of Cargo and rustc 1.90.0. After the job succeeds, replay all six installs:
