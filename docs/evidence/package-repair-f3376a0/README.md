@@ -514,6 +514,8 @@ node scripts/check-repaired-wit-site-upload.mjs --control specialized-wit "$scra
 
 For fixed bounds, the [earlier installer control](wit-fixed-fin-install-control.json) runs two distinct programs against each SDK. The original caller checks 2,027 cases, including 1,013 rejected inputs. The boundary caller adds 14 checks, including a bound wider than 64 bits. Use `fixed-fin-wit` in place of `specialized-wit` above to repeat it.
 
+The [alias-field installer control](wit-aliases-install-control.json) covers 27 aliases through 2,653 calls, including 43 rejections on each author route. The same caller and library selections survived relocation and replacement of the original SDK. To repeat the historical control, select `fields-wit-aliases`.
+
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
 
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.
@@ -657,6 +659,8 @@ For a Subtype **inside a record**, the [field build](https://github.com/seanmorr
 ## Fixed bounds in C and C++
 
 The [fixed-Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/49030089952/job/150811768312) covers bounded natural numbers as direct arguments and return values. The [independent install](native-sites-fixed-fin.json) exercised both the C and C++ SDKs from each author route, including after moving the installation and putting another SDK at the old location. These eight cases do not include callbacks or record fields.
+
+The separate [callback-input run](https://github.com/seanmorris/lean-bridge/actions/runs/49034543396/job/150826167252) and [installed SDK receipt](native-sites-fin-callback-input.json) verify bounded numbers passed *to* C and C++ callbacks. On both author routes the C program passed 266 checks and the C++ program passed 260, including after relocation. These four argument positions do not establish what the callback may return.
 
 ## Borrowed callbacks and returned closures
 

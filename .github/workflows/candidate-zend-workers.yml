@@ -36,6 +36,7 @@ jobs:
             /schema/
             /config/
             /tests/helpers/
+            /tests/fixtures/php-wasm-task-owner/
             /docs/evidence/candidate-226b7fe8/zend-workers.json
             /docs/evidence/package-repair-f3376a0/zend-worker-review.json
       - name: Check out the immutable candidate

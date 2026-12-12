@@ -38,3 +38,10 @@ test("both fixed-bound Wasmtime clients must exercise the original result and bo
 		const copy=structuredClone(installs);mutate(copy);assert.throws(()=>checkWitSiteConsumers(key,old.rows,copy));
 	}
 });
+test("the Wasmtime alias-field application returns its full value and rejects the original invalid calls",async()=>{
+	const key="fields-wit-aliases",raw=await read("wit-aliases-install-control.json"),pin="f27c08ee9d9a46cb25c18340b5726381291776f1324b13e2b75707684fe8695f";
+	const old=await checkWitSiteInstallerControl(key,raw,pin),{installs}=JSON.parse(raw);assert.equal(old.positions.length,2);
+	const observed=installs.original.rows[0].stages[0].observed;assert.deepEqual([observed.aliases,observed.calls,observed.rejections],[27,2653,43]);
+	for(const change of [x=>{x.original.rows[0].stages[2].observed.aliases--;},x=>{x.original.rows[1].stages[0].observed.rejections--;}])
+	{const x=structuredClone(installs);change(x);assert.throws(()=>checkWitSiteConsumers(key,old.rows,x));}
+});
