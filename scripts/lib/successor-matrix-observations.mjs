@@ -16,6 +16,7 @@ import {scriptedCorpusClaims,scriptedCorpusLane} from "./successor-scripted-corp
 import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-field-witnesses.mjs";
 import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observations.mjs";
 import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
+import {nativePhpInventory} from "./successor-native-php-inventory.mjs";
 import {directCallParents,directCallSites} from "./successor-direct-call-sites.mjs";
 
 /**
@@ -151,6 +152,9 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	const wasmFile="php-wasm-corpus-hosted.json",wasm=await read(wasmFile,"3dacadf88a3741c6fac713285d66ff9c36e4d5917cf65fe8f9627cae8607f3f2");
 	for(const suite of Object.values(wasm.suites))assert.equal(suite.install.product,ledger.product);
 	for(const id of phpWasmInventory(wasm))add(id,wasmFile);
+	const composerFile="native-php-corpus-hosted.json",composer=await read(composerFile,"6432a6ca60374f5ef5476c80b9f337732c5291f1294dc4aca670e07f421ec036");
+	assert.equal(composer.scope,"successor-installed-native-composer-corpus");assert.deepEqual(composer.positions,nativePhpInventory(composer.suites));
+	for(const id of composer.positions)add(id,composerFile);
 	const directFile="direct-callable-sites.json",direct=await read(directFile,"7aa077c3956268007445f72d724a81aff27ce1f8a70e95ac39bc907554b061b0");
 	assert.equal(direct.scope,"installed-successor-direct-callable-sites");assert.deepEqual(Object.keys(direct.cases).sort(),Object.keys(directCallParents).sort());
 	const ownership=[];

@@ -1,5 +1,6 @@
 /** @file Independently check both native Composer builds and the weak and strict public callers. */
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -8,6 +9,7 @@ import {checkPhpBuild} from "./lib/candidate-php-corpus.mjs";
 import {checkContainerAuthor} from "./lib/candidate-native-container-author.mjs";
 import {replayInstalledSuite} from "./lib/candidate-suite-replay.mjs";
 import {nativePhpCorpusLane,nativePhpCorpusPositions} from "./lib/successor-native-php-corpus.mjs";
+import {nativePhpInstallGraph} from "./lib/successor-native-php-install.mjs";
 
 const [run,job,checkout,suite,out,...saved]=process.argv.slice(2),lane=nativePhpCorpusLane(suite,Number(run),Number(job));
 await replayInstalledSuite(lane,[checkout,suite,out,...saved],checkPhpBuild,async({cwd,git,first,second,rows,events})=>{
@@ -18,19 +20,34 @@ await replayInstalledSuite(lane,[checkout,suite,out,...saved],checkPhpBuild,asyn
 	const starts=events.filter(e=>e===suite+" first started"||e===suite+" second started"||e.startsWith(suite+" checked: "));
 	assert.deepEqual(starts.slice(0,2),[suite+" first started",suite+" second started"]);assert.equal(starts.length,3);
 	assert.ok(events.includes("glibc 2.39"));
-	for(const base of [first,second])for(const row of rows)
+	const installs={},zipSums={};
+	for(const row of rows)
 	{
-		const route=row.path,dir=join(base,route);
-		if(["aliases","variants"].includes(slug))assert.equal(await checkContainerAuthor(slug,route,dir,git,helper,"php-native",lane.artifactProduct),row.sourceTree);
-		const ir=JSON.parse(await readFile(join(dir,"model.json"))).bindingIr;
-		for(const mode of ["weak","strict"])
-		{
-			const caller=collection?collection.phpCollectionConsumer(mode,route):source.replace("declare(strict_types=0);","declare(strict_types="+Number(mode==="strict")+");").replace("const PARAMETER_PREFIX = 'arg';","const PARAMETER_PREFIX = '"+(route==="reviewed-ir"?"value":"arg")+"';");
-			assert.equal(sha256(caller),row.facts.sources[mode]);
-			const ids=nativePhpCorpusPositions(suite,ir,caller,row);
-			if(claims[route])assert.deepEqual(claims[route],ids);else claims[route]=ids;
-		}
-		for(const [digest,bin] of [[row.facts.host,"php"],[row.facts.tool,"composer"]])assert.equal(events.filter(e=>e===digest+"  /usr/bin/"+bin).length,1);
+		const zip=await readFile(join(first,row.path,"handoff",row.archive.path));assert.equal(sha256(zip),row.archive.sha256);
+		zipSums[row.path]=createHash("sha1").update(zip).digest("hex");
 	}
-	return {source: sha256(source),positions: Object.values(claims).flat().sort()};
+	for(const base of [first,second])
+	{
+		const report=JSON.parse(await readFile(join(base,"report.json")));
+		for(const row of rows)
+		{
+			const route=row.path,dir=join(base,route);
+			const found=report.reports.filter(x=>x.path===route);assert.equal(found.length,1);
+			const [original]=found,[pkg]=original.packages;assert.deepEqual(pkg.artifacts,[row.archive]);
+			const runtime=(slug==="structured-callables"?original.installation:original).php;
+			const install=nativePhpInstallGraph(pkg,runtime,zipSums[route]);
+			if(base===first)installs[route]=install;else assert.deepEqual(install,installs[route]);
+			if(["aliases","variants"].includes(slug))assert.equal(await checkContainerAuthor(slug,route,dir,git,helper,"php-native",lane.artifactProduct),row.sourceTree);
+			const ir=JSON.parse(await readFile(join(dir,"model.json"))).bindingIr;
+			for(const mode of ["weak","strict"])
+			{
+				const caller=collection?collection.phpCollectionConsumer(mode,route):source.replace("declare(strict_types=0);","declare(strict_types="+Number(mode==="strict")+");").replace("const PARAMETER_PREFIX = 'arg';","const PARAMETER_PREFIX = '"+(route==="reviewed-ir"?"value":"arg")+"';");
+				assert.equal(sha256(caller),row.facts.sources[mode]);
+				const ids=nativePhpCorpusPositions(suite,ir,caller,row);
+				if(claims[route])assert.deepEqual(claims[route],ids);else claims[route]=ids;
+			}
+			for(const [digest,bin] of [[row.facts.host,"php"],[row.facts.tool,"composer"]])assert.equal(events.filter(e=>e===digest+"  /usr/bin/"+bin).length,1);
+		}
+	}
+	return {source: sha256(source),installs,positions: Object.values(claims).flat().sort()};
 });

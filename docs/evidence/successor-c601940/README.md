@@ -55,6 +55,17 @@ The [Ruby gem receipt](rubygems-corpus-hosted.json) covers 220 positions exercis
 
 The `Collections` qualification jobs for NuGet, Cargo, PyPI and RubyGems use one host per tag. They build the same ordinary and reviewed package twice; the second build must match the first before its redundant archive is omitted. After a hosted job succeeds, run `node scripts/replay-successor-collection-fields.mjs HOST RUN_ID JOB_ID "$CLEAN_PRODUCT_CHECKOUT" new-collections.json` with `dotnet`, `rust`, `python` or `ruby`. The checker requires the sole job and upload for that host and verifies both sets of reports, the public caller, the installed files and the package itself. Scheduling a job does not change the installed matrix.
 
+The [native Composer receipt](native-php-corpus-hosted.json) covers 270 distinct positions. The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48936612221) built six packages twice from both authoring routes. Each application requested only the component. Composer installed Brick Math as a dependency, and PHP loaded the embedded Lean runtime after relocation. Both strict and weak callers ran against those installed bytes. To reproduce:
+
+```sh
+mkdir native-php-replay
+for suite in callables compounds structured-callables collections aliases variants; do
+  node scripts/replay-successor-php-native.mjs 48936612221 150511335068 \
+    "$CLEAN_PRODUCT_CHECKOUT" "php-$suite" "native-php-replay/php-$suite.json"
+done
+node scripts/assemble-successor-native-php.mjs native-php-replay native-php-replay/bundle.json
+```
+
 The [paired PHP-Wasm receipt](php-wasm-corpus-hosted.json) verifies 270 distinct installed positions in six suites. The [hosted producer](https://github.com/seanmorris/lean-bridge/actions/runs/48931390576) tests calls in Node and Chromium. Its test app requests the component, runtime and interpreter explicitly. The independent downstream application requests **only the component**. It ran the installed PHP caller 96 times after moving the application: six packages × two builds × two authoring routes × two loading modes × strict/weak PHP. Each result matched the corresponding hosted observation. To reproduce the entire bundle, run:
 
 ```sh

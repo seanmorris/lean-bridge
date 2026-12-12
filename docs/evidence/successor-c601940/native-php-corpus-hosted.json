@@ -1,0 +1,1389 @@
+{
+  "positions": [
+    "php-native/alias/ordinary-source/field",
+    "php-native/alias/ordinary-source/parameter",
+    "php-native/alias/ordinary-source/result",
+    "php-native/alias/reviewed-ir/field",
+    "php-native/alias/reviewed-ir/parameter",
+    "php-native/alias/reviewed-ir/result",
+    "php-native/array/ordinary-source/callback-parameter",
+    "php-native/array/ordinary-source/callback-result",
+    "php-native/array/ordinary-source/field",
+    "php-native/array/ordinary-source/parameter",
+    "php-native/array/ordinary-source/result",
+    "php-native/array/reviewed-ir/callback-parameter",
+    "php-native/array/reviewed-ir/callback-result",
+    "php-native/array/reviewed-ir/field",
+    "php-native/array/reviewed-ir/parameter",
+    "php-native/array/reviewed-ir/result",
+    "php-native/bool/ordinary-source/callback-parameter",
+    "php-native/bool/ordinary-source/callback-result",
+    "php-native/bool/ordinary-source/field",
+    "php-native/bool/ordinary-source/parameter",
+    "php-native/bool/ordinary-source/result",
+    "php-native/bool/reviewed-ir/callback-parameter",
+    "php-native/bool/reviewed-ir/callback-result",
+    "php-native/bool/reviewed-ir/field",
+    "php-native/bool/reviewed-ir/parameter",
+    "php-native/bool/reviewed-ir/result",
+    "php-native/bytes/ordinary-source/callback-parameter",
+    "php-native/bytes/ordinary-source/callback-result",
+    "php-native/bytes/ordinary-source/field",
+    "php-native/bytes/ordinary-source/parameter",
+    "php-native/bytes/ordinary-source/result",
+    "php-native/bytes/reviewed-ir/callback-parameter",
+    "php-native/bytes/reviewed-ir/callback-result",
+    "php-native/bytes/reviewed-ir/field",
+    "php-native/bytes/reviewed-ir/parameter",
+    "php-native/bytes/reviewed-ir/result",
+    "php-native/callback/ordinary-source/parameter",
+    "php-native/callback/reviewed-ir/parameter",
+    "php-native/char/ordinary-source/callback-parameter",
+    "php-native/char/ordinary-source/callback-result",
+    "php-native/char/ordinary-source/field",
+    "php-native/char/ordinary-source/parameter",
+    "php-native/char/ordinary-source/result",
+    "php-native/char/reviewed-ir/callback-parameter",
+    "php-native/char/reviewed-ir/callback-result",
+    "php-native/char/reviewed-ir/field",
+    "php-native/char/reviewed-ir/parameter",
+    "php-native/char/reviewed-ir/result",
+    "php-native/closure/ordinary-source/result",
+    "php-native/closure/reviewed-ir/result",
+    "php-native/float32/ordinary-source/callback-parameter",
+    "php-native/float32/ordinary-source/callback-result",
+    "php-native/float32/ordinary-source/field",
+    "php-native/float32/ordinary-source/parameter",
+    "php-native/float32/ordinary-source/result",
+    "php-native/float32/reviewed-ir/callback-parameter",
+    "php-native/float32/reviewed-ir/callback-result",
+    "php-native/float32/reviewed-ir/field",
+    "php-native/float32/reviewed-ir/parameter",
+    "php-native/float32/reviewed-ir/result",
+    "php-native/float64/ordinary-source/callback-parameter",
+    "php-native/float64/ordinary-source/callback-result",
+    "php-native/float64/ordinary-source/field",
+    "php-native/float64/ordinary-source/parameter",
+    "php-native/float64/ordinary-source/result",
+    "php-native/float64/reviewed-ir/callback-parameter",
+    "php-native/float64/reviewed-ir/callback-result",
+    "php-native/float64/reviewed-ir/field",
+    "php-native/float64/reviewed-ir/parameter",
+    "php-native/float64/reviewed-ir/result",
+    "php-native/int/ordinary-source/callback-parameter",
+    "php-native/int/ordinary-source/callback-result",
+    "php-native/int/ordinary-source/field",
+    "php-native/int/ordinary-source/parameter",
+    "php-native/int/ordinary-source/result",
+    "php-native/int/reviewed-ir/callback-parameter",
+    "php-native/int/reviewed-ir/callback-result",
+    "php-native/int/reviewed-ir/field",
+    "php-native/int/reviewed-ir/parameter",
+    "php-native/int/reviewed-ir/result",
+    "php-native/int16/ordinary-source/callback-parameter",
+    "php-native/int16/ordinary-source/callback-result",
+    "php-native/int16/ordinary-source/field",
+    "php-native/int16/ordinary-source/parameter",
+    "php-native/int16/ordinary-source/result",
+    "php-native/int16/reviewed-ir/callback-parameter",
+    "php-native/int16/reviewed-ir/callback-result",
+    "php-native/int16/reviewed-ir/field",
+    "php-native/int16/reviewed-ir/parameter",
+    "php-native/int16/reviewed-ir/result",
+    "php-native/int32/ordinary-source/callback-parameter",
+    "php-native/int32/ordinary-source/callback-result",
+    "php-native/int32/ordinary-source/field",
+    "php-native/int32/ordinary-source/parameter",
+    "php-native/int32/ordinary-source/result",
+    "php-native/int32/reviewed-ir/callback-parameter",
+    "php-native/int32/reviewed-ir/callback-result",
+    "php-native/int32/reviewed-ir/field",
+    "php-native/int32/reviewed-ir/parameter",
+    "php-native/int32/reviewed-ir/result",
+    "php-native/int64/ordinary-source/callback-parameter",
+    "php-native/int64/ordinary-source/callback-result",
+    "php-native/int64/ordinary-source/field",
+    "php-native/int64/ordinary-source/parameter",
+    "php-native/int64/ordinary-source/result",
+    "php-native/int64/reviewed-ir/callback-parameter",
+    "php-native/int64/reviewed-ir/callback-result",
+    "php-native/int64/reviewed-ir/field",
+    "php-native/int64/reviewed-ir/parameter",
+    "php-native/int64/reviewed-ir/result",
+    "php-native/int8/ordinary-source/callback-parameter",
+    "php-native/int8/ordinary-source/callback-result",
+    "php-native/int8/ordinary-source/field",
+    "php-native/int8/ordinary-source/parameter",
+    "php-native/int8/ordinary-source/result",
+    "php-native/int8/reviewed-ir/callback-parameter",
+    "php-native/int8/reviewed-ir/callback-result",
+    "php-native/int8/reviewed-ir/field",
+    "php-native/int8/reviewed-ir/parameter",
+    "php-native/int8/reviewed-ir/result",
+    "php-native/isize/ordinary-source/callback-parameter",
+    "php-native/isize/ordinary-source/callback-result",
+    "php-native/isize/ordinary-source/field",
+    "php-native/isize/ordinary-source/parameter",
+    "php-native/isize/ordinary-source/result",
+    "php-native/isize/reviewed-ir/callback-parameter",
+    "php-native/isize/reviewed-ir/callback-result",
+    "php-native/isize/reviewed-ir/field",
+    "php-native/isize/reviewed-ir/parameter",
+    "php-native/isize/reviewed-ir/result",
+    "php-native/list/ordinary-source/callback-parameter",
+    "php-native/list/ordinary-source/callback-result",
+    "php-native/list/ordinary-source/field",
+    "php-native/list/ordinary-source/parameter",
+    "php-native/list/ordinary-source/result",
+    "php-native/list/reviewed-ir/callback-parameter",
+    "php-native/list/reviewed-ir/callback-result",
+    "php-native/list/reviewed-ir/field",
+    "php-native/list/reviewed-ir/parameter",
+    "php-native/list/reviewed-ir/result",
+    "php-native/nat/ordinary-source/callback-parameter",
+    "php-native/nat/ordinary-source/callback-result",
+    "php-native/nat/ordinary-source/field",
+    "php-native/nat/ordinary-source/parameter",
+    "php-native/nat/ordinary-source/result",
+    "php-native/nat/reviewed-ir/callback-parameter",
+    "php-native/nat/reviewed-ir/callback-result",
+    "php-native/nat/reviewed-ir/field",
+    "php-native/nat/reviewed-ir/parameter",
+    "php-native/nat/reviewed-ir/result",
+    "php-native/option/ordinary-source/callback-parameter",
+    "php-native/option/ordinary-source/callback-result",
+    "php-native/option/ordinary-source/field",
+    "php-native/option/ordinary-source/parameter",
+    "php-native/option/ordinary-source/result",
+    "php-native/option/reviewed-ir/callback-parameter",
+    "php-native/option/reviewed-ir/callback-result",
+    "php-native/option/reviewed-ir/field",
+    "php-native/option/reviewed-ir/parameter",
+    "php-native/option/reviewed-ir/result",
+    "php-native/record/ordinary-source/callback-parameter",
+    "php-native/record/ordinary-source/callback-result",
+    "php-native/record/ordinary-source/field",
+    "php-native/record/ordinary-source/parameter",
+    "php-native/record/ordinary-source/result",
+    "php-native/record/reviewed-ir/callback-parameter",
+    "php-native/record/reviewed-ir/callback-result",
+    "php-native/record/reviewed-ir/field",
+    "php-native/record/reviewed-ir/parameter",
+    "php-native/record/reviewed-ir/result",
+    "php-native/result/ordinary-source/callback-parameter",
+    "php-native/result/ordinary-source/callback-result",
+    "php-native/result/ordinary-source/field",
+    "php-native/result/ordinary-source/parameter",
+    "php-native/result/ordinary-source/result",
+    "php-native/result/reviewed-ir/callback-parameter",
+    "php-native/result/reviewed-ir/callback-result",
+    "php-native/result/reviewed-ir/field",
+    "php-native/result/reviewed-ir/parameter",
+    "php-native/result/reviewed-ir/result",
+    "php-native/string/ordinary-source/callback-parameter",
+    "php-native/string/ordinary-source/callback-result",
+    "php-native/string/ordinary-source/field",
+    "php-native/string/ordinary-source/parameter",
+    "php-native/string/ordinary-source/result",
+    "php-native/string/reviewed-ir/callback-parameter",
+    "php-native/string/reviewed-ir/callback-result",
+    "php-native/string/reviewed-ir/field",
+    "php-native/string/reviewed-ir/parameter",
+    "php-native/string/reviewed-ir/result",
+    "php-native/tuple/ordinary-source/callback-parameter",
+    "php-native/tuple/ordinary-source/callback-result",
+    "php-native/tuple/ordinary-source/field",
+    "php-native/tuple/ordinary-source/parameter",
+    "php-native/tuple/ordinary-source/result",
+    "php-native/tuple/reviewed-ir/callback-parameter",
+    "php-native/tuple/reviewed-ir/callback-result",
+    "php-native/tuple/reviewed-ir/field",
+    "php-native/tuple/reviewed-ir/parameter",
+    "php-native/tuple/reviewed-ir/result",
+    "php-native/uint16/ordinary-source/callback-parameter",
+    "php-native/uint16/ordinary-source/callback-result",
+    "php-native/uint16/ordinary-source/field",
+    "php-native/uint16/ordinary-source/parameter",
+    "php-native/uint16/ordinary-source/result",
+    "php-native/uint16/reviewed-ir/callback-parameter",
+    "php-native/uint16/reviewed-ir/callback-result",
+    "php-native/uint16/reviewed-ir/field",
+    "php-native/uint16/reviewed-ir/parameter",
+    "php-native/uint16/reviewed-ir/result",
+    "php-native/uint32/ordinary-source/callback-parameter",
+    "php-native/uint32/ordinary-source/callback-result",
+    "php-native/uint32/ordinary-source/field",
+    "php-native/uint32/ordinary-source/parameter",
+    "php-native/uint32/ordinary-source/result",
+    "php-native/uint32/reviewed-ir/callback-parameter",
+    "php-native/uint32/reviewed-ir/callback-result",
+    "php-native/uint32/reviewed-ir/field",
+    "php-native/uint32/reviewed-ir/parameter",
+    "php-native/uint32/reviewed-ir/result",
+    "php-native/uint64/ordinary-source/callback-parameter",
+    "php-native/uint64/ordinary-source/callback-result",
+    "php-native/uint64/ordinary-source/field",
+    "php-native/uint64/ordinary-source/parameter",
+    "php-native/uint64/ordinary-source/result",
+    "php-native/uint64/reviewed-ir/callback-parameter",
+    "php-native/uint64/reviewed-ir/callback-result",
+    "php-native/uint64/reviewed-ir/field",
+    "php-native/uint64/reviewed-ir/parameter",
+    "php-native/uint64/reviewed-ir/result",
+    "php-native/uint8/ordinary-source/callback-parameter",
+    "php-native/uint8/ordinary-source/callback-result",
+    "php-native/uint8/ordinary-source/field",
+    "php-native/uint8/ordinary-source/parameter",
+    "php-native/uint8/ordinary-source/result",
+    "php-native/uint8/reviewed-ir/callback-parameter",
+    "php-native/uint8/reviewed-ir/callback-result",
+    "php-native/uint8/reviewed-ir/field",
+    "php-native/uint8/reviewed-ir/parameter",
+    "php-native/uint8/reviewed-ir/result",
+    "php-native/unit/ordinary-source/callback-parameter",
+    "php-native/unit/ordinary-source/callback-result",
+    "php-native/unit/ordinary-source/field",
+    "php-native/unit/ordinary-source/parameter",
+    "php-native/unit/ordinary-source/result",
+    "php-native/unit/reviewed-ir/callback-parameter",
+    "php-native/unit/reviewed-ir/callback-result",
+    "php-native/unit/reviewed-ir/field",
+    "php-native/unit/reviewed-ir/parameter",
+    "php-native/unit/reviewed-ir/result",
+    "php-native/usize/ordinary-source/callback-parameter",
+    "php-native/usize/ordinary-source/callback-result",
+    "php-native/usize/ordinary-source/field",
+    "php-native/usize/ordinary-source/parameter",
+    "php-native/usize/ordinary-source/result",
+    "php-native/usize/reviewed-ir/callback-parameter",
+    "php-native/usize/reviewed-ir/callback-result",
+    "php-native/usize/reviewed-ir/field",
+    "php-native/usize/reviewed-ir/parameter",
+    "php-native/usize/reviewed-ir/result",
+    "php-native/variant/ordinary-source/callback-parameter",
+    "php-native/variant/ordinary-source/callback-result",
+    "php-native/variant/ordinary-source/field",
+    "php-native/variant/ordinary-source/parameter",
+    "php-native/variant/ordinary-source/result",
+    "php-native/variant/reviewed-ir/callback-parameter",
+    "php-native/variant/reviewed-ir/callback-result",
+    "php-native/variant/reviewed-ir/field",
+    "php-native/variant/reviewed-ir/parameter",
+    "php-native/variant/reviewed-ir/result"
+  ],
+  "scope": "successor-installed-native-composer-corpus",
+  "suites": {
+    "aliases": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "comparison": "36bf29edb37f4570c77671ff6bcd0b487ea29b62b567af20c15eb57509f1b6c7",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 104655056,
+        "conclusion": "success",
+        "digest": "sha256:7642fd19bfedd2dbecc2b3621e50c32853c3f27e9c2fe6714dcfc2c6b3478b31",
+        "upload": 16601637724
+      },
+      "installs": {
+        "ordinary-source": {
+          "archive": "45a233b61015444bc0f69e7ca8ab43d1652e973180219bdf5057c4e237efa4c2",
+          "direct": {
+            "lean-bridge-aliases/api": "1.0.0"
+          },
+          "dist": "f3ce68f62cff011c9968d7ffc39aedf304cf1750",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-aliases/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "reviewed-ir": {
+          "archive": "a0e23954aacbecd7354b562a0d26a52de1c041696f74f057c2330f9dd5a02efa",
+          "direct": {
+            "lean-bridge-aliases/api": "1.0.0"
+          },
+          "dist": "fe1d81cd21858b430bc7a5409bd9ae52d70f8977",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-aliases/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "job": 150511335068,
+      "log": "0dee1ac55c458c3eab49773b65292420a3b739776d47671e0c9f899d84280d79",
+      "originals": {
+        "first": {
+          "report": "a4fbe5a0d4a0c78da31b9ad004a3fe31d23174f2e944478f5fb6830036f6be94",
+          "tap": "9a6eb2ceb28723ec561bdc76aa6fe9bec971b4511ecff87cb6555201ab0a697d"
+        },
+        "second": {
+          "report": "0bf07597513b677568ea5d17b65b60b1e740df528524ca19604c4a41f85e8b41",
+          "tap": "33bd29ee70aac2c71a2cefd91a331a190f65343b34476bb33fcb4e5b9062d0d2"
+        }
+      },
+      "positions": [
+        "php-native/alias/ordinary-source/field",
+        "php-native/alias/reviewed-ir/field"
+      ],
+      "rows": [
+        {
+          "archive": {
+            "bytes": 51423843,
+            "path": "archives/lean-bridge-aliases-api-1.0.0-linux-x86_64.zip",
+            "sha256": "45a233b61015444bc0f69e7ca8ab43d1652e973180219bdf5057c4e237efa4c2"
+          },
+          "bindingIr": "9b78a5a10b675dd8520a46ebdd3d5efd857f8c5f12470c4a8cd86970062ea991",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 12532,
+              "weak": 12532
+            },
+            "faults": "cd202748ad213f1e6b8e5bb2b187c73f07891d29c33ee8841ce4d4b06b8e1cb9",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "5dfc170c0fdbea800e887c552208101342f9b2aacfdb0851c26128337fd83c2e",
+            "members": [
+              {
+                "declaration": "lean:Aliases.change_packet",
+                "member": "count",
+                "position": "field",
+                "record": "lean:Aliases.Packet",
+                "shape": "alias"
+              }
+            ],
+            "php": "8.3.6",
+            "request": "ffd02a5575f4b6bd1246b2c2473c5a1fb123c45d072bb5f96933077c4545559e",
+            "sources": {
+              "strict": "7e8e6d1cb14ac8a1ef1c8a2080b4c8fbe35072307cb563c26f0bc604d4cc3101",
+              "weak": "412734322ba4980f9bbf0ab968702454c4ae9c8e43caca13cfa4e968a41ab24d"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "984483f2ff402b0b2e7df664dd4cc4832f856c3f692f085c90520b9a8967b484",
+          "path": "ordinary-source",
+          "receipt": "b036f97fcd82daa43fb347ca91f3a1d0dc39efca7ee87ef1cfc9e8c1cc7911ab",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "aa7b3a14ca6687b32671a00e3e1c3d3ec3b4a3a5ea57e5eee11238f88e18da7c"
+        },
+        {
+          "archive": {
+            "bytes": 51431615,
+            "path": "archives/lean-bridge-aliases-api-1.0.0-linux-x86_64.zip",
+            "sha256": "a0e23954aacbecd7354b562a0d26a52de1c041696f74f057c2330f9dd5a02efa"
+          },
+          "bindingIr": "301a4f13cc7bcd2001e0add75a232b65ee17ce41425098b1b115b621774764e0",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 12532,
+              "weak": 12532
+            },
+            "faults": "cd202748ad213f1e6b8e5bb2b187c73f07891d29c33ee8841ce4d4b06b8e1cb9",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "a49f7a6c73eb43c02d445feea8f9e46392dcdb1f611742229a2e8d9d7caa6540",
+            "members": [
+              {
+                "declaration": "lean:Aliases.change_packet",
+                "member": "count",
+                "position": "field",
+                "record": "lean:Aliases.Packet",
+                "shape": "alias"
+              }
+            ],
+            "php": "8.3.6",
+            "request": "52d6afc82154ddcfadb4949dd5b3ea19dc4d4dbfd426769e475e667a871b69b7",
+            "sources": {
+              "strict": "929a0443b0af078afd177cdfc777a2cab1fe238de401e65ccb9bbe37381d52e5",
+              "weak": "9ab4494fa02b94c286a5b02a2cd4eba6aaab76618dc3cecf3cf9e974f1d9549a"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "8932fd9268f53e1c9a9033246a21d9b2ff35a1b75a9bcf0cf419249f84d64cc1",
+          "path": "reviewed-ir",
+          "receipt": "bbe64f11844b09c155e08c0b445e52c5bdc5aa89a7ab43e641dea6eb1a2dc275",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "8af99f5dcaf0cc248b9e0f7399fac1ab5f913ab6c2600b205396e6584bbfba5d"
+        }
+      ],
+      "run": 48936612221,
+      "schemaVersion": 1,
+      "scope": "successor-installed-composer-corpus",
+      "source": "412734322ba4980f9bbf0ab968702454c4ae9c8e43caca13cfa4e968a41ab24d",
+      "suite": "php-aliases",
+      "test": "981013a87656192c479c18e16c9001608c27f67c061fbf2ac978f22255bcb7d4",
+      "verifier": "415c8e8287354bc43c9a299bf02ce8621393c43d"
+    },
+    "callables": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "comparison": "88ebf7c24aabd9809d29f7a8c2fb47c02aadf55a42002df0d7fa1bf66138176c",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 106280710,
+        "conclusion": "success",
+        "digest": "sha256:bcad29e0ce539a34b704286cf16b0eb18f74be589e55145305c0a19474b54ccc",
+        "upload": 16601404289
+      },
+      "installs": {
+        "ordinary-source": {
+          "archive": "963624a6391089e03efc43a87f660f814fb5f668929dbd394f19f3ce8670d241",
+          "direct": {
+            "lean-bridge-callables/api": "1.0.0"
+          },
+          "dist": "67ac9e4ce60c4a1ce059e90bc7b874c04111e150",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-callables/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "reviewed-ir": {
+          "archive": "1a938c419dca74864ee1e42050afa7434551affcf107db1941213a38b3b1a447",
+          "direct": {
+            "lean-bridge-callables/api": "1.0.0"
+          },
+          "dist": "161b10020b0b590d8edb741188e35307e0fe6937",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-callables/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "job": 150511335068,
+      "log": "0dee1ac55c458c3eab49773b65292420a3b739776d47671e0c9f899d84280d79",
+      "originals": {
+        "first": {
+          "report": "7af4d57051b0aff69cbfba74b1bb8386e369377d33411c6486695fe88f8d4eba",
+          "tap": "f1d506be9baac2e888a2fd5c47215a9eefa25ad7b93a3bd85e6ef150fd155e0b"
+        },
+        "second": {
+          "report": "ce47c67bdf25447002c3c6a07af2f45e5024df09170e8478822e4d3d63dde635",
+          "tap": "719fb0d49a55b8fd619ee98dcce22f330a99d44c8333dd70a48b68f50ed92cdd"
+        }
+      },
+      "positions": [
+        "php-native/bool/ordinary-source/callback-parameter",
+        "php-native/bool/ordinary-source/callback-result",
+        "php-native/bool/ordinary-source/parameter",
+        "php-native/bool/ordinary-source/result",
+        "php-native/bool/reviewed-ir/callback-parameter",
+        "php-native/bool/reviewed-ir/callback-result",
+        "php-native/bool/reviewed-ir/parameter",
+        "php-native/bool/reviewed-ir/result",
+        "php-native/bytes/ordinary-source/callback-parameter",
+        "php-native/bytes/ordinary-source/callback-result",
+        "php-native/bytes/ordinary-source/parameter",
+        "php-native/bytes/ordinary-source/result",
+        "php-native/bytes/reviewed-ir/callback-parameter",
+        "php-native/bytes/reviewed-ir/callback-result",
+        "php-native/bytes/reviewed-ir/parameter",
+        "php-native/bytes/reviewed-ir/result",
+        "php-native/callback/ordinary-source/parameter",
+        "php-native/callback/reviewed-ir/parameter",
+        "php-native/char/ordinary-source/callback-parameter",
+        "php-native/char/ordinary-source/callback-result",
+        "php-native/char/ordinary-source/parameter",
+        "php-native/char/ordinary-source/result",
+        "php-native/char/reviewed-ir/callback-parameter",
+        "php-native/char/reviewed-ir/callback-result",
+        "php-native/char/reviewed-ir/parameter",
+        "php-native/char/reviewed-ir/result",
+        "php-native/closure/ordinary-source/result",
+        "php-native/closure/reviewed-ir/result",
+        "php-native/float32/ordinary-source/callback-parameter",
+        "php-native/float32/ordinary-source/callback-result",
+        "php-native/float32/ordinary-source/parameter",
+        "php-native/float32/ordinary-source/result",
+        "php-native/float32/reviewed-ir/callback-parameter",
+        "php-native/float32/reviewed-ir/callback-result",
+        "php-native/float32/reviewed-ir/parameter",
+        "php-native/float32/reviewed-ir/result",
+        "php-native/float64/ordinary-source/callback-parameter",
+        "php-native/float64/ordinary-source/callback-result",
+        "php-native/float64/ordinary-source/parameter",
+        "php-native/float64/ordinary-source/result",
+        "php-native/float64/reviewed-ir/callback-parameter",
+        "php-native/float64/reviewed-ir/callback-result",
+        "php-native/float64/reviewed-ir/parameter",
+        "php-native/float64/reviewed-ir/result",
+        "php-native/int/ordinary-source/callback-parameter",
+        "php-native/int/ordinary-source/callback-result",
+        "php-native/int/ordinary-source/parameter",
+        "php-native/int/ordinary-source/result",
+        "php-native/int/reviewed-ir/callback-parameter",
+        "php-native/int/reviewed-ir/callback-result",
+        "php-native/int/reviewed-ir/parameter",
+        "php-native/int/reviewed-ir/result",
+        "php-native/int16/ordinary-source/callback-parameter",
+        "php-native/int16/ordinary-source/callback-result",
+        "php-native/int16/ordinary-source/parameter",
+        "php-native/int16/ordinary-source/result",
+        "php-native/int16/reviewed-ir/callback-parameter",
+        "php-native/int16/reviewed-ir/callback-result",
+        "php-native/int16/reviewed-ir/parameter",
+        "php-native/int16/reviewed-ir/result",
+        "php-native/int32/ordinary-source/callback-parameter",
+        "php-native/int32/ordinary-source/callback-result",
+        "php-native/int32/ordinary-source/parameter",
+        "php-native/int32/ordinary-source/result",
+        "php-native/int32/reviewed-ir/callback-parameter",
+        "php-native/int32/reviewed-ir/callback-result",
+        "php-native/int32/reviewed-ir/parameter",
+        "php-native/int32/reviewed-ir/result",
+        "php-native/int64/ordinary-source/callback-parameter",
+        "php-native/int64/ordinary-source/callback-result",
+        "php-native/int64/ordinary-source/parameter",
+        "php-native/int64/ordinary-source/result",
+        "php-native/int64/reviewed-ir/callback-parameter",
+        "php-native/int64/reviewed-ir/callback-result",
+        "php-native/int64/reviewed-ir/parameter",
+        "php-native/int64/reviewed-ir/result",
+        "php-native/int8/ordinary-source/callback-parameter",
+        "php-native/int8/ordinary-source/callback-result",
+        "php-native/int8/ordinary-source/parameter",
+        "php-native/int8/ordinary-source/result",
+        "php-native/int8/reviewed-ir/callback-parameter",
+        "php-native/int8/reviewed-ir/callback-result",
+        "php-native/int8/reviewed-ir/parameter",
+        "php-native/int8/reviewed-ir/result",
+        "php-native/isize/ordinary-source/callback-parameter",
+        "php-native/isize/ordinary-source/callback-result",
+        "php-native/isize/ordinary-source/parameter",
+        "php-native/isize/ordinary-source/result",
+        "php-native/isize/reviewed-ir/callback-parameter",
+        "php-native/isize/reviewed-ir/callback-result",
+        "php-native/isize/reviewed-ir/parameter",
+        "php-native/isize/reviewed-ir/result",
+        "php-native/nat/ordinary-source/callback-parameter",
+        "php-native/nat/ordinary-source/callback-result",
+        "php-native/nat/ordinary-source/parameter",
+        "php-native/nat/ordinary-source/result",
+        "php-native/nat/reviewed-ir/callback-parameter",
+        "php-native/nat/reviewed-ir/callback-result",
+        "php-native/nat/reviewed-ir/parameter",
+        "php-native/nat/reviewed-ir/result",
+        "php-native/string/ordinary-source/callback-parameter",
+        "php-native/string/ordinary-source/callback-result",
+        "php-native/string/ordinary-source/parameter",
+        "php-native/string/ordinary-source/result",
+        "php-native/string/reviewed-ir/callback-parameter",
+        "php-native/string/reviewed-ir/callback-result",
+        "php-native/string/reviewed-ir/parameter",
+        "php-native/string/reviewed-ir/result",
+        "php-native/uint16/ordinary-source/callback-parameter",
+        "php-native/uint16/ordinary-source/callback-result",
+        "php-native/uint16/ordinary-source/parameter",
+        "php-native/uint16/ordinary-source/result",
+        "php-native/uint16/reviewed-ir/callback-parameter",
+        "php-native/uint16/reviewed-ir/callback-result",
+        "php-native/uint16/reviewed-ir/parameter",
+        "php-native/uint16/reviewed-ir/result",
+        "php-native/uint32/ordinary-source/callback-parameter",
+        "php-native/uint32/ordinary-source/callback-result",
+        "php-native/uint32/ordinary-source/parameter",
+        "php-native/uint32/ordinary-source/result",
+        "php-native/uint32/reviewed-ir/callback-parameter",
+        "php-native/uint32/reviewed-ir/callback-result",
+        "php-native/uint32/reviewed-ir/parameter",
+        "php-native/uint32/reviewed-ir/result",
+        "php-native/uint64/ordinary-source/callback-parameter",
+        "php-native/uint64/ordinary-source/callback-result",
+        "php-native/uint64/ordinary-source/parameter",
+        "php-native/uint64/ordinary-source/result",
+        "php-native/uint64/reviewed-ir/callback-parameter",
+        "php-native/uint64/reviewed-ir/callback-result",
+        "php-native/uint64/reviewed-ir/parameter",
+        "php-native/uint64/reviewed-ir/result",
+        "php-native/uint8/ordinary-source/callback-parameter",
+        "php-native/uint8/ordinary-source/callback-result",
+        "php-native/uint8/ordinary-source/parameter",
+        "php-native/uint8/ordinary-source/result",
+        "php-native/uint8/reviewed-ir/callback-parameter",
+        "php-native/uint8/reviewed-ir/callback-result",
+        "php-native/uint8/reviewed-ir/parameter",
+        "php-native/uint8/reviewed-ir/result",
+        "php-native/unit/ordinary-source/callback-parameter",
+        "php-native/unit/ordinary-source/callback-result",
+        "php-native/unit/ordinary-source/parameter",
+        "php-native/unit/ordinary-source/result",
+        "php-native/unit/reviewed-ir/callback-parameter",
+        "php-native/unit/reviewed-ir/callback-result",
+        "php-native/unit/reviewed-ir/parameter",
+        "php-native/unit/reviewed-ir/result",
+        "php-native/usize/ordinary-source/callback-parameter",
+        "php-native/usize/ordinary-source/callback-result",
+        "php-native/usize/ordinary-source/parameter",
+        "php-native/usize/ordinary-source/result",
+        "php-native/usize/reviewed-ir/callback-parameter",
+        "php-native/usize/reviewed-ir/callback-result",
+        "php-native/usize/reviewed-ir/parameter",
+        "php-native/usize/reviewed-ir/result"
+      ],
+      "rows": [
+        {
+          "archive": {
+            "bytes": 51508618,
+            "path": "archives/lean-bridge-callables-api-1.0.0-linux-x86_64.zip",
+            "sha256": "963624a6391089e03efc43a87f660f814fb5f668929dbd394f19f3ce8670d241"
+          },
+          "bindingIr": "021852ebcc260005a99e461de5aa082ffd998afcfc19f50b140667923cb5fac7",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 51686,
+              "weak": 51686
+            },
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "1cacd0eb83a3cc3886fe2a048bec6e271907745fee7f3c084a567f4ab40df833",
+            "php": "8.3.6",
+            "request": "248acd54f3a0d6b32e3a96741b9347155bb2cd49536583a5b3739dabcf18cddc",
+            "sources": {
+              "strict": "6c9634db09dcc20ca582312e26a58dc66218a5495f14b801a1bdb88be79aad9a",
+              "weak": "4d699d320bd3129a7cc52582562ce34707acc01bdf48251daac7d5793119de39"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "d2bd463d032ec835b37d38a12d116517d26ea3a551dbc6afa8f3dd769bae9115",
+          "path": "ordinary-source",
+          "receipt": "02cc3688b5426f77202a487f929e83f2a1d3b5e1371281b0ae39611f309ed587",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "6e7edd4f922bce9a46fc1f9ca071d5b5f6d0bf33594fe2e403026649ee9fd894"
+        },
+        {
+          "archive": {
+            "bytes": 51523253,
+            "path": "archives/lean-bridge-callables-api-1.0.0-linux-x86_64.zip",
+            "sha256": "1a938c419dca74864ee1e42050afa7434551affcf107db1941213a38b3b1a447"
+          },
+          "bindingIr": "fe07df65c3de504cb9fd4f2d65c3b8799c5feb2e1582240fa914246b89d215ba",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 51686,
+              "weak": 51686
+            },
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "92b704719ecdf913eb4b75cd809fdbb5b0fcd79ad5d76905df6c926d04001fe8",
+            "php": "8.3.6",
+            "request": "7797eeeaa42cc68c20bf9304a91930635569be16e34608c83fc009f42f5593bc",
+            "sources": {
+              "strict": "77212dcfe4495e2876fc072f9fda36e72e08939a4fda46178bbaf5143cf707a7",
+              "weak": "1a1cd1ac63fc8eea51aeaf47492b89cb66c367c645da3374f911731cc5475c2d"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "9dcb97ee7c0d274c153934bb3914f868c21a6095571d399f23d0c014fc8b39ae",
+          "path": "reviewed-ir",
+          "receipt": "b3b8619f2dc74a15d6ce1eebff05276ca8f82f6f862d07ca658ce586a220ca11",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "3acbbec96480b020020fa991e4f71d990a06f0f0609ba3d6a80025e0e20f77d3"
+        }
+      ],
+      "run": 48936612221,
+      "schemaVersion": 1,
+      "scope": "successor-installed-composer-corpus",
+      "source": "4d699d320bd3129a7cc52582562ce34707acc01bdf48251daac7d5793119de39",
+      "suite": "php-callables",
+      "test": "824a8fb875ac3e878e55d41d958e14c301b77f3307fc5e01ee1dc097766bc613",
+      "verifier": "415c8e8287354bc43c9a299bf02ce8621393c43d"
+    },
+    "collections": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "comparison": "a8684c15a5e90aa9e9c9c6026e3153baaca59483144936a38e9bf35ff9284db7",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 106296954,
+        "conclusion": "success",
+        "digest": "sha256:a4fd3661082dc739a21104c8612665bd9553ac013d171aecc61c118bc0fdd160",
+        "upload": 16601354315
+      },
+      "installs": {
+        "ordinary-source": {
+          "archive": "1dc1c6cfd073b2ae445db3b650b7f4ac20e3a0ab3b9931b955a20a215ef62afc",
+          "direct": {
+            "lean-bridge-collections/api": "1.0.0"
+          },
+          "dist": "155797a684a2baa9c471cb13ae523e92014a8aff",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-collections/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "reviewed-ir": {
+          "archive": "1e4c4a5e56cccf27474ec79d8a4c14974fbdd8d04b3cfa897eb246044d0d8bcc",
+          "direct": {
+            "lean-bridge-collections/api": "1.0.0"
+          },
+          "dist": "2939a36186b66bb66453c7f80cf8c33ff46f784c",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-collections/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "job": 150511335068,
+      "log": "0dee1ac55c458c3eab49773b65292420a3b739776d47671e0c9f899d84280d79",
+      "originals": {
+        "first": {
+          "report": "5da840da2242eb9120dda372d7e486142333a638b4cdf48943f08a544b948705",
+          "tap": "aee9e264c5a8fecb7b91d5ea4f35f5f8efe04591ce65584d9c7e2f86ccf7ce90"
+        },
+        "second": {
+          "report": "87cfb638c134b3867efbb9d49366f41ab217bd5f49ad47b08e565821767cc6fe",
+          "tap": "c3f81b535612d97576ed6ed889777e1244fbfa921c1b62a4bffdd4fc8aadd649"
+        }
+      },
+      "positions": [
+        "php-native/array/ordinary-source/field",
+        "php-native/array/ordinary-source/parameter",
+        "php-native/array/ordinary-source/result",
+        "php-native/array/reviewed-ir/field",
+        "php-native/array/reviewed-ir/parameter",
+        "php-native/array/reviewed-ir/result",
+        "php-native/bool/ordinary-source/field",
+        "php-native/bool/ordinary-source/result",
+        "php-native/bool/reviewed-ir/field",
+        "php-native/bool/reviewed-ir/result",
+        "php-native/bytes/ordinary-source/field",
+        "php-native/bytes/reviewed-ir/field",
+        "php-native/char/ordinary-source/field",
+        "php-native/char/reviewed-ir/field",
+        "php-native/float32/ordinary-source/field",
+        "php-native/float32/reviewed-ir/field",
+        "php-native/float64/ordinary-source/field",
+        "php-native/float64/reviewed-ir/field",
+        "php-native/int/ordinary-source/field",
+        "php-native/int/reviewed-ir/field",
+        "php-native/int16/ordinary-source/field",
+        "php-native/int16/reviewed-ir/field",
+        "php-native/int32/ordinary-source/field",
+        "php-native/int32/reviewed-ir/field",
+        "php-native/int64/ordinary-source/field",
+        "php-native/int64/reviewed-ir/field",
+        "php-native/int8/ordinary-source/field",
+        "php-native/int8/reviewed-ir/field",
+        "php-native/isize/ordinary-source/field",
+        "php-native/isize/reviewed-ir/field",
+        "php-native/nat/ordinary-source/field",
+        "php-native/nat/reviewed-ir/field",
+        "php-native/record/ordinary-source/field",
+        "php-native/record/ordinary-source/parameter",
+        "php-native/record/ordinary-source/result",
+        "php-native/record/reviewed-ir/field",
+        "php-native/record/reviewed-ir/parameter",
+        "php-native/record/reviewed-ir/result",
+        "php-native/string/ordinary-source/field",
+        "php-native/string/reviewed-ir/field",
+        "php-native/uint16/ordinary-source/field",
+        "php-native/uint16/reviewed-ir/field",
+        "php-native/uint32/ordinary-source/field",
+        "php-native/uint32/reviewed-ir/field",
+        "php-native/uint64/ordinary-source/field",
+        "php-native/uint64/reviewed-ir/field",
+        "php-native/uint8/ordinary-source/field",
+        "php-native/uint8/reviewed-ir/field",
+        "php-native/unit/ordinary-source/field",
+        "php-native/unit/reviewed-ir/field",
+        "php-native/usize/ordinary-source/field",
+        "php-native/usize/reviewed-ir/field"
+      ],
+      "rows": [
+        {
+          "archive": {
+            "bytes": 51490442,
+            "path": "archives/lean-bridge-collections-api-1.0.0-linux-x86_64.zip",
+            "sha256": "1dc1c6cfd073b2ae445db3b650b7f4ac20e3a0ab3b9931b955a20a215ef62afc"
+          },
+          "bindingIr": "aed600de5e53c6b21128f4cc48cc3907459c7887deee9eccff3a58f057f51b39",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 191516,
+              "weak": 191516
+            },
+            "faults": "262fc7d10329821045875e9875d21b1e9b92510f7d711cb897c65975c00a86bd",
+            "fields": [
+              "unit",
+              "bool",
+              "uint8",
+              "uint16",
+              "uint32",
+              "uint64",
+              "int8",
+              "int16",
+              "int32",
+              "int64",
+              "nat",
+              "int",
+              "float32",
+              "float64",
+              "string",
+              "bytes",
+              "char",
+              "usize",
+              "isize",
+              "array",
+              "record"
+            ],
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "eb39e142d0c1c0aa71a16367b92e50cf38d61bc028d34f2bad6ba39ea90de9a7",
+            "php": "8.3.6",
+            "request": "4da64ec1e49992e6449d7da14175570525d69a5d89f764330670a837115e212b",
+            "sources": {
+              "strict": "1cc2c8ee22e06aaf612ce358a01807fc1389421df7b6d1f5e8d28d1505c6079b",
+              "weak": "4160013575e317e91b8407a0671fa398a2008c5b447119f01ec53d5ef3a3a223"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "b298897440c34f2327d493b4ff35cab0764ab27700b398086e9d610e37ee9568",
+          "path": "ordinary-source",
+          "receipt": "1a52d3b11c0d81be3c40af80385ff54dd5120f5cce8327681366be1b0be4ec81",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "cbb7d2ad038ebf61198e6e723a248f436ba13227a95b226e3235776333002ef3"
+        },
+        {
+          "archive": {
+            "bytes": 51500518,
+            "path": "archives/lean-bridge-collections-api-1.0.0-linux-x86_64.zip",
+            "sha256": "1e4c4a5e56cccf27474ec79d8a4c14974fbdd8d04b3cfa897eb246044d0d8bcc"
+          },
+          "bindingIr": "c4adff39418bc27aa084a45d2d49188a81e43f906f311e5a657e40f7e72b27b7",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 191516,
+              "weak": 191516
+            },
+            "faults": "262fc7d10329821045875e9875d21b1e9b92510f7d711cb897c65975c00a86bd",
+            "fields": [
+              "unit",
+              "bool",
+              "uint8",
+              "uint16",
+              "uint32",
+              "uint64",
+              "int8",
+              "int16",
+              "int32",
+              "int64",
+              "nat",
+              "int",
+              "float32",
+              "float64",
+              "string",
+              "bytes",
+              "char",
+              "usize",
+              "isize",
+              "array",
+              "record"
+            ],
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "7957c7c9895e692697db79f2959b5669773595587e5c24f7a9727da3ffa9cccb",
+            "php": "8.3.6",
+            "request": "b676f6cddd3ddd88c32270d00f2cd7e751b39cd2614f94f389cb02b574558985",
+            "sources": {
+              "strict": "7ed87321060561723ea4190808dc64e17517b02575f2fbd4486264a2a783e17d",
+              "weak": "9b84dd9d04f27eadcb2b0429376d4155dc7f3e0f99ca644218dce1b32862109e"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "701f60237806a57bf22357373c161fd2ea1635e026d0e88aeda44e8f2a52f493",
+          "path": "reviewed-ir",
+          "receipt": "d2ffe83505b53afb6e7b2022b8a71aca066d64813539e13010f6693a3b3a3ad4",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "ac0338970d8443f3bf8ca6da4a1324c97fc8db754ad98de4c485e640e309b52d"
+        }
+      ],
+      "run": 48936612221,
+      "schemaVersion": 1,
+      "scope": "successor-installed-composer-corpus",
+      "source": "fe830b57a05c2ed99d8d629abb0a2841949dc220032944d073d65cb2839b6b48",
+      "suite": "php-collections",
+      "test": "a8fe84c51b1a31221ddf83ea21d99bf0f5c6754aa6221264305e91125d03bb44",
+      "verifier": "415c8e8287354bc43c9a299bf02ce8621393c43d"
+    },
+    "compounds": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "comparison": "1885f7db2c174692966d61dc161217a7c745b65bb423daa62703a752cd8d6398",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 106825547,
+        "conclusion": "success",
+        "digest": "sha256:3399f56db0a315bdec265e15cb887b608eca223623e5f05108c3415437c8b183",
+        "upload": 16601632746
+      },
+      "installs": {
+        "ordinary-source": {
+          "archive": "d44b6e0c17d686522456236fbf8db77cb234235019fa4b39ad0d0e7329a67378",
+          "direct": {
+            "lean-bridge-compounds/api": "1.0.0"
+          },
+          "dist": "69fbd895d1942a202eb79f21791c72e22077d0c2",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-compounds/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "reviewed-ir": {
+          "archive": "2129bd62b0f31fdd9f9d5b04fa95ecbecb80fee25da00f70fb871a64108bbe7b",
+          "direct": {
+            "lean-bridge-compounds/api": "1.0.0"
+          },
+          "dist": "5ab9e3f46b11bf22e79199079a21bac366e38229",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-compounds/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "job": 150511335068,
+      "log": "0dee1ac55c458c3eab49773b65292420a3b739776d47671e0c9f899d84280d79",
+      "originals": {
+        "first": {
+          "report": "e0dc957ef1cb20aa69ee4770a5ab8c1bb40ffdf2dd8a5661f09e5009e044e744",
+          "tap": "2dd2b40331a1e8586ead49c58b35db183e0bbe1919e51a6318c1d5a97d2781ee"
+        },
+        "second": {
+          "report": "fa3b0584433ab0ba4cf0ac5b6fc0a6a1769a8aba4c16932e402dd2afc75ddf9b",
+          "tap": "6563ad6deb678277d0e64cf24ea263044bd7b3f3b4a1c262002f9464e6f9b54a"
+        }
+      },
+      "positions": [
+        "php-native/array/ordinary-source/field",
+        "php-native/array/reviewed-ir/field",
+        "php-native/option/ordinary-source/field",
+        "php-native/option/ordinary-source/parameter",
+        "php-native/option/ordinary-source/result",
+        "php-native/option/reviewed-ir/field",
+        "php-native/option/reviewed-ir/parameter",
+        "php-native/option/reviewed-ir/result",
+        "php-native/result/ordinary-source/field",
+        "php-native/result/ordinary-source/parameter",
+        "php-native/result/ordinary-source/result",
+        "php-native/result/reviewed-ir/field",
+        "php-native/result/reviewed-ir/parameter",
+        "php-native/result/reviewed-ir/result",
+        "php-native/tuple/ordinary-source/field",
+        "php-native/tuple/ordinary-source/parameter",
+        "php-native/tuple/ordinary-source/result",
+        "php-native/tuple/reviewed-ir/field",
+        "php-native/tuple/reviewed-ir/parameter",
+        "php-native/tuple/reviewed-ir/result"
+      ],
+      "rows": [
+        {
+          "archive": {
+            "bytes": 51540295,
+            "path": "archives/lean-bridge-compounds-api-1.0.0-linux-x86_64.zip",
+            "sha256": "d44b6e0c17d686522456236fbf8db77cb234235019fa4b39ad0d0e7329a67378"
+          },
+          "bindingIr": "09ad8a4e89e577d414fe5fbbe55b0df99eb64528adf521477ab7793847f98c46",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 46123,
+              "weak": 46123
+            },
+            "faults": "15fcd6220329436f1f8bd43dc742812369f0d2896b9ff1a9d70f5c3cd23a0fa5",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "5ea897ccb5b2c5cb1f95b712d3c69e2ce92b759b031b1eff98e2641b56f060d9",
+            "php": "8.3.6",
+            "request": "d6ce4f9f5e096b5f31c9621a489d4b2b6dc430b486ff7c9aae2ec169246c210f",
+            "sources": {
+              "strict": "a047c1a42209c37c75e06965878d60a3134722b533ec4414ffd0fcc545c0d83c",
+              "weak": "f58a062845259eea7c0fd53634a8ab5fd1c5d400653fa70e3824d20b1e6a01a4"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "e5a3f4080f20999abd4bf0f594c6d081071d4737f9713042d17c79b202d16c98",
+          "path": "ordinary-source",
+          "receipt": "dcb5b95df3d783dee94d96dcf1f8f5a4ece5f6391e48f47ca4e368c04d8d6d41",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "6181e6028d5a531003021e5c6ceff0678d9fd3d7374138edd6945635ad3ae1c1"
+        },
+        {
+          "archive": {
+            "bytes": 51550674,
+            "path": "archives/lean-bridge-compounds-api-1.0.0-linux-x86_64.zip",
+            "sha256": "2129bd62b0f31fdd9f9d5b04fa95ecbecb80fee25da00f70fb871a64108bbe7b"
+          },
+          "bindingIr": "be7aab445f5acde4aa22d23f6fd57188a7b316ead37698e79cfbde0ebc28381a",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 46123,
+              "weak": 46123
+            },
+            "faults": "15fcd6220329436f1f8bd43dc742812369f0d2896b9ff1a9d70f5c3cd23a0fa5",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "92d92a87933e85a81ef9e1a5819ce5176f11baa4b936536cd24510bd730c61b3",
+            "php": "8.3.6",
+            "request": "efef844b52c16dd29c7a3aec1f079537abfcb1b745bc1fa84dad2480ff7e58a0",
+            "sources": {
+              "strict": "201bbeb5b6ad98b1f11e077a1131892603df96d4f6c410a64cf86ea7659a5f04",
+              "weak": "3792038f2fa443124046e7f32fa9ec1d1740fc542b67c04166fcc85b852be692"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "43410c2cf1b94413e3d7663044d79f542508b69982fb2436ad885f6674f4466c",
+          "path": "reviewed-ir",
+          "receipt": "ccfee2fe9026c1337a0589f03487040493a5bbe30183148317a72b0c2d1031f9",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "a41791573509ce7a3b0bf6114311449f14241dd1443455e0f91e0c9b56797b95"
+        }
+      ],
+      "run": 48936612221,
+      "schemaVersion": 1,
+      "scope": "successor-installed-composer-corpus",
+      "source": "f58a062845259eea7c0fd53634a8ab5fd1c5d400653fa70e3824d20b1e6a01a4",
+      "suite": "php-compounds",
+      "test": "ac05b91728838114119374b6b328978c34dcd7aac345154907afc51446f82c11",
+      "verifier": "415c8e8287354bc43c9a299bf02ce8621393c43d"
+    },
+    "structured-callables": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "comparison": "7e1c3f38844e331bd3a0ac038c48e04526a77abcc44fb0977b9d28c962184240",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 106589027,
+        "conclusion": "success",
+        "digest": "sha256:f10502e44820962968a67536f82d80f4067ea37a676a08a22cd192b266d8fe02",
+        "upload": 16601553012
+      },
+      "installs": {
+        "ordinary-source": {
+          "archive": "8e40dc1b0c24f51452e3b4ec96445a31556666be89a05cae13b58fb47470494b",
+          "direct": {
+            "lean-bridge-structured/api": "1.0.0"
+          },
+          "dist": "e4b2700ec6a1050c2e891cf1c8b3abd33c56d556",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-structured/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "reviewed-ir": {
+          "archive": "cfa9e3c951491fb51bbf64f6cdc9d43e74cc5c147f38a13afd206e6f408fb308",
+          "direct": {
+            "lean-bridge-structured/api": "1.0.0"
+          },
+          "dist": "0982df17ee2f497a46682d68ed1a395b6f95d809",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-structured/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "job": 150511335068,
+      "log": "0dee1ac55c458c3eab49773b65292420a3b739776d47671e0c9f899d84280d79",
+      "originals": {
+        "first": {
+          "report": "f37b3997cdc78edb7435665979f9318d45a0c075f189c5969a4ce59806387fb9",
+          "tap": "19e9a8187518f06bb6637ab8e33c3d7748433fb108019b2a80ef5c69676b35f1"
+        },
+        "second": {
+          "report": "51e8513664f905e3ec15fa9788e3d26210e67487712a6821f7fb27e8eb36370f",
+          "tap": "663fb0ef496c3f3531ecd894d644bb58e4a50e69e4354d24c0a6b25e3be56c21"
+        }
+      },
+      "positions": [
+        "php-native/alias/ordinary-source/parameter",
+        "php-native/alias/ordinary-source/result",
+        "php-native/alias/reviewed-ir/parameter",
+        "php-native/alias/reviewed-ir/result",
+        "php-native/array/ordinary-source/callback-parameter",
+        "php-native/array/ordinary-source/callback-result",
+        "php-native/array/ordinary-source/parameter",
+        "php-native/array/ordinary-source/result",
+        "php-native/array/reviewed-ir/callback-parameter",
+        "php-native/array/reviewed-ir/callback-result",
+        "php-native/array/reviewed-ir/parameter",
+        "php-native/array/reviewed-ir/result",
+        "php-native/list/ordinary-source/callback-parameter",
+        "php-native/list/ordinary-source/callback-result",
+        "php-native/list/ordinary-source/parameter",
+        "php-native/list/ordinary-source/result",
+        "php-native/list/reviewed-ir/callback-parameter",
+        "php-native/list/reviewed-ir/callback-result",
+        "php-native/list/reviewed-ir/parameter",
+        "php-native/list/reviewed-ir/result",
+        "php-native/nat/ordinary-source/field",
+        "php-native/nat/reviewed-ir/field",
+        "php-native/option/ordinary-source/callback-parameter",
+        "php-native/option/ordinary-source/callback-result",
+        "php-native/option/ordinary-source/parameter",
+        "php-native/option/ordinary-source/result",
+        "php-native/option/reviewed-ir/callback-parameter",
+        "php-native/option/reviewed-ir/callback-result",
+        "php-native/option/reviewed-ir/parameter",
+        "php-native/option/reviewed-ir/result",
+        "php-native/record/ordinary-source/callback-parameter",
+        "php-native/record/ordinary-source/callback-result",
+        "php-native/record/ordinary-source/parameter",
+        "php-native/record/ordinary-source/result",
+        "php-native/record/reviewed-ir/callback-parameter",
+        "php-native/record/reviewed-ir/callback-result",
+        "php-native/record/reviewed-ir/parameter",
+        "php-native/record/reviewed-ir/result",
+        "php-native/result/ordinary-source/callback-parameter",
+        "php-native/result/ordinary-source/callback-result",
+        "php-native/result/ordinary-source/parameter",
+        "php-native/result/ordinary-source/result",
+        "php-native/result/reviewed-ir/callback-parameter",
+        "php-native/result/reviewed-ir/callback-result",
+        "php-native/result/reviewed-ir/parameter",
+        "php-native/result/reviewed-ir/result",
+        "php-native/string/ordinary-source/field",
+        "php-native/string/reviewed-ir/field",
+        "php-native/tuple/ordinary-source/callback-parameter",
+        "php-native/tuple/ordinary-source/callback-result",
+        "php-native/tuple/ordinary-source/parameter",
+        "php-native/tuple/ordinary-source/result",
+        "php-native/tuple/reviewed-ir/callback-parameter",
+        "php-native/tuple/reviewed-ir/callback-result",
+        "php-native/tuple/reviewed-ir/parameter",
+        "php-native/tuple/reviewed-ir/result",
+        "php-native/variant/ordinary-source/callback-parameter",
+        "php-native/variant/ordinary-source/callback-result",
+        "php-native/variant/ordinary-source/parameter",
+        "php-native/variant/ordinary-source/result",
+        "php-native/variant/reviewed-ir/callback-parameter",
+        "php-native/variant/reviewed-ir/callback-result",
+        "php-native/variant/reviewed-ir/parameter",
+        "php-native/variant/reviewed-ir/result"
+      ],
+      "rows": [
+        {
+          "archive": {
+            "bytes": 51469082,
+            "path": "archives/lean-bridge-structured-api-1.0.0-linux-x86_64.zip",
+            "sha256": "8e40dc1b0c24f51452e3b4ec96445a31556666be89a05cae13b58fb47470494b"
+          },
+          "bindingIr": "3d101ba2eb3b1249d733e79827ae79ede29e5b5ae1da0b96f13d2c2671670d32",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 104399,
+              "weak": 104399
+            },
+            "faults": "8e7e2bd36994c306cc6ea40b6561523ab72eb6a795427aa04f1a9e914d6ad4c2",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "9f615d849dc381dd78df54a42272437696c4e4addf2678bff006836aee66f23d",
+            "php": "8.3.6",
+            "request": "b128b66151253f2632e0a7fb7480ac2e302944504eb2a426ecac87d65e2e0f08",
+            "sources": {
+              "strict": "5197816f489f4270f736fcb8954dd96a49a15be1aeeb35648083059c0e623130",
+              "weak": "7831ed9ca811764d147b96b36daa3e6309c3b5e82dbbad995efab91c6eb91e0a"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "39bead445dc9a215f02b482eae3f271423b28c3a6c0bf002003f9985d34e81b6",
+          "path": "ordinary-source",
+          "receipt": "338606b348e0c32fa80e7277dfe2a3f6005014ce5bf04415f68ec3248b0337d6",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "873a2a7c0b7126b055be0423968bbd51382d393695e817673fc11ed04d8f4ecf"
+        },
+        {
+          "archive": {
+            "bytes": 51479895,
+            "path": "archives/lean-bridge-structured-api-1.0.0-linux-x86_64.zip",
+            "sha256": "cfa9e3c951491fb51bbf64f6cdc9d43e74cc5c147f38a13afd206e6f408fb308"
+          },
+          "bindingIr": "af390270aafc122b832a99d90ccaec5a79b608fbfcbe5ce4204fc4467a7cc064",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 104399,
+              "weak": 104399
+            },
+            "faults": "8e7e2bd36994c306cc6ea40b6561523ab72eb6a795427aa04f1a9e914d6ad4c2",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "5a4f6321d2c8f8bd3138b0dc7cd630e787896d6828bd8f8d0900c8d28cf03444",
+            "php": "8.3.6",
+            "request": "c6491facc2a13bc7cf495201e36172537dc132e53606195b6697675e194d5102",
+            "sources": {
+              "strict": "a90d688fc735627963688e9cbd542acf61cb7ff72a65fc5cbdba24223286b00e",
+              "weak": "a5e19e1ad42f48f513b50795d1780a4b05f77a8e34e453b194f41448f13325e3"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "4c4aae0676751e7875c94336675264ac383cf14ea8828df1aca7d2ad70f8e240",
+          "path": "reviewed-ir",
+          "receipt": "ae49856f036c7e160bf844db1b9819f87e5486ee4ca3215bb564c6ae02804cb2",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "fecb16b2655caf4f737500ebcfb2a32f3433d3a460ef03f2213a01fe30b7a204"
+        }
+      ],
+      "run": 48936612221,
+      "schemaVersion": 1,
+      "scope": "successor-installed-composer-corpus",
+      "source": "7831ed9ca811764d147b96b36daa3e6309c3b5e82dbbad995efab91c6eb91e0a",
+      "suite": "php-structured-callables",
+      "test": "6313fe13b83310deb274a772c9d408219ed1be338142649bc7973162fc8ed4a5",
+      "verifier": "415c8e8287354bc43c9a299bf02ce8621393c43d"
+    },
+    "variants": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "comparison": "a16a3d1e95c75550f9f9eadaf85489ce71c55f996dbc1cac903979dc0965f074",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 104589376,
+        "conclusion": "success",
+        "digest": "sha256:bfd1ec6d5606b25ad207fea714daed447d2ba2bc4930edfe1a3709ad7e1aa872",
+        "upload": 16601523262
+      },
+      "installs": {
+        "ordinary-source": {
+          "archive": "7299fff5380e7757fcaa796f65df5c290c1a52f78e7b155bf71af54eb13bce0a",
+          "direct": {
+            "lean-bridge-variants/api": "1.0.0"
+          },
+          "dist": "785c6d906523619fb57945ea9ac7f68f8d48b6f4",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-variants/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "reviewed-ir": {
+          "archive": "c09c35a6f377fdab14afb8ad2b7b976bd298fa633821c18935db0d36c1679015",
+          "direct": {
+            "lean-bridge-variants/api": "1.0.0"
+          },
+          "dist": "8146eb16899a1e35fda5b24189279f08f93eaf05",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge-variants/api": "1.0.0"
+          },
+          "runtime": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "job": 150511335068,
+      "log": "0dee1ac55c458c3eab49773b65292420a3b739776d47671e0c9f899d84280d79",
+      "originals": {
+        "first": {
+          "report": "d62baecdff7e32649b8a3289b7515cf123f68af67e888d5d940d74401a8c9f30",
+          "tap": "6d029ce0f3327cadf3766279d9090f5c51a3c1db39af620f7ee462f3ff85310f"
+        },
+        "second": {
+          "report": "684fdeef1b5fabdb51b3ca63baf8ddd176fd14cafa6d8724867cba99264b94d7",
+          "tap": "8ebf844aad953e9a077227a1fe732c7c4a7e822b58fae6e0e0a71164de1e02d2"
+        }
+      },
+      "positions": [
+        "php-native/list/ordinary-source/field",
+        "php-native/list/reviewed-ir/field",
+        "php-native/variant/ordinary-source/field",
+        "php-native/variant/reviewed-ir/field"
+      ],
+      "rows": [
+        {
+          "archive": {
+            "bytes": 51433768,
+            "path": "archives/lean-bridge-variants-api-1.0.0-linux-x86_64.zip",
+            "sha256": "7299fff5380e7757fcaa796f65df5c290c1a52f78e7b155bf71af54eb13bce0a"
+          },
+          "bindingIr": "ce88839a8ef088898e620d775e9f623e60779c60cd3afb3e05c3be00fffe8423",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 37686,
+              "weak": 37686
+            },
+            "faults": "7d30817b6320adfe7fe337be905d85d049a1a1c9056c8a4bd863b6b9bc60524b",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "91534d58dc9bb8af9f5b70bd1f91cbb955d85da5d9832646887da86d3390a3d1",
+            "members": [
+              {
+                "declaration": "lean:Variants.echo_nested",
+                "member": "current",
+                "position": "field",
+                "record": "lean:Variants.Packet",
+                "shape": "variant"
+              },
+              {
+                "declaration": "lean:Variants.echo_nested",
+                "member": "events",
+                "position": "field",
+                "record": "lean:Variants.Packet",
+                "shape": "list"
+              }
+            ],
+            "php": "8.3.6",
+            "request": "83afaa7fb2e4fe97a27f81399b65e6e79a7ce8f5cea5c4f2e8ab09f046ed75cb",
+            "sources": {
+              "strict": "a180fc21ba92c817b6fbae677a673ef21ec84d4274c5b32b76c7e0be43b9dd27",
+              "weak": "b210a48280792bf5967e9c641c2922f5c9a2fa757e55b888fd1a833773ff8b17"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "3c5ad3f1b099122797e5dbb695129a4c475f43a46cd232a2bf6cd437288537ab",
+          "path": "ordinary-source",
+          "receipt": "ed020d76d2b0448b346b7cb9651e06ffaf71e69fd5510cd4dc0a0a3b0d466afc",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "d82c80a4b687d4fddaa744554227cabcc799b9ad39148b11d3733e5f72dd01d8"
+        },
+        {
+          "archive": {
+            "bytes": 51440302,
+            "path": "archives/lean-bridge-variants-api-1.0.0-linux-x86_64.zip",
+            "sha256": "c09c35a6f377fdab14afb8ad2b7b976bd298fa633821c18935db0d36c1679015"
+          },
+          "bindingIr": "67bf49ea0de42c7576f08fa1e5eab41822268565a7dc9898ed3b4572ab5be846",
+          "facts": {
+            "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "counts": {
+              "strict": 37686,
+              "weak": 37686
+            },
+            "faults": "7d30817b6320adfe7fe337be905d85d049a1a1c9056c8a4bd863b6b9bc60524b",
+            "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "inner": "78b05b80292fc8a92fd66afdc7220b0b2c0d31ac8ddec0b2ad6335eb45ae70ab",
+            "members": [
+              {
+                "declaration": "lean:Variants.echo_nested",
+                "member": "current",
+                "position": "field",
+                "record": "lean:Variants.Packet",
+                "shape": "variant"
+              },
+              {
+                "declaration": "lean:Variants.echo_nested",
+                "member": "events",
+                "position": "field",
+                "record": "lean:Variants.Packet",
+                "shape": "list"
+              }
+            ],
+            "php": "8.3.6",
+            "request": "83afaa7fb2e4fe97a27f81399b65e6e79a7ce8f5cea5c4f2e8ab09f046ed75cb",
+            "sources": {
+              "strict": "9c4800dd56517d2064a098ac86a49594c66ef25bf5ce56779e44a26f95a2eed3",
+              "weak": "8ac46ea24e79bfa795d42fa2b72958dd0aece42ac24026ba21a1a4416b17a125"
+            },
+            "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+          },
+          "model": "95515cdd266270845571ba7efcd339480f4dc34efa2f4808f78a44b61d25622c",
+          "path": "reviewed-ir",
+          "receipt": "340b1a0d2a8ec036cd14d795d4e7b49bdc7832032f6efa772e9c636df01cbdd9",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "9f070cc653adb72891fce69b575170732598fff404cb9521448e5745798e1dc3"
+        }
+      ],
+      "run": 48936612221,
+      "schemaVersion": 1,
+      "scope": "successor-installed-composer-corpus",
+      "source": "b210a48280792bf5967e9c641c2922f5c9a2fa757e55b888fd1a833773ff8b17",
+      "suite": "php-variants",
+      "test": "fe3d2db381d39e51be49badad6c5b25769638913027335180f18f29ae03f548e",
+      "verifier": "415c8e8287354bc43c9a299bf02ce8621393c43d"
+    }
+  }
+}
