@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,662 of 6,698 installed cases** are verified on the repaired release. Of the 3,036 still needed, 2,186 passed on the earlier release only and 850 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**3,686 of 6,698 installed cases** are verified on the repaired release. Of the 3,012 still needed, 2,186 passed on the earlier release only and 826 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -352,7 +352,7 @@ node scripts/rehearse-managed-refinement-installs.mjs "$EARLIER_PRODUCT" subtype
 
 The same commands accept `fin` and the `reviewed` route. Maven tests two public language clients; Composer repeats the PHP program in strict and weak modes. All three installers request only the component, then run the application from its relocated deployment. Historical results do not count toward the repaired release.
 
-The [twelve historical install controls](managed-refinement-install-controls.json) cover all combinations above. For the [repaired Subtype qualification](https://github.com/seanmorris/lean-bridge/actions/runs/48980126726/job/150650770423), wait for all five uploads and the final job result, then run:
+The [twelve historical install controls](managed-refinement-install-controls.json) cover all combinations above. The [repaired Subtype job](https://github.com/seanmorris/lean-bridge/actions/runs/48980126726/job/150650770423) passed. To reproduce its [independent verification of 24 installed cases](managed-callback-subtype.json), run:
 
 ```sh
 node scripts/replay-candidate-managed-callback-fin.mjs "$PRODUCT" 48980126726 150650770423 \
@@ -360,3 +360,5 @@ node scripts/replay-candidate-managed-callback-fin.mjs "$PRODUCT" 48980126726 15
 ```
 
 The verifier compares both independent builds, reinstalls the three named packages for each route, and checks the public results on all four hosts. It rejects a prior release's uploads even when that release's tests passed.
+
+For [Fin callbacks](https://github.com/seanmorris/lean-bridge/actions/runs/48981304640/job/150654582845), use run `48981304640`, job `150654582845`, and `fin --repair` after that job succeeds. This suite checks bounded callback arguments and record fields. Its Lean-produced closure return is not an example of a host supplying a bounded reply.

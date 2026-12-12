@@ -7,8 +7,16 @@ import {checkManagedCallbackBuilds,managedCheckedKeys} from "./candidate-managed
 import {checkNullMavenResolution} from "./successor-managed-null-maven.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {repairedManagedRefinementInputs} from "./repaired-managed-refinement-inputs.mjs";
-export const managedCallbackRepairJobs={subtype: [48980126726,150650770423,"0e2ba2b32d3c6aa45be0cef9d0121c54044f2423"]};
+export const managedCallbackRepairJobs={
+	subtype: [48980126726,150650770423,"0e2ba2b32d3c6aa45be0cef9d0121c54044f2423"]
+	, fin: [48981304640,150654582845,"0e2ba2b32d3c6aa45be0cef9d0121c54044f2423"]
+};
 export const managedCallbackParents={subtype: "c8a8903f11e344c02e30bdc005a57fb7ab6d2092827af2ae716e058d9e873e7f",fin: "a041100461605dec0194a4b02bd1487a12cf7cc206bbdec1a15d9ba526c817e8"};
+const receipts={subtype: {
+	sha: "d6cebd94ace180720d9f50bc4b05047054b1b3f242ea8c96857f535cfb80f3e6"
+	, log: "f2031ccce04cf4871bd433f6d71f5b275c332618823a03f2b9453c20cfc6e320"
+	, uploads: {control: 16618919258,"first-ordinary": 16618689470,"first-reviewed": 16619895133,"second-ordinary": 16618854161,"second-reviewed": 16618484844}
+}};
 const hash=o=>sha256(canonicalJson(o)),hex=s=>assert.match(s,/^[a-f0-9]{64}$/u);
 /**
  * Validate the stock resolvers and both deployments against the archives opened in this run.
@@ -75,4 +83,18 @@ export function compareManagedRefinementDeliveries(kind,previous,r)
 		for(const host of finHosts)for(const site of kind==="subtype"?["callback-parameter","callback-result","result"]:["callback-parameter","field"])positions.push([host,kind,["ordinary-source","reviewed-ir"][i],site].join("/"));
 	}
 	assert.equal(new Set(positions).size,kind==="subtype"?24:16);return {referenceProduct: old.candidate,deliveries,positions: positions.sort()};
+}
+/**
+ * Count the public sites only after matching the exact bundle, job log and every original upload.
+ *
+ * @param kind - Callback contract selected by the application.
+ * @param previous - Authenticated historical four-host evidence.
+ * @param raw - Repaired archive and independent named-install comparison.
+ */
+export function managedRefinementReceiptCases(kind,previous,raw)
+{
+	assert.ok(Object.hasOwn(receipts,kind));const pin=receipts[kind];assert.equal(sha256(raw),pin.sha);const r=JSON.parse(raw);
+	assert.equal(r.log,pin.log);assert.deepEqual(Object.fromEntries(Object.entries(r.hosted.uploads).map(([k,v])=>[k,v.upload])),pin.uploads);
+	const accepted=compareManagedRefinementDeliveries(kind,previous,r);
+	assert.deepEqual([r.referenceProduct,r.deliveries,r.positions],[accepted.referenceProduct,accepted.deliveries,accepted.positions]);return accepted.positions;
 }
