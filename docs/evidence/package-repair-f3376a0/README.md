@@ -602,6 +602,8 @@ node scripts/run-candidate-scripting-host-null.mjs --repair "$PRODUCT" --preflig
 
 The [ordinary](scripting-null-ordinary-control.json) and [reviewed](scripting-null-reviewed-control.json) historical controls each reinstall the public package and run the same 36 nullable assertions after moving it. They record the actual Python, Ruby and Perl package resolutions: in particular, a Perl application requested only the component and received its runtime as a dependency. The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49012648639/job/150755356199) retained separate ordinary and reviewed uploads. A successful hosted build alone does not qualify those installations.
 
+The [repaired scripting receipt](scripting-host-null.json) adds 30 cases: five public nullable positions on each of two author routes across Python, Ruby and Perl. All 22 clean installs ran the original 36 assertions before and after relocation. Both wheels, both gems, both CPAN components and the common CPAN runtime matched their earlier archive bytes. The repetitions across interpreter versions, threading configurations and XS installation modes are required checks, not additional matrix cases.
+
 ## Nullable values in C, C++, Rust and WIT/WASI
 
 The systems HostNull check uses one Lean fixture and four downstream applications on each author route. The original callers distinguish a missing optional value from an explicit null, including inside a record and across callbacks. C, C++ and WIT applications use the published package's discovery files. The Rust application requests only `host-null-demo = "=1.0.0"` and resolves its dependency graph through an offline Cargo registry.

@@ -38,6 +38,7 @@ import {repairedManagedTicketPositions} from "./lib/repaired-managed-ticket-inve
 import {repairedPortableTicketPositions} from "./lib/repaired-portable-ticket-inventory.mjs";
 import {repairedPortableFinPositions} from "./lib/repaired-portable-direct-fin-inventory.mjs";
 import {repairedSystemsNullPositions} from "./lib/repaired-systems-null-inventory.mjs";
+import {repairedScriptingNullPositions} from "./lib/repaired-scripting-null-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -133,6 +134,9 @@ const finRaw=await bytes("portable-direct-fin.json");assert.equal(sha256(finRaw)
 current.push(...repairedPortableFinPositions(await bytes("../candidate-226b7fe8/portable-direct-fin.json"),await bytes("portable-direct-fin-install-controls.json"),JSON.parse(finRaw),new Set(current)));
 const nullableRaw=await bytes("systems-host-null.json");assert.equal(sha256(nullableRaw),"b2b44d025fc35c0f7380005c94cb1a0862e4d214cd19765185afe7c8615762c6");
 current.push(...repairedSystemsNullPositions(await bytes("../candidate-226b7fe8/systems-host-null.json"),await bytes("../successor-c601940/systems-host-null.json"),await bytes("systems-null-cargo-controls.json"),JSON.parse(nullableRaw),new Set(current)));
+const scriptingRaw=await bytes("scripting-host-null.json");assert.equal(sha256(scriptingRaw),"a79c9d0302c1052ad11c97e8afe84f60ff3ed49bc36a0a6dff0d4e4eae2380fd");
+const scriptingControls=Object.fromEntries(await Promise.all(["ordinary","reviewed"].map(async route=>[route,await bytes("scripting-null-"+route+"-control.json")])));
+current.push(...repairedScriptingNullPositions(await bytes("../successor-c601940/scripting-host-null-hosted.json"),scriptingControls,JSON.parse(scriptingRaw),new Set(current)).positions);
 current.push(...repairedRecordInventory("direct-proof",await bytes("../successor-c601940/npm-direct-proof-hosted.json"),await bytes("npm-direct-proof-install-control.json"),await bytes("npm-original-corpus.json"),await bytes("npm-direct-proof.json"),new Set(current)).positions);
 const functionRaw=await bytes("native-functions.json");assert.equal(sha256(functionRaw),"1c89b52026a78db978f81afa1fcb71d65d51863ecd0d2bbf62cf3e904e3d93f4");
 current.push(...repairedNativeFunctionPositions(await bytes("../successor-c601940/native-functions-hosted.json"),await bytes("native-functions-install-controls.json"),JSON.parse(functionRaw),new Set(current)));
