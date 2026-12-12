@@ -611,6 +611,15 @@ done
 node scripts/assemble-npm-exchange-installs.mjs --repair "$scratch" "$scratch/npm-exchanges.json"
 ```
 
+The Ticket exchange also exports a record whose `primary` field holds a nominal Ticket. Its [separate install control](npm-ticket-field-install-controls.json) round-trips zero and a 131-bit serial number, rejects a lookalike and a released lease, and checks recovery and final owner count. Direct Ticket arguments are not evidence for a Ticket stored in a record. The field check reuses both existing releases and needs no new compilation:
+
+```sh
+node scripts/replay-installed-ticket-field.mjs --controls "$PRODUCT" "$scratch/old-ticket-field.json"
+node scripts/replay-installed-ticket-field.mjs --repair "$PRODUCT" "$scratch/ticket-field.json" "$scratch/ticket.json"
+```
+
+Only the second command can qualify the ten field cases on the repaired product. It requires the repaired Ticket receipt written by the exchange replay above.
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
