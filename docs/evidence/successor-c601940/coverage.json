@@ -5,22 +5,20 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 894,
-      "withoutSuccessorMatch": 60
+      "verifiedOnSuccessor": 906,
+      "withoutSuccessorMatch": 48
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 88,
-      "withoutSuccessorMatch": 88
+      "verifiedOnSuccessor": 94,
+      "withoutSuccessorMatch": 82
     }
   },
-  "distinctPreviouslyOpen": 982,
+  "distinctPreviouslyOpen": 1000,
   "pendingInstalledSuites": [
-    "c-cpp-wit-dependent-signatures"
+    "wit-specialized-signatures"
   ],
-  "pendingSdkSuites": [
-    "c-cpp-wit-proof-erasure"
-  ],
+  "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -80,6 +78,13 @@
       "run": 48902784910,
       "sha256": "c23b1de505a7017c6eb13ce702dedbf147c5a1cdaffeaeb023b976f7c14b8f48"
     },
+    "native-dependent-hosted.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48906829736,
+      "sha256": "7b0d056e3cbc85b5cdb377cf645d0fe80c109071a36c8e3b171aade5c27d1218"
+    },
     "native-functions-hosted.json": {
       "additional": 30,
       "category": "installed",
@@ -114,6 +119,13 @@
       "positions": 28,
       "run": 48887029649,
       "sha256": "ff37a49a1109d481aee6ad0942801b38d26913a025aebcf0f4b921343270bff7"
+    },
+    "native-proof-sdk-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48906827227,
+      "sha256": "ad10a2590ddf4103722ba13e33a20e9a52d6abdfeada41184feb46ec1ec74763"
     },
     "native-recursive-sdk-hosted.json": {
       "additional": 24,

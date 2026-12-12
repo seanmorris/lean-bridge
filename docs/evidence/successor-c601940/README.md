@@ -20,3 +20,14 @@ This comparison does not qualify the entire release. The full gate also checks t
 For the ownership-aware Wasmtime SDK, `scripts/qualify-successor-owned-wit.mjs <product-checkout> <new-output-directory>` runs four configurations: full and result-only, each from ordinary Lean source and reviewed binding IR. Each configuration gets two fresh cache-disabled builds. The unchanged C caller is linked through pkg-config and CMake, then executed after installation, after moving the SDK, and with the old install path occupied again. The verifier checks the actual paths and hashes of all six loaded libraries. Passing an optional third argument such as `ordinary-result-only` runs a single diagnostic; it does not produce a qualification receipt.
 
 The recursive-callback Wasmtime SDK advertises pkg-config. Its installed test uses those flags unchanged. To check both author routes in a local run, use `node scripts/check-recursive-wit-deployment-report.mjs <path-to-wit-packages.json>`. This validates the four callers, the injected error cases, and library selection before and after moving the SDK. It does not substitute for a second build or an authenticated hosted upload.
+
+The [proof-erasure receipt](native-proof-sdk-hosted.json) covers a proof parameter that disappears from the runtime signature. The installed C, C++ and Wasmtime clients call the remaining value parameter and reject attempts to supply the erased proof. The [dependent Fin receipt](native-dependent-hosted.json) covers a different behavior: the bound comes from an earlier argument of the *current* call. The clients reject a value at that bound and still accept valid calls afterward.
+
+Both receipts distinguish release reproducibility from application relocation. Two cold builds must produce the same SDK archives. Each independently compiled application must keep its own executable bytes and load the moved SDK even when the old path is populated again. The applications do not have to be byte-identical to each other.
+
+To replay the original uploads, from this branch with authenticated GitHub CLI access, pass a **new** output filename to each checker. Neither command executes a downloaded binary:
+
+```sh
+node scripts/check-successor-native-defaults-upload.mjs --proof proof-replay.json
+node scripts/check-successor-dependent-sdks-upload.mjs fin-replay.json
+```
