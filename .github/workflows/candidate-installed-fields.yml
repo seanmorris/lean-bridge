@@ -10,23 +10,27 @@ jobs:
       github.event.ref == format('ci/vo1224-unified-collections-dotnet/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-collections-rust/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-collections-python/{0}', github.sha) ||
-      github.event.ref == format('ci/vo1224-unified-collections-ruby/{0}', github.sha)) }}
+      github.event.ref == format('ci/vo1224-unified-collections-ruby/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-collections-dotnet/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-collections-rust/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-collections-python/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-collections-ruby/{0}', github.sha)) }}
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
         host: >-
           ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-installed-python-fields/') && '["python"]' ||
-          startsWith(github.event.ref, 'ci/vo1224-unified-collections-python/') && '["python"]' ||
-          startsWith(github.event.ref, 'ci/vo1224-unified-collections-dotnet/') && '["dotnet"]' ||
-          startsWith(github.event.ref, 'ci/vo1224-unified-collections-rust/') && '["rust"]' ||
-          startsWith(github.event.ref, 'ci/vo1224-unified-collections-ruby/') && '["ruby"]' || '["dotnet","rust","ruby","python"]') }}
+          contains(github.event.ref, '-collections-python/') && '["python"]' ||
+          contains(github.event.ref, '-collections-dotnet/') && '["dotnet"]' ||
+          contains(github.event.ref, '-collections-rust/') && '["rust"]' ||
+          contains(github.event.ref, '-collections-ruby/') && '["ruby"]' || '["dotnet","rust","ruby","python"]') }}
     name: Installed ${{ matrix.host }} record fields
     runs-on: ubuntu-24.04
     timeout-minutes: 95
     env:
       HOST: ${{ matrix.host }}
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-collections-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-collections-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-collections-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_BRIDGE_CACHE: "off"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
@@ -78,6 +82,9 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          if [[ "$GITHUB_REF_NAME" == ci/vo1224-repaired-collections-* ]]; then
+            node ../verifier/scripts/check-repaired-collection-inputs.mjs . "$HOST"
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.39"
       - name: Select the pinned .NET 8 SDK
@@ -158,6 +165,7 @@ jobs:
           esac
           profile=installed-fields
           if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then profile=successor-installed-fields; fi
+          if [[ "$GITHUB_REF_NAME" == ci/vo1224-repaired-collections-* ]]; then profile=repaired-installed-fields; fi
           node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/installed-fields" "$profile" "$HOST"
       - name: Retain installed record archives and observations
         if: always()
