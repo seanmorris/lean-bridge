@@ -1,0 +1,613 @@
+{
+  "controls": {
+    "fin": {
+      "ordinary": {
+        "composer": {
+          "archive": "48ed51077586002d6d892b12505a206157cd4aada37251ead16ee0459bf8d85b",
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "lean-bridge/reviewedcallbacks": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "weak": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "weak": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge/reviewedcallbacks": "1.0.0"
+          },
+          "sources": {
+            "strict": "5ca21cebfa04f3239b6c354ea76087a8fed4cb79d3d9321910b587c994a691b1",
+            "weak": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1"
+          }
+        },
+        "maven": {
+          "archive": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431",
+          "pom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+          "profiles": {
+            "java": {
+              "api": "79dbb5717567b5e9251cbf891ba026e3abc8c787a35027ed217f9c3d1564907d",
+              "caller": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+              "classes": {
+                "Consumer.class": "511a64707a784e6f6632e46cc11edd349ad48d5cdad783266808fa25b0d63613"
+              },
+              "deployed": "55908ff3ef61654e25a1746cd52eafa4ec971288d48e781caf645b5e3c1b2d56",
+              "first": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "relocated": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+                },
+                "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+                "direct": [
+                  "org.leanbridge:reviewedcallbacks:1.0.0"
+                ],
+                "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+                "paths": [
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            },
+            "kotlin": {
+              "api": "bd542c755e63eeb2968ca9dd3795685d7361f4cebab175d8b43022a2dc1afe3e",
+              "caller": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+              "classes": {
+                "ConsumerKt.class": "ce9180b20b23eb41acd5df69af144b4238c5ebd42aa72a372c7dc4b223304449",
+                "META-INF/main.kotlin_module": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+              },
+              "deployed": "bfbd3736867e051bbdced54e3d7ad5c174cf88c5b4f644109950faa3922cf42b",
+              "first": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "relocated": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+                },
+                "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+                "direct": [
+                  "org.leanbridge:reviewedcallbacks:1.0.0"
+                ],
+                "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+                "paths": [
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            }
+          },
+          "versions": {
+            "java": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "javac": "javac 22.0.2",
+            "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+            "maven": "1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5"
+          }
+        },
+        "nuget": {
+          "api": "526fc7cbca22f7ea0ba03a9b45aa7f37ffb749a59d6cecfabecafeef8ecd849d",
+          "archive": "9e842c54f40e117869b8266235cc573211bb58845f7ba6acadb6a4ec941d3463",
+          "caller": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+          "deployed": "83fe3e3ab773df6c680d68dbe81bad7504199b2b152557b1190eadef6f332efe",
+          "files": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+          "first": "callback-fin-remaining-ok:19\n",
+          "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+          "receipt": "db43f00aee9040352bded4dc20d0bd614482575710717428f0d32c9416be4bc7",
+          "relocated": "callback-fin-remaining-ok:19\n",
+          "resolved": {
+            "archiveSha512": "WWxtv/uVL4ST8Jk/Jt/7yDmtiOgTVU+LSQNK/r0l5y7xvpGLmCo5xttXnFvUXMwFGakX9jtMYOQ624RC4gltHQ==",
+            "compile": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "LeanBridge.Reviewedcallbacks": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "LeanBridge.Reviewedcallbacks/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.424"
+          }
+        }
+      },
+      "reviewed": {
+        "composer": {
+          "archive": "0eb1a842360e0715e7e97283509e73c8e357310d9c385b399c8fa580be771992",
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "lean-bridge/reviewedcallbacks": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "weak": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "weak": {
+                "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+                "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+                "stdout": "callback-fin-remaining-ok:19\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge/reviewedcallbacks": "1.0.0"
+          },
+          "sources": {
+            "strict": "5ca21cebfa04f3239b6c354ea76087a8fed4cb79d3d9321910b587c994a691b1",
+            "weak": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1"
+          }
+        },
+        "maven": {
+          "archive": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751",
+          "pom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+          "profiles": {
+            "java": {
+              "api": "79dbb5717567b5e9251cbf891ba026e3abc8c787a35027ed217f9c3d1564907d",
+              "caller": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+              "classes": {
+                "Consumer.class": "511a64707a784e6f6632e46cc11edd349ad48d5cdad783266808fa25b0d63613"
+              },
+              "deployed": "b5bc414c7057e2c1ba00d48f86b9d4e24232963602e80dcb1459357ee4fbddf4",
+              "first": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "relocated": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+                },
+                "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+                "direct": [
+                  "org.leanbridge:reviewedcallbacks:1.0.0"
+                ],
+                "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+                "paths": [
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            },
+            "kotlin": {
+              "api": "bd542c755e63eeb2968ca9dd3795685d7361f4cebab175d8b43022a2dc1afe3e",
+              "caller": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+              "classes": {
+                "ConsumerKt.class": "ce9180b20b23eb41acd5df69af144b4238c5ebd42aa72a372c7dc4b223304449",
+                "META-INF/main.kotlin_module": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+              },
+              "deployed": "7f3e1e3e1aabed1d832fd160947f2ef3f99efd07963c8f56042771828402a076",
+              "first": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "relocated": {
+                "stdout": "callback-fin-remaining-ok:19\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+                },
+                "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+                "direct": [
+                  "org.leanbridge:reviewedcallbacks:1.0.0"
+                ],
+                "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+                "paths": [
+                  "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            }
+          },
+          "versions": {
+            "java": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "javac": "javac 22.0.2",
+            "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+            "maven": "1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5"
+          }
+        },
+        "nuget": {
+          "api": "62e12c5f642469cc52bf254334c5bf353fb5cf46bfc8871e242e530246998997",
+          "archive": "8f61aae843bc1549181e26a008994410ef5d23a1e0d2925a0dd3efdfbaae7355",
+          "caller": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+          "deployed": "14b2765de1476b42b9d186c675f2d30a8b1894ff8e75dd01ee68a4a139ddb11f",
+          "files": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+          "first": "callback-fin-remaining-ok:19\n",
+          "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+          "receipt": "af92243db769074c9cf8e0c6e880c13218e33ec4e3bb95da549c67b4c4bbf4fd",
+          "relocated": "callback-fin-remaining-ok:19\n",
+          "resolved": {
+            "archiveSha512": "/ID5D6jL6xB0CjmjANPhdt3SLxZH9vX6aDUZkQhP1n3NF/MlmtXdon1Gwfn0sGEdxAwsf3k0m0QzDvPBlyaiFA==",
+            "compile": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "LeanBridge.Reviewedcallbacks": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "LeanBridge.Reviewedcallbacks/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.424"
+          }
+        }
+      }
+    },
+    "subtype": {
+      "ordinary": {
+        "composer": {
+          "archive": "5c15a0ce71735d9bdcaa6f96de16e674abaeb4b496be486d9d2feca8194da93c",
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "lean-bridge/callbacksubtypes": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "weak": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "weak": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge/callbacksubtypes": "1.0.0"
+          },
+          "sources": {
+            "strict": "c10b280d27303df1971670076c3be1f75db494ab800af03e3e0cfe9b1c5f3e95",
+            "weak": "4a01ad71d981726fd85bf843fa5014d878ce5ef69a7929eab444b49abfb5c005"
+          }
+        },
+        "maven": {
+          "archive": "b6f08dc81895e3724326c7cd6a50989a39ceb0cb35b269d089df61a98bc74519",
+          "pom": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981",
+          "profiles": {
+            "java": {
+              "api": "5b558264d00d1c1b18a0653856390e1992c7984d13e4d4c42b029c159af8d5d1",
+              "caller": "fae4c7c2e221cb812dbc45d118ccaab067972a8a8d873ef6cee257ab1121f52b",
+              "classes": {
+                "Consumer.class": "161542ade22365cfd735fa03902e2c4a5b734602f11ad11fbd99f0fd78c8361f"
+              },
+              "deployed": "dc90ec1f051984d0e44e287fc8e7a793dc46980bb2dc4d1f4c9fbbd35a35aaac",
+              "first": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "relocated": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar": "b6f08dc81895e3724326c7cd6a50989a39ceb0cb35b269d089df61a98bc74519"
+                },
+                "consumerPom": "077790f37861d8688081c7a766ca42e5f76115ea26a2aacdbcd318b3678e19de",
+                "direct": [
+                  "org.leanbridge:callbacksubtypes:1.0.0"
+                ],
+                "installedPom": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981",
+                "paths": [
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            },
+            "kotlin": {
+              "api": "2f35f6d0d2a617613698d742a1b556444d7132fd4728770bb2b77bf1473e2877",
+              "caller": "6665a1afbf450e6fd084968a7030751929d469d9461ddca53421d2e231760e8a",
+              "classes": {
+                "ConsumerKt.class": "a42c66fb9a75a14a11e9cacc04c52ecd635f8ff7b444c9e56e06b4de85920552",
+                "META-INF/main.kotlin_module": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+              },
+              "deployed": "776c6511ddf06f4c6d5ee3c6a3ce5df513f30bf6313419a7793786856f5407f5",
+              "first": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "relocated": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar": "b6f08dc81895e3724326c7cd6a50989a39ceb0cb35b269d089df61a98bc74519"
+                },
+                "consumerPom": "077790f37861d8688081c7a766ca42e5f76115ea26a2aacdbcd318b3678e19de",
+                "direct": [
+                  "org.leanbridge:callbacksubtypes:1.0.0"
+                ],
+                "installedPom": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981",
+                "paths": [
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            }
+          },
+          "versions": {
+            "java": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "javac": "javac 22.0.2",
+            "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+            "maven": "1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5"
+          }
+        },
+        "nuget": {
+          "api": "8488f2d8a467989b7312fd46245bd96acab759d08391241c6aa3e422cff27829",
+          "archive": "e7c00ff5dc44b723de3e1ec9392a82ef3fb211b095ca1998fe853ab57ba46723",
+          "caller": "15fd49e24f07b8ebfb90521659409d88d30175eccf6be87542665d3eaa54df1b",
+          "deployed": "e58ab6b937e8d352534d5e13e5cb713323bea0c98659dfac48deba204236aa8b",
+          "files": "a970aa8598a2882730bccbd502b0a67991b4d3cc9e6ab0f84f2dc5db82e0a9f2",
+          "first": "callback-subtype-remaining-ok:14\n",
+          "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+          "receipt": "164a35f55ab33653bc380bd1db0f2be68aaf2e69da015a1d03ea5cfce858fe03",
+          "relocated": "callback-subtype-remaining-ok:14\n",
+          "resolved": {
+            "archiveSha512": "ySvc0pp0IE6Ls95wzVkXAXb7JqTx8YI2N7bJStoYUygGCx/RhEyRP5KSZHXR5cswRje/7k7z9/3OqO9Qjw9jgw==",
+            "compile": "lib/net8.0/LeanBridge.Callbacksubtypes.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "LeanBridge.Callbacksubtypes": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "LeanBridge.Callbacksubtypes/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.Callbacksubtypes.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.424"
+          }
+        }
+      },
+      "reviewed": {
+        "composer": {
+          "archive": "de339ee2ad3dde8e0dc68c3b89d474d92e1ddb88d7b258846b46a938e2578b6c",
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "lean-bridge/callbacksubtypes": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "weak": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "weak": {
+                "api": "1087e6661860fc6b3dac9549e473fc0c0e7cda2fa92b8d350a0b39a6d1170639",
+                "component": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "lean-bridge/callbacksubtypes": "1.0.0"
+          },
+          "sources": {
+            "strict": "c10b280d27303df1971670076c3be1f75db494ab800af03e3e0cfe9b1c5f3e95",
+            "weak": "4a01ad71d981726fd85bf843fa5014d878ce5ef69a7929eab444b49abfb5c005"
+          }
+        },
+        "maven": {
+          "archive": "8ebbeaa7fb168d4165b01e1c637416db5b9a62edc92ef62feef9829b3f2e06ce",
+          "pom": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981",
+          "profiles": {
+            "java": {
+              "api": "5b558264d00d1c1b18a0653856390e1992c7984d13e4d4c42b029c159af8d5d1",
+              "caller": "fae4c7c2e221cb812dbc45d118ccaab067972a8a8d873ef6cee257ab1121f52b",
+              "classes": {
+                "Consumer.class": "161542ade22365cfd735fa03902e2c4a5b734602f11ad11fbd99f0fd78c8361f"
+              },
+              "deployed": "e57414675eecdefcc134454a836b0756305f04c2f34a8dc9116cbaba1dfa09a2",
+              "first": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "relocated": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar": "8ebbeaa7fb168d4165b01e1c637416db5b9a62edc92ef62feef9829b3f2e06ce"
+                },
+                "consumerPom": "077790f37861d8688081c7a766ca42e5f76115ea26a2aacdbcd318b3678e19de",
+                "direct": [
+                  "org.leanbridge:callbacksubtypes:1.0.0"
+                ],
+                "installedPom": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981",
+                "paths": [
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            },
+            "kotlin": {
+              "api": "2f35f6d0d2a617613698d742a1b556444d7132fd4728770bb2b77bf1473e2877",
+              "caller": "6665a1afbf450e6fd084968a7030751929d469d9461ddca53421d2e231760e8a",
+              "classes": {
+                "ConsumerKt.class": "a42c66fb9a75a14a11e9cacc04c52ecd635f8ff7b444c9e56e06b4de85920552",
+                "META-INF/main.kotlin_module": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+              },
+              "deployed": "8a751394265dbc255484ee4542af746169ac6abc6ddeeea04cfb65e58d584752",
+              "first": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "relocated": {
+                "stdout": "callback-subtype-remaining-ok:14\n"
+              },
+              "resolved": {
+                "closure": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar": "8ebbeaa7fb168d4165b01e1c637416db5b9a62edc92ef62feef9829b3f2e06ce"
+                },
+                "consumerPom": "077790f37861d8688081c7a766ca42e5f76115ea26a2aacdbcd318b3678e19de",
+                "direct": [
+                  "org.leanbridge:callbacksubtypes:1.0.0"
+                ],
+                "installedPom": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981",
+                "paths": [
+                  "org/leanbridge/callbacksubtypes/1.0.0/callbacksubtypes-1.0.0.jar",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                ],
+                "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                "seedFiles": 460
+              }
+            }
+          },
+          "versions": {
+            "java": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+            "javac": "javac 22.0.2",
+            "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+            "maven": "1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5"
+          }
+        },
+        "nuget": {
+          "api": "7af48737874d9f4153bc83896b5af202e6cde8e208f271f523f22a03c8fdd11f",
+          "archive": "f1f7d88da59ad6a17984145471542a15cba4d63a46326d622afe2f1389cc23f3",
+          "caller": "15fd49e24f07b8ebfb90521659409d88d30175eccf6be87542665d3eaa54df1b",
+          "deployed": "4c555c6637bfc9fd61d7e5810b994219e1bde10472c8c9c2ccc5209493d3b886",
+          "files": "a970aa8598a2882730bccbd502b0a67991b4d3cc9e6ab0f84f2dc5db82e0a9f2",
+          "first": "callback-subtype-remaining-ok:14\n",
+          "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+          "receipt": "8f1b750523ec09a2ad33a9f2c1b66b800481993e0a38ed79f65f5d9843507031",
+          "relocated": "callback-subtype-remaining-ok:14\n",
+          "resolved": {
+            "archiveSha512": "ro18+spuJbHXCNE7xXerLweqhOR02F6J5YggrjYQMM6IkQ/TLiCqT+RZW9NZJZRPeMKcu1pkcqVmxmqUkGbxwA==",
+            "compile": "lib/net8.0/LeanBridge.Callbacksubtypes.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "LeanBridge.Callbacksubtypes": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "LeanBridge.Callbacksubtypes/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.Callbacksubtypes.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.424"
+          }
+        }
+      }
+    }
+  },
+  "parents": {
+    "fin": "a041100461605dec0194a4b02bd1487a12cf7cc206bbdec1a15d9ba526c817e8",
+    "subtype": "c8a8903f11e344c02e30bdc005a57fb7ab6d2092827af2ae716e058d9e873e7f"
+  },
+  "scope": "historical-managed-refinement-install-controls"
+}

@@ -17,11 +17,9 @@ const accepted={
 		inputs:"bea84d1bfeb6177fbf71c07bb198c68ed3bc615daef883a559bb1b91d52919bd"}
 };
 
-export function managedCheckedKeys(kind,r) {
-	const policy=accepted[kind],spec=managedRefinements[kind],keys=[];
-	assert.ok(policy && spec);
+export function checkManagedCallbackBuilds(kind,r) {
+	const spec=managedRefinements[kind];assert.ok(spec);
 	const {schemaVersion,candidate,verifier,authors,inputs,callers,contract,trials}=r;
-	assert.deepEqual([schemaVersion,candidate,verifier,r.scope,hash(inputs)],[1,corpusCandidate,policy.verifier,policy.scope,policy.inputs]);
 	assert.equal(hash({schemaVersion,candidate,verifier,authors,inputs,callers,contract,trials}),r.comparison);
 	assert.deepEqual(trials.map(t=>t.pass),["first","second"]);assert.deepEqual(trials[0].packs,trials[1].packs);
 	assert.deepEqual(trials[0].closures,trials[1].closures);assert.equal(trials[0].closures.ordinary,trials[0].closures.reviewed);
@@ -55,6 +53,12 @@ export function managedCheckedKeys(kind,r) {
 			assert.deepEqual([rows[3].closedComposerInstall,rows[3].relocatedReplay,rows[3].packageFileSetSha256],[true,true,php.fileSet]);
 		}
 	}
+}
+
+export function managedCheckedKeys(kind,r) {
+	const policy=accepted[kind],keys=[];assert.ok(policy);
+	assert.deepEqual([r.schemaVersion,r.candidate,r.verifier,r.scope,hash(r.inputs)],[1,corpusCandidate,policy.verifier,policy.scope,policy.inputs]);
+	checkManagedCallbackBuilds(kind,r);
 	for(const [i,route] of finRoutes.entries())for(const h of finHosts){
 		// CallHost's direct positive result is new only for C# and native PHP.
 		// The callback itself is NOT a direct Subtype parameter.

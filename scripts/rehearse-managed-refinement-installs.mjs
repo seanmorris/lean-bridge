@@ -8,9 +8,9 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {reinstallManagedRefinementNuget} from "./lib/repaired-managed-refinement-nuget.mjs";
 import {reinstallManagedRefinementMaven} from "./lib/repaired-managed-refinement-maven.mjs";
 import {reinstallManagedRefinementComposer} from "./lib/repaired-managed-refinement-composer.mjs";
+import {managedCallbackParents as parents} from "./lib/repaired-managed-refinement-deliveries.mjs";
 
 const [checkout,kind,route,target,out,...extra]=process.argv.slice(2);
-const parents={subtype: "c8a8903f11e344c02e30bdc005a57fb7ab6d2092827af2ae716e058d9e873e7f",fin: "a041100461605dec0194a4b02bd1487a12cf7cc206bbdec1a15d9ba526c817e8"};
 assert.ok(out&&!extra.length&&Object.hasOwn(parents,kind)&&["ordinary","reviewed"].includes(route)&&["maven","nuget","php-native"].includes(target));
 const raw=await readFile(new URL("../docs/evidence/candidate-226b7fe8/managed-callback-"+kind+".json",import.meta.url));assert.equal(sha256(raw),parents[kind]);
 const prior=JSON.parse(raw),cwd=await realpath(checkout),pin=prior.hosted.uploads["first-"+route],a=JSON.parse(corpusApi("artifacts/"+pin.upload));

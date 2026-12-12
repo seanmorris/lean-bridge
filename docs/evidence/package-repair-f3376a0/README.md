@@ -349,3 +349,12 @@ node scripts/rehearse-managed-refinement-installs.mjs "$EARLIER_PRODUCT" subtype
 ```
 
 The same commands accept `fin` and the `reviewed` route. Maven tests two public language clients; Composer repeats the PHP program in strict and weak modes. All three installers request only the component, then run the application from its relocated deployment. Historical results do not count toward the repaired release.
+
+The [twelve historical install controls](managed-refinement-install-controls.json) cover all combinations above. For the [repaired Subtype qualification](https://github.com/seanmorris/lean-bridge/actions/runs/48980126726/job/150650770423), wait for all five uploads and the final job result, then run:
+
+```sh
+node scripts/replay-candidate-managed-callback-fin.mjs "$PRODUCT" 48980126726 150650770423 \
+  "$scratch/repaired-managed-subtype.json" subtype --repair
+```
+
+The verifier compares both independent builds, reinstalls the three named packages for each route, and checks the public results on all four hosts. It rejects a prior release's uploads even when that release's tests passed.
