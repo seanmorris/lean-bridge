@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,362 of 6,698 installed cases** are verified on the repaired release. Of the 3,336 still needed, 2,456 passed on the earlier release only and 880 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**3,392 of 6,698 installed cases** are verified on the repaired release. Of the 3,306 still needed, 2,456 passed on the earlier release only and 850 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -296,14 +296,14 @@ node scripts/rehearse-nested-portable-installs.mjs "$PRODUCT" reviewed result-on
   "$scratch/nested-reviewed-result-only-control.json"
 ```
 
-This command validates the clients, not the repaired package. After the [repaired nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/48977392880/job/150641903880) succeeds, reopen all four original uploads and compare their package contents, stock installs and outputs with these controls:
+That command validates the clients, not the repaired package. The [repaired nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/48977392880/job/150641903880) built each selection twice. To reproduce the [independent installation receipt](portable-nested.json), reopen its four uploads:
 
 ```sh
 node scripts/replay-candidate-portable-nested.mjs "$PRODUCT" 48977392880 150641903880 \
   "$scratch/nested-repaired.json" --repair-nested
 ```
 
-The result-only packages cannot earn input coverage.
+The 16 independent installs cover CPython 3.11 and 3.12, MRI Ruby and Cargo. The 12 component archives matched the historical bytes, and independently running the repaired release established 30 distinct positions. The result-only packages earned no input coverage.
 
 ## PHP-Wasm in Node and Chromium
 

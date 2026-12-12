@@ -9,6 +9,7 @@ import {nestedCheckedRecordRustApiProbe,nestedCheckedRecordRustInputNames} from 
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const historicalNestedReceipt="7e972bdf8f01a2664ebed1c0aa00381cc136dbce7039437aad0775061fde38b6";
+export const repairedNestedReceipt="6573a47285c59b61a5b26673af4b6022d9346546bd7d4e93fc771a0dd17e5670";
 const hosts=["python","ruby","rust"],edges=["checked-record/result","checked-record/parameter","checked-record/field","fin/field","proof/field"];
 /**
  * Require all four releases and independent, source-free package-manager calls. The restricted
@@ -55,4 +56,20 @@ export function compareRepairedNestedDeliveries(previous,current)
 		}
 	}
 	assert.equal(ids.size,30);return {referenceProduct: old.candidate,deliveries,positions: [...ids].sort()};
+}
+
+/**
+ * Admit exactly the distinct public sites corroborated by the earlier release and all four repaired uploads.
+ *
+ * @param previous - Original comparison receipt.
+ * @param raw - Canonical bytes from reinstallation of the repaired release.
+ */
+export function verifiedRepairedNestedCases(previous,raw)
+{
+	assert.equal(sha256(raw),repairedNestedReceipt);const r=JSON.parse(raw),accepted=compareRepairedNestedDeliveries(previous,r);
+	assert.deepEqual([r.deliveries,r.positions,r.referenceProduct],[accepted.deliveries,accepted.positions,accepted.referenceProduct]);
+	assert.equal(r.log,"35d94e664a2398fdbb3677b03cc8cb99768789a485186bd7f4ff77ba065ddd75");
+	const ids=Object.fromEntries(Object.entries(r.hosted.uploads).map(([k,v])=>[k,v.id]));
+	assert.deepEqual(ids,{"ordinary-full": 16618033711,"ordinary-result-only": 16619165517,"reviewed-full": 16617454981,"reviewed-result-only": 16618941626});
+	return accepted.positions;
 }
