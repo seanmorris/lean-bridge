@@ -48,10 +48,12 @@ export async function observeJvmHandoff(source,handoff,folder,retain,profile="na
  * @param folder - Retention root for one fixture and build.
  * @param namedExample - Repair only the documentation selector for the isolated structured retry.
  * @param profile - Native or PHP-Wasm handoff layout; a test must belong to the selected host.
+ * @param [lockedJvmCollection] - For this one JVM fixture use the pinned external Maven prerequisites only.
  */
-export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native")
+export async function stageObservedPackageTest(candidate,relative,scratch,folder,namedExample = false,profile="native",lockedJvmCollection=false)
 {
 	assert.ok(["native","php-wasm"].includes(profile));
+	if(lockedJvmCollection)assert.deepEqual([relative,profile],["jvm-collections.test.mjs","native"]);
 	assert.match(relative,profile==="php-wasm" ? /^php-wasm-(?:callables|structured-callables|compounds|collections|aliases|variants)\.test\.mjs$/u : /^(?:jvm-[a-z-]+|(?:php|dotnet)-(?:aliases|variants)|(?:dotnet|rust|ruby|python|php|wit)-(?:callables|structured-callables|compounds|collections)|(?:c|cpp)-(?:callables|structured-callables)|php-recursive-callables|perl-recursive-callables|wit-recursive-callable-package|cpp-recursive-callable-package|native-(?:compounds|collections|aliases|lists)|perl-(?:callables|collections|structured-callables))\.test\.mjs$/u);
 	const tests = join(scratch,"tests"), helpers = join(tests,"helpers");
 	await mkdir(helpers,{recursive: true});
@@ -82,6 +84,9 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 			"export function installedJvmCorpus(options){const f=options.fixture;return run({...options,fixture:{...f,captureRuntimeExecutions:true,source:host=>extendPacketClient("+JSON.stringify(fixture)+",host,f.source(host))}});}",
 			""
 		].join("\n"),{flag:"wx"});
+	}
+	if(lockedJvmCollection || ["jvm-aliases.test.mjs","jvm-variants.test.mjs"].includes(relative))
+	{
 		const tools="type-corpus-jvm-tools.mjs",exporter=new URL("./candidate-jvm-maven-prerequisites.mjs",import.meta.url).href;
 		assert.ok(src.includes('import { prepareJvmCorpusDependencies } from "./helpers/type-corpus-jvm-tools.mjs"'));
 		assert.equal(imports.filter(s=>s===tools).length,1);imports.splice(imports.indexOf(tools),1);

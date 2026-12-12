@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   packets:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-packets/{0}', github.sha) }}
-    name: Installed Java and Kotlin alias, list and variant packet fields
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-jvm-fields/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-jvm-fields/') && 'Installed successor Java and Kotlin collection and packet fields' || 'Installed Java and Kotlin alias, list and variant packet fields' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 210
+    timeout-minutes: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-jvm-fields/') && 285 || 210 }}
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-jvm-fields/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      LEAN_BRIDGE_CACHE: "off"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -28,6 +29,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            site
             tests/helpers
             tests/fixtures
       - name: Check out the immutable candidate
@@ -75,6 +77,9 @@ jobs:
             echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
             echo "LEAN_BRIDGE_PACKET_MAVEN_FEED=$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
           } >> "$GITHUB_ENV"
+      - name: Preflight the actual successor callers
+        if: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-jvm-fields/') }}
+        run: node ../verifier/scripts/check-successor-jvm-field-inputs.mjs .
       - name: Restore third-party Maven feed cache
         uses: actions/cache@v4
         with:
@@ -84,6 +89,26 @@ jobs:
         id: feed
         timeout-minutes: 10
         run: node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$LEAN_BRIDGE_PACKET_MAVEN_FEED"
+      - name: Execute both clean collections builds
+        id: collections
+        if: ${{ !cancelled() && steps.feed.outcome == 'success' && startsWith(github.event.ref, 'ci/vo1224-unified-jvm-fields/') }}
+        timeout-minutes: 75
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/copied-fields" jvm-fields --successor
+      - name: Retain jvm-collections originals
+        if: ${{ !cancelled() && steps.collections.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-jvm-collections-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: copied-fields/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
       - name: Execute both clean aliases builds
         id: aliases
         if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.feed.outcome == 'success' }}
@@ -94,7 +119,9 @@ jobs:
           export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-aliases" jvm-packet-aliases
+          args=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-aliases" jvm-packet-aliases "${args[@]}"
       - name: Retain aliases first original handoffs
         if: ${{ !cancelled() && steps.aliases.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -134,7 +161,9 @@ jobs:
           export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-variants" jvm-packet-variants
+          args=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-variants" jvm-packet-variants "${args[@]}"
       - name: Retain variants first original handoffs
         if: ${{ !cancelled() && steps.variants.outcome == 'success' }}
         uses: actions/upload-artifact@v7
