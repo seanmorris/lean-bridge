@@ -565,7 +565,7 @@ node scripts/run-candidate-systems-host-null.mjs "$PRODUCT" --preflight --repair
 
 The repair workflow rebuilds both routes twice with caching disabled. Each installed application runs from two locations; the verifier also rebuilds stock CMake consumers and checks which shared libraries the relocated executables select. The additional Cargo check runs the same named installs and nested-null boundaries on the repaired crates.
 
-After the [repaired systems job](https://github.com/seanmorris/lean-bridge/actions/runs/49008877410/job/150742921383) succeeds, `node scripts/check-successor-host-null-upload.mjs --repair "$PRODUCT" "$scratch/systems-host-null.json"` authenticates its three uploads and repeats the Rust installs. The reader rejects missing build, relocation or package-manager evidence, even if the job succeeded.
+The [repaired systems job](https://github.com/seanmorris/lean-bridge/actions/runs/49008877410/job/150742921383) passed. An [independent replay](systems-host-null.json) authenticated both route archives and the deployment report, then installed the Rust crates by name and repeated the null and boundary checks. Together these qualify 40 distinct positions: five nullable cases on each of four hosts, on both author routes. Reproduce the replay with `node scripts/check-successor-host-null-upload.mjs --repair "$PRODUCT" "$scratch/systems-host-null.json"`.
 
 ## Direct Fin parameters and results in Python, Ruby and Rust
 

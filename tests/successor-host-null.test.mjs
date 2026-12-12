@@ -8,9 +8,24 @@ import {pathToFileURL} from "node:url";
 import {observeOracleBuilds} from "../scripts/lib/candidate-oracle-handoff.mjs";
 import {systemsHostNull,systemsPositions} from "../scripts/lib/candidate-systems-null-packages.mjs";
 import {nullableStockPositions} from "../scripts/lib/successor-host-null.mjs";
+import {repairedSystemsNullPositions} from "../scripts/lib/repaired-systems-null-inventory.mjs";
 import {readFileSync} from "node:fs";
 import {checkNamedSystemsNullRust,checkSystemsNullInputs} from "../scripts/lib/repaired-systems-null.mjs";
 import {sha256} from "../src/capsule/node.mjs";
+
+test("repaired nullable cases require both uploaded routes, clean builds and an independent install",()=>{
+	const raw=name=>readFileSync(new URL("../docs/evidence/"+name+".json",import.meta.url));
+	const inputs=[raw("candidate-226b7fe8/systems-host-null"),raw("successor-c601940/systems-host-null"),raw("package-repair-f3376a0/systems-null-cargo-controls")];
+	const r=JSON.parse(raw("package-repair-f3376a0/systems-host-null")),check=(row,seen=new Set())=>repairedSystemsNullPositions(...inputs,row,seen);
+	const ids=check(r);assert.equal(ids.length,40);assert.throws(()=>check(r,new Set([ids[0]])));
+	for(const change of [
+		v=>{v.provenance.job--;}
+		, v=>{v.records.ordinary.upload=v.records.reviewed.upload;}
+		, v=>{v.records.reviewed.builds[1].cache.root=v.records.reviewed.builds[0].cache.root;}
+		, v=>{v.records.ordinary.local.cargo.observations[1].outputs.pop();}
+		, v=>{const stock=v.records.reviewed.local.direct.cpp.stock;stock.reoccupied.providers={};}
+	]) {const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));}
+});
 
 test("stock Cargo selects the historical crate and distinguishes null from an absent optional value",()=>{
 	const raw=name=>readFileSync(new URL("../docs/evidence/"+name+".json",import.meta.url));
