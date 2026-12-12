@@ -17,4 +17,4 @@ case "$1" in
     ;;
   *) exit 2 ;;
 esac
-node ../verifier/scripts/run-successor-npm-record-clients.mjs "$PWD" "$1" "$folder"
+node ../verifier/scripts/run-successor-npm-record-clients.mjs "$PWD" "$1" "$folder" "${FIELD_MODE:---successor}"

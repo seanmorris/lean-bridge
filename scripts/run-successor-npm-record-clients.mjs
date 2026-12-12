@@ -10,15 +10,18 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {inspectNamedNestedClients,namedNestedInputs} from "./lib/successor-npm-nested-clients.mjs";
 import {inspectNamedDirectProof,namedDirectProofInputs} from "./lib/successor-npm-direct-proof-clients.mjs";
 import {installedRecordRows} from "./lib/successor-npm-record-positions.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkRecordBuildInputs} from "./lib/repaired-npm-record-inputs.mjs";
 
-const [checkout,suite,dest,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length&&["direct-proof","nested-records"].includes(suite));
-const nested=suite==="nested-records";
-const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",successorNpmProduct+":"+p);
-const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+const [checkout,suite,dest,mode="--successor",...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length&&["direct-proof","nested-records"].includes(suite)&&["--successor","--repair"].includes(mode));
+const nested=suite==="nested-records",repair=mode==="--repair",product=repair?workshopPackageProduct:successorNpmProduct;
+const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",product+":"+p);
+const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const inputs=await (nested?namedNestedInputs:namedDirectProofInputs)(blob),lock=JSON.parse(blob("package-lock.json")),load=p=>import(pathToFileURL(join(cwd,p)).href);
+if(repair)console.log(suite+" repaired record inputs "+checkRecordBuildInputs(suite,p=>git("rev-parse",product+":"+p).toString().trim()));
 if(dest==="--preflight")
 {console.log("Verified "+suite+" Lean and downstream caller sources");process.exit(0);}
-const control=["--node-control","--browser-control"].includes(dest),candidate=control?corpusCandidate:successorNpmProduct;
+const control=["--node-control","--browser-control"].includes(dest),candidate=control?corpusCandidate:product;assert.ok(!repair||!control);
 const verifier=control?(nested?"0cfd303a8239a9b723e986052be21ccd69437be6":corpusCandidate):process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 const inspect=async folder=>{
 	const r=await (nested?inspectNamedNestedClients:inspectNamedDirectProof)({cwd,folder,candidate,verifier,inputs,load,lock,nodeOnly: dest==="--node-control"});clean();
