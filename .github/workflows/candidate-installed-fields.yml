@@ -4,18 +4,30 @@ permissions:
   contents: read
 jobs:
   fields:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-installed-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-installed-python-fields/{0}', github.sha)) }}
+    if: >-
+      ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-installed-fields/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-installed-python-fields/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-collections-dotnet/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-collections-rust/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-collections-python/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-collections-ruby/{0}', github.sha)) }}
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        host: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-installed-python-fields/') && '["python"]' || '["dotnet","rust","ruby","python"]') }}
+        host: >-
+          ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-installed-python-fields/') && '["python"]' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-collections-python/') && '["python"]' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-collections-dotnet/') && '["dotnet"]' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-collections-rust/') && '["rust"]' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-collections-ruby/') && '["ruby"]' || '["dotnet","rust","ruby","python"]') }}
     name: Installed ${{ matrix.host }} record fields
     runs-on: ubuntu-24.04
     timeout-minutes: 95
     env:
       HOST: ${{ matrix.host }}
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-collections-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      LEAN_BRIDGE_CACHE: "off"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -36,6 +48,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            site
             tests/helpers
             tests/fixtures
       - name: Check out the immutable candidate
@@ -143,7 +156,9 @@ jobs:
               export LEAN_BRIDGE_PYTHON="$PY311" LEAN_BRIDGE_COLLECTION_PYTHONS
               LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312") ;;
           esac
-          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/installed-fields" installed-fields "$HOST"
+          profile=installed-fields
+          if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then profile=successor-installed-fields; fi
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/installed-fields" "$profile" "$HOST"
       - name: Retain installed record archives and observations
         if: always()
         uses: actions/upload-artifact@v7

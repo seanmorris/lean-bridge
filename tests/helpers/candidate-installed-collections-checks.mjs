@@ -5,6 +5,7 @@ import { mkdtemp,readFile,rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import test from "node:test";
+import {parse} from "espree";
 import { collectionHosts,installedCollectionCalls } from "../../scripts/lib/candidate-installed-collections.mjs";
 import { addInstalledFieldCells } from "../../scripts/lib/candidate-installed-fields-cells.mjs";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
@@ -26,6 +27,13 @@ test("the Python recovery selects one host and stages both candidate-pinned offl
 	assert.ok(body.includes('--no-deps --dest "build/python-typing-wheels/$version" "typing_extensions==$version"'));
 	assert.ok(body.includes("Object.entries(pythonTypingWheels)") && body.includes("assert.equal(sha256(readFileSync("));
 });
+test("successor collection tags select exactly one named host, without changing the historical matrix",async()=>{
+	const w=await readFile(".github/workflows/candidate-installed-fields.yml","utf8");
+	const tags=[...w.matchAll(/github\.event\.ref == format\('ci\/vo1224-unified-collections-([a-z]+)\/\{0\}', github\.sha\)/gu)].map(m=>m[1]);
+	assert.deepEqual(tags.sort(),Object.keys(collectionHosts).sort());
+	for(const host of tags)assert.ok(w.includes("startsWith(github.event.ref, 'ci/vo1224-unified-collections-"+host+"/') && '[\""+host+"\"]'"));
+	assert.ok(w.includes("|| '[\"dotnet\",\"rust\",\"ruby\",\"python\"]'"));
+});
 test("the hosted sparse verifier contains every tracked static import of the installed-field producer",async()=>{
 	const workflow=await readFile(".github/workflows/candidate-installed-fields.yml","utf8");
 	const roots=workflow.match(/path: verifier[\s\S]*?sparse-checkout: \|\n((?: {12}[^\n]+\n)+)/u)[1].trim().split(/\s+/u);
@@ -39,8 +47,18 @@ test("the hosted sparse verifier contains every tracked static import of the ins
 	{
 		if(seen.has(file)) return;seen.add(file);assert.ok(roots.some(p=>file.startsWith(p+"/")),file);
 		const code=await readFile(file,"utf8");
-		for(const m of code.matchAll(/(?:^import[^;\n]*?from |^export[^;\n]*?from |import\()["'](\.[^"']+\.mjs)["']/gmu))
-			await walk(relative(".",resolve(dirname(file),m[1])));
+		// PHP-Wasm fixture strings contain imports for a generated client. They are not imports of the producer.
+		const nodes=[parse(code,{ecmaVersion: "latest",sourceType: "module"})];
+		while(nodes.length)
+		{
+			const n=nodes.pop();if(!n||typeof n!=="object")continue;
+			if(["ImportDeclaration","ExportNamedDeclaration","ExportAllDeclaration","ImportExpression"].includes(n.type))
+			{
+				const s=n.source?.value;
+				if(typeof s==="string"&&s.startsWith(".")&&s.endsWith(".mjs"))await walk(relative(".",resolve(dirname(file),s)));
+			}
+			nodes.push(...Object.values(n));
+		}
 	}
 	await walk("scripts/run-candidate-c-family-corpus.mjs");assert.ok(seen.has("tests/fixtures/type-corpus/cases.mjs"));
 });

@@ -11,9 +11,9 @@ import { checkCFamilyBuild,nativeCorpusSuites } from "./lib/candidate-c-family-c
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-php-recursive-header.mjs";
 
-const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","zend-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
-const installed=profile==="installed-fields";
-const successor=["php-native","php-wasm"].includes(profile)&&only==="--successor-all",product=successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
+const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","zend-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","successor-installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
+const installed=profile==="installed-fields"||profile==="successor-installed-fields";
+const successor=profile==="successor-installed-fields"||(["php-native","php-wasm"].includes(profile)&&only==="--successor-all"),product=successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || successor || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && ["php-wasm-collections","php-wasm-aliases","php-wasm-variants"].includes(only)),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
