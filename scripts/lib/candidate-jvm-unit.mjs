@@ -48,7 +48,8 @@ export function checkJvmUnitLog(stdout,routes)
 	const runs=[];
 	for(const row of routes) for(const stage of ["first","moved"])
 	{
-		assert.equal(lines.shift(),row.archive+"  /tmp/"+stage+"/org/leanbridge/callables/1.0.0/callables-1.0.0.jar");
+		if(row.resolved)for(const path of row.resolved.paths)assert.equal(lines.shift(),row.resolved.closure[path]+"  /tmp/"+stage+"/"+path);
+		else assert.equal(lines.shift(),row.archive+"  /tmp/"+stage+"/org/leanbridge/callables/1.0.0/callables-1.0.0.jar");
 		for(const profile of unitJvmProfiles)
 		{
 			assert.equal(lines.shift(),row.route+" "+stage+" "+profile);

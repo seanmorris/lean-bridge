@@ -1,0 +1,213 @@
+{
+  "bases": {
+    "cargo-corpus": {
+      "receipt": "41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e",
+      "routes": [
+        {
+          "archive": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+          "binding": "853baefef6b7f41f0c70b6648be25ee8c4bf08e7c2b9a9878161675b50d142d8",
+          "callers": {
+            "rust": {
+              "checks": 1970,
+              "declaration": "38e12f2836587d18a32db6ad280b4abd99314b115c33ea27904edbf772c3ef60",
+              "source": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572"
+            }
+          },
+          "contract": {
+            "export": "lean:Structured.callRecord",
+            "fields": [
+              {
+                "name": "text",
+                "shape": "string"
+              },
+              {
+                "name": "count",
+                "shape": "nat"
+              }
+            ],
+            "record": "lean:Structured.Payload"
+          },
+          "model": "1d5801627924e966135265712285454d0411e9d3ee9c13f4e0482a85b470fdf6",
+          "path": "ordinary-source",
+          "receipt": "397ae71642f5cb16c5aff00984b241c94cfda7331a94e14c63099357d8c1c6f3"
+        },
+        {
+          "archive": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+          "binding": "f983e0a48585afb92062b974b83615ccf24bd7281d8f17f033988e63c1dc6a46",
+          "callers": {
+            "rust": {
+              "checks": 1970,
+              "declaration": "e8d5687cb34f21644f812163d3faa9cdfb33390f1ab958bcf8b4c24222f2fdd3",
+              "source": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572"
+            }
+          },
+          "contract": {
+            "export": "lean:Structured.callRecord",
+            "fields": [
+              {
+                "name": "text",
+                "shape": "string"
+              },
+              {
+                "name": "count",
+                "shape": "nat"
+              }
+            ],
+            "record": "lean:Structured.Payload"
+          },
+          "model": "a7ec629cff70ed873652b434b4b21627635767d4fca946dc14894d3c3a498e3b",
+          "path": "reviewed-ir",
+          "receipt": "e291defc8e6159dcf6a4e15efd4a3c7b5e51cc513bb9c54a35051187a82b4511"
+        }
+      ],
+      "upload": 16596854171,
+      "zip": "ae91c884f45f3733925138402369ca66ae9eb97bec34d8404d177e15a182c797"
+    },
+    "jvm-structured-corpus": {
+      "receipt": "5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df",
+      "routes": [
+        {
+          "archive": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842",
+          "binding": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+          "callers": {
+            "java": {
+              "arrayApi": "public org.leanbridge.structured.Option<java.lang.String>[] rows();",
+              "checks": 257978,
+              "declaration": "db442f2f20827cca8ef26ca714d7ffecb235dd6d146244d86e4abda1e2133a5e",
+              "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+            },
+            "kotlin": {
+              "arrayApi": "public final org.leanbridge.structured.kotlin.Option<java.lang.String>[] rows;",
+              "checks": 177270,
+              "declaration": "2ec5afd8866f86ad2f4d8f15ba3880c752a075bacb1ff4395c4ac4cbff1cff2a",
+              "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+            }
+          },
+          "contract": {
+            "export": "lean:Structured.callRecord",
+            "fields": [
+              {
+                "name": "text",
+                "shape": "string"
+              },
+              {
+                "name": "count",
+                "shape": "nat"
+              }
+            ],
+            "record": "lean:Structured.Payload"
+          },
+          "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+          "path": "ordinary-source",
+          "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830"
+        },
+        {
+          "archive": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb",
+          "binding": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+          "callers": {
+            "java": {
+              "arrayApi": "public org.leanbridge.structured.Option<java.lang.String>[] rows();",
+              "checks": 257978,
+              "declaration": "db442f2f20827cca8ef26ca714d7ffecb235dd6d146244d86e4abda1e2133a5e",
+              "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+            },
+            "kotlin": {
+              "arrayApi": "public final org.leanbridge.structured.kotlin.Option<java.lang.String>[] rows;",
+              "checks": 177270,
+              "declaration": "2ec5afd8866f86ad2f4d8f15ba3880c752a075bacb1ff4395c4ac4cbff1cff2a",
+              "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+            }
+          },
+          "contract": {
+            "export": "lean:Structured.callRecord",
+            "fields": [
+              {
+                "name": "text",
+                "shape": "string"
+              },
+              {
+                "name": "count",
+                "shape": "nat"
+              }
+            ],
+            "record": "lean:Structured.Payload"
+          },
+          "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+          "path": "reviewed-ir",
+          "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f"
+        }
+      ],
+      "upload": 16595554250,
+      "zip": "efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"
+    },
+    "nuget-corpus": {
+      "receipt": "c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5",
+      "routes": [
+        {
+          "archive": "0ed54595b8e5ccfad73a03ac2f356b33004f6497fffcfda9fcf01472adbb0db3",
+          "binding": "86b41b6db00f785d1566a27c38e2a578b03bfc4927dd74c398cafd7c327ff30a",
+          "callers": {
+            "dotnet": {
+              "checks": 274237,
+              "declaration": "46472277728a3cc7dd10913344517440b545bcb00b93ed405f4e1a769179985e",
+              "source": "bb192591e04adf62bb81deeffb969e44ebff534c7874ddb167e5557263afc8af",
+              "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+            }
+          },
+          "contract": {
+            "export": "lean:Structured.callRecord",
+            "fields": [
+              {
+                "name": "text",
+                "shape": "string"
+              },
+              {
+                "name": "count",
+                "shape": "nat"
+              }
+            ],
+            "record": "lean:Structured.Payload"
+          },
+          "model": "11a3c66ba5ecc6217a4e0cc9be63c2f53ed23ef10db42fe6019ee418a5bb08a3",
+          "path": "ordinary-source",
+          "receipt": "7f570187de2993b55953cf74773150423a95d895c0fa365fde34b823b19a2083"
+        },
+        {
+          "archive": "376ffee7e74b66669f445c3ea7ded1bdb7af9e6f8bff2167cd25a81eeba5e80f",
+          "binding": "398b36004089de2cee6b34fc1a215395a237bbfd2e407e71b02fa710bd30f512",
+          "callers": {
+            "dotnet": {
+              "checks": 274237,
+              "declaration": "965855770a43c4fa6f006043b3057ef242134bf01504350c7c868fe6585ce379",
+              "source": "bb192591e04adf62bb81deeffb969e44ebff534c7874ddb167e5557263afc8af",
+              "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+            }
+          },
+          "contract": {
+            "export": "lean:Structured.callRecord",
+            "fields": [
+              {
+                "name": "text",
+                "shape": "string"
+              },
+              {
+                "name": "count",
+                "shape": "nat"
+              }
+            ],
+            "record": "lean:Structured.Payload"
+          },
+          "model": "2998be29056e4788c34fea25cf42c300a7916e4e25192e9242810dd64d1f832c",
+          "path": "reviewed-ir",
+          "receipt": "8b5b3c47129d20ad5939c6158a5c1a8caaea091dad01ea1d2c5954103d31e003"
+        }
+      ],
+      "upload": 16596824770,
+      "zip": "0db809991a54a7bbf9fe9dd641d3e952192656ae3f5d0a47fd725d98ac0ea4b9"
+    }
+  },
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "lean": "1c51c2ed7683ad33163af74d27ce8a4f1dbdda7e7c3951a49c390e560b9afbc7",
+  "schemaVersion": 1,
+  "scope": "successor-installed-structured-payload-fields"
+}

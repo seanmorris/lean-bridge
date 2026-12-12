@@ -1,0 +1,181 @@
+{
+  "caller": {
+    "UnitCaller.java": "6058c67d12d2011d0cb794998f39afd3a96f5aab97647b0a4e8665c29be89fbf",
+    "UnitCaller.kt": "afa29120a4fa4229197cd694f7777883105a058d44b5ff4c15c354319011b9ae",
+    "run-jvm-resolved.sh": "ab604d4706189158162a1d1475d29a0cd37a47b95e68fc96be89d252c0608f2c"
+  },
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "distribution": "ubuntu@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c",
+  "image": "sha256:febc1a2eec1fdaad5db7e542ce1fefaee9656b6e3a177f0c703d616e77b86a62",
+  "observation": {
+    "jre": [
+      "openjdk 22.0.2 2024-07-16",
+      "OpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)",
+      "OpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode)"
+    ],
+    "libc": "glibc 2.43",
+    "runs": [
+      {
+        "observed": 5,
+        "profile": "java",
+        "recovered": true,
+        "route": "ordinary-source",
+        "sameException": true,
+        "stage": "first"
+      },
+      {
+        "observed": 5,
+        "profile": "kotlin",
+        "recovered": true,
+        "route": "ordinary-source",
+        "sameException": true,
+        "stage": "first"
+      },
+      {
+        "observed": 5,
+        "profile": "java",
+        "recovered": true,
+        "route": "ordinary-source",
+        "sameException": true,
+        "stage": "moved"
+      },
+      {
+        "observed": 5,
+        "profile": "kotlin",
+        "recovered": true,
+        "route": "ordinary-source",
+        "sameException": true,
+        "stage": "moved"
+      },
+      {
+        "observed": 5,
+        "profile": "java",
+        "recovered": true,
+        "route": "reviewed-ir",
+        "sameException": true,
+        "stage": "first"
+      },
+      {
+        "observed": 5,
+        "profile": "kotlin",
+        "recovered": true,
+        "route": "reviewed-ir",
+        "sameException": true,
+        "stage": "first"
+      },
+      {
+        "observed": 5,
+        "profile": "java",
+        "recovered": true,
+        "route": "reviewed-ir",
+        "sameException": true,
+        "stage": "moved"
+      },
+      {
+        "observed": 5,
+        "profile": "kotlin",
+        "recovered": true,
+        "route": "reviewed-ir",
+        "sameException": true,
+        "stage": "moved"
+      }
+    ]
+  },
+  "parent": "5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df",
+  "routes": [
+    {
+      "archive": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8",
+      "binding": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+      "classes": {
+        "java": "37bb1b14a05b960fa39d28d8d9e8e66a7e6fb054f8d1645ec6ca289a8353554a",
+        "kotlin": "d344a3e89cc80f5dd1e6b4f704645e82bbfbee46b968688b32bef88294039c8d"
+      },
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "model": "a6c6848491777c96a5f2c4e479e0ea0caec0c653e80ce1c42aae4e90d36d2d05",
+      "pom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+      "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef",
+      "resolved": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8"
+        },
+        "consumerPom": "df0b919b92e5d2b01d206db558dc15baa8f4c5ca701df6e74a65cd94ff2864ef",
+        "direct": [
+          "org.leanbridge:callables:1.0.0"
+        ],
+        "installedPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "paths": [
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      },
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+    },
+    {
+      "archive": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8",
+      "binding": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+      "classes": {
+        "java": "37bb1b14a05b960fa39d28d8d9e8e66a7e6fb054f8d1645ec6ca289a8353554a",
+        "kotlin": "d344a3e89cc80f5dd1e6b4f704645e82bbfbee46b968688b32bef88294039c8d"
+      },
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "model": "6ef0cbb97c9dd3e46cf52988c39d8efb088d60a7d1bf75dd53b3c1179d68f657",
+      "pom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+      "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b",
+      "resolved": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8"
+        },
+        "consumerPom": "df0b919b92e5d2b01d206db558dc15baa8f4c5ca701df6e74a65cd94ff2864ef",
+        "direct": [
+          "org.leanbridge:callables:1.0.0"
+        ],
+        "installedPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "paths": [
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      },
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-jvm-unit-callback-parameter",
+  "stdout": "b458866111597e2aa0dc175bd524e4105b098434d18bda5b83373fa5a95ae8ef",
+  "tools": {
+    "javac": "javac 22.0.2",
+    "jdk": "openjdk 22.0.2 2024-07-16",
+    "kotlinCompiler": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+    "mavenBoot": "52f77c5ec49f787c9c417ebed5d6efd9922f44a202f217376e4f94c0d74f3549",
+    "stdlib": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+  },
+  "upload": 16595554250,
+  "zip": "efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"
+}

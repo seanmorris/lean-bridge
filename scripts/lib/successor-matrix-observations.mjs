@@ -13,6 +13,7 @@ import {pythonOracleClaims} from "./successor-python-oracle.mjs";
 import {npmCorpusClaims,successorNpmLane} from "./successor-npm-corpus.mjs";
 import {systemCorpusClaims} from "./successor-system-corpus.mjs";
 import {scriptedCorpusClaims,scriptedCorpusLane} from "./successor-scripted-corpus.mjs";
+import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-field-witnesses.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -114,11 +115,20 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		["rust","cargo-corpus-hosted.json","41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e",16596854171,332989332,"sha256:ae91c884f45f3733925138402369ca66ae9eb97bec34d8404d177e15a182c797"]
 		, ["dotnet","nuget-corpus-hosted.json","c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5",16596824770,317757363,"sha256:0db809991a54a7bbf9fe9dd641d3e952192656ae3f5d0a47fd725d98ac0ea4b9"]
 	];
+	const parents={"jvm-structured-corpus": jvm};
 	for(const [profile,file,digest,id,bytes,zip] of systemCorpora)
 	{
 		const r=await read(file,digest);assert.deepEqual([r.product,r.hosted.id,r.hosted.bytes,r.hosted.digest],[ledger.product,id,bytes,zip]);
+		parents[profile==="dotnet"?"nuget-corpus":"cargo-corpus"]=r;
 		assert.deepEqual(r.positions,systemCorpusClaims(profile,r));for(const position of r.positions)add(position,file);
 	}
+	const payload="managed-payload-fields.json",jvmUnit="jvm-unit-restore.json",netUnit="nuget-unit-restore.json";
+	const fields=await read(payload,"63191a2d6439a8be9a22af84439dfae8060021096134fd5fcf07f63051f41b73");
+	for(const id of managedPayloadPositions(fields,parents))add(id,payload);
+	const ju=await read(jvmUnit,"acffa621dcc6902d9e47d7182082320be4d93104a1b64233a7bea31299fcaa34");
+	for(const id of managedUnitPositions(ju,jvm,"jvm"))add(id,jvmUnit);
+	const nu=await read(netUnit,"b66090ecfdf1ac18f50816717ab9f75c12cf518d7f590dab4ec11d3ce168c0ae");
+	for(const id of managedUnitPositions(nu,parents["nuget-corpus"],"dotnet"))add(id,netUnit);
 	const scriptedCorpora=[
 		["python","pypi-corpus-hosted.json","c1a3e8c8867849dab3af85a7de238478a13d600a5dada617afa2518646b54e6d",48929744331,150488809134,16597932582,317396947,"sha256:fa9c9495cc3859b6cea4117df54fb76a90fb14657ff32a71a1c4ff775b7ebeb1"]
 		, ["ruby","rubygems-corpus-hosted.json","f3a5d39da8356ed4c572c2a2c419f5bc5af79b7437a6e5a90d8687de1c20bf49",48930025283,150489737164,16598442184,309697536,"sha256:c15a3ecda1eaa92e5d5ec1ddf3dc5c2214c4f8642a6dd7984280389bf05275fc"]

@@ -12,13 +12,23 @@ import {archiveDigest} from "./lib/candidate-oracle-handoff.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {unitCallbackContract,unitRoutes,unitImage} from "./lib/candidate-jvm-unit.mjs";
 import {checkDotnetUnitLog} from "./lib/candidate-dotnet-unit.mjs";
+import {systemCorpusClaims} from "./lib/successor-system-corpus.mjs";
 
-const [zipArg,sdkArg,dest,...extra]=process.argv.slice(2);assert.ok(dest && !extra.length,"Expected original ZIP, stock .NET SDK directory, new receipt");
+const args=process.argv.slice(2),successor=args[0]==="--successor";if(successor)args.shift();
+const [zipArg,sdkArg,dest,...extra]=args;assert.ok(dest && !extra.length,"Expected original ZIP, stock .NET SDK directory, new receipt");
 const zip=await realpath(zipArg),sdk=await realpath(sdkArg),output=resolve(dest);
 const root=fileURLToPath(new URL("../",import.meta.url)),dir=join(root,"docs/evidence/candidate-226b7fe8"),fixtures=join(root,"tests/fixtures/candidate-unit-consumers");
-const baseBytes=await readFile(join(dir,"nuget-corpus.json")),base=JSON.parse(baseBytes),ledger=JSON.parse(await readFile(join(dir,"ledger.json")));
-assert.equal(sha256(baseBytes),ledger.nugetCorpus.sha256);assert.equal(base.candidate,corpusCandidate);assert.equal(base.scope,"direct-nuget-corpus");assert.deepEqual(base.failures,[]);
-const a=base.hosted.artifact;assert.equal("sha256:"+await archiveDigest(zip),a.apiDigest);assert.equal("sha256:"+a.sha256,a.apiDigest);
+const baseBytes=await readFile(successor?join(root,"docs/evidence/successor-c601940/nuget-corpus-hosted.json"):join(dir,"nuget-corpus.json")),base=JSON.parse(baseBytes);
+if(successor)
+{
+	assert.equal(sha256(baseBytes),"c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5");assert.deepEqual(systemCorpusClaims("dotnet",base),base.positions);
+}
+else
+{
+	const ledger=JSON.parse(await readFile(join(dir,"ledger.json")));assert.equal(sha256(baseBytes),ledger.nugetCorpus.sha256);assert.equal(base.candidate,corpusCandidate);assert.equal(base.scope,"direct-nuget-corpus");assert.deepEqual(base.failures,[]);
+}
+const a=successor?{id: base.hosted.id,apiDigest: base.hosted.digest,sha256: base.hosted.digest.slice(7)}:base.hosted.artifact;
+assert.equal("sha256:"+await archiveDigest(zip),a.apiDigest);assert.equal("sha256:"+a.sha256,a.apiDigest);
 const members=new Set(execFileSync("unzip",["-Z1",zip],{encoding: "utf8"}).trimEnd().split("\n"));
 const docker=(args,timeout=90000)=>execFileSync("docker",args,{encoding: "utf8",timeout,maxBuffer: 2<<20}).trimEnd();
 const image=docker(["image","inspect",unitImage,"--format","{{.Id}}"]);assert.match(image,/^sha256:[a-f0-9]{64}$/u);
@@ -71,7 +81,9 @@ try
 		run(["restore","UnitCaller.csproj","--disable-parallel","--configfile",join(work,"NuGet.Config"),"-p:NuGetAudit=false"]);
 		const assets=JSON.parse(await readFile(join(project,"obj/project.assets.json")));assert.deepEqual(Object.keys(assets.libraries),["Lean.Callables/1.0.0"]);assert.deepEqual(assets.project.restore.sources,{[feed]: {}});
 		assert.equal(await archiveDigest(join(cache,"lean.callables/1.0.0/lean.callables.1.0.0.nupkg")),item.sha256);
-		run(["build","UnitCaller.csproj","--no-restore","--disable-build-servers","-c","Release","-m:1","-p:UseSharedCompilation=false","-o",client]);
+		// Do not include fresh scratch paths in the downstream assembly's portable debug identity.
+		const deterministic=successor?["-p:PathMap="+work+"=/_/unit","-p:DebugType=None","-p:DebugSymbols=false"]:[];
+		run(["build","UnitCaller.csproj","--no-restore","--disable-build-servers","-c","Release","-m:1","-p:UseSharedCompilation=false",...deterministic,"-o",client]);
 		const assembly=await archiveDigest(join(client,"LeanBridge.Callables.dll"));assert.equal(assembly,old.facts.assembly);
 		for(const [file,digest] of Object.entries(files)) assert.equal(await archiveDigest(join(client,file)),digest);
 		const compiled=await archiveDigest(join(client,"UnitCaller.dll"));await rm(work,{recursive: true});
@@ -85,7 +97,7 @@ try
 		finally
 		{if(container && /^[a-f0-9]{64}$/u.test(container)) docker(["rm","-f",container]);await rm(client,{recursive: true});}
 	}
-	const b=canonicalJson({schemaVersion: 1,candidate: corpusCandidate,scope: "installed-dotnet-unit-callback-parameter",parent: sha256(baseBytes),upload: a.id,zip: a.sha256,image,distribution: unitImage,tools: {sdk: sdkVersion,fxr,host: await archiveDigest(dotnet)},caller,routes});
+	const b=canonicalJson({schemaVersion: 1,candidate: successor?base.product:corpusCandidate,scope: successor?"successor-dotnet-unit-callback-parameter":"installed-dotnet-unit-callback-parameter",parent: sha256(baseBytes),upload: a.id,zip: a.sha256,image,distribution: unitImage,tools: {sdk: sdkVersion,fxr,host: await archiveDigest(dotnet)},caller,routes});
 	await writeFile(output,b,{flag: "wx"});console.log("Installed .NET Unit callbacks: "+sha256(b));
 }
 finally

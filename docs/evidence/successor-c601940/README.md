@@ -6,6 +6,20 @@ To check the installer against a previously verified package, run `node scripts/
 
 After the hosted run finishes, use `node scripts/replay-successor-npm-signature.mjs SUITE RUN_ID JOB_ID /path/to/c601940 receipt.json`. The replay authenticates that suite's upload, verifies both author routes and builds, reinstalls the published names in fresh applications, runs the Node and emitted TypeScript callers, and checks the hosted browser observations. An optional final argument points to a retained original ZIP; its size and SHA-256 must still match GitHub.
 
+The [managed field receipt](managed-payload-fields.json) verifies two named fields of the shipped `Structured.Payload`: Java, Kotlin, C# and Rust callers pass a Unicode string and a large natural number into Lean and compare the fields they receive back. Java and Kotlin also read the public array member `rows` and compare its contents. That is **20 field cases** across the two authoring routes. A string nested inside the array does not count as another field.
+
+The [JVM](jvm-unit-restore.json) and [.NET](nuget-unit-restore.json) receipts check a different behavior: a borrowed callback actually receives the public `Unit` value. The application throws its own exception, checks that the same exception comes back, and calls the package successfully afterward. Java, Kotlin and C# do this before and after moving the installation. Those runs count as six callback-argument cases.
+
+To reproduce, download the original artifacts from the [Maven](https://github.com/seanmorris/lean-bridge/actions/runs/48924466578), [NuGet](https://github.com/seanmorris/lean-bridge/actions/runs/48928262373) and [Cargo](https://github.com/seanmorris/lean-bridge/actions/runs/48928259196) jobs. Supply new output filenames:
+
+```sh
+node scripts/replay-candidate-payload-fields.mjs --successor "$PRODUCT_CHECKOUT" fields.json maven.zip nuget.zip cargo.zip
+LEAN_BRIDGE_MAVEN="$MAVEN_HOME/bin/mvn" node scripts/replay-candidate-jvm-unit.mjs --successor maven.zip "$JAVA_HOME" "$KOTLIN_HOME" jvm.json
+node scripts/replay-candidate-dotnet-unit.mjs --successor nuget.zip "$DOTNET_ROOT" nuget.json
+```
+
+The restore checks use the pinned Ubuntu container image, JDK 22.0.2, Kotlin 2.2.0, Maven 3.8.7 and .NET SDK 8.0.424. Before offline Maven resolution the verifier fetches only third-party tool and library files whose SHA-256 digests appear in the original run. The app's POM requests only the component. Neither restore rebuilds Lean.
+
 [coverage.json](coverage.json) compares the successor to positions that were open on the frozen release, `226b7fe8`. Each position is identified by host, type, author route and use in the public API. Multiple compilers, installation modes or builds can verify the same position; the total counts it once.
 
 To list exactly what still needs evidence, run this from the repository root:
