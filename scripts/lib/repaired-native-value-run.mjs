@@ -11,13 +11,25 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
  */
 export function checkNativeValueRun(run,page,selected)
 {
-	const suites=Object.keys(valueParents),name=s=>"native-values-"+s+"-"+workshopPackageProduct;
+	const name=s=>"native-values-"+s+"-"+workshopPackageProduct;
+	checkStagedUploadSet(run,page,Object.keys(valueParents).map(name),selected===null?null:name(selected));
+}
+/**
+ * Authenticate the closed set at completion; allow a named original to be staged while siblings run.
+ *
+ * @param run - Authoritative workflow state.
+ * @param page - Complete upload page.
+ * @param expectedNames - All permitted release artifact names.
+ * @param selected - Specific original upload, or null when closing the cohort.
+ */
+export function checkStagedUploadSet(run,page,expectedNames,selected)
+{
 	assert.equal(run.run_attempt,1);assert.equal(page.total_count,page.artifacts.length);
-	const names=page.artifacts.map(a=>a.name).sort(),expected=suites.map(name).sort();
+	const names=page.artifacts.map(a=>a.name).sort(),expected=expectedNames.toSorted();
 	assert.equal(new Set(names).size,names.length);assert.ok(names.every(n=>expected.includes(n)));
 	if(selected!==null)
-	{assert.ok(suites.includes(selected));assert.ok(names.includes(name(selected)));}
-	if(selected!==null&&run.status==="in_progress")assert.equal(run.conclusion,null);
+	{assert.ok(expected.includes(selected));assert.ok(names.includes(selected));}
+	if(selected!==null&&["in_progress","queued"].includes(run.status))assert.equal(run.conclusion,null);
 	else
 	{
 		assert.deepEqual([run.status,run.conclusion],["completed","success"]);assert.deepEqual(names,expected);

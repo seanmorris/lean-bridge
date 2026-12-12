@@ -18,6 +18,7 @@ import {nativeOracleInputPins} from "./lib/repaired-native-oracle-inputs.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {repairedNativeOracleProducer} from "./lib/repaired-native-oracle-deliveries.mjs";
 import {reinstallScriptedOracle} from "./lib/repaired-oracle-scripted-installs.mjs";
+import {checkStagedUploadSet} from "./lib/repaired-native-value-run.mjs";
 
 const [library,route,dest,...options]=process.argv.slice(2),scripted=options[0]==="--scripted-installs";
 const repair=options[0]==="--repair",scriptControl=options[0]==="--rehearse-scripting",fresh=repair||options[0]==="--rehearse-repair",[saved,...rest]=scripted||fresh||scriptControl?options.slice(1):options;
@@ -32,11 +33,11 @@ const job=only(api("runs/"+runId+"/attempts/1/jobs?per_page=100").jobs.filter(j=
 assert.deepEqual([job.run_id,job.head_sha,job.status,job.conclusion],[runId,verifier,"completed","success"]);
 for(const name of ["Compare two fresh builds and execute installed clients against the independent Lean oracle","Retain content-addressed original packages and consumer observations"])
 	assert.equal(only(job.steps.filter(s=>s.name===name)).conclusion,"success");
-const artifacts=api("runs/"+runId+"/artifacts?per_page=100").artifacts;
+const page=api("runs/"+runId+"/artifacts?per_page=100"),{artifacts}=page;
 if(fresh||scriptControl)
 {
-	assert.deepEqual([run.status,run.conclusion,job.runner_group_name],["completed","success","GitHub Actions"]);
-	assert.deepEqual(artifacts.map(a=>a.name).sort(),oracleLibraries.flatMap(l=>oracleRoutes.map(r=>"oracle-"+l+"-"+r+"-"+product)).sort());
+	assert.equal(job.runner_group_name,"GitHub Actions");
+	checkStagedUploadSet(run,page,oracleLibraries.flatMap(l=>oracleRoutes.map(r=>"oracle-"+l+"-"+r+"-"+product)),repair?"oracle-"+library+"-"+route+"-"+product:null);
 }
 const a=api("artifacts/"+only(artifacts.filter(a=>a.name==="oracle-"+library+"-"+route+"-"+product)).id);
 assert.deepEqual([a.expired,a.workflow_run.id,a.workflow_run.head_sha,a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[false,runId,verifier,tag,run.repository.id,run.repository.id]);
