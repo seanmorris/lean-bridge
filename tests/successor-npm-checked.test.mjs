@@ -5,6 +5,18 @@ import test from "node:test";
 import {checkIntervalProof} from "./fixtures/candidate-npm-consumers/callback-proof.mjs";
 import {checkedNamedSource,intervalKeys} from "../scripts/lib/successor-npm-checked-contract.mjs";
 import {namedCallbackInputs} from "../scripts/lib/successor-npm-checked-clients.mjs";
+import {checkedNpmJob,checkedNpmLane,checkedNpmRun} from "../scripts/lib/successor-npm-checked-origin.mjs";
+import {namedCallbackPositions} from "../scripts/lib/successor-npm-checked-positions.mjs";
+
+test("the two callback uploads cannot borrow an earlier fields run, a sibling suite or a different job",()=>{
+	const lanes=["callback-subtype","callback-checked-record"].map(s=>checkedNpmLane(s,checkedNpmRun,checkedNpmJob));
+	assert.notEqual(lanes[0].execution,lanes[1].execution);assert.notEqual(lanes[0].uploadStep,lanes[1].uploadStep);
+	for(const [suite,run,job] of [["callback-subtype",48947402605,150546354585],["callback-checked-record",checkedNpmRun,checkedNpmJob+1],["compounds",checkedNpmRun,checkedNpmJob]])
+	{
+		assert.throws(()=>checkedNpmLane(suite,run,job),{code: "ERR_ASSERTION"});
+		assert.throws(()=>namedCallbackPositions({suite,hosted: {run,job}}),{code: "ERR_ASSERTION"});
+	}
+});
 
 test("a non-enumerable or symbol proof key is rejected in either returned or borrowed intervals",()=>{
 	const exercise=(side,extra)=>{

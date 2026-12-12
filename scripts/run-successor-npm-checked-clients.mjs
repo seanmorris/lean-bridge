@@ -23,7 +23,14 @@ const inspect=async folder=>{
 	assert.deepEqual([comparison.candidate,comparison.suite,comparison.verifier],[control?corpusCandidate:successorNpmProduct,suite,control?npmCheckedVerifier:process.env.GITHUB_SHA]);
 	const r=await checkNamedCallbackClients({folder,inputs,lock,load,comparison,nodeOnly: dest==="--node-control"});clean();
 	if(control)
-	{console.log(suite+" historical stock install exercised on both routes; zero successor evidence");return;}
+	{
+		if(dest==="--browser-control")
+		{
+			const {installedCallbackRows}=await import("./lib/successor-npm-checked-positions.mjs");
+			console.log("Validated "+installedCallbackRows(comparison,r).length+" historical control positions");
+		}
+		console.log(suite+" historical stock install exercised on both routes; zero successor evidence");return;
+	}
 	const bytes=canonicalJson(r);await writeFile(join(folder,"named-callbacks.json"),bytes,{flag: "wx"});
 	console.log(suite+" stock callback deployments "+sha256(bytes));
 };
