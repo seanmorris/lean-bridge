@@ -7,8 +7,11 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { readClosedPackageZip } from "../../tests/helpers/closed-package-zip.mjs";
 import { copiedRecordShapes } from "./candidate-native-collection.mjs";
 import { checkJvmCorpusBuild } from "./candidate-jvm-corpus.mjs";
-import { corpusCandidate } from "./candidate-npm-corpus.mjs";
+import { corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
 import { jvmFieldOrigin } from "./candidate-native-field-origin.mjs";
+import {packetRuntimeClosure} from "./candidate-jvm-packet-replay.mjs";
+import {checkComponentOnlyMavenCaller} from "./successor-jvm-component-pom.mjs";
+import {successorJvmFieldProducer} from "./successor-jvm-field-origin.mjs";
 
 /**
  * Check which fields the actual caller reads and mutates, including the singleton Unit and nested records.
@@ -33,15 +36,18 @@ export function jvmCollectionFields(ir,host,source)
  * @param root - Authenticated, bounded Actions upload.
  * @param events - Authenticated job log lines.
  * @param cwd - Clean checkout of the candidate.
+ * @param [successorComparison] - Original collection digest from the authenticated successor job.
  */
-export async function replayJvmCollections(root,events,cwd)
+export async function replayJvmCollections(root,events,cwd,successorComparison)
 {
 	const suite="collections",base=join(root,suite),read=p=>readFile(join(root,p));
 	const raw=await read("comparison.json"),originals={};
 	const rows=await checkJvmCorpusBuild(join(base,"first"),suite);
 	assert.deepEqual(await checkJvmCorpusBuild(join(base,"second"),suite),rows);
-	assert.equal(raw.toString(),canonicalJson({candidate: corpusCandidate,verifier: jvmFieldOrigin.verifier,results: {collections: rows},failures: []}));
-	assert.deepEqual(events.filter(l=>l.startsWith("jvm-collections checked: ")),["jvm-collections checked: "+sha256(raw)]);
+	const successor=successorComparison!==undefined;
+	assert.equal(raw.toString(),canonicalJson({candidate: successor?successorNpmProduct:corpusCandidate,verifier: successor?successorJvmFieldProducer:jvmFieldOrigin.verifier,results: {collections: rows},failures: []}));
+	if(successor)assert.equal(sha256(raw),successorComparison);
+	else assert.deepEqual(events.filter(l=>l.startsWith("jvm-collections checked: ")),["jvm-collections checked: "+sha256(raw)]);
 	const test=sha256(await readFile(join(cwd,"tests/jvm-collections.test.mjs"))),reports={};
 	for(const pass of ["first","second"])
 	{
@@ -49,7 +55,8 @@ export async function replayJvmCollections(root,events,cwd)
 		assert.equal((await read(folder+"test.sha256")).toString(),test+"\n");
 		originals[pass]={tap: sha256(await read(folder+"run.tap")),report: sha256(report)};reports[pass]=JSON.parse(report).reports;
 	}
-	const {jvmCollectionConsumer}=await import(pathToFileURL(join(cwd,"tests/helpers/jvm-collection-fixture.mjs")));
+	const {jvmCollectionConsumer,jvmCollectionRejections}=await import(pathToFileURL(join(cwd,"tests/helpers/jvm-collection-fixture.mjs")));
+	const pom=successor?(await import(pathToFileURL(join(cwd,"tests/helpers/type-corpus-jvm-tools.mjs")))).jvmConsumerPom({name: "org.leanbridge:collections",version: "1.0.0"}):null;
 	const routes=[];
 	for(const row of rows)
 	{
@@ -76,6 +83,14 @@ export async function replayJvmCollections(root,events,cwd)
 				const libs=r.jvm.nativeLibraries;assert.equal(Object.keys(libs).length,4);
 				for(const [k,v] of Object.entries(libs)) assert.equal(m.files["META-INF/lean-bridge/native/linux-x64/"+k].sha256,v);
 				const facts={source: c.source,classes,fields,signatures: c.signatures,documentation: r.documentation.sourceSha256,checks: r.checks,calls: r.calls,rejected: r.rejected,checkpoints: r.faults.checkpoints,compilerRejections: c.rejections.length};
+				if(successor)
+				{
+					assert.match(r.observation.apiLocation,/\/relocated\/package\.jar$/u);
+					assert.deepEqual(r.observation.nativeLibraries,libs);
+					assert.deepEqual(r.observation.results.filter(x=>x.status==="rejected-at-compile-time").map(x=>[x.id,x.sourceSha256]),jvmCollectionRejections(h).map(x=>[x.id,sha256(x.source)]));
+					facts.closure=packetRuntimeClosure(r.jvm,{bytes: bytes.length,sha256: jar.sha256});
+					checkComponentOnlyMavenCaller(r.jvm,suite,pom,facts.closure);
+				}
 				if(pass==="first") callers[h]=facts;else assert.deepEqual(facts,callers[h]);
 			}
 		}

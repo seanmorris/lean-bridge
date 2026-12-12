@@ -20,6 +20,14 @@ node scripts/replay-candidate-dotnet-unit.mjs --successor nuget.zip "$DOTNET_ROO
 
 The restore checks use the pinned Ubuntu container image, JDK 22.0.2, Kotlin 2.2.0, Maven 3.8.7 and .NET SDK 8.0.424. Before offline Maven resolution the verifier fetches only third-party tool and library files whose SHA-256 digests appear in the original run. The app's POM requests only the component. Neither restore rebuilds Lean.
 
+The separate Java/Kotlin field job builds and installs collections, aliases and variants twice each. After that job succeeds, replay its seven original uploads with:
+
+```sh
+node scripts/replay-candidate-jvm-packet-fields.mjs --successor RUN_ID JOB_ID "$PRODUCT_CHECKOUT" jvm-fields.json
+```
+
+Use a clean checkout of `c601940` and a new output filename. The replay checks both authoring routes, the public calls and compiler refusals, the moved JAR and its resolved runtime dependencies. The verifier downloads one archive at a time. Preparing this job doesn't add installed coverage.
+
 [coverage.json](coverage.json) compares the successor to positions that were open on the frozen release, `226b7fe8`. Each position is identified by host, type, author route and use in the public API. Multiple compilers, installation modes or builds can verify the same position; the total counts it once.
 
 To list exactly what still needs evidence, run this from the repository root:

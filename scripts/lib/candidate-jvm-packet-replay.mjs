@@ -6,10 +6,11 @@ import {basename,join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
-import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
+import {corpusCandidate as candidate,successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {checkJvmCorpusBuild} from "./candidate-jvm-corpus.mjs";
 import {extendPacketClient,jvmPacketMembers} from "./candidate-jvm-container-fields.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
+import {checkComponentOnlyMavenCaller} from "./successor-jvm-component-pom.mjs";
 
 export const packetIds={run:48290197146,job:148255348498},packetVerifier="d75a52a449f34188d04a3417d187bb0bd9683d7c";
 export const packetSuites=["aliases","variants"],packetPasses=["first","second"];
@@ -19,9 +20,10 @@ export const packetOrigin={groups:["packet"],verifier:packetVerifier,workflow:"c
 	steps:["Check out the verifier","Check out the immutable candidate","Install the pinned Lean, Java and Kotlin toolchains","Verify or reconstruct the pinned Maven feed once",...packetSuites.flatMap(s=>["Execute both clean "+s+" builds",...packetPasses.map(p=>"Retain "+s+" "+p+" original handoffs"),"Retain "+s+" comparison and diagnostics"])],
 	uploads:Object.fromEntries(packetSuites.flatMap(s=>[...packetPasses,"control"].map(p=>[s+"-"+p,["candidate-jvm-packet-"+s+"-"+p+"-",p==="control"?8:180]])))};
 
-export async function frozenPacketInputs(cwd,fixture){
+export async function frozenPacketInputs(cwd,fixture,product=candidate){
+	assert.ok([candidate,successorNpmProduct].includes(product));
 	assert.ok(packetSuites.includes(fixture));const git=(...args)=>execFileSync("git",args,{cwd});
-	assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const mod=n=>import(pathToFileURL(join(cwd,"tests/helpers",n+".mjs")));
 	const alias=fixture==="aliases",short=alias?"Alias":"Variant",fn="jvm"+short;
@@ -33,8 +35,9 @@ export async function frozenPacketInputs(cwd,fixture){
 			metadata:host==="java"?null:meta.jvmKotlinMetadataConsumer(fixture),signatures:helpers[fn+"PublicChecks"](host),
 			rejections:helpers[fn+"Rejections"](host).map(r=>[r.id,sha256(r.source)])};
 	}
-	const test=sha256(git("show",candidate+":tests/jvm-"+fixture+".test.mjs"));
-	return {test,hosts,reviewed:contract[prefix+"ReviewedIr"](),exports:(alias?contract.nativeAliasSignatures:contract.cVariantSignatures()).map(x=>x.name)};
+	const test=sha256(git("show",product+":tests/jvm-"+fixture+".test.mjs"));
+	const pom=product===successorNpmProduct?(await mod("type-corpus-jvm-tools")).jvmConsumerPom({name:"org.leanbridge:"+fixture,version:"1.0.0"}):null;
+	return {test,hosts,reviewed:contract[prefix+"ReviewedIr"](),exports:(alias?contract.nativeAliasSignatures:contract.cVariantSignatures()).map(x=>x.name),pom};
 }
 
 export function packetRuntimeClosure(jvm,packageEntry){
@@ -90,6 +93,7 @@ export async function replayPacketBuild(root,fixture,inputs){
 			assert.ok(Object.keys(libs).length>=3);assert.deepEqual(j.nativeLibraries,libs);assert.deepEqual(r.observation.nativeLibraries,libs);
 			assert.match(r.observation.apiLocation,/\/relocated\/package\.jar$/u);
 			const closure=packetRuntimeClosure(j,pkg),classes={};
+			if(inputs.pom)checkComponentOnlyMavenCaller(j,fixture,inputs.pom,closure);
 			for(const n of alias?["Api","Packet"]:["Api","Packet","NestedPacket","SignalIdle","SignalData"]){
 				const b=get("org/leanbridge/"+fixture+"/"+(host==="java"?"":"kotlin/")+n+".class");assert.equal(b.readUInt32BE(0),0xcafebabe);classes[n]=sha256(b);
 			}
