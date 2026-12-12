@@ -1,0 +1,47 @@
+name: Verify installed Tariff closure fields
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installed:
+    if: github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-tariff-fields/{0}', github.sha)
+    runs-on: ubuntu-24.04
+    name: Public Tariff closure and record callers
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /scripts/
+            /schema/
+            /config/
+            /.github/actions/bounded-apt/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/successor-c601940/native-functions-hosted.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: ./.github/actions/bounded-apt
+      - name: Install downstream tools only
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake pkg-config python3
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exercise each original SDK through both installed interfaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/verify-successor-tariff-fields.mjs "$RUNNER_TEMP/observations"
+      - name: Retain Tariff downstream observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-tariff-fields-c601940973e36c37c08b118f29538180f435b2ae-${{ github.sha }}
+          path: ${{ runner.temp }}/observations/comparison.json
+          retention-days: 14
+          if-no-files-found: error
