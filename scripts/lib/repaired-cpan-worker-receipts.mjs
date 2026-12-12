@@ -40,3 +40,8 @@ export function checkIndependentCpanWorkers(r,producer,control){
 			assert.deepEqual(row[k],prior[k],row.configuration+"/"+row.mode+"/"+row.route+"/"+k);
 	}
 }
+export async function installedCpanWorkerInventory(raw,occupied){
+	assert.equal(sha256(raw),"0615a166a82de7f3f37f31a270a0db34a74780a61ff9bdcef20969034a70292f");
+	const {producer,control,ids}=await cpanWorkerReferences();checkIndependentCpanWorkers(JSON.parse(raw),producer,control);
+	for(const id of ids)assert.ok(!occupied.has(id),id);return ids;
+}

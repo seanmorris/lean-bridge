@@ -494,6 +494,8 @@ LEAN_BRIDGE_NATIVE_REPLAY_CPU=1 node scripts/reinstall-cpan-worker-application.m
 
 The third-party distributions' own test suites are skipped during installation. The acceptance checks run the actual application and error-policy tests against the installed modules. A rehearsal is not evidence for the repaired release.
 
+The [repaired Perl job](https://github.com/seanmorris/lean-bridge/actions/runs/49037245110/job/150834927138) supplied the exact archives from six builds. Its [96 verified installation traces](perl-worker-producer.json) and the [16 separate stock CPAN applications](perl-worker-installs.json) establish **20 Perl cases**. Threaded and unthreaded Perl 5.36.3 and 5.38.2 each passed both author routes and both XS modes, before and after moving the install. The application ran the original object, callback, error, cancellation and cursor checks with one automatically resolved shared runtime. Repeating a case on another ABI does not count it twice.
+
 For Tariff, each installation requests only `LeanBridge::TariffQuotes` from an offline CPAN mirror. Its package metadata selects the runtime. The installer runs the original field, host, incoming-callback and Ticket applications before and after moving the install. It tests threaded and unthreaded Perl 5.36.3 and 5.38.2, once with prebuilt XS and once compiling only the XS shim.
 
 The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49024854729/job/150794872435) reproduced both releases and completed 32 installs. A separate consumer installed all 16 combinations and matched both hosted builds on every application result. The [verified receipt](perl-tariff.json) covers **24 Perl cases**: callbacks, closures and resources. It does not claim a separate case for each ABI or install mode.
@@ -696,6 +698,8 @@ For a Subtype **inside a record**, the [field build](https://github.com/seanmorr
 The [fixed-Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/49030089952/job/150811768312) covers bounded natural numbers as direct arguments and return values. The [independent install](native-sites-fixed-fin.json) exercised both the C and C++ SDKs from each author route, including after moving the installation and putting another SDK at the old location. These eight cases do not include callbacks or record fields.
 
 The separate [callback-input run](https://github.com/seanmorris/lean-bridge/actions/runs/49034543396/job/150826167252) and [installed SDK receipt](native-sites-fin-callback-input.json) verify bounded numbers passed *to* C and C++ callbacks. On both author routes the C program passed 266 checks and the C++ program passed 260, including after relocation. These four argument positions do not establish what the callback may return.
+
+The [callback-result run](https://github.com/seanmorris/lean-bridge/actions/runs/49038449393/job/150838815283) and [four independent C and C++ installs](native-sites-fin-callback-reply.json) cover the return direction. The public clients accepted valid and absent replies, rejected out-of-bound values without running the continuation, and recovered for the next call. Both author routes passed after relocation.
 
 ## Borrowed callbacks and returned closures
 

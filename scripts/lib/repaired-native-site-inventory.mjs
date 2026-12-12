@@ -5,6 +5,8 @@ import {nativeSiteControl} from "./repaired-native-site-builds.mjs";
 import {repairedSiteOrigin,repairedSitePositions} from "./repaired-native-site-installs.mjs";
 const image="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 export const repairedNativeSitePins={
+	"fin-callback-reply":{receipt:"f2161d7139617cc0fca52de45f91a3b152a8572f146ba054e029905b17404e7f",hosted:{
+		run:49038449393,job:150838815283,attempt:1,upload:16644875464,bytes:211547874,digest:"sha256:e5a1077b964d821f867c5f732ab366105b97a18d2b23db580c0bfa3d7e40bd91",log:"4cdc086ab903c2856358f4983fa5430f95dedeb92b366edcf5f2f47abed5180f"}},
 	"fin-callback-input":{receipt:"176b23f4b3632a18b21d9f29043992beaa683b3859e3cbdab9a4c5b79c4d68f0",hosted:{
 		run:49034543396,job:150826167252,attempt:1,upload:16642398315,bytes:211689444,digest:"sha256:44ab202127e4e93e119100c44587abaa8a620956af764fa2859bbccaf1a82df7",log:"3fc0b3b62bb9e05c76f189552cc0d710ea6063c9cffeb0152614d5ace51371cc"}},
 	lists:{receipt:"1438a0f59262e3c9455e5401dc53c3b6139394131382440267f20c012c101b7e",hosted:{
