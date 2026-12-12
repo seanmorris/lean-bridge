@@ -7,6 +7,7 @@ import {finRecordReviewedIr} from "../../tests/helpers/reviewed-fin-record-fixtu
 import {finRecordRefinements,finRecordTargets} from "../../tests/helpers/fin-record-install.mjs";
 import {singleWitCallerEvidence} from "./successor-wit-container-fields.mjs";
 import {inspectWitValuePackage} from "./successor-wit-specializations.mjs";
+import {witTypeDefinition} from "./successor-wit-type.mjs";
 
 const trees={"ordinary-source": "34a10d9e1605235cbfa793719fe654159afcb667ffc6a422711419ce0a98c52f","reviewed-ir": "17838f9d76516916a7e8f5eea2d32005783ca844e236a7ccc1232508c8ca2425"};
 const name="finrecords",stem=name+"-1.0.0-wit-wasi",caller="ecea2dacf74ced2f3f22f2b66181ca791d5f6dd0d2bdecf763ed14c26f2c212c";
@@ -47,7 +48,7 @@ const signatures=doc=>{
 		assert.deepEqual([fn.kind,fn.params.length],["freestanding",1]);
 		for(const ref of [fn.params[0].type,fn.result])
 		{
-			const tile=doc.types[ref];assert.equal(tile.name,"tile");assert.deepEqual(tile.kind.record.fields.map(f=>[f.name,doc.types[f.type].kind]),["digit","count"].map(n=>[n,{list: "u32"}]));
+			const tile=witTypeDefinition(doc,ref);assert.ok([doc.types[ref].name,tile.name].includes("tile"));assert.deepEqual(tile.kind.record.fields.map(f=>[f.name,witTypeDefinition(doc,f.type).kind]),["digit","count"].map(n=>[n,{list: "u32"}]));
 		}
 	}
 };

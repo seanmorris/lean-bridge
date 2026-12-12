@@ -7,6 +7,7 @@ import {structuralSubtypeWitConfiguration,structuralSubtypeWitCaller,structuralS
 import {checkSubtypeDeclaration,configureSubtype,directSite,subtypePins} from "./candidate-direct-subtype.mjs";
 import {singleWitCallerEvidence} from "./successor-wit-container-fields.mjs";
 import {inspectWitValuePackage} from "./successor-wit-specializations.mjs";
+import {witTypeDefinition} from "./successor-wit-type.mjs";
 
 const routes={"ordinary-source": "ordinary","reviewed-ir": "reviewed"};
 const trees={"ordinary-source": "1329bbeea0acd704319141c1091e5a7b7f1ec9e2ee8a57d863c15adb988aa3b1","reviewed-ir": "cb661ecc90decb5297e209d270e8869f0ddfb6c6c53e66fb79ee6654b2f59775"};
@@ -27,7 +28,7 @@ const signatures=document=>{
 	{
 		const matches=document.interfaces.filter(i=>i.name===iface);assert.equal(matches.length,1);const fn=matches[0].functions.scalar;
 		assert.equal(Object.keys(matches[0].functions).length,12);assert.deepEqual([fn.name,fn.kind,fn.params.length],["scalar","freestanding",1]);
-		for(const ref of [fn.params[0].type,fn.result])assert.deepEqual(document.types[ref].kind,{list: "u32"});
+		for(const ref of [fn.params[0].type,fn.result])assert.deepEqual(witTypeDefinition(document,ref).kind,{list: "u32"});
 	}
 };
 const checked=singleWitCallerEvidence({name,stem,trees,contract: ()=>contract(review()),caller: route=>callers[route],value: structuralSubtypeWitCounts,sites: route=>["parameter","result"].map(site=>["wit-wasi","subtype",route,site].join("/"))});

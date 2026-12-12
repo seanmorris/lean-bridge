@@ -20,5 +20,7 @@ test("Wasmtime must expose a Nat limb list on both sides of scalar",()=>{
 	const fn={name: "scalar",kind: "freestanding",params: [{name: "arg0",type: 0}],result: 0};
 	const functions={scalar: fn,...Object.fromEntries(Array.from({length: 11},(_,i)=>["other"+i,{}]))};
 	const doc={types: [{kind: {list: "u32"}}],interfaces: ["native","api"].map(name=>({name,functions: structuredClone(functions)}))};
-	suite.signatures(doc);doc.interfaces[1].functions.scalar.result=1;doc.types.push({kind: {list: "u8"}});assert.throws(()=>suite.signatures(doc));
+	suite.signatures(doc);doc.interfaces[1].functions.scalar.result=2;doc.types.push({kind: {type: 0}},{kind: {type: 1}});suite.signatures(doc);
+	for(const bad of [{list: "u8"},{type: 2},{type: 30},{type: -1}])
+	{doc.types[1].kind=bad;assert.throws(()=>suite.signatures(doc));}
 });
