@@ -16,6 +16,7 @@ import {checkedCallbackContract} from "./candidate-npm-checked-positions.mjs";
 import {nestedNamedSites,nestedPackage,nestedSuites} from "./successor-npm-nested-contract.mjs";
 import {assertDirectProofErasureIr} from "../../tests/helpers/direct-proof-erasure-fixture.mjs";
 import {corpusPackages} from "./candidate-npm-corpus.mjs";
+import {structuralNpmArgument} from "./repaired-structural-npm.mjs";
 
 export const npmContractProfiles=["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"];
 export const npmContractSuites={
@@ -78,7 +79,7 @@ export async function npmContractArchive(dir,suite,caller,route)
 {
 	const field=Object.hasOwn(npmFieldCallers,suite),callback=Object.hasOwn(checkedNamedContracts,suite);
 	const nested=nestedSuites.includes(suite),corpus=Object.hasOwn(corpusPackages,suite);
-	const name=corpus?corpusPackages[suite][0]:suite==="direct-proof"?"direct-proof-erasure":nested?nestedPackage:callback?checkedNamedContracts[suite][0]:field?suite:suite==="fin-callbacks"?finPackage:suite==="direct-dependent" ? dependentPackage : suite==="specializations"?specializedPackage:npmContractSuites[suite].name,path=join(dir,"component-package-receipt.json"),checked=await verifyComponentPackageReceipt({receiptPath: path});
+	const name=suite==="structural-subtype"?"structuralsubtypes":corpus?corpusPackages[suite][0]:suite==="direct-proof"?"direct-proof-erasure":nested?nestedPackage:callback?checkedNamedContracts[suite][0]:field?suite:suite==="fin-callbacks"?finPackage:suite==="direct-dependent" ? dependentPackage : suite==="specializations"?specializedPackage:npmContractSuites[suite].name,path=join(dir,"component-package-receipt.json"),checked=await verifyComponentPackageReceipt({receiptPath: path});
 	const receipt=JSON.parse(await readFile(path));assert.equal(checked.package,name+"@1.0.0");
 	const read=async p=>readClosedPackageTarGz(await readFile(join(dir,receipt[p].archive)),{root: "package",maxInput: 16<<20,maxBytes: 64<<20});
 	const app=await read("package"),rt=await read("runtime");
@@ -97,13 +98,17 @@ export async function npmContractArchive(dir,suite,caller,route)
 	assert.ok(runtime.version.endsWith(runtime.leanBridge.runtimeIdentity));assert.match(runtime.leanBridge.runtimeIdentity,/^[a-f0-9]{64}$/u);
 	assert.ok(["ordinary-source","reviewed-ir"].includes(route));
 	if(field)checkJsFieldComparisons(suite,caller);
-	const positions=corpus?[]:nested?nestedNamedSites(suite,route,ir):callback?checkedCallbackContract(suite,ir).positions:field?inspectFieldPositions(suite,ir):suite==="fin-callbacks" ? finContract(ir,app.get("index.d.ts").toString()).positions : suite==="host-null" ? checkInstalledNullPositions(ir,caller) : suite==="direct-proof"?["parameter","signature"]:["signature"];
+	const positions=suite==="structural-subtype"?["parameter"]:corpus?[]:nested?nestedNamedSites(suite,route,ir):callback?checkedCallbackContract(suite,ir).positions:field?inspectFieldPositions(suite,ir):suite==="fin-callbacks" ? finContract(ir,app.get("index.d.ts").toString()).positions : suite==="host-null" ? checkInstalledNullPositions(ir,caller) : suite==="direct-proof"?["parameter","signature"]:["signature"];
 	if(suite==="direct-proof")
 	{
 		assert.equal(ir.declarations.length,1);assertDirectProofErasureIr(ir,"DirectProofErasure",[route==="ordinary-source"?"arg0":"value"]);
 		assert.equal(sha256(caller),"c58379dadc7744f6736b4fad9492af2855136993e553960de661544463cbf4b9");
 	}
 	if(suite==="direct-dependent") directDependentContract(ir,app.get("index.mjs").toString(),app.get("index.d.ts").toString());
+	if(suite==="structural-subtype"){
+		structuralNpmArgument(ir);assert.equal(sha256(caller),"b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d82d7050c9c632");
+		assert.ok(caller.includes("check(api.scalar(huge) === huge"));assert.ok(caller.includes('refused(() => api.scalar(0n), "scalar zero")'));
+	}
 	if(suite==="specializations") specializedContract(ir,app.get("index.d.ts").toString());
 	if(suite==="optional-parameter")
 	{

@@ -36,7 +36,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
  */
 export function runStrictResolvedNpmCaller(handoff,pkg,install,identity=false)
 {
-	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","host-null-demo","direct-proof-erasure","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
+	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","structuralsubtypes","host-null-demo","direct-proof-erasure","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
 	assert.ok(!identity||pkg==="callables");
 	return runInstalledTsCaller(handoff,pkg,identity,null,install);
 }
@@ -106,7 +106,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 	const checked = await verifyComponentPackageReceipt({receiptPath});
 	const isField = Object.hasOwn(fieldPackages,pkg);
 	const isProof=pkg==="direct-proof-erasure";
-	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg);
+	const contract=["host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords","structuralsubtypes",dependentPackage,specializedPackage,finPackage].includes(pkg);
 	assert.ok(nestedMode || isField || isProof || contract || ["records","callables","structured"].includes(pkg));
 	assert.equal(checked.package,pkg+"@1.0.0");
 	const receipt = JSON.parse(await readFile(receiptPath));
@@ -141,6 +141,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 		if(pkg===dependentPackage) assert.deepEqual(result,dependentOutcome);
 		else if(pkg===finPackage) assert.deepEqual(result,finOutcome);
 		else if(pkg===specializedPackage) assert.deepEqual(result,specializedNode);
+		else if(pkg==="structuralsubtypes")assert.deepEqual(result,{valid:String(1n<<100n),rejected:true,recovered:"1"});
 		else if(nestedMode==="callback-proof")
 			assert.deepEqual(result,{argument: ["hi","lo"],result: ["hi","lo"],entries: 1,replyWidth: "7",rejected: true,recovery: "0"});
 		else if(nestedMode==="callback-weight")

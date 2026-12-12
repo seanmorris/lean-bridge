@@ -39,6 +39,7 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 	const contracts={
 		"host-null": ["host-null-demo","checkHostNull",{checks: 39,rejections: 17,positions: 5,nestedOptionDistinct: true}]
 		, "direct-proof": ["direct-proof-erasure","checkDirectProofErasure",{checks: 1005,rejections: 4}]
+		, "structural-subtype": ["structuralsubtypes","checkStructuralSubtypes",{checks: 3028,rejections: 1020}]
 		, "optional-parameter": ["optional-parameters","checkOptionalParameters",{checks: 27,rejections: 7}]
 		, ...checkedNamedContracts
 	};

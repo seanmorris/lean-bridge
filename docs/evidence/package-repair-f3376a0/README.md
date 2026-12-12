@@ -815,6 +815,14 @@ The independent browser driver reads the page, worker and React applications and
 
 ## npm signatures and nullable values
 
+The last direct Subtype argument check uses `StructuralSubtypes.scalar`. Its argument is a Lean positive natural number, not a record containing one. The [structural npm producer](https://github.com/seanmorris/lean-bridge/actions/runs/49021491664/job/150783946536) builds both author routes twice and exercises the original public applications. To independently verify a completed run:
+
+```sh
+node scripts/reinstall-repaired-structural-npm.mjs "$PRODUCT" "$scratch/structural-npm.json"
+```
+
+The replay checks the parameter's refinement in the packaged binding IR, installs the component by name, and runs the JavaScript, strict TypeScript, page, worker and React clients. The typed client sends a 101-bit natural, checks that zero is rejected, and successfully calls the same component again. No coverage is inferred from a projection of a Subtype result or from a refined field inside a record.
+
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
 
 The producer builds the locked engine and shared Wasm runtime once for all five suites. The application installs the component by name; npm brings in the shared runtime. The qualification checks strict TypeScript and plain JavaScript plus page, React and worker calls in Chromium, Firefox and WebKit. The independent replay reinstalls the two Node clients and verifies each retained browser's actual execution, assets and recovery phases.
