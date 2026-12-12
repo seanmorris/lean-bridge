@@ -575,6 +575,17 @@ The [independent repaired installations](jvm-worker-installs.json) add 40 positi
 
 ## Managed ownership
 
+The WIT/WASI ownership lane has two independent consumers: a CMake application and a pkg-config application. The [historical controls](owned-wit-install-controls.json) exercised both against the four ordinary/reviewed, full/result-only SDKs. Each full caller ran 928 checks; each result-only caller ran 14. After relocation the loader selected all six libraries from the moved SDK, even when the original location was occupied again.
+
+To rerun these installations, set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the immutable C toolchain image recorded in the receipt. Use a new output path for each run:
+
+```sh
+node scripts/reinstall-owned-wit.mjs --controls "$scratch/wit-controls.json"
+node scripts/reinstall-owned-wit.mjs --repair "$scratch/wit-repaired.json"
+```
+
+The repaired command requires the [pinned hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/49020360161/job/150780266718) to finish successfully. It authenticates both cache-disabled builds and their original uploads before installing the four SDKs. The controls alone do not qualify the repair.
+
 The separate managed ownership producer uses the original .NET, JVM and native PHP clients. Each ecosystem builds its full and result-only packages from both ordinary and reviewed projects, twice. The observer checks the original compiler arguments, turns caching off, and records the resulting source tree, binding, archive receipt and real output directory. Run `node scripts/run-candidate-managed-owned-checks.mjs --repair "$PRODUCT" --preflight` to verify all 12 author selections. These producer checks do not qualify a managed package until its own upload and installations are verified.
 
 Authenticate the [NuGet producer](https://github.com/seanmorris/lean-bridge/actions/runs/49016462448/job/150767670913) after it completes, then use its four packages as a downstream C# developer would. Choose a local x86-64 Linux image with glibc 2.38 or newer and ICU. The verifier supplies only the original application and .NET shared framework to the offline container.

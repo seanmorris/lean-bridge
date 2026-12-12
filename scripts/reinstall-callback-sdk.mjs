@@ -41,8 +41,8 @@ if(r.tariffFields)
 }
 if(r.ownership)
 {
-	assert.ok(!stock);assert.ok(["c","cpp"].includes(r.profile)&&["full","result-only"].includes(r.ownership));
-	const full=r.ownership==="full",count=r.profile==="c"?(full?928:14):(full?197:3);assert.equal(count,r.checks);
+	assert.ok(!stock);assert.ok(["c","cpp","wit-wasi"].includes(r.profile)&&["full","result-only"].includes(r.ownership));
+	const full=r.ownership==="full",count=r.profile==="cpp"?(full?197:3):(full?928:14);assert.equal(count,r.checks);
 	stock={ownerSanitizer: full&&r.profile==="cpp",normalize: out=>{assert.equal(out,"owned-checked-record-"+(full?"":"result-only-")+r.profile+":"+count+"\n");return out;}};
 }
 process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));
