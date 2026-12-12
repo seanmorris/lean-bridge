@@ -598,6 +598,8 @@ The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/
 
 The [scalar Subtype run](https://github.com/seanmorris/lean-bridge/actions/runs/49029205600/job/150808893170) qualifies direct parameters and returns on both author routes in C and C++. The [four independent SDK installs](native-sites-subtype-scalar.json) passed 4,049 checks in each C application and 4,047 in each C++ application, with the moved SDK selected even after reoccupying its old prefix. These **eight positions** do not cover a Subtype inside a record.
 
+For a Subtype **inside a record**, the [field build](https://github.com/seanmorris/lean-bridge/actions/runs/49030371040/job/150812672540) and its [independent installations](native-sites-subtype-field.json) passed 3,714 C checks and 1,314 C++ checks on each author route. These are four field positions, separate from the eight scalar Subtype positions above.
+
 ## Fixed bounds in C and C++
 
 The [fixed-Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/49030089952/job/150811768312) covers bounded natural numbers as direct arguments and return values. The [independent install](native-sites-fixed-fin.json) exercised both the C and C++ SDKs from each author route, including after moving the installation and putting another SDK at the old location. These eight cases do not include callbacks or record fields.

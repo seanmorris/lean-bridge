@@ -5,6 +5,8 @@ import {nativeSiteControl} from "./repaired-native-site-builds.mjs";
 import {repairedSiteOrigin,repairedSitePositions} from "./repaired-native-site-installs.mjs";
 const image="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 export const repairedNativeSitePins={
+	"subtype-field":{receipt:"a1c44f17c5f6493f25799aae4fe0fdaf72dc756d915d95cdd326d87bf8121952",hosted:{
+		run:49030371040,job:150812672540,attempt:1,upload:16641450588,bytes:218926030,digest:"sha256:c46429d19ac1715706a8225a2b5d5ebd2b10e5689a15e0c664d91c5725d77044",log:"9da096df68ccc279c9adc4adc027fa5b44c26aca45512ce32573e50d5f9fa30d"}},
 	"fixed-fin":{receipt:"c9dc2adacaca76148b1d1062c5516bb2ea86ddcb9e12f0bd3da90f4a463bd31c",hosted:{
 		run:49030089952,job:150811768312,attempt:1,upload:16640921485,bytes:211397611,digest:"sha256:a81d1cb5f1da206eed4b1b584d1d1a965c4e3085230a5ceb744b13e7a7b814d4",log:"da73e27bb60b746c6a0f90e359db7f3e3d6359bf17351c2b9275e366ca3afd4b"}},
 	"nested-records":{receipt:"cf2747f4efabd8cf3fc0bfd8a07818d13bd6a1cb9b404d9ed7f2fd9da6cb6217",hosted:{
