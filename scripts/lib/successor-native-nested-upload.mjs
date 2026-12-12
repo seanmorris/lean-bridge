@@ -9,6 +9,7 @@ import {inspectNestedSdk,nestedDeploymentPositions,nestedHosts,nestedProduct,nes
 import {inspectSubtypeSite,subtypeSiteFamily,subtypeSitePositions} from "./successor-native-subtype-sites.mjs";
 import {checkSpecializationControls,inspectSpecializations,specializationSdkPositions,specializationTrees} from "./successor-native-specializations.mjs";
 import {containerSpec} from "./successor-native-container-sites.mjs";
+import {fixedFinSpec} from "./successor-fixed-fin-sdk.mjs";
 
 export const nestedSdkLane={
 	verifier: "cfe57d689e76d6f1c527d414bc8de7f912581922"
@@ -37,6 +38,11 @@ const fieldJobs={aliases: [48904070039,150402285484],lists: [48904432102,1504035
 export function stockSdkReplaySpec(suite)
 {
 	if(suite==="nested-records")return {lane: nestedSdkLane,scope: "successor-stock-nested-records",trees: nestedTrees,label: "Nested SDK",inspect: inspectNestedSdk,positions: nestedDeploymentPositions};
+	if(suite==="fixed-fin")
+	{
+		const lane={...nestedSdkLane,verifier: "f6ab42c3391810a647a9b100652b4a1faeea8631",run: 48908482405,job: 150417457165,tag: "unified-fixed-fin",only: "native-fixed-fin",title: "fixed-fin – stock pkg-config and CMake"};
+		return {lane,scope: "successor-stock-fixed-fin",trees: fixedFinSpec.pins,label: "fixed-fin SDK",inspect: fixedFinSpec.inspect,positions: fixedFinSpec.positions};
+	}
 	if(Object.hasOwn(fieldJobs,suite))
 	{
 		const [run,job]=fieldJobs[suite],{pins,inspect,positions}=containerSpec(suite);
@@ -87,7 +93,7 @@ export async function replayNestedSdk(root,events,read,suite="nested-records")
 		assert.deepEqual(rows,c.rows);assert.deepEqual(deployments[pass].map(hash),c.trials[pass]);
 	}
 	const comparison=sha256(raw);order.push(label+" paired "+comparison);
-	assert.deepEqual(events.filter(s=>/^(?:Nested|subtype-scalar|subtype-field|specializations|aliases|lists) SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
+	assert.deepEqual(events.filter(s=>/^(?:Nested|subtype-scalar|subtype-field|specializations|aliases|lists|fixed-fin) SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	return {...c,comparison,deployments,positions: await spec.positions(c.rows)};
 }
 /**

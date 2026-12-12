@@ -27,6 +27,8 @@ export function fixedFinPositions(rows)
 		for(const r of rr)
 		{
 			const h=r.profile,checks=directFinChecks[h];assert.deepEqual([r.tree,r.caller,r.sites,r.checks,r.stdout],[pins[route],directFinCallers[h],sites,checks,sha256("fin-ok:"+checks+"\n")]);
+			const components=r.libraries.filter(n=>/^libcomponent_[0-9a-f]{20}\.so$/u.test(n));assert.equal(components.length,1);
+			assert.deepEqual(r.libraries,[...components,"libnative_fin.so","liblean_bridge_native.so","libleanshared.so",...h==="c"?["libgmp.so.10","libnative_fin_gmp.so"]:[]].sort());
 			assert.equal(r.archive.path,"archives/"+name+"-1.0.0-"+h+".tar.gz");assert.ok(Number.isSafeInteger(r.archive.bytes)&&r.archive.bytes>0);
 			for(const v of [r.archive.sha256,r.header,r.manifest,r.model,r.binding,r.receipt,r.runtime])assert.match(v,/^[0-9a-f]{64}$/u);
 			for(const pos of ["parameter","result"])ids.push([h,"fin",r.path,pos].join("/"));
