@@ -16,7 +16,7 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-assert.ok(!mode||(mode==="--successor"&&lane==="jvm-corpus"));
+assert.ok(!mode||(mode==="--successor"&&["jvm-corpus","dotnet-corpus","rust-corpus"].includes(lane)));
 const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
@@ -49,7 +49,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 		try
 		{
 			await mkdir(folder,{recursive: true});
-			const namedExample=lane==="jvm-structured"||(mode==="--successor"&&fixture==="structured-callables");
+			const namedExample=lane==="jvm-structured"||(mode==="--successor"&&lane==="jvm-corpus"&&fixture==="structured-callables");
 			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample);
 			const input = git("show",product+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
