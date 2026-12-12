@@ -43,6 +43,7 @@ import {repairedJvmWorkerPositions} from "./lib/repaired-jvm-worker-inventory.mj
 import {repairedManagedNugetPositions,repairedManagedOwnedPositions} from "./lib/repaired-managed-owned-inventory.mjs";
 import {repairedOwnedWitPositions} from "./lib/repaired-owned-wit-installs.mjs";
 import {repairedWitObjectPositions} from "./lib/repaired-wit-object-installs.mjs";
+import {repairedRecursiveInstalls} from "./lib/repaired-recursive-sdk.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -159,6 +160,8 @@ const ownedWit=await bytes("owned-wit.json");assert.equal(sha256(ownedWit),"9c24
 current.push(...await repairedOwnedWitPositions(await bytes("owned-wit-install-controls.json"),ownedWit,new Set(current)));
 const witObjects=await bytes("wit-objects.json");assert.equal(sha256(witObjects),"9df29730eb5b22cf38060e2193940640b9db983719b169d9f13250b325a7ae0e");
 current.push(...await repairedWitObjectPositions(await bytes("../successor-c601940/wit-objects-hosted.json"),witObjects,new Set(current)));
+const recursiveSDK=await bytes("native-recursive-sdk.json");assert.equal(sha256(recursiveSDK),"854b08df2094abf43557ec7d885bd6c18248e44ad56ea20f1d48ee4756cae1e3");
+const recursiveSites=await repairedRecursiveInstalls(JSON.parse(recursiveSDK));assert.ok(recursiveSites.every(k=>!current.includes(k)));current.push(...recursiveSites);
 for(const suite of ["direct-proof","nested-records"]){
 	const name="npm-"+suite;
 	current.push(...repairedRecordInventory(suite,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set(current)).positions);

@@ -544,6 +544,14 @@ node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scra
 
 ## Application functions in the installed C, C++ and Wasmtime SDKs
 
+**Recursive C and C++ values.** The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49023388464/job/150790099865) reproduced four SDKs from ordinary and reviewed sources. The [independent offline installations](native-recursive-sdk.json) compiled the same public callers with pkg-config and CMake. C ran 10,207 checks and C++ ran 14,073 per caller execution, including recursive arguments, results and callbacks. After moving each installation, the applications selected the moved libraries even when the old path contained another copy. These installations qualify 24 recursive and alias positions, not a recursive record field.
+
+```sh
+# Use an immutable downstream Linux image with node, cc, c++, cmake, pkg-config and readelf.
+LEAN_BRIDGE_NATIVE_REPLAY_IMAGE="$image" node scripts/check-successor-recursive-sdk-upload.mjs \
+  --repair "$scratch/recursive-native-sdk.json"
+```
+
 The repaired product contains the original native function application test and its public C and C++ callers. The verifier checks the producer, schema, fixture and installation helper identities, then regenerates both Lean author trees before building. To run that preflight without invoking the compiler:
 
 ```sh
