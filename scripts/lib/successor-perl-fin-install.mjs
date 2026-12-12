@@ -133,3 +133,32 @@ export async function resolvedFinBatch(parent,pairs,root,events)
 	assert.deepEqual(await nativeArtifactPaths(root),files.sort());
 	return {scope: "component-only-resolved-perl-fin",product: parent.product,parent: parentFinReceipt,upload: parent.hosted,installs};
 }
+
+/**
+ * Join a stock cpanm resolution to both original builds, adding corroboration
+ * to the existing callback-result positions rather than new ABI-shaped cells.
+ *
+ * @param r - Receipt from the separately authenticated resolver job.
+ * @param p - Original callback replies and repeat-build evidence.
+ */
+export function resolvedFinPositions(r,p)
+{
+	const ids=verifiedPerlFinPositions(p),h=r.hosted,b=r.verified;
+	assert.deepEqual([r.scope,r.product,r.verifier,h.run,h.job,h.upload,h.attempt],["authenticated-stock-cpan-fin-installs",p.product,"78dab4114cc135bcac6695374f5dc4049581305c",48939843112,150521856376,16602112592,1]);
+	assert.deepEqual([h.bytes,h.digest],[126147,"sha256:05c721ba5be5e03b202d3b42eaea9f861f08ea04987a485217f7c70c45847f67"]);
+	assert.equal(hash(p),parentFinReceipt);assert.deepEqual([b.scope,b.product,b.parent,b.upload],["component-only-resolved-perl-fin",p.product,parentFinReceipt,p.hosted]);
+	const expected=["ordinary","reviewed"].flatMap(route=>perlProofConfigs.flatMap(abi=>perlProofModes.map(mode=>[route,abi,mode])));
+	assert.deepEqual(b.installs.map(i=>[i.route,i.abi,i.mode]),expected);
+	for(const i of b.installs)
+	{
+		for(const k of ["files","report","interpreter","resolution","observation"])assert.match(i[k],/^[a-f0-9]{64}$/u);
+		const both=p.report.runs.filter(o=>o.route===i.route&&o.abi===i.abi&&o.mode===i.mode);
+		assert.deepEqual(both.map(o=>o.pass),["first","second"]);
+		for(const o of both)
+		{
+			assert.equal(i.observation,o.observations);
+			for(const role of ["component","runtime"])assert.deepEqual([i.traces[role].archive,i.traces[role].operation],[o.archives[role],o.traces[role].operation]);
+		}
+	}
+	return ids;
+}
