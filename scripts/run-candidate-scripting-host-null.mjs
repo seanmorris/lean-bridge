@@ -11,8 +11,10 @@ import {installedNullPositions} from "./lib/candidate-npm-contracts.mjs";
 import {perlProofConfigs,perlProofModes} from "./lib/candidate-perl-proof.mjs";
 import {runScriptingNullLanguage,runScriptingNullPerl} from "./lib/candidate-scripting-null-clients.mjs";
 import {scriptingNullAuthor,scriptingPositions,scriptingRoutes,scriptingTargets} from "./lib/candidate-scripting-null-author.mjs";
+import {checkScriptingNullInputs,checkScriptingNullBuildRoots} from "./lib/repaired-scripting-null-inputs.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,destination,toolchains,...rest]=successor?args.slice(1):args;assert.ok(checkout && destination && (toolchains || destination==="--preflight") && !rest.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const {load,inputs,review,reviewSha,callers,semantic,configure}=await scriptingNullAuthor(cwd,p=>git("show",candidate+":"+p));
@@ -22,6 +24,7 @@ try
 finally
 {await rm(trial,{recursive: true});}
 assert.notEqual(trees.ordinary,trees.reviewed);
+if(repair)checkScriptingNullInputs(inputs,trees,reviewSha);
 if(destination==="--preflight")
 {console.log("Pinned scripting HostNull fixture, route trees and review:",trees,reviewSha);process.exit(0);}
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -36,17 +39,24 @@ const version=(cmd,args)=>execFileSync(cmd,args,{encoding: "utf8"}).trim(),tools
 assert.deepEqual(tools.python,["3.11.18","3.12.16"]);assert.match(tools.ruby,/^ruby 3\.3\.12 /u);
 for(const config of perlProofConfigs) tools.perl.push(await probeCheckedRecordPerl(config,commands[config],output));
 assert.equal(new Set(tools.perl.map(t=>t.executableSha256)).size,4);
-const save=(dir,n,o)=>writeFile(join(dir,n),canonicalJson(o),{flag: "wx"}),owner=semantic(review),all=[];
+const save=(dir,n,o)=>writeFile(join(dir,n),canonicalJson(o),{flag: "wx"}),owner=semantic(review),all=[],roots={};
 for(const route of scriptingRoutes)
 {
 	const dir=join(output,route),handoff=join(dir,"handoff");await mkdir(dir);let receipt;const builds=[];
+	roots[route]=[];
 	for(const pass of ["first","second"])
 	{
 		const scratch=await mkdtemp(join(tmpdir(),"lb-scripting-null-build-")),project=join(scratch,"author"),release=join(scratch,"release");
 		try
 		{
 			const {tree,cfg}=await configure(project,route);assert.equal(tree,trees[route]);
-			const compiled=await buildCanonicalProject({projectRoot: project,outputRoot: release,targets: Object.keys(scriptingTargets),environment: env,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			const cache={policy: "off",directory: null};
+			const compiled=await buildCanonicalProject({projectRoot: project,outputRoot: release,targets: Object.keys(scriptingTargets),environment: env,cache}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			if(repair)
+			{
+				const where={pass,author: sha256(await realpath(project)),release: sha256(await realpath(release)),cache};roots[route].push(where);
+				console.log(route+" "+pass+" independent scripting build "+sha256(canonicalJson(where)));
+			}
 			const raw=await readFile(join(release,"native/component/model.json")),m=JSON.parse(raw);
 			assert.deepEqual(installedNullPositions(m.bindingIr),scriptingPositions);assert.equal(semantic(m.bindingIr),owner);
 			assert.equal(m.bindingIrSha256,compiled.bindingIrSha256);assert.equal(m.sourceIdentity.sourceTreeSha256,tree);
@@ -76,7 +86,8 @@ for(const route of scriptingRoutes)
 		const r=await runScriptingNullPerl({load,configuration,command: commands[configuration],mode,handoff,packages: receipt.packages.filter(p=>p.target==="cpan"),caller: callers.perl,output: join(dir,"installs",configuration,mode),resolveComponent: successor?resolveCpanComponent:null});runs.perl.push(r);
 		console.log(route+" "+configuration+" "+mode+" installed and relocated "+sha256(canonicalJson(r)));
 	}
-	const compare={schemaVersion: 1,candidate,verifier,route,inputs,reviewSha,tools,builds,runs};await save(dir,"comparison.json",compare);
+	const compare={schemaVersion: 1,candidate,verifier,route,inputs,reviewSha,tools,builds,runs,...repair?{roots: roots[route]}:{}};await save(dir,"comparison.json",compare);
 	console.log(route+" verified scripting HostNull "+sha256(canonicalJson(compare)));all.push(builds[0]);clean();
 }
 assert.notEqual(all[0].receipt,all[1].receipt);assert.notEqual(all[0].binding,all[1].binding);
+if(repair)checkScriptingNullBuildRoots(roots);

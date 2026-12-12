@@ -6,6 +6,7 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkNamedNullInstall,namedNullWheelReport} from "../scripts/lib/successor-scripting-null-install.mjs";
 import {successorScriptingNullPositions} from "../scripts/lib/successor-scripting-null-positions.mjs";
+import {checkScriptingNullInputs,checkScriptingNullBuildRoots} from "../scripts/lib/repaired-scripting-null-inputs.mjs";
 
 test("reopened HostNull uploads establish thirty positions, without substituting sibling installers",()=>{
 	const path="docs/evidence/successor-c601940/scripting-host-null-hosted.json";let bytes;
@@ -15,6 +16,9 @@ test("reopened HostNull uploads establish thirty positions, without substituting
 	{if(e.code!=="ENOENT")throw e;bytes=execFileSync("git",["show","HEAD:"+path]);}
 	assert.equal(sha256(bytes),"1240934f7863deb905896dc0122e15720db7180f71d1cb73a2dbde991a7b9476");
 	const r=JSON.parse(bytes),keys=successorScriptingNullPositions(r);
+	const trees=Object.fromEntries(r.rows.map(row=>[row.route,row.builds[0].tree])),{inputs,reviewSha}=r.rows[0];
+	checkScriptingNullInputs(inputs,trees,reviewSha);assert.throws(()=>checkScriptingNullInputs(inputs,{...trees,ordinary: trees.reviewed},reviewSha));
+	for(const k of Object.keys(inputs))assert.throws(()=>checkScriptingNullInputs({...inputs,[k]: "0".repeat(64)},trees,reviewSha));
 	for(const host of ["python","ruby","perl"])assert.equal(keys.filter(k=>k.startsWith(host+"/host-null/")).length,10);
 	for(const alter of [
 		row=>{row.runs.python[1].resolution=row.runs.python[0].resolution;}
@@ -28,6 +32,17 @@ test("reopened HostNull uploads establish thirty positions, without substituting
 		row.comparison=sha256(canonicalJson({schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,inputs,reviewSha,builds,runs,tools}));
 		assert.throws(()=>successorScriptingNullPositions(bad));
 	}
+});
+
+test("the four scripting builds must use separate real paths and cannot reuse a cache",()=>{
+	const root=(route,pass)=>({pass,author: sha256(route+pass+"src"),release: sha256(route+pass+"out"),cache: {policy: "off",directory: null}});
+	const roots=Object.fromEntries(["ordinary","reviewed"].map(route=>[route,["first","second"].map(pass=>root(route,pass))]));
+	checkScriptingNullBuildRoots(roots);
+	for(const change of [
+		r=>{r.reviewed[1].author=r.ordinary[0].release;}
+		, r=>{r.ordinary[1].cache.directory="/shared";}
+		, r=>{r.ordinary.pop();}
+	]) {const bad=structuredClone(roots);change(bad);assert.throws(()=>checkScriptingNullBuildRoots(bad));}
 });
 
 test("pip selects one exact non-yanked wheel by requirement from the closed feed",()=>{
