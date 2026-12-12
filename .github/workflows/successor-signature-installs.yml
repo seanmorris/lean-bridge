@@ -12,7 +12,8 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-specialized-wit/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fixed-fin-wit/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fields-wit-aliases/{0}', github.sha) ||
-       github.event.ref == format('ci/vo1224-unified-fields-wit-lists/{0}', github.sha))
+       github.event.ref == format('ci/vo1224-unified-fields-wit-lists/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fields-wit-variants/{0}', github.sha))
     name: >-
       ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'Proof erasure in C, C++ and Wasmtime' ||
@@ -20,6 +21,7 @@ jobs:
           startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'Fixed Fin bounds in Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-aliases/') && 'Installed Wasmtime alias record fields' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-lists/') && 'Installed Wasmtime list record fields' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-variants/') && 'Installed Wasmtime variant record fields' ||
           'Optional arguments in C, C++ and Wasmtime' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
@@ -38,6 +40,7 @@ jobs:
             startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'fixed-fin-wit' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-aliases/') && 'fields-wit-aliases' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-lists/') && 'fields-wit-lists' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-variants/') && 'fields-wit-variants' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'specialized-wit' || 'native-defaults' }}
       LEAN_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"

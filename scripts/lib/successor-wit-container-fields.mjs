@@ -1,16 +1,19 @@
 /** @file Exercise the original Wasmtime Packet callers, tying their changed field to the installed component's public type. */
 import assert from "node:assert/strict";
+import {appendFile,copyFile,cp,mkdir} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeAliasReviewedIr,nativeAliasSignatures} from "../../tests/helpers/native-alias-fixture.mjs";
 import {listReviewedIr,listSignatures} from "../../tests/helpers/list-fixture.mjs";
 import {checkWitAliasManifest,validateWitAliasSignatures,witAliasConsumer} from "../../tests/helpers/wit-alias-fixture.mjs";
 import {validateWitListSignatures,witListConsumer} from "../../tests/helpers/wit-list-fixture.mjs";
+import {checkWitVariantManifest,validateWitVariantSignatures,witVariantConsumer,witVariantReviewedIr,witVariantSignatures} from "../../tests/helpers/wit-variant-fixture.mjs";
 import {containerMemberContract} from "./candidate-native-container-fields.mjs";
+import {variantPacketFields} from "./candidate-variant-packet-fields.mjs";
 import {inspectWitValuePackage} from "./successor-wit-specializations.mjs";
 
 // Public source trees, caller digests and expected observations match the original
-// wit-{aliases,lists}-20260921 receipts. Those older results are not successor evidence.
+// wit-{aliases,lists,variants}-20260921 receipts. Those older results are not successor evidence.
 const suites={
 	aliases: {
 		module: "Aliases",folder: "native-aliases"
@@ -21,6 +24,7 @@ const suites={
 		, outcome: {checks: 409138,calls: 2653,rejections: 43,aliases: 27}
 		, makeReview: nativeAliasReviewedIr,exports: nativeAliasSignatures
 		, source: witAliasConsumer,signatures: validateWitAliasSignatures
+		, manifest: checkWitAliasManifest,shape: "alias"
 	}
 	, lists: {
 		module: "Lists",folder: "npm-lists"
@@ -30,7 +34,19 @@ const suites={
 		, document: "c96dd2a962a7034e806902705fd0ac23d0f208d2a51f66b2bf0a9b4e18f61ee3"
 		, outcome: {checks: 721296,calls: 2651,rejections: 60}
 		, makeReview: listReviewedIr,exports: listSignatures
-		, source: witListConsumer,signatures: validateWitListSignatures
+		, source: witListConsumer,signatures: validateWitListSignatures,shape: "list"
+	}
+	, variants: {
+		module: "Variants",folder: "native-variants",shape: "variant"
+		, modules: ["Variants","Variants.Extra","WitVariants"]
+		, trees: {"ordinary-source": "fb68c45fa449b33048139aa83cbcca82142363ad1a111993c41377392afe01fc","reviewed-ir": "330d49b3599fc8eb53f0d9af66a78ea3a33852e648c5292252e4eeed442fd465"}
+		, lean: "b1ea2c169d60cb150f5f875067f6e872157e58c66a511cef052ba9ddf5630255"
+		, caller: "6ba07ce06b8a1fd6ff2377778502e79398beea788f7b1126f8aea0616e6c3318"
+		, document: "0710b16ec5371f20ffc215979e63c84c6eb6941a862073662b940b16253197cd"
+		, outcome: {checks: 476219,calls: 1936,rejections: 53,families: 10,constructors: 281,wideCases: 257}
+		, makeReview: witVariantReviewedIr,exports: witVariantSignatures
+		, source: witVariantConsumer,signatures: validateWitVariantSignatures
+		, manifest: checkWitVariantManifest
 	}
 };
 const hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),hash=v=>sha256(canonicalJson(v));
@@ -44,16 +60,27 @@ export function witContainerFields(name)
 	assert.ok(Object.hasOwn(suites,name));const spec=suites[name],{trees}=spec,stem=name+"-1.0.0-wit-wasi";
 	const review=()=>{const ir=spec.makeReview();assert.equal(hash(ir),spec.document);return ir;};
 	const config=route=>{
-		assert.ok(Object.hasOwn(trees,route));return {schemaVersion: 1,modules: [spec.module],targets: {"wit-wasi": {name,version: "1.0.0"}},...route==="ordinary-source"?{exports: spec.exports.map(s=>s.name)}:{}};
+		assert.ok(Object.hasOwn(trees,route));return {schemaVersion: 1,modules: spec.modules??[spec.module],targets: {"wit-wasi": {name,version: "1.0.0"}},...route==="ordinary-source"?{exports: spec.exports.map(s=>s.name)}:{}};
+	};
+	const prepare=async(root,project,route,save)=>{
+		const fixtures=join(root,"tests/fixtures");await cp(join(fixtures,"onboarding",spec.folder),project,{recursive: true});
+		if(name==="variants")
+		{
+			await mkdir(join(project,"Variants"),{recursive: true});
+			await copyFile(join(fixtures,"variant-consumers/Extra.lean"),join(project,"Variants/Extra.lean"));
+			await copyFile(join(fixtures,"variant-consumers/WitVariants.lean"),join(project,"WitVariants.lean"));
+			await appendFile(join(project,"lakefile.toml"),'\n[[lean_lib]]\nname = "WitVariants"\n');
+		}
+		await save(join(project,"lean-bridge.exports.json"),config(route));if(route==="reviewed-ir")await save(join(project,"reviewed.binding-ir.json"),review());
 	};
 	const programs=async()=>{
 		const original=Buffer.from(await spec.source());assert.equal(sha256(original),spec.caller);return {original};
 	};
-	const contract=ir=>containerMemberContract(ir,name),value={hostVersion: "42.0.1",primitives: 19,copiesSurviveSessionClose: true,results: [],...spec.outcome};
+	const contract=ir=>name==="variants"?variantPacketFields(ir)[0]:containerMemberContract(ir,name),value={hostVersion: "42.0.1",primitives: 19,copiesSurviveSessionClose: true,results: [],...spec.outcome};
 	const inspect=(dir,route,blobs=join(dir,"handoff"))=>inspectWitValuePackage(dir,route,blobs,{
 		name,module: spec.module,lean: spec.lean,expected: review()
 		, config: config(route),tree: trees[route],contract
-		, checkPackage: (files,ir)=>{if(name==="aliases")checkWitAliasManifest(JSON.parse(files.get("binding-manifest.json")),ir);}
+		, checkPackage: (files,ir)=>{if(spec.manifest)spec.manifest(JSON.parse(files.get("binding-manifest.json")),ir);}
 	});
 	const check=(trial,providers)=>{
 		const names=Object.keys(providers).sort(),components=names.filter(n=>/^libcomponent_[0-9a-f]{20}\.so$/u.test(n));assert.equal(components.length,1);
@@ -76,7 +103,7 @@ export function witContainerFields(name)
 			{check(t,r.providers);roots.push(t.author,t.consumer);}
 		}
 		assert.equal(new Set(roots).size,8);assert.notEqual(rows[0].archive.sha256,rows[1].archive.sha256);assert.notEqual(rows[0].receipt,rows[1].receipt);
-		return rows.map(r=>["wit-wasi",name==="aliases"?"alias":"list",r.route,"field"].join("/"));
+		return rows.map(r=>["wit-wasi",spec.shape,r.route,"field"].join("/"));
 	};
-	return {name,stem,folder: spec.folder,module: spec.module,trees,label: spec.module+" WIT",scope: "successor-wit-"+name+"-fields",review,config,programs,signatures: spec.signatures,inspect,check,positions};
+	return {name,stem,trees,label: spec.module+" WIT",scope: "successor-wit-"+name+"-fields",prepare,review,config,programs,signatures: spec.signatures,inspect,check,positions};
 }

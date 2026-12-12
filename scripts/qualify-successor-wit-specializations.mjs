@@ -1,7 +1,7 @@
 /** @file Build and relocate ordinary Wasmtime value SDKs from both public author routes. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {access,copyFile,cp,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
+import {access,copyFile,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -15,7 +15,7 @@ import {witContainerFields} from "./lib/successor-wit-container-fields.mjs";
 import {liveProduct as product,liveHarness as harness} from "./lib/successor-dependent-sdks.mjs";
 import {checkWitSpecialTrial,inspectWitSpecialPackage,witSpecialCaller,witSpecialConfig,witSpecialLean,witSpecialOutput,witSpecialPositions,witSpecialStem,witSpecialTrees} from "./lib/successor-wit-specializations.mjs";
 
-const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists"].includes(suite));
+const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists","fields-wit-variants"].includes(suite));
 const fields=suite.startsWith("fields-wit-")?witContainerFields(suite.slice("fields-wit-".length)):null,fin=suite==="fixed-fin-wit";
 const label=fields?.label??(fin?"Fixed Fin WIT":"Specialized WIT"),trees=fields?.trees??(fin?witFinTrees:witSpecialTrees);
 const p=await realpath(checkout),h=await realpath(kit),preflight=destination==="--preflight",out=resolve(destination);process.chdir(p);
@@ -42,12 +42,7 @@ for(const route of Object.keys(trees))
 		let pkg;
 		try
 		{
-			if(fields)
-			{
-				await cp(join(p,"tests/fixtures/onboarding",fields.folder),project,{recursive: true});
-				await save(join(project,"lean-bridge.exports.json"),fields.config(route));
-				if(route==="reviewed-ir")await save(join(project,"reviewed.binding-ir.json"),fields.review());
-			}
+			if(fields)await fields.prepare(p,project,route,save);
 			else if(fin)
 			{await configureDirectFin(p,project,route,finReview(),witFinSettings);await prepareWitFinAuthor(project);}
 			else
