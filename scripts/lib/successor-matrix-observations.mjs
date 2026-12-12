@@ -6,6 +6,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {pairedOraclePositions} from "./successor-oracle-intersection.mjs";
 import {inspectProofControl} from "./successor-proof-control.mjs";
 import {jvmCorpusClaims} from "./successor-jvm-corpus.mjs";
+import {scriptedOracleClaims,scriptedReceiptPins} from "./successor-scripted-oracle-claims.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -60,6 +61,20 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		if(summary.paired)assert.deepEqual(pairs.sort(),summary.paired);else assert.equal(pairs.length,summary.observedPositions);
 		for(const id of pairs)add(id,file);
 	}
+	const originalNative=await anchor("native-oracle-coverage.json"),scriptedOracle={ruby: 0,python311: 0,missing: ["CPython 3.12.16"]};
+	for(const route of ["ordinary-source","reviewed-ir"])
+	{
+		const active=[],original=[],files=[];
+		for(const lib of ["shop","telemetry"])
+		{
+			const id=lib+"-"+route,file="scripted-oracle/"+id+"-hosted.json";files.push(file);
+			active.push(await read(file,scriptedReceiptPins[id]));
+			original.push(await read(id+"-hosted.json",originalNative.inputs[lib+"/"+route]));
+		}
+		const claims=scriptedOracleClaims(active,original,route);
+		for(const id of claims.ruby)for(const file of files)add(id,file);
+		scriptedOracle.ruby+=claims.ruby.length;scriptedOracle.python311+=claims.python311.length;
+	}
 	const jvmFile="jvm-corpus-hosted.json",jvm=await read(jvmFile,"5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df");
 	assert.equal(jvm.product,ledger.product);
 	assert.deepEqual([jvm.hosted.upload,jvm.hosted.bytes,jvm.hosted.digest],[16595554250,633201073,"sha256:efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"]);
@@ -90,7 +105,7 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		, previouslyGreen: previouslyGreen.length
 		, previouslyGreenObserved: greenMatched
 		, previouslyGreenWithoutMatch: previouslyGreen.length-greenMatched
-		, compilerControl,inventory: inventoryStatus
+		, compilerControl,inventory: inventoryStatus,scriptedOracle
 		, evidenceIndexSha256: sha256(canonicalJson(ids)),profiles: profile
 	};
 	if(remaining)return {...result,matched: Object.fromEntries(ids),remaining: unmatched.map(r=>({id: r.id,previousSources: [...new Set(r.candidateSlices.map(s=>s.evidence))].sort()}))};
