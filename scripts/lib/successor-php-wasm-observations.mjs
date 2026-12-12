@@ -8,6 +8,7 @@ import {payloadFields} from "./candidate-structured-payload-fields.mjs";
 import {copiedEngineIntegrity} from "./candidate-zend-npm-install.mjs";
 import {zendPacketKeys} from "./candidate-zend-packet-cells.mjs";
 import {successorPhpWasmOrigin} from "./successor-php-wasm-origin.mjs";
+import {phpWasmInputPins} from "./repaired-php-wasm-inputs.mjs";
 
 export const phpWasmCorpusUploads={aliases: 16600081625,variants: 16600461208,collections: 16600880685,compounds: 16600381379,callables: 16600855721,"structured-callables": 16600051647};
 const paths=["ordinary-source","reviewed-ir"],hash=h=>assert.match(h,/^[a-f0-9]{64}$/u);
@@ -20,16 +21,23 @@ const modes=["startup","lazy"].flatMap(l=>["weak","strict"].map(m=>[l,m]));
  * @param slug - Suite without its PHP-Wasm prefix.
  * @param r - Hosted provenance and original calls from both authoring routes and builds.
  * @param install - Independent offline restore and relocated calls on the very same archives.
+ * @param repaired - Run, job and original upload selected by the repaired archive verifier.
  */
-export function phpWasmCorpusPositions(slug,r,install)
+export function phpWasmCorpusPositions(slug,r,install,repaired=null)
 {
 	assert.ok(Object.hasOwn(phpWasmCorpusUploads,slug));
-	const suite="php-wasm-"+slug,lane=successorPhpWasmOrigin(suite,48931390576,150494256904);
+	const suite="php-wasm-"+slug,lane=successorPhpWasmOrigin(suite,repaired?.run??48931390576,repaired?.job??150494256904,Boolean(repaired));
 	const packet=slug==="aliases"||slug==="variants",collections=slug==="collections";
 	const {candidate,verifier,test,rows}=r;
-	assert.deepEqual([r.schemaVersion,r.scope,candidate,verifier,r.suite],[1,packet?"successor-installed-php-wasm-packet-fields":lane.scope,lane.artifactProduct,lane.verifier,suite]);
-	assert.deepEqual([install.scope,install.product,install.verifier,install.suite,install.engine],["successor-component-only-php-wasm-install",candidate,verifier,suite,copiedEngineIntegrity]);
-	assert.deepEqual([r.run??r.hosted.run,r.job??r.hosted.job,r.hosted.attempt,r.hosted.conclusion,r.hosted.upload],[lane.run,lane.job,1,"success",phpWasmCorpusUploads[slug]]);
+	const release=repaired?"repaired":"successor";
+	assert.deepEqual([r.schemaVersion,r.scope,candidate,verifier,r.suite],[1,packet?release+"-installed-php-wasm-packet-fields":lane.scope,lane.artifactProduct,lane.verifier,suite]);
+	assert.deepEqual([install.scope,install.product,install.verifier,install.suite,install.engine],[release+"-component-only-php-wasm-install",candidate,verifier,suite,copiedEngineIntegrity]);
+	if(repaired)
+	{
+		assert.equal(install.inputIdentity,phpWasmInputPins[slug]);assert.ok(Number.isSafeInteger(repaired.upload)&&repaired.upload>0&&!Object.values(phpWasmCorpusUploads).includes(repaired.upload));
+		assert.match(r.hosted.digest,/^sha256:[0-9a-f]{64}$/u);assert.ok(Number.isSafeInteger(r.hosted.bytes)&&r.hosted.bytes>0&&r.hosted.bytes<=lane.maxMiB*2**20);hash(r.log);
+	}
+	assert.deepEqual([r.run??r.hosted.run,r.job??r.hosted.job,r.hosted.attempt,r.hosted.conclusion,r.hosted.upload],[lane.run,lane.job,1,"success",repaired?.upload??phpWasmCorpusUploads[slug]]);
 	const {attempt,upload,digest,bytes}=r.hosted;
 	assert.deepEqual(install.hosted,{run: lane.run,job: lane.job,attempt,upload,digest,bytes});
 	assert.equal(r.comparison,sha256(canonicalJson({candidate,verifier,suite,test,rows})));assert.equal(install.comparison,r.comparison);

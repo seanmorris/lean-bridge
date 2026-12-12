@@ -50,6 +50,7 @@ export function installedSuiteUpload(lane,suite)
 		assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
 		checkUploadEvent(events,a);
 	}
+	for(const marker of lane.requiredEvents??[])assert.deepEqual(events.filter(e=>e===marker),[marker]);
 	return {run,job,a,log,events};
 }
 

@@ -2,24 +2,42 @@
 import assert from "node:assert/strict";
 import {stripVTControlCharacters} from "node:util";
 import {installedSuiteLanes,phpWasmFieldOrigin} from "./candidate-installed-origin.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {phpWasmInputPins} from "./repaired-php-wasm-inputs.mjs";
 
 const names=["callables","compounds","structured-callables","collections","aliases","variants"].map(n=>"php-wasm-"+n);
+/**
+ * Select a combined release's run and job, or leave the frozen invocation unchanged.
+ *
+ * @param args - Arguments following the name of a hosted archive replay command.
+ */
+export function phpWasmReplayArgs(args)
+{
+	const repair=args[0]==="--repair",unified=repair||args[0]==="--successor";
+	if(!unified)return {args,unified,repair};
+	assert.ok(args.length>=4&&args.slice(1,3).every(n=>/^[1-9]\d*$/u.test(n)&&Number.isSafeInteger(Number(n))));
+	return {args: args.slice(3),unified,repair,run: Number(args[1]),job: Number(args[2])};
+}
 /**
  * Require every sibling upload to exist before accepting even a single suite.
  *
  * @param suite - Exact artifact suite.
  * @param run - First-attempt run ID.
  * @param job - Original job ID.
+ * @param repair - Select the distinct verifier and candidate of the repaired package release.
  */
-export function successorPhpWasmOrigin(suite,run,job)
+export function successorPhpWasmOrigin(suite,run,job,repair=false)
 {
 	assert.ok(names.includes(suite)&&[run,job].every(n=>Number.isSafeInteger(n)&&n>0));
 	return {...installedSuiteLanes.phpWasm
-		, artifactProduct: "c601940973e36c37c08b118f29538180f435b2ae"
-		, verifier: "3ffa96f94561cf165fcfe9cfdeae668cac97d302"
-		, run,job,only: suite,tag: "unified-php-wasm-corpus"
-		, title: "Installed successor PHP-Wasm in Node and Chromium"
-		, scope: "successor-installed-php-wasm-corpus",requireSuccess: true
+		, artifactProduct: repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae"
+		, verifier: repair?"e1d623b848b4d751477f9cd3daab8c31d723ac12":"3ffa96f94561cf165fcfe9cfdeae668cac97d302"
+		, run,job,only: suite
+		, tag: repair?"repaired-php-wasm-corpus":"unified-php-wasm-corpus"
+		, title: repair?"Install repaired wasm32 PHP packages in Node and Chromium":"Installed successor PHP-Wasm in Node and Chromium"
+		, scope: (repair?"repaired":"successor")+"-installed-php-wasm-corpus"
+		, requireSuccess: true
+		, ...repair?{requiredEvents: names.map(n=>n+" repaired inputs "+phpWasmInputPins[n.slice(9)])}:{}
 		, expectedUploads: names
 		, verifierInputs: suite==="php-wasm-collections"?phpWasmFieldOrigin.verifierInputs:[]
 	};

@@ -4,13 +4,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { sha256 } from "../src/capsule/node.mjs";
 import { phpWasmFieldOrigin } from "./lib/candidate-installed-origin.mjs";
-import {successorPhpWasmOrigin} from "./lib/successor-php-wasm-origin.mjs";
+import {phpWasmReplayArgs,successorPhpWasmOrigin} from "./lib/successor-php-wasm-origin.mjs";
 import {originalPhpEmbeddedResults} from "./lib/successor-php-embedded-results.mjs";
 import { replayInstalledSuite } from "./lib/candidate-suite-replay.mjs";
 import { checkPhpWasmBuild } from "./lib/candidate-php-wasm-build.mjs";
 
-const args=process.argv.slice(2),unified=args[0]==="--successor",ids=unified?args.splice(0,3):null;
-const lane=unified?successorPhpWasmOrigin("php-wasm-collections",Number(ids[1]),Number(ids[2])):phpWasmFieldOrigin;
+const {args,repair,unified,run,job}=phpWasmReplayArgs(process.argv.slice(2));
+const lane=unified?successorPhpWasmOrigin("php-wasm-collections",run,job,repair):phpWasmFieldOrigin;
 const [checkout,out,...saved]=args;
 await replayInstalledSuite(lane,[checkout,lane.only,out,...saved],checkPhpWasmBuild,async({git,first,second,rows,events})=>{
 	const drivers=Object.fromEntries([["php-wasm","driver"],["php-wasm-node","node"],["php-wasm-browser","browser"]].map(([src,dest])=>[dest+".mjs",sha256(git("show","HEAD:tests/fixtures/type-corpus/consumers/"+src+".mjs"))]));

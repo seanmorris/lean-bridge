@@ -23,10 +23,11 @@ const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),
 export function zendPacketKeys(r,id,successor)
 {
 	assert.ok(["aliases","variants"].includes(id));const alias=id==="aliases",suite="php-wasm-"+id;
-	if(successor)assert.deepEqual(successor,successorPhpWasmOrigin(suite,successor.run,successor.job));
+	const repair=successor?.tag==="repaired-php-wasm-corpus";
+	if(successor)assert.deepEqual(successor,successorPhpWasmOrigin(suite,successor.run,successor.job,repair));
 	const {run,job,verifier}=successor??zendPacketProducerFor(id),product=successor?.artifactProduct??corpusCandidate;
 	const [s,caller,request,review]=alias?[phpWasmAliasSettings,phpWasmAliasConsumer,phpWasmAliasRequest,nativeAliasReviewedIr()]:[phpWasmVariantSettings,phpWasmVariantConsumer,phpWasmVariantRequest,phpVariantReviewedIr()];
-	assert.deepEqual([r.schemaVersion,r.scope,r.suite,r.candidate,r.verifier],[1,successor?"successor-installed-php-wasm-packet-fields":"installed-php-wasm-packet-fields",suite,product,verifier]);
+	assert.deepEqual([r.schemaVersion,r.scope,r.suite,r.candidate,r.verifier],[1,(repair?"repaired-":successor?"successor-":"")+"installed-php-wasm-packet-fields",suite,product,verifier]);
 	assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.attempt],[run,job,1]);assert.ok((successor?["success"]:["success","failure"]).includes(r.hosted.conclusion));
 	pos(r.hosted.upload);pos(r.hosted.bytes);assert.ok(r.hosted.bytes<=240*2**20);assert.match(r.hosted.digest,/^sha256:[a-f0-9]{64}$/u);hex(r.log);
 	assert.equal(r.test,alias?"dfb1c49ee035a80443e4e5d3893b4fdb9a5966882656b506a1217892d815762c":"224f2585957b3974c8e45898df043745f9fc105ce3113fbf12df2f2cd3483f1c");

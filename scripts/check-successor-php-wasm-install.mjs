@@ -10,14 +10,15 @@ import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkPhpWasmBuild} from "./lib/candidate-php-wasm-build.mjs";
 import {installedSuiteUpload} from "./lib/candidate-suite-replay.mjs";
-import {successorPhpWasmOrigin,successorPhpWasmBuildEvents} from "./lib/successor-php-wasm-origin.mjs";
+import {phpWasmReplayArgs,successorPhpWasmOrigin,successorPhpWasmBuildEvents} from "./lib/successor-php-wasm-origin.mjs";
 import {corpusPhpEngine,runCorpusPhpInstall} from "./lib/successor-php-wasm-install.mjs";
 import {embeddedPhpInputs,phpWasmInputDigest} from "./lib/repaired-php-wasm-inputs.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [mode,slug,checkout,upstream,out,saved,...extra]=process.argv.slice(2),control=mode==="--frozen-control",rehearse=mode==="--rehearse-repair";
-assert.ok((control||rehearse||mode==="--successor")&&out&&!extra.length,"Expected --successor|--frozen-control|--rehearse-repair SUITE CHECKOUT PHP-WASM-0.1.0.tgz NEW_RECEIPT [ORIGINAL_ZIP]");
-const suite="php-wasm-"+slug,lane=successorPhpWasmOrigin(suite,48931390576,150494256904);
+const cli=process.argv.slice(2),parsed=cli[0]==="--repair"?phpWasmReplayArgs(cli):null;
+const [mode,slug,checkout,upstream,out,saved,...extra]=parsed?[cli[0],...parsed.args]:cli,control=mode==="--frozen-control",rehearse=mode==="--rehearse-repair",repair=Boolean(parsed);
+assert.ok((control||rehearse||repair||mode==="--successor")&&out&&!extra.length,"Expected MODE [repaired RUN JOB] SUITE CHECKOUT PHP-WASM-0.1.0.tgz NEW_RECEIPT [ORIGINAL_ZIP]");
+const suite="php-wasm-"+slug,lane=successorPhpWasmOrigin(suite,parsed?.run??48931390576,parsed?.job??150494256904,repair);
 const cwd=await realpath(checkout),enginePath=await realpath(upstream),output=resolve(out),original=saved&&await realpath(saved);
 const product=control?corpusCandidate:lane.artifactProduct,callerProduct=rehearse?workshopPackageProduct:product,git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",callerProduct+":"+p);
 const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
@@ -64,7 +65,7 @@ const result=await withBoundedCandidateArchive(a,original,lane.maxMiB,async root
 		}
 	}
 	assert.deepEqual(Object.keys(routes).sort(),["ordinary-source","reviewed-ir"]);
-	if(rehearse)
+	if(rehearse||repair)
 	{
 		const inputs={};for(const route of Object.keys(routes))
 		{
@@ -73,8 +74,10 @@ const result=await withBoundedCandidateArchive(a,original,lane.maxMiB,async root
 				const h=sha256(b);assert.equal(routes[route].callers[file],h);return [file,h];
 			}));
 		}
-		phpWasmInputDigest(slug,c.test,inputs);assert.deepEqual({comparison,reports,routes},{comparison: earlier.comparison,reports: earlier.reports,routes: earlier.routes});
+		const inputIdentity=phpWasmInputDigest(slug,c.test,inputs);
+		if(repair)return {comparison,reports,routes,inputIdentity};
+		assert.deepEqual({comparison,reports,routes},{comparison: earlier.comparison,reports: earlier.reports,routes: earlier.routes});
 	}
 	return {comparison,reports,routes};
 });
-clean();await writeFile(output,canonicalJson({scope: rehearse?"historical-php-wasm-install-with-repaired-callers":control?"control-only-frozen-php-install":"successor-component-only-php-wasm-install",product,...rehearse?{callerProduct}:{},verifier,suite,hosted: {run,job,attempt: 1,upload: a.id,digest: a.digest,bytes: a.size_in_bytes},engine: engine.integrity,node: process.version,...result}),{flag: "wx"});
+clean();await writeFile(output,canonicalJson({scope: repair?"repaired-component-only-php-wasm-install":rehearse?"historical-php-wasm-install-with-repaired-callers":control?"control-only-frozen-php-install":"successor-component-only-php-wasm-install",product,...rehearse?{callerProduct}:{},verifier,suite,hosted: {run,job,attempt: 1,upload: a.id,digest: a.digest,bytes: a.size_in_bytes},engine: engine.integrity,node: process.version,...result}),{flag: "wx"});

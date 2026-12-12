@@ -321,3 +321,10 @@ To exercise the downstream installer with an earlier package, point it to the up
 node scripts/check-successor-php-wasm-install.mjs --rehearse-repair aliases "$PRODUCT" \
   "$PHP_WASM_0_1_0_TARBALL" "$scratch/aliases-control.json"
 ```
+
+After the repaired PHP-Wasm job finishes successfully, pass its run and job IDs to the paired verifier. Give it a new directory and at least 3 GiB of scratch space. It downloads each of the six ZIPs once, checks both original builds, and runs the relocated component-only installation from the same bytes. The resulting `php-wasm-corpus-hosted.json` lists the public results and any package changes for each author route.
+
+```sh
+node scripts/replay-repaired-php-wasm-pair.mjs --repair "$RUN_ID" "$JOB_ID" \
+  "$PRODUCT" "$PHP_WASM_0_1_0_TARBALL" "$scratch/repaired-php-wasm"
+```
