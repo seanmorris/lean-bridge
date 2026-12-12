@@ -4,6 +4,8 @@ import {joinCallableCorpus} from "./candidate-callable-join.mjs";
 import {assertPythonCorpusRoute} from "./candidate-python-cells.mjs";
 import {rubyFixtures} from "./candidate-ruby-corpus.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {compareRubyInstalls} from "./repaired-ruby-observations.mjs";
 
 const versions=["3.11.18","3.12.16"],rubyVersion="ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]";
 const digest=h=>assert.match(h,/^[a-f0-9]{64}$/u);
@@ -29,6 +31,17 @@ export function scriptedCorpusLane(profile,run,job)
 		, uploadStep: "Retain exact archives and both consumer reports"
 		, requireSuccess: true,maxMiB: 500
 	};
+}
+/**
+ * Select only the immutable repaired RubyGems producer; archived evidence additionally pins run and upload.
+ *
+ * @param run - Run of this exact tagged producer.
+ * @param job - Single original hosted job.
+ */
+export function repairedRubyLane(run,job)
+{
+	assert.deepEqual([run,job],[48970260033,150619229213],"Expected the first repaired RubyGems producer");
+	return {...scriptedCorpusLane("ruby",run,job),artifactProduct: workshopPackageProduct,tag: "repaired-ruby-corpus",verifier: "87f3ad947b29bc8d5ff018943670e3bac08d4fa1",title: "Install repaired Ruby corpus by gem name"};
 }
 /**
  * Use the actual version and digest output lines; shell command text is not evidence.
@@ -108,10 +121,43 @@ export function scriptedCorpusPositions(profile,r)
  */
 export function scriptedCorpusClaims(profile,lane,r)
 {
-	assert.deepEqual(lane,scriptedCorpusLane(profile,lane.run,lane.job));
+	const repair=lane.artifactProduct===workshopPackageProduct;
+	if(repair)
+	{
+		assert.equal(profile,"ruby");assert.deepEqual(lane,repairedRubyLane(lane.run,lane.job));
+		for(const b of [r.named,r.namedDigests,r.installs,r.results])assert.deepEqual(Object.keys(b).sort(),Object.keys(rubyFixtures).sort());
+		for(const [suite,rows] of Object.entries(r.results))
+		{
+			assert.equal(sha256(canonicalJson(r.named[suite])),r.namedDigests[suite]);
+			for(const b of [r.named,r.installs])assert.deepEqual(Object.keys(b[suite]).sort(),["ordinary-source","reviewed-ir"]);
+			for(const row of rows)compareRubyInstalls(suite,row,r.named[suite][row.path],r.installs[suite][row.path],r.tools.interpreter.sha256);
+		}
+	}
+	else assert.deepEqual(lane,scriptedCorpusLane(profile,lane.run,lane.job));
 	const h=r.hosted;
-	assert.deepEqual([r.scope,r.profile,r.product,r.verifier,h.run,h.job,h.attempt],["successor-installed-scripted-corpus",profile,lane.artifactProduct,lane.verifier,lane.run,lane.job,1]);
+	assert.deepEqual([r.scope,r.profile,r.product,r.verifier,h.run,h.job,h.attempt],[repair?"repaired-installed-rubygems-corpus":"successor-installed-scripted-corpus",profile,lane.artifactProduct,lane.verifier,lane.run,lane.job,1]);
 	assert.match(h.digest,/^sha256:[0-9a-f]{64}$/u);digest(h.log);assert.ok(h.id>0&&h.bytes>0&&h.bytes<=lane.maxMiB*1024**2);
 	assert.equal(r.comparison,sha256(canonicalJson({candidate: r.product,verifier: r.verifier,results: r.results,failures: []})));
 	return scriptedCorpusPositions(profile,r);
+}
+
+/**
+ * Compare the first-attempt RubyGems deliveries and their public outputs with earlier originals.
+ *
+ * @param raw - Earlier corpus receipt.
+ * @param r - Independently restored repaired corpus.
+ */
+export function compareRubyDeliveries(raw,r)
+{
+	assert.equal(sha256(raw),"f3a5d39da8356ed4c572c2a2c419f5bc5af79b7437a6e5a90d8687de1c20bf49");
+	const old=JSON.parse(raw);assert.deepEqual(scriptedCorpusClaims("ruby",scriptedCorpusLane("ruby",48930025283,150489737164),old),old.positions);
+	assert.deepEqual(scriptedCorpusClaims("ruby",repairedRubyLane(r.hosted.run,r.hosted.job),r),r.positions);
+	const rows=[];for(const f of Object.keys(rubyFixtures))for(const [i,row] of r.results[f].entries())
+	{
+		const earlier=old.results[f][i];assert.equal(earlier.path,row.path);
+		const facts=v=>({...v.results[f][i],inputs: v.inputs[f],positions: v.scopes[f]}),a=facts(old),b=facts(r);
+		assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort());
+		rows.push({suite: f,route: row.path,earlier: earlier.archive.sha256,repaired: row.archive.sha256,changed: Object.keys(a).filter(k=>canonicalJson(a[k])!==canonicalJson(b[k])).sort()});
+	}
+	return {earlierProduct: old.product,earlierUpload: old.hosted.id,repairedUpload: r.hosted.id,rows};
 }

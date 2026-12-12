@@ -186,3 +186,10 @@ node scripts/rehearse-ruby-corpus.mjs "$EARLIER_PRODUCT" "$scratch/ruby-control.
 ```
 
 `EARLIER_PRODUCT` is a clean checkout of `c601940973e36c37c08b118f29538180f435b2ae`. An optional third argument supplies a saved original GitHub ZIP; the verifier checks the archive digest either way. This command does not qualify any repaired Ruby case.
+
+After the [repaired RubyGems job](https://github.com/seanmorris/lean-bridge/actions/runs/48970260033/job/150619229213) succeeds, replay its original archives by name and compare all six deliveries with the earlier product:
+
+```sh
+node scripts/check-successor-scripted-corpus.mjs ruby 48970260033 150619229213 \
+  "$scratch/rubygems.json" --repair "$PRODUCT"
+```
