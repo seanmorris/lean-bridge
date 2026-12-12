@@ -21,6 +21,7 @@ import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
 import {directCallParents,directCallSites} from "./successor-direct-call-sites.mjs";
 import {parentFinReceipt,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 import {collectionReceiptPins,successorCollectionPositions} from "./successor-collection-receipts.mjs";
+import {jvmFieldsDigest,successorJvmFieldKeys} from "./successor-jvm-fields.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -161,6 +162,7 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	const sigFile="npm-signatures-hosted.json",sig=await read(sigFile,"1f10e0a4808b33c622a80b6e813966d9eff8c7253939a35468274d397ca1d6f8");
 	assert.equal(sig.scope,"successor-installed-npm-signatures");assert.deepEqual(sig.positions,npmSignatureInventory(sig.suites));
 	for(const id of sig.positions)add(id,sigFile);
+	const jvmFieldFile="jvm-fields-hosted.json";for(const id of successorJvmFieldKeys(await read(jvmFieldFile,jvmFieldsDigest)))add(id,jvmFieldFile);
 	for(const [host,[pin]] of Object.entries(collectionReceiptPins))
 	{
 		const file=host+"-collections-hosted.json",r=await read(file,pin);

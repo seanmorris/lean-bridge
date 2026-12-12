@@ -40,22 +40,7 @@ export function addJvmFieldCells(exact,ledger,read)
 		assert.ok(["failure","success"].includes(h.conclusion));
 		if(suite==="jvm-collections")
 		{
-			assert.equal(r.test,"e1007d554fa57bb87e35ada938e95e24938ecbdb4dcf5b5d2c3dc49e74ca703f");hash(r.comparison);
-			assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);for(const o of Object.values(r.originals))
-			{hash(o.report);hash(o.tap);}
-			assert.deepEqual(r.routes.map(row=>row.path),paths);assert.notEqual(r.routes[0].archive,r.routes[1].archive);
-			for(const row of r.routes)
-			{
-				for(const k of ["archive","pom","receipt","source","binding","model","runtime","manifest"]) hash(row[k]);
-				assert.deepEqual(Object.keys(row.callers).sort(),hosts);
-				for(const host of hosts)
-				{
-					const c=row.callers[host];assert.equal(c.source,sources[host]);hash(c.signatures);hash(c.documentation);
-					assert.deepEqual(Object.keys(c.classes).sort(),["Packet","Primitives","Single"]);Object.values(c.classes).forEach(hash);
-					assert.ok(c.checks>100000 && c.calls>4000 && c.rejected>=30 && c.checkpoints>250 && c.compilerRejections===8);
-					assert.deepEqual(c.fields,shapes);for(const s of shapes) put(host,s,row.path,"field",suite,pin.voComment);
-				}
-			}
+			for(const id of jvmCollectionKeys(r))put(...id.split("/"),suite,pin.voComment);
 		}
 		else
 		{
@@ -83,4 +68,32 @@ export function addJvmFieldCells(exact,ledger,read)
 		{const [s,pos]=key.split("/");put(h,s,paths[i],pos,main.suite,main.vo);}
 	}
 	for(const [id,facts] of pending) exact.set(id,facts);return pending.size;
+}
+
+/**
+ * Recheck both installed Java/Kotlin caller reports before returning field coordinates.
+ *
+ * @param r - Independently replayed collections release.
+ * @param verify - Optional additional dependency checks for the current product.
+ */
+export function jvmCollectionKeys(r,verify)
+{
+	const keys=[];
+	assert.equal(r.test,"e1007d554fa57bb87e35ada938e95e24938ecbdb4dcf5b5d2c3dc49e74ca703f");hash(r.comparison);
+	assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);for(const o of Object.values(r.originals))
+	{hash(o.report);hash(o.tap);}
+	assert.deepEqual(r.routes.map(row=>row.path),paths);assert.notEqual(r.routes[0].archive,r.routes[1].archive);
+	for(const row of r.routes)
+	{
+		for(const k of ["archive","pom","receipt","source","binding","model","runtime","manifest"]) hash(row[k]);
+		assert.deepEqual(Object.keys(row.callers).sort(),hosts);
+		for(const host of hosts)
+		{
+			const c=row.callers[host];assert.equal(c.source,sources[host]);hash(c.signatures);hash(c.documentation);
+			assert.deepEqual(Object.keys(c.classes).sort(),["Packet","Primitives","Single"]);Object.values(c.classes).forEach(hash);
+			assert.ok(c.checks>100000 && c.calls>4000 && c.rejected>=30 && c.checkpoints>250 && c.compilerRejections===8);
+			assert.deepEqual(c.fields,shapes);verify?.(c);for(const s of shapes)keys.push([host,s,row.path,"field"].join("/"));
+		}
+	}
+	return keys;
 }

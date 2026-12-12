@@ -22,13 +22,13 @@ node scripts/replay-candidate-dotnet-unit.mjs --successor nuget.zip "$DOTNET_ROO
 
 The restore checks use the pinned Ubuntu container image, JDK 22.0.2, Kotlin 2.2.0, Maven 3.8.7 and .NET SDK 8.0.424. Before offline Maven resolution the verifier fetches only third-party tool and library files whose SHA-256 digests appear in the original run. The app's POM requests only the component. Neither restore rebuilds Lean.
 
-The separate Java/Kotlin field job builds and installs collections, aliases and variants twice each. After that job succeeds, replay its seven original uploads with:
+The [Java/Kotlin field job](https://github.com/seanmorris/lean-bridge/actions/runs/48940267330/job/150523257933) built and installed collections, aliases and variants twice each. The [field receipt](jvm-fields-hosted.json) verifies 21 collection fields, an alias, a variant and a list on each host and author route: 96 positions, of which **84** were new. Each Maven application requested only its component. The relocated classpath contained the packaged JAR and the two resolved dependency JARs. Replay the seven original uploads with:
 
 ```sh
-node scripts/replay-candidate-jvm-packet-fields.mjs --successor RUN_ID JOB_ID "$PRODUCT_CHECKOUT" jvm-fields.json
+node scripts/replay-candidate-jvm-packet-fields.mjs --successor 48940267330 150523257933 "$PRODUCT_CHECKOUT" jvm-fields.json
 ```
 
-Use a clean checkout of `c601940` and a new output filename. The replay checks both authoring routes, the public calls and compiler refusals, the moved JAR and its resolved runtime dependencies. The verifier downloads one archive at a time. Preparing this job doesn't add installed coverage.
+Use a clean checkout of `c601940` and a new output filename. Sparse checkouts need `docs/consume`: the Java and Kotlin clients compile examples from those pages. The replay checks both authoring routes, the public calls and compiler refusals, the moved JAR and its resolved runtime dependencies. The verifier downloads one archive at a time.
 
 [coverage.json](coverage.json) compares the successor to positions that were open on the frozen release, `226b7fe8`. Each position is identified by host, type, author route and use in the public API. Multiple compilers, installation modes or builds can verify the same position; the total counts it once.
 

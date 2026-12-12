@@ -9,7 +9,7 @@ import {jvmPacketMembers,packetPrograms} from "./candidate-jvm-container-fields.
 const suites=["aliases","variants"],passes=["first","second"],routes=["ordinary-source","reviewed-ir"],hosts=["java","kotlin"];
 const tests={aliases:"52445b60ded00504afa47ed5b87e880dfbba7cdc61fe36f4f95b3ce7dd22f011",variants:"cdeb84ffd07c54ee89f2028955e57ec4f707aeec884822da11abf3d00322fce9"};
 const verifier="d75a52a449f34188d04a3417d187bb0bd9683d7c";
-const closure={
+export const jvmPacketClosure={
 	"dependencies/annotations-13.0.jar":{bytes:17536,sha256:"ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"},
 	"dependencies/kotlin-stdlib-2.2.0.jar":{bytes:1750373,sha256:"65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"}
 };
@@ -22,7 +22,7 @@ export function checkJvmPacketCaller(fixture,host,c){
 	assert.deepEqual([c.source,c.signatures,c.metadata],[sha256(p.source),sha256(p.signatures),host==="java"?null:sha256(p.metadata)]);
 	keys(c.classes,alias?["Api","Packet"]:["Api","NestedPacket","Packet","SignalData","SignalIdle"]);
 	Object.values(c.classes).forEach(hex);
-	assert.deepEqual([c.closure,c.modules,c.launches,c.rejections],[closure,["java.base@22.0.2"],2,alias?12:10]);
+	assert.deepEqual([c.closure,c.modules,c.launches,c.rejections],[jvmPacketClosure,["java.base@22.0.2"],2,alias?12:10]);
 	assert.ok(Number.isSafeInteger(c.checks)&&c.checks>(alias?3000:100000));
 	if(!alias)assert.ok(Number.isSafeInteger(c.calls)&&c.calls>4000);
 	return fields;
@@ -37,9 +37,14 @@ export function jvmPacketKeys(r){
 		assert.ok(Number.isSafeInteger(a.id)&&a.id>0&&Number.isSafeInteger(a.bytes)&&a.bytes>0&&a.bytes<=(k.endsWith("-control")?8:180)*2**20);
 		assert.match(a.digest,/^sha256:[0-9a-f]{64}$/u);
 	}
-	keys(r.suites,suites);const cells=[];
+	keys(r.suites,suites);return jvmPacketPositions(r.suites);
+}
+
+/** Collect fields independently checked in the installed alias and variant callers from both builds. */
+export function jvmPacketPositions(records){
+	keys(records,suites);const cells=[];
 	for(const s of suites){
-		const b=r.suites[s];hex(b.comparison);hex(b.build);keys(b.routes,routes);keys(b.originals,passes);
+		const b=records[s];hex(b.comparison);hex(b.build);keys(b.routes,routes);keys(b.originals,passes);
 		for(const a of Object.values(b.originals)){assert.equal(a.test,tests[s]);hex(a.report);hex(a.tap);}
 		for(const k of ["receipt","model","source","archive"])assert.notEqual(b.routes[routes[0]][k],b.routes[routes[1]][k],k);
 		for(const route of routes){

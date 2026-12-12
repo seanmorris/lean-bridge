@@ -21,6 +21,13 @@ const clean=()=>{
 	assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd}).length,0);
 };
 clean();
+if(successor)for(const host of ["java","kotlin"])
+{
+	const path="docs/consume/"+host+".md",file=await readFile(join(cwd,path)).catch(e=>{
+		if(e.code==="ENOENT")e.message+="; include docs/consume in the fixed product checkout before replay";throw e;
+	});
+	assert.deepEqual(file,execFileSync("git",["show",candidate+":"+path],{cwd}));
+}
 const origin=fetchCandidateTrialOrigin(spec,ids),suites={},uploads={};
 const inspect=(key,fn)=>{
 	const a=origin.uploads[key];uploads[key]={id:a.id,digest:a.digest,bytes:a.size_in_bytes};
