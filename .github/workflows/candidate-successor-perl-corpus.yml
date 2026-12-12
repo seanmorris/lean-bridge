@@ -4,12 +4,16 @@ permissions:
   contents: read
 jobs:
   corpus:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-perl-corpus/{0}', github.sha) }}
-    name: Stock CPAN module installs across four ABIs and two delivery modes
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-unified-perl-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-perl-corpus/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'Repaired CPAN module installs on four Perl ABIs' || 'Stock CPAN module installs across four ABIs and two delivery modes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      SELECTION: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '--repair' || '--successor' }}
       LEAN_BRIDGE_CACHE: "off"
       LEAN_NUM_THREADS: "1"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
@@ -62,6 +66,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
           node --test ../verifier/tests/successor-cpan-resolver.test.mjs
+          if [[ "$SELECTION" == --repair ]]; then node ../verifier/scripts/check-repaired-cpan-inputs.mjs "$PWD"; fi
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Restore the four CPAN interpreters
         uses: actions/cache/restore@v4
@@ -91,7 +96,7 @@ jobs:
           mkdir "$GITHUB_WORKSPACE/installed"
           failed=0
           for suite in callables collections structured-callables; do
-            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/installed/perl-$suite" "$GITHUB_WORKSPACE/.toolchains/perl" "$suite" --successor || failed=1
+            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/installed/perl-$suite" "$GITHUB_WORKSPACE/.toolchains/perl" "$suite" "$SELECTION" || failed=1
           done
           exit "$failed"
       - name: Retain perl-callables originals

@@ -16,9 +16,11 @@ import { checkCorpusTap } from "./lib/candidate-npm-corpus.mjs";
 import { perlRecordFields,perlRecordTitle,runPerlRecordInstall } from "./lib/candidate-perl-record-fields.mjs";
 import {perlStructuredTitle,perlStructuredPositions,structuredPerlCaller,runPerlStructuredInstall} from "./lib/candidate-perl-structured.mjs";
 import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {repairedCpanInputs} from "./lib/repaired-cpan-inputs.mjs";
 
 const [checkout,dest,toolchains,selection="callables",mode,...rest]=process.argv.slice(2);assert.ok(toolchains && !rest.length && ["collections","callables","structured-callables"].includes(selection));
-assert.ok(mode===undefined||mode==="--successor");const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate,resolveComponent=mode?resolveCpanComponent:null;
+const repair=mode==="--repair";assert.ok(mode===undefined||mode==="--successor"||repair);const product=repair?workshopPackageProduct:mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate,resolveComponent=mode?resolveCpanComponent:null;
 const record=selection==="collections",suite="perl-"+selection;
 const structured=selection==="structured-callables",multi=structured||record;
 const cwd=await realpath(checkout),output=resolve(dest),bins=await realpath(toolchains);
@@ -112,4 +114,5 @@ for(const pass of ["first","second"])
 	{ await rm(scratch,{recursive: true,force: true}); }
 }
 const comparison={candidate: product,verifier: process.env.GITHUB_SHA,test: sha256(source),caller: sha256(caller),originals,rows: baseline};
+if(repair)repairedCpanInputs(suite,comparison.test,comparison.caller,baseline.map(r=>r.sourceTree));
 await save(join(output,"comparison.json"),comparison);console.log(suite+" checked: "+sha256(canonicalJson(comparison)));
