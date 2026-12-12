@@ -15,12 +15,14 @@ import {pythonTypingWheels} from "../tests/helpers/python-wheel-install.mjs";
 import {checkPortableRecursiveResult,recursiveBoundary} from "./lib/candidate-portable-recursive.mjs";
 import {aliasControlOutput,checkRustAliasRefusals} from "./lib/candidate-portable-alias-controls.mjs";
 import {runNamedNestedClient} from "./lib/candidate-portable-nested-clients.mjs";
+import {directPortable,portableFinBoundCallers,portableFinCaller,portableFinOutput} from "./lib/candidate-direct-fin-portable.mjs";
 
 const [cwd,root,suite,profile,reviewFile,...extra]=process.argv.slice(2);
 const alias=suite==="recursive-alias",recursive=alias||suite==="recursive",nested=suite==="nested-records",mode=reviewFile,route=extra[0];
-assert.ok((nested?extra.length===1&&["ordinary","reviewed"].includes(route)&&["full","result-only"].includes(mode):!extra.length) && (nested||recursive||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
+const fin=suite==="direct-fin";assert.ok(!fin||reviewFile===undefined);
+assert.ok((nested?extra.length===1&&["ordinary","reviewed"].includes(route)&&["full","result-only"].includes(mode):!extra.length) && (nested||recursive||fin||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
 const consumers="tests/fixtures/structured-callable-consumers/";
-const load=p=>import(pathToFileURL(join(cwd,p))),lane=nested?{
+const load=p=>import(pathToFileURL(join(cwd,p))),lane=fin?{packageName: "native-fin",bounds: ext=>"tests/fixtures/candidate-direct-fin/bounds."+ext}:nested?{
 		packageName: "nestedcheckedrecords"
 		, source: (host,ext)=>"tests/fixtures/nested-checked-record-consumers/"+host+"."+ext
 		, bounds: ext=>"scripts/fixtures/candidate-nested-values/values."+ext
@@ -29,7 +31,8 @@ const load=p=>import(pathToFileURL(join(cwd,p))),lane=nested?{
 		, source: (host,ext)=>consumers+host+"-recursive."+ext
 		, bounds: ext=>alias?"scripts/fixtures/candidate-portable-alias/controls."+ext:"scripts/fixtures/candidate-portable-recursive/bounds."+ext
 }:checkedReplayLane(suite,await readPortableCheckedReview(suite,reviewFile)),{ext,target}=finLanguages[profile];
-const source=await readFile(join(cwd,lane.source(profile,ext))),bounds=await readFile(new URL("../"+lane.bounds(ext),import.meta.url));
+const source=fin?Buffer.from(await portableFinCaller(cwd,load,profile)):await readFile(join(cwd,lane.source(profile,ext))),bounds=await readFile(new URL("../"+lane.bounds(ext),import.meta.url));
+if(fin)assert.equal(sha256(bounds),portableFinBoundCallers[profile]);
 const handoff=join(root,"handoff"),{receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 const matches=receipt.packages.filter(p=>p.target===target);assert.equal(matches.length,1);const [pkg]=matches;
 assert.deepEqual([pkg.name,pkg.version],[lane.packageName,"1.0.0"]);
@@ -63,7 +66,7 @@ try
 		, ...alias?{checkInstalledRust: checkRustAliasRefusals}:{}
 		, success: "recursive-rust-ok"
 		, checks: 2349
-	}:nested?null:portableCheckedClient(suite,profile);
+	}:nested?null:fin?{module: "lean_native_fin",resolvePython: true,success: profile+"-fin-ok",checks: directPortable[profile].checks,boundary: portableFinOutput}:portableCheckedClient(suite,profile);
 	for(const python of floors)
 	{
 		const options={profile,load,handoff,pkg,source,bounds,env,python,deps};

@@ -483,6 +483,21 @@ node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scra
 ```
 
 
+## Direct Fin parameters and results in Python, Ruby and Rust
+
+`NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.
+
+Use the original [portable Fin receipt](../candidate-226b7fe8/portable-direct-fin.json) to check the installers before running a new build. Set `PRODUCT` to the repaired checkout and use an empty scratch directory. These are historical controls; they do not qualify the repaired release.
+
+```sh
+for route in ordinary-source reviewed-ir; do
+  node scripts/rehearse-repaired-portable-direct-fin.mjs "$PRODUCT" "$route" "$scratch/$route.json" || exit 1
+done
+node scripts/assemble-portable-fin-install-controls.mjs "$scratch" "$scratch/controls.json"
+```
+
+The repaired producer builds both author routes twice with the compilation cache disabled and retains both handoffs. Each build runs the public applications on CPython 3.11.18 and 3.12.16, Ruby 3.3.12, and Rust 1.90.0. Cargo compiles the downstream applications, not Lean or its runtime. The wheel, gem and crate are installed from a closed local feed; nothing is published.
+
 ## npm iterators and host-object fields
 
 Pulls opens an iterator, reads values and closes it, including after an error. Gauge passes an application-owned object through a record field to a separately installed Inspector package. The caller requires a real object of the declared class: a lookalike must fail, and a later valid value must succeed.
