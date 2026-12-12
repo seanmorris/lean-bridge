@@ -7,6 +7,7 @@ import {checkedCallbackCases} from "./candidate-npm-checked-positions.mjs";
 import {portableChecked,portableCheckedClient,portableCheckedContract} from "./candidate-portable-checked.mjs";
 
 export const portableCheckedOrigin={verifier: "647c992897667151321fc94dd196510a962d9682",run: 48173538286,job: 147857439851};
+export const repairedPortableOrigin={verifier: "f5f5f153ec27188dfac6f1d02554b9b86cd97693",run: 48959911141,job: 150586474639};
 /**
  * Require the separately restored author file even when the other route succeeded.
  *

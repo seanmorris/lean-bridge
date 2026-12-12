@@ -47,3 +47,12 @@ node "$VERIFIER/scripts/run-candidate-language-fin.mjs" --successor "$PWD" --fro
 ```
 
 The optional `LEAN_BRIDGE_CHECKED_CONTROL_HOST` limits this historical rehearsal to `python`, `ruby` or `rust`. It cannot select or skip a host in the qualifying build. A cached original upload may be supplied via `LEAN_BRIDGE_CHECKED_CONTROL_ZIP`; the checker still verifies its size and SHA-256. No historical rehearsal counts toward qualification of the repaired release.
+
+The independent verifier for the [repaired callback job](https://github.com/seanmorris/lean-bridge/actions/runs/48959911141/job/150586474639) requires all four successful uploads on the first attempt. For each suite it reopens the wheel, gem, crate and Cargo registry from both routes, checks the actual archive metadata, then installs each release again by name and runs its original and boundary callers before and after relocation. It compares the selected distributions, checksums and observed results, not the paths or binary hashes of the local interpreter installation. It does not compile Lean.
+
+```sh
+node scripts/replay-candidate-portable-checked.mjs --successor "$PRODUCT" \
+  "$LEAN_BRIDGE_FIN_SUITE" "$LEAN_BRIDGE_CALLBACK_REVIEW" "$OUTPUT"
+```
+
+Run each suite with a fresh output file and the same interpreter variables as above. The optional `LEAN_BRIDGE_CHECKED_ZIP_DIR` lets the verifier read a saved `<upload-id>.zip`; it still authenticates the ZIP against GitHub. On an older Linux host, `LEAN_BRIDGE_SCRIPTING_RUNNER_JSON` can supply an argument array for a compatible userspace with the same absolute paths for Node, the project and scratch storage. Only Python and Ruby use that wrapper. Cargo runs natively. Set `TMPDIR` to a filesystem with room for one ZIP, its extraction and an isolated install.

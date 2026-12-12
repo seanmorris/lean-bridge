@@ -4,6 +4,7 @@ import test from "node:test";
 import {checkedCargoResolution} from "../scripts/lib/successor-portable-checked-cargo.mjs";
 import {checkNamedPortableTrace} from "../scripts/lib/successor-portable-checked-resolution.mjs";
 import {portableCheckedClient} from "../scripts/lib/candidate-portable-checked.mjs";
+import {comparePortableInstalls} from "../scripts/lib/successor-portable-checked-replay.mjs";
 
 const name="callback-checked-records",suite="callback-checked-record",registry="registry+https://github.com/rust-lang/crates.io-index";
 const hash="c".repeat(64),dependencyHash="481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",wheel="callback_checked_records-1.0.0-py3-none-manylinux_2_38_x86_64.whl";
@@ -28,6 +29,10 @@ test("pip may request only the component; it selects the typing wheel transitive
 			, dependency: older?{name: "typing_extensions",version: extra.version,sha256: extra.sha256,archive: extra.file,bytes: 200}:null};
 		const check=t=>checkNamedPortableTrace({suite,profile: "python",trace: t,pkg,client: hash,bounds: hash,version,requires});
 		check(trace);
+		const local=structuredClone(trace);local.interpreter="b".repeat(64);local.resolution.pip="25.1";
+		check(local);comparePortableInstalls("python",trace,local);
+		const different=structuredClone(local);different.inner="e".repeat(64);
+		assert.throws(()=>comparePortableInstalls("python",trace,different));
 		for(const mutate of [
 			t=>{t.resolution.requested=[wheel];}
 			, t=>{t.resolution.selected[0].sha256="a".repeat(64);}
@@ -35,6 +40,12 @@ test("pip may request only the component; it selects the typing wheel transitive
 			, t=>{if(older)t.resolution.selected[1].requested=true;else t.resolution.selected.push(extra);}
 		]){const bad=structuredClone(trace);mutate(bad);assert.throws(()=>check(bad));}
 	}
+});
+test("different Rust binaries are allowed; the lock, project, registry, and relocated observations must agree",()=>{
+	const result={lock: hash,manifest: hash,inner: hash,sourceRemoved: true,resolution: {source: registry},observations: [{relocated: false},{relocated: true}],executables: {consumer: hash,bounds: dependencyHash}};
+	const local={...result,executables: {consumer: "a".repeat(64),bounds: "b".repeat(64)}};comparePortableInstalls("rust",result,local);
+	for(const patch of [{manifest: dependencyHash},{lock: dependencyHash},{inner: dependencyHash},{observations: result.observations.slice(0,1)},{sourceRemoved: false},{executables: {consumer: hash,bounds: hash}}])
+		assert.throws(()=>comparePortableInstalls("rust",result,{...local,...patch}));
 });
 test("Cargo verifies registry selection and every locked checksum, not merely a working path dependency",()=>{
 	const version="1.0.0",req={name,req: "=1.0.0",source: registry},packages=[{id: "app",name: "checked-consumer",source: null,dependencies: [req]}

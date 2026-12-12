@@ -1,0 +1,47 @@
+/** @file Re-run one stock installer without GitHub credentials, author tools or a build of Lean. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {copyFile,mkdir,mkdtemp,readFile,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {pathToFileURL} from "node:url";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
+import {checkedReplayLane} from "./lib/candidate-checked-replay-lanes.mjs";
+import {finLanguages} from "./lib/candidate-language-fin.mjs";
+import {portableChecked,portableCheckedClient,readPortableCheckedReview} from "./lib/candidate-portable-checked.mjs";
+import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
+import {pythonTypingWheels} from "../tests/helpers/python-wheel-install.mjs";
+
+const [cwd,root,suite,profile,reviewFile,...extra]=process.argv.slice(2);
+assert.ok(!extra.length && Object.hasOwn(portableChecked,suite) && Object.hasOwn(finLanguages,profile));
+const load=p=>import(pathToFileURL(join(cwd,p))),lane=checkedReplayLane(suite,await readPortableCheckedReview(suite,reviewFile)),{ext,target}=finLanguages[profile];
+const source=await readFile(join(cwd,lane.source(profile,ext))),bounds=await readFile(new URL("../"+lane.bounds(ext),import.meta.url));
+const handoff=join(root,"handoff"),{receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
+const matches=receipt.packages.filter(p=>p.target===target);assert.equal(matches.length,1);const [pkg]=matches;
+assert.deepEqual([pkg.name,pkg.version],[lane.packageName,"1.0.0"]);
+const env=process.env,record=JSON.parse(await readFile(join(root,"vendor/dependencies.json"))),deps={record,path: join(root,"vendor",record.archive)};
+const toolVersion=(path)=>execFileSync(path,["--version"],{encoding: "utf8"}).trim();
+const floors=profile==="python"?JSON.parse(env.LEAN_BRIDGE_COLLECTION_PYTHONS):[undefined];
+if(profile==="python")assert.deepEqual(floors.map(toolVersion),["Python 3.11.18","Python 3.12.16"]);
+if(profile==="ruby")assert.match(toolVersion(env.LEAN_BRIDGE_RUBY),/^ruby 3\.3\.12 /u);
+if(profile==="rust")
+{assert.match(toolVersion(env.LEAN_BRIDGE_CARGO),/^cargo 1\.90\.0 /u);assert.match(toolVersion(env.LEAN_BRIDGE_RUSTC),/^rustc 1\.90\.0 /u);}
+const scratch=await mkdtemp(join(tmpdir(),"lb-checked-client-")),runs=[];
+try
+{
+	if(profile==="python")
+	{
+		const version="4.16.0",archive="typing_extensions-"+version+"-py3-none-any.whl",original=join(root,archive);
+		env.LEAN_BRIDGE_PYTHON_TYPING_WHEELS=scratch;
+		const wheel=await readFile(original).catch(error=>{if(error.code!=="ENOENT")throw error;return null;});
+		if(wheel)
+		{
+			assert.equal(sha256(wheel),pythonTypingWheels[version]);await mkdir(join(scratch,version));await copyFile(original,join(scratch,version,archive));
+		}
+	}
+	for(const python of floors)runs.push(await runLanguageFinClient({profile,load,handoff,pkg,source,bounds,env,python,deps,requestName: lane.packageName,policy: portableCheckedClient(suite,profile)}));
+}
+finally
+{await rm(scratch,{recursive: true});}
+process.stdout.write(canonicalJson(profile==="python"?runs:runs[0]));
