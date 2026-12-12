@@ -4,9 +4,12 @@ import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
+import {checkRecursiveWitBuilds} from "./repaired-recursive-wit-builds.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkRecursiveWitStages,inspectRecursiveWitBuild,recursiveWitHarness,recursiveWitOverlay,recursiveWitProduct,recursiveWitReference,recursiveWitTest} from "./successor-wit-recursive-sdk.mjs";
 
 export const recursiveWitOrigin={verifier: "f6a357e1d7464c0dc756d710866625f991f4c81e",run: 48895088338,job: 150371383116};
+export const repairedRecursiveWitOrigin={verifier:"e7d1a76f3d12e4939329a6af5c8b568a037bf5ac",run:49031120733,job:150815101998};
 export const recursiveWitLane={
 	...recursiveWitOrigin
 	, only: "recursive-wit-sdk"
@@ -21,6 +24,7 @@ export const recursiveWitLane={
 	, requireSuccess: true
 	, maxMiB: 200
 };
+export const repairedRecursiveWitLane={...recursiveWitLane,...repairedRecursiveWitOrigin,artifactProduct:workshopPackageProduct,tag:"repaired-recursive-wit"};
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),routes=["ordinary-source","reviewed-ir"];
 /**
  * Count only the exercised signatures: no field is implied by a recursive argument.
@@ -55,10 +59,12 @@ export async function recursiveWitPositions(rows)
  * @param events - Original first-attempt job log events.
  * @param read - Read a Git blob at the specified immutable commit.
  */
-export async function replayRecursiveWitUpload(root,events,read)
+export async function replayRecursiveWitUpload(root,events,read,repair=false)
 {
 	const bytes=await readFile(join(root,"comparison.json")),c=JSON.parse(bytes),inventory=["comparison.json"],order=[],taps={},reports={};
-	assert.equal(bytes.toString(),canonicalJson(c));assert.deepEqual([c.product,c.harness,c.verifier,c.test],[recursiveWitProduct,recursiveWitHarness,recursiveWitOrigin.verifier,sha256(read(recursiveWitProduct,recursiveWitTest))]);
+	const lane=repair?repairedRecursiveWitLane:recursiveWitLane;
+	assert.equal(bytes.toString(),canonicalJson(c));assert.deepEqual([c.product,c.harness,c.verifier,c.test],[lane.artifactProduct,recursiveWitHarness,lane.verifier,sha256(read(lane.artifactProduct,recursiveWitTest))]);
+	if(repair)checkRecursiveWitBuilds(c.captures,c.rows);else assert.ok(!Object.hasOwn(c,"captures"));
 	assert.deepEqual(c.hashes,Object.fromEntries(recursiveWitOverlay.map(p=>[p,sha256(read(recursiveWitHarness,p))])));
 	assert.equal(c.roots.length,2);assert.equal(new Set(c.roots).size,2);c.roots.forEach(hex);
 	for(const [idx,pass] of ["first","second"].entries())
@@ -77,7 +83,9 @@ export async function replayRecursiveWitUpload(root,events,read)
 			}
 			if(pass==="first")inventory.push(join(dir,"handoff",r.archive.path));
 		}
-		order.push("Recursive WIT "+pass+" started "+c.roots[idx],"Recursive WIT "+pass+" verified "+hash(rows));
+		order.push("Recursive WIT "+pass+" started "+c.roots[idx]);
+		if(repair)order.push("Recursive WIT "+pass+" calls "+hash(c.captures[idx].builds));
+		order.push("Recursive WIT "+pass+" verified "+hash(rows));
 	}
 	const comparison=sha256(bytes);order.push("Recursive WIT paired "+comparison);
 	assert.deepEqual(events.filter(e=>/^Recursive WIT (first |second |paired )/u.test(e)),order);

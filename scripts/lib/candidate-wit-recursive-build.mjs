@@ -16,12 +16,15 @@ import {portableRecursiveContract} from "./candidate-portable-recursive.mjs";
 export const witRecursiveTitle="recursive callable WIT archives execute after removing author and install sources";
 export const witRecursiveTyped="tests/fixtures/structured-callable-consumers/wit-recursive-typed.c";
 const hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),routes=["ordinary-source","reviewed-ir"];
-export function witRecursivePrograms(ir,typed,docs){
-	const contract=portableRecursiveContract(ir),projection=compileCallableWitGraphPackageModel(ir),{cHost}=projection.manifest;
+export function witRecursiveProgramSources(ir,typed,docs){
+	const projection=compileCallableWitGraphPackageModel(ir),{cHost}=projection.manifest;
 	const decl=n=>ir.declarations.find(f=>f.name===n).id,call=cHost.values.find(v=>v.declaration===decl("callRecursive")),make=cHost.values.find(v=>v.declaration===decl("makeRecursive"));
 	const bindings="#define fixture_callback_create "+call.callbacks[0].create+"\n#define fixture_owned_call "+make.invoke;
 	assert.equal(typed.split("/* GENERATED_BINDINGS */").length,2);
-	return {contract,programs:Object.fromEntries(Object.entries({consumer:typed.replace("/* GENERATED_BINDINGS */",bindings),values:witRecursiveCallableValues(projection),documentation:docs.example.source,boundary:witRecursiveCallableMalformed(projection)}).map(([k,v])=>[k,sha256(v)]))};
+	return {consumer:typed.replace("/* GENERATED_BINDINGS */",bindings),values:witRecursiveCallableValues(projection),documentation:docs.example.source,boundary:witRecursiveCallableMalformed(projection)};
+}
+export function witRecursivePrograms(ir,typed,docs){
+	return {contract:portableRecursiveContract(ir),programs:Object.fromEntries(Object.entries(witRecursiveProgramSources(ir,typed,docs)).map(([k,v])=>[k,sha256(v)]))};
 }
 export async function checkWitRecursiveBuild(folder,suite,shared,readSdk=readTar){
 	assert.equal(suite,"wit-recursive-callable-package");checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),witRecursiveTitle);

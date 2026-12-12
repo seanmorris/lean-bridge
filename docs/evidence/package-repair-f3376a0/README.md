@@ -462,6 +462,12 @@ The primitive callable client also passes a borrowed callback and invokes, close
 
 ## WIT/WASI SDK installations
 
+**Recursive callbacks.** The [installer control](wit-recursive-install-control.json) reproduced the two archived SDKs from the earlier release. In an offline container, it compiled four public C applications per SDK, checked the C and C++ headers, and ran the clients before and after moving the SDK. It then put the other author's SDK at the original location and checked which six libraries the loader actually chose. The value client ran 8,546 checks per installation stage, the documentation example printed `branch(leaf(42))`, and the boundary client exercised six error cases. This control does not count as repaired-release coverage. To reproduce it, use an empty output path on a machine with the verifier's pinned stock Linux image:
+
+```sh
+node scripts/check-repaired-recursive-wit-upload.mjs --control "$scratch/earlier-recursive-wit.json"
+```
+
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 
 Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.
