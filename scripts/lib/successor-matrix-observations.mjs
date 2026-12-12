@@ -17,6 +17,7 @@ import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-
 import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observations.mjs";
 import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
 import {nativePhpInventory} from "./successor-native-php-inventory.mjs";
+import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
 import {directCallParents,directCallSites} from "./successor-direct-call-sites.mjs";
 import {parentFinReceipt,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 
@@ -156,6 +157,9 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	const composerFile="native-php-corpus-hosted.json",composer=await read(composerFile,"6432a6ca60374f5ef5476c80b9f337732c5291f1294dc4aca670e07f421ec036");
 	assert.equal(composer.scope,"successor-installed-native-composer-corpus");assert.deepEqual(composer.positions,nativePhpInventory(composer.suites));
 	for(const id of composer.positions)add(id,composerFile);
+	const sigFile="npm-signatures-hosted.json",sig=await read(sigFile,"1f10e0a4808b33c622a80b6e813966d9eff8c7253939a35468274d397ca1d6f8");
+	assert.equal(sig.scope,"successor-installed-npm-signatures");assert.deepEqual(sig.positions,npmSignatureInventory(sig.suites));
+	for(const id of sig.positions)add(id,sigFile);
 	const finFile="perl-fin-by-name-hosted.json",resolvedFin=await read(finFile,"056312e4799cbd762aab635cc42bdb3743942e83bb9a7e32a5f27bac3cf0e922");
 	for(const id of resolvedFinPositions(resolvedFin,await read("perl-fin-replies-hosted.json",parentFinReceipt)))
 	{assert.ok(refs.has(id));add(id,finFile);}
