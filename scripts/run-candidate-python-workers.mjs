@@ -6,22 +6,26 @@ import {copyFile,lstat,mkdir,mkdtemp,readFile,readdir,realpath,rm,writeFile} fro
 import {basename,join,relative,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkPythonWorkerBuilds} from "./lib/repaired-python-worker-builds.mjs";
 import {runPythonWorkerClient} from "./lib/candidate-python-worker-client.mjs";
 import {pythonWorkerInputs,pythonWorkerRoutes,readPythonWorkerPackage} from "./lib/candidate-python-worker-packages.mjs";
 import {checkPythonWorkerTrials,pythonWorkerInstalled,pythonWorkerTap,pythonWorkerVersions} from "./lib/candidate-python-worker-trials.mjs";
 
-const [checkout,dest,...args]=process.argv.slice(2);assert.ok(checkout&&dest&&!args.length);
+const [checkout,dest,...args]=process.argv.slice(2),repair=args[0]==="--repair";assert.ok(checkout&&dest);assert.deepEqual(args,repair?["--repair"]:[]);
+const product=repair?workshopPackageProduct:corpusCandidate,captures=[];
 const cwd=await realpath(checkout),git=(...a)=>execFileSync("git",a,{cwd});
 const clean=()=>{
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 };
-clean();const inputs=await pythonWorkerInputs(async p=>{const raw=await readFile(join(cwd,p));assert.deepEqual(raw,git("show",corpusCandidate+":"+p));return raw;});
+clean();const inputs=await pythonWorkerInputs(async p=>{const raw=await readFile(join(cwd,p));assert.deepEqual(raw,git("show",product+":"+p));return raw;});
 if(dest==="--preflight")
 {console.log("Verified all 15 candidate Python worker project, builder and installed caller inputs.");process.exit(0);}
 const out=resolve(dest);assert.ok(relative(cwd,out).startsWith("../")&&relative(out,cwd).startsWith("../"));
 assert.equal(process.env.GITHUB_ACTIONS,"true");const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 await mkdir(out);const wheels=join(out,"wheels");await mkdir(wheels);const retained=new Map(),floors={},interpreters={};
 const clientSha256=sha256(await readFile(new URL("../tests/fixtures/candidate-python-workers/public.py",import.meta.url)));
+const programs=repair?Object.fromEntries(["consumer.py","peers.py"].map(n=>[n,git("show",product+":tests/fixtures/python-host-tasks/"+n)])):null;
 const write=(p,v)=>writeFile(p,canonicalJson(v),{flag: "wx"});
 for(const [floor,version] of Object.entries(pythonWorkerVersions))
 {
@@ -40,10 +44,12 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 			const selected={LEAN_BRIDGE_HOST_OBJECT_TEST: "1",LEAN_BRIDGE_PYTHON: py,LEAN_BRIDGE_PYTHON_HOST_TASK_OUTPUT: builds};
 			const env={...process.env,...isolated,...selected,CMAKE_BUILD_PARALLEL_LEVEL: "1",LEAN_NUM_THREADS: "1",MAKEFLAGS: "-j1"};
 			for(const v of ["VIRTUAL_ENV","PYTHONPATH","PYTHONHOME","PIP_TARGET","PIP_PREFIX"])delete env[v];
+			const observe=join(scratch,"cli-builds"),preload=[];
+			if(repair){await mkdir(observe);env.LEAN_BRIDGE_CACHE="off";delete env.LEAN_BRIDGE_CACHE_DIRECTORY;env.LEAN_BRIDGE_PYTHON_WORKER_CAPTURES=observe;preload.push("--import",new URL("./observe-python-worker-build.mjs",import.meta.url).href);}
 			console.log("CPython "+floor+"/"+pass+": clean build and installed candidate callers");
 			let tap;
 			try
-			{tap=execFileSync(process.execPath,["--test","--test-reporter=tap","--test-concurrency=1","tests/helpers/python-host-task-project.mjs"],{cwd,env,maxBuffer: 12<<20,timeout: 55*60_000});}
+			{tap=execFileSync(process.execPath,[...preload,"--test","--test-reporter=tap","--test-concurrency=1","tests/helpers/python-host-task-project.mjs"],{cwd,env,maxBuffer: 12<<20,timeout: 55*60_000});}
 			catch(e)
 			{console.error(String(e.stdout??"").slice(-10000));throw e;}
 			const names=await readdir(builds);assert.equal(names.length,1);assert.match(names[0],/^python-host-workers-[A-Za-z0-9]+$/u);
@@ -66,8 +72,14 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 				}
 			}
 			pythonWorkerTap(tap,releases);
+			if(repair)
+			{
+				assert.deepEqual((await readdir(observe)).sort(),pythonWorkerRoutes.map(r=>r+".json").sort());
+				const builds=await Promise.all(pythonWorkerRoutes.map(async r=>JSON.parse(await readFile(join(observe,r+".json")))));
+				captures.push({floor,pass,builds,releases});console.log("Worker CLI builds",floor,pass,sha256(canonicalJson(builds)));
+			}
 			for(const route of ["ordinary","reviewed"])clients[route]=await runPythonWorkerClient(py,floor,
-				[route,"peer"].map(r=>join(release(r),"archives")),pythonWorkerInstalled(releases,route));
+				[route,"peer"].map(r=>join(release(r),"archives")),pythonWorkerInstalled(releases,route),programs);
 			const trial={releases,clients};trials.push(trial);
 			await write(join(folder,"trial.json"),trial);await writeFile(join(folder,"run.tap"),tap,{flag: "wx"});
 			console.log("CPython "+floor+"/"+pass+" verified "+sha256(canonicalJson(trial)));
@@ -77,5 +89,6 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 	}
 	checkPythonWorkerTrials(floor,trials);floors[floor]=trials.map(v=>sha256(canonicalJson(v)));
 }
-clean();const comparison={schemaVersion: 1,scope: "installed-python-worker-wheels",candidate: corpusCandidate,verifier,inputs,floors,interpreters,clientSha256,wheels: Object.fromEntries(retained)};
+if(repair)checkPythonWorkerBuilds(captures);
+clean();const comparison={schemaVersion: 1,scope: repair?"repaired-installed-python-worker-wheels":"installed-python-worker-wheels",candidate:product,verifier,inputs,floors,interpreters,clientSha256,wheels:Object.fromEntries(retained),...repair?{captures:captures.map(({floor,pass,builds})=>({floor,pass,builds}))}:{}};
 await write(join(out,"comparison.json"),comparison);console.log("Verified both independent CPython worker builds on each ABI: "+sha256(canonicalJson(comparison)));

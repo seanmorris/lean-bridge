@@ -1,0 +1,23 @@
+/** @file An earlier successful Python install cannot cover a reused author root or a sibling's archive. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {sha256} from "../src/capsule/node.mjs";
+import {checkPythonWorkerBuilds} from "../scripts/lib/repaired-python-worker-builds.mjs";
+test("Python workers require fresh paired CLI builds on both CPython ABIs for every primary and peer package",async()=>{
+	const bytes=await readFile(new URL("../docs/evidence/candidate-226b7fe8/python-workers.json",import.meta.url));
+	assert.equal(sha256(bytes),"f7aab1f68fc2865f370898d1c74e064b036226a09c0f8538227069b73714e9f2");
+	const old=JSON.parse(bytes).evidence,calls=["311","312"].flatMap(floor=>["first","second"].map(pass=>{
+		const {releases}=old[floor].trial,builds=["ordinary","reviewed","peer"].map(route=>{
+			const p=releases[route];return {route,tree:p.source,binding:p.binding,runtime:p.runtime,receipt:p.receipt,packs:{component:p.wheel.sha256,runtime:p.broker.sha256},
+				cache:{policy:"off",directory:null},targets:["pypi"],author:sha256(floor+pass+(route==="peer"?"peer":"author")),output:sha256(floor+pass+route+"-release")};
+		});
+		return {floor,pass,builds,releases};
+	}));
+	checkPythonWorkerBuilds(calls);
+	for(const edit of [c=>{c.pop();},c=>{c[1].builds[0].output=c[0].builds[0].output;},
+		c=>{c[2].builds[0].author=c[0].builds[0].author;},c=>{c[0].builds[2].cache.policy="use";},
+		c=>{c[0].builds[1].packs.component=c[0].builds[0].packs.component;},c=>{c[1].builds[0].packs.runtime=c[1].builds[0].packs.component;},
+		c=>{c[2].builds=c[0].builds;}
+	]){const value=structuredClone(calls);edit(value);assert.throws(()=>checkPythonWorkerBuilds(value));}
+});

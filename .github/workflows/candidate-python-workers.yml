@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   wheels:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-python-workers/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-python-workers/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-python-workers/{0}', github.sha)) }}
     name: Rebuild and install worker wheels twice per Python ABI
     runs-on: ubuntu-24.04
     timeout-minutes: 210
@@ -13,7 +13,8 @@ jobs:
         working-directory: candidate
         shell: bash
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-python-workers/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-python-workers/') }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       MAKEFLAGS: -j1
@@ -64,9 +65,13 @@ jobs:
           cmp package-lock.json ../verifier/package-lock.json
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          node ../verifier/scripts/run-candidate-python-workers.mjs "$PWD" --preflight
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          args=()
+          if [[ "$REPAIR" == true ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-python-workers.mjs "$PWD" --preflight "${args[@]}"
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
           source scripts/env.sh
           echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)" >> "$GITHUB_ENV"
@@ -77,7 +82,9 @@ jobs:
           PY312: ${{ steps.py312.outputs.python-path }}
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-python-workers.mjs "$PWD" "$GITHUB_WORKSPACE/python-worker-wheels"
+          args=()
+          if [[ "$REPAIR" == true ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-python-workers.mjs "$PWD" "$GITHUB_WORKSPACE/python-worker-wheels" "${args[@]}"
       - name: Retain wheels, both receipts per ABI and public consumer observations
         uses: actions/upload-artifact@v7
         with:
