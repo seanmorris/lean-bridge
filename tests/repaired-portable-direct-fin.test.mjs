@@ -5,7 +5,22 @@ import {readFileSync} from "node:fs";
 import {sha256} from "../src/capsule/node.mjs";
 import {directPortable} from "../scripts/lib/candidate-direct-fin-portable.mjs";
 import {checkDirectFinInstalls,directFinParent} from "../scripts/lib/repaired-portable-direct-fin.mjs";
+import {repairedPortableFinPositions} from "../scripts/lib/repaired-portable-direct-fin-inventory.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
+test("six rebuilt packages and their eight named installations prove twelve distinct Fin positions",()=>{
+	const old=read("candidate-226b7fe8/portable-direct-fin.json"),control=read("package-repair-f3376a0/portable-direct-fin-install-controls.json");
+	const repair=JSON.parse(read("package-repair-f3376a0/portable-direct-fin.json"));
+	const check=(r,set=new Set())=>repairedPortableFinPositions(old,control,r,set);
+	const verified=check(repair);assert.equal(verified.length,12);assert.throws(()=>check(repair,new Set(verified)));
+	for(const mutate of [
+		r=>{r.hosted.uploads["ordinary-source"]=r.hosted.uploads["reviewed-ir"];}
+		, r=>{r.routes["reviewed-ir"].reinstalled.python.pop();}
+		, r=>{r.routes["ordinary-source"].reinstalled.rust[0].resolution.source="path";}
+		, r=>{r.routes["reviewed-ir"].reinstalled.ruby[0].observations[1].outputs=[];}
+	]){
+		const bad=structuredClone(repair);mutate(bad);assert.throws(()=>check(bad));
+	}
+});
 test("pip, RubyGems and Cargo select the right Fin release and preserve all staged edge cases",()=>{
 	const previous=read("candidate-226b7fe8/portable-direct-fin.json"),control=read("package-repair-f3376a0/portable-direct-fin-install-controls.json");
 	assert.equal(sha256(previous),directFinParent);assert.equal(sha256(control),"3a3ebe840626b78a08e7af4f0c028eed0471c4264e550084f26834ad5adfdca0");

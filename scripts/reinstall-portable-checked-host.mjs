@@ -70,6 +70,7 @@ try
 	for(const python of floors)
 	{
 		const options={profile,load,handoff,pkg,source,bounds,env,python,deps};
+		if(fin&&profile==="rust"&&env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON)options.runInstalled=(await import("./lib/native-consumer-binary.mjs")).runNativeConsumerBinary;
 		runs.push(nested?await runNamedNestedClient({...options,mode,route}):await runLanguageFinClient({...options,requestName: lane.packageName,policy}));
 	}
 }

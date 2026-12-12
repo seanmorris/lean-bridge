@@ -49,7 +49,7 @@ export async function reinstallDirectFinRoute(cwd,root,facts,named)
 	assert.equal(result.receiptSha256,facts.release.receipt);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),["cargo","pypi","rubygems"]);
 	const vendor=JSON.parse(await readFile(join(root,"vendor/dependencies.json")));assert.deepEqual(vendor,facts.release.vendor);
 	const wrap=JSON.parse(process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON??"[]");assert.ok(Array.isArray(wrap)&&wrap.every(s=>typeof s==="string"));if(wrap.length)assert.ok(isAbsolute(wrap[0]));
-	const env=Object.fromEntries(["PATH","TMPDIR","LEAN_BRIDGE_COLLECTION_PYTHONS","LEAN_BRIDGE_RUBY","LEAN_BRIDGE_GEM","LEAN_BRIDGE_RUSTC","LEAN_BRIDGE_CARGO"].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
+	const env=Object.fromEntries(["PATH","TMPDIR","LEAN_BRIDGE_COLLECTION_PYTHONS","LEAN_BRIDGE_RUBY","LEAN_BRIDGE_GEM","LEAN_BRIDGE_RUSTC","LEAN_BRIDGE_CARGO","LEAN_BRIDGE_SCRIPTING_RUNNER_JSON"].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
 	const script=fileURLToPath(new URL("../reinstall-portable-checked-host.mjs",import.meta.url)),runs={};
 	for(const [profile,{target}] of Object.entries(directPortable))
 	{

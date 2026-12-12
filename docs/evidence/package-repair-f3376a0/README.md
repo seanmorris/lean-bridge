@@ -580,7 +580,7 @@ node scripts/assemble-portable-fin-install-controls.mjs "$scratch" "$scratch/con
 
 The repaired producer builds both author routes twice with the compilation cache disabled and retains both handoffs. Each build runs the public applications on CPython 3.11.18 and 3.12.16, Ruby 3.3.12, and Rust 1.90.0. Cargo compiles the downstream applications, not Lean or its runtime. The wheel, gem and crate are installed from a closed local feed; nothing is published.
 
-After producer `85ac70e` succeeds on both routes, use its first-attempt run and job IDs to check both pairs of release archives and repeat the public installs:
+The [repaired direct Fin job](https://github.com/seanmorris/lean-bridge/actions/runs/49007677496/job/150739016453) and [independent installations](portable-direct-fin.json) qualify **12 cases**: a bounded argument and a bounded result in three languages, on both author routes. The six package archives and their dependency closures matched the earlier releases. Use the job IDs to repeat the public installs:
 
 ```sh
 node scripts/replay-candidate-portable-direct-fin.mjs --repair "$PRODUCT" "$RUN" "$JOB" "$scratch/portable-direct-fin.json"
