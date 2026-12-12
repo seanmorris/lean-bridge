@@ -11,7 +11,6 @@ import {runNamedNullNuget} from "./lib/successor-managed-null-nuget.mjs";
 
 const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
 const [group,directory,dest,...rest]=successor?args.slice(1):args;assert.ok(["jvm","dotnet"].includes(group) && directory && dest && !rest.length);
-if(successor)assert.equal(group,"dotnet");
 const cwd=await realpath(directory),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),fixture="tests/fixtures/onboarding/host-null/";
@@ -23,21 +22,39 @@ for(const p of [file,checker,"tests/helpers/host-null-managed-installed.mjs","te
 {
 	const b=git("show",candidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));inputs[p]=sha256(b);
 }
-if(successor)for(const p of ["tests/helpers/fin-container-edge-dotnet-closure.mjs","tests/helpers/copied-fixture-install.mjs"])
+if(successor)for(const p of ["tests/helpers/fin-container-edge-"+group+"-closure.mjs","tests/helpers/copied-fixture-install.mjs",...group==="jvm"?["tests/helpers/type-corpus-jvm-tools.mjs"]:[]])
 {const b=git("show",candidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));inputs[p]=sha256(b);}
 const review=hostNullReviewedIr();assert.deepEqual(review.declarations.map(d=>d.source.declaration).sort(),["callHost","echo","echoPacket","makeClosure","nullableOption","optionalNullable"].map(n=>"HostNullDemo."+n));
 const title="installed "+(group==="jvm"?"Maven":"NuGet")+" HostNull preserves all absence states on both author routes";
 assert.ok(git("show",candidate+":"+file).includes(Buffer.from('test("'+title+'"')));
 if(dest==="--preflight")
-{console.log(group+": pinned author, review, installed consumer selection and verifier available");process.exit(0);}
+{
+	if(successor && group==="jvm")
+	{
+		const {verifyNullMavenInputs}=await import("./lib/successor-managed-null-maven.mjs");await verifyNullMavenInputs();
+		const env={...process.env};delete env.LEAN_BRIDGE_JVM_HOST_NULL_TEST;
+		const tap=execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+title+"$",file],{cwd,env,encoding: "utf8",timeout: 90000});
+		assert.ok(tap.includes(" - "+title+" # SKIP"));assert.match(tap,/# pass 0\n# fail 0\n/u);
+		console.log("Original Maven acceptance registered without executing; locked prerequisites and both boundary probes verified");
+	}
+	console.log(group+": pinned author, review, installed consumer selection and verifier available");process.exit(0);
+}
 if(dest==="--frozen-control")
 {
-	assert.ok(successor && group==="dotnet");
+	assert.ok(successor);
 	const {withBoundedCandidateArchive}=await import("./lib/candidate-bounded-archive.mjs");
-	const upload={id: 16205749263,size_in_bytes: 51397155,digest: "sha256:7175c986995783c134f796a2a947e5a15e9fee6741a6511056edff98af88c37a"};
+	const upload=group==="jvm"?{id: 16208052139,size_in_bytes: 51468538,digest: "sha256:ffeefb274506ce8af746781a22e814da52cdcd9a829766b9649d9b972956f8b6"}:{id: 16205749263,size_in_bytes: 51397155,digest: "sha256:7175c986995783c134f796a2a947e5a15e9fee6741a6511056edff98af88c37a"};
 	await withBoundedCandidateArchive(upload,null,96,async root=>{
 		const handoff=join(root,"first/handoff"),{receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
-		const [pkg]=receipt.packages;assert.deepEqual([pkg.name,pkg.version,pkg.runtimeDelivery,pkg.requires],["HostNullDemo.Api","1.0.0","embedded",[]]);
+		const [pkg]=receipt.packages;
+		if(group==="jvm")
+		{
+			const {runNamedNullMaven}=await import("./lib/successor-managed-null-maven.mjs");
+			const r=await runNamedNullMaven({handoff,pkg,source: p=>git("show",candidate+":"+hostNullManagedFixturePaths[p])});
+			for(const p of profiles)console.log(p+" "+r.profiles[p].relocated.boundary.trim()+"; zero successor evidence");
+			return;
+		}
+		assert.deepEqual([pkg.name,pkg.version,pkg.runtimeDelivery,pkg.requires],["HostNullDemo.Api","1.0.0","embedded",[]]);
 		const [a]=pkg.artifacts;assert.equal(pkg.artifacts.length,1);
 		const r=await runNamedNullNuget({load,file: join(handoff,a.path),archive: a.sha256,caller: git("show",candidate+":"+hostNullManagedFixturePaths.dotnet),command: process.env.LEAN_BRIDGE_DOTNET});
 		console.log("Historical NuGet named restore and isolated deployment:",r.resolved.resolved,r.relocated.trim(),"; zero successor evidence");
@@ -81,10 +98,19 @@ for(const pass of ["first","second"])
 			if(successor)
 			{
 				assert.equal(receipt.packages.length,1);const [pkg]=receipt.packages;
-				assert.deepEqual([pkg.name,pkg.version,pkg.role,pkg.runtimeDelivery,pkg.requires,pkg.artifacts.length],["HostNullDemo.Api","1.0.0","component","embedded",[],1]);
-				const [a]=pkg.artifacts,named=await runNamedNullNuget({load,file: join(handoff,a.path),archive: a.sha256,caller: git("show",candidate+":"+hostNullManagedFixturePaths.dotnet),command: process.env.LEAN_BRIDGE_DOTNET});
-				const bytes=canonicalJson(named);build.named=sha256(bytes);await writeFile(join(retained,"named-nuget.json"),bytes,{flag: "wx"});
-				console.log(route+" "+pass+" NuGet component-only deployment "+build.named);
+				let named;
+				if(group==="jvm")
+				{
+					const {runNamedNullMaven}=await import("./lib/successor-managed-null-maven.mjs");
+					named=await runNamedNullMaven({handoff,pkg,source: p=>git("show",candidate+":"+hostNullManagedFixturePaths[p])});
+				}
+				else
+				{
+					assert.deepEqual([pkg.name,pkg.version,pkg.role,pkg.runtimeDelivery,pkg.requires,pkg.artifacts.length],["HostNullDemo.Api","1.0.0","component","embedded",[],1]);
+					const [a]=pkg.artifacts;named=await runNamedNullNuget({load,file: join(handoff,a.path),archive: a.sha256,caller: git("show",candidate+":"+hostNullManagedFixturePaths.dotnet),command: process.env.LEAN_BRIDGE_DOTNET});
+				}
+				const bytes=canonicalJson(named);build.named=sha256(bytes);await writeFile(join(retained,group==="jvm"?"named-maven.json":"named-nuget.json"),bytes,{flag: "wx"});
+				console.log(route+" "+pass+(group==="jvm"?" Maven":" NuGet")+" component-only deployment "+build.named);
 			}
 			byRoute[route].push(build);
 		}

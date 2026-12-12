@@ -40,8 +40,10 @@ export async function fetchUnitMavenSeed(seed,files)
  */
 export async function installUnitMaven(options)
 {
-	const {project,seed,tools,handoff,deploy,original,files}=options,repo=join(project,"repository"),jar="callables-1.0.0.jar",pom="callables-1.0.0.pom";
-	const dependencies=original.resolvedDependencies,member="org/leanbridge/callables/1.0.0/"+jar;
+	const {project,seed,tools,handoff,deploy,original,files,artifact="callables"}=options;
+	assert.ok(["callables","host-null-demo"].includes(artifact));
+	const repo=join(project,"repository"),jar=artifact+"-1.0.0.jar",pom=artifact+"-1.0.0.pom",coordinate="org.leanbridge:"+artifact;
+	const dependencies=original.resolvedDependencies,member="org/leanbridge/"+artifact+"/1.0.0/"+jar;
 	assert.deepEqual(dependencies.map(x=>x.mavenPath),["org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar","org/jetbrains/annotations/13.0/annotations-13.0.jar"]);
 	await mkdir(project);await mkdir(join(project,"home"));await mkdir(repo);
 	for(const [path,info] of Object.entries(files))
@@ -50,7 +52,7 @@ export async function installUnitMaven(options)
 		assert.equal((await stat(f)).size,info.bytes);assert.equal(await archiveDigest(f),info.sha256);
 		await mkdir(dirname(target),{recursive: true});await copyFile(f,target,constants.COPYFILE_FICLONE);
 	}
-	const app=jvmConsumerPom({name: "org.leanbridge:callables",version: "1.0.0"});
+	const app=jvmConsumerPom({name: coordinate,version: "1.0.0"});
 	await writeFile(join(project,"pom.xml"),app,{flag: "wx"});await writeFile(join(project,"settings.xml"),mavenSettings,{flag: "wx"});
 	const clean={PATH: "/unavailable",HOME: join(project,"home"),LC_ALL: "C",JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=1 -Xmx256m"};
 	await jvmMaven(tools,project,[mavenGoals.install,"-Dfile="+join(handoff,"archives",jar),"-DpomFile="+join(handoff,"archives",pom)],clean);
@@ -65,5 +67,5 @@ export async function installUnitMaven(options)
 		await mkdir(dirname(dest),{recursive: true});await copyFile(file,dest,constants.COPYFILE_EXCL);
 	}
 	const installedPom=await archiveDigest(join(dirname(join(repo,member)),pom));assert.equal(installedPom,original.pomSha256);
-	return {direct: ["org.leanbridge:callables:1.0.0"],consumerPom: sha256(app),seedFiles: Object.keys(files).length,seed: sha256(canonicalJson(files)),installedPom,paths,closure};
+	return {direct: [coordinate+":1.0.0"],consumerPom: sha256(app),seedFiles: Object.keys(files).length,seed: sha256(canonicalJson(files)),installedPom,paths,closure};
 }

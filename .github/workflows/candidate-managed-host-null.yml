@@ -4,8 +4,8 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-dotnet-host-null/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'Installed successor HostNull by NuGet package name' || startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'Installed HostNull in Java and Kotlin' || 'Installed HostNull in .NET' }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-dotnet-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-jvm-host-null/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-jvm-host-null/') && 'Installed successor HostNull by Maven coordinate' || startsWith(github.event.ref, 'ci/vo1224-unified-') && 'Installed successor HostNull by NuGet package name' || startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'Installed HostNull in Java and Kotlin' || 'Installed HostNull in .NET' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
@@ -13,7 +13,7 @@ jobs:
       SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') }}
       LEAN_BRIDGE_CACHE: 'off'
       DOTNET_PROCESSOR_COUNT: '1'
-      SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'jvm' || 'dotnet' }}
+      SUITE: ${{ (startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') || startsWith(github.event.ref, 'ci/vo1224-unified-jvm-host-null/')) && 'jvm' || 'dotnet' }}
       LEAN_NUM_THREADS: "1"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       OMP_NUM_THREADS: "1"
@@ -34,6 +34,10 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            ${{ env.SUITE == 'jvm' && env.SUCCESSOR == 'true' && 'tests/helpers' || '' }}
+            ${{ env.SUITE == 'jvm' && env.SUCCESSOR == 'true' && 'tests/fixtures' || '' }}
+            ${{ env.SUITE == 'jvm' && env.SUCCESSOR == 'true' && 'schema' || '' }}
+            ${{ env.SUITE == 'jvm' && env.SUCCESSOR == 'true' && 'site' || '' }}
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -79,6 +83,16 @@ jobs:
             bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
             unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
           fi
+      - name: Prepare the locked third-party-only Maven repository
+        if: env.SUITE == 'jvm' && env.SUCCESSOR == 'true'
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/host-null-maven-prerequisites.tar.gz"
+          seed="$RUNNER_TEMP/host-null-maven-seed"
+          node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$archive"
+          node ../verifier/scripts/seed-candidate-jvm-maven.mjs "$archive" "$seed"
+          echo "LEAN_BRIDGE_HOST_NULL_MAVEN_SEED=$seed" >> "$GITHUB_ENV"
       - name: Build both author routes twice and execute the relocated consumers
         timeout-minutes: 65
         run: |

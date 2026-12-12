@@ -1,0 +1,37 @@
+/** @file A compiled caller needs a component-only Maven resolution and an independent relocated invocation. */
+import assert from "node:assert/strict";
+import test from "node:test";
+import {readFileSync} from "node:fs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {callbackJvmLibraries} from "../scripts/lib/candidate-callback-maven-mirror.mjs";
+import {checkNullMavenDeployment} from "../scripts/lib/successor-managed-null-maven.mjs";
+
+test("two language facades cannot substitute a supplied JAR, manual stdlib, missing bounds or unmoved classpath",()=>{
+	const bytes=p=>readFileSync(new URL("../tests/fixtures/"+p,import.meta.url)),jar="a".repeat(64),pom="b".repeat(64);
+	const own="org/leanbridge/host-null-demo/1.0.0/host-null-demo-1.0.0.jar",closure={[own]: jar,...callbackJvmLibraries};
+	const resolved={direct: ["org.leanbridge:host-null-demo:1.0.0"],installedPom: pom,paths: Object.keys(closure),closure,seedFiles: 460,seed: "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",consumerPom: "d40bbf440828e16d945cd2fe3d645527d11ea2da2fd1bc247fafa58d1c14e482"};
+	const callers={},profiles={},apis={"org/leanbridge/host_null_demo/Api.class": jar,"org/leanbridge/host_null_demo/kotlin/Api.class": pom};
+	for(const p of ["java","kotlin"])
+	{
+		const ext=p==="java"?"java":"kt",main=p==="java"?"Consumer.class":"ConsumerKt.class";
+		const caller=sha256(bytes("host-null-consumers/"+p+"."+ext));callers[p]=caller;
+		const probe=sha256(bytes("candidate-jvm-null/Bounds."+ext)),classes={[main]: caller,"Bounds.class": probe};
+		const deployed=sha256(canonicalJson({...closure,["classes/"+main]: caller,"classes/Bounds.class": probe}));
+		const first={stdout: "host-null-"+p+":22\n",boundary: "host-null-"+p+":2-bounds:2-refusals:recovered\n",api: p==="java"?jar:pom};
+		profiles[p]={resolved: structuredClone(resolved),caller,probe,classes,deployed,first,relocated: structuredClone(first)};
+	}
+	const r={archive: jar,pom,versions: {java: jar,javac: "javac 22.0.2",maven: pom,kotlin: pom},profiles};
+	checkNullMavenDeployment(r,jar,pom,callers,apis);
+	for(const edit of [
+		v=>v.resolved.direct.push("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
+		, v=>v.resolved.paths.pop()
+		, v=>{v.resolved.closure[own]=pom;}
+		, v=>{v.resolved.installedPom=jar;}
+		, v=>{delete v.classes["Bounds.class"];}
+		, v=>{v.relocated.boundary="skipped";}
+		, v=>{v.first.api=jar;v.relocated.api=jar;}
+		, v=>{v.probe=jar;}
+	]) {
+		const bad=structuredClone(r);edit(bad.profiles.kotlin);assert.throws(()=>checkNullMavenDeployment(bad,jar,pom,callers,apis));
+	}
+});

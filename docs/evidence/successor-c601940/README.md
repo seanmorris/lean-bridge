@@ -10,6 +10,17 @@ The [.NET receipt](dotnet-host-null-hosted.json) adds ten nullable cases across 
 
 To verify the [fixed-product .NET job](https://github.com/seanmorris/lean-bridge/actions/runs/48949811832/job/150554092581), run `node scripts/replay-candidate-managed-host-null.mjs --successor dotnet "$CLEAN_PRODUCT_CHECKOUT" --execute new-dotnet-null.json` with the same .NET host setting. The reader authenticates both uploads and four build reports, checks the nullable interface in each archive, and independently installs and runs both public packages.
 
+The Java and Kotlin nullable installer control creates a separate Maven project for each language. Each application declares only `org.leanbridge:host-null-demo:1.0.0`; Maven resolves Kotlin's standard library and annotations from the component's POM. Each application runs the original 22 checks and a separate boundary probe, which checks 0, the largest UInt32, both adjacent invalid values, and recovery. After removing the build project and moving the deployment, the same applications run again and report which API class they loaded.
+
+To reproduce this installer control, prepare the third-party cache and run the historical package. Use a fresh scratch directory for `SCRATCH`, JDK 22.0.2, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_JAVA`, `LEAN_BRIDGE_JAVAC`, `LEAN_BRIDGE_KOTLINC`, and `LEAN_BRIDGE_MAVEN` to their absolute executable paths. The control does not add fixed-product coverage.
+
+```sh
+node scripts/prepare-candidate-jvm-maven-feed.mjs "$SCRATCH/maven.tar.gz"
+export LEAN_BRIDGE_HOST_NULL_MAVEN_SEED="$SCRATCH/seed"
+node scripts/seed-candidate-jvm-maven.mjs "$SCRATCH/maven.tar.gz" "$LEAN_BRIDGE_HOST_NULL_MAVEN_SEED"
+node scripts/run-candidate-managed-host-null.mjs --successor jvm "$CLEAN_PRODUCT_CHECKOUT" --frozen-control
+```
+
 The npm field workflow qualifies five packages independently: `lists`, `compounds`, `aliases`, `variants` and `recursive`. It builds each package twice from both author routes. Fresh Node and TypeScript applications request the component by name and run again after relocation. Chromium, Firefox and WebKit exercise the same fields in a page, React and a dedicated worker. The workflow shares the toolchain build, but each suite has its own upload; a failure in one does not discard results from the others. A historical archive can exercise the verifier with `node scripts/run-successor-npm-field-clients.mjs "$CLEAN_PRODUCT_CHECKOUT" compounds --frozen-control`; that mode does not write or credit successor evidence.
 
 Replay one suite with `node scripts/replay-successor-npm-fields.mjs SUITE 48947402605 150546354585 "$CLEAN_PRODUCT_CHECKOUT" new-fields.json`. The reader verifies the selected suite's steps, ZIP and original build reports. It reruns the installed Node and strict TypeScript callers, reconstructs the dependency graphs, and checks the recorded browser results against the original product tests.
