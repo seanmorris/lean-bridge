@@ -1,7 +1,33 @@
 /** @file A NuGet file copied by hand or an incidental framework dependency is not evidence of a named restore. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
 import test from "node:test";
 import {nullNugetResolution} from "../scripts/lib/successor-managed-null-nuget.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {successorNugetNullPositions} from "../scripts/lib/successor-managed-null-positions.mjs";
+
+test("both original NuGet restores and the independent consumer must run the same checked package",()=>{
+	const path="docs/evidence/successor-c601940/dotnet-host-null-hosted.json";let raw;
+	try
+	{raw=readFileSync(new URL("../"+path,import.meta.url));}
+	catch(e)
+	{if(e.code!=="ENOENT")throw e;raw=execFileSync("git",["show","HEAD:"+path]);}
+	assert.equal(sha256(raw),"f660348311d020a8ef0740e28a4e556f49ae4126500f327f0f084c4e6defad92");
+	const r=JSON.parse(raw);assert.equal(successorNugetNullPositions(r).length,10);
+	for(const alter of [
+		row=>{row.local.relocated="";}
+		, row=>{row.stock.second.resolved.archiveSha512=r.rows[0].archiveSha512;}
+		, row=>{row.stock.first.resolved.requested.Runtime="*";}
+		, row=>{row.local.api=r.rows[0].archive;}
+		, row=>{row.embedded.review=null;}
+	]) {
+		const bad=structuredClone(r),row=bad.rows[1];alter(row);
+		for(const b of row.builds)b.named=sha256(canonicalJson(row.stock[b.pass]));
+		row.comparison=sha256(canonicalJson({schemaVersion: 1,candidate: bad.candidate,verifier: bad.verifier,group: bad.group,route: row.route,profiles: ["dotnet"],inputs: row.inputs,builds: row.builds.map(b=>({...b,facts: row.facts}))}));
+		assert.throws(()=>successorNugetNullPositions(bad));
+	}
+});
 
 test("HostNull requires a single fixed NuGet ID and the same public assembly for compile and runtime",()=>{
 	const name="HostNullDemo.Api",id=name+"/1.0.0",lib="lib/net8.0/LeanBridge.HostNullDemo.dll",original=Buffer.alloc(64,11).toString("base64");

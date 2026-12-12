@@ -17,6 +17,7 @@ import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-
 import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observations.mjs";
 import {successorPerlTariffPositions} from "./successor-perl-tariff.mjs";
 import {successorScriptingNullPositions} from "./successor-scripting-null-positions.mjs";
+import {successorNugetNullPositions} from "./successor-managed-null-positions.mjs";
 import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
 import {nativePhpInventory} from "./successor-native-php-inventory.mjs";
 import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
@@ -195,6 +196,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	const scriptingFile="scripting-host-null-hosted.json",scripting=await read(scriptingFile,"1240934f7863deb905896dc0122e15720db7180f71d1cb73a2dbde991a7b9476");
 	assert.deepEqual([scripting.hosted.run,scripting.hosted.job,scripting.hosted.uploads.ordinary.id,scripting.hosted.uploads.reviewed.id],[48948444665,150549721612,16605224458,16605554126]);
 	for(const id of successorScriptingNullPositions(scripting))add(id,scriptingFile);
+	const netNullFile="dotnet-host-null-hosted.json",netNull=await read(netNullFile,"f660348311d020a8ef0740e28a4e556f49ae4126500f327f0f084c4e6defad92");
+	assert.deepEqual([netNull.hosted.uploads.ordinary.id,netNull.hosted.uploads.reviewed.id],[16606118786,16606054279]);
+	assert.deepEqual(netNull.rows.map(x=>[x.route,x.runtimeIdentity]),scripting.rows.map(x=>[x.route,x.runtime]));
+	assert.equal(netNull.rows[1].embedded.review,scripting.rows[1].reviewSha);
+	for(const id of successorNugetNullPositions(netNull))add(id,netNullFile);
 	for(const id of resolvedFinPositions(resolvedFin,await read("perl-fin-replies-hosted.json",parentFinReceipt)))
 	{assert.ok(refs.has(id));add(id,finFile);}
 	const directFile="direct-callable-sites.json",direct=await read(directFile,"7aa077c3956268007445f72d724a81aff27ce1f8a70e95ac39bc907554b061b0");

@@ -1,0 +1,460 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "group": "dotnet",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 150554092581,
+    "run": 48949811832,
+    "uploads": {
+      "ordinary": {
+        "bytes": 51400089,
+        "digest": "sha256:ecb7cf575ed7319186c950b33eb8f436642faf7395965db9a3651ad0bd948289",
+        "id": 16606118786
+      },
+      "reviewed": {
+        "bytes": 51403626,
+        "digest": "sha256:5c750b316045ff0915b94237c6dc800fe42a9f37e80be400a7166b736aa3e536",
+        "id": 16606054279
+      }
+    }
+  },
+  "log": "a9e2471d036de2359e060e5358bf9a806e6494de037547ce78a340db0e456396",
+  "rows": [
+    {
+      "archive": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+      "archiveSha512": "kM0JWqf7OtK9KnM7HGYlpZlG7q3WERix8JEObjNWolE/KIU8N9tGcvQ0+wunXeDzD+B7kj2egVrYReimBnJaMQ==",
+      "builds": [
+        {
+          "named": "1933352794c7c48cf93626a6212a4a3ed7a2c215fac161aa3fd37bdf650e0e84",
+          "originalCheck": "8903f5e977d800f38dfb6c23a97324010e09046e3aa2dc8e749a9b018eda21b8",
+          "pass": "first",
+          "report": "110923970975916f4d46920777486d27f9575672fde687fbac3527883529894a",
+          "tap": "fb3491c719711e6323fdaa4212790217fd2947f8a47d516b050ee620040a282f"
+        },
+        {
+          "named": "5833c952a8305eb83f8a1daf0267188e6bca17307951ae92b98faa76f4ba3f07",
+          "originalCheck": "8903f5e977d800f38dfb6c23a97324010e09046e3aa2dc8e749a9b018eda21b8",
+          "pass": "second",
+          "report": "870d8df86c2416fce3e81c85b65eac6f1319fba808aaa5eaf7cdeeeae085f0b9",
+          "tap": "c6bac04e28d95e48b69aa154022c0b0243e167deceb7d93b537658411c373d62"
+        }
+      ],
+      "comparison": "0526d47055cb63789d2d04a91c997582528c19b8c34a20836d4ca70a73c0c1fc",
+      "embedded": {
+        "apis": {
+          "lib/net8.0/LeanBridge.HostNullDemo.dll": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420"
+        },
+        "fileSet": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+        "packageReceipt": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76",
+        "positions": [
+          "parameter",
+          "result",
+          "field",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "review": null,
+        "runtime": {
+          "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+          "runtimes/linux-x64/native/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+          "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "facts": {
+        "artifacts": {
+          "archives/HostNullDemo.Api.1.0.0.nupkg": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+          "package-set-receipt.json": "52d4e22800eb82011bfa35ebb9c1f1e68dbf9ff27db6b7b2d0805909967f0974",
+          "package-set-receipt.json.sha256": "3fc26cf6f4c87f40ea3a5c6df45b72b65d778a9f04b894b56e334e2458629bd4"
+        },
+        "binding": "362e9d94970af00d089c4b906c6b5fc2a8da97a5b8e1576c025d9c5687b2fc4a",
+        "model": "2091c9e99d824160ff19203edb21889a70337df1ba01e0e4c9c270957b49dda0",
+        "receipt": "52d4e22800eb82011bfa35ebb9c1f1e68dbf9ff27db6b7b2d0805909967f0974",
+        "tree": "795c65772130c5cfe0ffbf4d8efe4bcddab7ed8dedcd782780709d9d21b9ee20"
+      },
+      "inputs": {
+        "scripts/check-host-null-managed-ci.mjs": "e865c34647435dd3802deb10ef7844e545172697fbfcfde3fdedf8974c14bc3a",
+        "tests/dotnet-host-null-contract.test.mjs": "7b19cc0438df74517768f82002381eda7f221b31c519b3565f030b34744c8b56",
+        "tests/fixtures/host-null-consumers/dotnet.cs": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+        "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+        "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+        "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+        "tests/helpers/copied-fixture-install.mjs": "625e746164ec27fab4cf42b95e82967a9fafabdc9623a3be30b28e540fcca83c",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+        "tests/helpers/host-null-managed-installed.mjs": "5ac4dcb8d1dbfba319207a19b47f176bfc0e4804da265a277892dad86ea7fbc5"
+      },
+      "local": {
+        "api": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420",
+        "archive": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+        "caller": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+        "deployed": "b88afcc1f9be3535ea137f2f713e5c2995aa2d10f1520794bb28400db2a9412f",
+        "files": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+        "first": "host-null-dotnet:22\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "receipt": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76",
+        "relocated": "host-null-dotnet:22\n",
+        "resolved": {
+          "archiveSha512": "kM0JWqf7OtK9KnM7HGYlpZlG7q3WERix8JEObjNWolE/KIU8N9tGcvQ0+wunXeDzD+B7kj2egVrYReimBnJaMQ==",
+          "compile": "lib/net8.0/LeanBridge.HostNullDemo.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "HostNullDemo.Api": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "HostNullDemo.Api/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.HostNullDemo.dll"
+        },
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        }
+      },
+      "observations": [
+        [
+          {
+            "buildInputsSha256": "4d70507f7f54ddd259e2df498c868d6b8fe6a75aa78a648e0991c46f4a48b64a",
+            "cacheFilesSha256": "2c2c346ea29f190fe0d04be54f28898636b99dc3921764c27a7a9ffd54194521",
+            "checks": 22,
+            "compilerFreePath": true,
+            "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+            "deployedFilesSha256": "e443a91b6d967bfa5a9b3a14d758247553f6ac85862f64afe67dea8ed2db8481",
+            "executions": [
+              {
+                "checks": 22,
+                "relocated": false
+              },
+              {
+                "checks": 22,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+            "nestedOptionDistinct": true,
+            "offlineInstall": true,
+            "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "profile": "dotnet",
+            "receiptSha256": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76"
+          }
+        ],
+        [
+          {
+            "buildInputsSha256": "4d690ff72d6f65ba48182cb41def5d2c19aae5ccb05c1f16dbd3830ef03418cb",
+            "cacheFilesSha256": "fc818817e42e7e42ddd7e1002fc327689e1eac9bf3bcf9495dcfcb17946c1de9",
+            "checks": 22,
+            "compilerFreePath": true,
+            "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+            "deployedFilesSha256": "9f4ea1eb24345cb89347c7e3e1eb947ef1e8b302e25f5f835084c39ae2a8a903",
+            "executions": [
+              {
+                "checks": 22,
+                "relocated": false
+              },
+              {
+                "checks": 22,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+            "nestedOptionDistinct": true,
+            "offlineInstall": true,
+            "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "profile": "dotnet",
+            "receiptSha256": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76"
+          }
+        ]
+      ],
+      "route": "ordinary",
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "stock": {
+        "first": {
+          "api": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420",
+          "archive": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+          "caller": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+          "deployed": "4bdd574fa594c747a0b9f2134695f9898033ea8d71b2eb3c4139cac30d8b3c87",
+          "files": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+          "first": "host-null-dotnet:22\n",
+          "host": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+          "receipt": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76",
+          "relocated": "host-null-dotnet:22\n",
+          "resolved": {
+            "archiveSha512": "kM0JWqf7OtK9KnM7HGYlpZlG7q3WERix8JEObjNWolE/KIU8N9tGcvQ0+wunXeDzD+B7kj2egVrYReimBnJaMQ==",
+            "compile": "lib/net8.0/LeanBridge.HostNullDemo.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "HostNullDemo.Api": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "HostNullDemo.Api/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.HostNullDemo.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.428"
+          }
+        },
+        "second": {
+          "api": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420",
+          "archive": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+          "caller": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+          "deployed": "52dd8875ef327e2d855eac8281eafa8797c63dc60a78b7e4772db53af0b02726",
+          "files": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+          "first": "host-null-dotnet:22\n",
+          "host": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+          "receipt": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76",
+          "relocated": "host-null-dotnet:22\n",
+          "resolved": {
+            "archiveSha512": "kM0JWqf7OtK9KnM7HGYlpZlG7q3WERix8JEObjNWolE/KIU8N9tGcvQ0+wunXeDzD+B7kj2egVrYReimBnJaMQ==",
+            "compile": "lib/net8.0/LeanBridge.HostNullDemo.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "HostNullDemo.Api": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "HostNullDemo.Api/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.HostNullDemo.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.428"
+          }
+        }
+      }
+    },
+    {
+      "archive": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+      "archiveSha512": "p15vP3IkqcfwopazkF8Zv86dFkOapKXUHCeCt9kqDHcDcpfJZZSgN/2+lUAXjye38NCLNrFEfzjeYl2hTr9J0g==",
+      "builds": [
+        {
+          "named": "cb2adee25ea5ef401bc39958e7d90f96afc1166ebe8c36b4ed3a6058ff389cc8",
+          "originalCheck": "8903f5e977d800f38dfb6c23a97324010e09046e3aa2dc8e749a9b018eda21b8",
+          "pass": "first",
+          "report": "e6c210c3dfb442d75e4ccf64d8c404e30b93b04b313aa38af83cfa94eb20a7c5",
+          "tap": "fb3491c719711e6323fdaa4212790217fd2947f8a47d516b050ee620040a282f"
+        },
+        {
+          "named": "cdcaf6bf5f478efb70f33a974bc4451d1be5ebbeb5d905869a98f14904e0d293",
+          "originalCheck": "8903f5e977d800f38dfb6c23a97324010e09046e3aa2dc8e749a9b018eda21b8",
+          "pass": "second",
+          "report": "a672cc45d393fa9e5990ca7222dc4e328cb1876c40d15e010d295671a455de36",
+          "tap": "c6bac04e28d95e48b69aa154022c0b0243e167deceb7d93b537658411c373d62"
+        }
+      ],
+      "comparison": "6b35d4232c1db319c1fe9f06847cfac232ebac9b61e09c4f2208faa52d2cd63f",
+      "embedded": {
+        "apis": {
+          "lib/net8.0/LeanBridge.HostNullDemo.dll": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94"
+        },
+        "fileSet": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+        "packageReceipt": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4",
+        "positions": [
+          "parameter",
+          "result",
+          "field",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "review": "8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633",
+        "runtime": {
+          "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+          "runtimes/linux-x64/native/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+          "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "facts": {
+        "artifacts": {
+          "archives/HostNullDemo.Api.1.0.0.nupkg": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+          "package-set-receipt.json": "d03962862905952f822a2f96136c0eda4bbe9fd534bf40d5c07aab9233c61c27",
+          "package-set-receipt.json.sha256": "8c02b38471ab1f3e212073a83ee886ef2dfd9e944f4ee5632eb5fcafd68dd30b"
+        },
+        "binding": "4a4e221d00e5474325c5e39707da29052b62e2d77faa8e073684d64c0cc199c3",
+        "model": "b92a3b9cb3dbf75ee573ee9cb4f768a47911939c798f108b53e7e651287172d9",
+        "receipt": "d03962862905952f822a2f96136c0eda4bbe9fd534bf40d5c07aab9233c61c27",
+        "tree": "166f9230b1a301950086c966a45e6b854f5ffaeffddb3cc0f93e0ff4a1f85fac"
+      },
+      "inputs": {
+        "scripts/check-host-null-managed-ci.mjs": "e865c34647435dd3802deb10ef7844e545172697fbfcfde3fdedf8974c14bc3a",
+        "tests/dotnet-host-null-contract.test.mjs": "7b19cc0438df74517768f82002381eda7f221b31c519b3565f030b34744c8b56",
+        "tests/fixtures/host-null-consumers/dotnet.cs": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+        "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+        "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+        "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+        "tests/helpers/copied-fixture-install.mjs": "625e746164ec27fab4cf42b95e82967a9fafabdc9623a3be30b28e540fcca83c",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+        "tests/helpers/host-null-managed-installed.mjs": "5ac4dcb8d1dbfba319207a19b47f176bfc0e4804da265a277892dad86ea7fbc5"
+      },
+      "local": {
+        "api": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94",
+        "archive": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+        "caller": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+        "deployed": "58ef3326a763c0c2bcac9d183c35c5eb5ae2b677511270adf16f10e659f6f1b9",
+        "files": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+        "first": "host-null-dotnet:22\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "receipt": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4",
+        "relocated": "host-null-dotnet:22\n",
+        "resolved": {
+          "archiveSha512": "p15vP3IkqcfwopazkF8Zv86dFkOapKXUHCeCt9kqDHcDcpfJZZSgN/2+lUAXjye38NCLNrFEfzjeYl2hTr9J0g==",
+          "compile": "lib/net8.0/LeanBridge.HostNullDemo.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "HostNullDemo.Api": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "HostNullDemo.Api/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.HostNullDemo.dll"
+        },
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        }
+      },
+      "observations": [
+        [
+          {
+            "buildInputsSha256": "8a4ae0c4688947279a28e5c21bf4890cc1237bdfa3e0671ab923ec70c666823a",
+            "cacheFilesSha256": "235e6ebde05040ae6e13e70fdd97b3146334dc7b75e9b7956fad4729433c3b57",
+            "checks": 22,
+            "compilerFreePath": true,
+            "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+            "deployedFilesSha256": "bbb572b498a300a2e0f15fb94ad3148dec0328b57d5dd5038903226cea185183",
+            "executions": [
+              {
+                "checks": 22,
+                "relocated": false
+              },
+              {
+                "checks": 22,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+            "nestedOptionDistinct": true,
+            "offlineInstall": true,
+            "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "profile": "dotnet",
+            "receiptSha256": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4"
+          }
+        ],
+        [
+          {
+            "buildInputsSha256": "dab8a1a71f03917e30e87e3fd6034029ffff0f387b6cd53768c2d142ac3e2fcd",
+            "cacheFilesSha256": "dcdc6c5edab1e9fc879b3bcd027ce04efb8b7f00c26e4f0675be8b21590db0c5",
+            "checks": 22,
+            "compilerFreePath": true,
+            "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+            "deployedFilesSha256": "7cd54c6df914ab7c4b01532c135bc4c70413341f1bd60f56edbcd8cd4a31efef",
+            "executions": [
+              {
+                "checks": 22,
+                "relocated": false
+              },
+              {
+                "checks": 22,
+                "relocated": true
+              }
+            ],
+            "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+            "nestedOptionDistinct": true,
+            "offlineInstall": true,
+            "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "profile": "dotnet",
+            "receiptSha256": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4"
+          }
+        ]
+      ],
+      "route": "reviewed",
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "stock": {
+        "first": {
+          "api": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94",
+          "archive": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+          "caller": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+          "deployed": "71660765a81f14d7afa9a507b1aebcb352feb85abb15f0928f2117fde81d1ad2",
+          "files": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+          "first": "host-null-dotnet:22\n",
+          "host": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+          "receipt": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4",
+          "relocated": "host-null-dotnet:22\n",
+          "resolved": {
+            "archiveSha512": "p15vP3IkqcfwopazkF8Zv86dFkOapKXUHCeCt9kqDHcDcpfJZZSgN/2+lUAXjye38NCLNrFEfzjeYl2hTr9J0g==",
+            "compile": "lib/net8.0/LeanBridge.HostNullDemo.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "HostNullDemo.Api": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "HostNullDemo.Api/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.HostNullDemo.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.428"
+          }
+        },
+        "second": {
+          "api": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94",
+          "archive": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+          "caller": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+          "deployed": "dfb6f75a4ff63488b50629546911df9f217848ccf0ca53fac1f3a6e7ac0e8359",
+          "files": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+          "first": "host-null-dotnet:22\n",
+          "host": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+          "receipt": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4",
+          "relocated": "host-null-dotnet:22\n",
+          "resolved": {
+            "archiveSha512": "p15vP3IkqcfwopazkF8Zv86dFkOapKXUHCeCt9kqDHcDcpfJZZSgN/2+lUAXjye38NCLNrFEfzjeYl2hTr9J0g==",
+            "compile": "lib/net8.0/LeanBridge.HostNullDemo.dll",
+            "feed": "prepared-only",
+            "requested": {
+              "HostNullDemo.Api": "[1.0.0, 1.0.0]"
+            },
+            "resolved": "HostNullDemo.Api/1.0.0",
+            "runtime": "lib/net8.0/LeanBridge.HostNullDemo.dll"
+          },
+          "sdk": {
+            "allowPrerelease": false,
+            "rollForward": "disable",
+            "version": "8.0.428"
+          }
+        }
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "stock-managed-host-null-execute",
+  "verifier": "34d1da930fdbaad25c3087c8b641885681b807cc"
+}
