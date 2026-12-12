@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {lstat,readFile,unlink,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {jvmFixtures} from "./candidate-jvm-corpus.mjs";
+import {jvmFixtureSpec} from "./candidate-jvm-corpus.mjs";
 
 /**
  * Return only the original four package paths for this JVM corpus fixture.
@@ -12,7 +12,7 @@ import {jvmFixtures} from "./candidate-jvm-corpus.mjs";
  */
 export function sharedJvmPaths(fixture)
 {
-	assert.ok(Object.hasOwn(jvmFixtures,fixture));const [,slug]=jvmFixtures[fixture];
+	const [,slug]=jvmFixtureSpec(fixture);
 	return ["ordinary-source","reviewed-ir"].flatMap(route=>["jar","pom"].map(ext=>route+"/handoff/archives/"+slug+"-1.0.0."+ext));
 }
 /**

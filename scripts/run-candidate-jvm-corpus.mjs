@@ -12,7 +12,7 @@ import {replayRubyInstall} from "./lib/repaired-ruby-corpus.mjs";
 import {replayPythonInstall} from "./lib/repaired-python-corpus.mjs";
 import {retainJvmSecondByReference} from "./lib/repaired-jvm-shared-archives.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
-import { checkJvmCorpusBuild,jvmContainerFixtures,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
+import { checkJvmCorpusBuild,jvmContainerFixtures,jvmFieldFixtures,jvmFieldSuites,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 import { checkNugetBuild,nugetFixtures,nugetPacketFixtures } from "./lib/candidate-nuget-corpus.mjs";
 import { checkRustBuild,rustFixtures } from "./lib/candidate-rust-corpus.mjs";
 import { checkRubyBuild,rubyFixtures } from "./lib/candidate-ruby-corpus.mjs";
@@ -21,10 +21,11 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-const repair=mode==="--repair";assert.ok(!mode||(repair&&["dotnet-corpus","jvm-corpus","rust-corpus","ruby-corpus","python-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
+const repair=mode==="--repair",fieldCorpus=lane==="jvm-field-corpus";assert.ok(!fieldCorpus||repair);assert.ok(!mode||(repair&&["dotnet-corpus","jvm-corpus","jvm-field-corpus","rust-corpus","ruby-corpus","python-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
 const product=repair?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
+	, "jvm-field-corpus": ["jvm",jvmFieldSuites,checkJvmCorpusBuild]
 	, "jvm-fields": ["jvm",jvmFieldFixtures,checkJvmCorpusBuild]
 	, "jvm-packet-aliases": ["jvm",{aliases: jvmContainerFixtures.aliases},checkJvmCorpusBuild]
 	, "jvm-packet-variants": ["jvm",{variants: jvmContainerFixtures.variants},checkJvmCorpusBuild]
@@ -55,7 +56,8 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 		{
 			await mkdir(folder,{recursive: true});
 			const namedExample=lane==="jvm-structured"||(mode&&lane==="jvm-corpus"&&fixture==="structured-callables");
-			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",repair&&target==="jvm"?"repaired-corpus":mode==="--successor"&&lane==="jvm-fields");
+			const locked=fieldCorpus?fixture==="collections":repair&&target==="jvm"?"repaired-corpus":mode==="--successor"&&lane==="jvm-fields";
+			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",locked);
 			const input = git("show",product+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});

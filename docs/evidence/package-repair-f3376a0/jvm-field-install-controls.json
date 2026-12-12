@@ -1,0 +1,143 @@
+{
+  "scope": "six-historical-jvm-field-package-restores",
+  "suites": {
+    "aliases": {
+      "parent": "92f6ddb03b7255ec496f6be70323261f4fc8496482e640590d7fc3b520466fd7",
+      "restores": {
+        "ordinary-source": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/aliases/1.0.0/aliases-1.0.0.jar": "25382298cb4fca89be0000f0dffd18b2d782e8f5ceea3dedbc00d01a6da9bf7f"
+          },
+          "consumerPom": "cc970961a3ce6cb59475bd864dbe4e6c77b565d6e1af507575e623a31a7ddcad",
+          "direct": [
+            "org.leanbridge:aliases:1.0.0"
+          ],
+          "installedPom": "451588edd6f23e6944bafce89f1b84139eb5f60e49ad575eff1ccf4e79e04197",
+          "paths": [
+            "org/leanbridge/aliases/1.0.0/aliases-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "reviewed-ir": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/aliases/1.0.0/aliases-1.0.0.jar": "3c7e90420de7ac23de07a353b1b90042f7a7ac81d97897023e9e13e6c89e7b96"
+          },
+          "consumerPom": "cc970961a3ce6cb59475bd864dbe4e6c77b565d6e1af507575e623a31a7ddcad",
+          "direct": [
+            "org.leanbridge:aliases:1.0.0"
+          ],
+          "installedPom": "451588edd6f23e6944bafce89f1b84139eb5f60e49ad575eff1ccf4e79e04197",
+          "paths": [
+            "org/leanbridge/aliases/1.0.0/aliases-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        }
+      },
+      "scope": "historical-jvm-field-named-restores",
+      "suite": "aliases",
+      "upload": 16602169455
+    },
+    "collections": {
+      "parent": "92f6ddb03b7255ec496f6be70323261f4fc8496482e640590d7fc3b520466fd7",
+      "restores": {
+        "ordinary-source": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/collections/1.0.0/collections-1.0.0.jar": "a3465843afad75487e931887f5f701fd1222b99cf7c85e77f3fe4d080afb069e"
+          },
+          "consumerPom": "a6a1dc555a83056c3f7897badb8e317d5331e20cd1030ebe27a2a68dd818ff54",
+          "direct": [
+            "org.leanbridge:collections:1.0.0"
+          ],
+          "installedPom": "b69e385bc6318833b319a68904c890ebb9267e1ac1538e3c05ffbfa590d60d61",
+          "paths": [
+            "org/leanbridge/collections/1.0.0/collections-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "reviewed-ir": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/collections/1.0.0/collections-1.0.0.jar": "0cd17f28ffdc3156d87499d7f984914bdd822f329fe0faf7427e9724ae4339d6"
+          },
+          "consumerPom": "a6a1dc555a83056c3f7897badb8e317d5331e20cd1030ebe27a2a68dd818ff54",
+          "direct": [
+            "org.leanbridge:collections:1.0.0"
+          ],
+          "installedPom": "b69e385bc6318833b319a68904c890ebb9267e1ac1538e3c05ffbfa590d60d61",
+          "paths": [
+            "org/leanbridge/collections/1.0.0/collections-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        }
+      },
+      "scope": "historical-jvm-field-named-restores",
+      "suite": "collections",
+      "upload": 16602407820
+    },
+    "variants": {
+      "parent": "92f6ddb03b7255ec496f6be70323261f4fc8496482e640590d7fc3b520466fd7",
+      "restores": {
+        "ordinary-source": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/variants/1.0.0/variants-1.0.0.jar": "522c7aafc601635f8da80853d5d0048955db743d09d784e463771357177f4e35"
+          },
+          "consumerPom": "4708e91b58a7eac7794309b2964113aa3c59101f1a103aecd4f40e2c686928bb",
+          "direct": [
+            "org.leanbridge:variants:1.0.0"
+          ],
+          "installedPom": "b3dadb023f649dd121c79268585c668cbaa7ee871aafffb40d243d1b5e42e196",
+          "paths": [
+            "org/leanbridge/variants/1.0.0/variants-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "reviewed-ir": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/variants/1.0.0/variants-1.0.0.jar": "91b6ec42c8742456cc62c988dd546e30a760b4d07c1ece99eaef8a85c7dbcf48"
+          },
+          "consumerPom": "4708e91b58a7eac7794309b2964113aa3c59101f1a103aecd4f40e2c686928bb",
+          "direct": [
+            "org.leanbridge:variants:1.0.0"
+          ],
+          "installedPom": "b3dadb023f649dd121c79268585c668cbaa7ee871aafffb40d243d1b5e42e196",
+          "paths": [
+            "org/leanbridge/variants/1.0.0/variants-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        }
+      },
+      "scope": "historical-jvm-field-named-restores",
+      "suite": "variants",
+      "upload": 16603258259
+    }
+  }
+}

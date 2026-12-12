@@ -130,6 +130,15 @@ The feed contains no Lean Bridge artifacts. The checker gets each JAR and POM fr
 
 The [verified Maven receipt](jvm-corpus-hosted.json) adds **432 installed cases**: 216 Java and 216 Kotlin. All six repaired JAR/POM pairs and their caller observations match the earlier release. This count comes from the new builds and named installs, not from assuming the earlier results still apply.
 
+Collections, aliases, and variants ship as three different Maven components. The [six named installation controls](jvm-field-install-controls.json) restore their original JARs and POMs offline, one public coordinate per application, from both authoring routes. These controls use the **previous release**. They do not establish the 96 field cases for the repaired release. To repeat them, use the JDK, Maven, and locked feed above:
+
+```sh
+for suite in collections aliases variants; do
+  node scripts/rehearse-repaired-jvm-fields.mjs "$suite" "$scratch/$suite.json" || exit 1
+done
+node scripts/assemble-jvm-field-controls.mjs "$scratch" "$scratch/jvm-field-controls.json"
+```
+
 For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. Its [independent build receipt](npm-original-corpus.json) shows that all six component/runtime pairs, dependency trees, declarations and caller observations match the preceding release. Each strict TypeScript app resolved the runtime transitively. The downstream job installs each component **by name**; the runtime must arrive as a dependency there too. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
 
 ```sh

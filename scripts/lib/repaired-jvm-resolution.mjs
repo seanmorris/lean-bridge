@@ -5,24 +5,25 @@ import {tmpdir} from "node:os";
 import {basename,dirname,join} from "node:path";
 import {sha256,canonicalJson} from "../../src/capsule/node.mjs";
 import {jvmConsumerPom,jvmTools,mavenSettings} from "../../tests/helpers/type-corpus-jvm-tools.mjs";
-import {jvmFixtures} from "./candidate-jvm-corpus.mjs";
+import {jvmFieldSuites,jvmFixtures,jvmFixtureSpec} from "./candidate-jvm-corpus.mjs";
 import {callbackJvmLibraries} from "./candidate-callback-maven-mirror.mjs";
 import {lockedMavenRecord,mavenFeedRecordSha,mavenFeedSha,readMavenLock,verifyMavenSeedMembers} from "./candidate-jvm-maven-prerequisites.mjs";
 import {installUnitMaven} from "./successor-jvm-unit-install.mjs";
 
 const libraries=Object.keys(callbackJvmLibraries);
 const coordinates=fixture=>{
-	assert.ok(Object.hasOwn(jvmFixtures,fixture));const artifact=jvmFixtures[fixture][1],name="org.leanbridge:"+artifact;
+	const [,artifact]=jvmFixtureSpec(fixture),name="org.leanbridge:"+artifact;
 	return {artifact,name,pom: jvmConsumerPom({name,version: "1.0.0"}),member: "org/leanbridge/"+artifact+"/1.0.0/"+artifact+"-1.0.0.jar"};
 };
 /**
  * Require an unambiguous reference for each fixture.
  *
  * @param events - Lines from the original first-attempt job log, without timestamps.
+ * @param fields - Select the field package set instead of the original callable corpus.
  */
-export const loggedSharedArchives=events=>{
+export const loggedSharedArchives=(events,fields=false)=>{
 	assert.equal(events.filter(s=>s==="Verified third-party Maven feed: "+mavenFeedSha+" (460 files, no project packages)").length,1);
-	return Object.fromEntries(Object.keys(jvmFixtures).map(f=>{
+	return Object.fromEntries(Object.keys(fields?jvmFieldSuites:jvmFixtures).map(f=>{
 		const prefix=f+" second shared original archives ",matches=events.filter(s=>s.startsWith(prefix));
 		assert.equal(matches.length,1,f);const hash=matches[0].slice(prefix.length);assert.match(hash,/^[a-f0-9]{64}$/u);return [f,hash];
 	}));

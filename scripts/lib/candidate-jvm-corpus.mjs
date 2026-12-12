@@ -14,10 +14,20 @@ export const jvmFixtures = {
 // Keep the original three-suite producer and its historical replay unchanged.
 export const jvmFieldFixtures={collections: ["COLLECTION","collections",100000,[8,8],"installed Java and Kotlin collections preserve copied values on both source paths"]};
 export const jvmContainerFixtures={
-	aliases:["ALIAS","aliases",3000,[12,12],"installed Java and Kotlin aliases retain named contracts and target semantics on both source paths"],
-	variants:["VARIANT","variants",100000,[10,10],"installed Java and Kotlin variants preserve constructors and runtime-only execution"]
+	aliases: ["ALIAS","aliases",3000,[12,12],"installed Java and Kotlin aliases retain named contracts and target semantics on both source paths"]
+	, variants: ["VARIANT","variants",100000,[10,10],"installed Java and Kotlin variants preserve constructors and runtime-only execution"]
 };
-const fixtureSpec=key=>jvmFixtures[key]??jvmFieldFixtures[key]??jvmContainerFixtures[key];
+export const jvmFieldSuites={...jvmFieldFixtures,...jvmContainerFixtures};
+const fixtures={...jvmFixtures,...jvmFieldSuites};
+/**
+ * Select a closed corpus or field coordinate; never let an archive supply its own fixture.
+ *
+ * @param key - Suite selected by the verifier.
+ */
+export function jvmFixtureSpec(key)
+{
+	assert.ok(Object.hasOwn(fixtures,key),key);return fixtures[key];
+}
 const collectionWitnesses={
 	java: ["7282bbd34a8d75dc0d456e17f4ed10431695cc948c797ac40efeff88d293b186","0f793a67aef08abffc1dc50b5d432948d4bca499ad86ae43ef0e33f6c853d1f7","9882af05df6f7633f545a7be607a0b83eacc0fb6c99dc06f5e0c42fef7b6f996"]
 	, kotlin: ["9e5366e788b2c1539018bb541c047a0c18d442793a43d5b124962e84b202a322","222205224424fe5b56819c0bea566de80f3a66b2fdb11b3f9c02f4e3cf5c430f","addd64aaf74ddd13b82f3116cb91e477f8f1c44b3a831f5e565658ccbacb88eb"]
@@ -32,7 +42,7 @@ const collectionWitnesses={
  */
 export function jvmCallerEvidence(row,pkg,fixture)
 {
-	const [,slug,minimum,rejections] = fixtureSpec(fixture), {jvm,profile} = row;
+	const [,slug,minimum,rejections] = jvmFixtureSpec(fixture), {jvm,profile} = row;
 	assert.ok(["java","kotlin"].includes(profile));
 	assert.deepEqual(row.packages,[pkg]);
 	const archives = Object.fromEntries(pkg.artifacts.map(a=>[a.path,a]));
@@ -88,7 +98,7 @@ export function jvmCallerEvidence(row,pkg,fixture)
  */
 export async function checkJvmCorpusBuild(folder,fixture)
 {
-	const [,slug,,,name] = fixtureSpec(fixture), json = async f=>JSON.parse(await readFile(f));
+	const [,slug,,,name] = jvmFixtureSpec(fixture), json = async f=>JSON.parse(await readFile(f));
 	checkCorpusTap(await readFile(join(folder,"run.tap"),"utf8"),name);
 	const report = await json(join(folder,"report.json"));
 	assert.equal(report.schemaVersion,1); assert.equal(report.reports.length,4);
@@ -118,7 +128,8 @@ export async function checkJvmCorpusBuild(folder,fixture)
 			assert.equal(row.sourceTreeSha256,receipt.source.treeSha256);
 			assert.equal(row.bindingIrSha256,receipt.profiles[0].bindingIrSha256);
 			const caller=jvmCallerEvidence(row,pkg,fixture);
-			if(Object.hasOwn(jvmContainerFixtures,fixture)){
+			if(Object.hasOwn(jvmContainerFixtures,fixture))
+			{
 				const {jvmContainerObservations}=await import("./candidate-jvm-container-fields.mjs");
 				caller.fields=jvmContainerObservations(fixture,row,model.bindingIr);
 			}
