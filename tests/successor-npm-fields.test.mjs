@@ -57,6 +57,8 @@ test("successor field jobs reject sibling suites, historical comparisons, mixed 
 	assert.throws(()=>checkFieldBuilds(old,{...options,verifier: frozenFieldVerifier}));
 });
 test("an independent field upload survives an unrelated suite failure, but cannot stand in for another field",()=>{
+	const repaired=npmFieldLane("compounds",48967258329,150609761689,true);assert.equal(repaired.artifactProduct,workshopPackageProduct);
+	assert.throws(()=>npmFieldLane("compounds",48947402605,150546354585,true));assert.throws(()=>npmFieldLane("unknown",repaired.run,repaired.job,true));
 	const lanes=Object.keys(fieldPackages).map(pkg=>npmFieldLane(pkg,71,72)),selected=lanes.find(l=>l.only==="npm-compounds");
 	const repo={id: 9,full_name: "seanmorris/lean-bridge"},ref="ci/vo1224-"+selected.tag+"/"+selected.verifier;
 	const run={id: 71,run_attempt: 1,head_sha: selected.verifier,event: "create",head_branch: ref,path: ".github/workflows/"+selected.workflow,repository: repo,head_repository: repo,status: "completed",conclusion: "failure"};

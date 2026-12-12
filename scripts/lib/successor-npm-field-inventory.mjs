@@ -1,5 +1,6 @@
 /** @file Bind all five separately replayed field packages to their original uploads and the installed corpus runtime. */
 import assert from "node:assert/strict";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {namedFieldPositions} from "./successor-npm-field-positions.mjs";
 
 export const fieldReceiptPins={
@@ -24,4 +25,30 @@ export function inventoryFieldPositions(suite,r,corpus)
 	const anchor=corpus.documents["npm-direct-corpus"].results.records;
 	assert.deepEqual(r.checked.rows.map(v=>[v.path,v.facts.runtime]),anchor.map(v=>[v.path,v.runtime]));
 	const ids=namedFieldPositions(r);assert.equal(ids.length,suite==="compounds"?30:10);return ids;
+}
+
+/**
+ * Link each new named install to the repaired runtime and compare its package and caller with the earlier release.
+ *
+ * @param r - Independently replayed original release and field callers.
+ * @param earlierRaw - Earlier product's receipt for precisely the same field suite.
+ * @param parentRaw - Repaired product's independently verified core corpus archive identities.
+ */
+export function compareRepairedFieldDeliveries(r,earlierRaw,parentRaw)
+{
+	const suite=r.suite;assert.ok(Object.hasOwn(fieldReceiptPins,suite));
+	assert.equal(sha256(earlierRaw),fieldReceiptPins[suite][0]);assert.equal(sha256(parentRaw),"198317ec5df2218aefc90cca0adad4ff407be4a93b54c4f07eb538c2d8b22438");
+	const old=JSON.parse(earlierRaw),parent=JSON.parse(parentRaw);assert.equal(r.product,parent.product);
+	namedFieldPositions(r,true);namedFieldPositions(old);
+	const anchor=parent.documents["npm-direct-corpus"].results.records;
+	assert.deepEqual(r.checked.rows.map(v=>[v.path,v.facts.runtime]),anchor.map(v=>[v.path,v.runtime]));
+	const rows=[];
+	for(const [i,row] of r.checked.rows.entries())
+	{
+		const previous=old.checked.rows[i];assert.equal(previous.path,row.path);
+		const input=record=>({...record.checked.rows[i].facts,sources: record.checked.sources,result: record.checked.rows[i].result});
+		const a=input(old),b=input(r);assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort());
+		rows.push({route: row.path,earlierComponent: a.component,repairedComponent: b.component,changed: Object.keys(b).filter(k=>canonicalJson(a[k])!==canonicalJson(b[k])).sort()});
+	}
+	return {earlierProduct: old.product,earlierUpload: old.hosted.upload,repairedBuild: parent.hosted.artifact.id,rows};
 }

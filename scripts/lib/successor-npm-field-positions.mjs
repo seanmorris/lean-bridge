@@ -4,7 +4,7 @@ import {checkDependentBrowserRun,dependentBrowsers,dependentPaths} from "./candi
 import {npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {checkFieldOutcome,fieldPackages,successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {checkFieldCalls} from "./candidate-npm-field-positions.mjs";
-import {npmFieldProducer} from "./successor-npm-field-origin.mjs";
+import {npmFieldLane,npmFieldProducer} from "./successor-npm-field-origin.mjs";
 
 const hash=v=>assert.match(v,/^[0-9a-f]{64}$/u),rt="@lean-bridge/runtime";
 /**
@@ -37,12 +37,14 @@ export function checkFieldResolution(pkg,graph,facts,framework)
  * install has its own entry in the authenticated original. Original uploads are verified by the CLI.
  *
  * @param r - Compact field-suite receipt.
+ * @param [repair] - Require the independently selected job for this repaired release.
  */
-export function namedFieldPositions(r)
+export function namedFieldPositions(r,repair=false)
 {
 	const {suite,product,verifier,checked: b,hosted: h}=r;
 	assert.ok(Object.hasOwn(fieldPackages,suite));
-	assert.deepEqual([r.scope,product,verifier,h.attempt,h.suiteConclusion],["replayed-successor-installed-npm-fields",successorNpmProduct,npmFieldProducer,1,"success"]);
+	const lane=repair?npmFieldLane(suite,h.run,h.job,true):{artifactProduct: successorNpmProduct,verifier: npmFieldProducer};
+	assert.deepEqual([r.scope,product,verifier,h.attempt,h.suiteConclusion],[repair?"replayed-repaired-installed-npm-fields":"replayed-successor-installed-npm-fields",lane.artifactProduct,lane.verifier,1,"success"]);
 	assert.ok(["success","failure"].includes(h.conclusion));assert.match(h.digest,/^sha256:[a-f0-9]{64}$/u);
 	assert.ok([h.run,h.job,h.upload,h.bytes].every(n=>Number.isSafeInteger(n)&&n>0));assert.ok(h.bytes<=64*2**20);
 	assert.deepEqual([b.schemaVersion,b.scope,b.candidate,b.verifier,b.pkg],[1,"component-only-installed-npm-fields",product,verifier,suite]);

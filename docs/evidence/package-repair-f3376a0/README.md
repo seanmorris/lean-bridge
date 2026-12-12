@@ -122,6 +122,15 @@ The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**
 
 With the JVM, Workshop and portable receipts above, **1,882 of 6,698 installed cases** are verified on the repaired release. Of the 4,816 still needed, 3,892 passed on the earlier release only and 924 have no verified result on either. All 34 compiler-only controls passed separately.
 
+The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
+
+```sh
+node scripts/replay-successor-npm-fields.mjs SUITE 48967258329 150609761689 \
+  "$PRODUCT" "$scratch/SUITE-fields.json" --repair
+```
+
+The checker compares the component and caller with the earlier release and verifies that the chosen runtime matches the repaired core corpus. A field is counted only when a consumer reads or writes it through the installed package.
+
 ## Replaying the C# corpus
 
 The C# app declares exactly one package by its NuGet name and version. It restores from a local feed with no fallback, then builds and runs the original callers. Both authoring routes must agree across two clean builds. The repaired verifier restores each of the six original packages again with SDK 8.0.424, in a fresh consumer. It checks NuGet's resolved dependency graph and package hash, and reads the actual installed managed assembly, native libraries and component receipt.
