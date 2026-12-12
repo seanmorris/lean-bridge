@@ -25,6 +25,15 @@ The [Python wheel receipt](pypi-corpus-hosted.json) covers 220 positions exercis
 
 The [Ruby gem receipt](rubygems-corpus-hosted.json) covers 220 positions exercised on MRI 3.3.12. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48930025283) built the same three suites on both authoring routes. Replay with `node scripts/check-successor-scripted-corpus.mjs ruby 48930025283 150489737164 new-ruby.json`. Both receipts overlap with earlier installed calls; the full inventory counts a position only once.
 
+The [PHP-Wasm producer](https://github.com/seanmorris/lean-bridge/actions/runs/48931390576) tests calls in Node and Chromium. Its test app requests the component, runtime and interpreter explicitly. To test what a downstream npm user does, run the separate component-only check once for each suite (`aliases`, `variants`, `collections`, `compounds`, `callables`, `structured-callables`):
+
+```sh
+node scripts/check-successor-php-wasm-install.mjs --successor aliases \
+  "$CLEAN_PRODUCT_CHECKOUT" "$PHP_WASM_0_1_0_TARBALL" new-alias-install.json
+```
+
+The checker requires the original six uploads and the upstream interpreter tarball pinned by the candidate. For each of two independent builds and both authoring routes, it shuts down the private feed, installs offline with lifecycle scripts disabled, moves the app and repeats the original embedded PHP calls in Node with no compiler on its path. The runtime and interpreter must resolve from the component's dependency and peer dependency. This check does not claim a second Chromium or Composer installation.
+
 To inspect the **entire** inventory, use `--full-summary` instead of `--remaining`. Use `--full-worklist` for the individual matched positions, their successor receipts, and the old suite names for unmatched positions. These commands verify the dimensions of both inventories and count each observed call once. The Shop and Telemetry comparison counts only positions observed independently in both libraries.
 
 The [compiler control](proof-refusal-control-hosted.json) verifies a different contract: both ordinary Lean source and a reviewed interface explicitly ask to export a proof as a runtime value. Fresh Lean reports `proof-only` on both, emits only the neighboring function and retains that function's theorem reference. This accounts for the 34 proof-result dispositions across 17 profiles; it adds **zero** installed calls. Replay with `node scripts/check-successor-proof-control.mjs proof-control-replay.json`.
