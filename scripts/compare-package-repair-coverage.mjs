@@ -41,6 +41,7 @@ import {repairedSystemsNullPositions} from "./lib/repaired-systems-null-inventor
 import {repairedScriptingNullPositions} from "./lib/repaired-scripting-null-inventory.mjs";
 import {repairedJvmWorkerPositions} from "./lib/repaired-jvm-worker-inventory.mjs";
 import {repairedManagedNugetPositions,repairedManagedOwnedPositions} from "./lib/repaired-managed-owned-inventory.mjs";
+import {repairedOwnedWitPositions} from "./lib/repaired-owned-wit-installs.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -153,6 +154,8 @@ const installedNuget=await bytes("owned-nuget-installs.json");assert.equal(sha25
 current.push(...repairedManagedNugetPositions(await bytes("../candidate-226b7fe8/owned-nuget.json"),await bytes("owned-nuget-install-controls.json"),await bytes("owned-nuget.json"),installedNuget,new Set(current)));
 const ownedPhp=await bytes("owned-composer-installs.json");assert.equal(sha256(ownedPhp),"00739a8bf4e9e84bc14a2df9a79d73a28cf1286a8bee7dfdd675602579bf8f8f");
 current.push(...repairedManagedOwnedPositions("php",await bytes("../candidate-226b7fe8/owned-native-php.json"),await bytes("owned-composer-install-controls.json"),await bytes("owned-composer.json"),ownedPhp,new Set(current)));
+const ownedWit=await bytes("owned-wit.json");assert.equal(sha256(ownedWit),"9c2446091d0e8713df4b797e2407a492a36756a223140823bb5d0e31a93509da");
+current.push(...await repairedOwnedWitPositions(await bytes("owned-wit-install-controls.json"),ownedWit,new Set(current)));
 for(const suite of ["direct-proof","nested-records"]){
 	const name="npm-"+suite;
 	current.push(...repairedRecordInventory(suite,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set(current)).positions);

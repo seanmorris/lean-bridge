@@ -586,6 +586,8 @@ node scripts/reinstall-owned-wit.mjs --repair "$scratch/wit-repaired.json"
 
 The repaired command requires the [pinned hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/49020360161/job/150780266718) to finish successfully. It authenticates both cache-disabled builds and their original uploads before installing the four SDKs. The controls alone do not qualify the repair.
 
+The [repaired ownership installs](owned-wit.json) qualify 24 WIT/WASI positions. All four SDK archives reproduced the historical bytes. The independent CMake and pkg-config applications returned the expected results and loaded only the six package libraries after relocation. A resource inside a callback record counts as a field, not a direct resource-typed callback argument.
+
 The separate managed ownership producer uses the original .NET, JVM and native PHP clients. Each ecosystem builds its full and result-only packages from both ordinary and reviewed projects, twice. The observer checks the original compiler arguments, turns caching off, and records the resulting source tree, binding, archive receipt and real output directory. Run `node scripts/run-candidate-managed-owned-checks.mjs --repair "$PRODUCT" --preflight` to verify all 12 author selections. These producer checks do not qualify a managed package until its own upload and installations are verified.
 
 Authenticate the [NuGet producer](https://github.com/seanmorris/lean-bridge/actions/runs/49016462448/job/150767670913) after it completes, then use its four packages as a downstream C# developer would. Choose a local x86-64 Linux image with glibc 2.38 or newer and ICU. The verifier supplies only the original application and .NET shared framework to the offline container.
