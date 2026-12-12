@@ -34,6 +34,15 @@ The Workshop object control uses two different meters with the same initial read
 
 Run `node scripts/run-successor-workshop-object-clients.mjs "$CLEAN_PRODUCT_CHECKOUT" --frozen-control` with the locked Node dependencies and three Playwright browsers installed. This diagnostic verifies both original author routes and both builds of each. It does not add successor coverage.
 
+To check a completed fixed-product Workshop run independently:
+
+```sh
+node scripts/replay-candidate-workshop-objects.mjs --successor "$CLEAN_PRODUCT_CHECKOUT" \
+  "$RUN_ID" "$JOB_ID" new-workshop-objects.json
+```
+
+The reader checks each original archive against its author tree and the recorded build logs. It installs both packages again by component name, runs JS and emitted TypeScript before and after relocation, and compares each browser's recorded results and dependencies with the same release. These observations cover object arguments, results and the two callback directions; they do not cover object fields.
+
 The npm field workflow qualifies five packages independently: `lists`, `compounds`, `aliases`, `variants` and `recursive`. It builds each package twice from both author routes. Fresh Node and TypeScript applications request the component by name and run again after relocation. Chromium, Firefox and WebKit exercise the same fields in a page, React and a dedicated worker. The workflow shares the toolchain build, but each suite has its own upload; a failure in one does not discard results from the others. A historical archive can exercise the verifier with `node scripts/run-successor-npm-field-clients.mjs "$CLEAN_PRODUCT_CHECKOUT" compounds --frozen-control`; that mode does not write or credit successor evidence.
 
 Replay one suite with `node scripts/replay-successor-npm-fields.mjs SUITE 48947402605 150546354585 "$CLEAN_PRODUCT_CHECKOUT" new-fields.json`. The reader verifies the selected suite's steps, ZIP and original build reports. It reruns the installed Node and strict TypeScript callers, reconstructs the dependency graphs, and checks the recorded browser results against the original product tests.

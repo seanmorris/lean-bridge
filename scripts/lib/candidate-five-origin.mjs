@@ -25,9 +25,6 @@ export const fiveProducers={
 export function fiveOriginal(suite,id)
 {
 	const producer=fiveProducers[suite];assert.ok(producer);assert.equal(Number(id),producer.run);
-	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+id);assert.equal(run.id,Number(id));
-	const job=singleAttemptJob(api,run),list=api("runs/"+id+"/artifacts?per_page=100");assert.equal(list.total_count,1);assert.equal(list.artifacts.length,1);
-	const a=api("artifacts/"+list.artifacts[0].id);assert.equal(a.id,list.artifacts[0].id);
 	const lane={
 		run: producer.run
 		, job: producer.job
@@ -43,6 +40,21 @@ export function fiveOriginal(suite,id)
 		, requireSuccess: true
 		, maxMiB: 64
 	};
+	return readFiveOriginal(lane,suite);
+}
+/**
+ * Both products require a successful first attempt, exactly one upload and its terminal log digest.
+ *
+ * @param lane - Expected immutable tag, product, verifier, run, job and step names.
+ * @param suite - Expected uploaded package suite.
+ */
+export function readFiveOriginal(lane,suite)
+{
+	const id=lane.run;assert.ok([id,lane.job].every(n=>Number.isSafeInteger(n)&&n>0));
+	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+id);assert.equal(run.id,id);
+	const job=singleAttemptJob(api,run),list=api("runs/"+id+"/artifacts?per_page=100");assert.equal(list.total_count,1);assert.equal(list.artifacts.length,1);
+	const a=api("artifacts/"+list.artifacts[0].id);assert.equal(a.id,list.artifacts[0].id);
+	for(const k of ["name","size_in_bytes","digest","workflow_run"])assert.deepEqual(a[k],list.artifacts[0][k]);
 	checkInstalledSuiteOrigin(lane,suite,run,job,a);
 	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 	checkUploadEvent(events,a);
