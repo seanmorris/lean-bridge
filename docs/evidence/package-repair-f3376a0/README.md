@@ -136,7 +136,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**2,332 of 6,698 installed cases** are verified on the repaired release. Of the 4,366 still needed, 3,454 passed on the earlier release only and 912 have no verified result on either. All 34 compiler-only controls passed separately.
+**2,552 of 6,698 installed cases** are verified on the repaired release. Of the 4,146 still needed, 3,234 passed on the earlier release only and 912 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -177,7 +177,7 @@ The verifier compiles the original callers and checks that the compiler rejects 
 
 The [independently restored Cargo receipt](cargo-corpus-hosted.json) adds **220 installed Rust cases**. Both routes passed the original valid and boundary clients, and rustc rejected all 30 distinct invalid programs on each route. The six crate archives and the original caller observations match the earlier product.
 
-## Rehearsing the RubyGems install
+## Replaying the RubyGems install
 
 The Ruby app asks RubyGems for a component by name and version. Its offline feed contains just the original gem. The verifier checks the installed gemspec, native libraries, and files against the archive, removes the feed, and runs the original callers before and after moving the app. The compound and structured suites also run their fault programs; the structured suite runs the documented Ruby example.
 
@@ -189,7 +189,7 @@ node scripts/rehearse-ruby-corpus.mjs "$EARLIER_PRODUCT" "$scratch/ruby-control.
 
 `EARLIER_PRODUCT` is a clean checkout of `c601940973e36c37c08b118f29538180f435b2ae`. An optional third argument supplies a saved original GitHub ZIP; the verifier checks the archive digest either way. This command does not qualify any repaired Ruby case.
 
-After the [repaired RubyGems job](https://github.com/seanmorris/lean-bridge/actions/runs/48970260033/job/150619229213) succeeds, replay its original archives by name and compare all six deliveries with the earlier product:
+The [RubyGems receipt](rubygems-corpus-hosted.json) adds **220 installed Ruby cases**. All six gem archives and the original caller observations matched the earlier product. To independently reinstall the archives from the [repaired RubyGems job](https://github.com/seanmorris/lean-bridge/actions/runs/48970260033/job/150619229213) and reproduce the comparison:
 
 ```sh
 node scripts/check-successor-scripted-corpus.mjs ruby 48970260033 150619229213 \

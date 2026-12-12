@@ -1,0 +1,2658 @@
+{
+  "comparison": "33e329c030ebf6a185e68623352e15a7e7f58b94a1fceb7de803316c318f4733",
+  "earlierDeliveries": {
+    "earlierProduct": "c601940973e36c37c08b118f29538180f435b2ae",
+    "earlierUpload": 16598442184,
+    "repairedUpload": 16615785857,
+    "rows": [
+      {
+        "changed": [],
+        "earlier": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+        "repaired": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+        "route": "ordinary-source",
+        "suite": "callables"
+      },
+      {
+        "changed": [],
+        "earlier": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+        "repaired": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+        "route": "reviewed-ir",
+        "suite": "callables"
+      },
+      {
+        "changed": [],
+        "earlier": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5",
+        "repaired": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5",
+        "route": "ordinary-source",
+        "suite": "structured-callables"
+      },
+      {
+        "changed": [],
+        "earlier": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3",
+        "repaired": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3",
+        "route": "reviewed-ir",
+        "suite": "structured-callables"
+      },
+      {
+        "changed": [],
+        "earlier": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d",
+        "repaired": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d",
+        "route": "ordinary-source",
+        "suite": "compounds"
+      },
+      {
+        "changed": [],
+        "earlier": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2",
+        "repaired": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2",
+        "route": "reviewed-ir",
+        "suite": "compounds"
+      }
+    ]
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 309722569,
+    "digest": "sha256:9551f07fec257f7cf79418b38a31a0b04008281716299855c8a8baaa3fabfdc7",
+    "id": 16615785857,
+    "job": 150619229213,
+    "log": "ac11f468913e0904034beb41ca7d5d2ef5eb9f96bd9ddc9a6dae03740402a406",
+    "run": 48970260033
+  },
+  "inputs": {
+    "callables": {
+      "callers": {
+        "ruby.rb": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+      },
+      "test": "dd9355b53bd89ecc18495193cdff61f952ebaa371f33ac2d8199091ed2e1433b"
+    },
+    "compounds": {
+      "callers": {
+        "ruby-faults.rb": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667",
+        "ruby.rb": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e"
+      },
+      "test": "c238836db1a7ee8627917672b1caafc0e49f86ab48f5de7ae63c05e2c2bab3bb"
+    },
+    "structured-callables": {
+      "callers": {
+        "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+        "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+        "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+      },
+      "example": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503",
+      "test": "db15d2b82f56e798723f132caf8730344e7fdf8363e1c9eb1dd668f77ffbfd9d"
+    }
+  },
+  "installs": {
+    "callables": {
+      "ordinary-source": {
+        "archive": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+        "closure": {
+          "environmentSha256": "c5d4bc2e9906f8ef92f047fe09d43d91742eeaace20e8e0bb7cd4361d0efd6a0",
+          "gemspecSha256": "87b3096f69bb46833f857d2cd8c15aa3caf2e2caece95beb35a11a3bb15319f9",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+          "receiptSha256": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9"
+        },
+        "inner": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9",
+        "observations": [
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": false
+          },
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+          "file": "callables-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": "callables-api",
+          "specs": [
+            "callables-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed callables-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby.rb": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+        }
+      },
+      "reviewed-ir": {
+        "archive": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+        "closure": {
+          "environmentSha256": "f7bbaf37bb8775c84e8a4b6cf4e44f83f8cf666e04a9cac98d10e4e2a85f2ce7",
+          "gemspecSha256": "82f2e850b971b4da63792526989f7d8e966d406acfcc2473706c2554fd3eeedd",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+          "receiptSha256": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea"
+        },
+        "inner": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea",
+        "observations": [
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": false
+          },
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+          "file": "callables-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": "callables-api",
+          "specs": [
+            "callables-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed callables-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby.rb": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+        }
+      }
+    },
+    "compounds": {
+      "ordinary-source": {
+        "archive": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d",
+        "closure": {
+          "environmentSha256": "26d0de0e49a7cbe7c9260892f40de30bb871cf0d2b16c9e441904955ba0d81be",
+          "gemspecSha256": "d1af556bba50cfff254dc967601ae51a23a0a4a76d7031cf1f6bc86eb51125ab",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "8fa29bdc5adcc99307732427aac0fc2bcd211432e9d6c9a6ee901752576674ac",
+          "receiptSha256": "2ade2fd057d8c238674a4e36ee76572e665ad11f60235195559173c41f6673be"
+        },
+        "inner": "2ade2fd057d8c238674a4e36ee76572e665ad11f60235195559173c41f6673be",
+        "observations": [
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": false
+          },
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d",
+          "file": "compounds-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": "compounds-api",
+          "specs": [
+            "compounds-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed compounds-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby-faults.rb": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667",
+          "ruby.rb": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e"
+        }
+      },
+      "reviewed-ir": {
+        "archive": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2",
+        "closure": {
+          "environmentSha256": "abee668375daa2d7b6c32103ac72479a58028acfd8e2a3dee43b67a2dc9bfe4a",
+          "gemspecSha256": "e0d3942e79d68d4818e3f1fd86c0d151ef237b852b08c6ca8c18d131481552c3",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "8fa29bdc5adcc99307732427aac0fc2bcd211432e9d6c9a6ee901752576674ac",
+          "receiptSha256": "8e888bae036c23cfcc4e5ca33570bbb8e2fe9c34939afd632937fefe31c98bf4"
+        },
+        "inner": "8e888bae036c23cfcc4e5ca33570bbb8e2fe9c34939afd632937fefe31c98bf4",
+        "observations": [
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": false
+          },
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2",
+          "file": "compounds-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": "compounds-api",
+          "specs": [
+            "compounds-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed compounds-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby-faults.rb": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667",
+          "ruby.rb": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e"
+        }
+      }
+    },
+    "structured-callables": {
+      "ordinary-source": {
+        "archive": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5",
+        "closure": {
+          "environmentSha256": "244151c43b9189ad5944447b1d97a9670083ce8eb4f2c54a8f5c11b5078ebed5",
+          "gemspecSha256": "e7e636ee158499d60309cdad3b64a06a87877ff4dd68a157789567789da0438e",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "885e451c12f27e8ea91cde3c8f29d93eddc07223c1556ff9c0cceaf852d14ab7",
+          "receiptSha256": "3ad0d7804cdcce513b486c7d57cbf0023e1de4442f085d8a752c32c6a5ef284f"
+        },
+        "inner": "3ad0d7804cdcce513b486c7d57cbf0023e1de4442f085d8a752c32c6a5ef284f",
+        "observations": [
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": false
+          },
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5",
+          "file": "structured-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": "structured-api",
+          "specs": [
+            "structured-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "documented.rb": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503",
+          "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+          "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+          "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+        }
+      },
+      "reviewed-ir": {
+        "archive": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3",
+        "closure": {
+          "environmentSha256": "9c2a8b4741f254898f36cc46b7ec242512eb1cdedd064334c7976c312070dac9",
+          "gemspecSha256": "1b3afe9731ea7ea926bad5ccb722cb8f5a8ab0485bc9478bb1c1d64157e26ca1",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "885e451c12f27e8ea91cde3c8f29d93eddc07223c1556ff9c0cceaf852d14ab7",
+          "receiptSha256": "ddecd0a62b631100709ea420f0a8aac7447f4980139fc7b93cc53b6d95f9a0dd"
+        },
+        "inner": "ddecd0a62b631100709ea420f0a8aac7447f4980139fc7b93cc53b6d95f9a0dd",
+        "observations": [
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": false
+          },
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3",
+          "file": "structured-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": "structured-api",
+          "specs": [
+            "structured-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "documented.rb": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503",
+          "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+          "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+          "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+        }
+      }
+    }
+  },
+  "named": {
+    "callables": {
+      "ordinary-source": {
+        "archive": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+        "closure": {
+          "environmentSha256": "c5d4bc2e9906f8ef92f047fe09d43d91742eeaace20e8e0bb7cd4361d0efd6a0",
+          "gemspecSha256": "87b3096f69bb46833f857d2cd8c15aa3caf2e2caece95beb35a11a3bb15319f9",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+          "receiptSha256": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9"
+        },
+        "inner": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9",
+        "observations": [
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": false
+          },
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+          "file": "callables-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": "callables-api",
+          "specs": [
+            "callables-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed callables-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby.rb": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+        }
+      },
+      "reviewed-ir": {
+        "archive": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+        "closure": {
+          "environmentSha256": "f7bbaf37bb8775c84e8a4b6cf4e44f83f8cf666e04a9cac98d10e4e2a85f2ce7",
+          "gemspecSha256": "82f2e850b971b4da63792526989f7d8e966d406acfcc2473706c2554fd3eeedd",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+          "receiptSha256": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea"
+        },
+        "inner": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea",
+        "observations": [
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": false
+          },
+          {
+            "public": {
+              "checks": 50912
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+          "file": "callables-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": "callables-api",
+          "specs": [
+            "callables-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed callables-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby.rb": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+        }
+      }
+    },
+    "compounds": {
+      "ordinary-source": {
+        "archive": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d",
+        "closure": {
+          "environmentSha256": "26d0de0e49a7cbe7c9260892f40de30bb871cf0d2b16c9e441904955ba0d81be",
+          "gemspecSha256": "d1af556bba50cfff254dc967601ae51a23a0a4a76d7031cf1f6bc86eb51125ab",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "8fa29bdc5adcc99307732427aac0fc2bcd211432e9d6c9a6ee901752576674ac",
+          "receiptSha256": "2ade2fd057d8c238674a4e36ee76572e665ad11f60235195559173c41f6673be"
+        },
+        "inner": "2ade2fd057d8c238674a4e36ee76572e665ad11f60235195559173c41f6673be",
+        "observations": [
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": false
+          },
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d",
+          "file": "compounds-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": "compounds-api",
+          "specs": [
+            "compounds-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed compounds-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby-faults.rb": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667",
+          "ruby.rb": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e"
+        }
+      },
+      "reviewed-ir": {
+        "archive": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2",
+        "closure": {
+          "environmentSha256": "abee668375daa2d7b6c32103ac72479a58028acfd8e2a3dee43b67a2dc9bfe4a",
+          "gemspecSha256": "e0d3942e79d68d4818e3f1fd86c0d151ef237b852b08c6ca8c18d131481552c3",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "8fa29bdc5adcc99307732427aac0fc2bcd211432e9d6c9a6ee901752576674ac",
+          "receiptSha256": "8e888bae036c23cfcc4e5ca33570bbb8e2fe9c34939afd632937fefe31c98bf4"
+        },
+        "inner": "8e888bae036c23cfcc4e5ca33570bbb8e2fe9c34939afd632937fefe31c98bf4",
+        "observations": [
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": false
+          },
+          {
+            "faults": {
+              "checks": 199,
+              "conversion_probes": 250,
+              "flags": 9,
+              "partial_inputs": 16
+            },
+            "public": {
+              "checks": 38664,
+              "libraries": {
+                "lib/lean_bridge/compounds/native/linux-x64/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                "lib/lean_bridge/compounds/native/linux-x64/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                "lib/lean_bridge/compounds/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/lean_bridge/compounds/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2",
+          "file": "compounds-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": "compounds-api",
+          "specs": [
+            "compounds-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed compounds-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "ruby-faults.rb": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667",
+          "ruby.rb": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e"
+        }
+      }
+    },
+    "structured-callables": {
+      "ordinary-source": {
+        "archive": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5",
+        "closure": {
+          "environmentSha256": "244151c43b9189ad5944447b1d97a9670083ce8eb4f2c54a8f5c11b5078ebed5",
+          "gemspecSha256": "e7e636ee158499d60309cdad3b64a06a87877ff4dd68a157789567789da0438e",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "885e451c12f27e8ea91cde3c8f29d93eddc07223c1556ff9c0cceaf852d14ab7",
+          "receiptSha256": "3ad0d7804cdcce513b486c7d57cbf0023e1de4442f085d8a752c32c6a5ef284f"
+        },
+        "inner": "3ad0d7804cdcce513b486c7d57cbf0023e1de4442f085d8a752c32c6a5ef284f",
+        "observations": [
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": false
+          },
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5",
+          "file": "structured-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": "structured-api",
+          "specs": [
+            "structured-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "documented.rb": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503",
+          "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+          "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+          "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+        }
+      },
+      "reviewed-ir": {
+        "archive": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3",
+        "closure": {
+          "environmentSha256": "9c2a8b4741f254898f36cc46b7ec242512eb1cdedd064334c7976c312070dac9",
+          "gemspecSha256": "1b3afe9731ea7ea926bad5ccb722cb8f5a8ab0485bc9478bb1c1d64157e26ca1",
+          "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "packageFileSetSha256": "885e451c12f27e8ea91cde3c8f29d93eddc07223c1556ff9c0cceaf852d14ab7",
+          "receiptSha256": "ddecd0a62b631100709ea420f0a8aac7447f4980139fc7b93cc53b6d95f9a0dd"
+        },
+        "inner": "ddecd0a62b631100709ea420f0a8aac7447f4980139fc7b93cc53b6d95f9a0dd",
+        "observations": [
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": false
+          },
+          {
+            "documented": true,
+            "faults": {
+              "checks": 63242,
+              "clears": 5064,
+              "closes": 9344,
+              "conversion_methods": 65,
+              "faults": 8224,
+              "malformed": 15,
+              "shapes": [
+                {
+                  "faults": 1020,
+                  "paths": {
+                    "callback": 119,
+                    "create": 46,
+                    "create-call": 108,
+                    "held-call": 62,
+                    "repeated": 175
+                  },
+                  "shape": "array"
+                },
+                {
+                  "faults": 1484,
+                  "paths": {
+                    "callback": 175,
+                    "create": 64,
+                    "create-call": 154,
+                    "held-call": 90,
+                    "repeated": 259
+                  },
+                  "shape": "list"
+                },
+                {
+                  "faults": 340,
+                  "paths": {
+                    "callback": 39,
+                    "create": 16,
+                    "create-call": 38,
+                    "held-call": 22,
+                    "repeated": 55
+                  },
+                  "shape": "option"
+                },
+                {
+                  "faults": 560,
+                  "paths": {
+                    "callback": 61,
+                    "create": 34,
+                    "create-call": 60,
+                    "held-call": 26,
+                    "repeated": 99
+                  },
+                  "shape": "result"
+                },
+                {
+                  "faults": 684,
+                  "paths": {
+                    "callback": 79,
+                    "create": 32,
+                    "create-call": 74,
+                    "held-call": 42,
+                    "repeated": 115
+                  },
+                  "shape": "tuple"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "record"
+                },
+                {
+                  "faults": 616,
+                  "paths": {
+                    "callback": 83,
+                    "create": 10,
+                    "create-call": 68,
+                    "held-call": 58,
+                    "repeated": 89
+                  },
+                  "shape": "variant"
+                },
+                {
+                  "faults": 1760,
+                  "paths": {
+                    "callback": 209,
+                    "create": 76,
+                    "create-call": 182,
+                    "held-call": 106,
+                    "repeated": 307
+                  },
+                  "shape": "alias"
+                }
+              ]
+            },
+            "public": {
+              "calls": 1536,
+              "checks": 51335,
+              "rejected": 457,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            },
+            "relocated": true
+          }
+        ],
+        "resolution": {
+          "archive": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3",
+          "file": "structured-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": "structured-api",
+          "specs": [
+            "structured-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "sources": {
+          "documented.rb": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503",
+          "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+          "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+          "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+        }
+      }
+    }
+  },
+  "namedDigests": {
+    "callables": "f3e95cc2af90e7b7296c50630a64b28a0209ecc7fcd068b8643d4ba8c4ec2833",
+    "compounds": "1946611e3287d68bae99d5c474970ffe485053887df56d0bff8291cfa2f001d3",
+    "structured-callables": "6b71b31d9712dd0ca27af9e9215f880c9d2830d17360fd4444731db7a6bf9f45"
+  },
+  "originals": {
+    "callables": {
+      "first": {
+        "report": "70169bbcf69695ea0a37d7bdc9fe6d62e5de6c0f6c13a3984fbbc5c2b40fa3e5",
+        "tap": "2bacbb991b790910d59b587bb97f02973f82e9c7f5cc27c26a0ed8a3d6ca81bc",
+        "test": "dd9355b53bd89ecc18495193cdff61f952ebaa371f33ac2d8199091ed2e1433b"
+      },
+      "second": {
+        "report": "70169bbcf69695ea0a37d7bdc9fe6d62e5de6c0f6c13a3984fbbc5c2b40fa3e5",
+        "tap": "215c93ee2bd95bedd7d9ce4d1ebf4d76428c2430a66b75075e4274bb908787c1",
+        "test": "dd9355b53bd89ecc18495193cdff61f952ebaa371f33ac2d8199091ed2e1433b"
+      }
+    },
+    "compounds": {
+      "first": {
+        "report": "fa961c8da751146ac866a56a2f25a1d69a9972d077507a6c39dcd50552cd41e7",
+        "tap": "6fc87131f3d1d86ce06700621475f63b474e83e2936e5b8b591953731911f986",
+        "test": "c238836db1a7ee8627917672b1caafc0e49f86ab48f5de7ae63c05e2c2bab3bb"
+      },
+      "second": {
+        "report": "fa961c8da751146ac866a56a2f25a1d69a9972d077507a6c39dcd50552cd41e7",
+        "tap": "ffd3e8f253cf7b37aec96a2f1f49cb77867b79586ae152b1044a9a3ba648b399",
+        "test": "c238836db1a7ee8627917672b1caafc0e49f86ab48f5de7ae63c05e2c2bab3bb"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "report": "0468ac63f1ddb55ed4a6a975ef53f29782b25376bbfe0eef5712872775bd0947",
+        "tap": "a76ff8920c7501f4e0114513f22474be42feddb5306b10cbedbccef6b5ad9aca",
+        "test": "db15d2b82f56e798723f132caf8730344e7fdf8363e1c9eb1dd668f77ffbfd9d"
+      },
+      "second": {
+        "report": "0468ac63f1ddb55ed4a6a975ef53f29782b25376bbfe0eef5712872775bd0947",
+        "tap": "95206738ef728d3b3aee7210e2e58866bca069b2ff6593c2b1e4ab158ffe56b1",
+        "test": "db15d2b82f56e798723f132caf8730344e7fdf8363e1c9eb1dd668f77ffbfd9d"
+      }
+    }
+  },
+  "positions": [
+    "ruby/alias/ordinary-source/parameter",
+    "ruby/alias/ordinary-source/result",
+    "ruby/alias/reviewed-ir/parameter",
+    "ruby/alias/reviewed-ir/result",
+    "ruby/array/ordinary-source/callback-parameter",
+    "ruby/array/ordinary-source/callback-result",
+    "ruby/array/ordinary-source/field",
+    "ruby/array/ordinary-source/parameter",
+    "ruby/array/ordinary-source/result",
+    "ruby/array/reviewed-ir/callback-parameter",
+    "ruby/array/reviewed-ir/callback-result",
+    "ruby/array/reviewed-ir/field",
+    "ruby/array/reviewed-ir/parameter",
+    "ruby/array/reviewed-ir/result",
+    "ruby/bool/ordinary-source/callback-parameter",
+    "ruby/bool/ordinary-source/callback-result",
+    "ruby/bool/ordinary-source/parameter",
+    "ruby/bool/ordinary-source/result",
+    "ruby/bool/reviewed-ir/callback-parameter",
+    "ruby/bool/reviewed-ir/callback-result",
+    "ruby/bool/reviewed-ir/parameter",
+    "ruby/bool/reviewed-ir/result",
+    "ruby/bytes/ordinary-source/callback-parameter",
+    "ruby/bytes/ordinary-source/callback-result",
+    "ruby/bytes/ordinary-source/parameter",
+    "ruby/bytes/ordinary-source/result",
+    "ruby/bytes/reviewed-ir/callback-parameter",
+    "ruby/bytes/reviewed-ir/callback-result",
+    "ruby/bytes/reviewed-ir/parameter",
+    "ruby/bytes/reviewed-ir/result",
+    "ruby/char/ordinary-source/callback-parameter",
+    "ruby/char/ordinary-source/callback-result",
+    "ruby/char/ordinary-source/parameter",
+    "ruby/char/ordinary-source/result",
+    "ruby/char/reviewed-ir/callback-parameter",
+    "ruby/char/reviewed-ir/callback-result",
+    "ruby/char/reviewed-ir/parameter",
+    "ruby/char/reviewed-ir/result",
+    "ruby/float32/ordinary-source/callback-parameter",
+    "ruby/float32/ordinary-source/callback-result",
+    "ruby/float32/ordinary-source/parameter",
+    "ruby/float32/ordinary-source/result",
+    "ruby/float32/reviewed-ir/callback-parameter",
+    "ruby/float32/reviewed-ir/callback-result",
+    "ruby/float32/reviewed-ir/parameter",
+    "ruby/float32/reviewed-ir/result",
+    "ruby/float64/ordinary-source/callback-parameter",
+    "ruby/float64/ordinary-source/callback-result",
+    "ruby/float64/ordinary-source/parameter",
+    "ruby/float64/ordinary-source/result",
+    "ruby/float64/reviewed-ir/callback-parameter",
+    "ruby/float64/reviewed-ir/callback-result",
+    "ruby/float64/reviewed-ir/parameter",
+    "ruby/float64/reviewed-ir/result",
+    "ruby/int/ordinary-source/callback-parameter",
+    "ruby/int/ordinary-source/callback-result",
+    "ruby/int/ordinary-source/parameter",
+    "ruby/int/ordinary-source/result",
+    "ruby/int/reviewed-ir/callback-parameter",
+    "ruby/int/reviewed-ir/callback-result",
+    "ruby/int/reviewed-ir/parameter",
+    "ruby/int/reviewed-ir/result",
+    "ruby/int16/ordinary-source/callback-parameter",
+    "ruby/int16/ordinary-source/callback-result",
+    "ruby/int16/ordinary-source/parameter",
+    "ruby/int16/ordinary-source/result",
+    "ruby/int16/reviewed-ir/callback-parameter",
+    "ruby/int16/reviewed-ir/callback-result",
+    "ruby/int16/reviewed-ir/parameter",
+    "ruby/int16/reviewed-ir/result",
+    "ruby/int32/ordinary-source/callback-parameter",
+    "ruby/int32/ordinary-source/callback-result",
+    "ruby/int32/ordinary-source/parameter",
+    "ruby/int32/ordinary-source/result",
+    "ruby/int32/reviewed-ir/callback-parameter",
+    "ruby/int32/reviewed-ir/callback-result",
+    "ruby/int32/reviewed-ir/parameter",
+    "ruby/int32/reviewed-ir/result",
+    "ruby/int64/ordinary-source/callback-parameter",
+    "ruby/int64/ordinary-source/callback-result",
+    "ruby/int64/ordinary-source/parameter",
+    "ruby/int64/ordinary-source/result",
+    "ruby/int64/reviewed-ir/callback-parameter",
+    "ruby/int64/reviewed-ir/callback-result",
+    "ruby/int64/reviewed-ir/parameter",
+    "ruby/int64/reviewed-ir/result",
+    "ruby/int8/ordinary-source/callback-parameter",
+    "ruby/int8/ordinary-source/callback-result",
+    "ruby/int8/ordinary-source/parameter",
+    "ruby/int8/ordinary-source/result",
+    "ruby/int8/reviewed-ir/callback-parameter",
+    "ruby/int8/reviewed-ir/callback-result",
+    "ruby/int8/reviewed-ir/parameter",
+    "ruby/int8/reviewed-ir/result",
+    "ruby/isize/ordinary-source/callback-parameter",
+    "ruby/isize/ordinary-source/callback-result",
+    "ruby/isize/ordinary-source/parameter",
+    "ruby/isize/ordinary-source/result",
+    "ruby/isize/reviewed-ir/callback-parameter",
+    "ruby/isize/reviewed-ir/callback-result",
+    "ruby/isize/reviewed-ir/parameter",
+    "ruby/isize/reviewed-ir/result",
+    "ruby/list/ordinary-source/callback-parameter",
+    "ruby/list/ordinary-source/callback-result",
+    "ruby/list/ordinary-source/parameter",
+    "ruby/list/ordinary-source/result",
+    "ruby/list/reviewed-ir/callback-parameter",
+    "ruby/list/reviewed-ir/callback-result",
+    "ruby/list/reviewed-ir/parameter",
+    "ruby/list/reviewed-ir/result",
+    "ruby/nat/ordinary-source/callback-parameter",
+    "ruby/nat/ordinary-source/callback-result",
+    "ruby/nat/ordinary-source/parameter",
+    "ruby/nat/ordinary-source/result",
+    "ruby/nat/reviewed-ir/callback-parameter",
+    "ruby/nat/reviewed-ir/callback-result",
+    "ruby/nat/reviewed-ir/parameter",
+    "ruby/nat/reviewed-ir/result",
+    "ruby/option/ordinary-source/callback-parameter",
+    "ruby/option/ordinary-source/callback-result",
+    "ruby/option/ordinary-source/field",
+    "ruby/option/ordinary-source/parameter",
+    "ruby/option/ordinary-source/result",
+    "ruby/option/reviewed-ir/callback-parameter",
+    "ruby/option/reviewed-ir/callback-result",
+    "ruby/option/reviewed-ir/field",
+    "ruby/option/reviewed-ir/parameter",
+    "ruby/option/reviewed-ir/result",
+    "ruby/record/ordinary-source/callback-parameter",
+    "ruby/record/ordinary-source/callback-result",
+    "ruby/record/ordinary-source/parameter",
+    "ruby/record/ordinary-source/result",
+    "ruby/record/reviewed-ir/callback-parameter",
+    "ruby/record/reviewed-ir/callback-result",
+    "ruby/record/reviewed-ir/parameter",
+    "ruby/record/reviewed-ir/result",
+    "ruby/result/ordinary-source/callback-parameter",
+    "ruby/result/ordinary-source/callback-result",
+    "ruby/result/ordinary-source/field",
+    "ruby/result/ordinary-source/parameter",
+    "ruby/result/ordinary-source/result",
+    "ruby/result/reviewed-ir/callback-parameter",
+    "ruby/result/reviewed-ir/callback-result",
+    "ruby/result/reviewed-ir/field",
+    "ruby/result/reviewed-ir/parameter",
+    "ruby/result/reviewed-ir/result",
+    "ruby/string/ordinary-source/callback-parameter",
+    "ruby/string/ordinary-source/callback-result",
+    "ruby/string/ordinary-source/parameter",
+    "ruby/string/ordinary-source/result",
+    "ruby/string/reviewed-ir/callback-parameter",
+    "ruby/string/reviewed-ir/callback-result",
+    "ruby/string/reviewed-ir/parameter",
+    "ruby/string/reviewed-ir/result",
+    "ruby/tuple/ordinary-source/callback-parameter",
+    "ruby/tuple/ordinary-source/callback-result",
+    "ruby/tuple/ordinary-source/field",
+    "ruby/tuple/ordinary-source/parameter",
+    "ruby/tuple/ordinary-source/result",
+    "ruby/tuple/reviewed-ir/callback-parameter",
+    "ruby/tuple/reviewed-ir/callback-result",
+    "ruby/tuple/reviewed-ir/field",
+    "ruby/tuple/reviewed-ir/parameter",
+    "ruby/tuple/reviewed-ir/result",
+    "ruby/uint16/ordinary-source/callback-parameter",
+    "ruby/uint16/ordinary-source/callback-result",
+    "ruby/uint16/ordinary-source/parameter",
+    "ruby/uint16/ordinary-source/result",
+    "ruby/uint16/reviewed-ir/callback-parameter",
+    "ruby/uint16/reviewed-ir/callback-result",
+    "ruby/uint16/reviewed-ir/parameter",
+    "ruby/uint16/reviewed-ir/result",
+    "ruby/uint32/ordinary-source/callback-parameter",
+    "ruby/uint32/ordinary-source/callback-result",
+    "ruby/uint32/ordinary-source/parameter",
+    "ruby/uint32/ordinary-source/result",
+    "ruby/uint32/reviewed-ir/callback-parameter",
+    "ruby/uint32/reviewed-ir/callback-result",
+    "ruby/uint32/reviewed-ir/parameter",
+    "ruby/uint32/reviewed-ir/result",
+    "ruby/uint64/ordinary-source/callback-parameter",
+    "ruby/uint64/ordinary-source/callback-result",
+    "ruby/uint64/ordinary-source/parameter",
+    "ruby/uint64/ordinary-source/result",
+    "ruby/uint64/reviewed-ir/callback-parameter",
+    "ruby/uint64/reviewed-ir/callback-result",
+    "ruby/uint64/reviewed-ir/parameter",
+    "ruby/uint64/reviewed-ir/result",
+    "ruby/uint8/ordinary-source/callback-parameter",
+    "ruby/uint8/ordinary-source/callback-result",
+    "ruby/uint8/ordinary-source/parameter",
+    "ruby/uint8/ordinary-source/result",
+    "ruby/uint8/reviewed-ir/callback-parameter",
+    "ruby/uint8/reviewed-ir/callback-result",
+    "ruby/uint8/reviewed-ir/parameter",
+    "ruby/uint8/reviewed-ir/result",
+    "ruby/unit/ordinary-source/callback-parameter",
+    "ruby/unit/ordinary-source/callback-result",
+    "ruby/unit/ordinary-source/parameter",
+    "ruby/unit/ordinary-source/result",
+    "ruby/unit/reviewed-ir/callback-parameter",
+    "ruby/unit/reviewed-ir/callback-result",
+    "ruby/unit/reviewed-ir/parameter",
+    "ruby/unit/reviewed-ir/result",
+    "ruby/usize/ordinary-source/callback-parameter",
+    "ruby/usize/ordinary-source/callback-result",
+    "ruby/usize/ordinary-source/parameter",
+    "ruby/usize/ordinary-source/result",
+    "ruby/usize/reviewed-ir/callback-parameter",
+    "ruby/usize/reviewed-ir/callback-result",
+    "ruby/usize/reviewed-ir/parameter",
+    "ruby/usize/reviewed-ir/result",
+    "ruby/variant/ordinary-source/callback-parameter",
+    "ruby/variant/ordinary-source/callback-result",
+    "ruby/variant/ordinary-source/parameter",
+    "ruby/variant/ordinary-source/result",
+    "ruby/variant/reviewed-ir/callback-parameter",
+    "ruby/variant/reviewed-ir/callback-result",
+    "ruby/variant/reviewed-ir/parameter",
+    "ruby/variant/reviewed-ir/result"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "profile": "ruby",
+  "relocations": {},
+  "results": {
+    "callables": [
+      {
+        "archive": {
+          "bytes": 50224128,
+          "path": "archives/callables-api-1.0.0-x86_64-linux.gem",
+          "sha256": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6"
+        },
+        "bindingIr": "9af9d5e235bb442e6dd07d99aa71687ab602cdb88d7d77c6c837d0a102bd5308",
+        "facts": {
+          "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+          "checks": 50912,
+          "relocation": {
+            "archive": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+            "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+            "environmentSha256": "c5d4bc2e9906f8ef92f047fe09d43d91742eeaace20e8e0bb7cd4361d0efd6a0",
+            "gemspecSha256": "87b3096f69bb46833f857d2cd8c15aa3caf2e2caece95beb35a11a3bb15319f9",
+            "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+            "receiptSha256": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9",
+            "runs": [
+              {
+                "relocated": false,
+                "stdout": "callable-ruby-ok:50912\n"
+              },
+              {
+                "relocated": true,
+                "stdout": "callable-ruby-ok:50912\n"
+              }
+            ]
+          }
+        },
+        "inner": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9",
+        "model": "59b09dad00b9eb778a12ab218ee1f3825c8e267461eff90f62ab74bd505fb444",
+        "path": "ordinary-source",
+        "receipt": "82dbe2ef1ae5bf8a8c5946eeee56f60de963bbb9818785a1179a37e3309da4f6",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "9206d10cd1ba8ede98f96211a626c367ba3335638b891f7cb70b5825cc99c472"
+      },
+      {
+        "archive": {
+          "bytes": 50240512,
+          "path": "archives/callables-api-1.0.0-x86_64-linux.gem",
+          "sha256": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f"
+        },
+        "bindingIr": "f9e5f7635dcd501a82b554df236df0f9056a00a5acbbdc274c7b2e28791db4ce",
+        "facts": {
+          "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+          "checks": 50912,
+          "relocation": {
+            "archive": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+            "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+            "environmentSha256": "f7bbaf37bb8775c84e8a4b6cf4e44f83f8cf666e04a9cac98d10e4e2a85f2ce7",
+            "gemspecSha256": "82f2e850b971b4da63792526989f7d8e966d406acfcc2473706c2554fd3eeedd",
+            "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+            "receiptSha256": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea",
+            "runs": [
+              {
+                "relocated": false,
+                "stdout": "callable-ruby-ok:50912\n"
+              },
+              {
+                "relocated": true,
+                "stdout": "callable-ruby-ok:50912\n"
+              }
+            ]
+          }
+        },
+        "inner": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea",
+        "model": "5e1ff9120f072a2eb6c20d363ac778a1b8a59538e1094af941fd396700a76b0c",
+        "path": "reviewed-ir",
+        "receipt": "c30362d9205f972045b36a72e3517afe3e37c6d38881b764dd50aca3a8ec9a34",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "08e6f7cf75fc1ddd0ea43bfe984c79a9fe03dae48c7cc50d282c21c1de366482"
+      }
+    ],
+    "compounds": [
+      {
+        "archive": {
+          "bytes": 50266624,
+          "path": "archives/compounds-api-1.0.0-x86_64-linux.gem",
+          "sha256": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d"
+        },
+        "bindingIr": "33381bb7c71de840391251150dbff7b986871c0390bc7b1bba4a97768a47583b",
+        "facts": {
+          "caller": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e",
+          "checks": 38664,
+          "faults": {
+            "checks": 199,
+            "conversion_probes": 250,
+            "flags": 9,
+            "partial_inputs": 16
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "probe": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667"
+        },
+        "inner": "2ade2fd057d8c238674a4e36ee76572e665ad11f60235195559173c41f6673be",
+        "model": "d85845f8497ce4fb1fe7c0b0c5fcad0b4858b971afa46bb418210dc7371bf72d",
+        "path": "ordinary-source",
+        "receipt": "c784d98a9f5bb2de4b0528ef118f71e54e247012c2cdf2b13d2fd024f2325233",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "a86d95ae904e0ba151d421949a34c833ac3e5d4d52668ef2273e2adb78faa13f"
+      },
+      {
+        "archive": {
+          "bytes": 50278912,
+          "path": "archives/compounds-api-1.0.0-x86_64-linux.gem",
+          "sha256": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2"
+        },
+        "bindingIr": "9ed993a420b4eba196c305a302b1e91901c55eacb84757d62156db362081ef04",
+        "facts": {
+          "caller": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e",
+          "checks": 38664,
+          "faults": {
+            "checks": 199,
+            "conversion_probes": 250,
+            "flags": 9,
+            "partial_inputs": 16
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "probe": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667"
+        },
+        "inner": "8e888bae036c23cfcc4e5ca33570bbb8e2fe9c34939afd632937fefe31c98bf4",
+        "model": "465c5813f680b7f55c86f33a7043521097517f116a9590d673c61d0ba20abeca",
+        "path": "reviewed-ir",
+        "receipt": "1507b914a9c139ba5d799a7463291607e32d5dfa498ac5cbe04ab77426935616",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "c4d5892d6e95a16f59147bbf156eeee236b4a762d72b0b7114ca897f92c2c68e"
+      }
+    ],
+    "structured-callables": [
+      {
+        "archive": {
+          "bytes": 50200576,
+          "path": "archives/structured-api-1.0.0-x86_64-linux.gem",
+          "sha256": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5"
+        },
+        "bindingIr": "af901f0eee971f7e0c4e2d143809b2f8d89eee671e5f8399e2a0de0c750b3e97",
+        "facts": {
+          "caller": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a",
+          "checks": 51335,
+          "documentation": {
+            "executed": true,
+            "sourceSha256": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503"
+          },
+          "faults": {
+            "checks": 63242,
+            "clears": 5064,
+            "closes": 9344,
+            "conversion_methods": 65,
+            "faults": 8224,
+            "malformed": 15,
+            "shapes": [
+              {
+                "faults": 1020,
+                "paths": {
+                  "callback": 119,
+                  "create": 46,
+                  "create-call": 108,
+                  "held-call": 62,
+                  "repeated": 175
+                },
+                "shape": "array"
+              },
+              {
+                "faults": 1484,
+                "paths": {
+                  "callback": 175,
+                  "create": 64,
+                  "create-call": 154,
+                  "held-call": 90,
+                  "repeated": 259
+                },
+                "shape": "list"
+              },
+              {
+                "faults": 340,
+                "paths": {
+                  "callback": 39,
+                  "create": 16,
+                  "create-call": 38,
+                  "held-call": 22,
+                  "repeated": 55
+                },
+                "shape": "option"
+              },
+              {
+                "faults": 560,
+                "paths": {
+                  "callback": 61,
+                  "create": 34,
+                  "create-call": 60,
+                  "held-call": 26,
+                  "repeated": 99
+                },
+                "shape": "result"
+              },
+              {
+                "faults": 684,
+                "paths": {
+                  "callback": 79,
+                  "create": 32,
+                  "create-call": 74,
+                  "held-call": 42,
+                  "repeated": 115
+                },
+                "shape": "tuple"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "record"
+              },
+              {
+                "faults": 616,
+                "paths": {
+                  "callback": 83,
+                  "create": 10,
+                  "create-call": 68,
+                  "held-call": 58,
+                  "repeated": 89
+                },
+                "shape": "variant"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "alias"
+              }
+            ]
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "public": {
+            "calls": 1536,
+            "checks": 51335,
+            "rejected": 457,
+            "shapes": [
+              "array",
+              "list",
+              "option",
+              "result",
+              "tuple",
+              "record",
+              "variant",
+              "alias"
+            ]
+          },
+          "sourceHashes": {
+            "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+            "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+          }
+        },
+        "inner": "3ad0d7804cdcce513b486c7d57cbf0023e1de4442f085d8a752c32c6a5ef284f",
+        "model": "fe8f8a2f11fdaf647e0627bf60e850d587fe25b5a0dd2d9af07f1208c857f56c",
+        "path": "ordinary-source",
+        "receipt": "7b2cbae4baad3d0c07684f8858df5d841a7f026a29ef95a11b701f76f155bc90",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "48c5b65e45d18f02feade5dafe7d02e3f8bb1e5e37028692f731ef07d79a9265"
+      },
+      {
+        "archive": {
+          "bytes": 50210816,
+          "path": "archives/structured-api-1.0.0-x86_64-linux.gem",
+          "sha256": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3"
+        },
+        "bindingIr": "df369a8cb963982fc5d6b6f5247bd20aabdb953ef064075bd0da540d9ec6b257",
+        "facts": {
+          "caller": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a",
+          "checks": 51335,
+          "documentation": {
+            "executed": true,
+            "sourceSha256": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503"
+          },
+          "faults": {
+            "checks": 63242,
+            "clears": 5064,
+            "closes": 9344,
+            "conversion_methods": 65,
+            "faults": 8224,
+            "malformed": 15,
+            "shapes": [
+              {
+                "faults": 1020,
+                "paths": {
+                  "callback": 119,
+                  "create": 46,
+                  "create-call": 108,
+                  "held-call": 62,
+                  "repeated": 175
+                },
+                "shape": "array"
+              },
+              {
+                "faults": 1484,
+                "paths": {
+                  "callback": 175,
+                  "create": 64,
+                  "create-call": 154,
+                  "held-call": 90,
+                  "repeated": 259
+                },
+                "shape": "list"
+              },
+              {
+                "faults": 340,
+                "paths": {
+                  "callback": 39,
+                  "create": 16,
+                  "create-call": 38,
+                  "held-call": 22,
+                  "repeated": 55
+                },
+                "shape": "option"
+              },
+              {
+                "faults": 560,
+                "paths": {
+                  "callback": 61,
+                  "create": 34,
+                  "create-call": 60,
+                  "held-call": 26,
+                  "repeated": 99
+                },
+                "shape": "result"
+              },
+              {
+                "faults": 684,
+                "paths": {
+                  "callback": 79,
+                  "create": 32,
+                  "create-call": 74,
+                  "held-call": 42,
+                  "repeated": 115
+                },
+                "shape": "tuple"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "record"
+              },
+              {
+                "faults": 616,
+                "paths": {
+                  "callback": 83,
+                  "create": 10,
+                  "create-call": 68,
+                  "held-call": 58,
+                  "repeated": 89
+                },
+                "shape": "variant"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "alias"
+              }
+            ]
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "public": {
+            "calls": 1536,
+            "checks": 51335,
+            "rejected": 457,
+            "shapes": [
+              "array",
+              "list",
+              "option",
+              "result",
+              "tuple",
+              "record",
+              "variant",
+              "alias"
+            ]
+          },
+          "sourceHashes": {
+            "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+            "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+          }
+        },
+        "inner": "ddecd0a62b631100709ea420f0a8aac7447f4980139fc7b93cc53b6d95f9a0dd",
+        "model": "68d5d24f5f53e28497d5946a62b7f182ec8e2048cea823be087c3eee542f91c1",
+        "path": "reviewed-ir",
+        "receipt": "9fbce7a1d89886a7f58e664dd2b0a614037ea1921a43642999d08426ee24b348",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "47eb04fe78fab36130c752711df531a7235fed5eba7921c4882f5183637bce32"
+      }
+    ]
+  },
+  "scope": "repaired-installed-rubygems-corpus",
+  "scopes": {
+    "callables": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ],
+    "compounds": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ],
+    "structured-callables": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "tools": {
+    "gems": {
+      "path": "/opt/hostedtoolcache/Ruby/3.3.12/x64/bin/gem",
+      "sha256": "0caf9af0566276fa7efd3fb48ed77ecff6bc41624625341d5d1ea1fcd14a543a"
+    },
+    "interpreter": {
+      "path": "/opt/hostedtoolcache/Ruby/3.3.12/x64/bin/ruby",
+      "sha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e"
+    },
+    "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+  },
+  "verifier": "87f3ad947b29bc8d5ff018943670e3bac08d4fa1"
+}

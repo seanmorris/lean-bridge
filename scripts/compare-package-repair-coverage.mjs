@@ -12,6 +12,7 @@ import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
 import {repairedRecursiveReceiptPositions} from "./lib/repaired-portable-recursive-receipt.mjs";
 import {repairedNamedReceiptPositions} from "./lib/repaired-npm-client-observations.mjs";
 import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repaired-system-receipts.mjs";
+import {verifiedRepairedScriptedCases} from "./lib/repaired-scripted-receipts.mjs";
 import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {sha256} from "../src/capsule/node.mjs";
@@ -32,6 +33,7 @@ const npm=await readFile(new URL("npm-named-corpus.json",evidence));assert.equal
 current.push(...repairedNamedReceiptPositions(await readFile(new URL("npm-original-corpus.json",evidence)),JSON.parse(npm)));
 current.push(...verifiedRepairedNugetCases(await readFile(new URL("nuget-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/nuget-corpus-hosted.json",evidence))));
 current.push(...verifiedRepairedCargoCases(await readFile(new URL("cargo-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/cargo-corpus-hosted.json",evidence))));
+current.push(...verifiedRepairedScriptedCases("ruby",await readFile(new URL("rubygems-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/rubygems-corpus-hosted.json",evidence))));
 for(const suite of Object.keys(repairedPortableReceipts))
 	current.push(...verifiedPortableRepairCases(suite,await readFile(new URL("portable-"+suite+".json",evidence))));
 for(const [file,parent,pin,field] of [
