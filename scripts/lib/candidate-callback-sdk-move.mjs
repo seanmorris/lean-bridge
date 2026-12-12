@@ -56,8 +56,15 @@ export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair)
 	if(project)assert.match(project.target,/^[a-z][a-z0-9-]*$/u);
 	const cmakeSource=project?project.source+"\nset_target_properties("+project.target+" PROPERTIES OUTPUT_NAME config)\ntarget_compile_options("+project.target+" PRIVATE -UNDEBUG)\ninstall(TARGETS "+project.target+" RUNTIME DESTINATION bin)\n":cmake.join("\n")+"\n";
 	await writeFile(join(app,"CMakeLists.txt"),cmakeSource);
-	const out=join(app,"build");ok("/usr/bin/cmake",["-S",app,"-B",out,"-DCMAKE_PREFIX_PATH="+sdk,"-DCMAKE_INSTALL_PREFIX="+sdk],app);
-	ok("/usr/bin/cmake",["--build",out,"--parallel","1"],app);ok("/usr/bin/cmake",["--install",out],app);
+	// Some hosted images install Kitware's CMake in /usr/local/bin. Select only
+	// the build tool; keep the restricted PATH for its children and for the app.
+	let tool="/usr/bin/cmake";
+	try
+	{await access(tool);}
+	catch(error)
+	{if(error.code!=="ENOENT")throw error;tool="/usr/local/bin/cmake";}
+	const out=join(app,"build");ok(tool,["-S",app,"-B",out,"-DCMAKE_PREFIX_PATH="+sdk,"-DCMAKE_INSTALL_PREFIX="+sdk],app);
+	ok(tool,["--build",out,"--parallel","1"],app);ok(tool,["--install",out],app);
 }
 /**
  * Check public output and the dynamic loader's selected files independently.
