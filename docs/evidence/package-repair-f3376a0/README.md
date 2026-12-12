@@ -27,6 +27,14 @@ node scripts/replay-successor-workshop-settlement.mjs \
 
 Reconcile by release, not by case count. For each distinct earlier handoff, compare the component, every runtime or provider, the public declarations and the dependency closure with the two clean builds from the repaired product. If the deliverables are byte-identical, the original installed runs tested those same bytes. Retain links to both producer records, the original calls and their toolchain; check that the caller, negative probes and acceptance rules have not changed. Where they have changed, rerun the affected calls. Where a package or runtime differs, install and exercise the new bytes. Keep an earlier observation in the earlier column until its comparison has actually been made.
 
+The [direct npm corpus rebuild](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) covers the primitive callback, structured callback and record packages on both authoring routes. After a successful build, run `node scripts/check-successor-npm-corpus.mjs "$OUTPUT" --repair`. It checks both original builds, reruns their strict TypeScript clients, and reports differences from each earlier delivery individually, including changes to caller code, declarations, package resolution, tool versions and outputs.
+
+The original browser fixture explicitly installs two tarballs: the component and its runtime. A successful rebuild alone does not demonstrate automatic runtime installation for those browser callers. The downstream command below installs only the named component (plus React for the app that uses it), runs the original JavaScript and TypeScript, then checks the plain page, dedicated worker and mounted React app in three browsers before and after moving the built sites. It uses no Lean compiler or runtime build. Use a fresh output path for each command.
+
+```sh
+node scripts/run-repaired-npm-corpus-clients.mjs "$PRODUCT" "$NAMED_OUTPUT"
+```
+
 ## Portable checked callbacks
 
 The portable producer builds the ordinary and reviewed projects twice for each of two suites: a callback that accepts and returns a checked record, and a callback with a checked scalar subtype. The checked-record boundary probe also inspects the runtime payload: the interval contains only its two data fields, with no proof field. Python, Ruby and Rust run the public caller and a separate boundary probe, then run both again after moving the application.

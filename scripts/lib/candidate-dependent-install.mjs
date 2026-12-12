@@ -10,7 +10,7 @@ import {runStrictNestedCaller,runStrictNpmCaller,runStrictResolvedNpmCaller} fro
 import {installSuccessorNpmByName} from "./successor-npm-name-install.mjs";
 import {checkSpecializedBrowserResult,specializedNode,specializedPackage} from "./candidate-specialization.mjs";
 import {checkFinBrowserResult,finOutcome,finPackage} from "./candidate-npm-fin-callbacks.mjs";
-import {checkFieldOutcome,fieldPackages} from "./candidate-npm-corpus.mjs";
+import {checkFieldOutcome,corpusPackages,fieldPackages,npmCorpusClients} from "./candidate-npm-corpus.mjs";
 import {checkedNamedContracts} from "./successor-npm-checked-contract.mjs";
 import {nestedNamedSelection,nestedPackage,nestedSuites} from "./successor-npm-nested-contract.mjs";
 
@@ -42,6 +42,10 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 		, ...checkedNamedContracts
 	};
 	const nested=nestedSuites.includes(contractSuite)?nestedNamedSelection(contractSuite,route):null;
+	if(Object.hasOwn(npmCorpusClients,contractSuite))
+	{
+		const c=npmCorpusClients[contractSuite];contracts[contractSuite]=[corpusPackages[contractSuite][0],c.check,c.outcome];
+	}
 	if(nested)contracts[contractSuite]=[nestedPackage,"checkNestedCheckedRecords",nested.outcome];
 	if(fieldOutcome)
 	{

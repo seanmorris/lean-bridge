@@ -23,6 +23,13 @@ export const fieldPackages = {
 };
 export const npmBatches = {"npm-corpus": corpusPackages,"npm-fields": fieldPackages};
 
+// Keep the original corpus outcomes, including the nested primitive run in the structured caller.
+export const npmCorpusClients={
+	callables: {check: "checkCallables",files: ["callable-consumers/npm.mjs"],outcome: {checks: 8084,primitives: 19,wordBits: 32}}
+	, records: {check: "checkRecords",files: ["record-consumers/npm.mjs"],outcome: {checks: 4257,primitives: 19,records: 7}}
+	, "structured-callables": {check: "checkStructuredCallables",files: ["callable-consumers/npm.mjs","structured-callable-consumers/npm.mjs"],outcome: {checks: 133120,primitive: {checks: 8084,primitives: 19,wordBits: 32},rejections: 53,shapes: 9}}
+};
+
 /**
  * Enforce the original fixture's distinct public outcomes before retaining either build.
  *

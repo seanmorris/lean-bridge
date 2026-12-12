@@ -4,6 +4,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addDirectNpmSlices} from "./candidate-direct-npm-cells.mjs";
 import {addNpmExportCells} from "./candidate-npm-export-positions.mjs";
 import {corpusPackages} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const successorNpmLane={
 	verifier: "42aaaeaf9c8af05f0e195d83246fc540f3407367"
@@ -16,6 +17,7 @@ export const successorNpmLane={
 	, uploadStep: "Retain only original handoffs, TAP and installed reports"
 	, requireSuccess: true,maxMiB: 128
 };
+export const repairedNpmLane={...successorNpmLane,artifactProduct: workshopPackageProduct,tag: "repaired-npm-corpus",title: "Installed repaired corpus in five npm hosts",verifier: "0c6e63fa47691a4a35d55da2aa56d5b19dcdd387",run: 48961281323,job: 150590830066};
 const hosts=["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"];
 /**
  * Reuse the original frozen corpus and declaration checks on newly authenticated inputs.

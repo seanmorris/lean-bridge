@@ -11,11 +11,13 @@ import {checkCorpusBuild,corpusCandidate,corpusPackages} from "./lib/candidate-n
 import {inspectExportPositions} from "./lib/candidate-npm-export-positions.mjs";
 import {runStrictResolvedNpmCaller} from "./lib/candidate-ts-records.mjs";
 import {installSuccessorNpmByName} from "./lib/successor-npm-name-install.mjs";
-import {npmCorpusClaims,successorNpmLane} from "./lib/successor-npm-corpus.mjs";
+import {npmCorpusClaims,repairedNpmLane,successorNpmLane} from "./lib/successor-npm-corpus.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
+import {compareNpmCorpusDeliveries} from "./lib/repaired-npm-corpus-parity.mjs";
 
-const [out,mode,...extra]=process.argv.slice(2);assert.ok(out&&(!mode||mode==="--frozen-control")&&!extra.length);
-const lane=mode?{...successorNpmLane,artifactProduct: corpusCandidate,tag: "npm-corpus",run: 47994394749,job: 147234100342,verifier: "46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39",title: "Installed primitive callbacks, structured callbacks and record fields"}:successorNpmLane;
+const [out,mode,...extra]=process.argv.slice(2);assert.ok(out&&(!mode||["--frozen-control","--repair"].includes(mode))&&!extra.length);
+const repair=mode==="--repair",frozen=mode==="--frozen-control";
+const lane=repair?repairedNpmLane:frozen?{...successorNpmLane,artifactProduct: corpusCandidate,tag: "npm-corpus",run: 47994394749,job: 147234100342,verifier: "46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39",title: "Installed primitive callbacks, structured callbacks and record fields"}:successorNpmLane;
 const {a,log,job,run}=singleSuccessorUpload(lane),candidate=lane.artifactProduct,verifier=lane.verifier;
 const hosted={runId: run.id,runAttempt: run.run_attempt,workflow: run.path,job: {id: job.id,name: job.name},artifact: {id: a.id,name: a.name,bytes: a.size_in_bytes,apiDigest: a.digest,sha256: a.digest.slice(7)},log: sha256(log)};
 const cwd=fileURLToPath(new URL("..",import.meta.url)),file=p=>execFileSync("git",["show",candidate+":tests/fixtures/"+p],{cwd,encoding: "utf8"});
@@ -67,5 +69,15 @@ const documents=await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=
 	return docs;
 });
 const positions=npmCorpusClaims({documents},lane);
-await writeFile(resolve(out),canonicalJson({scope: mode?"frozen-npm-control-no-successor-credit":"successor-npm-installed-corpus",product: candidate,verifier,hosted,documents,positions}),{flag: "wx"});
-console.log(mode?"Control only:":"Verified successor:",positions.length,"distinct public positions; runtime resolved transitively on all six installations");
+const scope=repair?"repaired-npm-original-corpus-before-named-clients":frozen?"frozen-npm-control-no-successor-credit":"successor-npm-installed-corpus";
+const receipt={scope,product: candidate,verifier,hosted,documents,positions};
+if(repair)
+{
+	const path="docs/evidence/successor-c601940/npm-corpus-hosted.json";
+	const earlier=await readFile(join(cwd,path)).catch(error=>{
+		if(error.code!=="ENOENT")throw error;return execFileSync("git",["show","HEAD:"+path],{cwd,maxBuffer: 4<<20});
+	});
+	receipt.comparison=compareNpmCorpusDeliveries(earlier,receipt);
+}
+await writeFile(resolve(out),canonicalJson(receipt),{flag: "wx"});
+console.log(scope,positions.length,"observed positions; strict TS resolved the runtime transitively on all six installs");
