@@ -97,6 +97,8 @@ node scripts/check-successor-jvm-corpus.mjs "$PRODUCT" "$scratch/maven.json" --r
 
 The feed contains no Lean Bridge artifacts. The checker gets each JAR and POM from the [repaired Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/48962778811/job/150595584305). It authenticates both builds, reinstalls all six releases offline, and compares the installed bytes with the Java and Kotlin reports.
 
+The [verified Maven receipt](jvm-corpus-hosted.json) adds **432 installed cases**: 216 Java and 216 Kotlin. All six repaired JAR/POM pairs and their caller observations match the earlier release. This count comes from the new builds and named installs, not from assuming the earlier results still apply.
+
 For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. Its [independent build receipt](npm-original-corpus.json) shows that all six component/runtime pairs, dependency trees, declarations and caller observations match the preceding release. Each strict TypeScript app resolved the runtime transitively. The downstream job installs each component **by name**; the runtime must arrive as a dependency there too. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
 
 ```sh

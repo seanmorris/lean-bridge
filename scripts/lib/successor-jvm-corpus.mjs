@@ -102,3 +102,26 @@ export function compareJvmCorpusDeliveries(previous,repaired)
 	}
 	return {earlierProduct: earlier.product,earlierUpload: earlier.hosted.upload,repairedUpload: repaired.hosted.upload,rows};
 }
+
+/**
+ * Admit the independently reinstalled Maven releases, not an equally sized previous matrix.
+ *
+ * @param previous - Authenticated earlier receipt used for the delivery comparison.
+ * @param raw - Actual bytes of the repaired, independently reproduced receipt.
+ */
+export function verifiedRepairedJvmCases(previous,raw)
+{
+	assert.equal(sha256(raw),"3db30d390d0fdbb61ac722552abddccfb58430fac0ea77fa5c90bdc27d75b25a");
+	const r=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(r));
+	assert.deepEqual(r.hosted,{
+		run: repairedJvmCorpusLane.run
+		, job: repairedJvmCorpusLane.job
+		, attempt: 1
+		, upload: 16613555098
+		, bytes: 322962531
+		, digest: "sha256:fc8f87f4a10e2daf5b7910601bb29d6c74d8a92d20a53cb8560db4666f274fc0"
+		, log: "7639651cfa1235d4fa6f345a1e7fa5d95f9922d3c2f8217a0f0e8fc827b68a2c"
+	});
+	assert.deepEqual(r.earlierDeliveries,compareJvmCorpusDeliveries(previous,r));
+	return r.positions;
+}

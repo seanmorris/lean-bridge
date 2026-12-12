@@ -11,7 +11,7 @@ import {callbackJvmLibraries} from "../scripts/lib/candidate-callback-maven-mirr
 import {jvmFixtures} from "../scripts/lib/candidate-jvm-corpus.mjs";
 import {lockedMavenRecord,readMavenLock,mavenFeedSha} from "../scripts/lib/candidate-jvm-maven-prerequisites.mjs";
 import {checkJvmHostedResolution,checkRepairedMavenResolution,loggedSharedArchives,withRepairedMavenInstaller} from "../scripts/lib/repaired-jvm-resolution.mjs";
-import {jvmCorpusClaims} from "../scripts/lib/successor-jvm-corpus.mjs";
+import {jvmCorpusClaims,repairedJvmCorpusLane,verifiedRepairedJvmCases} from "../scripts/lib/successor-jvm-corpus.mjs";
 
 const libs=Object.entries(callbackJvmLibraries).map(([mavenPath,h])=>({mavenPath,sha256: h}));
 test("Maven replay accepts exactly one authenticated feed and manifest per suite",()=>{
@@ -45,6 +45,18 @@ test("the earlier release's 432 positions remain bound to its original producer"
 	assert.equal(sha256(raw),"5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df");
 	const earlier=JSON.parse(raw);assert.deepEqual(jvmCorpusClaims(earlier),earlier.positions);assert.equal(earlier.positions.length,432);
 	assert.throws(()=>jvmCorpusClaims({...earlier,scope: "repaired-jvm-installed-corpus"}));
+});
+test("only the six independently restored Maven releases qualify the repaired Java and Kotlin positions",async()=>{
+	const read=dir=>readFile(new URL("../docs/evidence/"+dir+"/jvm-corpus-hosted.json",import.meta.url));
+	const [earlier,raw]=await Promise.all([read("successor-c601940"),read("package-repair-f3376a0")]),r=JSON.parse(raw);
+	const ids=verifiedRepairedJvmCases(earlier,raw);
+	for(const profile of ["java","kotlin"])assert.equal(ids.filter(k=>k.startsWith(profile+"/")).length,216);
+	assert.throws(()=>verifiedRepairedJvmCases(raw,earlier));assert.throws(()=>verifiedRepairedJvmCases(raw,raw));
+	assert.ok(r.earlierDeliveries.rows.length===6&&r.earlierDeliveries.rows.every(row=>row.identicalPackageBytes&&!row.changed.length));
+	for(const mutate of [v=>{v.installs.callables["reviewed-ir"].paths.pop();},v=>{delete v.sharedArchives.compounds;},v=>{v.hosted.job--; }])
+	{
+		const bad=structuredClone(r);mutate(bad);assert.throws(()=>jvmCorpusClaims(bad,repairedJvmCorpusLane));
+	}
 });
 test("stock offline Maven resolves a control component and rejects an incorrect transitive digest",{skip: !process.env.LEAN_BRIDGE_REPAIR_MAVEN_CONTROL},async t=>{
 	const root=await mkdtemp(join(tmpdir(),"maven-control-"));t.after(()=>rm(root,{recursive: true}));

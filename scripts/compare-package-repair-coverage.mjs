@@ -8,6 +8,7 @@ import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlementCases} from "./lib/workshop-package-repair-observations.mjs";
 import {repairedPortableReceipts,verifiedPortableRepairCases} from "./lib/repaired-portable-receipts.mjs";
 import {repairedProofControlPositions} from "./lib/repaired-proof-control.mjs";
+import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 
 assert.equal(process.argv.length,2);const cwd=fileURLToPath(new URL("../",import.meta.url));
@@ -18,6 +19,7 @@ assert.equal(previous.product,successorNpmProduct);
 const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
+current.push(...verifiedRepairedJvmCases(await readFile(new URL("../successor-c601940/jvm-corpus-hosted.json",evidence)),await readFile(new URL("jvm-corpus-hosted.json",evidence))));
 for(const suite of Object.keys(repairedPortableReceipts))
 	current.push(...verifiedPortableRepairCases(suite,await readFile(new URL("portable-"+suite+".json",evidence))));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
