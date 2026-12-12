@@ -595,6 +595,8 @@ Use producer `94ddcb535b0a78f91572040fb821bfa4eea50d0a`. After CI succeeds, repl
 node scripts/replay-candidate-managed-exchange.mjs --repair "$RUN_ID" "$JOB_ID" "$PRODUCT" "$scratch/managed-ticket.json"
 ```
 
+The [repaired managed job](https://github.com/seanmorris/lean-bridge/actions/runs/48998777130/job/150710213395) and its [verified receipt](managed-exchange.json) qualify **96 cases**. Java and Kotlin consume the Maven package, C# consumes the NuGet package, and PHP consumes the Composer package. Two fresh builds agreed on each author route. All six released packages and their dependency graphs match the local control installations. The repaired job's public programs produced the same values and lease outcomes, including after moving the applications.
+
 ## npm Ticket ownership and callable fields
 
 The [npm Ticket and Tariff producer](https://github.com/seanmorris/lean-bridge/commit/78c4b504c90faadbcc1af50bb1d4864c943c1b1a) checks three uses of a function: passing a Ticket and a callable across the language boundary, calling a function stored in a Lean record, and supplying an application function for Lean to call. Applications request only the component; npm resolves the runtime. The React app also requests React and React DOM.

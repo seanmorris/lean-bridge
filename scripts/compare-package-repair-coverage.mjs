@@ -29,6 +29,7 @@ import {pullsFailurePositions} from "./lib/repaired-pulls-failure-inventory.mjs"
 import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
 import {repairedJvmFieldInventory} from "./lib/repaired-jvm-field-inventory.mjs";
 import {repairedNativeValueInventory} from "./lib/repaired-native-value-inventory.mjs";
+import {repairedManagedTicketPositions} from "./lib/repaired-managed-ticket-inventory.mjs";
 import {repairedWitInventory,witSdkParents} from "./lib/repaired-wit-deliveries.mjs";
 import {managedRefinementReceiptCases} from "./lib/repaired-managed-refinement-deliveries.mjs";
 import {compareDirectRepair,directCallSites,repairedDirectFile,repairedDirectParents} from "./lib/successor-direct-call-sites.mjs";
@@ -109,6 +110,8 @@ assert.deepEqual([fieldFacts.positions,fieldFacts.deliveries],[jvmFields.positio
 const nativeRaw=await bytes("native-values.json");assert.equal(sha256(nativeRaw),"4464aa5de06eb9bd8ede66adbec94e19dd104c2647b6850dfa22b1af90415f54");
 const nativeParents=Object.fromEntries(await Promise.all(["collections","compounds"].map(async s=>[s,await bytes("../successor-c601940/native-values/"+s+"-hosted.json")])));
 current.push(...repairedNativeValueInventory(nativeParents,JSON.parse(nativeRaw),new Set(current)));
+const ticketRaw=await bytes("managed-exchange.json");assert.equal(sha256(ticketRaw),"19bc549fc913eb0af6a35d43af7cdb56b980f2e344d6ef71e31204255751c29a");
+current.push(...repairedManagedTicketPositions(await bytes("../successor-c601940/managed-exchange-hosted.json"),await bytes("managed-ticket-install-controls.json"),JSON.parse(ticketRaw)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
