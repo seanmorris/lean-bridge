@@ -10,6 +10,7 @@ import {checkCorpusTap} from "./candidate-npm-corpus.mjs";
 import {npmContractArchive,npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {runDependentConsumers} from "./candidate-dependent-install.mjs";
 import {replayNamedSignatureConsumers} from "./successor-npm-signature-replay.mjs";
+import {reinstallRecordClients} from "./repaired-npm-record-clients.mjs";
 
 const checker="scripts/check-direct-proof-erasure-npm-ci.mjs";
 /**
@@ -32,7 +33,7 @@ export async function namedDirectProofInputs(blob)
  */
 export async function inspectNamedDirectProof(opts)
 {
-	const {cwd,folder,candidate,verifier,inputs,load,lock,nodeOnly=false,hosted}=opts,rows=[];
+	const {cwd,folder,candidate,verifier,inputs,load,lock,nodeOnly=false,hosted,independent}=opts,rows=[];
 	for(const route of ["ordinary","reviewed"])
 	{
 		const path=route==="ordinary"?"ordinary-source":"reviewed-ir",dir=join(folder,route),data=join(dir,"records"),handoff=join(data,"handoff");
@@ -48,7 +49,7 @@ export async function inspectNamedDirectProof(opts)
 		try
 		{
 			const options={handoff,scratch,route: path,facts,load,lock,contractSuite: "direct-proof",contractCaller: inputs.caller};
-			const old=hosted?.rows.find(v=>v.route===route),clients=hosted?await replayNamedSignatureConsumers(options,old.clients):await runDependentConsumers({...options,nodeOnly});
+			const old=hosted?.rows.find(v=>v.route===route),clients=independent?await reinstallRecordClients(options,old,independent):hosted?await replayNamedSignatureConsumers(options,old.clients):await runDependentConsumers({...options,nodeOnly});
 			const ts=clients.profiles["node-typescript"],js=clients.profiles["node-javascript"];
 			assert.deepEqual([clients.original,ts.sourceSha256,ts.resolved,js.observation],[inputs.sources.caller,inputs.sources.typed,js.resolved,report.node[0].result]);
 			if(!nodeOnly)for(const prior of report.browser.reports)for(const v of clients.profiles[prior.profile].browser.executions)

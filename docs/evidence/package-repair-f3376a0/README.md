@@ -656,6 +656,21 @@ node scripts/replay-installed-ticket-field.mjs --repair "$PRODUCT" "$scratch/tic
 
 Only the second command can qualify the ten field cases on the repaired product. It requires the repaired Ticket receipt written by the exchange replay above.
 
+## npm nested records and proof erasure
+
+The [record producer](https://github.com/seanmorris/lean-bridge/commit/99251dcaef9181c09b100582b63faa5684f32021) builds a full record API and a result-only API from each author route. The result-only package does not establish that an application can *pass* a record. A separate package checks that two proof arguments disappear from the callable ABI while the value argument remains.
+
+To check the released packages independently, set `PRODUCT` to the clean repaired checkout and use the run and job IDs from the producer. Run each suite against a fresh output path:
+
+```sh
+for suite in nested-records direct-proof; do
+  node scripts/replay-successor-npm-records.mjs --repair "$suite" "$RUN_ID" "$JOB_ID" \
+    "$PRODUCT" "$scratch/$suite.json" || exit 1
+done
+```
+
+Each replay installs the original packages by name for JavaScript, TypeScript, browser pages, workers and React. The verifier checks public results, resolved dependencies and relocation against the hosted executions. Node and browser versions are recorded on each run. To exercise the verifier on the earlier release without earning repaired coverage, use `--repair-controls`, run `48952548856`, and job `150562959123`.
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.

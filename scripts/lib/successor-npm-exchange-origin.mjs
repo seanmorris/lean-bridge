@@ -59,10 +59,10 @@ export function npmExchangeArtifact(lane,run,job,page,siblings=exchangeNpmSuites
 		{assert.equal(check.conclusion,"success");names.push(installedArtifactName(l,l.only));}
 	}
 	assert.deepEqual(page.artifacts.map(a=>a.name).sort(),names.sort());
-	if(lane.verifier===repairedExchangeProducer)
+	if(lane.verifier===repairedExchangeProducer||lane.requireAllUploads===true)
 	{
 		assert.deepEqual(names,siblings.map(l=>installedArtifactName(l,l.only)).sort());
-		assert.equal(new Set(page.artifacts.map(a=>a.id)).size,3);
+		assert.equal(new Set(page.artifacts.map(a=>a.id)).size,siblings.length);
 	}
 	const a=page.artifacts.find(v=>v.name===installedArtifactName(lane,lane.only));assert.ok(a);
 	checkInstalledSuiteOrigin(lane,lane.only,run,job,a);

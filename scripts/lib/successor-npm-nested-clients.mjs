@@ -12,6 +12,7 @@ import {dependentBrowsers} from "./candidate-dependent-contract.mjs";
 import {runDependentConsumers} from "./candidate-dependent-install.mjs";
 import {checkNestedBrowserSelection} from "./candidate-nested-browser-cells.mjs";
 import {nestedFieldLean,nestedFinField,nestedFinJs} from "./candidate-nested-fin-field.mjs";
+import {reinstallRecordClients} from "./repaired-npm-record-clients.mjs";
 import {runStrictFinFieldCaller} from "./candidate-ts-records.mjs";
 import {installSuccessorNpmByName} from "./successor-npm-name-install.mjs";
 import {replayNamedSignatureConsumers} from "./successor-npm-signature-replay.mjs";
@@ -38,7 +39,7 @@ export async function namedNestedInputs(blob)
  */
 export async function inspectNamedNestedClients(opts)
 {
-	const {cwd,folder,candidate,verifier,inputs,load,lock,nodeOnly=false,hosted}=opts,rows=[];
+	const {cwd,folder,candidate,verifier,inputs,load,lock,nodeOnly=false,hosted,independent}=opts,rows=[];
 	for(const route of nestedCheckedRecordNpmRoutes)
 	{
 		const full=route.endsWith("-full"),mode=full?"full":"result-only",path=route.startsWith("ordinary-")?"ordinary-source":"reviewed-ir";
@@ -56,7 +57,7 @@ export async function inspectNamedNestedClients(opts)
 		try
 		{
 			const opts={handoff,scratch,route: path,facts,load,lock,contractSuite: suite,contractCaller: inputs.caller};
-			const old=hosted?.rows.find(v=>v.route===route),clients=hosted?await replayNamedSignatureConsumers(opts,old.clients):await runDependentConsumers({...opts,nodeOnly});
+			const old=hosted?.rows.find(v=>v.route===route),clients=independent?await reinstallRecordClients(opts,old,independent):hosted?await replayNamedSignatureConsumers(opts,old.clients):await runDependentConsumers({...opts,nodeOnly});
 			const t=clients.profiles["node-typescript"],js=clients.profiles["node-javascript"];
 			assert.deepEqual([clients.original,t.sourceSha256,t.resolved],[inputs.sources.caller,full?inputs.sources.full:inputs.sources.resultOnly,js.resolved]);
 			const row={route,accepted,build,typescript: t,positions: facts.positions,callers: report.callers,original: sha256(raw)};
