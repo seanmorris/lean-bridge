@@ -6,7 +6,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { access, cp, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, copyFile, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
@@ -29,7 +29,8 @@ import { compileCopiedWitModel } from "../src/backends/wit/copied-model.mjs";
 import { witFinReadme } from "../src/backends/wit/fin-refinements.mjs";
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
-import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
+import { copyPackageSetHandoff, retainPackageSetEvidence } from "./helpers/package-set.mjs";
+import { moveCopiedClient } from "./helpers/copied-native-loader.mjs";
 import { prepareRustCorpusDependencies } from "./helpers/type-corpus-rust.mjs";
 import {
 	dependentFinEnvironment, dependentFinExtensions, dependentFinFixture, dependentFinRefinements
@@ -189,6 +190,14 @@ test("moving the dependency to a different earlier Nat moves every documented bo
 
 const checkInstalledDependentFin = async (t, selected, reviewed = false) => {
 	const reports = [], archives = [];
+	const sdk = profile => ["c", "cpp", "wit-wasi"].includes(profile);
+	const systemProfiles = selected.filter(sdk);
+	const records = process.env[reviewed ? "LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_RECORDS" : "LEAN_BRIDGE_DEPENDENT_FIN_RECORDS"];
+	if(records)
+	{
+		assert.deepEqual(systemProfiles, selected, "SDK records require only C, C++ or Wasmtime");
+		await mkdir(records);
+	}
 	const targets = Object.fromEntries(selected.map(profile => dependentFinTargets[profile]));
 	const environment = dependentFinEnvironment(selected);
 	// CI exports the Ruby toolchain; local runs use the pinned MRI 3.3 beside the other toolchains.
@@ -212,7 +221,8 @@ const checkInstalledDependentFin = async (t, selected, reviewed = false) => {
 		if(reviewed) await saveLakeFile(projectRoot, "api.binding-ir.json", reviewedSource);
 		await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["DependentFin"], targets }));
 		t.diagnostic(`build ${attempt}: ${selected.join(", ")}`);
-		const built = await buildCanonicalProject({ projectRoot, outputRoot, targets: Object.keys(targets), environment }).catch(error => {
+		const cacheOptions = systemProfiles.length ? {cache: {policy: "off", directory: null}} : {};
+		const built = await buildCanonicalProject({ projectRoot, outputRoot, targets: Object.keys(targets), environment, ...cacheOptions }).catch(error => {
 			error.message += `: ${JSON.stringify(error.details)}`; throw error;
 		});
 		const projection = selected.includes("php-wasm") ? "php-wasm" : "native";
@@ -233,17 +243,42 @@ const checkInstalledDependentFin = async (t, selected, reviewed = false) => {
 		await verifyPackageSetReceipt({ receiptPath });
 		const receiptSha256 = sha256(await readFile(receiptPath));
 		archives.push(Object.fromEntries(receipt.packages.flatMap(pkg => pkg.artifacts.map(artifact => [artifact.path, artifact.sha256]))));
+		if(records)
+		{
+			const dir = join(records, "build-" + attempt);
+			await mkdir(dir);
+			for(const file of ["model.json", "binding-ir.json"])
+				await copyFile(join(outputRoot, "native/component", file), join(dir, file));
+			for(const file of ["DependentFin.lean", "lean-bridge.exports.json", ...(reviewed ? ["api.binding-ir.json"] : [])])
+				await copyFile(join(projectRoot, file), join(dir, file));
+			await copyFile(receiptPath, join(dir, "package-set-receipt.json"));
+			if(attempt === 0) await retainPackageSetEvidence(handoff, join(records, "handoff"));
+		}
 		const dependencies = attempt === 0 && selected.includes("rust")
 			? await prepareRustCorpusDependencies({ rustRoot: join(outputRoot, "native/rust"), directory, handoff: join(consumer, "dependencies"), environment }) : undefined;
 		// Install from prepared archives only. No author workspace or build staging remains.
 		await rm(directory, { recursive: true, force: true });
-		if(attempt === 1) break;
-		for(const profile of selected)
+		for(const profile of attempt === 0 ? selected : systemProfiles)
 		{
 			t.diagnostic(`installing and checking ${profile}`);
 			const target = dependentFinTargets[profile][0];
 			const packages = receipt.packages.filter(pkg => pkg.target === target);
 			const observation = await installDependentFinConsumer({ profile, consumer, handoff, packages, dependencies, environment });
+			if(sdk(profile))
+			{
+				const pkg = packages.find(item => item.role === "component");
+				const root = join(consumer, profile), name = `${pkg.name}-${pkg.version}-${profile}`;
+				const deployment = await moveCopiedClient(root, root+"-relocated", name, `dependent-fin-ok:${observation.checks}\n`);
+				if(attempt === 1)
+				{
+					const previous = reports.find(row => row.profile === profile);
+					assert.deepEqual([observation.checks, observation.consumerSha256, receiptSha256, deployment]
+						, [previous.checks, previous.consumerSha256, previous.receiptSha256, previous.deployments[0]]);
+					previous.deployments.push(deployment);
+					continue;
+				}
+				observation.deployments = [deployment];
+			}
 			if(profile === "php-wasm")
 			{
 				assert.equal(observation.executions.length, 12);
