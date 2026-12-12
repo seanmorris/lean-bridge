@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 914,
-      "withoutSuccessorMatch": 40
+      "verifiedOnSuccessor": 926,
+      "withoutSuccessorMatch": 28
     },
     "installed": {
       "baseline": 176,
@@ -14,11 +14,9 @@
       "withoutSuccessorMatch": 76
     }
   },
-  "distinctPreviouslyOpen": 1014,
+  "distinctPreviouslyOpen": 1026,
   "pendingInstalledSuites": [],
-  "pendingSdkSuites": [
-    "c-cpp-task-cancel-stream"
-  ],
+  "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -133,6 +131,13 @@
       "positions": 12,
       "run": 48906827227,
       "sha256": "ad10a2590ddf4103722ba13e33a20e9a52d6abdfeada41184feb46ec1ec74763"
+    },
+    "native-pulse-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48909484080,
+      "sha256": "c1edc6e1062c3201c0a7a2234162b9494d344bb904e0ccb948c54a365eb39fd0"
     },
     "native-recursive-sdk-hosted.json": {
       "additional": 24,
