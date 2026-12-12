@@ -1,0 +1,69 @@
+/** @file Check the package selected by stock NuGet and run the original nullable client from its deployment alone. */
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {lstat,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {dirname,join} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+
+const name="HostNullDemo.Api",version="1.0.0",id=name+"/"+version,assembly="LeanBridge.HostNullDemo.dll",lib="lib/net8.0/"+assembly;
+/**
+ * Identify the single direct dependency in NuGet's actual restore graph. The .NET shared framework
+ * is supplied by the host; the Lean runtime must already be inside the selected package.
+ *
+ * @param assets - NuGet-generated project.assets.json.
+ * @param root - Clean isolated project used for this restore.
+ * @param original - SHA-512 of the original .nupkg, in NuGet's base64 form.
+ */
+export function nullNugetResolution(assets,root,original)
+{
+	assert.match(original,/^[A-Za-z0-9+/]{86}==$/u);
+	assert.equal(assets.version,3);assert.deepEqual(Object.keys(assets.packageFolders),[join(root,"packages")]);
+	assert.deepEqual(Object.keys(assets.project.restore.sources),[join(root,"feed")]);
+	const frameworks=assets.project.frameworks;assert.deepEqual(Object.keys(frameworks),["net8.0"]);const deps=frameworks["net8.0"].dependencies;
+	assert.deepEqual(Object.keys(deps),[name]);assert.equal(deps[name].target,"Package");
+	assert.ok(["[1.0.0]","[1.0.0, 1.0.0]"].includes(deps[name].version),deps[name].version);
+	assert.deepEqual(Object.keys(assets.libraries),[id]);assert.deepEqual(Object.keys(assets.targets),["net8.0"]);
+	const t=assets.targets["net8.0"];assert.deepEqual(Object.keys(t),[id]);
+	const p=assets.libraries[id];assert.deepEqual([p.type,p.path,p.sha512],["package",id.toLowerCase(),original]);
+	assert.deepEqual(t[id].dependencies??{},{});assert.deepEqual(Object.keys(t[id].compile),[lib]);assert.deepEqual(Object.keys(t[id].runtime),[lib]);
+	return {requested: {[name]: deps[name].version},resolved: id,archiveSha512: original,compile: lib,runtime: lib,feed: "prepared-only"};
+}
+/**
+ * Use only original product helpers for restore and closure checking. Remove the task-owned build,
+ * feed and cache before launching the deployed program in isolation from the source tree.
+ *
+ * @param options - Exact package handoff, immutable caller, selected .NET host and product importer.
+ * @param options.load - Import from the pinned product.
+ * @param options.file - Original .nupkg path.
+ * @param options.archive - Its authenticated SHA-256.
+ * @param options.caller - Product's original application.
+ * @param options.command - Trusted .NET 8 host.
+ */
+export async function runNamedNullNuget({load,file,archive,caller,command})
+{
+	const {installFinContainerEdgeDotnet}=await load("tests/helpers/fin-container-edge-dotnet-closure.mjs");
+	const {runCopied,copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
+	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
+	const scratch=await mkdtemp(join(tmpdir(),"lb-null-nuget-")),root=join(scratch,"consumer"),app=join(scratch,"deployed");
+	try
+	{
+		const bytes=await readFile(file);assert.equal(sha256(bytes),archive);const original=createHash("sha512").update(bytes).digest("base64");
+		await mkdir(root);await writeFile(join(root,"consumer.cs"),caller,{flag: "wx"});
+		const {context,run}=await installFinContainerEdgeDotnet({root,archive: file,archiveSha256: archive,command});
+		const assets=JSON.parse(await readFile(join(root,"obj/project.assets.json")));
+		const resolved=nullNugetResolution(assets,root,original),sdk=JSON.parse(await readFile(join(root,"global.json"))).sdk;
+		const receipt=JSON.parse(context.receiptBytes),api=receipt.files[lib];assert.deepEqual(context.outputs[assembly],api);
+		const check=result=>{assert.deepEqual([result.stdout,result.stderr],["host-null-dotnet:22\n",""]);return result.stdout;};
+		const first=check(await run());await rename(join(root,"out"),app);await rm(root,{recursive: true});
+		await assert.rejects(lstat(root),{code: "ENOENT"});
+		const verify=async()=>{
+			assert.deepEqual(await nativeArtifactPaths(app),Object.keys(context.outputs).sort());
+			for(const [n,v] of Object.entries(context.outputs))assert.equal(sha256(await readFile(join(app,n))),v.sha256,n);
+		};
+		await verify();const relocated=check(await runCopied(context.command,["Consumer.dll"],app,{...copiedCleanEnvironment,DOTNET_ROOT: dirname(context.command),DOTNET_MULTILEVEL_LOOKUP: "0",DOTNET_CLI_TELEMETRY_OPTOUT: "1",DOTNET_NOLOGO: "1"}));await verify();
+		return {resolved,archive,caller: sha256(caller),sdk,host: context.interpreter.sha256,api: api.sha256,receipt: sha256(context.receiptBytes),files: context.packageFileSetSha256,deployed: sha256(canonicalJson(context.outputs)),first,relocated};
+	}
+	finally
+	{await rm(scratch,{recursive: true,force: true});}
+}

@@ -4,12 +4,15 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-host-null/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'Installed HostNull in Java and Kotlin' || 'Installed HostNull in .NET' }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-dotnet-host-null/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'Installed successor HostNull by NuGet package name' || startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'Installed HostNull in Java and Kotlin' || 'Installed HostNull in .NET' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') }}
+      LEAN_BRIDGE_CACHE: 'off'
+      DOTNET_PROCESSOR_COUNT: '1'
       SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-jvm-host-null/') && 'jvm' || 'dotnet' }}
       LEAN_NUM_THREADS: "1"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
@@ -61,11 +64,15 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-managed-host-null.mjs "$SUITE" "$PWD" --preflight
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-managed-host-null.mjs "${args[@]}" "$SUITE" "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh --lean-only
           if [[ "$SUITE" == jvm ]]; then
             mkdir -p build
@@ -91,7 +98,9 @@ jobs:
             export LEAN_BRIDGE_DOTNET
             "$LEAN_BRIDGE_DOTNET" --list-sdks
           fi
-          node ../verifier/scripts/run-candidate-managed-host-null.mjs "$SUITE" "$PWD" "$GITHUB_WORKSPACE/managed-null"
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-managed-host-null.mjs "${args[@]}" "$SUITE" "$PWD" "$GITHUB_WORKSPACE/managed-null"
       - name: Retain the original ordinary packages and repeat observations
         uses: actions/upload-artifact@v7
         with:
