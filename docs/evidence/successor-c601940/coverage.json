@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 890,
-      "withoutSuccessorMatch": 64
+      "verifiedOnSuccessor": 894,
+      "withoutSuccessorMatch": 60
     },
     "installed": {
       "baseline": 176,
@@ -14,13 +14,11 @@
       "withoutSuccessorMatch": 88
     }
   },
-  "distinctPreviouslyOpen": 978,
+  "distinctPreviouslyOpen": 982,
   "pendingInstalledSuites": [
     "c-cpp-wit-dependent-signatures"
   ],
-  "pendingSdkSuites": [
-    "c-cpp-lists"
-  ],
+  "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
   "sources": {
@@ -86,6 +84,13 @@
       "positions": 30,
       "run": 48897154439,
       "sha256": "425ec319e1d3f59300a900e24a43df6c85f011deb2f6072bb6d8b12170372924"
+    },
+    "native-lists-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48904432102,
+      "sha256": "adc09599ba169159db18e15ed0c436aa47dec4ae7786e38ebf8c8751d125daca"
     },
     "native-nested-sdk-hosted.json": {
       "additional": 20,
