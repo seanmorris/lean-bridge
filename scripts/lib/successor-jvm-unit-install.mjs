@@ -41,7 +41,7 @@ export async function fetchUnitMavenSeed(seed,files)
 export async function installUnitMaven(options)
 {
 	const {project,seed,tools,handoff,deploy,original,files,artifact="callables"}=options;
-	assert.ok(["callables","host-null-demo"].includes(artifact));
+	assert.ok(["callables","structured","compounds","host-null-demo"].includes(artifact));
 	const repo=join(project,"repository"),jar=artifact+"-1.0.0.jar",pom=artifact+"-1.0.0.pom",coordinate="org.leanbridge:"+artifact;
 	const dependencies=original.resolvedDependencies,member="org/leanbridge/"+artifact+"/1.0.0/"+jar;
 	assert.deepEqual(dependencies.map(x=>x.mavenPath),["org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar","org/jetbrains/annotations/13.0/annotations-13.0.jar"]);
