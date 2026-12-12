@@ -16,17 +16,17 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-assert.ok(!mode||(mode==="--successor"&&["jvm-corpus","dotnet-corpus","rust-corpus"].includes(lane)));
+assert.ok(!mode||(mode==="--successor"&&["jvm-corpus","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
 const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "jvm-fields": ["jvm",jvmFieldFixtures,checkJvmCorpusBuild]
-	, "jvm-packet-aliases": ["jvm",{aliases:jvmContainerFixtures.aliases},checkJvmCorpusBuild]
-	, "jvm-packet-variants": ["jvm",{variants:jvmContainerFixtures.variants},checkJvmCorpusBuild]
+	, "jvm-packet-aliases": ["jvm",{aliases: jvmContainerFixtures.aliases},checkJvmCorpusBuild]
+	, "jvm-packet-variants": ["jvm",{variants: jvmContainerFixtures.variants},checkJvmCorpusBuild]
 	, "jvm-structured": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "dotnet-corpus": ["dotnet",nugetFixtures,checkNugetBuild]
-	, "clr-packet-aliases":["dotnet",{aliases:nugetPacketFixtures.aliases},checkNugetBuild]
-	, "clr-packet-variants":["dotnet",{variants:nugetPacketFixtures.variants},checkNugetBuild]
+	, "clr-packet-aliases": ["dotnet",{aliases: nugetPacketFixtures.aliases},checkNugetBuild]
+	, "clr-packet-variants": ["dotnet",{variants: nugetPacketFixtures.variants},checkNugetBuild]
 	, "rust-corpus": ["rust",rustFixtures,checkRustBuild]
 	, "ruby-corpus": ["ruby",rubyFixtures,checkRubyBuild]
 	, "python-corpus": ["python",pythonFixtures,checkPythonBuild]
