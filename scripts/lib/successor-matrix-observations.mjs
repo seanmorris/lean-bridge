@@ -1,0 +1,92 @@
+/** @file Join authenticated successor calls to the complete inventory, independently of the old gap list. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {join} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {pairedOraclePositions} from "./successor-oracle-intersection.mjs";
+import {inspectProofControl} from "./successor-proof-control.mjs";
+
+/**
+ * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
+ *
+ * @param root0 - Inputs independently checked by the frozen-gap verifier.
+ * @param root0.folder - Root containing the original hosted receipt summaries.
+ * @param root0.ledger - Reconciled successor ledger with per-receipt digests.
+ * @param root0.rows - Complete frozen inventory with earlier evidence references.
+ * @param root0.gate - Original gate identifying open cells and refusals.
+ * @param root0.covered - Concrete successor positions already attributed by receipt.
+ * @param root0.remaining - Include per-cell witnesses and unmatched IDs.
+ */
+export async function successorMatrixObservations({folder,ledger,rows,gate,covered,remaining})
+{
+	const required=rows.filter(r=>r.requirement!=="reviewed-exclusion"),byId=new Map(required.map(r=>[r.id,r]));
+	assert.equal(byId.size,gate.required);
+	const refs=new Map(),refused=new Set(gate.cells.compilerRefusal),oldGaps=new Set(Object.values(gate.cells).flat());
+	const add=(id,key)=>{
+		assert.ok(byId.has(id)&&!refused.has(id),"Not an installable required position: "+id);
+		if(!refs.has(id))refs.set(id,new Set());refs.get(id).add(key);
+	};
+	for(const [file,ids] of covered)for(const id of ids)add(id,file);
+	const read=async(file,digest)=>{
+		const raw=await readFile(join(folder,file));assert.equal(sha256(raw),digest,file);return JSON.parse(raw);
+	};
+	const anchor=async file=>read(file,ledger.sources[file].sha256);
+	for(const file of Object.keys(ledger.sources).filter(k=>/^(native-callbacks|wit-sdk)\/.+-hosted\.json$/u.test(k)))
+		for(const id of (await anchor(file)).observedPositions)add(id,file);
+	const hosts="systems-host-null.json";for(const id of (await anchor(hosts)).observed)add(id,hosts);
+	const values=await anchor("native-values/coverage.json");
+	for(const [suite,scope] of Object.entries(values.scopes))
+	{
+		const file="native-values/"+suite+"-hosted.json",r=await read(file,scope.receipt);
+		assert.deepEqual([r.product,r.hosted.run,r.suite],[ledger.product,values.run,suite]);
+		assert.deepEqual(r.observedPositions,[...new Set(r.rows.flatMap(row=>row.positions))].sort());
+		for(const id of r.observedPositions)add(id,file);
+	}
+	for(const [base,file] of [["","native-oracle-coverage.json"],["component-oracle/","component-oracle/coverage.json"]])
+	{
+		const summary=await anchor(file),pairs=[];
+		for(const route of ["ordinary-source","reviewed-ir"])
+		{
+			const sets=[];
+			for(const lib of ["shop","telemetry"])
+			{
+				const id=lib+"/"+route,r=await read(base+lib+"-"+route+"-hosted.json",(summary.sources??summary.inputs)[id]);
+				assert.deepEqual([r.product,r.hosted.run,r.library??r.lib,r.route],[ledger.product,summary.run,lib,route]);
+				sets.push(new Set(r.observedPositions));
+			}
+			pairs.push(...pairedOraclePositions(...sets,route));
+		}
+		if(summary.paired)assert.deepEqual(pairs.sort(),summary.paired);else assert.equal(pairs.length,summary.observedPositions);
+		for(const id of pairs)add(id,file);
+	}
+	const proofFile="proof-refusal-control-hosted.json",control=await read(proofFile,"cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a");
+	assert.deepEqual([control.scope,control.product,control.hosted.run,control.hosted.attempt],["successor-compiler-control-no-installed-calls",ledger.product,48923188734,1]);
+	assert.deepEqual(control.positions,inspectProofControl(control.routes));assert.deepEqual(control.positions,[...refused].sort());
+	const inventoryFile="inventory-live-drift.json",inventory=await read(inventoryFile,"384f688cb0e875bef71d6ccf28628fd9fd718f07561ea14b4271a25bc8a7600b");
+	assert.deepEqual([inventory.candidate,inventory.mode],[ledger.product,"--live"]);
+	const previouslyGreen=required.filter(r=>!oldGaps.has(r.id));assert.equal(previouslyGreen.length,gate.required-gate.unresolved);
+	const unmatched=required.filter(r=>!refused.has(r.id)&&!refs.has(r.id)),greenMatched=previouslyGreen.filter(r=>refs.has(r.id)).length;
+	const profile={};
+	for(const {profile: p,id} of required)
+	{
+		const t=profile[p]??={required: 0,observedInstalled: 0,compilerOnly: 0,needsInstalledEvidence: 0};
+		t.required++;t[refused.has(id)?"compilerOnly":refs.has(id)?"observedInstalled":"needsInstalledEvidence"]++;
+	}
+	assert.equal(refs.size+refused.size+unmatched.length,byId.size);
+	const ids=[...refs].map(([id,files])=>[id,[...files].sort()]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+	const compilerControl={file: proofFile,run: control.hosted.run,verifiedPositions: control.positions.length,installedCalls: 0};
+	const inventoryStatus={file: inventoryFile,missingTargets: inventory.missing.length,mismatchedPaths: inventory.mismatches.flatMap(m=>m.paths).length,affectedRecords: inventory.affectedRecords.length,allEvidenceBytesVerified: inventory.allEvidenceBytesVerified};
+	const result={
+		scope: "successor-installed-observation-inventory-not-a-release-verdict"
+		, product: ledger.product,baseline: ledger.baseline,required: byId.size
+		, observedInstalled: refs.size,compilerOnly: refused.size
+		, needsInstalledEvidence: unmatched.length
+		, previouslyGreen: previouslyGreen.length
+		, previouslyGreenObserved: greenMatched
+		, previouslyGreenWithoutMatch: previouslyGreen.length-greenMatched
+		, compilerControl,inventory: inventoryStatus
+		, evidenceIndexSha256: sha256(canonicalJson(ids)),profiles: profile
+	};
+	if(remaining)return {...result,matched: Object.fromEntries(ids),remaining: unmatched.map(r=>({id: r.id,previousSources: [...new Set(r.candidateSlices.map(s=>s.evidence))].sort()}))};
+	return result;
+}

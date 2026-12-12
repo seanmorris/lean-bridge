@@ -1,0 +1,1227 @@
+{
+  "compiler": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 7941,
+    "digest": "sha256:36a1586e2553b297c3c5dd9ad8d9182caa7f903f95142cf12eada4fb98b6f714",
+    "job": 150467135697,
+    "log": "2290f7e7cc974e7ef0b02ecfc87b275895ee6ff03f7e456f890241740e01b7ac",
+    "run": 48923188734,
+    "upload": 16594028938
+  },
+  "positions": [
+    "browser-javascript/proof/ordinary-source/result",
+    "browser-javascript/proof/reviewed-ir/result",
+    "browser-react/proof/ordinary-source/result",
+    "browser-react/proof/reviewed-ir/result",
+    "browser-worker/proof/ordinary-source/result",
+    "browser-worker/proof/reviewed-ir/result",
+    "c/proof/ordinary-source/result",
+    "c/proof/reviewed-ir/result",
+    "cpp/proof/ordinary-source/result",
+    "cpp/proof/reviewed-ir/result",
+    "dotnet/proof/ordinary-source/result",
+    "dotnet/proof/reviewed-ir/result",
+    "java/proof/ordinary-source/result",
+    "java/proof/reviewed-ir/result",
+    "kotlin/proof/ordinary-source/result",
+    "kotlin/proof/reviewed-ir/result",
+    "node-javascript/proof/ordinary-source/result",
+    "node-javascript/proof/reviewed-ir/result",
+    "node-typescript/proof/ordinary-source/result",
+    "node-typescript/proof/reviewed-ir/result",
+    "perl/proof/ordinary-source/result",
+    "perl/proof/reviewed-ir/result",
+    "php-native/proof/ordinary-source/result",
+    "php-native/proof/reviewed-ir/result",
+    "php-wasm/proof/ordinary-source/result",
+    "php-wasm/proof/reviewed-ir/result",
+    "python/proof/ordinary-source/result",
+    "python/proof/reviewed-ir/result",
+    "ruby/proof/ordinary-source/result",
+    "ruby/proof/reviewed-ir/result",
+    "rust/proof/ordinary-source/result",
+    "rust/proof/reviewed-ir/result",
+    "wit-wasi/proof/ordinary-source/result",
+    "wit-wasi/proof/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": {
+    "ordinary": {
+      "adapterHints": [
+        {
+          "choices": [
+            "exclude",
+            "provide-adapter"
+          ],
+          "declaration": "DirectProofErasure.proofValue",
+          "id": "hint:DirectProofErasure.proofValue:proof-only",
+          "question": "How should Lean Bridge project DirectProofErasure.proofValue (proof-only)?",
+          "reason": "proof-only",
+          "required": true
+        }
+      ],
+      "bindingIr": {
+        "document": {
+          "assurance": [],
+          "capabilities": [],
+          "component": {
+            "id": "directprooferasure@1.0.0",
+            "name": "directprooferasure",
+            "version": "1.0.0"
+          },
+          "declarations": [
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Return one runtime word while two closed proof arguments remain compiler-owned. "
+              },
+              "effects": [],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:DirectProofErasure.keep",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "keep",
+              "overloadKey": "DirectProofErasure.keep",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "arg0",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "DirectProofErasure.keep",
+                "extensions": {
+                  "lean-lang.org/erased-proofs": {
+                    "parameters": [
+                      {
+                        "name": "_before",
+                        "proposition": "True",
+                        "sourceIndex": 0,
+                        "witness": "True.intro"
+                      },
+                      {
+                        "name": "_after",
+                        "proposition": "True",
+                        "sourceIndex": 2,
+                        "witness": "True.intro"
+                      }
+                    ]
+                  },
+                  "lean-lang.org/source-position": {
+                    "endColumn": 7,
+                    "endLine": 5,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 3
+                  },
+                  "lean-lang.org/theorem-references": [
+                    "DirectProofErasure.keep_eq"
+                  ]
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            }
+          ],
+          "documentation": {
+            "details": "",
+            "summary": "Compiler-checked exports for directprooferasure."
+          },
+          "errors": [],
+          "producers": [
+            {
+              "adapter": "lean-bridge-elaborator",
+              "adapterVersion": 2,
+              "extensions": {
+                "lean-lang.org/elaboration-sha256": "3041d8cfb0a1973940801d4986e2a7dcef8020eb3333a55c70f1a8a930da5246",
+                "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "id": "lean",
+              "tool": "Lean",
+              "toolVersion": "4.32.2"
+            }
+          ],
+          "schemaVersion": 3,
+          "types": []
+        },
+        "origin": "lean-elaborated",
+        "path": null,
+        "semanticSha256": "e8b440b167f179c16e8d2053baca91a00e724bcf6d99edef30d97e662e047c33"
+      },
+      "buildGraph": {
+        "flake": false,
+        "imports": [
+          {
+            "module": "Init",
+            "source": "root/DirectProofErasure.lean"
+          }
+        ],
+        "lockfiles": []
+      },
+      "compiledEnvironment": {
+        "format": "Lean elaborated metadata",
+        "modules": [
+          {
+            "declarations": [
+              "DirectProofErasure.conditional",
+              "DirectProofErasure.keep",
+              "DirectProofErasure.keep_eq",
+              "DirectProofErasure.proofValue"
+            ],
+            "directImports": [
+              "Init"
+            ],
+            "module": "DirectProofErasure",
+            "sha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4"
+          }
+        ],
+        "note": "Fresh interfaces and compiler-owned structural types. Theorem references do not confer a proof assurance claim.",
+        "status": "available"
+      },
+      "declarations": [
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "definition",
+          "line": 11,
+          "name": "DirectProofErasure.conditional",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "(value : UInt32) → Eq.{1} value 0 → UInt32"
+        },
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "definition",
+          "line": 3,
+          "name": "DirectProofErasure.keep",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "True → UInt32 → True → UInt32"
+        },
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "theorem",
+          "line": 7,
+          "name": "DirectProofErasure.keep_eq",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "∀ (before : True) (value : UInt32) (after : True), Eq.{1} (DirectProofErasure.keep before value after) value"
+        },
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "definition",
+          "line": 14,
+          "name": "DirectProofErasure.proofValue",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "True"
+        }
+      ],
+      "diagnostics": [
+        {
+          "category": "unsupported-meaning",
+          "code": "proof-only",
+          "declaration": "DirectProofErasure.proofValue",
+          "hint": null,
+          "message": "DirectProofErasure.proofValue: proof-only",
+          "module": "DirectProofErasure",
+          "path": "root/DirectProofErasure.lean",
+          "severity": "error"
+        }
+      ],
+      "elaboration": {
+        "extractorSha256": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+        "generatedSourcesSha256": null,
+        "interfaces": [
+          {
+            "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+            "module": "DirectProofErasure",
+            "oleanSha256": "9b0248adacb959d0169118082ae7131d78fbd67caf15f231fa7ac44223fef10e",
+            "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+          }
+        ],
+        "kind": "lean-bridge-lake-entry-elaboration",
+        "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "metadata": {
+          "diagnostics": [
+            {
+              "category": "unsupported-meaning",
+              "code": "proof-only",
+              "declaration": "DirectProofErasure.proofValue",
+              "message": "DirectProofErasure.proofValue: proof-only",
+              "module": "DirectProofErasure",
+              "severity": "error"
+            }
+          ],
+          "kind": "lean-bridge-elaborated-exports",
+          "modules": [
+            {
+              "declarations": [
+                {
+                  "documentation": "A runtime-dependent proposition is deliberately not an erased host argument. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.conditional",
+                  "kind": "definition",
+                  "parameters": [
+                    {
+                      "binderInfo": "explicit",
+                      "name": "value",
+                      "typeExpression": "UInt32"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "_proof",
+                      "typeExpression": "Eq.{1} value 0"
+                    }
+                  ],
+                  "projection": {
+                    "expression": "Eq.{1} value 0",
+                    "reason": "unsupported-proof-obligation",
+                    "status": "unsupported"
+                  },
+                  "resultExpression": "UInt32",
+                  "selected": false,
+                  "source": {
+                    "endColumn": 71,
+                    "endLine": 12,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 11
+                  },
+                  "theoremReferences": [],
+                  "typeExpression": "(value : UInt32) → Eq.{1} value 0 → UInt32",
+                  "visibility": "public"
+                },
+                {
+                  "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.keep",
+                  "kind": "definition",
+                  "parameters": [
+                    {
+                      "binderInfo": "explicit",
+                      "name": "_before",
+                      "typeExpression": "True"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "value",
+                      "typeExpression": "UInt32"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "_after",
+                      "typeExpression": "True"
+                    }
+                  ],
+                  "projection": {
+                    "bindingShape": "pure-function",
+                    "erasedProofs": [
+                      {
+                        "name": "_before",
+                        "proposition": "True",
+                        "sourceIndex": 0,
+                        "witness": "True.intro"
+                      },
+                      {
+                        "name": "_after",
+                        "proposition": "True",
+                        "sourceIndex": 2,
+                        "witness": "True.intro"
+                      }
+                    ],
+                    "parameters": [
+                      {
+                        "name": "value",
+                        "type": {
+                          "kind": "primitive",
+                          "name": "uint32"
+                        }
+                      }
+                    ],
+                    "result": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    },
+                    "status": "supported"
+                  },
+                  "resultExpression": "UInt32",
+                  "selected": true,
+                  "source": {
+                    "endColumn": 7,
+                    "endLine": 5,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 3
+                  },
+                  "theoremReferences": [
+                    "DirectProofErasure.keep_eq"
+                  ],
+                  "typeExpression": "True → UInt32 → True → UInt32",
+                  "visibility": "public"
+                },
+                {
+                  "documentation": "The retained theorem relates the proof-erased API to its runtime payload. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.keep_eq",
+                  "kind": "theorem",
+                  "parameters": [
+                    {
+                      "binderInfo": "explicit",
+                      "name": "before",
+                      "typeExpression": "True"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "value",
+                      "typeExpression": "UInt32"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "after",
+                      "typeExpression": "True"
+                    }
+                  ],
+                  "projection": {
+                    "expression": "∀ (before : True) (value : UInt32) (after : True), Eq.{1} (DirectProofErasure.keep before value after) value",
+                    "reason": "proof-only",
+                    "status": "unsupported"
+                  },
+                  "resultExpression": "Eq.{1} (DirectProofErasure.keep before value after) value",
+                  "selected": false,
+                  "source": {
+                    "endColumn": 42,
+                    "endLine": 9,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 7
+                  },
+                  "theoremReferences": [],
+                  "typeExpression": "∀ (before : True) (value : UInt32) (after : True), Eq.{1} (DirectProofErasure.keep before value after) value",
+                  "visibility": "public"
+                },
+                {
+                  "documentation": "A theorem-valued export has no runtime API and remains explicitly refused. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.proofValue",
+                  "kind": "definition",
+                  "parameters": [],
+                  "projection": {
+                    "expression": "True",
+                    "reason": "proof-only",
+                    "status": "unsupported"
+                  },
+                  "resultExpression": "True",
+                  "selected": true,
+                  "source": {
+                    "endColumn": 35,
+                    "endLine": 15,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 14
+                  },
+                  "theoremReferences": [],
+                  "typeExpression": "True",
+                  "visibility": "public"
+                }
+              ],
+              "directImports": [
+                "Init"
+              ],
+              "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+              "name": "DirectProofErasure",
+              "sourcePath": "root/DirectProofErasure.lean",
+              "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+            }
+          ],
+          "producer": {
+            "adapter": "lean-bridge-elaborator",
+            "adapterVersion": 2,
+            "invocationIdentitySha256": "04b7b4b2855877da88520c50ee4ad36f77a802fe1865614e9171870868734828",
+            "tool": "Lean",
+            "toolVersion": "4.32.2",
+            "toolchain": "leanprover/lean4:v4.32.2"
+          },
+          "profile": "component-scalars-v1",
+          "schemaVersion": 2
+        },
+        "request": {
+          "arities": [],
+          "exportModules": [
+            "DirectProofErasure"
+          ],
+          "exports": [
+            "DirectProofErasure.keep",
+            "DirectProofErasure.proofValue"
+          ],
+          "metadata": {
+            "invocationIdentitySha256": "04b7b4b2855877da88520c50ee4ad36f77a802fe1865614e9171870868734828",
+            "modules": [
+              {
+                "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                "name": "DirectProofErasure",
+                "sourcePath": "root/DirectProofErasure.lean",
+                "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+              }
+            ],
+            "toolchain": "leanprover/lean4:v4.32.2"
+          },
+          "modules": [
+            "DirectProofErasure"
+          ],
+          "resources": []
+        },
+        "schemaVersion": 3,
+        "snapshotSha256": "fbcfe649804f1f8041250445ecc0c759d0cef2c19af5fb6b3e7dbf8374f95d32"
+      },
+      "entryModules": [
+        {
+          "bytes": 699,
+          "module": "DirectProofErasure",
+          "origin": {
+            "kind": "captured",
+            "snapshotSha256": "fbcfe649804f1f8041250445ecc0c759d0cef2c19af5fb6b3e7dbf8374f95d32"
+          },
+          "path": "DirectProofErasure.lean",
+          "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+        }
+      ],
+      "exportCandidates": [
+        {
+          "confidence": "lean-elaborated",
+          "declaration": "DirectProofErasure.keep",
+          "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+          "evidence": [
+            "compiled-interface:fresh",
+            "elaboration:3041d8cfb0a1973940801d4986e2a7dcef8020eb3333a55c70f1a8a930da5246"
+          ],
+          "kind": "definition",
+          "line": 3,
+          "path": "DirectProofErasure.lean",
+          "reasons": [],
+          "shape": {
+            "bindingShape": "pure-function",
+            "erasedProofs": [
+              {
+                "name": "_before",
+                "proposition": "True",
+                "sourceIndex": 0,
+                "witness": "True.intro"
+              },
+              {
+                "name": "_after",
+                "proposition": "True",
+                "sourceIndex": 2,
+                "witness": "True.intro"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              }
+            ],
+            "result": {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            "status": "supported"
+          },
+          "sourceModule": "DirectProofErasure",
+          "status": "exportable",
+          "theoremCandidates": [
+            "DirectProofErasure.keep_eq"
+          ]
+        },
+        {
+          "confidence": "blocked",
+          "declaration": "DirectProofErasure.proofValue",
+          "documentation": "A theorem-valued export has no runtime API and remains explicitly refused. ",
+          "evidence": [
+            "compiled-interface:fresh",
+            "elaboration:3041d8cfb0a1973940801d4986e2a7dcef8020eb3333a55c70f1a8a930da5246"
+          ],
+          "kind": "definition",
+          "line": 14,
+          "path": "DirectProofErasure.lean",
+          "reasons": [
+            "proof-only"
+          ],
+          "shape": null,
+          "sourceModule": "DirectProofErasure",
+          "status": "blocked",
+          "theoremCandidates": []
+        }
+      ],
+      "inputs": [
+        {
+          "bytes": 699,
+          "path": "DirectProofErasure.lean",
+          "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+        },
+        {
+          "bytes": 87,
+          "path": "lakefile.toml",
+          "sha256": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e"
+        },
+        {
+          "bytes": 157,
+          "path": "lean-bridge.exports.json",
+          "sha256": "75310010f7b7fb373290382e4ebbde2b98f7c34f8438463cc385b42998ed73d4"
+        },
+        {
+          "bytes": 25,
+          "path": "lean-toolchain",
+          "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+        },
+        {
+          "bytes": 1081,
+          "path": "LICENSE",
+          "sha256": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca"
+        },
+        {
+          "bytes": 64,
+          "path": "package.json",
+          "sha256": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0"
+        }
+      ],
+      "project": {
+        "lakefile": "lakefile.toml",
+        "name": "directprooferasure",
+        "root": ".",
+        "toolVersion": "4.32.2",
+        "toolchain": "leanprover/lean4:v4.32.2",
+        "version": "1.0.0"
+      },
+      "proposedExports": [
+        "lean:DirectProofErasure.keep"
+      ],
+      "readOnly": true,
+      "schemaVersion": 1,
+      "sourceTreeSha256": "52d23b7547c593b52001934536f64cc7c3491b4011b71150553d34458fc75c2f"
+    },
+    "reviewed": {
+      "adapterHints": [
+        {
+          "choices": [
+            "exclude",
+            "provide-adapter"
+          ],
+          "declaration": "DirectProofErasure.proofValue",
+          "id": "hint:DirectProofErasure.proofValue:proof-only",
+          "question": "How should Lean Bridge project DirectProofErasure.proofValue (proof-only)?",
+          "reason": "proof-only",
+          "required": true
+        }
+      ],
+      "bindingIr": {
+        "document": {
+          "assurance": [],
+          "capabilities": [],
+          "component": {
+            "id": "directprooferasure@1.0.0",
+            "name": "directprooferasure",
+            "version": "1.0.0"
+          },
+          "declarations": [
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Return one runtime word while two closed proof arguments remain compiler-owned. "
+              },
+              "effects": [],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:DirectProofErasure.keep",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "keep",
+              "overloadKey": "DirectProofErasure.keep",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "arg0",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "DirectProofErasure.keep",
+                "extensions": {
+                  "lean-lang.org/erased-proofs": {
+                    "parameters": [
+                      {
+                        "name": "_before",
+                        "proposition": "True",
+                        "sourceIndex": 0,
+                        "witness": "True.intro"
+                      },
+                      {
+                        "name": "_after",
+                        "proposition": "True",
+                        "sourceIndex": 2,
+                        "witness": "True.intro"
+                      }
+                    ]
+                  },
+                  "lean-lang.org/source-position": {
+                    "endColumn": 7,
+                    "endLine": 5,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 3
+                  },
+                  "lean-lang.org/theorem-references": [
+                    "DirectProofErasure.keep_eq"
+                  ]
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            }
+          ],
+          "documentation": {
+            "details": "",
+            "summary": "Compiler-checked exports for directprooferasure."
+          },
+          "errors": [],
+          "producers": [
+            {
+              "adapter": "lean-bridge-elaborator",
+              "adapterVersion": 2,
+              "extensions": {
+                "lean-lang.org/elaboration-sha256": "8d8ffc9a7b10f22b5f9087a4b746099699f01eb9355d898f2d4a250b9d9bfa3b",
+                "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "id": "lean",
+              "tool": "Lean",
+              "toolVersion": "4.32.2"
+            }
+          ],
+          "schemaVersion": 3,
+          "types": []
+        },
+        "origin": "lean-elaborated",
+        "path": null,
+        "semanticSha256": "92716a6182f700194a91e3310c220826c2351cd59014952b787a0d17a10e1498"
+      },
+      "buildGraph": {
+        "flake": false,
+        "imports": [
+          {
+            "module": "Init",
+            "source": "root/DirectProofErasure.lean"
+          }
+        ],
+        "lockfiles": []
+      },
+      "compiledEnvironment": {
+        "format": "Lean elaborated metadata",
+        "modules": [
+          {
+            "declarations": [
+              "DirectProofErasure.conditional",
+              "DirectProofErasure.keep",
+              "DirectProofErasure.keep_eq",
+              "DirectProofErasure.proofValue"
+            ],
+            "directImports": [
+              "Init"
+            ],
+            "module": "DirectProofErasure",
+            "sha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4"
+          }
+        ],
+        "note": "Fresh interfaces and compiler-owned structural types. Theorem references do not confer a proof assurance claim.",
+        "status": "available"
+      },
+      "declarations": [
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "definition",
+          "line": 11,
+          "name": "DirectProofErasure.conditional",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "(value : UInt32) → Eq.{1} value 0 → UInt32"
+        },
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "definition",
+          "line": 3,
+          "name": "DirectProofErasure.keep",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "True → UInt32 → True → UInt32"
+        },
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "theorem",
+          "line": 7,
+          "name": "DirectProofErasure.keep_eq",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "∀ (before : True) (value : UInt32) (after : True), Eq.{1} (DirectProofErasure.keep before value after) value"
+        },
+        {
+          "compiled": true,
+          "documented": true,
+          "kind": "definition",
+          "line": 14,
+          "name": "DirectProofErasure.proofValue",
+          "path": "root/DirectProofErasure.lean",
+          "signature": "True"
+        }
+      ],
+      "diagnostics": [
+        {
+          "category": "unsupported-meaning",
+          "code": "proof-only",
+          "declaration": "DirectProofErasure.proofValue",
+          "hint": null,
+          "message": "DirectProofErasure.proofValue: proof-only",
+          "module": "DirectProofErasure",
+          "path": "root/DirectProofErasure.lean",
+          "severity": "error"
+        }
+      ],
+      "elaboration": {
+        "extractorSha256": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+        "generatedSourcesSha256": null,
+        "interfaces": [
+          {
+            "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+            "module": "DirectProofErasure",
+            "oleanSha256": "9b0248adacb959d0169118082ae7131d78fbd67caf15f231fa7ac44223fef10e",
+            "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+          }
+        ],
+        "kind": "lean-bridge-lake-entry-elaboration",
+        "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "metadata": {
+          "diagnostics": [
+            {
+              "category": "unsupported-meaning",
+              "code": "proof-only",
+              "declaration": "DirectProofErasure.proofValue",
+              "message": "DirectProofErasure.proofValue: proof-only",
+              "module": "DirectProofErasure",
+              "severity": "error"
+            }
+          ],
+          "kind": "lean-bridge-elaborated-exports",
+          "modules": [
+            {
+              "declarations": [
+                {
+                  "documentation": "A runtime-dependent proposition is deliberately not an erased host argument. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.conditional",
+                  "kind": "definition",
+                  "parameters": [
+                    {
+                      "binderInfo": "explicit",
+                      "name": "value",
+                      "typeExpression": "UInt32"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "_proof",
+                      "typeExpression": "Eq.{1} value 0"
+                    }
+                  ],
+                  "projection": {
+                    "expression": "Eq.{1} value 0",
+                    "reason": "unsupported-proof-obligation",
+                    "status": "unsupported"
+                  },
+                  "resultExpression": "UInt32",
+                  "selected": false,
+                  "source": {
+                    "endColumn": 71,
+                    "endLine": 12,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 11
+                  },
+                  "theoremReferences": [],
+                  "typeExpression": "(value : UInt32) → Eq.{1} value 0 → UInt32",
+                  "visibility": "public"
+                },
+                {
+                  "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.keep",
+                  "kind": "definition",
+                  "parameters": [
+                    {
+                      "binderInfo": "explicit",
+                      "name": "_before",
+                      "typeExpression": "True"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "value",
+                      "typeExpression": "UInt32"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "_after",
+                      "typeExpression": "True"
+                    }
+                  ],
+                  "projection": {
+                    "bindingShape": "pure-function",
+                    "erasedProofs": [
+                      {
+                        "name": "_before",
+                        "proposition": "True",
+                        "sourceIndex": 0,
+                        "witness": "True.intro"
+                      },
+                      {
+                        "name": "_after",
+                        "proposition": "True",
+                        "sourceIndex": 2,
+                        "witness": "True.intro"
+                      }
+                    ],
+                    "parameters": [
+                      {
+                        "name": "value",
+                        "type": {
+                          "kind": "primitive",
+                          "name": "uint32"
+                        }
+                      }
+                    ],
+                    "result": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    },
+                    "status": "supported"
+                  },
+                  "resultExpression": "UInt32",
+                  "selected": true,
+                  "source": {
+                    "endColumn": 7,
+                    "endLine": 5,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 3
+                  },
+                  "theoremReferences": [
+                    "DirectProofErasure.keep_eq"
+                  ],
+                  "typeExpression": "True → UInt32 → True → UInt32",
+                  "visibility": "public"
+                },
+                {
+                  "documentation": "The retained theorem relates the proof-erased API to its runtime payload. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.keep_eq",
+                  "kind": "theorem",
+                  "parameters": [
+                    {
+                      "binderInfo": "explicit",
+                      "name": "before",
+                      "typeExpression": "True"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "value",
+                      "typeExpression": "UInt32"
+                    },
+                    {
+                      "binderInfo": "explicit",
+                      "name": "after",
+                      "typeExpression": "True"
+                    }
+                  ],
+                  "projection": {
+                    "expression": "∀ (before : True) (value : UInt32) (after : True), Eq.{1} (DirectProofErasure.keep before value after) value",
+                    "reason": "proof-only",
+                    "status": "unsupported"
+                  },
+                  "resultExpression": "Eq.{1} (DirectProofErasure.keep before value after) value",
+                  "selected": false,
+                  "source": {
+                    "endColumn": 42,
+                    "endLine": 9,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 7
+                  },
+                  "theoremReferences": [],
+                  "typeExpression": "∀ (before : True) (value : UInt32) (after : True), Eq.{1} (DirectProofErasure.keep before value after) value",
+                  "visibility": "public"
+                },
+                {
+                  "documentation": "A theorem-valued export has no runtime API and remains explicitly refused. ",
+                  "effects": [],
+                  "identity": "DirectProofErasure.proofValue",
+                  "kind": "definition",
+                  "parameters": [],
+                  "projection": {
+                    "expression": "True",
+                    "reason": "proof-only",
+                    "status": "unsupported"
+                  },
+                  "resultExpression": "True",
+                  "selected": true,
+                  "source": {
+                    "endColumn": 35,
+                    "endLine": 15,
+                    "path": "root/DirectProofErasure.lean",
+                    "startColumn": 0,
+                    "startLine": 14
+                  },
+                  "theoremReferences": [],
+                  "typeExpression": "True",
+                  "visibility": "public"
+                }
+              ],
+              "directImports": [
+                "Init"
+              ],
+              "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+              "name": "DirectProofErasure",
+              "sourcePath": "root/DirectProofErasure.lean",
+              "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+            }
+          ],
+          "producer": {
+            "adapter": "lean-bridge-elaborator",
+            "adapterVersion": 2,
+            "invocationIdentitySha256": "dcb4ef6d491d63da0ad0db4feab8475c86f18080fea95e818e444c0b0bb12ca5",
+            "tool": "Lean",
+            "toolVersion": "4.32.2",
+            "toolchain": "leanprover/lean4:v4.32.2"
+          },
+          "profile": "component-scalars-v1",
+          "schemaVersion": 2
+        },
+        "request": {
+          "arities": [],
+          "exportModules": [
+            "DirectProofErasure"
+          ],
+          "exports": [
+            "DirectProofErasure.keep",
+            "DirectProofErasure.proofValue"
+          ],
+          "metadata": {
+            "invocationIdentitySha256": "dcb4ef6d491d63da0ad0db4feab8475c86f18080fea95e818e444c0b0bb12ca5",
+            "modules": [
+              {
+                "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                "name": "DirectProofErasure",
+                "sourcePath": "root/DirectProofErasure.lean",
+                "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+              }
+            ],
+            "toolchain": "leanprover/lean4:v4.32.2"
+          },
+          "modules": [
+            "DirectProofErasure"
+          ],
+          "resources": []
+        },
+        "reviewedBindingIr": {
+          "path": "api.binding-ir.json",
+          "schemaVersion": 1,
+          "semanticSha256": "56f1860b99cbc35ac864cfae610a9a6c8a319d75095347accde53b10d9df7d71",
+          "source": "{\n  \"assurance\": [],\n  \"capabilities\": [],\n  \"component\": {\n    \"id\": \"directprooferasure@1.0.0\",\n    \"name\": \"directprooferasure\",\n    \"version\": \"1.0.0\"\n  },\n  \"declarations\": [\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:DirectProofErasure.keep\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"keep\",\n      \"overloadKey\": \"DirectProofErasure.keep\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"uint32\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"uint32\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"DirectProofErasure.keep\",\n        \"extensions\": {\n          \"lean-lang.org/erased-proofs\": {\n            \"parameters\": [\n              {\n                \"name\": \"_before\",\n                \"proposition\": \"True\",\n                \"sourceIndex\": 0,\n                \"witness\": \"True.intro\"\n              },\n              {\n                \"name\": \"_after\",\n                \"proposition\": \"True\",\n                \"sourceIndex\": 2,\n                \"witness\": \"True.intro\"\n              }\n            ]\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:DirectProofErasure.proofValue\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"proofValue\",\n      \"overloadKey\": \"DirectProofErasure.proofValue\",\n      \"owner\": null,\n      \"parameters\": [],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"uint32\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"DirectProofErasure.proofValue\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    }\n  ],\n  \"documentation\": {\n    \"details\": \"\",\n    \"summary\": \"Independent corpus contract.\"\n  },\n  \"errors\": [],\n  \"producers\": [\n    {\n      \"adapter\": \"independent-corpus-contract\",\n      \"adapterVersion\": 1,\n      \"extensions\": {},\n      \"id\": \"corpusReview\",\n      \"tool\": \"Corpus contract review\",\n      \"toolVersion\": \"1\"\n    }\n  ],\n  \"schemaVersion\": 3,\n  \"types\": []\n}\n",
+          "sourceSha256": "ac796d8657983e165e07d328b9529cedc67a62566757b3b6f842ed88ca67878e"
+        },
+        "schemaVersion": 3,
+        "snapshotSha256": "58954d253351925254ef8127f7f8d573a7fea9d872a5166d93673865b4889c79"
+      },
+      "entryModules": [
+        {
+          "bytes": 699,
+          "module": "DirectProofErasure",
+          "origin": {
+            "kind": "captured",
+            "snapshotSha256": "58954d253351925254ef8127f7f8d573a7fea9d872a5166d93673865b4889c79"
+          },
+          "path": "DirectProofErasure.lean",
+          "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+        }
+      ],
+      "exportCandidates": [
+        {
+          "confidence": "lean-elaborated",
+          "declaration": "DirectProofErasure.keep",
+          "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+          "evidence": [
+            "compiled-interface:fresh",
+            "elaboration:8d8ffc9a7b10f22b5f9087a4b746099699f01eb9355d898f2d4a250b9d9bfa3b"
+          ],
+          "kind": "definition",
+          "line": 3,
+          "path": "DirectProofErasure.lean",
+          "reasons": [],
+          "shape": {
+            "bindingShape": "pure-function",
+            "erasedProofs": [
+              {
+                "name": "_before",
+                "proposition": "True",
+                "sourceIndex": 0,
+                "witness": "True.intro"
+              },
+              {
+                "name": "_after",
+                "proposition": "True",
+                "sourceIndex": 2,
+                "witness": "True.intro"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              }
+            ],
+            "result": {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            "status": "supported"
+          },
+          "sourceModule": "DirectProofErasure",
+          "status": "exportable",
+          "theoremCandidates": [
+            "DirectProofErasure.keep_eq"
+          ]
+        },
+        {
+          "confidence": "blocked",
+          "declaration": "DirectProofErasure.proofValue",
+          "documentation": "A theorem-valued export has no runtime API and remains explicitly refused. ",
+          "evidence": [
+            "compiled-interface:fresh",
+            "elaboration:8d8ffc9a7b10f22b5f9087a4b746099699f01eb9355d898f2d4a250b9d9bfa3b"
+          ],
+          "kind": "definition",
+          "line": 14,
+          "path": "DirectProofErasure.lean",
+          "reasons": [
+            "proof-only"
+          ],
+          "shape": null,
+          "sourceModule": "DirectProofErasure",
+          "status": "blocked",
+          "theoremCandidates": []
+        }
+      ],
+      "inputs": [
+        {
+          "bytes": 3159,
+          "path": "api.binding-ir.json",
+          "sha256": "ac796d8657983e165e07d328b9529cedc67a62566757b3b6f842ed88ca67878e"
+        },
+        {
+          "bytes": 699,
+          "path": "DirectProofErasure.lean",
+          "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+        },
+        {
+          "bytes": 87,
+          "path": "lakefile.toml",
+          "sha256": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e"
+        },
+        {
+          "bytes": 70,
+          "path": "lean-bridge.exports.json",
+          "sha256": "cb14d955a7d0016f313f6c64334cb4d35b5517f9038d2ed68b87553074602b62"
+        },
+        {
+          "bytes": 25,
+          "path": "lean-toolchain",
+          "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+        },
+        {
+          "bytes": 1081,
+          "path": "LICENSE",
+          "sha256": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca"
+        },
+        {
+          "bytes": 64,
+          "path": "package.json",
+          "sha256": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0"
+        }
+      ],
+      "project": {
+        "lakefile": "lakefile.toml",
+        "name": "directprooferasure",
+        "root": ".",
+        "toolVersion": "4.32.2",
+        "toolchain": "leanprover/lean4:v4.32.2",
+        "version": "1.0.0"
+      },
+      "proposedExports": [
+        "lean:DirectProofErasure.keep"
+      ],
+      "readOnly": true,
+      "schemaVersion": 1,
+      "sourceTreeSha256": "7afae08c0c17ea4c8164173ccbe901020e6c0f14506c6755a20c307a8aa7e46a"
+    }
+  },
+  "scope": "successor-compiler-control-no-installed-calls",
+  "verifier": "035b5ca74ade99f8621c50f99dd3e9e51b75ef02"
+}

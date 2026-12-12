@@ -7,16 +7,24 @@ import {corpusReviewedIr} from "../../tests/helpers/type-corpus-reviewed-ir.mjs"
 export const proofProduct="c601940973e36c37c08b118f29538180f435b2ae",moduleName="DirectProofErasure";
 const proof=moduleName+".proofValue",keep=moduleName+".keep";
 export const controlNames=[keep,proof];
+/**
+ * Compute the digest logged by the compiler-control producer.
+ *
+ * @param x - Canonical JSON input.
+ */
 export const proofHash=x=>sha256(canonicalJson(x));
-// Ask the independent review for a real return value from the proof. A matching name
-// or a legitimate adjacent export must not make that nonexistent runtime API available.
+/** Ask for a real return value from a proof alongside a legitimate runtime export. */
 export function proofControlReview()
 {
 	const document=directProofErasureReview();
 	document.declarations.push(...corpusReviewedIr({id: document.component.name},[{name: proof,parameters: [],result: "uint32"}]).declarations);
 	return document;
 }
-/** Compare actual Lean metadata with the downstream-visible declarations for each route. */
+/**
+ * Compare actual Lean metadata with the downstream-visible declarations for each route.
+ *
+ * @param routes - Original ordinary and reviewed compiler analyses.
+ */
 export function inspectProofControl(routes)
 {
 	assert.deepEqual(Object.keys(routes).sort(),["ordinary","reviewed"]);
@@ -26,9 +34,9 @@ export function inspectProofControl(routes)
 		assert.deepEqual(e.request.exports,controlNames);assert.deepEqual(e.request.exportModules,[moduleName]);
 		assert.equal(e.reviewedBindingIr?.source,review?canonicalJson(proofControlReview()):undefined);
 		const {metadata,...request}=e.request;
-		assert.equal(metadata.invocationIdentitySha256,proofHash({request,toolchain: metadata.toolchain,
-			snapshotSha256: e.snapshotSha256,generatedSourcesSha256: e.generatedSourcesSha256,leanCompilerSha256: e.leanCompilerSha256,
-			extractorSha256: e.extractorSha256,...review?{reviewedBindingIrSha256: proofHash(e.reviewedBindingIr)}:{},modules: metadata.modules}));
+		const context={request,toolchain: metadata.toolchain,snapshotSha256: e.snapshotSha256,generatedSourcesSha256: e.generatedSourcesSha256,leanCompilerSha256: e.leanCompilerSha256,extractorSha256: e.extractorSha256,modules: metadata.modules};
+		if(review)context.reviewedBindingIrSha256=proofHash(e.reviewedBindingIr);
+		assert.equal(metadata.invocationIdentitySha256,proofHash(context));
 		const declarations=e.metadata.modules.find(m=>m.name===moduleName).declarations;
 		const omitted=declarations.find(d=>d.identity===proof),kept=declarations.find(d=>d.identity===keep);
 		assert.equal(omitted.selected,true);assert.equal(omitted.typeExpression,"True");
@@ -40,7 +48,8 @@ export function inspectProofControl(routes)
 		assert.deepEqual(r.adapterHints.map(h=>[h.declaration,h.reason,h.required]),[[proof,"proof-only",true]]);
 	}
 	const a=routes.ordinary.elaboration,b=routes.reviewed.elaboration;
-	for(const k of ["leanCompilerSha256","extractorSha256"]){assert.match(a[k],/^[a-f0-9]{64}$/u);assert.equal(a[k],b[k]);}
+	for(const k of ["leanCompilerSha256","extractorSha256"])
+	{assert.match(a[k],/^[a-f0-9]{64}$/u);assert.equal(a[k],b[k]);}
 	assert.notEqual(routes.ordinary.sourceTreeSha256,routes.reviewed.sourceTreeSha256);
 	return directProofErasureProfiles.flatMap(h=>["ordinary-source","reviewed-ir"].map(p=>[h,"proof",p,"result"].join("/"))).sort();
 }

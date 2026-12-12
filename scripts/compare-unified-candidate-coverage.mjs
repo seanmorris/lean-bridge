@@ -26,9 +26,11 @@ import {unitLane,verifiedUnitPositions} from "./lib/successor-native-unit-upload
 import {workshopMoveLane,verifiedWorkshopPositions} from "./lib/successor-workshop-upload.mjs";
 import {nestedSdkLane,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
 import {hostLanes,verifiedNativeHost} from "./lib/successor-native-host-uploads.mjs";
+import {successorMatrixObservations} from "./lib/successor-matrix-observations.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const listRemaining=output==="--remaining";if(listRemaining)assert.equal(mode,undefined);
+const fullMatrix=["--full-summary","--full-worklist"].includes(output);if(fullMatrix)assert.equal(mode,undefined);
 const product="c601940973e36c37c08b118f29538180f435b2ae",baseline="226b7fe8db2bfef130b0587bcfabd9b218e1f759";
 const cwd=fileURLToPath(new URL("..",import.meta.url)),result=spawnSync(process.execPath,["scripts/candidate-release-gaps.mjs","--check"],{cwd,encoding: "utf8",maxBuffer: 16<<20});
 assert.ifError(result.error);assert.equal(result.status,2,result.stderr);const gate=JSON.parse(result.stdout);
@@ -111,6 +113,7 @@ for(const [file,suite,category,run,positions] of [
 	}
 	slices.push([file,run,category,positions]);
 }
+const coveredByFile=new Map();
 for(const [file,run,category,positions] of slices)
 {
 	const bytes=await readFile(join(folder,file)),r=JSON.parse(bytes),ids=await positions(r);
@@ -123,12 +126,25 @@ for(const [file,run,category,positions] of slices)
 		covered[category].add(id);
 	}
 	sources[file]={run,category,sha256: sha256(bytes),positions: ids.length,additional: covered[category].size-before};
+	if(fullMatrix)coveredByFile.set(file,ids);
 }
 const counts=Object.fromEntries(Object.entries(baselineIds).map(([k,set])=>[k,{baseline: set.size,verifiedOnSuccessor: covered[k].size,withoutSuccessorMatch: set.size-covered[k].size}]));
 const matched=new Set([...covered.deployment,...covered.installed]).size;
 const scope="successor-evidence-versus-frozen-open-positions-not-a-release-verdict";
 const record={scope,product,baseline,baselineStatus: gate.status,sources,counts,distinctPreviouslyOpen: matched,compilerRefusalsNotCredited: refused.size,pendingSdkSuites: pending,pendingInstalledSuites};
-if(listRemaining)
+if(fullMatrix)
+{
+	assert.deepEqual(JSON.parse(await readFile(join(folder,"coverage.json"))),record);
+	// Structural host classifications were corrected on the successor. Check that the
+	// matrix itself is identical instead of assuming positions can be joined by name.
+	const dimensions=rev=>{
+		const d=JSON.parse(execFileSync("git",["show",rev+":docs/type-surface.v1.json"],{cwd,maxBuffer: 160<<20}));
+		return {profiles: d.profiles.map(p=>p.id),shapes: d.shapes.map(s=>[s.id,s.family]),families: Object.fromEntries(Object.entries(d.families).map(([k,v])=>[k,v.positions])),paths: d.paths,baseline: d.baseline};
+	};
+	assert.deepEqual(dimensions(product),dimensions(baseline));
+	console.log(canonicalJson(await successorMatrixObservations({folder,ledger: record,rows,gate,covered: coveredByFile,remaining: output==="--full-worklist"})).trimEnd());
+}
+else if(listRemaining)
 {
 	// Derive the checklist from exactly the same witnessed IDs as the published count.
 	// Historical source names locate potential callers; they are not successor passes.
@@ -158,4 +174,4 @@ else if(mode==="--refresh")
 	{await rm(stage,{recursive: true,force: true});}
 }
 else await writeFile(resolve(output),canonicalJson(record),{flag: "wx"});
-if(!listRemaining)console.log(matched+" distinct previously open positions: "+covered.deployment.size+" deployment and "+covered.installed.size+" installed; no compiler refusal credited");
+if(!listRemaining&&!fullMatrix)console.log(matched+" distinct previously open positions: "+covered.deployment.size+" deployment and "+covered.installed.size+" installed; no compiler refusal credited");

@@ -32,9 +32,11 @@ for(const route of ["ordinary","reviewed"])
 		{
 			routes[route]=await elaborateLakeEntryModules({inventory: await inspectLeanProject(project),entries,workspace,leanPrefix,engineRoot,reviewedBindingIr: intent.document.reviewedBindingIr});
 		}
-		finally{await workspace.dispose();}
+		finally
+		{await workspace.dispose();}
 	}
-	finally{await rm(scratch,{recursive: true,force: true});}
+	finally
+	{await rm(scratch,{recursive: true,force: true});}
 }
 const positions=inspectProofControl(routes);clean();await mkdir(out);
 for(const [route,r] of Object.entries(routes))await writeFile(join(out,route+".json"),canonicalJson(r),{flag: "wx"});

@@ -11,25 +11,35 @@ import { typeSurfaceEvidenceFiles } from "../src/adoption/type-surface-evidence-
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
 
-const [mode,output,...rest]=process.argv.slice(2); assert.ok(["--size","--suspects","--live","--verify"].includes(mode) && !rest.length);
+const successor=process.argv[2]==="--successor",candidate=successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
+const [mode,output,...rest]=process.argv.slice(successor?3:2); assert.ok(["--size","--suspects","--live","--verify"].includes(mode) && !rest.length);
 const cwd=fileURLToPath(new URL("../",import.meta.url)), git=(args,opts={})=>execFileSync("git",args,{cwd,maxBuffer: 140<<20,...opts});
-const file=f=>git(["show",corpusCandidate+":"+f]), inventory="docs/type-surface.v1.json", proposal="74f72a31dcb922af83906e0b450b08906f99729a";
+const file=f=>git(["show",candidate+":"+f]), inventory="docs/type-surface.v1.json", proposal="74f72a31dcb922af83906e0b450b08906f99729a";
 for(const f of ["src/adoption/type-surface.mjs","src/adoption/type-surface-evidence-receipt.mjs","schema/type-surface.schema.json","package-lock.json"])
 	assert.deepEqual(file(f),readFileSync(new URL("../"+f,import.meta.url)));
 const irSchema=JSON.parse(file("schema/binding-ir.schema.json")), consumers=JSON.parse(file("docs/consumer-support.v1.json"));
 const bytes=file(inventory), document=JSON.parse(bytes), facets=bindingIrTypeFacets(irSchema);
 const mismatch=Object.keys(facets).filter(k=>[...document.irFacets[k]].sort().join()!==[...facets[k]].sort().join());
-assert.deepEqual(mismatch,["hostTarget"]); assert.throws(()=>validateTypeSurface(document,{irSchema,consumers}),/IR hostTarget: unclassified or missing entries/u);
 const missing=facets.hostTarget.filter(k=>!document.irFacets.hostTarget.includes(k));
-const before='    "hostTarget": '+JSON.stringify(document.irFacets.hostTarget,null,2).replaceAll("\n","\n    ");
-const after='    "hostTarget": '+JSON.stringify(facets.hostTarget,null,2).replaceAll("\n","\n    ");
-const i=bytes.indexOf(before); assert.ok(i>=0); assert.equal(bytes.indexOf(before,i+1),-1);
-const proposedBlob=createHash("sha1").update("blob "+(bytes.length+Buffer.byteLength(after)-Buffer.byteLength(before))+"\0")
-	.update(bytes.subarray(0,i)).update(after).update(bytes.subarray(i+Buffer.byteLength(before))).digest("hex");
-assert.equal(proposedBlob,git(["rev-parse",proposal+":"+inventory]).toString().trim());
-document.irFacets.hostTarget=facets.hostTarget; validateTypeSurface(document,{irSchema,consumers});
+const proposedBlob=git(["rev-parse",proposal+":"+inventory]).toString().trim();
+if(successor)
+{
+	assert.deepEqual(mismatch,[]);assert.deepEqual(missing,[]);
+	assert.equal(git(["rev-parse",candidate+":"+inventory]).toString().trim(),proposedBlob);
+}
+else
+{
+	assert.deepEqual(mismatch,["hostTarget"]);assert.throws(()=>validateTypeSurface(document,{irSchema,consumers}),/IR hostTarget: unclassified or missing entries/u);
+	const before='    "hostTarget": '+JSON.stringify(document.irFacets.hostTarget,null,2).replaceAll("\n","\n    ");
+	const after='    "hostTarget": '+JSON.stringify(facets.hostTarget,null,2).replaceAll("\n","\n    ");
+	const i=bytes.indexOf(before);assert.ok(i>=0);assert.equal(bytes.indexOf(before,i+1),-1);
+	assert.equal(createHash("sha1").update("blob "+(bytes.length+Buffer.byteLength(after)-Buffer.byteLength(before))+"\0")
+		.update(bytes.subarray(0,i)).update(after).update(bytes.subarray(i+Buffer.byteLength(before))).digest("hex"),proposedBlob);
+	document.irFacets.hostTarget=facets.hostTarget;
+}
+validateTypeSurface(document,{irSchema,consumers});
 const paths=typeSurfaceEvidenceFiles(document), required=new Map(paths.map(f=>[f.path,f.sha256])), blobs=new Map(), locations=new Map();
-const tree=spawn("git",["ls-tree","-rz",corpusCandidate],{cwd,stdio: ["ignore","pipe","inherit"]}), finished=once(tree,"close");
+const tree=spawn("git",["ls-tree","-rz",candidate],{cwd,stdio: ["ignore","pipe","inherit"]}), finished=once(tree,"close");
 tree.stdout.setEncoding("utf8"); let tail="";
 for await(const chunk of tree.stdout)
 {
@@ -107,7 +117,7 @@ for(const entry of mismatches)
 }
 // A citation can only move to its producer when the bytes there really match.
 // Resolve in one Git batch. Do not substitute a same-named historical file.
-if(sources.size)
+if(sources.size && !successor)
 {
 	const commits=[...new Set([...sources.keys()].map(ref=>ref.split(":")[0]))].sort();
 	const exists=git(["cat-file","--batch-check=%(objectname) %(objecttype)"],{input: commits.join("\n")+"\n",encoding: "utf8"}).trimEnd().split("\n");
@@ -128,12 +138,13 @@ if(sources.size)
 	}
 }
 const result=canonicalJson({
-	scope: "inventory-diagnosis-no-installed-cells",candidate: corpusCandidate
+	scope: "inventory-diagnosis-no-installed-cells",candidate
 	, proposal,proposedBlob,missing,observations: document.observations.length
 	, paths: paths.length,citationsSha256: sha256(canonicalJson(paths))
 	, uniqueGitBlobs: blobs.size,ambiguousBlobs: suspects.length
 	, selectedBytes: sizes.reduce((n,s)=>n+s,0),selectedBlobs: oids.length,mode
-	, allEvidenceBytesVerified: mode==="--verify" && !mismatches.length,mismatches
+	, allEvidenceBytesVerified: mode==="--verify" && !mismatches.length
+	, ...(successor?{historicalCitationsReplayed: false,affectedRecords: [...new Set([...sources.values()].flatMap(v=>v.records))].sort()}:{}),mismatches
 });
 if(output) await writeFile(output,result,{flag: "wx"}); else process.stdout.write(result);
 if(mismatches.length) process.exitCode=1;
