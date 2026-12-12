@@ -5,6 +5,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {pairedOraclePositions} from "./successor-oracle-intersection.mjs";
 import {inspectProofControl} from "./successor-proof-control.mjs";
+import {jvmCorpusClaims} from "./successor-jvm-corpus.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -59,6 +60,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		if(summary.paired)assert.deepEqual(pairs.sort(),summary.paired);else assert.equal(pairs.length,summary.observedPositions);
 		for(const id of pairs)add(id,file);
 	}
+	const jvmFile="jvm-corpus-hosted.json",jvm=await read(jvmFile,"5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df");
+	assert.equal(jvm.product,ledger.product);
+	assert.deepEqual([jvm.hosted.upload,jvm.hosted.bytes,jvm.hosted.digest],[16595554250,633201073,"sha256:efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"]);
+	assert.deepEqual(jvm.positions,jvmCorpusClaims(jvm));
+	for(const id of jvm.positions)add(id,jvmFile);
 	const proofFile="proof-refusal-control-hosted.json",control=await read(proofFile,"cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a");
 	assert.deepEqual([control.scope,control.product,control.hosted.run,control.hosted.attempt],["successor-compiler-control-no-installed-calls",ledger.product,48923188734,1]);
 	assert.deepEqual(control.positions,inspectProofControl(control.routes));assert.deepEqual(control.positions,[...refused].sort());
