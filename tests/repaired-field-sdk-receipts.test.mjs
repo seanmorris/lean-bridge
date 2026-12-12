@@ -26,4 +26,7 @@ test("a hosted native SDK must also demonstrate both independent relocated consu
 	assert.equal(c.length,154);assert.equal(new Set([...c,...verifiedRepairedSdkCases(suite,receipt,earlier)]).size,308);
 	const structured="cpp-structured-callables",sites=verifiedRepairedSdkCases(structured,now(structured+"-sdk"),old("native-callbacks/"+structured));
 	assert.equal(sites.length,60);assert.equal(new Set([...sites,...verifiedRepairedSdkCases(suite,receipt,earlier)]).size,214);
+	const cStructured="c-structured-callables",cs=verifiedRepairedSdkCases(cStructured,now(cStructured+"-sdk"),old("native-callbacks/"+cStructured));
+	assert.equal(cs.length,60);assert.equal(new Set([...cs,...sites,...c,...verifiedRepairedSdkCases(suite,receipt,earlier)]).size,428);
+	assert.throws(()=>verifiedRepairedSdkCases(cStructured,now(cStructured+"-sdk"),old("native-callbacks/"+structured)));
 });
