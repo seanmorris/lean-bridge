@@ -84,6 +84,10 @@ for(const [file,suite,category,run,positions] of [
 	, ["native-proof-sdk-hosted.json","c-cpp-wit-proof-erasure","deployment",proofSdkUploadSpec.lane.run,r=>verifiedDefaultsPositions(r,proofSdkUploadSpec)]
 	, ["wit-specializations-hosted.json","wit-specialized-signatures","installed",witSpecialLane.run,verifiedWitSpecialPositions]
 	, ["wit-fixed-fin-hosted.json","wit-fixed-fin","deployment",fixedWit.lane.run,r=>verifiedWitSpecialPositions(r,fixedWit.lane,fixedWit.suite)]
+	, ...["aliases","lists","variants"].map(name=>{
+		const {lane,suite}=witValueUploads["--fields-wit-"+name];
+		return ["wit-"+name+"-fields-hosted.json","wit-"+name+"-fields","installed",lane.run,r=>verifiedWitSpecialPositions(r,lane,suite)];
+	})
 	, ["native-unit-hosted.json","c-cpp-unit-callback","deployment",unitLane.run,verifiedUnitPositions]
 	, ["workshop-moves-hosted.json","workshop-peer","deployment",workshopMoveLane.run,verifiedWorkshopPositions]
 	, ...[["pulse","c-cpp-task-cancel-stream"],["journal","c-cpp-sync-io-errors"]].map(([s,name])=>["native-"+s+"-hosted.json",name,"deployment",effectUploads[s].lane.run,r=>verifiedEffectPositions(effectUploads[s],r)])

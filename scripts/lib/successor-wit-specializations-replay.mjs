@@ -9,6 +9,7 @@ import {defaultsLane} from "./successor-native-defaults-upload.mjs";
 import {inspectWitSpecialPackage,checkWitSpecialTrial,witSpecialPositions,witSpecialTrees} from "./successor-wit-specializations.mjs";
 import {inspectWitFin,checkFinWitTrial,finWitPositions} from "./successor-wit-fin.mjs";
 import {witFinTrees} from "./candidate-wit-direct-fin.mjs";
+import {witContainerFields} from "./successor-wit-container-fields.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),scope="successor-installed-wit-specializations";
 export const witSpecialLane={...defaultsLane,verifier: "89c5ce377deb6bc34b2ce055d6042c8640ab776b",run: 48908016519,job: 150415874943,tag: "unified-specialized-wit",only: "specialized-wit",title: "Closed specializations in Wasmtime",execution: "Build both author routes twice and exercise the installed consumers after relocation",maxMiB: 180};
@@ -62,3 +63,12 @@ export function verifiedWitSpecialPositions(r,lane=witSpecialLane,suite=specialS
 	assert.equal(r.comparison,hash({product,harness,verifier,rows}));const ids=suite.positions(rows);assert.deepEqual(r.positions,ids);return ids;
 }
 export const witValueUploads={"--specialized-wit": {lane: witSpecialLane,suite: specialSuite},"--fixed-fin-wit": {lane: witFinLane,suite: finSuite}};
+const firstFields="06a35f032878e10d97db8ac455e412b329691c1d";
+for(const [name,shape,verifier,run,job] of [
+	["aliases","alias",firstFields,48914614341,150438346865]
+	, ["lists","list",firstFields,48914614089,150438345844]
+	, ["variants","variant","0eb8fe4131d1a6ec7b0da4c73f7093efc00b4dc4",48915292110,150440659549]
+]){
+	const only="fields-wit-"+name,lane={...witSpecialLane,verifier,run,job,only,tag: "unified-"+only,title: "Installed Wasmtime "+shape+" record fields"};
+	witValueUploads["--"+only]={lane,suite: witContainerFields(name)};
+}

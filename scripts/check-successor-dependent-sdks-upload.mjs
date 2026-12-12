@@ -11,7 +11,7 @@ import {liveSdkLane,replayLiveSdks,verifiedLiveSdkPositions} from "./lib/success
 import {witValueUploads,replayWitSpecialUpload,verifiedWitSpecialPositions} from "./lib/successor-wit-specializations-replay.mjs";
 
 const args=process.argv.slice(2),wit=Object.hasOwn(witValueUploads,args[0])?witValueUploads[args.shift()]:null;
-const [out,zip,...extra]=args;assert.ok(out&&!out.startsWith("--")&&!extra.length,"Expected [--specialized-wit | --fixed-fin-wit] RECEIPT [ORIGINAL_ZIP]");
+const [out,zip,...extra]=args;assert.ok(out&&!out.startsWith("--")&&!extra.length,"Expected ["+Object.keys(witValueUploads).join(" | ")+"] RECEIPT [ORIGINAL_ZIP]");
 const lane=wit?.lane??liveSdkLane;
 const {a,events,log}=singleSuccessorUpload(lane),repo=fileURLToPath(new URL("..",import.meta.url));
 const read=(rev,p)=>execFileSync("git",["-C",repo,"show",rev+":"+p]);
@@ -19,4 +19,4 @@ const checked=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,
 const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
 const result={scope: "successor-installed-dependent-sdks",hosted,...checked};const ids=wit?verifiedWitSpecialPositions(result,lane,wit.suite):verifiedLiveSdkPositions(result);
 await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});
-console.log("Verified",ids.length,lane.only==="fixed-fin-wit"?"deployment positions:":"installed signatures:",lane.only);
+console.log("Verified",ids.length,lane.only==="fixed-fin-wit"?"deployment positions:":"installed positions:",lane.only);

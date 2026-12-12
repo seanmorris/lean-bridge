@@ -10,12 +10,14 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 100,
-      "withoutSuccessorMatch": 76
+      "verifiedOnSuccessor": 104,
+      "withoutSuccessorMatch": 72
     }
   },
-  "distinctPreviouslyOpen": 1054,
-  "pendingInstalledSuites": [],
+  "distinctPreviouslyOpen": 1058,
+  "pendingInstalledSuites": [
+    "wit-variants-fields"
+  ],
   "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
@@ -223,12 +225,26 @@
       "run": 48879036841,
       "sha256": "e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151"
     },
+    "wit-aliases-fields-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48914614341,
+      "sha256": "fb3850a22244f1873f26cd35bde72a89430f7b96bac09d36d67a288f48c28fa5"
+    },
     "wit-fixed-fin-hosted.json": {
       "additional": 4,
       "category": "deployment",
       "positions": 4,
       "run": 48911175162,
       "sha256": "dac69dce8005274d35b080cd64e32aeb0305a569595b103bdb07607d88978d08"
+    },
+    "wit-lists-fields-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48914614089,
+      "sha256": "938061fb4edbfc87e0da719fa38f2a5042d83731bd931c745bdf3149beada2bc"
     },
     "wit-ownership-hosted.json": {
       "additional": 24,
