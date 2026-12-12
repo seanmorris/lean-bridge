@@ -36,6 +36,8 @@ The [Wasmtime specialization receipt](wit-specializations-hosted.json) covers cl
 
 The [fixed Fin receipt](native-fixed-fin-hosted.json) covers C and C++ parameters and results whose bound is part of the declaration. It verifies both author routes, using the original client and boundary cases before and after moving the installed SDK. Its eight positions do not include Wasmtime or callback arguments. Replay it with `node scripts/check-successor-native-nested-upload.mjs --fixed-fin fixed-fin-replay.json`.
 
+The [Wasmtime fixed Fin receipt](wit-fixed-fin-hosted.json) covers four more direct parameter and result positions. One client checks 1,013 rejections; the other checks concrete results through a 70-bit bound. Both report the libraries they actually loaded before and after the SDK moved. Replay with `node scripts/check-successor-dependent-sdks-upload.mjs --fixed-fin-wit wit-fin-replay.json`.
+
 The [Pulse receipt](native-pulse-hosted.json) covers task completion, cancellation and demand-driven async iteration. For both C and C++, the original application is linked through pkg-config and CMake, then run again after the SDK moves. It must still load the moved libraries when the original path contains a second copy. Replay with `node scripts/check-successor-native-nested-upload.mjs --pulse pulse-replay.json`.
 
 The [Journal receipt](native-journal-hosted.json) covers synchronous IO and declared errors in C and C++. The clients distinguish an ordinary returned value from a thrown error carrying the same payload. Each execution starts with its own file containing `open` and must leave it containing `closed`. Replay with `node scripts/check-successor-native-nested-upload.mjs --journal journal-replay.json`.

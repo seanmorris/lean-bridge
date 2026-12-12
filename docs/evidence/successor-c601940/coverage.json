@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 938,
-      "withoutSuccessorMatch": 16
+      "verifiedOnSuccessor": 942,
+      "withoutSuccessorMatch": 12
     },
     "installed": {
       "baseline": 176,
@@ -14,10 +14,9 @@
       "withoutSuccessorMatch": 76
     }
   },
-  "distinctPreviouslyOpen": 1038,
+  "distinctPreviouslyOpen": 1042,
   "pendingInstalledSuites": [],
   "pendingSdkSuites": [
-    "wit-fixed-fin",
     "c-cpp-unit-callback"
   ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -218,6 +217,13 @@
       "positions": 6,
       "run": 48879036841,
       "sha256": "e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151"
+    },
+    "wit-fixed-fin-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48911175162,
+      "sha256": "dac69dce8005274d35b080cd64e32aeb0305a569595b103bdb07607d88978d08"
     },
     "wit-ownership-hosted.json": {
       "additional": 24,
