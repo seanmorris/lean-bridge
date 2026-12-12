@@ -866,6 +866,8 @@ The independent browser driver reads the page, worker and React applications and
 The last direct Subtype argument check uses `StructuralSubtypes.scalar`. Its argument is a Lean positive natural number, not a record containing one. The [corrected structural npm producer](https://github.com/seanmorris/lean-bridge/actions/runs/49024476092/job/150793643841) checks both author routes against the emitted compiler plan and bundle manifest, then exercises the original public applications. The first attempt stopped in the verifier and supplied no evidence. To independently verify the corrected run:
 
 ```sh
+# Set PLAYWRIGHT_BROWSERS_PATH if the locked browsers are installed in a shared cache.
+node scripts/reinstall-repaired-structural-npm.mjs "$PRODUCT" --preflight
 node scripts/reinstall-repaired-structural-npm.mjs "$PRODUCT" "$scratch/structural-npm.json"
 ```
 
