@@ -8,13 +8,15 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate,successorNpmProduct,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,stage,dest,...other]=successor||args[0]==="--frozen"?args.slice(1):args,clients={
 	jvm: ["jvm-function-fields-installed","Java and Kotlin clients retain, repack and return functions from installed Maven packages","JVM"]
 	, dotnet: ["dotnet-application-installed","both NuGet author routes forward application delegates and exchange distinct Tickets","DOTNET"]
 	, php: ["php-application-installed","ordinary and reviewed Composer consumers forward application functions and exchange Tickets","PHP"]
 };
 const portable=["portable-build","--portable-preflight"].includes(stage),preflight=["--preflight","--portable-preflight"].includes(stage);
+if(repair)assert.ok(!portable);
 assert.ok(checkout && !other.length && (preflight?!dest:dest && ["build","portable-build",...Object.keys(clients)].includes(stage)));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();

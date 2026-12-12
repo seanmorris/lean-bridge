@@ -12,13 +12,16 @@ import {replayPortableExchangePackages} from "./lib/candidate-portable-exchange.
 import {checkFinVendor} from "./lib/candidate-language-fin-archives.mjs";
 import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,exchange,mode,...extra]=process.argv.slice(2),portable=mode==="--portable";assert.ok(checkout&&exchange&&!extra.length&&(portable||mode===undefined));
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+const args=process.argv.slice(2),repair=args[0]==="--repair",product=repair?workshopPackageProduct:successorNpmProduct;
+const [checkout,exchange,mode,...extra]=repair?args.slice(1):args,portable=mode==="--portable";assert.ok(checkout&&exchange&&!extra.length&&(portable&&!repair||mode===undefined));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
-assert.equal(git("rev-parse","HEAD"),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no"),"");
-if(exchange==="--preflight"){console.log("Loaded the field handoff verifier and its package and vendor readers");process.exit(0);}
+assert.equal(git("rev-parse","HEAD"),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");
+if(exchange==="--preflight")
+{console.log("Loaded the field handoff verifier and its package and vendor readers");process.exit(0);}
 const base=join(exchange,"metadata"),raw=await readFile(join(base,"comparison.json"),"utf8"),c=JSON.parse(raw);
 assert.equal(raw,canonicalJson(c));assert.match(process.env.GITHUB_SHA,/^[a-f0-9]{40}$/u);
-assert.deepEqual([c.candidate,c.verifier],[successorNpmProduct,process.env.GITHUB_SHA]);
+assert.deepEqual([c.candidate,c.verifier],[product,process.env.GITHUB_SHA]);
 const ir=await readFile(join(base,"reviewed/api.binding-ir.json"),"utf8"),contract=managedExchangeContract(JSON.parse(ir)),packed={},vendor={};
 for(const route of exchangeRoutes)
 {

@@ -571,6 +571,18 @@ For the repaired build, use producer `99587f34e01694c6e6ea6b597db2f8e3622f6c7e`.
 node scripts/replay-repaired-cursor-pressure.mjs "$RUN_ID" "$JOB_ID" "$PRODUCT" "$scratch/repaired-cursor.json"
 ```
 
+## Managed Ticket and function exchange
+
+The original public applications pass functions and Ticket values through installed Maven, NuGet and Composer packages. For both author routes, the [historical install controls](managed-ticket-install-controls.json) record the dependency graph selected by each package manager and both executions of the field callers in Java, Kotlin, C# and PHP. Each application requests only its component. Maven resolves Kotlin and annotations; Composer resolves Brick Math. The NuGet component embeds its native payload.
+
+Use a Linux x86-64 consumer with glibc 2.38 or newer, the pinned Java 22, Kotlin, .NET 8 and PHP toolchains, and the closed Maven seed. An older loader can reject the packaged GMP library even when NuGet restore and C# compilation both pass. To repeat the controls, use a new output path:
+
+```sh
+node scripts/rehearse-managed-ticket-installs.mjs "$PRODUCT" "$scratch/managed-ticket-controls.json"
+```
+
+These installs use the earlier archives. The repaired producer builds the same two Lean source trees twice, retains their fresh packages, and runs the original exchange programs as well as the field callers. Only verified output from those repaired archives can advance the 96 corresponding matrix cases.
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
