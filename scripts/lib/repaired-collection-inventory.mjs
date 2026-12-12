@@ -129,3 +129,24 @@ export function checkNamedScriptedCollections(row,trials,before)
 		assert.equal(new Set(trials.map(t=>t.stages[0].observation)).size,1);
 	}
 }
+
+const scriptedUploads={
+	ruby: {run: 49003388604,job: 150725174503,upload: 16628897964,bytes: 103110600,digest: "sha256:3610fd1fd5cb8044c54ae08caa0b9362eb3cca88a4b8ff8a4efb94dbce303733"}
+};
+/**
+ * Remove only fields already witnessed by the paired scripting oracles or array callers.
+ *
+ * @param host - Ecosystem with its own approved repaired upload.
+ * @param previous - Authenticated earlier collections receipt.
+ * @param controls - Named install controls for the same host and both earlier routes.
+ * @param r - Repaired original upload with new install and relocation observations.
+ * @param existing - Cases already verified on the repaired product.
+ */
+export function repairedScriptedCollectionPositions(host,previous,controls,r,existing)
+{
+	assert.ok(Object.hasOwn(scriptedUploads,host));
+	const ids=checkCollectionRoutes(host,previous,controls,r,scriptedUploads[host],checkNamedScriptedCollections);
+	const covered=["array","bool","int","nat","string"].flatMap(t=>["ordinary-source","reviewed-ir"].map(p=>[host,t,p,"field"].join("/"))).sort();
+	assert.deepEqual(ids.filter(id=>existing.has(id)).sort(),covered);
+	return ids.filter(id=>!existing.has(id));
+}
