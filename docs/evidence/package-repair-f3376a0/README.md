@@ -440,6 +440,8 @@ node scripts/assemble-repaired-wit-sdk.mjs --repair "$scratch" "$scratch/wit-sdk
 
 ## Shop and Telemetry: executable Lean oracles
 
+The two oracle applications below use a different set of packages from the C/C++ collections and compounds. See [the native value installs](#c-and-c-collections-and-compounds) for those SDKs.
+
 Shop calculates prices; Telemetry processes readings. Each library has a Lean program that computes the expected answers independently of its downstream clients. The native qualification builds its C, C++, Python and Ruby packages together twice, then runs the public clients without a Lean compiler. C and C++ use both pkg-config and CMake. The two libraries exercise the same contracts on different inputs.
 
 To check the inputs before reserving a runner, run the following for each library and authoring route. This reconstructs the author project and checks its source tree, public callers, Lean oracle inputs and case list. It does not count as an installed test:
@@ -470,6 +472,21 @@ node scripts/assemble-repaired-native-oracles.mjs --controls "$scratch" "$scratc
 The [Python and Ruby install controls](scripted-oracle-install-controls.json) cover the same four uploads. Stock pip and RubyGems installed each component by name, from an offline feed. The applications ran before and after relocation on CPython 3.11.18, CPython 3.12.16, and MRI 3.3.12. Each ran 62 cases, including 20 expected input errors. To repeat them, set `LEAN_BRIDGE_COLLECTION_PYTHONS` to a JSON array of the two absolute Python paths, `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` to their absolute paths. Use a host compatible with the Linux packages (glibc 2.38 or newer for the wheels). A compatible offline environment can be selected with `LEAN_BRIDGE_SCRIPTING_RUNNER_JSON` (a JSON argument array). In the loop above, use `--rehearse-scripting` and name each new file `$library-$route.json`; assemble with `--script-controls`.
 
 For the repaired packages, use `--repair` for both commands with the native and scripting tools configured. Each producer upload contains all four languages. A position counts only when the installed applications for both Shop and Telemetry pass on the same authoring route. No historical rehearsal counts toward that total.
+
+## C and C++ collections and compounds
+
+The [eight native installer controls](native-value-install-controls.json) used the exact collections and compounds SDKs built for the earlier release. For each suite and author route, the C11 and C++20 applications compiled and linked with the unmodified pkg-config flags and CMake package configuration. Each executable ran after moving the SDK and again with the old prefix reoccupied. The loader still selected the libraries from the moved SDK. Collections also reported the paths from the running application. The verifier resolves those paths before comparing operation counts.
+
+To repeat the controls, use the compatible compiler host or the offline `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` described above. These controls do not count as repaired installations.
+
+```sh
+for suite in collections compounds; do
+  node scripts/check-successor-native-values-upload.mjs "$suite" "$scratch/$suite.json" --rehearse-repair || exit 1
+done
+node scripts/assemble-repaired-native-values.mjs --controls "$scratch" "$scratch/native-value-controls.json"
+```
+
+The [repaired producer](https://github.com/seanmorris/lean-bridge/commit/62c094a27838126e24627b35b3dd2b269e7f3fae) preflights the two authored source trees and original public callers, then builds each release twice with caching off. After the two hosted suites pass, use fresh output paths and `--repair` in place of `--rehearse-repair` and `--controls`. Only installed positions with the original values, error cases, and loader behavior qualify.
 
 ## Borrowed callbacks and returned closures
 

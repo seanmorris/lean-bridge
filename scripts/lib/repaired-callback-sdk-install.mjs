@@ -35,7 +35,7 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 		if(image)
 		{
 			assert.match(image,/^sha256:[a-f0-9]{64}$/u);await mkdir(join(dir,"lib"));await copyFile(worker,join(dir,"worker.mjs"));
-			for(const file of ["candidate-callback-sdk-move.mjs","candidate-deployment-digest.mjs"])await copyFile(new URL(file,import.meta.url),join(dir,"lib",file));
+			for(const file of ["candidate-callback-sdk-move.mjs","candidate-deployment-digest.mjs","native-value-loader-output.mjs"])await copyFile(new URL(file,import.meta.url),join(dir,"lib",file));
 			run("tar",["-cf","payload.tar","sdk.tar.gz","caller","row.json","worker.mjs","lib",...oracleHeader?["c-family.h"]:[]]);
 			const payload=await open(join(dir,"payload.tar"));
 			try
