@@ -11,10 +11,21 @@ import {portableChecked,checkPortableCheckedObservations} from "./candidate-port
  */
 export function checkNamedPortableTrace(options)
 {
-	const {suite,profile,trace,pkg,client,bounds,vendor,version,requires}=options,name=portableChecked[suite].name;
+	const {suite,profile,trace}=options;
+	checkPortableCheckedObservations(suite,profile,trace);
+	checkPortableResolver(portableChecked[suite].name,options);
+}
+/**
+ * Validate the stock resolver independently of the particular mathematical value under test.
+ *
+ * @param name - Public name fixed by the release contract.
+ * @param options - Selected component, archived dependency feed, compiler-free install and original caller hashes.
+ */
+export function checkPortableResolver(name,options)
+{
+	const {profile,trace,pkg,client,bounds,vendor,version,requires}=options;
 	const [f]=pkg.artifacts,{resolution: r}=trace,filename=basename(f.path);assert.equal(pkg.artifacts.length,1);
 	assert.deepEqual([pkg.name,pkg.version,trace.archive,trace.source,trace.bounds],[name,"1.0.0",f.sha256,client,bounds]);
-	checkPortableCheckedObservations(suite,profile,trace);
 	if(profile==="python")
 	{
 		assert.ok(["3.11.18","3.12.16"].includes(version));assert.deepEqual([trace.version,trace.resolvedOffline,trace.requires],[version,true,requires]);

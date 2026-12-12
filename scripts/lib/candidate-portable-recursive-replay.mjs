@@ -11,10 +11,13 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {nativeRecursiveCallableReviewedIr,nativeRecursiveCallableArities,nativeRecursiveCallableExports} from "../../tests/helpers/native-recursive-callable-fixture.mjs";
 import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 import {checkFinVendor,openPortableRelease} from "./candidate-language-fin-archives.mjs";
-import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {corpusCandidate as frozenProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkPortableResolver} from "./successor-portable-checked-resolution.mjs";
 import {portableRecursiveContract,checkPortableRecursiveResult,recursiveBoundary,recursivePortableHosts,recursivePortableReview,recursivePortableSources,recursivePortableTrees} from "./candidate-portable-recursive.mjs";
 
 export const portableRecursiveVerifier="2fdc84329aa2bad0099e1c2615cbd62b9e151e7d";
+export const repairedRecursiveVerifier="5a930226b2923992c2c6fc429df26336412ac79b";
 const hosts=Object.keys(recursivePortableHosts),hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[0-9a-f]{64}$/u);
 const fixture="tests/fixtures/onboarding/structured-callables/",consumers="tests/fixtures/structured-callable-consumers/";
 /**
@@ -43,8 +46,9 @@ export function checkRecursiveTrace(host,trace,facts)
 export async function replayPortableRecursiveSelection(selection)
 {
 	const {root,route,events,blob}=selection,raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(c));
+	const repair=selection.repair===true,corpusCandidate=repair?workshopPackageProduct:frozenProduct,verifier=repair?repairedRecursiveVerifier:portableRecursiveVerifier;
 	const once=s=>assert.equal(events.filter(e=>e===s).length,1,s);once(route+" portable recursive comparison "+sha256(raw));
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route,c.sourceSet,c.reviewSha],[1,corpusCandidate,portableRecursiveVerifier,route,recursivePortableSources,recursivePortableReview]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route,c.sourceSet,c.reviewSha],[1,corpusCandidate,verifier,route,recursivePortableSources,recursivePortableReview]);
 	const sources={},get=(sha,p)=>{const b=blob(sha,p);sources[p]=sha256(b);return b;};
 	const review=nativeRecursiveCallableReviewedIr(),targets=Object.fromEntries(Object.values(recursivePortableHosts).map(([,t])=>[t,{name: "structured-api",version: "1.0.0"}]));
 	const config={schemaVersion: 1,modules: ["Structured"],targets,...route==="ordinary"?{exports: nativeRecursiveCallableExports,arities: nativeRecursiveCallableArities}:{}};
@@ -79,7 +83,7 @@ export async function replayPortableRecursiveSelection(selection)
 		assert.deepEqual(o.members.get(o.base+"component/model.json"),mb);assert.deepEqual(JSON.parse(o.members.get(o.base+"component/binding-ir.json")),m.bindingIr);
 		assert.deepEqual([o.embedded.sourceIdentity,o.embedded.bindingIrSha256,o.embedded.runtimeIdentity,sha256(o.members.get(o.base+"runtime.json"))],[m.sourceIdentity,binding,runtime,runtime]);
 		const extra=h+"-values."+ext,support=h==="rust"?{}:{[extra]: sha256(get(corpusCandidate,consumers+extra))};
-		const facts={archive,inner: o.inner,inventory: hash(o.embedded.files),source: sha256(get(corpusCandidate,consumers+h+"-recursive."+ext)),bounds: sha256(get(portableRecursiveVerifier,"scripts/fixtures/candidate-portable-recursive/bounds."+ext)),support};rows[h]=facts;
+		const facts={archive,inner: o.inner,inventory: hash(o.embedded.files),source: sha256(get(corpusCandidate,consumers+h+"-recursive."+ext)),bounds: sha256(get(verifier,"scripts/fixtures/candidate-portable-recursive/bounds."+ext)),support};rows[h]=facts;
 		if(h==="rust")facts.vendor=await checkFinVendor(join(root,"vendor"),o.lock);if(c.unavailable.includes(h))continue;
 		const traces=h==="python"?c.runs[h]:[c.runs[h]];if(h==="python")
 		{
@@ -93,7 +97,17 @@ export async function replayPortableRecursiveSelection(selection)
 			}
 			else assert.equal(traces[0].dependency,null);
 		}
-		for(const t of traces)checkRecursiveTrace(h,t,facts);facts.runs=traces;facts.observation=hash(c.runs[h]);once(route+" "+h+" installed recursive clients "+facts.observation);
+		for(const t of traces)
+		{
+			checkRecursiveTrace(h,t,facts);
+			if(repair)
+			{
+				if(h!=="ruby")assert.equal(t.inner,o.inner);
+				const vendor=h==="rust"?JSON.parse(await readFile(join(root,"vendor/dependencies.json"))):undefined;
+				checkPortableResolver("structured-api",{profile: h,trace: t,pkg,client: facts.source,bounds: facts.bounds,vendor,version: t.version,requires: t.requires});
+			}
+		}
+		facts.runs=traces;facts.observation=hash(c.runs[h]);once(route+" "+h+" installed recursive clients "+facts.observation);
 	}
 	assert.equal(hash(sources),recursivePortableSources);assert.deepEqual(sources,c.sources);assert.deepEqual((await readdir(root)).sort(),names.sort());
 	return {route,...identity,contract,runtime,review: c.reviewSha,sourceSet: c.sourceSet,comparison: sha256(raw),tools: c.tools,rows,unavailable: c.unavailable};

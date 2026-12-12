@@ -8,15 +8,18 @@ import {singleAttemptJob,checkUploadEvent} from "./lib/candidate-actions-upload.
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate as frozenProduct} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {reinstallPortableCheckedRoute} from "./lib/successor-portable-checked-replay.mjs";
 import {nestedPortableModes,nestedPortablePaths} from "./lib/candidate-portable-nested.mjs";
 import {portableNestedVerifier,qualifyNestedPortableHosts,replayNestedPortableSelection} from "./lib/candidate-portable-nested-replay.mjs";
-import {portableRecursiveVerifier,qualifyPortableRecursive,replayPortableRecursiveSelection} from "./lib/candidate-portable-recursive-replay.mjs";
+import {portableRecursiveVerifier,qualifyPortableRecursive,repairedRecursiveVerifier,replayPortableRecursiveSelection} from "./lib/candidate-portable-recursive-replay.mjs";
 
-const [checkout,runId,jobId,dest,option,...extra]=process.argv.slice(2),recursive=option==="--recursive";
-assert.ok(checkout && dest && /^\d+$/u.test(runId) && /^\d+$/u.test(jobId) && [undefined,"--recursive"].includes(option) && !extra.length);
+const [checkout,runId,jobId,dest,option,...extra]=process.argv.slice(2),repair=option==="--repair-recursive",recursive=repair||option==="--recursive";
+assert.ok(checkout && dest && /^\d+$/u.test(runId) && /^\d+$/u.test(jobId) && [undefined,"--recursive","--repair-recursive"].includes(option) && !extra.length);
+const corpusCandidate=repair?workshopPackageProduct:frozenProduct;
 const selections=recursive?["ordinary","reviewed"].map(route=>({route})):nestedPortableModes.flatMap(mode=>nestedPortablePaths.map(route=>({mode,route})));
-const tag=recursive?"portable-recursive":"portable-nested",verifier=recursive?portableRecursiveVerifier:portableNestedVerifier;
+const tag=recursive?"portable-recursive":"portable-nested",verifier=repair?repairedRecursiveVerifier:recursive?portableRecursiveVerifier:portableNestedVerifier;
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=(sha,path)=>git("show",sha+":"+path);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+runId),job=singleAttemptJob(api,run);
@@ -29,10 +32,12 @@ for(const {route,mode} of selections)
 	const selection=recursive?route:route+"-"+mode,suite=tag+"-"+selection;
 	const lane={
 		only: suite
-		, tag
+		, tag: repair?"repaired-portable-recursive":tag
+		, artifactProduct: corpusCandidate
+		, requireSuccess: repair
 		, host: "portable"
 		, workflow: "candidate-"+tag+".yml"
-		, title: recursive?"Installed recursive trees and nested aliases on two CPythons, MRI and Rust":"Installed nested records on two CPythons, MRI and Rust"
+		, title: repair?"Install repaired recursive clients by package name on CPython, MRI and Rust":recursive?"Installed recursive trees and nested aliases on two CPythons, MRI and Rust":"Installed nested records on two CPythons, MRI and Rust"
 		, setup
 		, execution: recursive?"Require both installed author routes":"Require all nested package selections and hosts"
 		, uploadStep: "Retain "+selection+(recursive?" exact releases and installed results":" archives and portable callers")
@@ -49,12 +54,16 @@ for(const {route,mode} of selections)
 	assert.ok(build[0].number<job.steps.find(s=>s.name===lane.uploadStep).number);
 	uploads[selection]={id: a.id,bytes: a.size_in_bytes,digest: a.digest};
 	const replay=recursive?replayPortableRecursiveSelection:replayNestedPortableSelection;
-	routes.push(await withBoundedCandidateArchive(a,null,lane.maxMiB,root=>replay({root,route,mode,blob,events})));
+	routes.push(await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
+		const row=await replay({root,route,mode,blob,events,repair});
+		if(repair)row.local=await reinstallPortableCheckedRoute({cwd,root,suite: "recursive",row});
+		return row;
+	}));
 }
 const qualified=(recursive?qualifyPortableRecursive:qualifyNestedPortableHosts)(routes,run.conclusion);
 clean();const compact=canonicalJson({
 	schemaVersion: 1
-	, scope: recursive?"installed-portable-recursive":"installed-portable-nested-records"
+	, scope: repair?"reinstalled-named-repaired-portable-recursive":recursive?"installed-portable-recursive":"installed-portable-nested-records"
 	, candidate: corpusCandidate
 	, verifier
 	, hosted: {run: run.id,job: job.id,attempt: 1,conclusion: job.conclusion,uploads}

@@ -4,7 +4,8 @@ import {execFileSync} from "node:child_process";
 import {readFile} from "node:fs/promises";
 import {isAbsolute,join} from "node:path";
 import {fileURLToPath} from "node:url";
-import {checkNamedPortableTrace} from "./successor-portable-checked-resolution.mjs";
+import {checkNamedPortableTrace,checkPortableResolver} from "./successor-portable-checked-resolution.mjs";
+import {checkRecursiveTrace} from "./candidate-portable-recursive-replay.mjs";
 import {finLanguages} from "./candidate-language-fin.mjs";
 
 /**
@@ -45,7 +46,7 @@ export function comparePortableInstalls(profile,hosted,local)
  */
 export async function reinstallPortableCheckedRoute(options)
 {
-	const {cwd,root,suite,reviewFile,row}=options;
+	const {cwd,root,suite,reviewFile,row}=options,recursive=suite==="recursive";
 	const {packages}=JSON.parse(await readFile(join(root,"handoff/package-set-receipt.json")));
 	const vendor=JSON.parse(await readFile(join(root,"vendor/dependencies.json"))),local={};
 	const env=Object.fromEntries(["PATH","TMPDIR","LEAN_BRIDGE_COLLECTION_PYTHONS","LEAN_BRIDGE_RUBY","LEAN_BRIDGE_GEM","LEAN_BRIDGE_RUSTC","LEAN_BRIDGE_CARGO"].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
@@ -54,13 +55,16 @@ export async function reinstallPortableCheckedRoute(options)
 	const script=fileURLToPath(new URL("../reinstall-portable-checked-host.mjs",import.meta.url));
 	for(const [profile,{target}] of Object.entries(finLanguages))
 	{
-		const pkg=packages.find(p=>p.target===target),[exe,...args]=[...profile==="rust"?[]:wrapper,process.execPath,script,cwd,root,suite,profile,reviewFile];
+		const pkg=packages.find(p=>p.target===target),[exe,...args]=[...profile==="rust"?[]:wrapper,process.execPath,script,cwd,root,suite,profile,...recursive?[]:[reviewFile]];
 		const result=JSON.parse(execFileSync(exe,args,{cwd,env,timeout: 300_000,maxBuffer: 4<<20}));
-		const each=profile==="python"?result:[result],original=profile==="python"?row.runs.python:[row.runs[profile]];assert.equal(each.length,original.length);
+		const each=profile==="python"?result:[result],original=recursive?row.rows[profile].runs:profile==="python"?row.runs.python:[row.runs[profile]];assert.equal(each.length,original.length);
 		for(const [i,trace] of each.entries())
 		{
-			const peer=original[i],facts=row.packages[profile];if(profile!=="ruby")assert.equal(trace.inner,facts.inner);
-			checkNamedPortableTrace({suite,profile,trace,pkg,client: peer.source,bounds: peer.bounds,vendor,version: peer.version,requires: facts.requires});
+			const peer=original[i],facts=recursive?row.rows[profile]:row.packages[profile];if(profile!=="ruby")assert.equal(trace.inner,facts.inner);
+			const inputs={suite,profile,trace,pkg,client: facts.source??peer.source,bounds: facts.bounds??peer.bounds,vendor,version: peer.version,requires: recursive?peer.requires:facts.requires};
+			if(recursive)
+			{checkRecursiveTrace(profile,trace,facts);checkPortableResolver("structured-api",inputs);}
+			else checkNamedPortableTrace(inputs);
 			comparePortableInstalls(profile,peer,trace);
 		}
 		local[profile]=result;
