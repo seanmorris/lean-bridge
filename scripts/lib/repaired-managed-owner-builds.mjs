@@ -5,6 +5,7 @@ const expected={
 	dotnet: ["nuget","feb5d708ba66cc5e4154732d783654c2f46d580657593334e3d0b564b0420189"]
 	, jvm: ["maven","9f714c3d492c117a3d39b7a4039eddc3fbceb7bbcf7a7ecf68d5ad2bfe5f0a9f"]
 	, php: ["php-native","2b4a91a2d93aa17580ee925a1a6e28b8f294b621d75a9b9468d34605d92f58b2"]
+	, wit: ["wit-wasi","9bbd020606f193ba8a5aa203101a76c15222efa5c7494ccd2f1f4b89c8fd26a9"]
 };
 /**
  * Validate both sets of original build, receipt and public API identities without borrowing a sibling target.

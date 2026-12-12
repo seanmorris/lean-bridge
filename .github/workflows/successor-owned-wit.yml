@@ -7,6 +7,7 @@ jobs:
     if: >-
       github.event.ref_type == 'tag' &&
       (github.event.ref == format('ci/vo1224-unified-owned-wit/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-owned-wit/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-recursive-wit/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-native-functions/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-repaired-native-functions/{0}', github.sha))
@@ -43,6 +44,7 @@ jobs:
             !/*/
             /src/
             /schema/
+            /config/
             /site/
             /scripts/
             /tests/helpers/
@@ -105,8 +107,11 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          if [[ "$REPAIR" == true ]]; then
+          if [[ "$REPAIR" == true && "$FUNCTIONS" == true ]]; then
             node ../verifier/scripts/qualify-successor-native-functions.mjs --repair . --preflight
+          elif [[ "$REPAIR" == true ]]; then
+            node ../verifier/scripts/qualify-successor-owned-wit.mjs --repair . --preflight
+            node --test ../verifier/tests/helpers/repaired-managed-owner-checks.mjs
           elif [[ "$FUNCTIONS" == true ]]; then
             ln -s "$PWD/node_modules" ../function-harness/node_modules
             node ../verifier/scripts/qualify-successor-native-functions.mjs . ../function-harness --preflight
@@ -133,8 +138,10 @@ jobs:
           export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
-          if [[ "$REPAIR" == true ]]; then
+          if [[ "$REPAIR" == true && "$FUNCTIONS" == true ]]; then
             node ../verifier/scripts/qualify-successor-native-functions.mjs --repair . "$GITHUB_WORKSPACE/results"
+          elif [[ "$REPAIR" == true ]]; then
+            node ../verifier/scripts/qualify-successor-owned-wit.mjs --repair . "$GITHUB_WORKSPACE/results"
           elif [[ "$FUNCTIONS" == true ]]; then
             node ../verifier/scripts/qualify-successor-native-functions.mjs . ../function-harness "$GITHUB_WORKSPACE/results"
           elif [[ "$RECURSIVE" == true ]]; then
