@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate,fieldPackages,successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {checkFieldBuilds,frozenFieldVerifier,npmFieldInputs} from "../scripts/lib/successor-npm-fields.mjs";
 import {installedArtifactName} from "../scripts/lib/candidate-installed-origin.mjs";
 import {npmExchangeArtifact} from "../scripts/lib/successor-npm-exchange-origin.mjs";
@@ -45,6 +46,10 @@ test("successor field jobs reject sibling suites, historical comparisons, mixed 
 	const options={pkg: "compounds",verifier: "a".repeat(40),builds: [{path: "ordinary-source"},{path: "reviewed-ir"}]};
 	const c={candidate: successorNpmProduct,verifier: options.verifier,results: {compounds: options.builds},failures: []};
 	checkFieldBuilds(c,options);
+	const repaired={...c,candidate: workshopPackageProduct};
+	checkFieldBuilds(repaired,{...options,repair: true});
+	assert.throws(()=>checkFieldBuilds(repaired,options));assert.throws(()=>checkFieldBuilds(c,{...options,repair: true}));
+	assert.throws(()=>checkFieldBuilds(repaired,{...options,repair: true,frozen: true}));
 	for(const bad of [{...c,results: {...c.results,lists: []}},{...c,results: {compounds: options.builds.slice(1)}},{...c,failures: ["compounds/second"]},{...c,verifier: frozenFieldVerifier},{...c,candidate: corpusCandidate}])
 		assert.throws(()=>checkFieldBuilds(bad,options));
 	const old={candidate: corpusCandidate,verifier: frozenFieldVerifier,failures: [],results: Object.fromEntries(Object.keys(fieldPackages).map(k=>[k,k==="compounds"?options.builds:[]]))};

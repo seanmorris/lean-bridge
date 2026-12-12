@@ -15,5 +15,7 @@ export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
 mkdir -p "$GITHUB_WORKSPACE/npm-fields"
 dest="$GITHUB_WORKSPACE/npm-fields/$1"
 verifier="$GITHUB_WORKSPACE/verifier/scripts"
-node "$verifier/run-candidate-npm-corpus.mjs" "$PWD" "$dest" npm-fields --successor "$1"
-node "$verifier/run-successor-npm-field-clients.mjs" "$PWD" "$1" "$dest"
+mode=${FIELD_MODE:---successor}
+case "$mode" in --successor|--repair) ;; *) exit 2 ;; esac
+node "$verifier/run-candidate-npm-corpus.mjs" "$PWD" "$dest" npm-fields "$mode" "$1"
+node "$verifier/run-successor-npm-field-clients.mjs" "$PWD" "$1" "$dest" "$mode"

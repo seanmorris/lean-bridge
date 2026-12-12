@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkCorpusBuild,corpusCandidate,fieldPackages,successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {npmContractArchive,npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {checkFieldCalls,checkJsFieldComparisons,npmFieldCallers} from "./candidate-npm-field-positions.mjs";
 import {runDependentConsumers} from "./candidate-dependent-install.mjs";
@@ -23,12 +24,13 @@ export const frozenFieldVerifier="9bb9be3084e9d1a17c8a6597a2133af660360ed1";
  * @param options.verifier - Reviewed workflow commit.
  * @param options.builds - Both route summaries recovered from independently rebuilt packages.
  * @param options.frozen - Allow the historical five-suite control, without successor credit.
+ * @param options.repair - Select the repaired product's own two builds.
  */
-export function checkFieldBuilds(comparison,{pkg,verifier,builds,frozen=false})
+export function checkFieldBuilds(comparison,{pkg,verifier,builds,frozen=false,repair=false})
 {
 	assert.ok(Object.hasOwn(fieldPackages,pkg));assert.match(verifier,/^[0-9a-f]{40}$/u);
 	assert.deepEqual(comparison.failures,[]);
-	assert.deepEqual([comparison.candidate,comparison.verifier],[frozen?corpusCandidate:successorNpmProduct,verifier]);
+	assert.ok(!(frozen&&repair));assert.deepEqual([comparison.candidate,comparison.verifier],[frozen?corpusCandidate:repair?workshopPackageProduct:successorNpmProduct,verifier]);
 	if(frozen)
 	{assert.equal(verifier,frozenFieldVerifier);assert.deepEqual(Object.keys(comparison.results).sort(),Object.keys(fieldPackages).sort());}
 	else assert.deepEqual(Object.keys(comparison.results),[pkg]);
@@ -63,9 +65,10 @@ export async function npmFieldInputs(pkg,blob)
  * @param options.inputs - Verified author, JavaScript and strict TypeScript source identities.
  * @param options.verifier - Commit that produced the upload.
  * @param options.frozen - Diagnostic mode; it cannot produce a successor receipt.
+ * @param options.repair - Require the same suite on the repaired release, never on a historical control.
  * @param hosted - Existing hosted by-name results for independent replay, absent when first exercising the hosts.
  */
-export async function inspectNpmFieldSuite({folder,pkg,load,lock,inputs,verifier,frozen=false},hosted)
+export async function inspectNpmFieldSuite({folder,pkg,load,lock,inputs,verifier,frozen=false,repair=false},hosted)
 {
 	const hash=x=>sha256(canonicalJson(x)),originals={},rows=[],{original,sources}=inputs;
 	if(frozen)assert.equal(hosted,undefined);
@@ -85,7 +88,7 @@ export async function inspectNpmFieldSuite({folder,pkg,load,lock,inputs,verifier
 		originals[pass]={tap: sha256(await readFile(join(dir,"run.tap"))),report: sha256(raw)};
 	}
 	const summary=await readFile(join(folder,"comparison.json")),comparison=JSON.parse(summary);
-	assert.equal(summary.toString(),canonicalJson(comparison));checkFieldBuilds(comparison,{pkg,verifier,builds,frozen});
+	assert.equal(summary.toString(),canonicalJson(comparison));checkFieldBuilds(comparison,{pkg,verifier,builds,frozen,repair});
 	const seen=new Set(),calls={};
 	for(const [i,b] of builds.entries())
 	{

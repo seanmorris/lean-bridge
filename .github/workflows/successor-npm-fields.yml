@@ -4,13 +4,14 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-records/{0}', github.sha))
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'Installed successor nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'Installed successor checked callbacks in five npm hosts' || 'Installed successor collection fields in five npm hosts' }}
+    if: github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-repaired-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-records/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-fields/') && 'Install repaired collection fields across five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'Installed successor nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'Installed successor checked callbacks in five npm hosts' || 'Installed successor collection fields in five npm hosts' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
       NPM_GATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'records' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'checked' || 'fields' }}
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-fields/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      FIELD_MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-fields/') && '--repair' || '--successor' }}
       LEAN_NUM_THREADS: "1"
       EMCC_CORES: "2"
       LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
@@ -75,7 +76,7 @@ jobs:
             done
           else
             for suite in lists compounds aliases variants recursive; do
-              node ../verifier/scripts/run-successor-npm-field-clients.mjs "$PWD" "$suite" --preflight
+              node ../verifier/scripts/run-successor-npm-field-clients.mjs "$PWD" "$suite" --preflight "$FIELD_MODE"
             done
           fi
           bash scripts/bootstrap-toolchains.sh

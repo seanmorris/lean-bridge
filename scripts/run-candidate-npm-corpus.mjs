@@ -9,8 +9,9 @@ import { checkCorpusBuild,corpusCandidate,npmBatches,successorNpmProduct } from 
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [candidateDir,dest,lane="npm-corpus",mode,field,...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length && (!mode||(mode==="--successor"&&(lane==="npm-corpus"||lane==="npm-fields"))||(mode==="--repair"&&lane==="npm-corpus")));
-if(field)assert.ok(mode==="--successor"&&lane==="npm-fields"&&Object.hasOwn(npmBatches[lane],field));
+assert.ok(candidateDir && dest && !extra.length && (!mode||(["--repair","--successor"].includes(mode)&&["npm-corpus","npm-fields"].includes(lane))));
+if(field)assert.ok(["--successor","--repair"].includes(mode)&&lane==="npm-fields"&&Object.hasOwn(npmBatches[lane],field));
+if(mode==="--repair"&&lane==="npm-fields")assert.ok(field,"Select the single repaired field suite for this upload");
 const product=mode==="--repair"?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 assert.ok(Object.hasOwn(npmBatches,lane)); const corpusPackages = npmBatches[lane];
 const cwd = await realpath(candidateDir), output = resolve(dest);
