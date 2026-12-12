@@ -129,7 +129,7 @@ export function checkExchangeParity(managed,portable)
 }
 
 export const portableBaseRun=48943098262,portableBaseJob=150532506763;
-export const portableBaseDigest="6a6085d09268dd68eb30e1b080f863a38cf5ab452dff0c7c1b6bb24f03902b3c";
+export {portableBaseDigest} from "./successor-portable-resume.mjs";
 /**
  * The field preparation failed after all three installed Ticket callers finished. A failure
  * in an earlier step, an incomplete caller, or a populated field upload is a different case.

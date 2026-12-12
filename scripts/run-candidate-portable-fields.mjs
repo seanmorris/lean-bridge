@@ -10,7 +10,9 @@ import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mj
 import {exchangeBindingHash,managedExchangeContract} from "./lib/candidate-exchange-placements.mjs";
 import {portableFieldSites} from "./lib/candidate-portable-fields.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+import {portableResumeInput} from "./lib/successor-portable-resume.mjs";
+
+const args=process.argv.slice(2),resumed=args[0]==="--resumed",successor=resumed||args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
 const [checkout,host,inbox,dest,...rest]=successor?args.slice(1):args;
 const descriptors={python: ["pypi","py"],ruby: ["rubygems","rb"],rust: ["cargo","rs"]};
 assert.ok(checkout && !rest.length && (host==="--preflight"?!inbox && !dest:inbox && dest && Object.hasOwn(descriptors,host)));
@@ -25,7 +27,11 @@ for(const [h,[,ext]] of Object.entries(descriptors))
 if(successor&&host==="--preflight")
 {managedExchangeContract(ir);console.log("Verified successor field contract, all three public programs and installed-consumer helpers");process.exit(0);}
 const donorRaw=await readFile(successor?join(inbox,"field-input.json"):new URL("../docs/evidence/candidate-226b7fe8/portable-exchange.json",import.meta.url)),donor=JSON.parse(donorRaw),original=sha256(donorRaw);
-if(successor)assert.deepEqual([donor.scope,donor.candidate,donor.verifier],["same-job-portable-exchange",candidate,process.env.GITHUB_SHA]);
+if(resumed){
+	const parent=JSON.parse(await readFile(new URL("../docs/evidence/successor-c601940/portable-exchange-base-hosted.json",import.meta.url)));
+	assert.deepEqual(donor,portableResumeInput(parent,process.env.GITHUB_SHA));
+}
+else if(successor)assert.deepEqual([donor.scope,donor.candidate,donor.verifier],["same-job-portable-exchange",candidate,process.env.GITHUB_SHA]);
 else
 {
 	assert.equal(original,"488bef48665b43f547efa3835191e8d989058b831ae82772b9f16d5e4f122192");

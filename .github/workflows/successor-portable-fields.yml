@@ -1,0 +1,106 @@
+name: Install portable field callers from the original exchange uploads
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fields:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-portable-fields/{0}', github.sha) }}
+    name: Relocate the retained wheel gem and crate without rebuilding Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_NUM_THREADS: "1"
+      CARGO_BUILD_JOBS: "1"
+    steps:
+      - name: Check out verifier and exact exchange receipt
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/successor-c601940/portable-exchange-base-hosted.json
+      - name: Check out original downstream helpers
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-python@v6
+        id: py312
+        with:
+          python-version: '3.12.16'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Prepare only the original downstream runtimes
+        shell: bash
+        working-directory: candidate
+        env:
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/restore-successor-portable-handoffs.mjs --preflight
+          node ../verifier/scripts/run-candidate-portable-fields.mjs --resumed "$PWD" --preflight
+          bash scripts/bootstrap-rust-ci.sh
+          "$PY311" -m pip download --no-cache-dir --no-deps --only-binary=:all: -d build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
+          {
+            echo "LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312")"
+            echo "LEAN_BRIDGE_RUBY=$(command -v ruby)"
+            echo "LEAN_BRIDGE_RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc"
+            echo "LEAN_BRIDGE_CARGO=$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          } >> "$GITHUB_ENV"
+      - name: Restore the original authenticated handoffs and Cargo dependency set
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node verifier/scripts/restore-successor-portable-handoffs.mjs "$RUNNER_TEMP/exchange"
+      - name: Install and move all three field applications
+        shell: bash
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/field-results"
+          mkdir "$out"
+          cp "$RUNNER_TEMP/exchange/field-input.json" "$out/"
+          failed=0
+          for host in python ruby rust; do
+            node ../verifier/scripts/run-candidate-portable-fields.mjs --resumed "$PWD" "$host" "$RUNNER_TEMP/exchange" "$out/$host" || failed=1
+          done
+          exit "$failed"
+      - name: Retain the three relocated caller reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-fields-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: field-results/
+          retention-days: 30
+          if-no-files-found: error
