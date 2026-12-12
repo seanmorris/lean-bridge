@@ -160,7 +160,12 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 
 const checkFailure = async (browser, url, validate, identity) => {
 	let failing = true;
-	const state = await openPage(browser, url, route => failing ? route.fulfill({ status: 404, body: "Missing test WASM asset" }) : route.continue());
+	const deliveries = [];
+	const state = await openPage(browser, url, route => {
+		deliveries.push([new URL(route.request().url()).pathname, failing ? "injected-404" : "network"]);
+		return failing ? route.fulfill({ status: 404, body: "Missing test WASM asset" }) : route.continue();
+	});
+	let phase = "injected failure";
 	try
 	{
 		await state.page.goto(url);
@@ -168,6 +173,7 @@ const checkFailure = async (browser, url, validate, identity) => {
 		assert.notEqual(await state.page.locator("#result").textContent(), "");
 		assert.equal(await state.page.evaluate(() => globalThis.corpusResult), undefined);
 		failing = false;
+		phase = "reload after removing the injected failure";
 		await state.page.reload();
 		await ready(state.page);
 		await observation(state.page, browser, validate, { ...identity, phase: "failure-recovery" });
@@ -175,6 +181,21 @@ const checkFailure = async (browser, url, validate, identity) => {
 		assert.deepEqual(state.errors, []);
 		assert.deepEqual(state.foreignRequests, []);
 		return true;
+	}
+	catch(cause)
+	{
+		// A wedged renderer must not block the error report. Preserve the original failing assertion.
+		let timer;
+		const dom = await Promise.race([
+			state.page.evaluate(() => ({
+				status: document.querySelector("#result")?.dataset.status ?? null
+				, text: document.querySelector("#result")?.textContent?.slice(0,180) ?? null
+				, lifecycle: globalThis.corpusLifecycle ?? null
+			})).catch(error => ({ unavailable: error.message }))
+			, new Promise(resolve => { timer = setTimeout(() => resolve({ unavailable: "renderer did not respond within 2s" }), 2_000); })
+		]).finally(() => clearTimeout(timer));
+		const detail = { phase, dom, deliveries: deliveries.slice(-12), assets: state.assets.map(a => [a.path, a.status]), errors: state.errors.slice(-6) };
+		throw new Error("Installed browser failure/recovery: " + JSON.stringify(detail), { cause });
 	}
 	finally
 	{ await state.context.close(); }
