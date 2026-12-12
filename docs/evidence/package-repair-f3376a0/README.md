@@ -84,3 +84,25 @@ done
 node scripts/check-repaired-proof-control.mjs "$PRODUCT" "$LEAN_PREFIX" \
   "$scratch/first" "$scratch/second" "$OUTPUT"
 ```
+
+## Replaying the JVM and npm corpus
+
+For Java and Kotlin, the application POM names one component. Maven must select the Kotlin standard library and annotations transitively. Set `LEAN_BRIDGE_JAVA` and `LEAN_BRIDGE_JAVAC` to the JDK 22 executables, and `LEAN_BRIDGE_MAVEN` to the Maven executable. The verifier uses a private repository for each install. Prepare its third-party feed in writable scratch space:
+
+```sh
+export LEAN_BRIDGE_PACKET_MAVEN_FEED="$scratch/third-party.tar.gz"
+node scripts/prepare-candidate-jvm-maven-feed.mjs "$LEAN_BRIDGE_PACKET_MAVEN_FEED"
+node scripts/check-successor-jvm-corpus.mjs "$PRODUCT" "$scratch/maven.json" --repair
+```
+
+The feed contains no Lean Bridge artifacts. The checker gets each JAR and POM from the [repaired Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/48962778811/job/150595584305). It authenticates both builds, reinstalls all six releases offline, and compares the installed bytes with the Java and Kotlin reports.
+
+For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. The downstream job installs each component **by name**; the runtime must arrive as a dependency. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
+
+```sh
+node scripts/check-successor-npm-corpus.mjs "$scratch/npm-build.json" --repair
+node scripts/check-repaired-npm-clients.mjs "$PRODUCT" "$scratch/npm-build.json" \
+  "$CLIENT_RUN_ID" "$CLIENT_JOB_ID" "$scratch/npm-clients.json"
+```
+
+Use the first-attempt downstream run and job IDs for `CLIENT_RUN_ID` and `CLIENT_JOB_ID`, not the build job IDs. Both verifiers require completed jobs and read access to their GitHub Actions artifacts. Give `TMPDIR` room for the original upload and one expanded build. Generating the build receipt alone does not add npm coverage.
