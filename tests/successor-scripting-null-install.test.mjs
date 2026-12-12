@@ -7,6 +7,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkNamedNullInstall,namedNullWheelReport} from "../scripts/lib/successor-scripting-null-install.mjs";
 import {successorScriptingNullPositions} from "../scripts/lib/successor-scripting-null-positions.mjs";
 import {checkScriptingNullInputs,checkScriptingNullBuildRoots} from "../scripts/lib/repaired-scripting-null-inputs.mjs";
+import {checkFreshScriptingNull} from "../scripts/lib/repaired-scripting-null-installs.mjs";
 
 test("reopened HostNull uploads establish thirty positions, without substituting sibling installers",()=>{
 	const path="docs/evidence/successor-c601940/scripting-host-null-hosted.json";let bytes;
@@ -16,6 +17,17 @@ test("reopened HostNull uploads establish thirty positions, without substituting
 	{if(e.code!=="ENOENT")throw e;bytes=execFileSync("git",["show","HEAD:"+path]);}
 	assert.equal(sha256(bytes),"1240934f7863deb905896dc0122e15720db7180f71d1cb73a2dbde991a7b9476");
 	const r=JSON.parse(bytes),keys=successorScriptingNullPositions(r);
+	assert.throws(()=>successorScriptingNullPositions(r,true));
+	const row=r.rows[0],fresh={python: row.runs.python,ruby: [row.runs.ruby],perl: row.runs.perl.map(v=>({row: v,proof: row.resolver.reports[v.resolution],tools: row.resolver.tools}))};
+	// Use the hosted observations as a validator fixture only, never as an independent receipt.
+	checkFreshScriptingNull(row,fresh);
+	for(const change of [
+		v=>{v.python.reverse();}
+		, v=>{v.ruby[0].relocated.api="outside/gem";}
+		, v=>{v.perl.pop();}
+		, v=>{v.perl[1].row.mode=v.perl[0].row.mode;}
+		, v=>{v.perl[0].proof.requested=["LeanBridge::Runtime"];}
+	]) {const bad=structuredClone(fresh);change(bad);assert.throws(()=>checkFreshScriptingNull(row,bad));}
 	const trees=Object.fromEntries(r.rows.map(row=>[row.route,row.builds[0].tree])),{inputs,reviewSha}=r.rows[0];
 	checkScriptingNullInputs(inputs,trees,reviewSha);assert.throws(()=>checkScriptingNullInputs(inputs,{...trees,ordinary: trees.reviewed},reviewSha));
 	for(const k of Object.keys(inputs))assert.throws(()=>checkScriptingNullInputs({...inputs,[k]: "0".repeat(64)},trees,reviewSha));

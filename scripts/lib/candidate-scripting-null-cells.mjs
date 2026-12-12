@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 import {scriptingPositions,scriptingRoutes,scriptingExtensions} from "./candidate-scripting-null-author.mjs";
 import {scriptingOrigin,checkScriptingLanguageReceipt} from "./candidate-scripting-null-replay.mjs";
@@ -40,7 +41,7 @@ export function installedScriptingNullPositions(r)
 	{
 		const {route,inputs,reviewSha,builds,runs,tools,packages}=row,up=r.hosted.uploads[route];
 		assert.ok(Number.isSafeInteger(up.id) && up.id>0 && Number.isSafeInteger(up.bytes) && up.bytes>0 && up.bytes<=240*1024**2);assert.match(up.digest,/^sha256:[a-f0-9]{64}$/u);
-		const comparison={schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,inputs,reviewSha,builds,runs,tools};
+		const comparison={schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,inputs,reviewSha,builds,runs,tools,...r.candidate===workshopPackageProduct?{roots: row.roots}:{}};
 		assert.equal(digest(comparison),row.comparison);
 		assert.equal(reviewSha,"8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633");assert.equal(builds.length,2);assert.deepEqual(builds[0],builds[1]);
 		const archives=[packages.python.archive,packages.ruby.archive,packages.perl.component.archive,packages.perl.runtime.archive];assert.equal(new Set(archives).size,4);

@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {installedScriptingNullPositions} from "./candidate-scripting-null-cells.mjs";
-import {scriptingNullProducer} from "./candidate-scripting-null-replay.mjs";
+import {repairedScriptingNullProducer,scriptingNullProducer} from "./candidate-scripting-null-replay.mjs";
+import {checkScriptingNullInputs,checkScriptingNullBuildRoots} from "./repaired-scripting-null-inputs.mjs";
+import {checkFreshScriptingNull} from "./repaired-scripting-null-installs.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkNamedNullInstall} from "./successor-scripting-null-install.mjs";
 import {checkCpanResolution} from "./successor-perl-corpus.mjs";
 
@@ -12,13 +15,21 @@ import {checkCpanResolution} from "./successor-perl-corpus.mjs";
  * an old, direct-archive or sibling-route install for any of the sixteen Perl observations.
  *
  * @param r - Independently replayed successor receipt.
+ * @param [repair] - Require the repaired producer, four fresh builds and separate stock executions.
  */
-export function successorScriptingNullPositions(r)
+export function successorScriptingNullPositions(r,repair=false)
 {
-	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.hosted.attempt,r.hosted.conclusion],[1,"successor-stock-scripting-host-null",successorNpmProduct,scriptingNullProducer,1,"success"]);
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.hosted.attempt,r.hosted.conclusion],[1,(repair?"repaired":"successor")+"-stock-scripting-host-null",repair?workshopPackageProduct:successorNpmProduct,repair?repairedScriptingNullProducer:scriptingNullProducer,1,"success"]);
 	assert.ok([r.hosted.run,r.hosted.job].every(n=>Number.isSafeInteger(n)&&n>0));assert.match(r.log,/^[a-f0-9]{64}$/u);
 	assert.deepEqual(Object.keys(r.hosted.uploads).sort(),["ordinary","reviewed"]);assert.notEqual(r.hosted.uploads.ordinary.id,r.hosted.uploads.reviewed.id);
 	const keys=installedScriptingNullPositions(r);
+	if(repair)
+	{
+		checkScriptingNullBuildRoots(Object.fromEntries(r.rows.map(v=>[v.route,v.roots])));
+		const trees=Object.fromEntries(r.rows.map(v=>[v.route,v.builds[0].tree]));
+		for(const v of r.rows)
+		{checkScriptingNullInputs(v.inputs,trees,v.reviewSha);checkFreshScriptingNull(v,v.fresh);}
+	}
 	for(const {runs,packages,resolver,tools,builds} of r.rows)
 	{
 		for(const [i,v] of runs.python.entries())

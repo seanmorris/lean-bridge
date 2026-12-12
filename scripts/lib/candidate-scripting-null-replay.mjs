@@ -7,6 +7,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {assertCheckedRecordPerlIdentity} from "../../tests/helpers/checked-record-perl-install.mjs";
 import {corpusCandidate,successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkNamedNullInstall} from "./successor-scripting-null-install.mjs";
 import {checkCpanResolution} from "./successor-perl-corpus.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
@@ -17,6 +18,7 @@ import {checkScriptingNullOutput} from "./candidate-scripting-null-clients.mjs";
 
 export const scriptingOrigin={verifier: "16494a6caf34758883838de71119d571500620ad",run: 48151408331,job: 147779211512};
 export const scriptingNullProducer="e1bbf3be1fb6c8247dc9ee3acd2e20d2375fc1bf";
+export const repairedScriptingNullProducer="7b920ae059dc7b30808c18024d4eb7d35ad84c58";
 const digest=o=>sha256(canonicalJson(o)),json=async p=>{const b=await readFile(p),o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
 const hash=x=>assert.match(x,/^[a-f0-9]{64}$/u);
 /**
@@ -52,14 +54,22 @@ export function checkScriptingLanguageReceipt(p,v,pkg,caller,version)
  * @param opts.blob - Exact candidate source reader.
  * @param opts.events - Timestamp-stripped producer events.
  * @param [opts.successor] - Require the fixed successor and all three stock resolution paths.
+ * @param [opts.repair] - Require the repaired product and the four independent build paths in this route.
  */
-export async function replayScriptingNullRoute({root,route,cwd,blob,events,successor=false})
+export async function replayScriptingNullRoute({root,route,cwd,blob,events,successor=false,repair=false})
 {
 	const c=await json(join(root,"comparison.json")),{load,inputs,review,reviewSha,callers,semantic,configure}=await scriptingNullAuthor(cwd,blob);
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs"),{readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 	const expectedEvent=s=>assert.deepEqual(events.filter(e=>e===s),[s]);
 	expectedEvent(route+" verified scripting HostNull "+digest(c));
-	assert.deepEqual([c.schemaVersion,c.route,c.verifier,c.candidate,c.inputs,c.reviewSha],[1,route,successor?scriptingNullProducer:scriptingOrigin.verifier,successor?successorNpmProduct:corpusCandidate,inputs,reviewSha]);
+	assert.ok(!repair||successor);
+	assert.deepEqual([c.schemaVersion,c.route,c.verifier,c.candidate,c.inputs,c.reviewSha],[1,route,repair?repairedScriptingNullProducer:successor?scriptingNullProducer:scriptingOrigin.verifier,repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate,inputs,reviewSha]);
+	if(repair)
+	{
+		assert.deepEqual(c.roots.map(r=>r.pass),["first","second"]);
+		const lines=c.roots.map(r=>route+" "+r.pass+" independent scripting build "+digest(r));
+		assert.deepEqual(events.filter(e=>e.startsWith(route+" ")&&e.includes(" independent scripting build ")),lines);
+	}
 	const scratch=await mkdtemp(join(tmpdir(),"lb-scripting-null-source-"));let project;
 	try
 	{project=await configure(join(scratch,"project"),route);}
@@ -121,5 +131,5 @@ export async function replayScriptingNullRoute({root,route,cwd,blob,events,succe
 	}
 	assert.equal(c.runs.perl.length,index);assert.deepEqual(await nativeArtifactPaths(root),files.sort());
 	packages.perl=Object.fromEntries(Object.entries(cpan).map(([role,{archive,manifest}])=>[role,{archive,manifest: digest(manifest),module: manifest.module,variants: manifest.prebuilt.map(v=>v.abi)}]));
-	return {route,comparison: digest(c),inputs,builds: c.builds,runtime: release.runtimeIdentity,reviewSha,packages,tools: c.tools,runs: c.runs,...successor?{resolver}:{}};
+	return {route,comparison: digest(c),inputs,builds: c.builds,runtime: release.runtimeIdentity,reviewSha,packages,tools: c.tools,runs: c.runs,...successor?{resolver}:{},...repair?{roots: c.roots}:{}};
 }
