@@ -10,9 +10,12 @@ import {npmCheckedVerifier} from "./lib/candidate-npm-contract-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {namedCallbackInputs,checkNamedCallbackClients} from "./lib/successor-npm-checked-clients.mjs";
 
-const [checkout,suite,dest,...rest]=process.argv.slice(2);assert.ok(dest&&!rest.length);
-const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",successorNpmProduct+":"+p);
-const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+
+const [checkout,suite,dest,mode,...rest]=process.argv.slice(2);assert.ok(dest&&!rest.length&&[undefined,"--successor","--repair"].includes(mode));
+const product=mode==="--repair"?workshopPackageProduct:successorNpmProduct;
+const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",product+":"+p);
+const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const inputs=await namedCallbackInputs(suite,blob),lock=JSON.parse(blob("package-lock.json")),load=p=>import(pathToFileURL(join(cwd,p)).href);
 if(dest==="--preflight")
 {console.log(suite+" original Lean, JS and independent strict TS sources verified");process.exit(0);}
@@ -20,7 +23,7 @@ const control=["--node-control","--browser-control"].includes(dest);
 const inspect=async folder=>{
 	const raw=await readFile(join(folder,"comparison.json")),comparison=JSON.parse(raw);
 	assert.equal(raw.toString(),canonicalJson(comparison));
-	assert.deepEqual([comparison.candidate,comparison.suite,comparison.verifier],[control?corpusCandidate:successorNpmProduct,suite,control?npmCheckedVerifier:process.env.GITHUB_SHA]);
+	assert.deepEqual([comparison.candidate,comparison.suite,comparison.verifier],[control?corpusCandidate:product,suite,control?npmCheckedVerifier:process.env.GITHUB_SHA]);
 	const r=await checkNamedCallbackClients({folder,inputs,lock,load,comparison,nodeOnly: dest==="--node-control"});clean();
 	if(control)
 	{

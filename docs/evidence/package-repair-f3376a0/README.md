@@ -147,6 +147,13 @@ node scripts/replay-successor-npm-fields.mjs SUITE 48967258329 150609761689 \
 
 The checker compares the component and caller with the earlier release and verifies that the chosen runtime matches the repaired core corpus. A field is counted only when a consumer reads or writes it through the installed package.
 
+The checked-callback batch is separate from those collection fields. It builds both author routes twice for `callback-checked-record` and `callback-subtype`. To verify the original sources and rehearse an offline install on a Linux checkout, substitute either suite name below. The rehearsal uses a historical archive and does not qualify the repair.
+
+```sh
+node scripts/run-successor-npm-checked-clients.mjs "$PRODUCT" callback-subtype --preflight --repair
+node scripts/run-successor-npm-checked-clients.mjs "$PRODUCT" callback-subtype --node-control --repair
+```
+
 ## Replaying the C# corpus
 
 The C# app declares exactly one package by its NuGet name and version. It restores from a local feed with no fallback, then builds and runs the original callers. Both authoring routes must agree across two clean builds. The repaired verifier restores each of the six original packages again with SDK 8.0.424, in a fresh consumer. It checks NuGet's resolved dependency graph and package hash, and reads the actual installed managed assembly, native libraries and component receipt.
