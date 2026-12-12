@@ -2,11 +2,13 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {portableExchangeHosts,portableExchangePositions} from "./candidate-portable-exchange.mjs";
 import {portableFieldFiles,portableFieldSites,checkPortableFieldRows} from "./candidate-portable-fields.mjs";
 import {portableResumeInput} from "./successor-portable-resume.mjs";
 
 export const portableExchangeProducer="3c2770efb2f4aa775bca40a64ae7428ade314dc5";
+export const repairedPortableExchangeProducer="b75fd7f20228e5e5e72edced3a2f0579bca2142d";
 export const portableFieldRepair="4772a11cde3f4cf3ad13035444cd92725e4cc3fe";
 /**
  * Apply the same observations to a new downstream-only job after binding its inputs to the original producer.
@@ -28,10 +30,11 @@ export function restoredPortableFields(parent,reports,programs,exchange)
  * @param reports - Fresh portable field reports.
  * @param programs - Field program sources from the immutable verifier.
  * @param exchange - Product sources for the ordinary exchange call, observer and Ticket program.
+ * @param [repair] - Use only the repaired product and its separately pinned two-build producer.
  */
-export function successorPortableFields(input,callers,reports,programs,exchange)
+export function successorPortableFields(input,callers,reports,programs,exchange,repair=false)
 {
-	assert.deepEqual([input.scope,input.candidate,input.verifier],["same-job-portable-exchange",successorNpmProduct,portableExchangeProducer]);
+	assert.deepEqual([input.scope,input.candidate,input.verifier],["same-job-portable-exchange",repair?workshopPackageProduct:successorNpmProduct,repair?repairedPortableExchangeProducer:portableExchangeProducer]);
 	return inspectPortableFields(input,callers,reports,programs,exchange);
 }
 /**

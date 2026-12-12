@@ -7,7 +7,8 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableExchangeHosts} from "../scripts/lib/candidate-portable-exchange.mjs";
 import {portableFieldFiles,checkPortableFieldReport} from "../scripts/lib/candidate-portable-fields.mjs";
 import {successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
-import {portableExchangeProducer,portableFieldRepair,restoredPortableFields,successorPortableFields} from "../scripts/lib/successor-portable-exchange.mjs";
+import {portableExchangeProducer,repairedPortableExchangeProducer,portableFieldRepair,restoredPortableFields,successorPortableFields} from "../scripts/lib/successor-portable-exchange.mjs";
+import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {portableResumeInput} from "../scripts/lib/successor-portable-resume.mjs";
 
 const read=async path=>{
@@ -30,6 +31,14 @@ test("each relocated field caller uses the same release and interpreter as its e
 		Object.assign(reports[host],{candidate: input.candidate,verifier: input.verifier,original: sha256(canonicalJson(input))});
 	}
 	const check=(c,r)=>successorPortableFields(input,c,r,programs,exchange),result=check(donor.callers,reports);
+	// Routing controls only: neither the earlier producer nor earlier field reports authenticate a repair.
+	const changed={...input,candidate: workshopPackageProduct,verifier: repairedPortableExchangeProducer};
+	assert.throws(()=>successorPortableFields(input,donor.callers,reports,programs,exchange,true));
+	assert.throws(()=>successorPortableFields(changed,donor.callers,reports,programs,exchange,true));
+	const rebound=structuredClone(reports);
+	for(const row of Object.values(rebound))Object.assign(row,{candidate: changed.candidate,verifier: changed.verifier,original: sha256(canonicalJson(changed))});
+	assert.deepEqual(successorPortableFields(changed,donor.callers,rebound,programs,exchange,true),result);
+	assert.throws(()=>successorPortableFields(changed,donor.callers,rebound,programs,exchange));
 	assert.equal(result.positions.length,72);assert.equal(result.commonOutput,reference.groups.jvm.rows.reviewed.facts.java.runs[1]);
 	for(const mutate of [r=>{delete r.ruby;},r=>{r.rust.original="0".repeat(64);},r=>{r.python.rows.reviewed.floors.pop();},r=>{r.ruby.rows.reviewed.archive=r.ruby.rows.ordinary.archive;},r=>{r.rust.rows.ordinary.floors[0].details.vendor="0".repeat(64);},r=>{r.ruby.rows.reviewed.floors[0].runs.pop();},r=>{r.python.rows.ordinary.floors[0].runs[1]="0\n";}])
 	{

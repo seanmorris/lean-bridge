@@ -19,12 +19,12 @@ import {fieldFiles} from "./lib/candidate-managed-fields.mjs";
 import {managedExchangeProducer,repairedManagedExchangeProducer,successorManagedFields} from "./lib/successor-managed-exchange.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {portableFieldFiles} from "./lib/candidate-portable-fields.mjs";
-import {portableExchangeProducer,successorPortableFields} from "./lib/successor-portable-exchange.mjs";
+import {portableExchangeProducer,repairedPortableExchangeProducer,successorPortableFields} from "./lib/successor-portable-exchange.mjs";
+import {checkPortableTicketAuthor} from "./lib/repaired-portable-ticket-inputs.mjs";
 import {portableBaseJob,portableBaseObservation,portableBaseRun,portableBaseSteps,successorExchangeObservation} from "./lib/successor-exchange-observations.mjs";
 
 const args=process.argv.slice(2),repair=args[0]==="--repair",baseOnly=args[0]==="--successor-exchange-only",successor=repair||baseOnly||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,dest,mode,...extra]=successor?args.slice(3):args,portable=mode==="--portable";assert.ok(checkout && dest && !extra.length && (portable || mode===undefined));
-if(repair)assert.ok(!portable);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),{prepareStagedQuoteProject}=await load("tests/helpers/staged-quote-project.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
@@ -34,7 +34,7 @@ const groups={dotnet: ["dotnet"],php: ["php-native"],jvm: ["java","kotlin"]},tit
 	, php: "ordinary and reviewed Composer consumers forward application functions and exchange Tickets"
 	, dotnet: "both NuGet author routes forward application delegates and exchange distinct Tickets"
 };
-const uri=successor?{verifier: repair?repairedManagedExchangeProducer:portable?portableExchangeProducer:managedExchangeProducer,run: Number(args[1]),job: Number(args[2])}:portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
+const uri=successor?{verifier: portable?(repair?repairedPortableExchangeProducer:portableExchangeProducer):(repair?repairedManagedExchangeProducer:managedExchangeProducer),run: Number(args[1]),job: Number(args[2])}:portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
 if(successor)assert.ok([uri.run,uri.job].every(n=>Number.isSafeInteger(n)&&n>0));
 if(baseOnly)assert.deepEqual([portable,uri.run,uri.job],[true,portableBaseRun,portableBaseJob]);
 const hash=o=>sha256(canonicalJson(o)),parse=b=>{const o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
@@ -55,6 +55,7 @@ try
 		const config=parse(await readFile(join(dir,"lean-bridge.exports.json")));
 		const trees=portable?["4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952","51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"]:["57b8a53f10b5ebc8c8dd56d2209cfd538aa20f3daf4ec45cac015d541d8fa6eb","4be08cc3242eb81c31172c3f8e4b3b97c040708a9b42d7fe19589b49ca46f269"];
 		assert.equal(tree,trees[routes.indexOf(route)]);
+		if(repair&&portable)checkPortableTicketAuthor(route,tree,inputs);
 		assert.equal(source,"a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb");
 		const reviewed=route==="reviewed"?await readFile(join(dir,"api.binding-ir.json"),"utf8"):null;authors[route]={route,tree,source,config,reviewed};
 	}
@@ -191,8 +192,8 @@ if(successor&&!baseOnly)
 			once(group+" fields report "+hash(r));
 		}
 		assert.deepEqual(await nativeArtifactPaths(root),entries.sort());
-		const classify=portable?successorPortableFields:(...args)=>successorManagedFields(...args,repair);
-		return {parent: hash(declared),reports,...classify(declared,callers,reports,source,ticketSources)};
+		const classify=portable?successorPortableFields:successorManagedFields;
+		return {parent: hash(declared),reports,...classify(declared,callers,reports,source,ticketSources,repair)};
 	});
 	assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,list.total_count);
 }

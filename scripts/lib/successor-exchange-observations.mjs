@@ -10,7 +10,7 @@ import {portableExchangeHosts,portableExchangePositions,portableRustSource} from
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {managedExchangeProducer,repairedManagedExchangeProducer,successorManagedFields} from "./successor-managed-exchange.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
-import {portableExchangeProducer,portableFieldRepair,restoredPortableFields,successorPortableFields} from "./successor-portable-exchange.mjs";
+import {portableExchangeProducer,repairedPortableExchangeProducer,portableFieldRepair,restoredPortableFields,successorPortableFields} from "./successor-portable-exchange.mjs";
 import {portableResumeInput} from "./successor-portable-resume.mjs";
 
 const hash=o=>sha256(canonicalJson(o)),routes=["ordinary","reviewed"];
@@ -82,13 +82,12 @@ function checkLease(host,facts)
  *
  * @param family - Independently selected producer family.
  * @param r - Receipt reconstructed from the original hosted uploads.
- * @param [repair] - Authenticate the repaired managed product and its stock package resolution.
+ * @param [repair] - Authenticate the independent rebuilt managed or portable release.
  */
 export function successorExchangeObservation(family,r,repair=false)
 {
 	assert.ok(["managed","portable"].includes(family));const portable=family==="portable";
-	if(repair)assert.ok(!portable);
-	const verifier=repair?repairedManagedExchangeProducer:portable?portableExchangeProducer:managedExchangeProducer,files=portable?portableFieldFiles:fieldFiles;
+	const verifier=portable?(repair?repairedPortableExchangeProducer:portableExchangeProducer):(repair?repairedManagedExchangeProducer:managedExchangeProducer),files=portable?portableFieldFiles:fieldFiles;
 	const scope=family+"-exchange";
 	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.attempt,r.conclusion,r.unavailable],[1,(repair?"repaired-installed-":"successor-installed-")+scope,repair?workshopPackageProduct:successorNpmProduct,verifier,1,"success",[]]);
 	assert.ok([r.run,r.job].every(n=>Number.isSafeInteger(n)&&n>0));digest(r.log);
@@ -110,7 +109,7 @@ export function successorExchangeObservation(family,r,repair=false)
 		const ext=portableExchangeHosts[h][1],src=name=>product("structured-types/tariff-"+name+"."+ext);
 		tickets[h]={application: src("application-function"),observer: src("incoming-observer"),tickets: h==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs",verifier,portableRustSource):src("ticket-application")};
 	}
-	const rebuilt=portable?successorPortableFields(input,r.callers,r.fields.reports,programs,tickets):successorManagedFields(input,r.callers,r.fields.reports,programs,tickets,repair);
+	const classify=portable?successorPortableFields:successorManagedFields,rebuilt=classify(input,r.callers,r.fields.reports,programs,tickets,repair);
 	assert.deepEqual(r.fields,{parent: hash(input),reports: r.fields.reports,...rebuilt});
 	for(const route of routes)
 	{
