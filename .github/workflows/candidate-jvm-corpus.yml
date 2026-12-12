@@ -35,6 +35,8 @@ jobs:
             src
             ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-') && 'tests/helpers' || '' }}
             ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-') && 'tests/fixtures/candidate-jvm-packets' || '' }}
+            ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-fields/') && 'tests/fixtures/alias-consumers' || '' }}
+            ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-fields/') && 'tests/fixtures/variant-consumers' || '' }}
       - name: Check out the immutable PR candidate separately
         uses: actions/checkout@v6
         with:
