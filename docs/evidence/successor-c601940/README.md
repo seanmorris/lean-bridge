@@ -67,6 +67,8 @@ The [Cargo collection receipt](rust-collections-hosted.json) covers the same 21 
 
 The [Python collection receipt](python-collections-hosted.json) covers 21 fields on both routes. The [wheel job](https://github.com/seanmorris/lean-bridge/actions/runs/48944981060/job/150538538735) built twice and ran the installed caller on CPython 3.11.18 and 3.12.16. Each interpreter made 3,225 calls per route, including 119 rejected inputs. Ten of the 42 field positions had prior evidence, so this adds **32 new installed Python cases**.
 
+The [Ruby collection receipt](ruby-collections-hosted.json) verifies those 21 fields on both author routes in MRI 3.3.12. The [RubyGems job](https://github.com/seanmorris/lean-bridge/actions/runs/48946210042/job/150542524454) built twice; each installed caller made 3,225 calls, including 118 rejected inputs. Ten positions already had evidence. The other **32** are new.
+
 The [managed exchange job](https://github.com/seanmorris/lean-bridge/actions/runs/48942048030/job/150529091621) exercised Java, Kotlin, C# and native PHP against the same native component on each author route, packaged for Maven, NuGet and Composer. Its [receipt](managed-exchange-hosted.json) adds **96 installed cases**, 24 per host. The four public callers agreed on the returned values before and after relocation, including unsigned wraparound. They also tested callback expiry, retained closures, distinct Ticket identities, and recovery after a caller failure. Each host released its last lease at shutdown. Replay the seven original uploads with:
 
 ```sh
