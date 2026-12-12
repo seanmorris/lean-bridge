@@ -55,13 +55,22 @@ export async function stockWitClientTrial(options,spec)
 		for(const [id,c] of Object.entries(clients))
 		{
 			const exe=join(prefix,"bin",id),binary=sha256(await readFile(exe));assert.equal(binary,c.binary);
-			const report=JSON.parse(await clean(exe,[],cwd));c.stages[stage]={binary,...await finMappedProviders(report,prefix,root,row.providers)};
+			const stdout=await clean(exe,[],cwd);let report;
+			if(spec.parseOutput)
+			{
+				const value=spec.parseOutput(stdout),traced=await run(exe,[],cwd,{...runtime,LD_DEBUG: "libs"});
+				assert.equal(traced.stdout,stdout,"Loader observation changed the public outcome");
+				const loadedLibraries=[...traced.stderr.matchAll(/^\s*\d+:\s+calling init: (.+?)\s*$/gmu)].map(m=>m[1]);
+				report={...value,loadedLibraries};
+			}
+			else report=JSON.parse(stdout);
+			c.stages[stage]={binary,...await finMappedProviders(report,prefix,root,row.providers)};
 		}
 	};
 	await observe(installed,"installed");await rename(installed,moved);await assert.rejects(access(installed),{code: "ENOENT"});await observe(moved,"moved");
 	await mkdir(join(installed,"lib"),{recursive: true});
 	for(const name of Object.keys(row.providers))await link(join(moved,"lib",name),join(installed,"lib",name));
-	await observe(moved,"reoccupied");const trial={author,consumer: sha256(root),clients};spec.check(trial,row.providers);return trial;
+	await observe(moved,"reoccupied");const trial={author,consumer: sha256(root),clients};spec.check(trial,row.providers,row.route);return trial;
 }
 /**
  * Exercise both fixed-bound Fin clients with their original contract.

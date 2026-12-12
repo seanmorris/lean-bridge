@@ -34,7 +34,7 @@ export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite
 		{
 			const dir=join(route,pass),folder=join(root,dir),row=await suite.inspect(folder,route,join(root,route,"first/handoff"));
 			const raw=await readFile(join(folder,"trial.json")),trial=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(trial));
-			suite.check(trial,row.providers);trials.push(trial);const prefix=suite.label+" "+route+" "+pass+" ";
+			suite.check(trial,row.providers,route);trials.push(trial);const prefix=suite.label+" "+route+" "+pass+" ";
 			order.push(prefix+"started "+trial.author,prefix+"verified "+hash({row,trial}));
 			for(const f of ["trial.json","model.json","handoff/package-set-receipt.json","handoff/package-set-receipt.json.sha256"])inventory.push(join(dir,f));
 			if(pass==="first")

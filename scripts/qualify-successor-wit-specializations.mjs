@@ -12,12 +12,13 @@ import {prepareWitFinAuthor,witFinSettings,witFinTrees} from "./lib/candidate-wi
 import {finPrograms,finReview,finWitPositions,inspectWitFin} from "./lib/successor-wit-fin.mjs";
 import {stockFinWitTrial,stockWitClientTrial} from "./lib/successor-wit-fin-trial.mjs";
 import {witContainerFields} from "./lib/successor-wit-container-fields.mjs";
+import {directSubtypeWitSuite} from "./lib/successor-wit-direct-subtype.mjs";
 import {liveProduct as product,liveHarness as harness} from "./lib/successor-dependent-sdks.mjs";
 import {checkWitSpecialTrial,inspectWitSpecialPackage,witSpecialCaller,witSpecialConfig,witSpecialLean,witSpecialOutput,witSpecialPositions,witSpecialStem,witSpecialTrees} from "./lib/successor-wit-specializations.mjs";
 
-const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists","fields-wit-variants"].includes(suite));
-const fields=suite.startsWith("fields-wit-")?witContainerFields(suite.slice("fields-wit-".length)):null,fin=suite==="fixed-fin-wit";
-const label=fields?.label??(fin?"Fixed Fin WIT":"Specialized WIT"),trees=fields?.trees??(fin?witFinTrees:witSpecialTrees);
+const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists","fields-wit-variants","values-wit-subtype"].includes(suite));
+const stock=suite==="values-wit-subtype"?directSubtypeWitSuite:suite.startsWith("fields-wit-")?witContainerFields(suite.slice("fields-wit-".length)):null,fin=suite==="fixed-fin-wit";
+const label=stock?.label??(fin?"Fixed Fin WIT":"Specialized WIT"),trees=stock?.trees??(fin?witFinTrees:witSpecialTrees);
 const p=await realpath(checkout),h=await realpath(kit),preflight=destination==="--preflight",out=resolve(destination);process.chdir(p);
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=dir=>git(dir,"rev-parse","HEAD").toString().trim();
 const verifier=head(fileURLToPath(new URL("..",import.meta.url))),load=(dir,f)=>import(pathToFileURL(join(dir,f))),profile="wit-wasi";
@@ -27,22 +28,22 @@ clean();for(const f of ["src","schema","config","package.json","package-lock.jso
 const {buildCanonicalProject}=await load(p,"src/build/canonical-build.mjs"),{inspectLeanProject}=await load(p,"src/analyze/lean-project.mjs");
 const {retainPackageSetEvidence}=await load(p,"tests/helpers/package-set.mjs"),{installSpecializationConsumer,nativeSpecializationEnvironment}=await load(h,"tests/helpers/native-specialization-install.mjs"),{moveCopiedClient}=await load(h,"tests/helpers/copied-native-loader.mjs");
 const caller="tests/fixtures/specialization-consumers/wit-wasi.c",read=p0=>git(p,"show","HEAD:"+p0);
-const programs=fields?await fields.programs():fin?await finPrograms(read):null;
-if(!fin&&!fields)
+const fixedPrograms=fin?await finPrograms(read):null;
+if(!fin&&!stock)
 {assert.equal(sha256(read(caller)),witSpecialCaller);assert.deepEqual(await readFile(caller),read(caller));assert.equal(sha256(read(specializationFixture+"/Specialized.lean")),witSpecialLean);}
 const {pkgConfigArguments: pkgFlags}=await load(h,"tests/helpers/pkg-config-arguments.mjs"),{runCopied: run}=await load(h,"tests/helpers/copied-fixture-install.mjs");
 const env=nativeSpecializationEnvironment([profile]),rows=[],save=(f,value)=>writeFile(f,canonicalJson(value),{flag: "wx"});
 if(!preflight)await mkdir(out);
 for(const route of Object.keys(trees))
 {
-	const trials=[];let first;
+	const trials=[],programs=stock?await stock.programs(route):fixedPrograms;let first;
 	for(const pass of preflight?["preflight"]:["first","second"])
 	{
 		const author=await mkdtemp(join(tmpdir(),"wit-special-author-")),project=join(author,"project"),release=join(author,"release"),dir=join(out,route,pass),handoff=join(dir,"handoff");
 		let pkg;
 		try
 		{
-			if(fields)await fields.prepare(p,project,route,save);
+			if(stock)await stock.prepare(p,project,route,save);
 			else if(fin)
 			{await configureDirectFin(p,project,route,finReview(),witFinSettings);await prepareWitFinAuthor(project);}
 			else
@@ -60,7 +61,7 @@ for(const route of Object.keys(trees))
 		finally
 		{await rm(author,{recursive: true});}
 		await assert.rejects(access(author),{code: "ENOENT"});
-		const row=await (fields?.inspect??(fin?inspectWitFin:inspectWitSpecialPackage))(dir,route);
+		const row=await (stock?.inspect??(fin?inspectWitFin:inspectWitSpecialPackage))(dir,route);
 		if(pass==="first")first=row;else assert.deepEqual(row,first,"Independent SDK archives, compiler records or release receipts differed");
 		const consumer=await mkdtemp(join(tmpdir(),"wit-special-client-"));
 		try
@@ -69,7 +70,7 @@ for(const route of Object.keys(trees))
 			if(programs)
 			{
 				const options={root: consumer,archive: join(handoff,row.archive.path),row,programs,run,pkgFlags,wasm: env.LEAN_BRIDGE_WASM_TOOLS,author: sha256(author)};
-				trial=fields?await stockWitClientTrial(options,fields):await stockFinWitTrial(options);
+				trial=stock?await stockWitClientTrial(options,stock):await stockFinWitTrial(options);
 			}
 			else
 			{
@@ -89,5 +90,5 @@ for(const route of Object.keys(trees))
 if(preflight)console.log(label,"both author identities and original caller sources verified");
 else
 {
-	(fields?.positions??(fin?finWitPositions:witSpecialPositions))(rows);const comparison={product,harness,verifier,rows};await save(join(out,"comparison.json"),comparison);console.log(label+" paired",sha256(canonicalJson(comparison)));
+	(stock?.positions??(fin?finWitPositions:witSpecialPositions))(rows);const comparison={product,harness,verifier,rows};await save(join(out,"comparison.json"),comparison);console.log(label+" paired",sha256(canonicalJson(comparison)));
 }

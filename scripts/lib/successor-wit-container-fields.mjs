@@ -82,11 +82,22 @@ export function witContainerFields(name)
 		, config: config(route),tree: trees[route],contract
 		, checkPackage: (files,ir)=>{if(spec.manifest)spec.manifest(JSON.parse(files.get("binding-manifest.json")),ir);}
 	});
-	const check=(trial,providers)=>{
+	const {check,positions}=singleWitCallerEvidence({name,stem,trees,contract: ()=>contract(review()),caller: ()=>spec.caller,value,sites: route=>[["wit-wasi",spec.shape,route,"field"].join("/")]});
+	return {name,stem,trees,label: spec.module+" WIT",scope: "successor-wit-"+name+"-fields",prepare,review,config,programs,signatures: spec.signatures,inspect,check,positions};
+}
+/**
+ * Check all stages of both cold installs without accepting a different host program or package.
+ *
+ * @param spec - Package, route-specific source and independently observed contract.
+ */
+export function singleWitCallerEvidence(spec)
+{
+	const {name,stem,trees,contract,caller,value,sites}=spec;
+	const check=(trial,providers,route)=>{
 		const names=Object.keys(providers).sort(),components=names.filter(n=>/^libcomponent_[0-9a-f]{20}\.so$/u.test(n));assert.equal(components.length,1);
 		assert.deepEqual(names,[...components,"lib"+name+".so","lib"+name+"_wasmtime.so","liblean_bridge_native.so","libleanshared.so","libwasmtime.so"].sort());Object.values(providers).forEach(hex);
 		hex(trial.author);hex(trial.consumer);assert.deepEqual(Object.keys(trial.clients),["original"]);
-		const c=trial.clients.original;hex(c.binary);assert.equal(c.source,spec.caller);assert.deepEqual(Object.keys(c.stages).sort(),["installed","moved","reoccupied"]);
+		const c=trial.clients.original;hex(c.binary);assert.equal(c.source,caller(route));assert.deepEqual(Object.keys(c.stages).sort(),["installed","moved","reoccupied"]);
 		for(const [stage,o] of Object.entries(c.stages))
 		{
 			const prefix=stage==="installed"?"installed":"moved";
@@ -97,13 +108,13 @@ export function witContainerFields(name)
 		assert.deepEqual(rows.map(r=>r.route),Object.keys(trees));const roots=[];
 		for(const r of rows)
 		{
-			assert.equal(r.tree,trees[r.route]);assert.equal(r.contract,hash(contract(review())));assert.equal(r.archive.path,"archives/"+stem+".tar.gz");assert.ok(Number.isSafeInteger(r.archive.bytes)&&r.archive.bytes>0);
+			assert.equal(r.tree,trees[r.route]);assert.equal(r.contract,hash(contract()));assert.equal(r.archive.path,"archives/"+stem+".tar.gz");assert.ok(Number.isSafeInteger(r.archive.bytes)&&r.archive.bytes>0);
 			for(const h of [r.model,r.binding,r.archive.sha256,r.receipt,r.runtime,r.component,r.manifest])hex(h);
 			assert.equal(r.trials.length,2);for(const t of r.trials)
-			{check(t,r.providers);roots.push(t.author,t.consumer);}
+			{check(t,r.providers,r.route);roots.push(t.author,t.consumer);}
 		}
 		assert.equal(new Set(roots).size,8);assert.notEqual(rows[0].archive.sha256,rows[1].archive.sha256);assert.notEqual(rows[0].receipt,rows[1].receipt);
-		return rows.map(r=>["wit-wasi",spec.shape,r.route,"field"].join("/"));
+		return rows.flatMap(r=>sites(r.route));
 	};
-	return {name,stem,trees,label: spec.module+" WIT",scope: "successor-wit-"+name+"-fields",prepare,review,config,programs,signatures: spec.signatures,inspect,check,positions};
+	return {check,positions};
 }

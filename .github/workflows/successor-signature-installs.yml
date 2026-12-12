@@ -13,6 +13,7 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-fixed-fin-wit/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fields-wit-aliases/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fields-wit-lists/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-subtype/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fields-wit-variants/{0}', github.sha))
     name: >-
       ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
@@ -22,18 +23,19 @@ jobs:
           startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-aliases/') && 'Installed Wasmtime alias record fields' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-lists/') && 'Installed Wasmtime list record fields' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-variants/') && 'Installed Wasmtime variant record fields' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype/') && 'Installed Wasmtime Subtype arguments and results' ||
           'Optional arguments in C, C++ and Wasmtime' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       HARNESS: >-
-        ${{ (startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') || startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-')) && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' ||
+        ${{ (startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') || startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-') || startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-')) && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'ca279e6c8af2bb1809e2b45d90982f3bf760d60f' || '4693134eff4216096c854a40baed22df93003307' }}
       LEAN_BRIDGE_SIGNATURE_FAMILY: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'direct-proof-erasure' || 'optional-parameter' }}
       QUALIFIER: >-
         ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'qualify-successor-dependent-sdks.mjs' ||
-            (startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-')) && 'qualify-successor-wit-specializations.mjs' || 'qualify-successor-native-defaults.mjs' }}
+            (startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-') || startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-')) && 'qualify-successor-wit-specializations.mjs' || 'qualify-successor-native-defaults.mjs' }}
       SUITE: >-
         ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'native-dependent' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'native-proof-sdk' ||
@@ -41,6 +43,7 @@ jobs:
             startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-aliases/') && 'fields-wit-aliases' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-lists/') && 'fields-wit-lists' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-variants/') && 'fields-wit-variants' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype/') && 'values-wit-subtype' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'specialized-wit' || 'native-defaults' }}
       LEAN_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
