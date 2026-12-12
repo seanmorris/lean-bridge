@@ -1,0 +1,50 @@
+name: Replay retained successor wheels on CPython 3.12
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  python312:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-python312-oracle/{0}', github.sha) }}
+    name: Install and move four original wheels on CPython 3.12.16
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /tests/
+            /scripts/
+            /docs/evidence/successor-c601940/scripted-oracle/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        id: python
+        with:
+          python-version: "3.12.16"
+      - name: Install the verifier dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify exact uploads and run the relocated public callers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHON_TOOL: ${{ steps.python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          "$PYTHON_TOOL" --version
+          getconf GNU_LIBC_VERSION
+          node scripts/qualify-successor-python-oracle.mjs "$PYTHON_TOOL" "$RUNNER_TEMP/python312.json"
+      - name: Retain the four independent interpreter observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-python312-oracle-c601940973e36c37c08b118f29538180f435b2ae-${{ github.sha }}
+          path: ${{ runner.temp }}/python312.json
+          if-no-files-found: error
+          retention-days: 30
