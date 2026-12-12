@@ -4,10 +4,22 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {compareGapExecutions,compareNamedGap,syncGapParents} from "../scripts/lib/repaired-npm-gap-deliveries.mjs";
-import {repairedSyncGapInventory} from "../scripts/lib/repaired-npm-gap-inventory.mjs";
+import {qualifiedSyncGapCases,repairedSyncGapInventory} from "../scripts/lib/repaired-npm-gap-inventory.mjs";
 import {repairedSyncGapProducer,repairedSyncGapJob} from "../scripts/lib/candidate-npm-gap-origin.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url)),raw=read("package-repair-f3376a0/npm-sync-gap-install-controls.json");
+test("the 20 new signatures and fields require both original uploads and independent five-host executions",()=>{
+	const previous=Object.fromEntries(["Pulls","Gauge"].map(k=>[k,read("candidate-226b7fe8/npm-"+k.toLowerCase()+".json")]));
+	const r=JSON.parse(read("package-repair-f3376a0/npm-sync-gaps.json")),check=x=>qualifiedSyncGapCases(previous,x);
+	assert.equal(check(r).length,20);
+	for(const change of [
+		x=>{x.suites.Pulls.provenance.digest=x.suites.Gauge.provenance.digest;}
+		, x=>{delete x.suites.Gauge.independent.groups.browser[0].engines.webkit;}
+		, x=>{x.positions.pop();}
+	]){
+		const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));
+	}
+});
 test("name-only installs resolve the runtime transitively and reproduce Node, typed, page, React and worker observations",()=>{
 	const b=JSON.parse(raw);assert.equal(sha256(raw),"3b827739f4e3c48eea6d158a293e5c8ecc2261ed36d11c82a6e86403e7d37e99");
 	assert.equal(b.scope,"historical-named-sync-gap-controls");assert.deepEqual(Object.keys(b.suites).sort(),Object.keys(syncGapParents).sort());

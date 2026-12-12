@@ -537,7 +537,7 @@ done
 node scripts/assemble-npm-sync-gap-controls.mjs "$scratch" "$scratch/controls.json"
 ```
 
-The [first attempt](https://github.com/seanmorris/lean-bridge/actions/runs/48989918412/job/150681854777) forced an unsupported isolated build backend and produced no packages. The [replacement producer](https://github.com/seanmorris/lean-bridge/actions/runs/48993220268/job/150692326387) uses the pinned author SDK with caching off. Once it succeeds, replay its original uploads into an empty scratch directory:
+The [first attempt](https://github.com/seanmorris/lean-bridge/actions/runs/48989918412/job/150681854777) forced an unsupported isolated build backend and produced no packages. The [replacement producer](https://github.com/seanmorris/lean-bridge/actions/runs/48993220268/job/150692326387) passed with the pinned author SDK and caching off. Its [independent installs](npm-sync-gaps.json) verify 20 previously unwitnessed cases: ten synchronous iterator signatures and ten host-object fields across the five npm hosts and two author routes. To replay its original uploads, use an empty scratch directory:
 
 ```sh
 for module in Pulls Gauge; do

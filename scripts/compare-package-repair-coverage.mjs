@@ -24,6 +24,7 @@ import {repairedComposerInventory} from "./lib/repaired-composer-inventory.mjs";
 import {repairedCpanInventory} from "./lib/repaired-cpan-inventory.mjs";
 import {perlCorpusReceipts} from "./lib/successor-perl-observations.mjs";
 import {repairedSignatureInventory} from "./lib/repaired-npm-signature-deliveries.mjs";
+import {qualifiedSyncGapCases} from "./lib/repaired-npm-gap-inventory.mjs";
 import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
 import {repairedWitInventory,witSdkParents} from "./lib/repaired-wit-deliveries.mjs";
 import {managedRefinementReceiptCases} from "./lib/repaired-managed-refinement-deliveries.mjs";
@@ -62,6 +63,9 @@ const earlierPerl=Object.fromEntries(await Promise.all(Object.keys(perlCorpusRec
 const perlSites=repairedCpanInventory(earlierPerl,priorDirect,perl.suites);assert.deepEqual(perl.positions,perlSites);current.push(...perlSites);
 const signatures=await bytes("npm-signatures.json");assert.equal(sha256(signatures),"2be5f79d97c2efcb92d701a4f0b1c57fa443e5f20c3ce8f8efa00b36b122f4f5");
 current.push(...repairedSignatureInventory(await bytes("../successor-c601940/npm-signatures-hosted.json"),JSON.parse(signatures)));
+const syncRaw=await bytes("npm-sync-gaps.json");assert.equal(sha256(syncRaw),"1afe72d73175838321fd77f0b4fa125ba53d92c240d5ba30554a818fe5cbf95a");
+const sync=JSON.parse(syncRaw),gapParents=Object.fromEntries(await Promise.all(["Pulls","Gauge"].map(async k=>[k,await bytes("../candidate-226b7fe8/npm-"+k.toLowerCase()+".json")])));
+current.push(...qualifiedSyncGapCases(gapParents,sync));
 const wasm=await bytes("php-wasm-corpus-hosted.json");assert.equal(sha256(wasm),"6b8c44336572a0ef0a36b0e5c35cbc957843410212cef770c7835e3059a65c3f");
 current.push(...repairedPhpWasmInventory(await bytes("../successor-c601940/php-wasm-corpus-hosted.json"),JSON.parse(wasm)));
 const wit=await bytes("wit-sdk.json");assert.equal(sha256(wit),"7ceb7b81bed6a9f89d799006bb030eaf4b0aa5a8777d5d830349ae8846260f64");

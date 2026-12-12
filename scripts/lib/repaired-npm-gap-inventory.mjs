@@ -65,3 +65,23 @@ export function repairedSyncGapInventory(previous,suites)
 	}
 	assert.deepEqual([positions.size,uploads.size,digests.size,logs.size],[20,2,2,1]);return [...positions].sort();
 }
+/**
+ * Admit only the two original uploaded archives, not just a consistent pair of replay reports.
+ *
+ * @param previous - Original accepted author and consumer contracts.
+ * @param bundle - Actual repaired release receipts and independent runs.
+ */
+export function qualifiedSyncGapCases(previous,bundle)
+{
+	assert.equal(bundle.scope,"reinstalled-sync-iterator-and-host-object-field");
+	const pins={
+		Pulls: [16624907363,6747124,"sha256:6a15caf85a4fd0fe355c5d7be3611041ba0591225e34c2d0d303e6823baf9e21"]
+		, Gauge: [16624458904,10131011,"sha256:36ba3856c81d668fa3180dc378950080676b408377d1c9f12998ecad4e6cec72"]
+	};
+	for(const [module,pin] of Object.entries(pins))
+	{
+		const h=bundle.suites[module].provenance;assert.deepEqual([h.upload,h.bytes,h.digest],pin);
+		assert.equal(h.log,"b2a592110a8683bc39a361d3d197b35648577c60b3d8e105fc4b9670495a9ce9");
+	}
+	const ids=repairedSyncGapInventory(previous,bundle.suites);assert.deepEqual(ids,bundle.positions);return ids;
+}
