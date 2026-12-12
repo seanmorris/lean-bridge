@@ -19,9 +19,9 @@ import {fieldFiles} from "./lib/candidate-managed-fields.mjs";
 import {managedExchangeProducer,successorManagedFields} from "./lib/successor-managed-exchange.mjs";
 import {portableFieldFiles} from "./lib/candidate-portable-fields.mjs";
 import {portableExchangeProducer,successorPortableFields} from "./lib/successor-portable-exchange.mjs";
-import {successorExchangeObservation} from "./lib/successor-exchange-observations.mjs";
+import {portableBaseJob,portableBaseObservation,portableBaseRun,portableBaseSteps,successorExchangeObservation} from "./lib/successor-exchange-observations.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),baseOnly=args[0]==="--successor-exchange-only",successor=baseOnly||args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
 const [checkout,dest,mode,...extra]=successor?args.slice(3):args,portable=mode==="--portable";assert.ok(checkout && dest && !extra.length && (portable || mode===undefined));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
@@ -34,6 +34,7 @@ const groups={dotnet: ["dotnet"],php: ["php-native"],jvm: ["java","kotlin"]},tit
 };
 const uri=successor?{verifier: portable?portableExchangeProducer:managedExchangeProducer,run: Number(args[1]),job: Number(args[2])}:portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
 if(successor)assert.ok([uri.run,uri.job].every(n=>Number.isSafeInteger(n)&&n>0));
+if(baseOnly)assert.deepEqual([portable,uri.run,uri.job],[true,portableBaseRun,portableBaseJob]);
 const hash=o=>sha256(canonicalJson(o)),parse=b=>{const o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
 const json=async p=>parse(await readFile(p)),pins={},inputs={},programs={};
 const portableSources=Object.entries(portableExchangeHosts).flatMap(([h,[,ext]])=>["tariff-application-function.","tariff-incoming-observer.",...h==="rust"?[]:["tariff-ticket-application."]].map(prefix=>"structured-types/"+prefix+ext));
@@ -74,7 +75,11 @@ else for(const h of exchangeHosts) exchangePlacements(h,program(exchangePrograms
 if(dest==="--preflight")
 {console.log("Independent ordinary/reviewed authors and "+(portable?"three portable":"four managed")+" public Ticket exchange callers verified");process.exit(0);}
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+uri.run),job=singleAttemptJob(api,run),list=api("runs/"+uri.run+"/artifacts?per_page=100");
-if(successor)assert.deepEqual([run.conclusion,job.id,job.runner_group_name,list.total_count,list.artifacts.length],["success",uri.job,"GitHub Actions",portable?8:7,portable?8:7]);
+if(successor){
+	const count=portable&&!baseOnly?8:7;
+	assert.deepEqual([run.conclusion,job.id,job.runner_group_name,list.total_count,list.artifacts.length],[baseOnly?"failure":"success",uri.job,"GitHub Actions",count,count]);
+	if(baseOnly)portableBaseSteps(job);
+}
 const log=corpusApi("jobs/"+uri.job+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 const once=msg=>assert.equal(events.filter(l=>l===msg).length,1,msg),buildStep=portable?"Build both exact portable author routes twice":"Build both exact author routes twice",execution=portable?"Require all portable exchange clients":"Require all four installed language clients";
 const setup=["Check out the verifier","Check out the immutable candidate",portable?"Install the producer and pin both Python, Ruby and Rust consumer toolchains":"Install producer and offline consumer prerequisites",buildStep];
@@ -83,7 +88,7 @@ const title=(successor?"Installed successor Ticket and function fields in ":"Ins
 if(successor&&!portable)once("Verified third-party Maven feed: 66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e (460 files, no project packages)");
 const open=async(key,uploadStep,more,maxMiB,inspect)=>{
 	const suite=tag+"-"+key;
-	const lane={...uri,host: portable?"portable":"managed",tag: successor?"unified-"+tag:tag,artifactProduct: candidate,only: suite,workflow: "candidate-"+tag+".yml",title,setup: [...setup,...more],execution,uploadStep,maxMiB};
+	const lane={...uri,host: portable?"portable":"managed",tag: successor?"unified-"+tag:tag,artifactProduct: candidate,only: suite,workflow: "candidate-"+tag+".yml",title,setup: [...setup,...more],execution,uploadStep,maxMiB,independentSuite: baseOnly};
 	const found=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+uri.verifier);assert.equal(found.length,1,key);
 	const a=api("artifacts/"+found[0].id);assert.equal(a.id,found[0].id);checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);
 	if(successor)assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
@@ -163,9 +168,9 @@ for(const [group,hosts] of Object.entries(portable?portableExchangeHosts:groups)
 	});
 }
 assert.ok(Object.keys(callers).length>0,"No complete installed exchange client");
-if(!unavailable.length) assert.equal(job.conclusion,"success");assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,Object.keys(pins).length);
+if(baseOnly)assert.deepEqual(unavailable,[]);else if(!unavailable.length) assert.equal(job.conclusion,"success");assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,Object.keys(pins).length);
 let fields;
-if(successor)
+if(successor&&!baseOnly)
 {
 	const family=portable?"portable":"managed",files=portable?portableFieldFiles:fieldFiles;
 	const source=Object.fromEntries(Object.entries(files).map(([h,file])=>[h,execFileSync("git",["show",uri.verifier+":scripts/fixtures/candidate-"+family+"-fields/"+file],{cwd: new URL("../",import.meta.url),encoding: "utf8"})]));
@@ -188,7 +193,7 @@ if(successor)
 	});
 	assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,list.total_count);
 }
-clean();const receipt={schemaVersion: 1,candidate,scope: (successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable};
-if(successor)successorExchangeObservation(portable?"portable":"managed",receipt);
+clean();const receipt={schemaVersion: 1,candidate,scope: baseOnly?"successor-portable-exchange-without-fields":(successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable};
+if(baseOnly)portableBaseObservation(receipt);else if(successor)successorExchangeObservation(portable?"portable":"managed",receipt);
 const raw=canonicalJson(receipt);
 await writeFile(resolve(dest),raw,{flag: "wx"});console.log("Verified original exchange consumers "+Object.keys(callers).join(",")+" "+sha256(raw));

@@ -70,7 +70,12 @@ node scripts/replay-candidate-managed-exchange.mjs --successor 48942048030 15052
   "$CLEAN_PRODUCT_CHECKOUT" new-managed-exchange.json
 ```
 
-For the Python, Ruby and Rust exchange job, append `--portable` to that replay command. The verifier opens the wheel, gem and crate, checks the Cargo dependency files against the shipped lockfile, and compares each field client's output before and after relocation. Both Python 3.11 and 3.12 must pass. A passing exchange test in one language cannot stand in for a missing field call in another.
+The [Python, Ruby and Rust job](https://github.com/seanmorris/lean-bridge/actions/runs/48943098262/job/150532506763) finished both builds and all three exchange clients. Its next step failed to load a verifier helper, so the separate field callers never ran. The [exchange-only receipt](portable-exchange-base-hosted.json) records the failed job conclusion and only the **54 installed cases** from its seven successful uploads. It includes the two Python floors, Rust recovery and both author routes. To check those uploads, run:
+
+```sh
+node scripts/replay-candidate-managed-exchange.mjs --successor-exchange-only 48943098262 150532506763 \
+  "$CLEAN_PRODUCT_CHECKOUT" new-portable-exchange.json --portable
+```
 
 The [native Composer receipt](native-php-corpus-hosted.json) covers 270 distinct positions. The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48936612221) built six packages twice from both authoring routes. Each application requested only the component. Composer installed Brick Math as a dependency, and PHP loaded the embedded Lean runtime after relocation. Both strict and weak callers ran against those installed bytes. To reproduce:
 

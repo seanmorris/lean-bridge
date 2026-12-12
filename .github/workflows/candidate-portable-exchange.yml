@@ -31,6 +31,9 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            schema
+            tests/helpers
+            tests/fixtures
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -74,6 +77,7 @@ jobs:
           node ../verifier/scripts/run-candidate-portable-exchange.mjs "$EXCHANGE_MODE" "$PWD" --preflight
           if [[ "$EXCHANGE_MODE" == --successor ]]; then
             node ../verifier/scripts/run-candidate-portable-fields.mjs --successor "$PWD" --preflight
+            node ../verifier/scripts/prepare-successor-managed-exchange.mjs "$PWD" --preflight --portable
           fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-rust-ci.sh

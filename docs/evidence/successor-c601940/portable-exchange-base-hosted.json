@@ -1,0 +1,628 @@
+{
+  "attempt": 1,
+  "callers": {
+    "python": {
+      "facts": {
+        "ordinary": {
+          "python": {
+            "archive": "f139d24c2f10bc47485957a94f68d8b91cd43f7279efcf00f699c91eeb9d0c0e",
+            "floors": [
+              {
+                "dependency": null,
+                "held": null,
+                "ownership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "rustTicket": null,
+                "ticketOwnership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "tool": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "version": "Python 3.11.18"
+              },
+              {
+                "dependency": null,
+                "held": null,
+                "ownership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "rustTicket": null,
+                "ticketOwnership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "tool": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "version": "Python 3.12.16"
+              }
+            ],
+            "host": "python",
+            "observer": "2f0ad1c835f5e9233beae6e8ae758bcd86df992a596ff553ef282c591112dbe1",
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "313af3a1d9f1f62e42dd781d01b819cb010e41a307005ddc1e4eee3a9a8f19aa",
+            "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+            "route": "ordinary",
+            "ticket": "068d4861ac9ea12cc260eb7e3d2d3cc4a55517bc69b49f5b534d934b060333e6",
+            "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+          }
+        },
+        "reviewed": {
+          "python": {
+            "archive": "3fc570ef2722b7491451c56ec224e7a72df4857bba6b905d49563f2a7fc0a70a",
+            "floors": [
+              {
+                "dependency": null,
+                "held": null,
+                "ownership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "rustTicket": null,
+                "ticketOwnership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "tool": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "version": "Python 3.11.18"
+              },
+              {
+                "dependency": null,
+                "held": null,
+                "ownership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "rustTicket": null,
+                "ticketOwnership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "tool": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "version": "Python 3.12.16"
+              }
+            ],
+            "host": "python",
+            "observer": "2f0ad1c835f5e9233beae6e8ae758bcd86df992a596ff553ef282c591112dbe1",
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "313af3a1d9f1f62e42dd781d01b819cb010e41a307005ddc1e4eee3a9a8f19aa",
+            "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+            "route": "reviewed",
+            "ticket": "068d4861ac9ea12cc260eb7e3d2d3cc4a55517bc69b49f5b534d934b060333e6",
+            "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+          }
+        }
+      },
+      "report": "5be1016ef6cb813b8b19fb72315b2a03654f483e8d9dd84ec94a3280c4c059a0"
+    },
+    "ruby": {
+      "facts": {
+        "ordinary": {
+          "ruby": {
+            "archive": "26a67685af62117f90397c379e22de907f34b9a39891f8606f921f1f54c13f68",
+            "floors": [
+              {
+                "dependency": null,
+                "held": null,
+                "ownership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "rustTicket": null,
+                "ticketOwnership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "tool": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+              }
+            ],
+            "host": "ruby",
+            "observer": "773fce3cfc2c721c70ff41539770d436d652dcc7c99f12b57909ad460354dd3b",
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "268f03cbfa197d10a2e2986e68b140fdde964597c5cf8b6aa281346624d0370a",
+            "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+            "route": "ordinary",
+            "ticket": "1c891a23ff5fcf431cda15587a4573b3d7e1b361309d1a7deb6f9a6160330fb9",
+            "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+          }
+        },
+        "reviewed": {
+          "ruby": {
+            "archive": "47db4af42383dcecb6d684328bae059ed39a07d90106bf3281eeae87663553d2",
+            "floors": [
+              {
+                "dependency": null,
+                "held": null,
+                "ownership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "rustTicket": null,
+                "ticketOwnership": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "tool": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+              }
+            ],
+            "host": "ruby",
+            "observer": "773fce3cfc2c721c70ff41539770d436d652dcc7c99f12b57909ad460354dd3b",
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "268f03cbfa197d10a2e2986e68b140fdde964597c5cf8b6aa281346624d0370a",
+            "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+            "route": "reviewed",
+            "ticket": "1c891a23ff5fcf431cda15587a4573b3d7e1b361309d1a7deb6f9a6160330fb9",
+            "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+          }
+        }
+      },
+      "report": "20da7a351f8b1ebde196713a598f75f3e277de86f50ec3b2782df814c1c80f01"
+    },
+    "rust": {
+      "facts": {
+        "ordinary": {
+          "rust": {
+            "archive": "3f54f101a3a8a770b07e207c0a5f55a4abe7a98986050859385e1915b184347a",
+            "floors": [
+              {
+                "dependency": null,
+                "held": 3,
+                "ownership": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "rustTicket": {
+                  "executable": "352aeb5f13af31b5353b84e8189dce0202482c2bb5ef76ea5a1454019eb3c347",
+                  "first": "transferred=[1, 43, 72, 4294967294]; rejected=4; recovered=4\n",
+                  "lock": "4f993b1a72f7b123f1e999863fab3d01fbcf4f0bdc5c5d1421799f5293d577cc",
+                  "program": "b9719e281afab929dfba2ed64ee17c933c9e3d720d3389aa283cbcf08dcef8e5",
+                  "second": "transferred=[1, 43, 72, 4294967294]; rejected=4; recovered=4\n"
+                },
+                "ticketOwnership": null,
+                "tool": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+                "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+              }
+            ],
+            "host": "rust",
+            "observer": "a3b8ab41e26eb2fb221337a0ae169b80dd8adbd323910409d6971f12166e55ad",
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "6d790d3196dfd5fcb8c30259dfda984c6c9756c09f6c6417194346d62fdecf0e",
+            "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+            "route": "ordinary",
+            "ticket": "b9719e281afab929dfba2ed64ee17c933c9e3d720d3389aa283cbcf08dcef8e5",
+            "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+          }
+        },
+        "reviewed": {
+          "rust": {
+            "archive": "6fcce83fc0b6b5faed00ad0447948a5bab88179597fe3e84ca71c1130a68b4a3",
+            "floors": [
+              {
+                "dependency": null,
+                "held": 3,
+                "ownership": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "rustTicket": {
+                  "executable": "437cceacb470ef7373da36d99fd183b2d53bc776b5be13eac4b0b59a54c1af30",
+                  "first": "transferred=[1, 43, 72, 4294967294]; rejected=4; recovered=4\n",
+                  "lock": "4f993b1a72f7b123f1e999863fab3d01fbcf4f0bdc5c5d1421799f5293d577cc",
+                  "program": "b9719e281afab929dfba2ed64ee17c933c9e3d720d3389aa283cbcf08dcef8e5",
+                  "second": "transferred=[1, 43, 72, 4294967294]; rejected=4; recovered=4\n"
+                },
+                "ticketOwnership": null,
+                "tool": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+                "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+              }
+            ],
+            "host": "rust",
+            "observer": "a3b8ab41e26eb2fb221337a0ae169b80dd8adbd323910409d6971f12166e55ad",
+            "positions": [
+              "resource/parameter",
+              "resource/result",
+              "resource/callback-parameter",
+              "resource/callback-result",
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result",
+              "closure/field",
+              "closure/parameter"
+            ],
+            "program": "6d790d3196dfd5fcb8c30259dfda984c6c9756c09f6c6417194346d62fdecf0e",
+            "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+            "route": "reviewed",
+            "ticket": "b9719e281afab929dfba2ed64ee17c933c9e3d720d3389aa283cbcf08dcef8e5",
+            "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+          }
+        }
+      },
+      "report": "8704e062422aa4e8a791800369629d02d0a39ce2ab5b269a7a9c1ce5cfdaf538"
+    }
+  },
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "comparisons": {
+    "author": "85cc43118698f914265cfb3b61edee7ec89fa24d77f10d7bc3f55289049fa7c3",
+    "python": "5be1016ef6cb813b8b19fb72315b2a03654f483e8d9dd84ec94a3280c4c059a0",
+    "ruby": "20da7a351f8b1ebde196713a598f75f3e277de86f50ec3b2782df814c1c80f01",
+    "rust": "8704e062422aa4e8a791800369629d02d0a39ce2ab5b269a7a9c1ce5cfdaf538"
+  },
+  "conclusion": "failure",
+  "inputs": {
+    "tests/fixtures/structured-types/exchange-ticket.lean": "adc2f1fe763a04d4c7bc3585b67374e88aef72aa24a0645550adf2a972cce99a",
+    "tests/fixtures/structured-types/pass-application-quote.lean": "cc916e4dc4a331fa2c04d493a7bbeec27cef7ce866c5b5cf8ff8226db0667c47",
+    "tests/fixtures/structured-types/tariff-application-function.py": "313af3a1d9f1f62e42dd781d01b819cb010e41a307005ddc1e4eee3a9a8f19aa",
+    "tests/fixtures/structured-types/tariff-application-function.rb": "268f03cbfa197d10a2e2986e68b140fdde964597c5cf8b6aa281346624d0370a",
+    "tests/fixtures/structured-types/tariff-application-function.rs": "6d790d3196dfd5fcb8c30259dfda984c6c9756c09f6c6417194346d62fdecf0e",
+    "tests/fixtures/structured-types/tariff-incoming-observer.py": "2f0ad1c835f5e9233beae6e8ae758bcd86df992a596ff553ef282c591112dbe1",
+    "tests/fixtures/structured-types/tariff-incoming-observer.rb": "773fce3cfc2c721c70ff41539770d436d652dcc7c99f12b57909ad460354dd3b",
+    "tests/fixtures/structured-types/tariff-incoming-observer.rs": "a3b8ab41e26eb2fb221337a0ae169b80dd8adbd323910409d6971f12166e55ad",
+    "tests/fixtures/structured-types/tariff-ticket-application.py": "068d4861ac9ea12cc260eb7e3d2d3cc4a55517bc69b49f5b534d934b060333e6",
+    "tests/fixtures/structured-types/tariff-ticket-application.rb": "1c891a23ff5fcf431cda15587a4573b3d7e1b361309d1a7deb6f9a6160330fb9",
+    "tests/helpers/native-incoming-consumers.mjs": "84e1d0709900327d4cd2ddc410e8fb93d247b8349ce1e5ea2d7478aa35e6a7d1",
+    "tests/helpers/python-wheel-install.mjs": "f075880a23027dd52c73e8d73a08244e5b8339d3c9d1f2fa1b698afda4edc189",
+    "tests/helpers/staged-quote-project.mjs": "4f0baf4c315580b84475b5dde375e0f7df14a77c1476509ee25cd40f850c4d64",
+    "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53"
+  },
+  "job": 150532506763,
+  "log": "61d33a5ee9583e7ea6385decec5ee5643f334b7bae56afa36f0fa4b2e884598e",
+  "packed": {
+    "ordinary": {
+      "binding": "de8c4cd3e1eb29212c2f5078bcf531d406469ddcc96b8b670bbdfae6f788c1d1",
+      "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "model": "8379be45592e9a126c0e0425b3a94351c31bcc55136adb8cea84a131a09379e5",
+      "packages": {
+        "cargo": {
+          "api": {
+            "src/lib.rs": "6a86863c408398b41d358e17854fe79a413d089f6a1557731825d3d893f2fddf"
+          },
+          "archive": "3f54f101a3a8a770b07e207c0a5f55a4abe7a98986050859385e1915b184347a",
+          "artifacts": [
+            {
+              "bytes": 53876607,
+              "path": "archives/tariff-quotes-1.0.0.crate",
+              "sha256": "3f54f101a3a8a770b07e207c0a5f55a4abe7a98986050859385e1915b184347a"
+            }
+          ],
+          "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+          "files": "0c19a9665aeab469a0a05e8f61d76d9812af8837ef79f80233f0ec20c06c271b",
+          "manifest": "a8ac9e190338d3d12f5ca48b5e3f9ac40c8cb33cd792da2cecc7da392b7f996c",
+          "members": 34,
+          "name": "tariff-quotes",
+          "requires": []
+        },
+        "pypi": {
+          "api": {
+            "lean_tariff_quotes/__init__.py": "d8536841f538134e765025cdd28dae7f4860880536a7baa3f237149ed1d9205c"
+          },
+          "archive": "f139d24c2f10bc47485957a94f68d8b91cd43f7279efcf00f699c91eeb9d0c0e",
+          "artifacts": [
+            {
+              "bytes": 53914104,
+              "path": "archives/tariff_quotes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "f139d24c2f10bc47485957a94f68d8b91cd43f7279efcf00f699c91eeb9d0c0e"
+            }
+          ],
+          "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+          "files": "175a3c99a7ffdfbd061a741272dc84a2c93145effd177d5020d07f448299e5fc",
+          "manifest": "97b676540df6015a47b6664149ed54209d68c8ea2b0d766d5b9ce0d8defa8469",
+          "members": 40,
+          "name": "tariff-quotes",
+          "requires": []
+        },
+        "rubygems": {
+          "api": {
+            "lib/lean_bridge/tariff_quotes.rb": "1ef7e6ae38bfa2713435ad4ca52ade73df093d790c9e77b84897814fd5d06ab0"
+          },
+          "archive": "26a67685af62117f90397c379e22de907f34b9a39891f8606f921f1f54c13f68",
+          "artifacts": [
+            {
+              "bytes": 52666368,
+              "path": "archives/tariff-quotes-1.0.0-x86_64-linux.gem",
+              "sha256": "26a67685af62117f90397c379e22de907f34b9a39891f8606f921f1f54c13f68"
+            }
+          ],
+          "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+          "files": "8d1a7742e227c3f13ee9e5a9b7c4a9d8622c65a8bd2fd50839170ac5eb2ecafc",
+          "manifest": "55dc54e9458204845d5e82bf21c01feffc20e1c8b67a975b23f300090a6ba974",
+          "members": 41,
+          "name": "tariff-quotes",
+          "requires": []
+        }
+      },
+      "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+      "reviewed": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+      "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+    },
+    "reviewed": {
+      "binding": "f9afccdec1f339221d0963340c23d88d0a3a892e5f273a42b56eee1cef31e05f",
+      "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "model": "90e91ef08534d8766b65ad295ee4b8521b24991ac24ad59a1e79b3049cd7080e",
+      "packages": {
+        "cargo": {
+          "api": {
+            "src/lib.rs": "6a86863c408398b41d358e17854fe79a413d089f6a1557731825d3d893f2fddf"
+          },
+          "archive": "6fcce83fc0b6b5faed00ad0447948a5bab88179597fe3e84ca71c1130a68b4a3",
+          "artifacts": [
+            {
+              "bytes": 53882011,
+              "path": "archives/tariff-quotes-1.0.0.crate",
+              "sha256": "6fcce83fc0b6b5faed00ad0447948a5bab88179597fe3e84ca71c1130a68b4a3"
+            }
+          ],
+          "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+          "files": "6ac90b0d2ae855aa790db5fee219aa9928318ad1d250f8ed6ab86df147093833",
+          "manifest": "01241ee3f8a70a223fa3b1aae142675d5c0267a00dde699b2777b618ca1c8695",
+          "members": 34,
+          "name": "tariff-quotes",
+          "requires": []
+        },
+        "pypi": {
+          "api": {
+            "lean_tariff_quotes/__init__.py": "d8536841f538134e765025cdd28dae7f4860880536a7baa3f237149ed1d9205c"
+          },
+          "archive": "3fc570ef2722b7491451c56ec224e7a72df4857bba6b905d49563f2a7fc0a70a",
+          "artifacts": [
+            {
+              "bytes": 53918345,
+              "path": "archives/tariff_quotes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "3fc570ef2722b7491451c56ec224e7a72df4857bba6b905d49563f2a7fc0a70a"
+            }
+          ],
+          "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+          "files": "739236a1f104a550b235512abd7a8ae30c7554e89a374ab260c496bb3e274209",
+          "manifest": "60c70c20e2f90491c08e010016fe6eaf2c237cf26f4704cc63509209ad839bac",
+          "members": 40,
+          "name": "tariff-quotes",
+          "requires": []
+        },
+        "rubygems": {
+          "api": {
+            "lib/lean_bridge/tariff_quotes.rb": "1ef7e6ae38bfa2713435ad4ca52ade73df093d790c9e77b84897814fd5d06ab0"
+          },
+          "archive": "47db4af42383dcecb6d684328bae059ed39a07d90106bf3281eeae87663553d2",
+          "artifacts": [
+            {
+              "bytes": 52670464,
+              "path": "archives/tariff-quotes-1.0.0-x86_64-linux.gem",
+              "sha256": "47db4af42383dcecb6d684328bae059ed39a07d90106bf3281eeae87663553d2"
+            }
+          ],
+          "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+          "files": "5c7038bae668f723780ce2301a366428ed3b0076a1c5cc618a026293e3520366",
+          "manifest": "f37d462cda82bdaac69eabc4d2d118d31a2be5a4eb66123023c5bd8c66965140",
+          "members": 41,
+          "name": "tariff-quotes",
+          "requires": []
+        }
+      },
+      "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+      "reviewed": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+      "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+    }
+  },
+  "pins": {
+    "author": {
+      "bytes": 20464,
+      "digest": "sha256:da7fa0d15d75715a7629d539038aac03c28006f4fb1de7d3cd9b85e24478ca70",
+      "upload": 16603897320
+    },
+    "ordinary": {
+      "bytes": 160460325,
+      "digest": "sha256:65cb3d26a730b15a2dbd11085c09d28cb9fd1801621c0b166730f9d9a63a053f",
+      "upload": 16603907353
+    },
+    "python": {
+      "bytes": 1155,
+      "digest": "sha256:83e1a47b3e45bf4cd16965d1a7cecfc875b1837142574225955cdd8edbcdbf2f",
+      "upload": 16604232582
+    },
+    "reviewed": {
+      "bytes": 160474066,
+      "digest": "sha256:c5955f509fc48155c73c6d6a93d38fab201366f8f9c81974887f441679bdea23",
+      "upload": 16603502865
+    },
+    "ruby": {
+      "bytes": 1088,
+      "digest": "sha256:2008cbec7ab4b9af1d75708e5018cd991e7e688e69841b979c83493cdd3f98d6",
+      "upload": 16603604484
+    },
+    "rust": {
+      "bytes": 1346,
+      "digest": "sha256:f8fc3ddb3f3e7453a095275ab2b6e054aca4050f57939e6b188e28300d93e9eb",
+      "upload": 16604082547
+    },
+    "vendor": {
+      "bytes": 2624374,
+      "digest": "sha256:28194690aafbf9b35d2861028b9370c41685db9aba7f04bf5d637a58d2f874dc",
+      "upload": 16603947287
+    }
+  },
+  "run": 48943098262,
+  "schemaVersion": 1,
+  "scope": "successor-portable-exchange-without-fields",
+  "unavailable": [],
+  "vendor": {
+    "ordinary": {
+      "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+      "files": 685,
+      "lock": "b583ebe2075055f282ff2706f1636a552cacccb3d4350839cc74ab50c2582a0e",
+      "packages": 14
+    },
+    "reviewed": {
+      "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+      "files": 685,
+      "lock": "b583ebe2075055f282ff2706f1636a552cacccb3d4350839cc74ab50c2582a0e",
+      "packages": 14
+    }
+  },
+  "verifier": "3c2770efb2f4aa775bca40a64ae7428ade314dc5"
+}

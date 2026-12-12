@@ -7,7 +7,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
 import {managedExchangeProducer} from "../scripts/lib/successor-managed-exchange.mjs";
 import {portableExchangeProducer} from "../scripts/lib/successor-portable-exchange.mjs";
-import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation,successorExchangeObservation} from "../scripts/lib/successor-exchange-observations.mjs";
+import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation,portableBaseDigest,portableBaseJob,portableBaseObservation,portableBaseRun,portableBaseSteps,successorExchangeObservation} from "../scripts/lib/successor-exchange-observations.mjs";
 
 const read=name=>{
 	const p="docs/evidence/candidate-226b7fe8/"+name+".json";
@@ -51,6 +51,21 @@ test("only the exact hosted uploads and successor commits can contribute exchang
 		assert.throws(()=>pinnedExchangeObservation(family,{...r,log: "0".repeat(64)}));
 		assert.throws(()=>pinnedExchangeObservation(family,control(family)));
 	}
+});
+test("the red portable job contributes only its three completed original exchange clients",()=>{
+	const p="docs/evidence/successor-c601940/portable-exchange-base-hosted.json";
+	let bytes;
+	try
+	{bytes=readFileSync(new URL("../"+p,import.meta.url));}
+	catch(e)
+	{if(e.code!=="ENOENT")throw e;bytes=execFileSync("git",["show","HEAD:"+p]);}
+	assert.equal(sha256(bytes),portableBaseDigest);const r=JSON.parse(bytes),ids=portableBaseObservation(r);
+	assert.equal(ids.length,54);assert.ok(!ids.some(id=>/^\w+\/callback\/.+\/field$/u.test(id)));
+	for(const mutate of [v=>{v.conclusion="success";},v=>{v.job++;},v=>{v.fields={};},v=>{delete v.callers.ruby;},v=>{v.callers.python.facts.reviewed.python.floors[0].ownership.pop();}])
+	{const bad=structuredClone(r);mutate(bad);assert.throws(()=>portableBaseObservation(bad));}
+	const names=["Require all portable exchange clients","Verify the fresh portable handoffs for the field callers","Install and relocate the three downstream field callers","Retain successor portable field reports"];
+	const job={run_id: portableBaseRun,id: portableBaseJob,head_sha: portableExchangeProducer,status: "completed",conclusion: "failure",steps: names.map((name,i)=>({name,conclusion: ["success","failure","skipped","skipped"][i]}))};
+	portableBaseSteps(job);job.steps[0].conclusion="failure";assert.throws(()=>portableBaseSteps(job));
 });
 test("seven installed exchange callers must agree on the same Lean contract and results independently of their target archives",()=>{
 	const managed=control("managed"),portable=control("portable");

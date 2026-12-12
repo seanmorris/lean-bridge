@@ -6,7 +6,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {fieldFiles} from "./candidate-managed-fields.mjs";
 import {exchangePrograms} from "./candidate-exchange-placements.mjs";
 import {portableFieldFiles} from "./candidate-portable-fields.mjs";
-import {portableExchangeHosts,portableRustSource} from "./candidate-portable-exchange.mjs";
+import {portableExchangeHosts,portableExchangePositions,portableRustSource} from "./candidate-portable-exchange.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {managedExchangeProducer,successorManagedFields} from "./successor-managed-exchange.mjs";
 import {portableExchangeProducer,successorPortableFields} from "./successor-portable-exchange.mjs";
@@ -126,4 +126,48 @@ export function checkExchangeParity(managed,portable)
 {
 	assert.deepEqual([managed.family,portable.family],["managed","portable"]);
 	for(const key of ["source","contract","output"])assert.deepEqual(managed[key],portable[key],"Cross-language exchange mismatch: "+key);
+}
+
+export const portableBaseRun=48943098262,portableBaseJob=150532506763;
+export const portableBaseDigest="6a6085d09268dd68eb30e1b080f863a38cf5ab452dff0c7c1b6bb24f03902b3c";
+/**
+ * The field preparation failed after all three installed Ticket callers finished. A failure
+ * in an earlier step, an incomplete caller, or a populated field upload is a different case.
+ *
+ * @param job - Original terminal GitHub job metadata.
+ */
+export function portableBaseSteps(job)
+{
+	assert.deepEqual([job.run_id,job.id,job.head_sha,job.status,job.conclusion],[portableBaseRun,portableBaseJob,portableExchangeProducer,"completed","failure"]);
+	const after=["Require all portable exchange clients","Verify the fresh portable handoffs for the field callers","Install and relocate the three downstream field callers","Retain successor portable field reports"];
+	assert.deepEqual(job.steps.filter(s=>s.conclusion==="failure").map(s=>s.name),[after[1]]);
+	assert.deepEqual(job.steps.filter(s=>after.includes(s.name)).map(s=>[s.name,s.conclusion]),after.map((name,i)=>[name,["success","failure","skipped","skipped"][i]]));
+}
+/**
+ * Count only the calls in the three completed original clients, never an unexecuted field caller.
+ *
+ * @param r - Replayed receipt from the authenticated seven pre-failure uploads.
+ */
+export function portableBaseObservation(r)
+{
+	assert.deepEqual([r.schemaVersion,r.candidate,r.verifier,r.run,r.job,r.attempt,r.conclusion,r.scope,r.unavailable],[1,successorNpmProduct,portableExchangeProducer,portableBaseRun,portableBaseJob,1,"failure","successor-portable-exchange-without-fields",[]]);
+	assert.equal(r.fields,undefined);assert.deepEqual(Object.keys(r.pins).sort(),["author","ordinary","python","reviewed","ruby","rust","vendor"]);
+	const keys=[],names=Object.keys(portableExchangeHosts).sort(),reports=r.callers;
+	assert.deepEqual(Object.keys(reports).sort(),names);assert.deepEqual(Object.keys(r.packed).sort(),routes);
+	for(const host of names)
+	{
+		const [target,ext]=portableExchangeHosts[host],get=name=>{
+			const p="tests/fixtures/structured-types/tariff-"+name+"."+ext;return text(p,r.candidate,r.inputs[p]);
+		};
+		const app=get("application-function"),observer=get("incoming-observer"),ticket=host==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs",r.verifier,portableRustSource):get("ticket-application");
+		const positions=portableExchangePositions(host,app,ticket);
+		for(const route of routes)
+		{
+			const p=r.packed[route],f=reports[host].facts[route][host];assert.equal(p.source,authorSource);
+			assert.deepEqual([f.route,f.host,f.tree,f.receipt,f.archive],[route,host,p.tree,p.receipt,p.packages[target].archive]);
+			assert.deepEqual([f.program,f.observer,f.ticket,f.positions],[sha256(app),sha256(observer),sha256(ticket),positions]);checkLease(host,f);
+			for(const id of positions){const [shape,site]=id.split("/");keys.push([host,shape,route==="ordinary"?"ordinary-source":"reviewed-ir",site].join("/"));}
+		}
+	}
+	assert.equal(new Set(keys).size,54);return keys.sort();
 }

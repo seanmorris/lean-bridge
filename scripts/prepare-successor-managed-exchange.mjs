@@ -15,6 +15,7 @@ import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 const [checkout,exchange,mode,...extra]=process.argv.slice(2),portable=mode==="--portable";assert.ok(checkout&&exchange&&!extra.length&&(portable||mode===undefined));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
 assert.equal(git("rev-parse","HEAD"),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no"),"");
+if(exchange==="--preflight"){console.log("Loaded the field handoff verifier and its package and vendor readers");process.exit(0);}
 const base=join(exchange,"metadata"),raw=await readFile(join(base,"comparison.json"),"utf8"),c=JSON.parse(raw);
 assert.equal(raw,canonicalJson(c));assert.match(process.env.GITHUB_SHA,/^[a-f0-9]{40}$/u);
 assert.deepEqual([c.candidate,c.verifier],[successorNpmProduct,process.env.GITHUB_SHA]);

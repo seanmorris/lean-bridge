@@ -22,7 +22,7 @@ import {directCallParents,directCallSites} from "./successor-direct-call-sites.m
 import {parentFinReceipt,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 import {collectionReceiptPins,successorCollectionPositions} from "./successor-collection-receipts.mjs";
 import {jvmFieldsDigest,successorJvmFieldKeys} from "./successor-jvm-fields.mjs";
-import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation} from "./successor-exchange-observations.mjs";
+import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation,portableBaseDigest,portableBaseObservation} from "./successor-exchange-observations.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -171,6 +171,7 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		for(const id of exchange[family].positions)add(id,file);
 	}
 	if(exchange.managed&&exchange.portable)checkExchangeParity(exchange.managed,exchange.portable);
+	const baseFile="portable-exchange-base-hosted.json";for(const id of portableBaseObservation(await read(baseFile,portableBaseDigest)))add(id,baseFile);
 	for(const [host,[pin]] of Object.entries(collectionReceiptPins))
 	{
 		const file=host+"-collections-hosted.json",r=await read(file,pin);
