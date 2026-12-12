@@ -10,6 +10,8 @@ import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
 import {workshopReview} from "../scripts/lib/successor-workshop-contract.mjs";
 import {publicWorkshopFiles} from "../scripts/lib/successor-workshop-move.mjs";
 import {callbackBytes,observeSdkClient} from "../scripts/lib/candidate-callback-sdk-move.mjs";
+import {workshopPositions} from "../scripts/lib/successor-workshop-evidence.mjs";
+import {verifiedWorkshopPositions} from "../scripts/lib/successor-workshop-upload.mjs";
 
 for(const [host,fixture,count] of [["c","c-host-members",7],["cpp","cpp-host-workshop",12]])
 {
@@ -29,6 +31,19 @@ test("a shared prefix preserves unique files and refuses differing common SDK by
 	const id={bytes: 10,sha256: "a".repeat(64)},one=sdk("workshop",id),two=sdk("peer",{...id});
 	assert.deepEqual([...publicWorkshopFiles([one,two]).keys()].sort(),["include/peer.h","include/workshop.h","lib/runtime.so"]);
 	two.manifest.files["lib/runtime.so"]={...id,sha256: "b".repeat(64)};assert.throws(()=>publicWorkshopFiles([one,two]),/Incompatible shared SDK file/u);
+});
+
+test("hosted Workshop credit requires both products in the moved process and both ELF link orders",async()=>{
+	const read=async name=>JSON.parse(await readFile(new URL("../docs/evidence/successor-c601940/workshop-"+name+"-hosted.json",import.meta.url)));
+	const {build}=await read("build"),receipt=await read("moves");
+	assert.equal((await verifiedWorkshopPositions(receipt)).length,8);
+	for(const change of [
+		p=>p.trial.reoccupied.pkg.initialized.pop()
+		, p=>p.trial.relocated.config.componentOrder.reverse()
+		, p=>{p.peer=p.row.receipt;}
+	]) {
+		const data=structuredClone(receipt.data);change(data.pairs[0]);assert.throws(()=>workshopPositions(build,data));
+	}
 });
 
 test("the live observer checks the two actual ELF providers and their requested link order",{skip: process.arch!=="x64"||!["/usr/bin/cc","/usr/bin/readelf","/lib64/ld-linux-x86-64.so.2"].every(existsSync)},async t=>{

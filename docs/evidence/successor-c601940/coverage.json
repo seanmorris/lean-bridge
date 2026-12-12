@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 946,
-      "withoutSuccessorMatch": 8
+      "verifiedOnSuccessor": 954,
+      "withoutSuccessorMatch": 0
     },
     "installed": {
       "baseline": 176,
@@ -14,7 +14,7 @@
       "withoutSuccessorMatch": 76
     }
   },
-  "distinctPreviouslyOpen": 1046,
+  "distinctPreviouslyOpen": 1054,
   "pendingInstalledSuites": [],
   "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -278,6 +278,13 @@
       "positions": 6,
       "run": 48908016519,
       "sha256": "8beda0093f870fa5e895e00fa6bbfd98c29f9fe44da4d225b1a85d7b1fbd7643"
+    },
+    "workshop-moves-hosted.json": {
+      "additional": 8,
+      "category": "deployment",
+      "positions": 8,
+      "run": 48913678947,
+      "sha256": "5e346e40fcc570244767a6dd955383dece088a73c7d0a039d535ff2d21e468cf"
     }
   }
 }

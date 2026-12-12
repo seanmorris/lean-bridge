@@ -43,3 +43,14 @@ The [Pulse receipt](native-pulse-hosted.json) covers task completion, cancellati
 The [Journal receipt](native-journal-hosted.json) covers synchronous IO and declared errors in C and C++. The clients distinguish an ordinary returned value from a thrown error carrying the same payload. Each execution starts with its own file containing `open` and must leave it containing `closed`. Replay with `node scripts/check-successor-native-nested-upload.mjs --journal journal-replay.json`.
 
 The [Unit callback receipt](native-unit-hosted.json) reuses the previously verified C and C++ SDK archives. The dedicated C caller observes five canonical zero values, rejects nonzero inputs and recovers from a declared error. The C++ caller observes five `std::monostate` values and catches the original exception. Both run with pkg-config and CMake before and after relocation. Replay the observations with `node scripts/check-successor-native-nested-upload.mjs --unit unit-replay.json`. To check the parent SDK archives without compiling or executing an application, run `node scripts/qualify-successor-native-unit.mjs --check-archives`.
+
+The [Workshop build receipt](workshop-build-hosted.json) identifies six SDKs: Workshop, independently reviewed Workshop, and Peer, each for C and C++. Every archive reproduced byte for byte from a second clean author root. The two packages retain their own metadata and licenses. Their public `include/` and `lib/` trees share one application prefix; if two files have the same path, they must have identical bytes.
+
+The [deployment receipt](workshop-moves-hosted.json) covers a case a single package cannot test: an object returned by Workshop is used by Peer and survives its original owner's retirement. The C caller counts destructions; the C++ caller checks shared identity and catches the original exception. Both linkers use the SDKs' published metadata in both link orders. After the whole application moves, the unchanged executables initialize both components, one host domain and the two runtime libraries from the **new** prefix, even with another install at the old path. No loader search override is used.
+
+To replay the original uploads into new files:
+
+```sh
+node scripts/check-successor-workshop-build.mjs workshop-build-replay.json
+node scripts/check-successor-workshop-moves.mjs workshop-moves-replay.json
+```

@@ -22,6 +22,7 @@ import {liveSdkLane,verifiedLiveSdkPositions} from "./lib/successor-dependent-sd
 import {witSpecialLane,witValueUploads,verifiedWitSpecialPositions} from "./lib/successor-wit-specializations-replay.mjs";
 import {effectUploads,verifiedEffectPositions} from "./lib/successor-effect-upload.mjs";
 import {unitLane,verifiedUnitPositions} from "./lib/successor-native-unit-upload.mjs";
+import {workshopMoveLane,verifiedWorkshopPositions} from "./lib/successor-workshop-upload.mjs";
 import {nestedSdkLane,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
@@ -84,6 +85,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["wit-specializations-hosted.json","wit-specialized-signatures","installed",witSpecialLane.run,verifiedWitSpecialPositions]
 	, ["wit-fixed-fin-hosted.json","wit-fixed-fin","deployment",fixedWit.lane.run,r=>verifiedWitSpecialPositions(r,fixedWit.lane,fixedWit.suite)]
 	, ["native-unit-hosted.json","c-cpp-unit-callback","deployment",unitLane.run,verifiedUnitPositions]
+	, ["workshop-moves-hosted.json","workshop-peer","deployment",workshopMoveLane.run,verifiedWorkshopPositions]
 	, ...[["pulse","c-cpp-task-cancel-stream"],["journal","c-cpp-sync-io-errors"]].map(([s,name])=>["native-"+s+"-hosted.json",name,"deployment",effectUploads[s].lane.run,r=>verifiedEffectPositions(effectUploads[s],r)])
 	, ["native-nested-sdk-hosted.json","c-cpp-nested-records","deployment",nestedSdkLane.run,verifiedNestedSdkPositions]
 	, ...["subtype-scalar","subtype-field","specializations","aliases","lists","fixed-fin"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"deployment",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
