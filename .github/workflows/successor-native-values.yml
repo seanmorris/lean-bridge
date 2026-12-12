@@ -7,6 +7,7 @@ jobs:
     if: >-
       github.event.ref_type == 'tag' &&
       (github.event.ref == format('ci/vo1224-native-values/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-native-values/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-scalar/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-field/{0}', github.sha) ||
@@ -28,7 +29,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-values/') && 1 || 2 }}
       matrix:
         suite: >-
           ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-unified-native-nested/') && '["nested-records"]' ||
@@ -48,7 +49,8 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-unified-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-workshop/') && '["workshop"]' || '["collections","compounds"]') }}
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-values/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      REPAIR_VALUES: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-values/') && '1' || '0' }}
       SUITE: ${{ matrix.suite }}
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -110,6 +112,8 @@ jobs:
             node ../verifier/scripts/qualify-successor-native-effects.mjs . --preflight "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
             node ../verifier/scripts/qualify-successor-native-nested.mjs . --preflight "$SUITE"
+          elif [[ "$REPAIR_VALUES" == 1 ]]; then
+            node ../verifier/scripts/qualify-successor-native-values.mjs . "$SUITE" --preflight --repair
           else
             node --input-type=module -e 'const {nativeValueReference}=await import("../verifier/scripts/lib/successor-native-values.mjs");await nativeValueReference(process.env.SUITE)'
           fi
@@ -138,7 +142,9 @@ jobs:
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
             node ../verifier/scripts/qualify-successor-native-nested.mjs . "$GITHUB_WORKSPACE/results" "$SUITE"
           else
-            node ../verifier/scripts/qualify-successor-native-values.mjs . "$SUITE" "$GITHUB_WORKSPACE/results"
+            args=()
+            if [[ "$REPAIR_VALUES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-values.mjs . "$SUITE" "$GITHUB_WORKSPACE/results" "${args[@]}"
           fi
       - name: Retain both original runs and the distinct release archives
         if: ${{ !cancelled() }}

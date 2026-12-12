@@ -1,6 +1,6 @@
 /** @file Authenticate original public C/C++ value callers against the two independent archive builds. */
 import assert from "node:assert/strict";
-import {readFile,realpath} from "node:fs/promises";
+import {readFile} from "node:fs/promises";
 import {basename,join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
@@ -13,6 +13,8 @@ import {cFamilyPositionFacts} from "./candidate-c-family-positions.mjs";
 import {cRoutes,nativeCorpusSuites} from "./candidate-c-family-corpus.mjs";
 import {checkCorpusTap} from "./candidate-npm-corpus.mjs";
 import {callbackSdkFailures} from "./candidate-callback-sdk-verdict.mjs";
+import {collectionOutput} from "./native-value-loader-output.mjs";
+export {collectionOutput};
 
 export const valuesProduct="c601940973e36c37c08b118f29538180f435b2ae";
 const refs={
@@ -29,23 +31,6 @@ export async function nativeValueReference(suite)
 	assert.ok(Object.hasOwn(refs,suite));const [name,pin,title]=refs[suite];
 	const raw=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));assert.equal(sha256(raw),pin);
 	return {...JSON.parse(raw),title};
-}
-/**
- * Check both the observed counts and the real directory for every reported library.
- *
- * @param stdout - Actual caller output.
- * @param sdk - Expected SDK at this stage.
- * @param names - Expected library filenames.
- * @param summary - Pinned first line containing all four operation counts.
- */
-export async function collectionOutput(stdout,sdk,names,summary)
-{
-	assert.ok(stdout.endsWith("\n"));const [first,...lines]=stdout.slice(0,-1).split("\n");assert.equal(first,summary);
-	const files=await Promise.all(lines.map(async line=>{
-		assert.ok(line.startsWith("library:/"));const path=await realpath(line.slice(8));
-		assert.equal(path,join(sdk,"lib",basename(path)),"Caller used a foreign library");return basename(path);
-	}));
-	assert.deepEqual(files.sort(),names.toSorted());return first+"\n";
 }
 /**
  * Validate one entire build before handing archive bytes to a downstream compiler or accepting a hosted replay.

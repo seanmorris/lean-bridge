@@ -8,13 +8,20 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackSdkMove} from "./lib/candidate-callback-sdk-move.mjs";
 import {inspectValueBuild,nativeValueReference,valuesProduct} from "./lib/successor-native-values.mjs";
+import {nativeValueInputs} from "./lib/repaired-native-value-inputs.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,suite,dest,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
+const [checkout,suite,dest,...extra]=process.argv.slice(2),repair=extra.length===1&&extra[0]==="--repair";
+assert.ok(dest&&(!extra.length||repair));const product=repair?workshopPackageProduct:valuesProduct;
 const ref=await nativeValueReference(suite),cwd=await realpath(checkout),out=resolve(dest),test="tests/native-"+suite+".test.mjs";
 const git=(root,...args)=>execFileSync("git",["-C",root,...args],{encoding: "utf8"}).trim();
-const clean=()=>{assert.equal(git(cwd,"rev-parse","HEAD"),valuesProduct);assert.equal(git(cwd,"status","--porcelain","--untracked-files=no"),"");};
+const clean=()=>{assert.equal(git(cwd,"rev-parse","HEAD"),product);assert.equal(git(cwd,"status","--porcelain","--untracked-files=no"),"");};
 clean();const source=await readFile(join(cwd,test));assert.equal(sha256(source),ref.test);
 const verifier=git(fileURLToPath(new URL("..",import.meta.url)),"rev-parse","HEAD"),trials=[];let rows;
+const inputs=repair?await nativeValueInputs(cwd,suite,ref):null;
+if(repair)console.log(suite+" repaired native value inputs "+inputs);
+if(dest==="--preflight")
+{assert.ok(repair);clean();process.exit(0);}
 await mkdir(out);
 for(const pass of ["first","second"])
 {
@@ -68,4 +75,4 @@ for(const pass of ["first","second"])
 		await rm(scratch,{recursive: true,force: true});
 	}
 }
-await writeFile(join(out,"comparison.json"),canonicalJson({product: valuesProduct,verifier,suite,test: ref.test,rows,trials}),{flag: "wx"});
+await writeFile(join(out,"comparison.json"),canonicalJson({product,verifier,suite,test: ref.test,rows,trials,...repair?{inputs}:{}}),{flag: "wx"});
