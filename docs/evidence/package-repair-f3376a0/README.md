@@ -565,6 +565,8 @@ node scripts/run-candidate-systems-host-null.mjs "$PRODUCT" --preflight --repair
 
 The repair workflow rebuilds both routes twice with caching disabled. Each installed application runs from two locations; the verifier also rebuilds stock CMake consumers and checks which shared libraries the relocated executables select. The additional Cargo check runs the same named installs and nested-null boundaries on the repaired crates.
 
+After the [repaired systems job](https://github.com/seanmorris/lean-bridge/actions/runs/49008877410/job/150742921383) succeeds, `node scripts/check-successor-host-null-upload.mjs --repair "$PRODUCT" "$scratch/systems-host-null.json"` authenticates its three uploads and repeats the Rust installs. The reader rejects missing build, relocation or package-manager evidence, even if the job succeeded.
+
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
 `NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.
