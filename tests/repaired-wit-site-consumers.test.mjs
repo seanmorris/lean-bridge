@@ -21,3 +21,11 @@ test("the stock specialized caller rejects wrong package, library, output or los
 		s=>{delete s.original.rows[0].stages[2].selected["lib/libwasmtime.so"];}
 	]){const copy=structuredClone(r.installs);mutate(copy);assert.throws(()=>checkWitSiteConsumers(key,r.rows,copy));}
 });
+test("both fixed-bound Wasmtime clients must exercise the original result and boundary cases",async()=>{
+	const key="fixed-fin-wit",raw=await read("wit-fixed-fin-install-control.json"),pin="eb23cfd76163ee51cd672c62345fb871755cd94351ff5d721b43a02db8af4571";
+	const old=await checkWitSiteInstallerControl(key,raw,pin),{installs}=JSON.parse(raw);assert.equal(old.positions.length,4);
+	assert.deepEqual(Object.keys(installs).sort(),["boundary","original"]);
+	for(const mutate of [s=>{delete s.boundary;},s=>{s.boundary=s.original;},s=>{s.original.rows[0].stages[2].observed.rejections--;},s=>{s.boundary.rows[1].stages[0].observed.results=[];}]){
+		const copy=structuredClone(installs);mutate(copy);assert.throws(()=>checkWitSiteConsumers(key,old.rows,copy));
+	}
+});

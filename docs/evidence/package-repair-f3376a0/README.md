@@ -477,6 +477,8 @@ node scripts/qualify-successor-wit-specializations.mjs --repair "$PRODUCT" "$PRO
 node scripts/check-repaired-wit-site-upload.mjs --control specialized-wit "$scratch/earlier-specialized-wit.json"
 ```
 
+For fixed bounds, the [earlier installer control](wit-fixed-fin-install-control.json) runs two distinct programs against each SDK. The original caller checks 2,027 cases, including 1,013 rejected inputs. The boundary caller adds 14 checks, including a bound wider than 64 bits. Use `fixed-fin-wit` in place of `specialized-wit` above to repeat it.
+
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 
 Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.
