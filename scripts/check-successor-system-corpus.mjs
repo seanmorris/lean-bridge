@@ -13,10 +13,13 @@ import {checkRustBuild,rustFixtures} from "./lib/candidate-rust-corpus.mjs";
 import {rustPositionFacts} from "./lib/candidate-rust-positions.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {systemCorpusClaims,systemLanes} from "./lib/successor-system-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [profile,checkout,output,saved,...rest]=process.argv.slice(2);
 assert.ok(Object.hasOwn(systemLanes,profile)&&output&&!rest.length);
-const cwd=await realpath(checkout),lane=systemLanes[profile],product=lane.artifactProduct,clr=profile==="dotnet";
+const preflightRepair=output==="--check-repaired-inputs";
+if(preflightRepair)assert.equal(profile,"dotnet");
+const cwd=await realpath(checkout),lane=systemLanes[profile],product=preflightRepair?workshopPackageProduct:lane.artifactProduct,clr=profile==="dotnet";
 const git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};clean();
 const file=p=>git("show",product+":"+p),sources={},inputs={},fixtures=clr?nugetFixtures:rustFixtures;
@@ -39,7 +42,7 @@ for(const f of Object.keys(fixtures))
 		s.example=sha256(examples[0][1]);if(clr)s.values=sha256(file(dir+"dotnet-values.cs"));
 	}
 }
-if(output==="--check-inputs")
+if(output==="--check-inputs"||preflightRepair)
 {assert.ok(!saved);console.log(canonicalJson(inputs));}
 else
 {

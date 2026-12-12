@@ -18,7 +18,7 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-const repair=mode==="--repair";assert.ok(!mode||(repair&&lane==="jvm-corpus")||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
+const repair=mode==="--repair";assert.ok(!mode||(repair&&["dotnet-corpus","jvm-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
 const product=repair?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
@@ -52,7 +52,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 		{
 			await mkdir(folder,{recursive: true});
 			const namedExample=lane==="jvm-structured"||(mode&&lane==="jvm-corpus"&&fixture==="structured-callables");
-			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",repair?"repaired-corpus":mode==="--successor"&&lane==="jvm-fields");
+			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",repair&&target==="jvm"?"repaired-corpus":mode==="--successor"&&lane==="jvm-fields");
 			const input = git("show",product+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});
@@ -82,7 +82,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			else
 			{
 				assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
-				if(repair)console.log(fixture+" second shared original archives "+await retainJvmSecondByReference(join(output,fixture),fixture,rows));
+				if(repair&&target==="jvm")console.log(fixture+" second shared original archives "+await retainJvmSecondByReference(join(output,fixture),fixture,rows));
 				// Keep both receipts and reports. Only collapse already verified, identical
 				// archives in this job's own second evidence directory.
 				if(target!=="jvm"&&!packets) for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));
