@@ -97,7 +97,7 @@ node scripts/check-successor-jvm-corpus.mjs "$PRODUCT" "$scratch/maven.json" --r
 
 The feed contains no Lean Bridge artifacts. The checker gets each JAR and POM from the [repaired Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/48962778811/job/150595584305). It authenticates both builds, reinstalls all six releases offline, and compares the installed bytes with the Java and Kotlin reports.
 
-For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. The downstream job installs each component **by name**; the runtime must arrive as a dependency. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
+For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. Its [independent build receipt](npm-original-corpus.json) shows that all six component/runtime pairs, dependency trees, declarations and caller observations match the preceding release. Each strict TypeScript app resolved the runtime transitively. The downstream job installs each component **by name**; the runtime must arrive as a dependency there too. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
 
 ```sh
 node scripts/check-successor-npm-corpus.mjs "$scratch/npm-build.json" --repair
@@ -105,4 +105,4 @@ node scripts/check-repaired-npm-clients.mjs "$PRODUCT" "$scratch/npm-build.json"
   "$CLIENT_RUN_ID" "$CLIENT_JOB_ID" "$scratch/npm-clients.json"
 ```
 
-Use the first-attempt downstream run and job IDs for `CLIENT_RUN_ID` and `CLIENT_JOB_ID`, not the build job IDs. Both verifiers require completed jobs and read access to their GitHub Actions artifacts. Give `TMPDIR` room for the original upload and one expanded build. Generating the build receipt alone does not add npm coverage.
+Use the [first-attempt downstream run and job](https://github.com/seanmorris/lean-bridge/actions/runs/48965325938/job/150603676028): `CLIENT_RUN_ID=48965325938` and `CLIENT_JOB_ID=150603676028`. Both verifiers require completed jobs and read access to their GitHub Actions artifacts. Give `TMPDIR` room for the original upload and one expanded build. Generating the build receipt alone does not add npm coverage.

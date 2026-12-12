@@ -16,6 +16,7 @@ import {repairedNpmClientPositions} from "./lib/repaired-npm-client-observations
 
 const [checkout,parentPath,runId,jobId,out,...extra]=process.argv.slice(2);
 assert.ok(out&&!extra.length);for(const id of [runId,jobId])assert.ok(/^[1-9]\d*$/u.test(id)&&Number.isSafeInteger(Number(id)));
+assert.deepEqual([Number(runId),Number(jobId)],[48965325938,150603676028],"Select the first repaired by-name npm job");
 const producer=repairedNpmLane,verifier="f0444189af20b2c3f46546c3be2188b5f5b17cf1",product=producer.artifactProduct;
 const child={
 	artifactProduct: product
@@ -36,6 +37,7 @@ const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd})
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const orig=singleSuccessorUpload(producer),delivery=singleSuccessorUpload(child);
 const parentRaw=await readFile(parentPath),parent=JSON.parse(parentRaw),h=parent.hosted;
+assert.equal(sha256(parentRaw),"198317ec5df2218aefc90cca0adad4ff407be4a93b54c4f07eb538c2d8b22438","Wrong independently verified parent receipt");
 assert.equal(parentRaw.toString(),canonicalJson(parent));
 assert.deepEqual([h.runId,h.job.id,h.runAttempt,h.artifact.id,h.artifact.bytes,h.artifact.apiDigest,h.log],
 	[producer.run,producer.job,1,orig.a.id,orig.a.size_in_bytes,orig.a.digest,sha256(orig.log)]);
