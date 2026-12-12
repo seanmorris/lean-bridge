@@ -26,14 +26,16 @@ export function npmExchangeLane(suite,run,job)
  * @param run - GitHub run metadata.
  * @param job - Sole, terminal first-attempt job.
  * @param page - Complete artifact list from the run.
+ * @param siblings - All suite lanes defined by the immutable workflow.
  */
-export function npmExchangeArtifact(lane,run,job,page)
+export function npmExchangeArtifact(lane,run,job,page,siblings=exchangeNpmSuites.map(s=>npmExchangeLane(s,lane.run,lane.job)))
 {
 	assert.equal(job.runner_group_name,"GitHub Actions");assert.equal(page.total_count,page.artifacts.length);
 	const names=[],step=name=>{const hits=job.steps.filter(s=>s.name===name);assert.equal(hits.length,1);return hits[0];};
-	for(const suite of exchangeNpmSuites)
+	assert.ok(siblings.some(l=>l.only===lane.only&&l.verifier===lane.verifier));
+	for(const l of siblings)
 	{
-		const l=npmExchangeLane(suite,lane.run,lane.job),check=step(l.execution),upload=step(l.uploadStep);
+		const check=step(l.execution),upload=step(l.uploadStep);
 		assert.ok(check.number<upload.number);if(upload.conclusion==="success")
 		{assert.equal(check.conclusion,"success");names.push(installedArtifactName(l,l.only));}
 	}
@@ -47,11 +49,12 @@ export function npmExchangeArtifact(lane,run,job,page)
  * Authenticate the selected ZIP and terminal upload from GitHub before downloading it.
  *
  * @param lane - Immutable workflow and selected original job.
+ * @param siblings - Optional alternative suite family from the reviewed workflow.
  */
-export function npmExchangeOriginal(lane)
+export function npmExchangeOriginal(lane,siblings)
 {
 	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=singleAttemptJob(api,run);
-	const found=npmExchangeArtifact(lane,run,job,api("runs/"+lane.run+"/artifacts?per_page=100")),a=api("artifacts/"+found.id);
+	const found=npmExchangeArtifact(lane,run,job,api("runs/"+lane.run+"/artifacts?per_page=100"),siblings),a=api("artifacts/"+found.id);
 	for(const k of ["id","name","size_in_bytes","digest","expired","workflow_run"])assert.deepEqual(a[k],found[k]);
 	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 	checkUploadEvent(events,a);return {a,job,log,events};
