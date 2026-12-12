@@ -69,7 +69,11 @@ async function compile(app,sdk,m,profile,callbacks,project)
  */
 async function observe(bin,sdk,root,row,manifest,stock)
 {
-	const cwd=join(root,"unrelated"),elf=ok("/usr/bin/readelf",["-dW",bin],cwd,off);
+	// Programs with observable filesystem effects get independent input directories,
+	// including pkg-config and CMake consumers executed concurrently at the same stage.
+	const cwd=stock?.prepareCall?await mkdtemp(join(root,"unrelated","call-")):join(root,"unrelated");
+	if(stock?.prepareCall)await stock.prepareCall(cwd);
+	const elf=ok("/usr/bin/readelf",["-dW",bin],cwd,off);
 	const search=[...elf.matchAll(/\((RPATH|RUNPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m=>({tag: m[1],paths: m[2].replaceAll(root,"<trial>").split(":")}));
 	const loader=cmd("/lib64/ld-linux-x86-64.so.2",["--list",bin],cwd,off);assert.ifError(loader.error);assert.equal(loader.signal,null);
 	if(loader.status!==0)
@@ -91,7 +95,8 @@ async function observe(bin,sdk,root,row,manifest,stock)
 	}
 	const call=cmd(bin,[],cwd,off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
 	const stdout=callbackBytes(stock?.normalize?await stock.normalize(call.stdout,sdk):call.stdout);assert.equal(stdout,row.stdout);
-	return {status: "passed",exit: 0,checks: row.checks,stdout,search,selected,...(stock?{providers}:{})};
+	const effects=stock?.checkEffects?{effects: await stock.checkEffects(cwd)}:{};
+	return {status: "passed",exit: 0,checks: row.checks,stdout,search,selected,...(stock?{providers}:{}),...effects};
 }
 /**
  * Use trusted original package bytes; no source checkout, runtime-path overrides or relinking after a move.

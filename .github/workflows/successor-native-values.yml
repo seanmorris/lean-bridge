@@ -14,7 +14,8 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-aliases/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-lists/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fixed-fin/{0}', github.sha) ||
-       github.event.ref == format('ci/vo1224-unified-pulse/{0}', github.sha))
+       github.event.ref == format('ci/vo1224-unified-pulse/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-journal/{0}', github.sha))
     runs-on: ubuntu-24.04
     name: ${{ matrix.suite }} – stock pkg-config and CMake
     timeout-minutes: 60
@@ -30,7 +31,8 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-unified-aliases/') && '["aliases"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-lists/') && '["lists"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin/') && '["fixed-fin"]' ||
-              startsWith(github.event.ref, 'ci/vo1224-unified-pulse/') && '["pulse"]' || '["collections","compounds"]') }}
+              startsWith(github.event.ref, 'ci/vo1224-unified-pulse/') && '["pulse"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-unified-journal/') && '["journal"]' || '["collections","compounds"]') }}
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       SUITE: ${{ matrix.suite }}
@@ -82,8 +84,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          if [[ "$SUITE" == pulse ]]; then
-            node ../verifier/scripts/qualify-successor-pulse.mjs . --preflight
+          if [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
+            node ../verifier/scripts/qualify-successor-native-effects.mjs . --preflight "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
             node ../verifier/scripts/qualify-successor-native-nested.mjs . --preflight "$SUITE"
           else
@@ -99,8 +101,8 @@ jobs:
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          if [[ "$SUITE" == pulse ]]; then
-            node ../verifier/scripts/qualify-successor-pulse.mjs . "$GITHUB_WORKSPACE/results"
+          if [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
+            node ../verifier/scripts/qualify-successor-native-effects.mjs . "$GITHUB_WORKSPACE/results" "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
             node ../verifier/scripts/qualify-successor-native-nested.mjs . "$GITHUB_WORKSPACE/results" "$SUITE"
           else
