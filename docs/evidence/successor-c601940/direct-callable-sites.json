@@ -1,0 +1,648 @@
+{
+  "cases": {
+    "cargo-corpus": {
+      "digest": "sha256:ae91c884f45f3733925138402369ca66ae9eb97bec34d8404d177e15a182c797",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e",
+      "positions": [
+        "rust/callback/ordinary-source/parameter",
+        "rust/callback/reviewed-ir/parameter",
+        "rust/closure/ordinary-source/result",
+        "rust/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "a0cb29a40186b1f1532a259de1ee7a203e078ccda64101296e3989ca10da1a33",
+          "callers": {
+            "rust": {
+              "checks": 35890,
+              "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "35ef10dd6621def6d08aac18a0e4d4489efb7a07719bdf3db301a810b352a983"
+        },
+        {
+          "binding": "e2c620192998e0295295b6ffb8cbd639dfe7a8526f9e8a6d3dfe2b924810c11e",
+          "callers": {
+            "rust": {
+              "checks": 35890,
+              "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "49eed0284d6b0bae22833d1e101b5b1dc1e781d58f10a447f6138af9d75bf79d"
+        }
+      ],
+      "upload": 16596854171
+    },
+    "jvm-corpus": {
+      "digest": "sha256:efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df",
+      "positions": [
+        "java/callback/ordinary-source/parameter",
+        "java/callback/reviewed-ir/parameter",
+        "java/closure/ordinary-source/result",
+        "java/closure/reviewed-ir/result",
+        "kotlin/callback/ordinary-source/parameter",
+        "kotlin/callback/reviewed-ir/parameter",
+        "kotlin/closure/ordinary-source/result",
+        "kotlin/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+          "callers": {
+            "java": {
+              "checks": 66683,
+              "source": "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381"
+            },
+            "kotlin": {
+              "checks": 66655,
+              "source": "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef"
+        },
+        {
+          "binding": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+          "callers": {
+            "java": {
+              "checks": 66683,
+              "source": "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381"
+            },
+            "kotlin": {
+              "checks": 66655,
+              "source": "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b"
+        }
+      ],
+      "upload": 16595554250
+    },
+    "npm-corpus": {
+      "digest": "sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "8282b47c2eff1d3bf537c7742fee95eaf0eef74ce347ad6004428a23646cd2cc",
+      "positions": [
+        "browser-javascript/callback/ordinary-source/parameter",
+        "browser-javascript/callback/reviewed-ir/parameter",
+        "browser-javascript/closure/ordinary-source/result",
+        "browser-javascript/closure/reviewed-ir/result",
+        "browser-react/callback/ordinary-source/parameter",
+        "browser-react/callback/reviewed-ir/parameter",
+        "browser-react/closure/ordinary-source/result",
+        "browser-react/closure/reviewed-ir/result",
+        "browser-worker/callback/ordinary-source/parameter",
+        "browser-worker/callback/reviewed-ir/parameter",
+        "browser-worker/closure/ordinary-source/result",
+        "browser-worker/closure/reviewed-ir/result",
+        "node-javascript/callback/ordinary-source/parameter",
+        "node-javascript/callback/reviewed-ir/parameter",
+        "node-javascript/closure/ordinary-source/result",
+        "node-javascript/closure/reviewed-ir/result",
+        "node-typescript/callback/ordinary-source/parameter",
+        "node-typescript/callback/reviewed-ir/parameter",
+        "node-typescript/closure/ordinary-source/result",
+        "node-typescript/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "f901d6053ea05e723900cea9f0880c4e8daa48a0f053e4d75043dd1d68a7b9b2",
+          "callers": {
+            "browser-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-react": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-worker": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-typescript": {
+              "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+              "declarationsSha256": "30c5e367a23f513ff3ff7fcdbd1e3fa4359f237a03afcfc1cc08c13e470d746e",
+              "emittedSha256": "4fc46117932ca76b78a35656e82cf3a584ebefcfd0be3a010d5bc4c7be584edc",
+              "node": "v22.23.5",
+              "receiptSha256": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+              "relocated": true,
+              "resolved": {
+                "direct": {
+                  "callables": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "callables": {
+                    "archive": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "e6a79b6cb2af272b728db6d19fc47c4a659d335045f235630c87a29f5a966281",
+                    "integrity": "sha512-Mz94LuAfn1riYNO9FUMdDFHJ2vUIg7W6BtZFgrPalQWYlgq6DDvdrXX3tMQdyFomg8pKkgRZq0/1XS7/5f9JDg==",
+                    "version": "1.0.0"
+                  }
+                }
+              },
+              "result": {
+                "calls": 2,
+                "disposed": true,
+                "expired": true,
+                "recovered": 42,
+                "values": [
+                  4294967295,
+                  7,
+                  9
+                ]
+              },
+              "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+              "sourceSha256": "be42d1c23882f85b9e364580c989c6f73da95ded9845b3df53dc44dadd09fd57",
+              "tsc": "Version 5.9.3"
+            }
+          },
+          "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        {
+          "binding": "0702efc374bd1459d44652f26a24fbd9d7b5cd169623165384ffce1513f62497",
+          "callers": {
+            "browser-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-react": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "browser-worker": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-javascript": {
+              "checks": 8084,
+              "source": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05"
+            },
+            "node-typescript": {
+              "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+              "declarationsSha256": "2d2970c31e31afb61e158a58512b94bd276c292e31f8992c7e3df06a86d696d7",
+              "emittedSha256": "4fc46117932ca76b78a35656e82cf3a584ebefcfd0be3a010d5bc4c7be584edc",
+              "node": "v22.23.5",
+              "receiptSha256": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+              "relocated": true,
+              "resolved": {
+                "direct": {
+                  "callables": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "callables": {
+                    "archive": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "762df349c87cc34b43899c3e38c965a0ebdccb11b657630bd40d3688884f7f94",
+                    "integrity": "sha512-YZKzTKq+w9pDFjArKHUXnL1LNMKI99kNlS3u5tBgwJvyOXSr/4sqvEtzVS9Yf0+GwOeYWGJ49k08Nd2x606yhQ==",
+                    "version": "1.0.0"
+                  }
+                }
+              },
+              "result": {
+                "calls": 2,
+                "disposed": true,
+                "expired": true,
+                "recovered": 42,
+                "values": [
+                  4294967295,
+                  7,
+                  9
+                ]
+              },
+              "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+              "sourceSha256": "be42d1c23882f85b9e364580c989c6f73da95ded9845b3df53dc44dadd09fd57",
+              "tsc": "Version 5.9.3"
+            }
+          },
+          "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        }
+      ],
+      "upload": 16597085438
+    },
+    "nuget-corpus": {
+      "digest": "sha256:0db809991a54a7bbf9fe9dd641d3e952192656ae3f5d0a47fd725d98ac0ea4b9",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5",
+      "positions": [
+        "dotnet/callback/ordinary-source/parameter",
+        "dotnet/callback/reviewed-ir/parameter",
+        "dotnet/closure/ordinary-source/result",
+        "dotnet/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "4625a548b9c211ee419e1ba84526152b1c04ba032b802360b7c17d5dde72957d",
+          "callers": {
+            "dotnet": {
+              "checks": 128247,
+              "source": "26b49c6b0729c74835d7f7479206bc0270c2ef6233cf96a1456d64d1e51f8420"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "e6b1eb930898b481f2da5a885a2219ceb41ababdced8c09ae278a5810c4c24f5"
+        },
+        {
+          "binding": "87823312d73d2d765e30be8e7ec3f6175e6dd8b3ca52f9376ce112ee19c389a1",
+          "callers": {
+            "dotnet": {
+              "checks": 128247,
+              "source": "26b49c6b0729c74835d7f7479206bc0270c2ef6233cf96a1456d64d1e51f8420"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "9fa3d740132f28057517b7cccfd15629457e805c906584b5f23a2312243a32e7"
+        }
+      ],
+      "upload": 16596824770
+    },
+    "perl-callables": {
+      "digest": "sha256:c8b589757f0bb6177369dfe7c11fc619504ce33138ecc19118063190daf83739",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "f5ddc0565d7e56a8e5b195db4076deefa10b86cc40c8e5bdc30b47587dee74dd",
+      "positions": [
+        "perl/callback/ordinary-source/parameter",
+        "perl/callback/reviewed-ir/parameter",
+        "perl/closure/ordinary-source/result",
+        "perl/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "9d7e9bd69065092f6cb72198e73894fa8dc660515225cd0c56e04c764be361dd",
+          "callers": {
+            "perl": {
+              "source": "1231452ddc6e770c9a2425999d19d005e614e72aab82ca015434ad25a9d51baf",
+              "stdout": [
+                "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483",
+                "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483",
+                "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225",
+                "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225",
+                "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9",
+                "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9",
+                "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f",
+                "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f"
+              ]
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "4557afc45cf171119f2b605de08be4fd46bfc671674928d285cc7fbf870d40a7"
+        },
+        {
+          "binding": "16660526931bbdc8b9efc57117a0c8d0188974fcee12db868e2002638d6628a4",
+          "callers": {
+            "perl": {
+              "source": "1231452ddc6e770c9a2425999d19d005e614e72aab82ca015434ad25a9d51baf",
+              "stdout": [
+                "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483",
+                "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483",
+                "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225",
+                "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225",
+                "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9",
+                "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9",
+                "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f",
+                "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f"
+              ]
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "cfb1fdf3bf99c9ee11ab954e1a150784a7c5f92777ca63095f8db1a1174c8c47"
+        }
+      ],
+      "upload": 16600422282
+    },
+    "pypi-corpus": {
+      "digest": "sha256:fa9c9495cc3859b6cea4117df54fb76a90fb14657ff32a71a1c4ff775b7ebeb1",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "c1a3e8c8867849dab3af85a7de238478a13d600a5dada617afa2518646b54e6d",
+      "positions": [
+        "python/callback/ordinary-source/parameter",
+        "python/callback/reviewed-ir/parameter",
+        "python/closure/ordinary-source/result",
+        "python/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "f735ce00b5e28fd358635831493738e66060747991bc337caa86474645ffec41",
+          "callers": {
+            "python": {
+              "checks": 49937,
+              "source": "d0d2a54a230dac528999465904577b06fe3c5151476d376fd939c4463299d517"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "51550f8235ada1ed26ec751417e70e643579dc2159b30fc917be81fbdaee1363"
+        },
+        {
+          "binding": "6bed1fdf3624d970c8a770e7da58035047494ea1a7183e69716dd234855b8d1f",
+          "callers": {
+            "python": {
+              "checks": 49937,
+              "source": "d0d2a54a230dac528999465904577b06fe3c5151476d376fd939c4463299d517"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "7b27e13c4358348f8503b2c59154c963663ef9cab2ed0e26f275c152ec02c91c"
+        }
+      ],
+      "upload": 16597932582
+    },
+    "rubygems-corpus": {
+      "digest": "sha256:c15a3ecda1eaa92e5d5ec1ddf3dc5c2214c4f8642a6dd7984280389bf05275fc",
+      "lean": "1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0",
+      "parent": "f3a5d39da8356ed4c572c2a2c419f5bc5af79b7437a6e5a90d8687de1c20bf49",
+      "positions": [
+        "ruby/callback/ordinary-source/parameter",
+        "ruby/callback/reviewed-ir/parameter",
+        "ruby/closure/ordinary-source/result",
+        "ruby/closure/reviewed-ir/result"
+      ],
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "routes": [
+        {
+          "binding": "9af9d5e235bb442e6dd07d99aa71687ab602cdb88d7d77c6c837d0a102bd5308",
+          "callers": {
+            "ruby": {
+              "checks": 50912,
+              "source": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "ordinary-source",
+          "receipt": "82dbe2ef1ae5bf8a8c5946eeee56f60de963bbb9818785a1179a37e3309da4f6"
+        },
+        {
+          "binding": "f9e5f7635dcd501a82b554df236df0f9056a00a5acbbdc274c7b2e28791db4ce",
+          "callers": {
+            "ruby": {
+              "checks": 50912,
+              "source": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8"
+            }
+          },
+          "contract": {
+            "callback": {
+              "export": "lean:Callables.callUInt32",
+              "position": "parameter",
+              "type": "bridge:Callbackc76efe1884eeff08ff2b"
+            },
+            "closure": {
+              "export": "lean:Callables.makeUInt32",
+              "position": "result",
+              "type": "bridge:Callbackea2c714cebe6af1d7b38"
+            }
+          },
+          "path": "reviewed-ir",
+          "receipt": "c30362d9205f972045b36a72e3517afe3e37c6d38881b764dd50aca3a8ec9a34"
+        }
+      ],
+      "upload": 16598442184
+    }
+  },
+  "positions": [
+    "browser-javascript/callback/ordinary-source/parameter",
+    "browser-javascript/callback/reviewed-ir/parameter",
+    "browser-javascript/closure/ordinary-source/result",
+    "browser-javascript/closure/reviewed-ir/result",
+    "browser-react/callback/ordinary-source/parameter",
+    "browser-react/callback/reviewed-ir/parameter",
+    "browser-react/closure/ordinary-source/result",
+    "browser-react/closure/reviewed-ir/result",
+    "browser-worker/callback/ordinary-source/parameter",
+    "browser-worker/callback/reviewed-ir/parameter",
+    "browser-worker/closure/ordinary-source/result",
+    "browser-worker/closure/reviewed-ir/result",
+    "dotnet/callback/ordinary-source/parameter",
+    "dotnet/callback/reviewed-ir/parameter",
+    "dotnet/closure/ordinary-source/result",
+    "dotnet/closure/reviewed-ir/result",
+    "java/callback/ordinary-source/parameter",
+    "java/callback/reviewed-ir/parameter",
+    "java/closure/ordinary-source/result",
+    "java/closure/reviewed-ir/result",
+    "kotlin/callback/ordinary-source/parameter",
+    "kotlin/callback/reviewed-ir/parameter",
+    "kotlin/closure/ordinary-source/result",
+    "kotlin/closure/reviewed-ir/result",
+    "node-javascript/callback/ordinary-source/parameter",
+    "node-javascript/callback/reviewed-ir/parameter",
+    "node-javascript/closure/ordinary-source/result",
+    "node-javascript/closure/reviewed-ir/result",
+    "node-typescript/callback/ordinary-source/parameter",
+    "node-typescript/callback/reviewed-ir/parameter",
+    "node-typescript/closure/ordinary-source/result",
+    "node-typescript/closure/reviewed-ir/result",
+    "perl/callback/ordinary-source/parameter",
+    "perl/callback/reviewed-ir/parameter",
+    "perl/closure/ordinary-source/result",
+    "perl/closure/reviewed-ir/result",
+    "python/callback/ordinary-source/parameter",
+    "python/callback/reviewed-ir/parameter",
+    "python/closure/ordinary-source/result",
+    "python/closure/reviewed-ir/result",
+    "ruby/callback/ordinary-source/parameter",
+    "ruby/callback/reviewed-ir/parameter",
+    "ruby/closure/ordinary-source/result",
+    "ruby/closure/reviewed-ir/result",
+    "rust/callback/ordinary-source/parameter",
+    "rust/callback/reviewed-ir/parameter",
+    "rust/closure/ordinary-source/result",
+    "rust/closure/reviewed-ir/result"
+  ],
+  "scope": "installed-successor-direct-callable-sites"
+}

@@ -32,11 +32,13 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
  * @param handoff - Authenticated successor component and runtime archives.
  * @param pkg - One of the original corpus packages.
  * @param install - Offline installer which validates every installed file.
+ * @param [identity] - Compile and execute the direct callback ownership client instead of the general callable client.
  */
-export function runStrictResolvedNpmCaller(handoff,pkg,install)
+export function runStrictResolvedNpmCaller(handoff,pkg,install,identity=false)
 {
 	assert.ok(["callables","structured","records","host-null-demo","optional-parameters",dependentPackage,specializedPackage,finPackage].includes(pkg)&&typeof install==="function");
-	return runInstalledTsCaller(handoff,pkg,false,null,install);
+	assert.ok(!identity||pkg==="callables");
+	return runInstalledTsCaller(handoff,pkg,identity,null,install);
 }
 
 /**
