@@ -15,7 +15,7 @@ export const perlWorkerLane={tag:"perl-workers",run:48318305631,job:148353640931
 export const workerRoutes=["ordinary","peer","reviewed"],primaryRoutes=["ordinary","reviewed"];
 export function repairedPerlWorkerLane(run,job){
 	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
-	return {...perlWorkerLane,tag:"repaired-perl-workers",artifactStem:"perl-workers",artifactProduct:workshopPackageProduct,verifier:"c588d59e27321ce58b7935d70d58658fce4d87e9",run,job};
+	return {...perlWorkerLane,tag:"repaired-perl-workers",artifactStem:"perl-workers",artifactProduct:workshopPackageProduct,verifier:"99fb565b82f2ab2cd096cf3594d81b234c14f1df",run,job};
 }
 const hash=x=>sha256(canonicalJson(x)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),keys=(x,expected)=>assert.deepEqual(Object.keys(x).sort(),[...expected].sort());
 export function checkPerlWorkerReport(c,inputs,events,lane=perlWorkerLane){

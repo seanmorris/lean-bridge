@@ -480,6 +480,18 @@ node scripts/check-repaired-perl-worker-inputs.mjs "$PRODUCT"
 
 The worker producer builds each author twice without caching, removes the author and build directories, and supplies only the archives and verified package metadata to the installer. It exercises prebuilt XS and XS-only compilation separately. A source preflight does not qualify either mode.
 
+The separate stock CPAN consumer requests only `LeanBridge::Workshop` and `LeanBridge::Peer`. Their metadata must pull in one runtime, Future, IO::Async and its dependencies. The acceptance mirror serves unchanged archives in a network-isolated container. After removing the mirror and cache, it runs the three original callers, moves the application, and repeats both module load orders. It verifies the installed native payload and the XS operation independently. To rehearse one configuration with the earlier release:
+
+```sh
+node scripts/fetch-cpan-worker-dependencies.mjs "$scratch/upstream"
+node scripts/stage-cpan-worker-applications.mjs "$EARLIER_PRODUCT" "$scratch/releases"
+LEAN_BRIDGE_NATIVE_REPLAY_CPU=1 node scripts/reinstall-cpan-worker-application.mjs \
+  "$scratch/releases" "$scratch/upstream" "$LEAN_BRIDGE_CPAN_TOOLCHAINS" \
+  5.36.3-threaded prebuilt-only ordinary "$scratch/worker-install.json"
+```
+
+The third-party distributions' own test suites are skipped during installation. The acceptance checks run the actual application and error-policy tests against the installed modules. A rehearsal is not evidence for the repaired release.
+
 For Tariff, each installation requests only `LeanBridge::TariffQuotes` from an offline CPAN mirror. Its package metadata selects the runtime. The installer runs the original field, host, incoming-callback and Ticket applications before and after moving the install. It tests threaded and unthreaded Perl 5.36.3 and 5.38.2, once with prebuilt XS and once compiling only the XS shim.
 
 The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49024854729/job/150794872435) reproduced both releases and completed 32 installs. A separate consumer installed all 16 combinations and matched both hosted builds on every application result. The [verified receipt](perl-tariff.json) covers **24 Perl cases**: callbacks, closures and resources. It does not claim a separate case for each ABI or install mode.
@@ -532,6 +544,8 @@ For fixed bounds, the [earlier installer control](wit-fixed-fin-install-control.
 The [alias-field installer control](wit-aliases-install-control.json) covers 27 aliases through 2,653 calls, including 43 rejections on each author route. The same caller and library selections survived relocation and replacement of the original SDK. To repeat the historical control, select `fields-wit-aliases`.
 
 The [repaired alias-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49035935201/job/150830672391) and [independent installed clients](wit-sites-aliases.json) reproduced those results in stock Wasmtime. This verifies two record-field positions, one for each author route.
+
+The [list-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49037797764/job/150836703339) and [independent Wasmtime installs](wit-sites-lists.json) verify two more positions: lists in record fields, on each author route. Each client exercised 19 primitive element types, made 2,651 calls, rejected 60 invalid calls, and kept its copied values after closing the session. The checks passed at the installed path, after relocation, and with another valid SDK occupying the old path.
 
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
 

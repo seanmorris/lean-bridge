@@ -45,3 +45,10 @@ test("the Wasmtime alias-field application returns its full value and rejects th
 	for(const change of [x=>{x.original.rows[0].stages[2].observed.aliases--;},x=>{x.original.rows[1].stages[0].observed.rejections--;}])
 	{const x=structuredClone(installs);change(x);assert.throws(()=>checkWitSiteConsumers(key,old.rows,x));}
 });
+test("the relocated Wasmtime list-field clients preserve data after close and reject invalid calls",async()=>{
+	const key="fields-wit-lists",{control}=installedWitSitePins[key],raw=await read("wit-lists-install-control.json"),old=await checkWitSiteInstallerControl(key,raw,control);
+	const {installs}=JSON.parse(raw),observed=installs.original.rows[0].stages[0].observed;
+	assert.deepEqual([observed.primitives,observed.calls,observed.rejections,observed.copiesSurviveSessionClose],[19,2651,60,true]);
+	for(const change of [x=>{x.original.rows[0].stages[1].observed.copiesSurviveSessionClose=false;},x=>{x.original.rows[1].stages[2].observed.rejections--;}])
+	{const x=structuredClone(installs);change(x);assert.throws(()=>checkWitSiteConsumers(key,old.rows,x));}
+});
