@@ -13,7 +13,14 @@ export function perlTariffKeys(r){
 	assert.deepEqual(Object.keys(r.hosted.uploads),["control",...passes.flatMap(p=>routes.map(a=>p+"-"+a))]);
 	assert.equal(new Set(Object.values(r.hosted.uploads).map(a=>a.upload)).size,5);
 	for(const [k,a] of Object.entries(r.hosted.uploads)){assert.ok(Number.isSafeInteger(a.upload)&&a.upload>0&&Number.isSafeInteger(a.bytes)&&a.bytes>0&&a.bytes<=(k==="control"?16:200)*2**20);assert.match(a.digest,/^sha256:[a-f0-9]{64}$/u);}
-	assert.deepEqual(Object.keys(r.facts),routes);
+	return installedPerlTariffPositions(r);
+}
+
+/** Derive installed positions from the ownership model and all 32 caller observations.
+ * @param r - Original compact receipt after the appropriate producer and uploads were authenticated.
+ */
+export function installedPerlTariffPositions(r){
+	assert.deepEqual(r.clients,perlTariffClientPins);assert.deepEqual(Object.keys(r.facts),routes);
 	const sites=perlTariffSites(leasedClosureFieldReviewedIr({staged:true,...tariffOptions}));
 	for(const a of routes){
 		const f=r.facts[a];assert.equal(f.identity.tree,coordinates[a]);assert.equal(f.identity.lean,"3a003118d53fc5f9b71eaa3546ba77ac862299e2a6ee59e985cffc3dbd9ff8cc");
