@@ -9,12 +9,12 @@ permissions:
 
 jobs:
   jvm-corpus:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha))) }}
-    name: ${{ github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'Installed Java and Kotlin structured callbacks with named documentation examples' || 'Installed Java and Kotlin callbacks and compound values' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && ((github.event.ref == format('ci/vo1224-jvm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-jvm-corpus/{0}', github.sha)) || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-unified-jvm-corpus/{0}', github.sha) && 'Installed successor Java and Kotlin corpus' || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'Installed Java and Kotlin structured callbacks with named documentation examples' || 'Installed Java and Kotlin callbacks and compound values' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 220
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ github.event.ref == format('ci/vo1224-unified-jvm-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       JVM_LANE: ${{ github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'jvm-structured' || 'jvm-corpus' }}
@@ -58,8 +58,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
+          apt_sources=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae ]]; then
+            test -s /etc/apt/sources.list.d/ubuntu.sources
+            apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          fi
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
@@ -83,7 +88,9 @@ jobs:
           "$LEAN_BRIDGE_JAVA" -version
           "$LEAN_BRIDGE_KOTLINC" -version
           mvn --version
-          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/jvm-corpus" "$JVM_LANE"
+          args=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/jvm-corpus" "$JVM_LANE" "${args[@]}"
       - name: Retain Maven handoffs and installed caller evidence
         if: always()
         uses: actions/upload-artifact@v7

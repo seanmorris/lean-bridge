@@ -15,7 +15,9 @@ import { runRubyCallableRelocation } from "./lib/candidate-ruby-relocation.mjs";
 import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.mjs";
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
-const [candidateDir,dest,lane="jvm-corpus",...extra] = process.argv.slice(2);
+const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
+assert.ok(!mode||(mode==="--successor"&&lane==="jvm-corpus"));
+const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "jvm-fields": ["jvm",jvmFieldFixtures,checkJvmCorpusBuild]
@@ -35,7 +37,7 @@ const packets=/^(?:jvm|clr)-packet-/u.test(lane);
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd});
 const clean = ()=>assert.equal(git("status","--porcelain","--untracked-files=no").toString(),"");
-assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate); clean();
+assert.equal(git("rev-parse","HEAD").toString().trim(),product); clean();
 await mkdir(output);
 const results = {}, failures = [];
 for(const [fixture,[flag]] of Object.entries(fixtures))
@@ -47,8 +49,9 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 		try
 		{
 			await mkdir(folder,{recursive: true});
-			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,lane==="jvm-structured");
-			const input = git("show",corpusCandidate+":tests/"+relative);
+			const namedExample=lane==="jvm-structured"||(mode==="--successor"&&fixture==="structured-callables");
+			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample);
+			const input = git("show",product+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});
 			const originalReport = join(cwd,"build",fixture,target+".json");
@@ -96,7 +99,8 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 	}
 }
 clean();
-const comparison=canonicalJson({candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,results,failures});
+assert.equal(git("rev-parse","HEAD").toString().trim(),product);
+const comparison=canonicalJson({candidate: product,verifier: process.env.GITHUB_SHA,results,failures});
 await writeFile(join(output,"comparison.json"),comparison,{flag: "wx"});
 if(failures.length) throw Error(failures.join("\n"));
 if(lane==="jvm-fields") console.log("jvm-collections checked: "+sha256(comparison));
