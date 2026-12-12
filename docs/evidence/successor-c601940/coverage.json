@@ -10,14 +10,12 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 94,
-      "withoutSuccessorMatch": 82
+      "verifiedOnSuccessor": 100,
+      "withoutSuccessorMatch": 76
     }
   },
-  "distinctPreviouslyOpen": 1000,
-  "pendingInstalledSuites": [
-    "wit-specialized-signatures"
-  ],
+  "distinctPreviouslyOpen": 1006,
+  "pendingInstalledSuites": [],
   "pendingSdkSuites": [
     "c-cpp-fixed-fin"
   ],
@@ -240,6 +238,13 @@
       "positions": 40,
       "run": 48880632401,
       "sha256": "5bb56e2d8092e005986eee1ea6280609aceaece4bb9d2d795ed36ae5c58ae981"
+    },
+    "wit-specializations-hosted.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48908016519,
+      "sha256": "8beda0093f870fa5e895e00fa6bbfd98c29f9fe44da4d225b1a85d7b1fbd7643"
     }
   }
 }

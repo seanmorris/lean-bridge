@@ -31,3 +31,5 @@ To replay the original uploads, from this branch with authenticated GitHub CLI a
 node scripts/check-successor-native-defaults-upload.mjs --proof proof-replay.json
 node scripts/check-successor-dependent-sdks-upload.mjs fin-replay.json
 ```
+
+The [Wasmtime specialization receipt](wit-specializations-hosted.json) covers closed generic, implicit and instance signatures. The original client calls the specialized exports, observes the selected Lean instance (its default is `37`), and checks that four unspecialized names are unavailable. Replay this receipt with `node scripts/check-successor-dependent-sdks-upload.mjs --specialized-wit wit-replay.json`.
