@@ -4,13 +4,18 @@ permissions:
   contents: read
 jobs:
   candidate:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-perl-tariff/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-perl-tariff/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') && 'Stock CPAN Tariff functions and Ticket exchanges on four successor Perl ABIs' || 'Run installed Tariff functions and Ticket exchanges on four Perl ABIs' }}
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-perl-tariff/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-perl-tariff/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-perl-tariff/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-perl-tariff/') && 'Install repaired Tariff through stock CPAN on four Perl ABIs' || startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') && 'Stock CPAN Tariff functions and Ticket exchanges on four successor Perl ABIs' || 'Run installed Tariff functions and Ticket exchanges on four Perl ABIs' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
-      SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-perl-tariff/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      SUCCESSOR: ${{ !startsWith(github.event.ref, 'ci/vo1224-perl-tariff/') }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-perl-tariff/') }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -26,12 +31,16 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            tests/helpers
-            tests/fixtures
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/successor-c601940/perl-tariff-hosted.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -62,7 +71,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           args=()
-          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          if [[ "$REPAIR" == true ]]; then args+=(--repair); elif [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
           node ../verifier/scripts/run-candidate-perl-tariff.mjs "$PWD" --preflight "${args[@]}"
           node --test ../verifier/tests/helpers/candidate-perl-tariff-checks.mjs
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -94,7 +103,7 @@ jobs:
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
           args=()
-          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          if [[ "$REPAIR" == true ]]; then args+=(--repair); elif [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
           node ../verifier/scripts/run-candidate-perl-tariff.mjs "$PWD" "$GITHUB_WORKSPACE/perl-tariff" "${args[@]}"
       - name: Retain diagnostic control if the CPAN acceptance fails
         if: ${{ failure() && steps.exercise.outcome == 'failure' }}

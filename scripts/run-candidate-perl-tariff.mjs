@@ -11,9 +11,11 @@ import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 import {perlProofConfigs,perlProofModes,runVerifiedPerlInstall} from "./lib/candidate-perl-proof.mjs";
 import {verifiedPerlDistribution} from "./lib/candidate-perl-proof-install-check.mjs";
 import {perlTariffClients,perlTariffModule,perlTariffSites,checkTariffRuntime,tariffOptions,tariffHash} from "./lib/candidate-perl-tariff.mjs";
+import {checkPerlTariffBuilds,perlTariffControl} from "./lib/repaired-perl-tariff.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,destination,option,...extra]=process.argv.slice(2);assert.ok(checkout&&destination&&!extra.length&&[undefined,"--successor"].includes(option));
-const successor=option==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,destination,option,...extra]=process.argv.slice(2);assert.ok(checkout&&destination&&!extra.length&&[undefined,"--successor","--repair"].includes(option));
+const repair=option==="--repair",successor=repair||option==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const out=resolve(destination),cwd=await realpath(checkout);process.chdir(cwd);
 const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",candidate+":"+p);
 const guard=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};guard();
@@ -24,6 +26,7 @@ const {retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const {checkedRecordPerlExecutables}=await load("tests/helpers/checked-record-perl-install.mjs");
 const roles=["ordinary","reviewed"],save=(p,v)=>writeFile(p,canonicalJson(v),{flag:"wx"});
 const trees={ordinary:"17ac978ba3fc42921da838be3bf12921833a55d4acd040f9ddbb9df9b358b13b",reviewed:"c411bcc1be122abc6635358e36bed5f33aaa27193d9d4f3cc2f19e201aa4af71"};
+const controlInput=repair?await perlTariffControl():null,captures=[];
 async function source(project,route){
 	await prepareStagedQuoteProject(project,route,"cpan",tariffOptions);
 	const c=await readFile(join(project,"lean-bridge.exports.json")),owned=await readFile(join(project,"Owned.lean"));
@@ -31,7 +34,8 @@ async function source(project,route){
 	const review=route==="reviewed"?await readFile(join(project,"api.binding-ir.json")):null;
 	if(review)perlTariffSites(JSON.parse(review));
 	const tree=(await inspectLeanProject(project)).sourceTreeSha256;assert.equal(tree,trees[route]);
-	return {tree,config:sha256(c),lean:sha256(owned),review:review?sha256(review):null};
+	const identity={tree,config:sha256(c),lean:sha256(owned),review:review?sha256(review):null};
+	if(repair)assert.deepEqual(identity,controlInput.facts[route].identity);return identity;
 }
 if(destination==="--preflight"){
 	const s=await mkdtemp(join(tmpdir(),"perl-tariff-source-"));try{for(const r of roles)console.log(r,await source(join(s,r),r));}finally{await rm(s,{recursive:true});}process.exit(0);
@@ -48,7 +52,8 @@ for(const pass of ["first","second"]){
 		let receipt;
 		try{
 			const identity=await source(project,route);
-			try{await buildCanonicalProject({projectRoot:project,outputRoot:release,targets:["cpan"],environment:env,cache:{policy:"off",directory:null}});}
+			const options={projectRoot:project,outputRoot:release,targets:["cpan"],environment:env,cache:{policy:"off",directory:null}};
+			let built;try{built=await buildCanonicalProject(options);}
 			catch(e){console.error([e.message,e.details?.stdout,e.details?.stderr].filter(Boolean).join("\n").slice(-7000));throw e;}
 			const handoff=await retainPackageSetEvidence(release,pack);receipt=handoff.receipt;
 			assert.equal(receipt.source.treeSha256,identity.tree);
@@ -68,6 +73,11 @@ for(const pass of ["first","second"]){
 			}
 			assert.deepEqual(Object.keys(packages).sort(),["component","runtime"]);
 			facts[pass][route]={identity,receipt:handoff.receiptSha256,packages,detail};
+			if(repair){
+				assert.deepEqual([built.project,built.output,built.targets],[project,release,options.targets]);
+				const capture={pass,route,author:sha256(await realpath(built.project)),output:sha256(await realpath(built.output)),targets:built.targets,cache:options.cache,identity,receipt:handoff.receiptSha256,component:packages.component.archive,runtime:packages.runtime.archive};
+				captures.push(capture);console.log("Tariff captured",pass,route,tariffHash(capture));
+			}
 		}finally{await rm(scratch,{recursive:true});}
 		const results=[];
 		for(const configuration of perlProofConfigs)for(const mode of perlProofModes){
@@ -95,5 +105,6 @@ for(const pass of ["first","second"]){
 	}
 }
 assert.deepEqual(facts.first,facts.second);assert.notEqual(facts.first.ordinary.identity.tree,facts.first.reviewed.identity.tree);
-guard();const c={candidate,verifier,clients:Object.fromEntries(Object.entries(clients).map(([n,b])=>[n,sha256(b)])),facts,installs};
+if(repair)checkPerlTariffBuilds(captures,facts);
+guard();const c={candidate,verifier,clients:Object.fromEntries(Object.entries(clients).map(([n,b])=>[n,sha256(b)])),facts,installs,...repair?{captures}:{}};
 await save(join(control,"comparison.json"),c);console.log("Verified two CPAN Tariff releases and all 32 installed applications: "+tariffHash(c));
