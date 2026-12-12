@@ -16,6 +16,7 @@ export const repairedFieldUploads={
 export const repairedSdkUploads={
 	"cpp-callables": ["76c33f1f56cd5332e093ea253d7424053ede8fc78347d8e16948ba18cc73e39a",16616975075,106060957,"f0a8765df2e25afcbf3a6906b72bfb07cf670bcb99a6a4181d7c7c09ca990bcc","82c1110adce40a6384475ad7892a94f801e91510c964785a21e9666f55c085dc"]
 	, "c-callables": ["3955d70a9ee6e5baaf3f51d192650fa3b030c42cea5a9f3c78eed46b6b91689e",16616947249,110159958,"e9dd698d96ce8590896ee3fd7454f202ac72362654713ee6a18542eefe2b286c","e30177dea7538fb7cd2cde82318083e59e540e668b052a4a0b7d823b2b6796f3"]
+	, "cpp-structured-callables": ["01c2b837a786db8b30069004766453f08fc05eb8e5b26958fc18e964d512e785",16616739887,106760202,"44437cd2eaa770f34f535e72d1de891dbe053577c16587bd48b6b172de824251","fb12d2be091bcd0265c3a066109d2ccb3d47efcd0a09f8546e7be9aa8c3738e9"]
 };
 const readReceipt=(pins,suite,raw)=>{
 	assert.ok(Object.hasOwn(pins,suite));assert.equal(sha256(raw),pins[suite][0]);const r=JSON.parse(raw);

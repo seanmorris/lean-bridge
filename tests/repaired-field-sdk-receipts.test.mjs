@@ -24,4 +24,6 @@ test("a hosted native SDK must also demonstrate both independent relocated consu
 	assert.throws(()=>verifiedRepairedSdkCases(suite,earlier,earlier));
 	const c=verifiedRepairedSdkCases("c-callables",now("c-callables-sdk"),old("native-callbacks/c-callables"));
 	assert.equal(c.length,154);assert.equal(new Set([...c,...verifiedRepairedSdkCases(suite,receipt,earlier)]).size,308);
+	const structured="cpp-structured-callables",sites=verifiedRepairedSdkCases(structured,now(structured+"-sdk"),old("native-callbacks/"+structured));
+	assert.equal(sites.length,60);assert.equal(new Set([...sites,...verifiedRepairedSdkCases(suite,receipt,earlier)]).size,214);
 });
