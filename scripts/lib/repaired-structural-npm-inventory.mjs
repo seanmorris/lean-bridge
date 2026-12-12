@@ -4,7 +4,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {structuralSubtypeReview} from "../../tests/helpers/structural-subtype-installed-fixture.mjs";
 import {npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {checkDependentBrowserRun,dependentBrowsers,engines} from "./candidate-dependent-contract.mjs";
-import {checkStructuralNpmRoots,structuralNpmArgument,structuralNpmInputs} from "./repaired-structural-npm.mjs";
+import {checkStructuralNpmRoots,structuralNpmArgument,structuralNpmInputs,structuralNpmOrigin} from "./repaired-structural-npm.mjs";
 import {checkFieldResolution} from "./successor-npm-field-positions.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const pkg="structuralsubtypes",result={checks: 3028,rejections: 1020};
@@ -51,7 +51,7 @@ export function checkStructuralClients(row)
 export function structuralNpmPositions(r,corpus,occupied)
 {
 	const {product,verifier,input,routes,site,rootHash,hosted,rows}=r;
-	assert.deepEqual([r.scope,product,verifier,hosted.verifier,hosted.run,hosted.job],["repaired-stock-structural-npm",workshopPackageProduct,"04ebefc7a5a3cc4b161550106a53282005e34eb3",verifier,49021491664,150783946536]);
+	assert.deepEqual([r.scope,product,verifier,hosted.verifier,hosted.run,hosted.job],["repaired-stock-structural-npm",workshopPackageProduct,structuralNpmOrigin.verifier,verifier,structuralNpmOrigin.run,structuralNpmOrigin.job]);
 	assert.equal(rootHash,checkStructuralNpmRoots(routes));assert.equal(input,hash(structuralNpmInputs));assert.deepEqual(site,structuralNpmArgument(structuralSubtypeReview()));
 	assert.equal(r.comparison,hash({product,verifier,input,routes,site,rootHash}));assert.deepEqual(rows.map(i=>i.route),["ordinary","reviewed"]);
 	assert.equal(sha256(corpus),"198317ec5df2218aefc90cca0adad4ff407be4a93b54c4f07eb538c2d8b22438");

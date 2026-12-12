@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 export const structuralNpmFixture="tests/structural-subtype-npm-installed.test.mjs";
+export const structuralNpmOrigin={run:49024476092,job:150793643841,verifier:"598051da42b656efddf831032d444b0ba9b87e95"};
 export const structuralNpmInputs={
 	[structuralNpmFixture]: "ffb3335a5574259c6de5ad9bf4008a7a2a4c4ae4"
 	, "tests/fixtures/onboarding/structural-subtypes": "aad4dd8fd11916b3968e5bdfafdd0fbbf83bf0e3"

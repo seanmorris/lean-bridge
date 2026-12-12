@@ -11,7 +11,7 @@ import {installedBrowserCorpus} from "../tests/helpers/type-corpus-browser.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {npmContractArchive,npmContractProfiles} from "./lib/candidate-npm-contracts.mjs";
-import {checkStructuralNpmRoots,structuralNpmArgument,structuralNpmInputs} from "./lib/repaired-structural-npm.mjs";
+import {checkStructuralNpmRoots,structuralNpmArgument,structuralNpmInputs,structuralNpmOrigin} from "./lib/repaired-structural-npm.mjs";
 import {structuralNpmPositions} from "./lib/repaired-structural-npm-inventory.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
@@ -28,9 +28,7 @@ assert.equal(sha256(caller),"b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d
 if(out==="--preflight")
 {console.log("Verified JS, strict TS, browser applications and installed tool versions");process.exit(0);}
 const lane={
-	run: 49021491664
-	, job: 150783946536
-	, verifier: "04ebefc7a5a3cc4b161550106a53282005e34eb3"
+	...structuralNpmOrigin
 	, artifactProduct: workshopPackageProduct
 	, only: "structural-npm"
 	, artifactPrefix: ""
