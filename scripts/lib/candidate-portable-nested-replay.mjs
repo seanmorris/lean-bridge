@@ -10,11 +10,14 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 import {checkNestedCheckedRecordRustApiProbe,nestedCheckedRecordRustApiProbe,nestedCheckedRecordRustLinker} from "../../tests/helpers/nested-checked-record-rust-install.mjs";
 import {checkFinVendor,openPortableRelease} from "./candidate-language-fin-archives.mjs";
-import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {corpusCandidate as earlierProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {nestedPortableHosts,nestedPortableModes,nestedPortablePaths,nestedPortableReviews,nestedPortableSources,nestedPortableTrees,portableNestedAuthor,portableNestedContract} from "./candidate-portable-nested.mjs";
 import {nestedValuesOutput} from "./candidate-portable-nested-clients.mjs";
 
 export const portableNestedVerifier="cfb2d8a08e3c30b15fac301f8c727221ed4e86dc";
+export const repairedNestedVerifier="06af623b0e2b7da8987187ed5b3643dbd220953b";
+export const repairedNestedJob=[48977392880,150641903880];
 const digest=x=>assert.match(x,/^[a-f0-9]{64}$/u),hash=x=>sha256(canonicalJson(x));
 const read=async path=>{const b=await readFile(path),v=JSON.parse(b);assert.equal(b.toString(),canonicalJson(v));return v;};
 const fixture="tests/fixtures/onboarding/nested-checked-records",module="NestedCheckedRecords.lean",pkgName="nestedcheckedrecords";
@@ -27,8 +30,9 @@ const fixture="tests/fixtures/onboarding/nested-checked-records",module="NestedC
 export async function replayNestedPortableSelection(options)
 {
 	const {root,route,mode,blob,events}=options,{config,review}=portableNestedAuthor(route,mode),c=await read(join(root,"comparison.json"));
+	const corpusCandidate=options.repair?workshopPackageProduct:earlierProduct,verifier=options.repair?repairedNestedVerifier:portableNestedVerifier;
 	const once=s=>assert.equal(events.filter(e=>e===s).length,1,s),prefix=route+" "+mode+" ";
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route,c.mode,c.sourceSet,c.reviewSha],[1,corpusCandidate,portableNestedVerifier,route,mode,nestedPortableSources,nestedPortableReviews[mode]]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route,c.mode,c.sourceSet,c.reviewSha],[1,corpusCandidate,verifier,route,mode,nestedPortableSources,nestedPortableReviews[mode]]);
 	once(prefix+"nested installed receipt "+hash(c));
 	const sources={},get=(commit,p)=>{const b=blob(commit,p);sources[p]=sha256(b);return b;};
 	const work=await mkdtemp(join(tmpdir(),"replay-nested-author-"));let tree;
@@ -46,7 +50,7 @@ export async function replayNestedPortableSelection(options)
 	finally
 	{await rm(work,{recursive: true});}
 	const clients={};for(const [h,[ext]] of Object.entries(nestedPortableHosts))
-		clients[h]=[sha256(get(corpusCandidate,"tests/fixtures/nested-checked-record-consumers/"+h+"."+ext)),sha256(get(portableNestedVerifier,"scripts/fixtures/candidate-nested-values/values."+ext))];
+		clients[h]=[sha256(get(corpusCandidate,"tests/fixtures/nested-checked-record-consumers/"+h+"."+ext)),sha256(get(verifier,"scripts/fixtures/candidate-nested-values/values."+ext))];
 	assert.equal(hash(sources),nestedPortableSources);assert.deepEqual(c.sources,sources);assert.equal(hash(review),c.reviewSha);
 	const mb=await readFile(join(root,"model.json")),model=JSON.parse(mb),binding=hashBindingIr(model.bindingIr),lean=blob(corpusCandidate,fixture+"/"+module);
 	assert.deepEqual([model.bindingIrSha256,model.sourceIdentity.sourceTreeSha256,model.sourceIdentity.modules.find(v=>v.module==="NestedCheckedRecords").source.sha256],[binding,tree,sha256(lean)]);

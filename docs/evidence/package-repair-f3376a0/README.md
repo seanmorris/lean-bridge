@@ -282,3 +282,23 @@ The rehearsal uses an **earlier** verified Composer ZIP. It checks the installer
 node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$PRODUCT" \
   php-callables "$scratch/php-callables.json" --repair
 ```
+
+## Nested records on Python, Ruby and Rust
+
+Test four packages on each host: the ordinary and reviewed author routes, each with the full API and a result-only API. Each client asks its package manager for `nestedcheckedrecords` version `1.0.0`, prints the same projected field values before and after moving the application, and checks a value wider than a machine integer. A separate Rust program imports all eleven input functions: it must compile for a full package and fail with the missing-import diagnostic for a result-only package. A different compiler failure does not pass.
+
+To exercise these clients against an authenticated **historical** upload without building Lean, supply CPython 3.11.18 and 3.12.16, Ruby 3.3.12 and Rust/Cargo 1.90.0 as for the recursive replay. Pick one route and API mode:
+
+```sh
+node scripts/rehearse-nested-portable-installs.mjs "$PRODUCT" reviewed result-only \
+  "$scratch/nested-reviewed-result-only-control.json"
+```
+
+This command validates the clients, not the repaired package. After the [repaired nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/48977392880/job/150641903880) succeeds, reopen all four original uploads and compare their package contents, stock installs and outputs with these controls:
+
+```sh
+node scripts/replay-candidate-portable-nested.mjs "$PRODUCT" 48977392880 150641903880 \
+  "$scratch/nested-repaired.json" --repair-nested
+```
+
+The result-only packages cannot earn input coverage.

@@ -14,11 +14,17 @@ import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {pythonTypingWheels} from "../tests/helpers/python-wheel-install.mjs";
 import {checkPortableRecursiveResult,recursiveBoundary} from "./lib/candidate-portable-recursive.mjs";
 import {aliasControlOutput,checkRustAliasRefusals} from "./lib/candidate-portable-alias-controls.mjs";
+import {runNamedNestedClient} from "./lib/candidate-portable-nested-clients.mjs";
 
 const [cwd,root,suite,profile,reviewFile,...extra]=process.argv.slice(2);
-const alias=suite==="recursive-alias",recursive=alias||suite==="recursive";assert.ok(!extra.length && (recursive||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
+const alias=suite==="recursive-alias",recursive=alias||suite==="recursive",nested=suite==="nested-records",mode=reviewFile,route=extra[0];
+assert.ok((nested?extra.length===1&&["ordinary","reviewed"].includes(route)&&["full","result-only"].includes(mode):!extra.length) && (nested||recursive||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
 const consumers="tests/fixtures/structured-callable-consumers/";
-const load=p=>import(pathToFileURL(join(cwd,p))),lane=recursive?{
+const load=p=>import(pathToFileURL(join(cwd,p))),lane=nested?{
+		packageName: "nestedcheckedrecords"
+		, source: (host,ext)=>"tests/fixtures/nested-checked-record-consumers/"+host+"."+ext
+		, bounds: ext=>"scripts/fixtures/candidate-nested-values/values."+ext
+}:recursive?{
 		packageName: "structured-api"
 		, source: (host,ext)=>consumers+host+"-recursive."+ext
 		, bounds: ext=>alias?"scripts/fixtures/candidate-portable-alias/controls."+ext:"scripts/fixtures/candidate-portable-recursive/bounds."+ext
@@ -57,8 +63,12 @@ try
 		, ...alias?{checkInstalledRust: checkRustAliasRefusals}:{}
 		, success: "recursive-rust-ok"
 		, checks: 2349
-	}:portableCheckedClient(suite,profile);
-	for(const python of floors)runs.push(await runLanguageFinClient({profile,load,handoff,pkg,source,bounds,env,python,deps,requestName: lane.packageName,policy}));
+	}:nested?null:portableCheckedClient(suite,profile);
+	for(const python of floors)
+	{
+		const options={profile,load,handoff,pkg,source,bounds,env,python,deps};
+		runs.push(nested?await runNamedNestedClient({...options,mode,route}):await runLanguageFinClient({...options,requestName: lane.packageName,policy}));
+	}
 }
 finally
 {await rm(scratch,{recursive: true});}
