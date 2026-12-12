@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {checkFreshCpanInstall,compareRepairedCpanDeliveries} from "./lib/repaired-cpan-deliveries.mjs";
+import {checkFreshCpanInstall} from "./lib/repaired-cpan-deliveries.mjs";
 import {perlCorpusReceipts,perlCorpusObservations} from "./lib/successor-perl-observations.mjs";
-import {repairedCpanOwnershipCases} from "./lib/repaired-cpan-ownership.mjs";
+import {repairedCpanInventory} from "./lib/repaired-cpan-inventory.mjs";
 const [mode,dir,out,...extra]=process.argv.slice(2);assert.ok(["--controls","--repair"].includes(mode)&&dir&&out&&!extra.length);
 const prior=s=>readFile(new URL("../docs/evidence/successor-c601940/"+s+"-hosted.json",import.meta.url));
 const read=async f=>{const raw=await readFile(join(dir,f+".json"),"utf8"),r=JSON.parse(raw);assert.equal(raw,canonicalJson(r));return r;};
@@ -29,20 +29,12 @@ if(mode==="--controls")
 }
 else
 {
-	const suites={},positions=new Set(),logs=new Set(),uploads=new Set(),jobs=new Set();
+	const suites={},earlier={};
 	for(const suite of Object.keys(perlCorpusReceipts))
 	{
-		const r=await read(suite),facts=compareRepairedCpanDeliveries(suite,await prior(suite),r);
-		assert.deepEqual([r.positions,r.deliveries],[facts.positions,facts.deliveries]);assert.equal(r.hosted.conclusion,"success");
-		suites[suite]=r;logs.add(r.log);uploads.add(r.hosted.upload);jobs.add(r.hosted.run+"/"+r.hosted.job);for(const p of r.positions)positions.add(p);
-		if(suite==="perl-callables")
-		{
-			const ids=repairedCpanOwnershipCases(await readFile(new URL("../docs/evidence/successor-c601940/direct-callable-sites.json",import.meta.url)),r);
-			assert.deepEqual(r.directPositions,ids);for(const p of ids)
-			{assert.ok(!positions.has(p));positions.add(p);}
-		}
+		suites[suite]=await read(suite);earlier[suite]=await prior(suite);
 	}
-	assert.deepEqual([positions.size,logs.size,uploads.size,jobs.size],[260,1,3,1]);
-	result={scope: "reinstalled-three-suite-cpan-corpus",suites,positions: [...positions].sort()};
+	const ownership=await readFile(new URL("../docs/evidence/successor-c601940/direct-callable-sites.json",import.meta.url));
+	result={scope: "reinstalled-three-suite-cpan-corpus",suites,positions: repairedCpanInventory(earlier,ownership,suites)};
 }
 const bytes=canonicalJson(result);await writeFile(out,bytes,{flag: "wx"});console.log(result.scope+": "+sha256(bytes));

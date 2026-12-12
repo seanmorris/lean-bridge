@@ -7,8 +7,16 @@ import {checkFreshCpanInstall,compareRepairedCpanDeliveries} from "../scripts/li
 import {perlCorpusReceipts} from "../scripts/lib/successor-perl-observations.mjs";
 import {perlCorpusObservations} from "../scripts/lib/successor-perl-observations.mjs";
 import {repairedCpanOwnershipCases} from "../scripts/lib/repaired-cpan-ownership.mjs";
+import {repairedCpanInventory} from "../scripts/lib/repaired-cpan-inventory.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
 const raw=read("package-repair-f3376a0/cpan-install-controls.json"),{controls}=JSON.parse(raw);
+test("incomplete or previous-release CPAN suites cannot be assembled into repaired evidence",()=>{
+	const suites=Object.keys(perlCorpusReceipts),old=Object.fromEntries(suites.map(s=>[s,read("successor-c601940/"+s+"-hosted.json")]));
+	const direct=read("successor-c601940/direct-callable-sites.json"),records=Object.fromEntries(suites.map(s=>[s,JSON.parse(old[s])]));
+	const assemble=selection=>repairedCpanInventory(old,direct,selection);
+	for(const s of suites)assert.throws(()=>assemble(Object.fromEntries(Object.entries(records).filter(([key])=>key!==s))));
+	assert.throws(()=>assemble(records));assert.throws(()=>assemble({...records,"perl-extra": records[suites[0]]}));
+});
 test("the four Perl closure ownership positions are distinct from the 256 payload positions",()=>{
 	const direct=read("successor-c601940/direct-callable-sites.json"),old=JSON.parse(direct).cases["perl-callables"],ids=new Set();
 	for(const suite of Object.keys(perlCorpusReceipts))
