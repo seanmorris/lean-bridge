@@ -1,0 +1,3618 @@
+{
+  "hosted": {
+    "builds": {
+      "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "rows": [
+        {
+          "binding": "85954327ba194dc597de6b4fa2ce8f613f97b53c0e39fd328cff8ac632452497",
+          "broker": null,
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 19943,
+            "path": "@lean-bridge-workshop-host-example-1.0.0.tgz",
+            "sha256": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321"
+          },
+          "declarations": "0c2a8ca9e20e0689ab2aab5c2d1c9ca9eb185559e7a9c9e5bf2080bcec09a4e7",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "bebafb9abf612bfa84247352a72045aaea3e5a6fb1432084ceab5d82dd337c39",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "module": "Workshop",
+          "receipt": "3c427def198077e8bc8ba817296f9462fcfa71e6dd065656e9516280def7a3a3",
+          "review": null,
+          "route": "ordinary",
+          "runtime": {
+            "bytes": 800207,
+            "path": "lean-bridge-runtime-0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584.tgz",
+            "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+          },
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "side": "847db354d0a3ef26228fd845bb5684f32125ae203dd628ff641cac8a0624894a",
+          "tree": "2147ec279ea193f896115b395cb13d94e01255c4fcd9d43182b7a46f2353acb4"
+        },
+        {
+          "binding": "8435e47191472177be1cde1f72236efe2e9fc5e9c611c0b219b50fbcf94dccc6",
+          "broker": null,
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 21435,
+            "path": "@lean-bridge-workshop-host-example-1.0.0.tgz",
+            "sha256": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86"
+          },
+          "declarations": "0c2a8ca9e20e0689ab2aab5c2d1c9ca9eb185559e7a9c9e5bf2080bcec09a4e7",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "442a7745bd2411c0060d0965a1fb2db63511abdb5476ff342d0a963c47bf1014",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "module": "Workshop",
+          "receipt": "0a2404c69dccd35c2e1a21ce9605b9428b0ec2371f5e95fdb6742ede08699a72",
+          "review": "442a7745bd2411c0060d0965a1fb2db63511abdb5476ff342d0a963c47bf1014",
+          "route": "reviewed",
+          "runtime": {
+            "bytes": 800207,
+            "path": "lean-bridge-runtime-0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584.tgz",
+            "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+          },
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "side": "f9732d70ee7c3ce5669fbfae5489c86cc35f8e59cc3415d3e62d240be1885e87",
+          "tree": "b4808c77b9d6cfa68a3b0d0c7b7cbbf055b63f684731ac21b6b33d81d9585ca6"
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "twice-built-npm-Workshop",
+      "verifier": "99587f34e01694c6e6ea6b597db2f8e3622f6c7e"
+    },
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "rows": [
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "847db354d0a3ef26228fd845bb5684f32125ae203dd628ff641cac8a0624894a",
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "first",
+        "receipt": "3c427def198077e8bc8ba817296f9462fcfa71e6dd065656e9516280def7a3a3",
+        "route": "ordinary"
+      },
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "847db354d0a3ef26228fd845bb5684f32125ae203dd628ff641cac8a0624894a",
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "second",
+        "receipt": "3c427def198077e8bc8ba817296f9462fcfa71e6dd065656e9516280def7a3a3",
+        "route": "ordinary"
+      },
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+            "f9732d70ee7c3ce5669fbfae5489c86cc35f8e59cc3415d3e62d240be1885e87"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "first",
+        "receipt": "0a2404c69dccd35c2e1a21ce9605b9428b0ec2371f5e95fdb6742ede08699a72",
+        "route": "reviewed"
+      },
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+            "f9732d70ee7c3ce5669fbfae5489c86cc35f8e59cc3415d3e62d240be1885e87"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "second",
+        "receipt": "0a2404c69dccd35c2e1a21ce9605b9428b0ec2371f5e95fdb6742ede08699a72",
+        "route": "reviewed"
+      }
+    ],
+    "scope": "repaired-installed-cursor-pressure",
+    "verifier": "99587f34e01694c6e6ea6b597db2f8e3622f6c7e"
+  },
+  "independent": {
+    "builds": {
+      "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "rows": [
+        {
+          "binding": "85954327ba194dc597de6b4fa2ce8f613f97b53c0e39fd328cff8ac632452497",
+          "broker": null,
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 19943,
+            "path": "@lean-bridge-workshop-host-example-1.0.0.tgz",
+            "sha256": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321"
+          },
+          "declarations": "0c2a8ca9e20e0689ab2aab5c2d1c9ca9eb185559e7a9c9e5bf2080bcec09a4e7",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "bebafb9abf612bfa84247352a72045aaea3e5a6fb1432084ceab5d82dd337c39",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "module": "Workshop",
+          "receipt": "3c427def198077e8bc8ba817296f9462fcfa71e6dd065656e9516280def7a3a3",
+          "review": null,
+          "route": "ordinary",
+          "runtime": {
+            "bytes": 800207,
+            "path": "lean-bridge-runtime-0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584.tgz",
+            "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+          },
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "side": "847db354d0a3ef26228fd845bb5684f32125ae203dd628ff641cac8a0624894a",
+          "tree": "2147ec279ea193f896115b395cb13d94e01255c4fcd9d43182b7a46f2353acb4"
+        },
+        {
+          "binding": "8435e47191472177be1cde1f72236efe2e9fc5e9c611c0b219b50fbcf94dccc6",
+          "broker": null,
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 21435,
+            "path": "@lean-bridge-workshop-host-example-1.0.0.tgz",
+            "sha256": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86"
+          },
+          "declarations": "0c2a8ca9e20e0689ab2aab5c2d1c9ca9eb185559e7a9c9e5bf2080bcec09a4e7",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "442a7745bd2411c0060d0965a1fb2db63511abdb5476ff342d0a963c47bf1014",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "module": "Workshop",
+          "receipt": "0a2404c69dccd35c2e1a21ce9605b9428b0ec2371f5e95fdb6742ede08699a72",
+          "review": "442a7745bd2411c0060d0965a1fb2db63511abdb5476ff342d0a963c47bf1014",
+          "route": "reviewed",
+          "runtime": {
+            "bytes": 800207,
+            "path": "lean-bridge-runtime-0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584.tgz",
+            "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+          },
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "side": "f9732d70ee7c3ce5669fbfae5489c86cc35f8e59cc3415d3e62d240be1885e87",
+          "tree": "b4808c77b9d6cfa68a3b0d0c7b7cbbf055b63f684731ac21b6b33d81d9585ca6"
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "twice-built-npm-Workshop",
+      "verifier": "99587f34e01694c6e6ea6b597db2f8e3622f6c7e"
+    },
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "rows": [
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "847db354d0a3ef26228fd845bb5684f32125ae203dd628ff641cac8a0624894a",
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "first",
+        "receipt": "3c427def198077e8bc8ba817296f9462fcfa71e6dd065656e9516280def7a3a3",
+        "route": "ordinary"
+      },
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "847db354d0a3ef26228fd845bb5684f32125ae203dd628ff641cac8a0624894a",
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "654898e877e7cc8d8dce9e7126464504a562cda3ca4b709158aa99de9217d321",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "027c45710ab3920ddf4fba17d94142fd2d6d06a0a4b2b5c81d269c171904588f",
+                "integrity": "sha512-E8VaD/Pia5pL3oMzFT7Xrbb09BRX5Z8dOjj2g023iRhBUrVUPpfR6kr7vdE6E2TYDAFvkDvS8jUzpMT5/8s6SA==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "second",
+        "receipt": "3c427def198077e8bc8ba817296f9462fcfa71e6dd065656e9516280def7a3a3",
+        "route": "ordinary"
+      },
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+            "f9732d70ee7c3ce5669fbfae5489c86cc35f8e59cc3415d3e62d240be1885e87"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "first",
+        "receipt": "0a2404c69dccd35c2e1a21ce9605b9428b0ec2371f5e95fdb6742ede08699a72",
+        "route": "reviewed"
+      },
+      {
+        "browser": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "relocated": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 13,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "react": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                },
+                "worker": {
+                  "busy": true,
+                  "delivered": 1,
+                  "level": 17,
+                  "reason": "operation-cancelled",
+                  "returned": "stopped",
+                  "writes": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0",
+              "react": "19.2.8",
+              "react-dom": "19.2.8"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              },
+              "react": {
+                "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "dependencies": {},
+                "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                "version": "19.2.8"
+              },
+              "react-dom": {
+                "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "dependencies": {
+                  "scheduler": "^0.27.0"
+                },
+                "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                "version": "19.2.8"
+              },
+              "scheduler": {
+                "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "dependencies": {},
+                "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                "version": "0.27.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3",
+          "wasm": [
+            "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+            "f9732d70ee7c3ce5669fbfae5489c86cc35f8e59cc3415d3e62d240be1885e87"
+          ]
+        },
+        "node": {
+          "after": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "before": {
+            "js": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            },
+            "typed": {
+              "busy": true,
+              "delivered": 1,
+              "level": 13,
+              "reason": "operation-cancelled",
+              "returned": "stopped",
+              "writes": [
+                1,
+                1
+              ]
+            }
+          },
+          "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "driver": "c18a9ab31422893c4fc629c3fea4901b853e1b3c2196bf33912cce200a0ea34c",
+          "emitted": "2efa83dd56957453dc58bec78b3c407c1159265d51968d76d55d4e351d27086a",
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "838aee446cfa74afcbbb5cbde86239e9c365c984da02354fa3f06f5383892c86",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "39621d9b90d664a0e03836ff6f2de7c269c570e53f1274956b2d60a65ada8aa9",
+                "integrity": "sha512-F4GDOWJzy9wOpEkPCOurbQorAHdpvpM6lSnmjZob9c9lS0HmIlabBm47jNOoqvbCJF6255Rc9icfTysN+KMZ1A==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "sources": {
+            "calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c",
+            "calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6",
+            "page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65",
+            "typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9",
+            "worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"
+          },
+          "tsc": "5.9.3"
+        },
+        "pass": "second",
+        "receipt": "0a2404c69dccd35c2e1a21ce9605b9428b0ec2371f5e95fdb6742ede08699a72",
+        "route": "reviewed"
+      }
+    ],
+    "scope": "repaired-installed-cursor-pressure",
+    "verifier": "99587f34e01694c6e6ea6b597db2f8e3622f6c7e"
+  },
+  "provenance": {
+    "attempt": 1,
+    "bytes": 3286390,
+    "digest": "sha256:0c65c3c57a894657661d8aee8f4d2295e62ed83162100f61763f0c33fec2cbb4",
+    "job": 150729804464,
+    "log": "dfeba47626fa59aeb3850c0f51f72a761b685c26123724055cc0b43dad78c99c",
+    "run": 49004820021,
+    "upload": 16630196905
+  },
+  "scope": "reinstalled-repaired-cursor-pressure"
+}

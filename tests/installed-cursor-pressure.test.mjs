@@ -4,9 +4,23 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {checkInstalledCursorPressure,compareCursorPressure,pressureSources} from "../scripts/lib/installed-cursor-pressure.mjs";
 import {cursorPressureFiles} from "../scripts/lib/candidate-npm-gap-clients.mjs";
+import {repairedCursorPositions} from "../scripts/lib/repaired-cursor-inventory.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 const old=read("docs/evidence/candidate-226b7fe8/npm-workshop-cursor.json");
+test("only the fresh exact cursor upload and complete independent executions qualify ten signatures",()=>{
+	const r=JSON.parse(read("docs/evidence/package-repair-f3376a0/async-cursor.json")),check=v=>repairedCursorPositions(old,v,new Set());
+	const ids=check(r);assert.equal(ids.length,10);assert.throws(()=>repairedCursorPositions(old,r,new Set([ids[1]])));
+	for(const change of [
+		v=>{v.provenance.upload++;}
+		, v=>{v.independent.rows.pop();}
+		, v=>{v.independent.rows[0].browser.relocated.webkit.observations.worker.writes[0]=2;}
+		, v=>{v.hosted.rows[0].node.after.typed.reason="closed";}
+		, v=>{v.independent=JSON.parse(read("docs/evidence/package-repair-f3376a0/async-cursor-install-controls.json"));}
+	]){
+		const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));
+	}
+});
 test("each pressure test source in the verifier matches the installed caller",()=>{
 	for(const [name,file] of Object.entries(cursorPressureFiles))assert.equal(sha256(read(file)),pressureSources[name]);
 });

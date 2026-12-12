@@ -27,6 +27,7 @@ import {repairedSignatureInventory} from "./lib/repaired-npm-signature-deliverie
 import {repairedNpmExchangePositions} from "./lib/repaired-npm-exchange-inventory.mjs";
 import {installedTicketFieldPositions} from "./lib/repaired-ticket-field.mjs";
 import {qualifiedSyncGapCases} from "./lib/repaired-npm-gap-inventory.mjs";
+import {repairedCursorPositions} from "./lib/repaired-cursor-inventory.mjs";
 import {pullsFailurePositions} from "./lib/repaired-pulls-failure-inventory.mjs";
 import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
 import {repairedJvmFieldInventory} from "./lib/repaired-jvm-field-inventory.mjs";
@@ -74,6 +75,8 @@ current.push(...repairedSignatureInventory(await bytes("../successor-c601940/npm
 const syncRaw=await bytes("npm-sync-gaps.json");assert.equal(sha256(syncRaw),"1afe72d73175838321fd77f0b4fa125ba53d92c240d5ba30554a818fe5cbf95a");
 const sync=JSON.parse(syncRaw),gapParents=Object.fromEntries(await Promise.all(["Pulls","Gauge"].map(async k=>[k,await bytes("../candidate-226b7fe8/npm-"+k.toLowerCase()+".json")])));
 current.push(...qualifiedSyncGapCases(gapParents,sync));
+const cursorRaw=await bytes("async-cursor.json");assert.equal(sha256(cursorRaw),"25c2afaa491bf4990a3c3f7cfb8773a2fbd54be512c3fe3874b7c43f01e6e291");
+current.push(...repairedCursorPositions(await bytes("../candidate-226b7fe8/npm-workshop-cursor.json"),JSON.parse(cursorRaw),new Set(current)));
 const faultsRaw=await bytes("pulls-failures.json");assert.equal(sha256(faultsRaw),"51135059e00eec7183d5929dc6eae72dad7b4fb8ac27476aee842aca1ec1aab8");
 const faults=JSON.parse(faultsRaw),faultIds=pullsFailurePositions(sync.suites.Pulls,faults);assert.deepEqual(faultIds,faults.positions);current.push(...faultIds);
 const wasm=await bytes("php-wasm-corpus-hosted.json");assert.equal(sha256(wasm),"6b8c44336572a0ef0a36b0e5c35cbc957843410212cef770c7835e3059a65c3f");

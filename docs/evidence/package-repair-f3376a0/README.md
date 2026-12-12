@@ -611,6 +611,8 @@ For the repaired build, use producer `99587f34e01694c6e6ea6b597db2f8e3622f6c7e`.
 node scripts/replay-repaired-cursor-pressure.mjs "$RUN_ID" "$JOB_ID" "$PRODUCT" "$scratch/repaired-cursor.json"
 ```
 
+The [repaired cursor job](https://github.com/seanmorris/lean-bridge/actions/runs/49004820021/job/150729804464) and [independent installs](async-cursor.json) qualify **ten asynchronous iterator signatures**. All four releases matched across the five hosts, including the refusal of a second pull before the first settles. These are not synchronous iterator or callback cases.
+
 ## Managed Ticket and function exchange
 
 The original public applications pass functions and Ticket values through installed Maven, NuGet and Composer packages. For both author routes, the [historical install controls](managed-ticket-install-controls.json) record the dependency graph selected by each package manager and both executions of the field callers in Java, Kotlin, C# and PHP. Each application requests only its component. Maven resolves Kotlin and annotations; Composer resolves Brick Math. The NuGet component embeds its native payload.
