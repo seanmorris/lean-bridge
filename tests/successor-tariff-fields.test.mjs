@@ -5,9 +5,20 @@ import test from "node:test";
 import {leasedClosureFieldReviewedIr} from "./helpers/owned-aggregate-fixture.mjs";
 import {tariffFieldSites,tariffFieldPositions,tariffHash,tariffOrigin,tariffTrialInputs} from "../scripts/lib/successor-tariff-fields.mjs";
 import {verifiedTariffPositions} from "../scripts/lib/successor-tariff-upload.mjs";
-import {tariffControls} from "../scripts/lib/repaired-tariff-field-inventory.mjs";
+import {tariffControls,repairedTariffFieldPositions} from "../scripts/lib/repaired-tariff-field-inventory.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("repaired field receipts reject an earlier SDK, a sibling caller, a changed relocated run or previously credited positions",async()=>{
+	const raw=name=>readFile(new URL("../docs/evidence/"+name+".json",import.meta.url));
+	const [old,controls,parent,fields,oldParent]=await Promise.all(["successor-c601940/native-tariff-fields-hosted","package-repair-f3376a0/native-tariff-field-controls","package-repair-f3376a0/native-functions","package-repair-f3376a0/native-tariff-fields","successor-c601940/native-functions-hosted"].map(raw));
+	const receipt=JSON.parse(fields),check=(r,p=parent,existing=new Set())=>repairedTariffFieldPositions(old,controls,p,r,existing);
+	const ids=await check(receipt);assert.equal(ids.length,30);
+	await assert.rejects(check(receipt,oldParent));await assert.rejects(check(receipt,parent,new Set([ids[0]])));
+	for(const change of [ts=>{ts[0].trial.caller=ts[1].trial.caller;},ts=>{ts[11].trial.reoccupied.pkg.stdout="0".repeat(64);}])
+	{
+		const altered=structuredClone(receipt);change(altered.data.trials);await assert.rejects(check(altered));
+	}
+});
 test("third-party field clients match both historical linkers and test sites distinct from the parent applications",async()=>{
 	const raw=name=>readFile(new URL("../docs/evidence/"+name+".json",import.meta.url));
 	const c=await tariffControls(await raw("successor-c601940/native-tariff-fields-hosted"),await raw("package-repair-f3376a0/native-tariff-field-controls"));

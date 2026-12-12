@@ -561,6 +561,8 @@ node scripts/check-successor-native-functions-upload.mjs --repair "$RUN" "$JOB" 
 node scripts/reinstall-native-tariff-fields.mjs --repair "$scratch/native-functions.json" "$scratch/native-tariff-fields.json"
 ```
 
+The [repaired Tariff field receipt](native-tariff-fields.json) qualifies 30 additional positions. For both independent builds, a separate consumer installed each of the six SDKs and linked the field caller with CMake and pkg-config. The same binaries still found the intended libraries and produced the expected output after moving the SDK and after putting a different SDK at its old path. Repeating a build, linker or move does not add positions.
+
 ## Nullable values in Python, Ruby and Perl
 
 The repaired scripting producer checks the two original author trees and all 13 source inputs before building. Each route uses two distinct project and output directories with caching disabled. Consumers request the public package by name: pip on Python 3.11 and 3.12, RubyGems on Ruby 3.3, and CPAN on threaded and unthreaded Perl 5.36 and 5.38. Perl also checks both the prebuilt extension and XS-only fallback. The interpreter and install-mode repetitions exercise the same five nullable positions per route, not additional positions.
