@@ -35,7 +35,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
  */
 export function runStrictResolvedNpmCaller(handoff,pkg,install)
 {
-	assert.ok(["callables","structured","records"].includes(pkg)&&typeof install==="function");
+	assert.ok(["callables","structured","records","host-null-demo","optional-parameters",dependentPackage,specializedPackage,finPackage].includes(pkg)&&typeof install==="function");
 	return runInstalledTsCaller(handoff,pkg,false,null,install);
 }
 
@@ -166,7 +166,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 			if(helper)assert.equal(sha256(await readFile(join(moved,helperName+".js"))),emittedHelper);
 			await unlink(join(root,"caller.ts"));assert.deepEqual(JSON.parse(run(["caller.js"],moved)),result);
 		}
-		if(pkg===finPackage)
+		if(pkg===finPackage&&!install)
 		{
 			const moved=join(root,"relocated");await mkdir(moved);
 			for(const file of ["node_modules","package.json","caller.js"]) await rename(join(root,file),join(moved,file));

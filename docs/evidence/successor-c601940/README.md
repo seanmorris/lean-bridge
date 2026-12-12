@@ -1,5 +1,9 @@
 # Installed release evidence for c601940
 
+The npm signature job runs five suites against these exact product sources: host nulls, optional arguments, a dependent bound, bounded callbacks and closed specializations. It builds the shared tools once, but each suite has its own result and archive. A plain application requests **only its component**. A React application also requests React and React DOM. The installer shuts down its temporary registry before the final offline install; neither the Lean runtime nor React's scheduler is a direct dependency of the application.
+
+To check the installer against a previously verified package, run `node scripts/check-npm-signature-install-control.mjs /path/to/c601940 host-null`. Add `--with-browsers` and set `LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit` to run the original public calls in all three engines. These frozen controls do **not** count as successor installs.
+
 [coverage.json](coverage.json) compares the successor to positions that were open on the frozen release, `226b7fe8`. Each position is identified by host, type, author route and use in the public API. Multiple compilers, installation modes or builds can verify the same position; the total counts it once.
 
 To list exactly what still needs evidence, run this from the repository root:

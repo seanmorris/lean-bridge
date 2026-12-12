@@ -6,6 +6,7 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { verifyComponentPackageReceipt } from "../../src/release/component-package-receipt.mjs";
 
 export const corpusCandidate = "226b7fe8db2bfef130b0587bcfabd9b218e1f759";
+export const successorNpmProduct = "c601940973e36c37c08b118f29538180f435b2ae";
 export const corpusPackages = {
 	callables: ["callables","installed npm primitive callables work in Node, strict TypeScript, browsers, React and workers"]
 	, "structured-callables": ["structured","installed npm structured callbacks preserve all nine shapes in Node, strict TypeScript, browsers, React and workers"]

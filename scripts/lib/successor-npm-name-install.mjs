@@ -14,8 +14,9 @@ import {installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
  * @param app - Empty downstream directory.
  * @param dir - Authenticated component/runtime handoff.
  * @param pkg - Expected public package name.
+ * @param [react] - Optional separate feed directory and locally locked framework archives.
  */
-export async function installSuccessorNpmByName(app,dir,pkg)
+export async function installSuccessorNpmByName(app,dir,pkg,react)
 {
 	const receiptPath=join(dir,"component-package-receipt.json");
 	await verifyComponentPackageReceipt({receiptPath});
@@ -33,5 +34,21 @@ export async function installSuccessorNpmByName(app,dir,pkg)
 	}
 	const [component,runtime]=packages;assert.deepEqual([component.name,component.version,runtime.name],[pkg,"1.0.0","@lean-bridge/runtime"]);
 	assert.deepEqual(component.manifest.dependencies,{[runtime.name]: runtime.version});assert.deepEqual(runtime.manifest.dependencies??{},{});
-	return installVerifiedNpmByName(app,packages,{[pkg]: component.version});
+	const direct={[pkg]: component.version};
+	if(react)
+	{
+		assert.deepEqual(react.framework.map(p=>p.name),["react","react-dom","scheduler"]);
+		for(const f of react.framework)
+		{
+			const pin=react.lock.packages["node_modules/"+f.name];
+			assert.equal(f.version,pin.version);assert.equal(f.archive,"framework/"+f.name+"-"+pin.version+".tgz");
+			const bytes=await readFile(join(react.base,f.archive));assert.equal(sha256(bytes),f.sha256);
+			const files=readClosedPackageTarGz(bytes,{root: "package",maxInput: 24<<20,maxBytes: 72<<20}),manifest=JSON.parse(files.get("package.json"));
+			assert.deepEqual([manifest.name,manifest.version,manifest.dependencies??{},manifest.peerDependencies??{}],[f.name,pin.version,pin.dependencies??{},pin.peerDependencies??{}]);
+			for(const k of ["scripts","bin","optionalDependencies","bundledDependencies","bundleDependencies","overrides","workspaces"])assert.equal(manifest[k],undefined,k);
+			packages.push({name: f.name,version: f.version,bytes,manifest,files,sha256: f.sha256,integrity: "sha512-"+createHash("sha512").update(bytes).digest("base64")});
+			if(f.name!=="scheduler")direct[f.name]=f.version;
+		}
+	}
+	return installVerifiedNpmByName(app,packages,direct);
 }

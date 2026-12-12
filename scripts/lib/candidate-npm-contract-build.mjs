@@ -1,11 +1,14 @@
 /** @file Reconcile npm contract builds with the pinned Lean authors, public JS callers and all browser deployments. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { mkdtemp,readFile,rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { checkHostNullJavaScriptHostedReport } from "../../tests/helpers/host-null-javascript-hosted-report.mjs";
-import { checkCorpusTap,corpusCandidate } from "./candidate-npm-corpus.mjs";
+import { checkCorpusTap,corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
+import { runDependentConsumers } from "./candidate-dependent-install.mjs";
 import { npmContractArchive,npmContractProfiles,npmContractSuites,nullTitle,optionalTitle } from "./candidate-npm-contracts.mjs";
 import { runStrictNpmCaller } from "./candidate-ts-records.mjs";
 
@@ -16,10 +19,12 @@ import { runStrictNpmCaller } from "./candidate-ts-records.mjs";
  * @param folder - Fresh run or authenticated extracted original.
  * @param suite - Selected nullable-value or optional-argument fixture.
  * @param cwd - Clean checkout at the exact candidate revision.
+ * @param product - Explicit frozen control or successor under qualification.
  */
-export async function inspectNpmContract(folder,suite,cwd)
+export async function inspectNpmContract(folder,suite,cwd,product=corpusCandidate)
 {
-	const cfg=npmContractSuites[suite],git=f=>execFileSync("git",["show",corpusCandidate+":"+f],{cwd}),caller=git("tests/fixtures/"+cfg.caller).toString();
+	assert.ok([corpusCandidate,successorNpmProduct].includes(product));
+	const cfg=npmContractSuites[suite],git=f=>execFileSync("git",["show",product+":"+f],{cwd}),caller=git("tests/fixtures/"+cfg.caller).toString();
 	const summary={test: sha256(git("tests/"+cfg.test)),caller: sha256(caller),originals: {},routes: []};
 	const routes=["ordinary-source","reviewed-ir"],observations={};
 	if(suite==="host-null")
@@ -49,7 +54,7 @@ export async function inspectNpmContract(folder,suite,cwd)
 		{
 			const base=join(folder,r),d=join(base,"records"),tap=join(base,"run.tap");
 			const tapBytes=await readFile(tap,"utf8");checkCorpusTap(tapBytes,optionalTitle(r));
-			const verified=execFileSync(process.execPath,[checker,"--route",r,"--producer",corpusCandidate,"--directory",d,"--tap",tap],{cwd});
+			const verified=execFileSync(process.execPath,[checker,"--route",r,"--producer",product,"--directory",d,"--tap",tap],{cwd});
 			assert.deepEqual(verified,await readFile(join(base,"verified.json")));
 			const raw=await readFile(join(d,"report.json")),report=JSON.parse(raw),handoff=join(d,"handoff"),path=routes[i];
 			assert.equal(sha256(await readFile(join(d,"check.mjs"))),summary.caller);
@@ -65,7 +70,22 @@ export async function inspectNpmContract(folder,suite,cwd)
 	const [a,b]=summary.routes;assert.equal(a.runtime,b.runtime);assert.notEqual(a.receipt,b.receipt);assert.notEqual(a.component,b.component);
 	for(const r of summary.routes)
 	{
-		const t=await runStrictNpmCaller(observations[r.path],cfg.name);
+		if(product===successorNpmProduct)
+		{
+			const scratch=await mkdtemp(join(tmpdir(),"lb-contract-installed-"));
+			try
+			{
+				const load=p=>import(pathToFileURL(join(cwd,p)).href);
+				r.named=await runDependentConsumers({
+					handoff: observations[r.path],scratch,load,route: r.path,facts: r
+					, contractSuite: suite,contractCaller: caller
+					, lock: JSON.parse(git("package-lock.json"))
+				});
+			}
+			finally
+			{await rm(scratch,{recursive: true});}
+		}
+		const t=r.named?.profiles["node-typescript"]??await runStrictNpmCaller(observations[r.path],cfg.name);
 		assert.deepEqual([t.component,t.runtime,t.receiptSha256,t.declarationsSha256],[r.component,r.runtime,r.receipt,r.declarations]);r.typed=t;
 	}
 	return summary;

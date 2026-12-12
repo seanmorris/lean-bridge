@@ -5,14 +5,24 @@ import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,writeFile } from 
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
-import { corpusCandidate as candidate } from "./lib/candidate-npm-corpus.mjs";
+import { corpusCandidate,successorNpmProduct } from "./lib/candidate-npm-corpus.mjs";
 import { inspectNpmContract } from "./lib/candidate-npm-contract-build.mjs";
 import { npmContractSuites } from "./lib/candidate-npm-contracts.mjs";
 
-const [checkout,dest,suite,...extra]=process.argv.slice(2);assert.ok(Object.hasOwn(npmContractSuites,suite) && !extra.length);
+const args=process.argv.slice(2),successor=args[0]==="--successor";if(successor)args.shift();
+const candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,dest,suite,...extra]=args;assert.ok(Object.hasOwn(npmContractSuites,suite) && !extra.length);
 const cwd=await realpath(checkout),out=resolve(dest),git=(...xs)=>execFileSync("git",xs,{cwd}).toString().trim();
 const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no"),"");assert.equal(git("rev-parse","HEAD"),candidate);clean();
-assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,"chromium,firefox,webkit");await mkdir(out,{recursive: true});
+assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,"chromium,firefox,webkit");
+if(dest==="--preflight")
+{
+	const cfg=npmContractSuites[suite];
+	for(const path of ["tests/"+cfg.test,"tests/fixtures/"+cfg.caller,...suite==="optional-parameter"?["scripts/run-optional-parameter-npm-ci.sh","scripts/check-optional-parameter-npm-ci.mjs"]:[]])
+		assert.equal((await readFile(join(cwd,path),"utf8")).trim(),git("show",candidate+":"+path));
+	console.log("Verified "+suite+" original installed test and caller at "+candidate);process.exit(0);
+}
+await mkdir(out,{recursive: true});
 if(suite==="host-null")
 {
 	const report=join(cwd,"build/host-null/npm");
@@ -43,6 +53,6 @@ else
 			await rename(join(report,r),join(out,r)).catch(e=>{if(e.code!=="ENOENT") throw e;});
 	}
 }
-const result=await inspectNpmContract(out,suite,cwd);clean();
+const result=await inspectNpmContract(out,suite,cwd,candidate);clean();
 const fact=canonicalJson({candidate,suite,verifier: process.env.GITHUB_SHA,...result});
 await writeFile(join(out,"comparison.json"),fact,{flag: "wx"});console.log(suite+" checked: "+sha256(fact));

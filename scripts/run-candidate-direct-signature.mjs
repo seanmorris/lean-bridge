@@ -7,7 +7,7 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {dependentPaths,engines} from "./lib/candidate-dependent-contract.mjs";
 import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {npmContractArchive} from "./lib/candidate-npm-contracts.mjs";
@@ -15,11 +15,14 @@ import {specializationFixture,specializationSelection} from "./lib/candidate-spe
 import {finContract,finFixture,finSelection} from "./lib/candidate-npm-fin-callbacks.mjs";
 import {elaborateFinAuthors} from "./lib/candidate-fin-author-preflight.mjs";
 
-const [checkout,dest,mode,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length && [undefined,"specializations","fin-callbacks"].includes(mode));
+const args=process.argv.slice(2),successor=args[0]==="--successor";if(successor)args.shift();
+const candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,dest,mode,...rest]=args;assert.ok(checkout && dest && !rest.length && [undefined,"direct-dependent","specializations","fin-callbacks"].includes(mode));
 const fin=mode==="fin-callbacks",specialized=mode==="specializations",suite=mode??"direct-dependent",leanFile=fin?"ReviewedCallbacks.lean":specialized?"Specialized.lean":"DependentSignatures.lean";
 const cwd=await realpath(checkout),out=resolve(dest),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 assert.equal(await realpath(process.cwd()),cwd);assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,engines.join(","));
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+const lock=successor?JSON.parse(git("show",candidate+":package-lock.json")):null;
 const load=p=>import(pathToFileURL(join(cwd,p)).href);
 const {dependentSignatureFixture,dependentSignatureSelection}=await load("tests/helpers/dependent-signature-fixture.mjs");
 const fixture=fin?finFixture:specialized?specializationFixture:dependentSignatureFixture,select=fin?finSelection:specialized?specializationSelection:dependentSignatureSelection;
@@ -55,7 +58,7 @@ if(fin)
 }
 if(dest==="--preflight")
 {
-	assert.ok(specialized || fin);
+	for(const route of dependentPaths) assert.equal(select(route).reviewed,route==="reviewed-ir");
 	if(fin && process.env.LEAN_BRIDGE_LEAN_PREFIX) await elaborateFinAuthors(cwd,load,process.env.LEAN_BRIDGE_LEAN_PREFIX);
 	console.log("Verified "+suite+" candidate source, both author route selections and helper imports");process.exit(0);
 }
@@ -94,7 +97,7 @@ for(const route of dependentPaths)
 	const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-install-"));
 	try
 	{
-		const consumers=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts: builds[0],specialized,fin});
+		const consumers=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts: builds[0],specialized,fin,lock});
 		routes[route]={builds,consumers};await save(dir,"consumers.json",canonicalJson(consumers));
 	}
 	finally
