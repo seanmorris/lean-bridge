@@ -1,0 +1,100 @@
+/** @file Reconstruct the installed Ticket observations from each independently replayed host group. */
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {fieldFiles} from "./candidate-managed-fields.mjs";
+import {exchangePrograms} from "./candidate-exchange-placements.mjs";
+import {portableFieldFiles} from "./candidate-portable-fields.mjs";
+import {portableExchangeHosts,portableRustSource} from "./candidate-portable-exchange.mjs";
+import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {managedExchangeProducer,successorManagedFields} from "./successor-managed-exchange.mjs";
+import {portableExchangeProducer,successorPortableFields} from "./successor-portable-exchange.mjs";
+
+const hash=o=>sha256(canonicalJson(o)),routes=["ordinary","reviewed"];
+const text=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
+const authorSource="a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb";
+const digest=s=>assert.match(s,/^[0-9a-f]{64}$/u);
+/**
+ * Check the actual ownership checkpoints in the compact exchange receipt. Different runtimes
+ * have different idle counts; they all have to release their last lease at shutdown.
+ *
+ * @param host - Public consumer.
+ * @param facts - Independently replayed original exchange caller for one author route.
+ */
+function checkLease(host,facts)
+{
+	if(Object.hasOwn(portableExchangeHosts,host))
+	{
+		const rust=host==="rust",idle=rust?[0,0,0,0,0,0,0]:[1,1,1,1,1,1,0];
+		assert.equal(facts.floors.length,host==="python"?2:1);
+		for(const f of facts.floors)
+		{
+			assert.deepEqual(f.ownership,idle);assert.deepEqual(f.ticketOwnership,rust?null:idle);
+			if(rust)
+			{
+				assert.ok(Number.isSafeInteger(f.held)&&f.held>0);
+				const expected="transferred=[1, 43, 72, 4294967294]; rejected=4; recovered=4\n";
+				assert.deepEqual([f.rustTicket.program,f.rustTicket.first,f.rustTicket.second],[portableRustSource,expected,expected]);
+			}
+		}
+		return;
+	}
+	const {baseline,closed,held,values}=facts.observations;
+	assert.ok(Number.isSafeInteger(baseline)&&baseline>=0&&Number.isSafeInteger(held)&&held>baseline);assert.equal(closed,0);
+	if(host==="dotnet")assert.equal(values,null); // This caller asserts the returned values inside the program.
+	else if(host==="php-native")assert.deepEqual(values,{forwarded: 42,after: 43,trace: [0,2,3],replies: [43,72]});
+	else assert.deepEqual(values,{forwarded: 42,afterFailure: 43,calls: 3,firstTicket: 43,secondTicket: 72});
+}
+/**
+ * Recompute the positions using source files whose hashes were authenticated at hosted replay.
+ * This step does not authenticate a new receipt: the inventory must first pin its entire byte digest.
+ *
+ * @param family - Independently selected producer family.
+ * @param r - Receipt reconstructed from the original hosted uploads.
+ */
+export function successorExchangeObservation(family,r)
+{
+	assert.ok(["managed","portable"].includes(family));const portable=family==="portable";
+	const verifier=portable?portableExchangeProducer:managedExchangeProducer,files=portable?portableFieldFiles:fieldFiles;
+	const scope=family+"-exchange";
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.attempt,r.conclusion,r.unavailable],[1,"successor-installed-"+scope,successorNpmProduct,verifier,1,"success",[]]);
+	assert.ok([r.run,r.job].every(n=>Number.isSafeInteger(n)&&n>0));digest(r.log);
+	const uploadKeys=["author",...routes,"fields",...portable?["python","ruby","rust","vendor"]:["dotnet","jvm","php"]];
+	assert.deepEqual(Object.keys(r.pins).sort(),uploadKeys.sort());
+	const uploads=Object.values(r.pins);assert.equal(new Set(uploads.map(p=>p.upload)).size,uploads.length);
+	for(const {upload,bytes,digest: zip} of uploads)
+	{assert.ok([upload,bytes].every(n=>Number.isSafeInteger(n)&&n>0));assert.match(zip,/^sha256:[0-9a-f]{64}$/u);}
+	const input={scope: "same-job-"+scope,candidate: r.candidate,verifier,comparison: r.comparisons.author,packed: r.packed,...portable?{vendor: r.vendor}:{}};
+	digest(input.comparison);assert.equal(r.fields.parent,hash(input));assert.deepEqual(Object.keys(r.packed).sort(),routes);
+	const programs={},tickets={},product=p=>{
+		const path="tests/fixtures/"+p,value=text(path);assert.equal(sha256(value),r.inputs[path],path);return value;
+	};
+	for(const [h,file] of Object.entries(files))
+	{
+		programs[h]=text("scripts/fixtures/candidate-"+family+"-fields/"+file);
+		if(!portable)
+		{tickets[h]=product(exchangePrograms[h]);continue;}
+		const ext=portableExchangeHosts[h][1],src=name=>product("structured-types/tariff-"+name+"."+ext);
+		tickets[h]={application: src("application-function"),observer: src("incoming-observer"),tickets: h==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs"):src("ticket-application")};
+	}
+	const rebuilt=(portable?successorPortableFields:successorManagedFields)(input,r.callers,r.fields.reports,programs,tickets);
+	assert.deepEqual(r.fields,{parent: hash(input),reports: r.fields.reports,...rebuilt});
+	for(const route of routes)
+	{
+		const p=r.packed[route];assert.equal(p.source,authorSource);assert.deepEqual(p.contract,r.packed.ordinary.contract);
+		for(const c of Object.values(r.callers))for(const [host,f] of Object.entries(c.facts[route]))checkLease(host,f);
+	}
+	assert.equal(rebuilt.positions.length,Object.keys(files).length*24);
+	return {family,source: authorSource,contract: r.packed.ordinary.contract,output: rebuilt.commonOutput,positions: rebuilt.positions};
+}
+/**
+ * Compare only the public semantics shared by both target sets, not their target-specific archives.
+ *
+ * @param managed - Output of the managed replay above.
+ * @param portable - Output of the portable replay above.
+ */
+export function checkExchangeParity(managed,portable)
+{
+	assert.deepEqual([managed.family,portable.family],["managed","portable"]);
+	for(const key of ["source","contract","output"])assert.deepEqual(managed[key],portable[key],"Cross-language exchange mismatch: "+key);
+}

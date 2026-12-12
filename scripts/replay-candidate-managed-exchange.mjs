@@ -19,6 +19,7 @@ import {fieldFiles} from "./lib/candidate-managed-fields.mjs";
 import {managedExchangeProducer,successorManagedFields} from "./lib/successor-managed-exchange.mjs";
 import {portableFieldFiles} from "./lib/candidate-portable-fields.mjs";
 import {portableExchangeProducer,successorPortableFields} from "./lib/successor-portable-exchange.mjs";
+import {successorExchangeObservation} from "./lib/successor-exchange-observations.mjs";
 
 const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
 const [checkout,dest,mode,...extra]=successor?args.slice(3):args,portable=mode==="--portable";assert.ok(checkout && dest && !extra.length && (portable || mode===undefined));
@@ -187,5 +188,7 @@ if(successor)
 	});
 	assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,list.total_count);
 }
-clean();const raw=canonicalJson({schemaVersion: 1,candidate,scope: (successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable});
+clean();const receipt={schemaVersion: 1,candidate,scope: (successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable};
+if(successor)successorExchangeObservation(portable?"portable":"managed",receipt);
+const raw=canonicalJson(receipt);
 await writeFile(resolve(dest),raw,{flag: "wx"});console.log("Verified original exchange consumers "+Object.keys(callers).join(",")+" "+sha256(raw));
