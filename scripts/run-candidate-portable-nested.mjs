@@ -6,11 +6,13 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {nestedPortableHosts,nestedPortableModes,nestedPortablePaths,nestedPortableReviews,nestedPortableSources,nestedPortableTrees,portableNestedAuthor,portableNestedContract} from "./lib/candidate-portable-nested.mjs";
 import {runNestedPortableClient} from "./lib/candidate-portable-nested-clients.mjs";
 
-const [checkout,route,mode,dest,...extra]=process.argv.slice(2);assert.ok(checkout && dest && !extra.length && nestedPortableModes.includes(mode) && nestedPortablePaths.includes(route));
+const [checkout,route,mode,dest,flag,...extra]=process.argv.slice(2),repair=flag==="--repair",candidate=repair?workshopPackageProduct:corpusCandidate;
+assert.ok(checkout && dest && (flag===undefined||repair) && !extra.length && nestedPortableModes.includes(mode) && nestedPortablePaths.includes(route));
 const cwd=await realpath(checkout),load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 assert.equal(await realpath("."),cwd);
@@ -72,7 +74,7 @@ for(const pass of ["first","second"])
 }
 for(const [profile,[,target]] of Object.entries(nestedPortableHosts))try
 {
-	const pkg=receipt.packages.find(p=>p.target===target),run=python=>runNestedPortableClient({load,profile,env,pkg,handoff,deps,mode,route,dir,python,model,...clients[profile]});
+	const pkg=receipt.packages.find(p=>p.target===target),run=python=>runNestedPortableClient({load,profile,env,pkg,handoff,deps,mode,route,dir,python,model,repair,...clients[profile]});
 	if(profile==="python")
 	{
 		const rows=[];for(const bin of floors)rows.push(await run(bin));assert.deepEqual(rows.map(r=>r.version),["3.11.18","3.12.16"]);assert.deepEqual(rows[0].requires,rows[1].requires);

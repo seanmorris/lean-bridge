@@ -60,13 +60,19 @@ export async function namedCheckedCargo(options)
 	await symlink("/usr/bin/ld",join(tools,"ld"));
 	const linker=join(tools,"link-only");await writeFile(linker,'#!/bin/sh\nfor a do case "$a" in -c|-S|-E|-x*|*.c|*.cpp|*.s|*.S|@*) exit 65;; esac; done\nexec /usr/bin/cc "$@"\n');await chmod(linker,0o755);
 	const ce={...copiedCleanEnvironment,PATH: tools,RUSTC: env.LEAN_BRIDGE_RUSTC,CARGO_HOME: home,CARGO_TARGET_DIR: target,CARGO_BUILD_JOBS: "1",CARGO_NET_OFFLINE: "true",CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: linker};
-	const manifest='[package]\nname="checked-consumer"\nversion="1.0.0"\nedition="2021"\n[dependencies]\n'+pkg.name+'="='+pkg.version+'"\n[profile.dev]\ndebug=0\nincremental=false\n';
+	const selection=options.nestedSelection,features=[];
+	if(selection)
+	{
+		assert.equal(pkg.name,"nestedcheckedrecords");assert.ok(["ordinary","reviewed"].includes(selection.route));assert.ok(["full","result-only"].includes(selection.mode));
+		if(selection.mode==="result-only")features.push("result-only");if(selection.route==="reviewed")features.push("reviewed");
+	}
+	const manifest='[package]\nname="checked-consumer"\nversion="1.0.0"\nedition="2021"\n[dependencies]\n'+pkg.name+'="='+pkg.version+'"\n[profile.dev]\ndebug=0\nincremental=false\n'+(selection?'[features]\nresult-only=[]\nreviewed=[]\n':'');
 	await writeFile(join(app,"Cargo.toml"),manifest);await writeFile(join(app,".cargo/config.toml"),'[source.crates-io]\nreplace-with="closed"\n[source.closed]\ndirectory='+JSON.stringify(vendor)+'\n');
 	for(const [n,b] of [["consumer",source],["bounds",bounds]])await writeFile(join(app,"src/bin",n+".rs"),b);
 	const cargo=async(...a)=>(await runCopied(env.LEAN_BRIDGE_CARGO,a,app,ce)).stdout;
 	await cargo("generate-lockfile","--offline");const appLock=await readFile(join(app,"Cargo.lock"),"utf8");
 	const resolution=checkedCargoResolution(JSON.parse(await cargo("metadata","--offline","--locked","--format-version","1")),appLock,pkg,deps.record);
-	await cargo("build","--offline","--locked","--bins");assert.equal(await readFile(join(app,"Cargo.lock"),"utf8"),appLock);
+	await cargo("build","--offline","--locked","--bins",...features.length?["--features",features.join(",")]:[]);assert.equal(await readFile(join(app,"Cargo.lock"),"utf8"),appLock);
 	const rejected=options.checkRejected?await options.checkRejected(app,ce):undefined;
 	const probes=options.checkInstalledRust?await options.checkInstalledRust(app,env,copiedCleanEnvironment,ce):undefined;
 	assert.equal(await readFile(join(app,"Cargo.lock"),"utf8"),appLock);

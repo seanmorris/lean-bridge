@@ -5,8 +5,26 @@ import {tmpdir} from "node:os";
 import {dirname,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {runLanguageFinClient} from "./candidate-language-fin-clients.mjs";
+import {checkNamedNestedRustApi} from "./repaired-nested-rust-probe.mjs";
 
 export const nestedValuesOutput=[0n,(1n<<130n)+7n].map(n=>[n,0,n+1n,0,n+2n].join(",")+"\n").join("");
+/**
+ * Resolve just the public nested-record component from a closed registry, then invoke the unchanged
+ * client and the wide-value probe before and after moving the application.
+ *
+ * @param options - Selected package, native toolchain, original clients, author route and API mode.
+ */
+export async function runNamedNestedClient(options)
+{
+	const {profile,load,mode,route}=options,label=profile[0].toUpperCase()+profile.slice(1);
+	const fixture=await load("tests/helpers/nested-checked-record-"+profile+"-fixture.mjs");
+	const policy={
+		module: "lean_nestedcheckedrecords",resolvePython: true
+		, boundary: nestedValuesOutput
+		, parseResult: out=>fixture["parseNestedCheckedRecord"+label+"Result"](out,mode)
+		, ...profile==="rust"?{nestedSelection: {mode,route},checkInstalledRust: (app,env,_clean,ce)=>checkNamedNestedRustApi(app,env.LEAN_BRIDGE_CARGO,ce,mode)}:{originalArgs: fixture["nestedCheckedRecord"+label+"CallerArgs"](route,mode)}};
+	return runLanguageFinClient({...options,requestName: "nestedcheckedrecords",policy});
+}
 /**
  * Retain observations from the installed public API, not a locally recomputed projection.
  *
@@ -19,6 +37,7 @@ export async function runNestedPortableClient(options)
 	const parse=stdout=>fixture["parseNestedCheckedRecord"+label+"Result"](stdout,mode);
 	if(profile!=="rust")
 	{
+		if(options.repair)return runNamedNestedClient(options);
 		const policy={module: "lean_nestedcheckedrecords",resolvePython: true,boundary: nestedValuesOutput,parseResult: parse,originalArgs: fixture["nestedCheckedRecord"+label+"CallerArgs"](route,mode)};
 		return runLanguageFinClient({...options,policy});
 	}
@@ -48,7 +67,10 @@ export async function runNestedPortableClient(options)
 			}
 			parse(outputs[0]);assert.equal(outputs[1],nestedValuesOutput);observations.push({relocated,outputs});
 		}
-		return {archive: pkg.artifacts[0].sha256,source: sha256(source),bounds: sha256(bounds),registry: deps.record.sha256,controls: sha256(canonicalJson(record)),lock,executables,observations,sourceRemoved: true};
+		const result={archive: pkg.artifacts[0].sha256,source: sha256(source),bounds: sha256(bounds),registry: deps.record.sha256,controls: sha256(canonicalJson(record)),lock,executables,observations,sourceRemoved: true};
+		if(options.repair)
+		{result.named=await runNamedNestedClient(options);assert.deepEqual(result.named.observations,observations);}
+		return result;
 	}
 	finally
 	{await rm(root,{recursive: true});}

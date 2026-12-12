@@ -5,12 +5,13 @@ permissions:
   actions: read
 jobs:
   languages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-nested/{0}', github.sha) }}
-    name: Installed nested records on two CPythons, MRI and Rust
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-portable-nested/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-portable-nested/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-portable-nested/') && 'Install repaired nested records by package name on CPython, MRI and Rust' || 'Installed nested records on two CPythons, MRI and Rust' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-portable-nested/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPLAY_MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-portable-nested/') && '--repair' || '' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -80,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           for route in ordinary reviewed; do
-            for mode in full result-only; do node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "$route" "$mode" --preflight; done
+            for mode in full result-only; do node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "$route" "$mode" --preflight ${REPLAY_MODE:+"$REPLAY_MODE"}; done
           done
           "$PY311" -m pip download --no-deps --only-binary=:all: --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
           echo '481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  build/python-typing-wheels/4.16.0/typing_extensions-4.16.0-py3-none-any.whl' | sha256sum -c -
@@ -110,7 +111,7 @@ jobs:
           source scripts/env.sh
           out="$GITHUB_WORKSPACE/portable-nested-ordinary-full"
           status=0
-          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "ordinary" "full" "$out" || status=$?
+          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "ordinary" "full" "$out" ${REPLAY_MODE:+"$REPLAY_MODE"} || status=$?
           if test -s "$out/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain ordinary-full archives and portable callers
@@ -131,7 +132,7 @@ jobs:
           source scripts/env.sh
           out="$GITHUB_WORKSPACE/portable-nested-reviewed-full"
           status=0
-          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "reviewed" "full" "$out" || status=$?
+          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "reviewed" "full" "$out" ${REPLAY_MODE:+"$REPLAY_MODE"} || status=$?
           if test -s "$out/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain reviewed-full archives and portable callers
@@ -152,7 +153,7 @@ jobs:
           source scripts/env.sh
           out="$GITHUB_WORKSPACE/portable-nested-ordinary-result-only"
           status=0
-          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "ordinary" "result-only" "$out" || status=$?
+          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "ordinary" "result-only" "$out" ${REPLAY_MODE:+"$REPLAY_MODE"} || status=$?
           if test -s "$out/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain ordinary-result-only archives and portable callers
@@ -173,7 +174,7 @@ jobs:
           source scripts/env.sh
           out="$GITHUB_WORKSPACE/portable-nested-reviewed-result-only"
           status=0
-          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "reviewed" "result-only" "$out" || status=$?
+          node ../verifier/scripts/run-candidate-portable-nested.mjs "$PWD" "reviewed" "result-only" "$out" ${REPLAY_MODE:+"$REPLAY_MODE"} || status=$?
           if test -s "$out/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain reviewed-result-only archives and portable callers
