@@ -63,6 +63,8 @@ The [NuGet collection receipt](dotnet-collections-hosted.json) verifies 21 publi
 
 The [Cargo collection receipt](rust-collections-hosted.json) covers the same 21 fields on both routes. The [Rust job](https://github.com/seanmorris/lean-bridge/actions/runs/48941228622/job/150526426807) built twice and ran the installed public Rust caller with rustc 1.90.0. It recorded 3,274 calls and 12 rejected inputs per route. Six of the 42 positions had prior evidence, leaving **36 new installed Rust cases**.
 
+The [Python collection receipt](python-collections-hosted.json) covers 21 fields on both routes. The [wheel job](https://github.com/seanmorris/lean-bridge/actions/runs/48944981060/job/150538538735) built twice and ran the installed caller on CPython 3.11.18 and 3.12.16. Each interpreter made 3,225 calls per route, including 119 rejected inputs. Ten of the 42 field positions had prior evidence, so this adds **32 new installed Python cases**.
+
 The [managed exchange job](https://github.com/seanmorris/lean-bridge/actions/runs/48942048030/job/150529091621) exercised Java, Kotlin, C# and native PHP against the same native component on each author route, packaged for Maven, NuGet and Composer. Its [receipt](managed-exchange-hosted.json) adds **96 installed cases**, 24 per host. The four public callers agreed on the returned values before and after relocation, including unsigned wraparound. They also tested callback expiry, retained closures, distinct Ticket identities, and recovery after a caller failure. Each host released its last lease at shutdown. Replay the seven original uploads with:
 
 ```sh

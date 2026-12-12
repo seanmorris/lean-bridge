@@ -1,0 +1,163 @@
+{
+  "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+  "comparison": "22115ecf947aed782fb9e9937ac880817da9df7bb5f976898d1a3a7113b00607",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 105780978,
+    "conclusion": "success",
+    "digest": "sha256:6623c96291ecdb6ce4260d5018e61fe925f62c1fcaf859a06eca833b4127777f",
+    "job": 150538538735,
+    "run": 48944981060,
+    "upload": 16604303624
+  },
+  "log": "c4e5c323b74de231f14489ab6fad455ffd09224870d94e2985c539ecf0278f76",
+  "originals": {
+    "first": {
+      "report": "485e6fbd9d64c339c58db20723f2565551b4efe2c9ebbdf24aae84a78edd4dfd",
+      "tap": "110f59dbc64d47bc4cc2001ea8a8b0782bf104a84dd2700445f06ebd1cb73cc4"
+    },
+    "second": {
+      "report": "4c773cded001609e78262cea668a789d017ea5aa7fbfe9dec221714ea53e8540",
+      "tap": "6ebf75276355dbc2892bf280e9e47c643d62d8cd4a637d7a9452047cb87cb4a7"
+    }
+  },
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": [
+    {
+      "archive": {
+        "bytes": 51492781,
+        "path": "archives/collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633"
+      },
+      "binding": "c7dec661a585052231f290c73ccab0d98af110f1ceb5a141dbb1ceb3ddfcc1f6",
+      "calls": [
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.12.16"
+        }
+      ],
+      "facade": "6af833070ab80a59da87f9d0a19853446541498d19036bdb9f059416194253a7",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "ce11e628388ff43d186d8a084c07ecf96a0018a983b3f382f2e6793d40d20d4c",
+      "host": "python",
+      "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+      "model": "07ec170f2db6565e6f9416b182f1678a19fce76b009faafc60c47bdbc3d486de",
+      "path": "ordinary-source",
+      "receipt": "30145e2c5a31cf4d7cc4c7eebb0c64e21a07e2f30c0732d1f15383b94c0e1568",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "c56863dedb8a942acb8c9256df6f16da4c2a63167a505e722764a3b7334c34f5"
+    },
+    {
+      "archive": {
+        "bytes": 51502849,
+        "path": "archives/collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8"
+      },
+      "binding": "502bcaffb98cad18d4e8889c2d60d3bfeaf5a8c5cb66d8d360df76b855403045",
+      "calls": [
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.12.16"
+        }
+      ],
+      "facade": "138af9f99f49a993ceac380d1dbe9b3342ffcb2fafb981bd5a2320fafc61fb16",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "e53dd04e833cb7a59408a22c75af41ff383b56518a7a730bc1cf71cd19ba48ef",
+      "host": "python",
+      "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+      "model": "c975839c15485a4587123a864e9e8b753268f1a2db70880784545eb16cee3f76",
+      "path": "reviewed-ir",
+      "receipt": "3921c40d33bd790530efc9755d2c768c1b9eb453af4f6bb5d69a0fad1fb9bb98",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "937150021588ce61da803b78fe839c28aab00251ea0416f86185d19ed2931e8e"
+    }
+  ],
+  "scope": "successor-installed-collection-fields",
+  "suite": "python-collections",
+  "test": "633c40af72834da8072f6dc41770f63dfc53f305ffcfbe0940a76f5dafe9a4b0",
+  "verifier": "785294c71335efdd82e2f406c0b0085995d6a287"
+}
