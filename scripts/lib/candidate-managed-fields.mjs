@@ -64,6 +64,19 @@ export function checkManagedFieldReport(record,group,donor,sources)
 {
 	assert.ok(Object.hasOwn(fieldConsumers,group));assert.equal(sha256(canonicalJson(donor)),managedDonorDigest);
 	assert.deepEqual([record.schemaVersion,record.candidate,record.verifier,record.group,record.original,record.sources],[1,corpusCandidate,fieldOrigin.verifier,group,managedDonorDigest,sources]);
+	checkManagedFieldRows(record,group,donor,sources);
+}
+
+/**
+ * Apply the same installed calls and relocation checks after authenticating either release producer.
+ *
+ * @param record - Field client's own report.
+ * @param group - One of the managed toolchains.
+ * @param donor - Independently replayed exact package sets and exchange callers.
+ * @param sources - Digests of the expected public programs.
+ */
+export function checkManagedFieldRows(record,group,donor,sources)
+{
 	assert.deepEqual(Object.keys(record.rows).sort(),["ordinary","reviewed"]);
 	for(const [route,row] of Object.entries(record.rows))
 	{

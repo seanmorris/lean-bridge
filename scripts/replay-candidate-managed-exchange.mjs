@@ -10,13 +10,16 @@ import {checkUploadEvent,singleAttemptJob} from "./lib/candidate-actions-upload.
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
-import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {exchangeRoutes as routes,exchangePackageNames,replayManagedExchangePackages} from "./lib/candidate-managed-exchange-archive.mjs";
 import {exchangeHosts,exchangePrograms,exchangePlacements,managedExchangeContract,exchangeCaller} from "./lib/candidate-exchange-placements.mjs";
 import {portableExchangeHosts,portableRustSource,portableExchangePositions,replayPortableExchangePackages,portableExchangeCaller} from "./lib/candidate-portable-exchange.mjs";
 import {checkFinVendor} from "./lib/candidate-language-fin-archives.mjs";
+import {fieldFiles} from "./lib/candidate-managed-fields.mjs";
+import {managedExchangeProducer,successorManagedFields} from "./lib/successor-managed-exchange.mjs";
 
-const [checkout,dest,mode,...extra]=process.argv.slice(2),portable=mode==="--portable";assert.ok(checkout && dest && !extra.length && (portable || mode===undefined));
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,dest,mode,...extra]=successor?args.slice(3):args,portable=mode==="--portable";assert.ok(checkout && dest && !extra.length && (!successor&&portable || mode===undefined));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),{prepareStagedQuoteProject}=await load("tests/helpers/staged-quote-project.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
@@ -26,7 +29,8 @@ const groups={dotnet: ["dotnet"],php: ["php-native"],jvm: ["java","kotlin"]},tit
 	, php: "ordinary and reviewed Composer consumers forward application functions and exchange Tickets"
 	, dotnet: "both NuGet author routes forward application delegates and exchange distinct Tickets"
 };
-const uri=portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
+const uri=successor?{verifier: managedExchangeProducer,run: Number(args[1]),job: Number(args[2])}:portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
+if(successor)assert.ok([uri.run,uri.job].every(n=>Number.isSafeInteger(n)&&n>0));
 const hash=o=>sha256(canonicalJson(o)),parse=b=>{const o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
 const json=async p=>parse(await readFile(p)),pins={},inputs={},programs={};
 const portableSources=Object.entries(portableExchangeHosts).flatMap(([h,[,ext]])=>["tariff-application-function.","tariff-incoming-observer.",...h==="rust"?[]:["tariff-ticket-application."]].map(prefix=>"structured-types/"+prefix+ext));
@@ -67,15 +71,18 @@ else for(const h of exchangeHosts) exchangePlacements(h,program(exchangePrograms
 if(dest==="--preflight")
 {console.log("Independent ordinary/reviewed authors and "+(portable?"three portable":"four managed")+" public Ticket exchange callers verified");process.exit(0);}
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+uri.run),job=singleAttemptJob(api,run),list=api("runs/"+uri.run+"/artifacts?per_page=100");
+if(successor)assert.deepEqual([run.conclusion,job.id,job.runner_group_name,list.total_count,list.artifacts.length],["success",uri.job,"GitHub Actions",7,7]);
 const log=corpusApi("jobs/"+uri.job+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 const once=msg=>assert.equal(events.filter(l=>l===msg).length,1,msg),buildStep=portable?"Build both exact portable author routes twice":"Build both exact author routes twice",execution=portable?"Require all portable exchange clients":"Require all four installed language clients";
 const setup=["Check out the verifier","Check out the immutable candidate",portable?"Install the producer and pin both Python, Ruby and Rust consumer toolchains":"Install producer and offline consumer prerequisites",buildStep];
-const tag=portable?"portable-exchange":"managed-exchange",title=portable?"Installed Ticket exchanges in Python, Ruby and Rust":"Installed Ticket exchanges in Java, Kotlin, C# and PHP";
+const tag=portable?"portable-exchange":"managed-exchange",title=successor?"Installed successor Ticket and function fields in Java, Kotlin, C# and PHP":portable?"Installed Ticket exchanges in Python, Ruby and Rust":"Installed Ticket exchanges in Java, Kotlin, C# and PHP";
+if(successor)once("Verified third-party Maven feed: 66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e (460 files, no project packages)");
 const open=async(key,uploadStep,more,maxMiB,inspect)=>{
 	const suite=tag+"-"+key;
-	const lane={...uri,host: portable?"portable":"managed",tag,only: suite,workflow: "candidate-"+tag+".yml",title,setup: [...setup,...more],execution,uploadStep,maxMiB};
+	const lane={...uri,host: portable?"portable":"managed",tag: successor?"unified-"+tag:tag,artifactProduct: candidate,only: suite,workflow: "candidate-"+tag+".yml",title,setup: [...setup,...more],execution,uploadStep,maxMiB};
 	const found=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+uri.verifier);assert.equal(found.length,1,key);
 	const a=api("artifacts/"+found[0].id);assert.equal(a.id,found[0].id);checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);
+	if(successor)assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
 	const end=job.steps.find(s=>s.name===uploadStep).number;assert.ok(lane.setup.every(name=>job.steps.find(s=>s.name===name).number<end));
 	pins[key]={upload: a.id,bytes: a.size_in_bytes,digest: a.digest};return withBoundedCandidateArchive(a,null,maxMiB,inspect);
 };
@@ -153,5 +160,25 @@ for(const [group,hosts] of Object.entries(portable?portableExchangeHosts:groups)
 }
 assert.ok(Object.keys(callers).length>0,"No complete installed exchange client");
 if(!unavailable.length) assert.equal(job.conclusion,"success");assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,Object.keys(pins).length);
-clean();const raw=canonicalJson({schemaVersion: 1,candidate,scope: "installed-"+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},callers,unavailable});
+let fields;
+if(successor)
+{
+	const source=Object.fromEntries(Object.entries(fieldFiles).map(([h,file])=>[h,execFileSync("git",["show",uri.verifier+":scripts/fixtures/candidate-managed-fields/"+file],{cwd: new URL("../",import.meta.url),encoding: "utf8"})]));
+	const ticketSources=Object.fromEntries(exchangeHosts.map(h=>[h,program(exchangePrograms[h])]));
+	fields=await open("fields","Retain successor installed field reports",["Verify the fresh handoffs for the field callers","Install and relocate the four downstream field callers"],4,async root=>{
+		const declared={scope: "same-job-managed-exchange",candidate,verifier: uri.verifier,comparison: hash(base),packed},reports={};
+		const selected=await json(join(root,"field-input.json"));assert.deepEqual(selected,declared);once("Same-job field packages "+hash(declared));
+		const entries=["field-input.json"];
+		for(const group of Object.keys(groups))
+		{
+			const file="fields/"+group+"/report.json";entries.push(file);const r=await json(join(root,file));reports[group]=r;
+			for(const [route,row] of Object.entries(r.rows))
+			{once(route+"/"+group+" original receipt "+packed[route].receipt);once(route+"/"+group+" relocated fields "+hash(row));}
+			once(group+" fields report "+hash(r));
+		}
+		assert.deepEqual(await nativeArtifactPaths(root),entries.sort());
+		return {parent: hash(declared),reports,...successorManagedFields(declared,callers,reports,source,ticketSources)};
+	});
+}
+clean();const raw=canonicalJson({schemaVersion: 1,candidate,scope: (successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable});
 await writeFile(resolve(dest),raw,{flag: "wx"});console.log("Verified original exchange consumers "+Object.keys(callers).join(",")+" "+sha256(raw));
