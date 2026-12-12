@@ -475,6 +475,8 @@ The [Python and Ruby install controls](scripted-oracle-install-controls.json) co
 
 For the repaired packages, use `--repair` for both commands with the native and scripting tools configured. Each producer upload contains all four languages. A position counts only when the installed applications for both Shop and Telemetry pass on the same authoring route. No historical rehearsal counts toward that total.
 
+A finished job's archive can be reinstalled while the other jobs are still queued. The assembler checks the first-attempt run, all four job results and all four uploads again before writing a combined receipt. A single Shop or Telemetry job cannot qualify a position on its own.
+
 ## C and C++ collections and compounds
 
 The [eight native installer controls](native-value-install-controls.json) used the exact collections and compounds SDKs built for the earlier release. For each suite and author route, the C11 and C++20 applications compiled and linked with the unmodified pkg-config flags and CMake package configuration. Each executable ran after moving the SDK and again with the old prefix reoccupied. The loader still selected the libraries from the moved SDK. Collections also reported the paths from the running application. The verifier resolves those paths before comparing operation counts.
@@ -591,6 +593,22 @@ Use producer `94ddcb535b0a78f91572040fb821bfa4eea50d0a`. After CI succeeds, repl
 
 ```sh
 node scripts/replay-candidate-managed-exchange.mjs --repair "$RUN_ID" "$JOB_ID" "$PRODUCT" "$scratch/managed-ticket.json"
+```
+
+## npm Ticket ownership and callable fields
+
+The [npm Ticket and Tariff producer](https://github.com/seanmorris/lean-bridge/commit/78c4b504c90faadbcc1af50bb1d4864c943c1b1a) checks three uses of a function: passing a Ticket and a callable across the language boundary, calling a function stored in a Lean record, and supplying an application function for Lean to call. Applications request only the component; npm resolves the runtime. The React app also requests React and React DOM.
+
+The [historical install controls](npm-exchange-install-controls.json) reproduce eight public caller transcripts from six earlier handoffs. All eight matched the original values, dependencies, assets and browser versions. To repeat a control before running the repaired build, use `node scripts/rehearse-npm-exchange-installs.mjs ticket "$PRODUCT" "$scratch/ticket.json"`; substitute `tariff` or `application-callbacks` for the other suites. These earlier packages do not qualify the repair.
+
+After the repaired job succeeds, use its run and job IDs. Each replay installs the original package from each author route and checks Node, strict TypeScript, browser page, React and worker outcomes before and after relocation. It compares the independent browser executions with the hosted values in Chromium, Firefox and WebKit. Use the Playwright browser installation for the version in the product lockfile.
+
+```sh
+for suite in ticket tariff application-callbacks; do
+  node scripts/replay-successor-npm-exchange.mjs --repair "$suite" "$RUN_ID" "$JOB_ID" \
+    "$PRODUCT" "$scratch/$suite.json" || exit 1
+done
+node scripts/assemble-npm-exchange-installs.mjs --repair "$scratch" "$scratch/npm-exchanges.json"
 ```
 
 ## npm signatures and nullable values

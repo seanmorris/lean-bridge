@@ -21,12 +21,23 @@ export const npmExchangePins={
  */
 export function namedExchangePositions(suite,r)
 {
-	assert.ok(exchangeNpmSuites.includes(suite));const ticket=suite==="ticket",names=ticket?ticketSuites:[suite];
-	const pkg=ticket?"owned-aggregates":"@example/tariff-quotes",b=r.named,rt="@lean-bridge/runtime";
+	assert.ok(exchangeNpmSuites.includes(suite));const b=r.named;
 	const [,upload,bytes,digest]=npmExchangePins[suite];
 	assert.deepEqual(r.hosted,{run: 48944508993,job: 150537061565,attempt: 1,conclusion: "success",suiteConclusion: "success",upload,bytes,digest});
 	assert.deepEqual([r.scope,r.suite,r.candidate,r.verifier,r.schemaVersion],["successor-installed-by-name-npm-"+suite,suite,successorNpmProduct,exchangeNpmProducer,1]);
 	assert.deepEqual([b.scope,b.suite,b.product,b.verifier,b.comparison],["successor-by-name-npm-exchange",suite,r.candidate,r.verifier,r.comparison]);
+	return exchangeObservedPositions(suite,r);
+}
+/**
+ * Derive verified positions from installed callers after the caller authenticates the release and job.
+ *
+ * @param suite - Named package suite.
+ * @param r - Its authenticated build and consumer record.
+ */
+export function exchangeObservedPositions(suite,r)
+{
+	assert.ok(exchangeNpmSuites.includes(suite));const ticket=suite==="ticket",names=ticket?ticketSuites:[suite];
+	const pkg=ticket?"owned-aggregates":"@example/tariff-quotes",b=r.named,rt="@lean-bridge/runtime";
 	assert.deepEqual(Object.keys(b.rows).sort(),["ordinary","reviewed"]);
 	for(const f of r.rows)
 	{

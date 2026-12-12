@@ -1,11 +1,8 @@
 /** @file Compare fresh installations with original named npm callers without hiding behavioral differences. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-export const exchangeParents={
-	ticket: "bbff69c4d9434328f0af824306fa2e68cec2a9fad3a88190fc9d0a5d3f7f72cf"
-	, tariff: "41128c0e74211ee2c4563c5de337cb3118ee63884029462704e3c36057a20256"
-	, "application-callbacks": "d024cfa693c2659912f36d86d1815073d4f8ce9a32a06d40f3ee92e2ee321026"
-};
+import {npmExchangePins} from "./successor-npm-exchange-positions.mjs";
+export const exchangeParents=Object.fromEntries(Object.entries(npmExchangePins).map(([s,[pin]])=>[s,pin]));
 /**
  * Retain local engine versions; require the same public results, package graphs, and deployed bytes.
  *
@@ -29,4 +26,17 @@ export function compareExchangeInstall(original,local)
 	}
 	assert.deepEqual(adjusted,original);
 	return {receipt: local.receipt,versions,local: sha256(canonicalJson(local)),hosted: sha256(canonicalJson(original))};
+}
+/**
+ * Reconstruct the compact transcript hash from the authenticated hosted calls and recorded local versions.
+ *
+ * @param original - Hosted consumer transcript.
+ * @param compact - Result of running the two named installations independently.
+ */
+export function checkExchangeInstallReceipt(original,compact)
+{
+	const again=structuredClone(original);assert.deepEqual(Object.keys(compact.versions).sort(),["chromium","firefox","webkit"]);
+	for(const row of Object.values(again.browsers))for(const phase of [row.first,row.relocated])
+		for(const [engine,e] of Object.entries(phase))e.version=compact.versions[engine];
+	assert.deepEqual(compact,compareExchangeInstall(original,again));
 }

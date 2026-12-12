@@ -4,8 +4,10 @@ import {corpusApi} from "./candidate-corpus-upload.mjs";
 import {checkUploadEvent,singleAttemptJob} from "./candidate-actions-upload.mjs";
 import {checkInstalledSuiteOrigin,installedArtifactName} from "./candidate-installed-origin.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const exchangeNpmProducer="79216ba65f1fdeb16904e1f5ef1f320e17bceba8";
+export const repairedExchangeProducer="78c4b504c90faadbcc1af50bb1d4864c943c1b1a";
 export const exchangeNpmSuites=["ticket","tariff","application-callbacks"];
 /**
  * Isolate the actual execution step. Two independent suites can legitimately emit the same
@@ -29,11 +31,12 @@ export function exchangeSuiteEvents(events,suite)
  * @param suite - Short, independently selected suite identifier.
  * @param run - Run ID requested by the operator.
  * @param job - Job ID requested by the operator.
+ * @param repair - Require the reviewed repaired producer and a successful aggregate job.
  */
-export function npmExchangeLane(suite,run,job)
+export function npmExchangeLane(suite,run,job,repair=false)
 {
 	assert.ok(exchangeNpmSuites.includes(suite));assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
-	return {run,job,tag: "unified-npm-exchange",only: "npm-"+suite,verifier: exchangeNpmProducer,artifactProduct: successorNpmProduct,independentSuite: true,workflow: "candidate-successor-npm-exchange.yml",title: "Installed successor Ticket and callable fields in five npm hosts",setup: ["Check out the verifier without retained evidence","Check out the exact product","Install the pinned tools and check the public exchange callers","Build the locked engine and shared Wasm runtime once"],execution: "Qualify "+suite+" from installed npm packages",uploadStep: "Retain "+suite+" builds and public-name calls",maxMiB: 80};
+	return {run,job,tag: (repair?"repaired":"unified")+"-npm-exchange",only: "npm-"+suite,verifier: repair?repairedExchangeProducer:exchangeNpmProducer,artifactProduct: repair?workshopPackageProduct:successorNpmProduct,requireSuccess: repair,independentSuite: true,workflow: "candidate-successor-npm-exchange.yml",title: "Installed "+(repair?"repaired":"successor")+" Ticket and callable fields in five npm hosts",setup: ["Check out the verifier without retained evidence","Check out the exact product","Install the pinned tools and check the public exchange callers","Build the locked engine and shared Wasm runtime once"],execution: "Qualify "+suite+" from installed npm packages",uploadStep: "Retain "+suite+" builds and public-name calls",maxMiB: 80};
 }
 /**
  * Accept exactly the artifacts for successful suites. A skipped upload cannot be replaced by a sibling.
@@ -44,7 +47,7 @@ export function npmExchangeLane(suite,run,job)
  * @param page - Complete artifact list from the run.
  * @param siblings - All suite lanes defined by the immutable workflow.
  */
-export function npmExchangeArtifact(lane,run,job,page,siblings=exchangeNpmSuites.map(s=>npmExchangeLane(s,lane.run,lane.job)))
+export function npmExchangeArtifact(lane,run,job,page,siblings=exchangeNpmSuites.map(s=>npmExchangeLane(s,lane.run,lane.job,lane.verifier===repairedExchangeProducer)))
 {
 	assert.equal(job.runner_group_name,"GitHub Actions");assert.equal(page.total_count,page.artifacts.length);
 	const names=[],step=name=>{const hits=job.steps.filter(s=>s.name===name);assert.equal(hits.length,1);return hits[0];};
@@ -56,6 +59,11 @@ export function npmExchangeArtifact(lane,run,job,page,siblings=exchangeNpmSuites
 		{assert.equal(check.conclusion,"success");names.push(installedArtifactName(l,l.only));}
 	}
 	assert.deepEqual(page.artifacts.map(a=>a.name).sort(),names.sort());
+	if(lane.verifier===repairedExchangeProducer)
+	{
+		assert.deepEqual(names,siblings.map(l=>installedArtifactName(l,l.only)).sort());
+		assert.equal(new Set(page.artifacts.map(a=>a.id)).size,3);
+	}
 	const a=page.artifacts.find(v=>v.name===installedArtifactName(lane,lane.only));assert.ok(a);
 	checkInstalledSuiteOrigin(lane,lane.only,run,job,a);
 	const ordered=[...lane.setup,lane.execution,lane.uploadStep].map(name=>step(name).number);assert.deepEqual(ordered,[...ordered].sort((x,y)=>x-y));

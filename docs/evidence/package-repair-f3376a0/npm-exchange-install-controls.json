@@ -1,0 +1,124 @@
+{
+  "scope": "historical-npm-exchange-installs",
+  "suites": {
+    "application-callbacks": {
+      "parent": "d024cfa693c2659912f36d86d1815073d4f8ce9a32a06d40f3ee92e2ee321026",
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "rows": {
+        "ordinary": {
+          "application-callbacks": {
+            "hosted": "7eb1964a9b24facc836587106515214bd0db5de260c43ea473612a9a431288da",
+            "local": "7eb1964a9b24facc836587106515214bd0db5de260c43ea473612a9a431288da",
+            "receipt": "aed22fa87cc4e44a6cd67d4d2ef9836f413dc49f06d74ae6ab96499cf2ec30a0",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          }
+        },
+        "reviewed": {
+          "application-callbacks": {
+            "hosted": "7ef3e9b9664c25c3e77d29f54f80b740904c03c272aecd2111c1639afa1bf6a6",
+            "local": "7ef3e9b9664c25c3e77d29f54f80b740904c03c272aecd2111c1639afa1bf6a6",
+            "receipt": "b46e033462192203623088d205dd5e7e69159699b6e9117cda6857236addc339",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          }
+        }
+      },
+      "scope": "historical-named-npm-exchange-control",
+      "suite": "application-callbacks",
+      "upload": 16604654945
+    },
+    "tariff": {
+      "parent": "41128c0e74211ee2c4563c5de337cb3118ee63884029462704e3c36057a20256",
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "rows": {
+        "ordinary": {
+          "tariff": {
+            "hosted": "b579310637148076ab6c48b339829a139a7a0fb113023fd258aec603d9a322b5",
+            "local": "b579310637148076ab6c48b339829a139a7a0fb113023fd258aec603d9a322b5",
+            "receipt": "3438703ef24ae0f8df993731f34620974be9e09c049fbaadffaa845c0a3d59e2",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          }
+        },
+        "reviewed": {
+          "tariff": {
+            "hosted": "3d172dd902d808569a4f8a91e2e7ff74bbe39600cb1aed6ac8f9c17974314c49",
+            "local": "3d172dd902d808569a4f8a91e2e7ff74bbe39600cb1aed6ac8f9c17974314c49",
+            "receipt": "98da799a147adf0e3a15dcdc6ce5d17a4c35f14ff6bcd208bf882e93d653c226",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          }
+        }
+      },
+      "scope": "historical-named-npm-exchange-control",
+      "suite": "tariff",
+      "upload": 16605191956
+    },
+    "ticket": {
+      "parent": "bbff69c4d9434328f0af824306fa2e68cec2a9fad3a88190fc9d0a5d3f7f72cf",
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "rows": {
+        "ordinary": {
+          "incoming": {
+            "hosted": "898e2afe9bbcbcad98088fa26b496f77517f60fff42512529695ac0b5eb3aadb",
+            "local": "898e2afe9bbcbcad98088fa26b496f77517f60fff42512529695ac0b5eb3aadb",
+            "receipt": "5af230fc5b3a64ce69445d5a937b8514561ca0b8cf2457046999a221e2b83e64",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          },
+          "ticket": {
+            "hosted": "bc256e6b86b72f2fccdd1151f466054cb00cfb0d97c5151fb4e613112d7ef266",
+            "local": "bc256e6b86b72f2fccdd1151f466054cb00cfb0d97c5151fb4e613112d7ef266",
+            "receipt": "5af230fc5b3a64ce69445d5a937b8514561ca0b8cf2457046999a221e2b83e64",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          }
+        },
+        "reviewed": {
+          "incoming": {
+            "hosted": "d86ebd9feb111f47691bbf8387e32b06bbba587fbb4261b5b38f5da482a8bdbe",
+            "local": "d86ebd9feb111f47691bbf8387e32b06bbba587fbb4261b5b38f5da482a8bdbe",
+            "receipt": "48b9ad4b152d7fc761813a1fee142033ea776e8bf09077076e0e32b3f801d019",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          },
+          "ticket": {
+            "hosted": "7df5223a20811fe5181fe686caa2d5e256f1b0e664a7648f1eb7af577108912e",
+            "local": "7df5223a20811fe5181fe686caa2d5e256f1b0e664a7648f1eb7af577108912e",
+            "receipt": "48b9ad4b152d7fc761813a1fee142033ea776e8bf09077076e0e32b3f801d019",
+            "versions": {
+              "chromium": "151.0.7922.34",
+              "firefox": "153.0",
+              "webkit": "26.5"
+            }
+          }
+        }
+      },
+      "scope": "historical-named-npm-exchange-control",
+      "suite": "ticket",
+      "upload": 16604588756
+    }
+  }
+}

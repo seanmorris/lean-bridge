@@ -2,11 +2,13 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkExchangeInputs,exchangeTarget} from "../scripts/lib/repaired-npm-exchange-inputs.mjs";
 import {compareExchangeInstall,exchangeParents} from "../scripts/lib/repaired-npm-exchange-controls.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {corpusCandidate,successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
+import {compareRepairedExchanges} from "../scripts/lib/repaired-npm-exchange-deliveries.mjs";
+import {repairedExchangeProducer,npmExchangeLane} from "../scripts/lib/successor-npm-exchange-origin.mjs";
 const receipt=s=>{
 	const raw=readFileSync(new URL("../docs/evidence/successor-c601940/npm-"+s+"-exchange-hosted.json",import.meta.url));assert.equal(sha256(raw),exchangeParents[s]);return JSON.parse(raw);
 };
@@ -38,6 +40,30 @@ test("local browser versions may differ; hosted values, npm graphs, realms and m
 			]){
 				const bad=structuredClone(local);mutate(bad);assert.throws(()=>compareExchangeInstall(hosted,bad));
 			}
+		}
+	}
+});
+test("repaired accounting demands distinct uploads, both routes, and independently matched installs",()=>{
+	for(const suite of Object.keys(exchangeParents))
+	{
+		const old=receipt(suite),parent=canonicalJson(old),r=structuredClone(old),lane=npmExchangeLane(suite,3,4,true);
+		assert.equal(lane.requireSuccess,true);assert.deepEqual([lane.verifier,lane.artifactProduct],[repairedExchangeProducer,workshopPackageProduct]);
+		assert.throws(()=>compareRepairedExchanges(parent,old));
+		// Construct only an accounting fixture. The live replay separately authenticates these IDs and bytes.
+		r.scope="repaired-installed-by-name-npm-"+suite;r.candidate=workshopPackageProduct;r.verifier=lane.verifier;
+		Object.assign(r.hosted,{run: 3,job: 4,upload: 5});Object.assign(r.named,{scope: "repaired-by-name-npm-exchange",product: r.candidate,verifier: r.verifier});
+		r.local={};for(const [route,clients] of Object.entries(r.named.rows))r.local[route]=Object.fromEntries(Object.entries(clients).map(([n,v])=>[n,compareExchangeInstall(v,v)]));
+		assert.equal(compareRepairedExchanges(parent,r).length,2);
+		const name=Object.keys(r.local.reviewed)[0];
+		for(const mutate of [
+			v=>{v.hosted.job=old.hosted.job;}
+			, v=>{v.positions.pop();}
+			, v=>{delete v.local.ordinary;}
+			, v=>{v.local.reviewed[name].local=r.log;}
+			, v=>{v.local.reviewed[name].versions.webkit="99.42";}
+			, v=>{v.named.verifier=old.verifier;}
+		]){
+			const bad=structuredClone(r);mutate(bad);assert.throws(()=>compareRepairedExchanges(parent,bad));
 		}
 	}
 });

@@ -9,18 +9,21 @@ import {compareIncomingPackages} from "../tests/helpers/npm-incoming-package.mjs
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {fiveIdentityPositions} from "./lib/candidate-five-identity-cells.mjs";
 import {replayFiveConsumers} from "./lib/candidate-five-replay.mjs";
-import {successorNpmProduct as candidate} from "./lib/candidate-npm-corpus.mjs";
 import {ticketFiles,ticketSuites} from "./lib/candidate-ticket.mjs";
 import {inspectTicketHandoff,ticketSourceTree} from "./lib/candidate-ticket-replay.mjs";
 import {tariffFiles} from "./lib/candidate-tariff.mjs";
 import {applicationFiles} from "./lib/candidate-application-callback.mjs";
 import {inspectTariffPass} from "./lib/candidate-tariff-replay.mjs";
 import {checkExchangeNpmClient,independentExchangeReact} from "./lib/successor-npm-exchange-clients.mjs";
-import {exchangeNpmProducer as verifier,exchangeSuiteEvents,npmExchangeLane,npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
+import {exchangeSuiteEvents,npmExchangeLane,npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
+import {compareExchangeInstall} from "./lib/repaired-npm-exchange-controls.mjs";
+import {runNamedExchangeBrowsers} from "./lib/successor-npm-exchange-browser.mjs";
+import {compareRepairedExchanges} from "./lib/repaired-npm-exchange-deliveries.mjs";
 import {installSuccessorNpmSetByName} from "./lib/successor-npm-name-install.mjs";
 
-const [suite,run,jobId,checkout,dest,zip,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
-const lane=npmExchangeLane(suite,Number(run),Number(jobId)),cwd=await realpath(checkout),out=resolve(dest);
+const args=process.argv.slice(2),repair=args[0]==="--repair";
+const [suite,run,jobId,checkout,dest,zip,...extra]=repair?args.slice(1):args;assert.ok(dest&&!extra.length);
+const lane=npmExchangeLane(suite,Number(run),Number(jobId),repair),{artifactProduct: candidate,verifier}=lane,cwd=await realpath(checkout),out=resolve(dest);
 const git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p),hash=x=>sha256(canonicalJson(x));
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const ticket=suite==="ticket",app=suite==="application-callbacks",pkg=ticket?"owned-aggregates":"@example/tariff-quotes",names=ticket?ticketSuites:[suite];
@@ -43,9 +46,9 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	assert.deepEqual([o.candidate,o.verifier,o.sources],[candidate,verifier,ticket?sources:sources[suite]]);
 	if(ticket)assert.deepEqual(o.inputs,inputs);
 	const routes=["ordinary","reviewed"];assert.deepEqual(Object.keys(o.rows).sort(),routes);assert.deepEqual(Object.keys(b.rows).sort(),routes);
-	assert.deepEqual([b.scope,b.product,b.verifier,b.suite,b.comparison],["successor-by-name-npm-exchange",candidate,verifier,suite,hash(o)]);
+	assert.deepEqual([b.scope,b.product,b.verifier,b.suite,b.comparison],[(repair?"repaired":"successor")+"-by-name-npm-exchange",candidate,verifier,suite,hash(o)]);
 	once("npm-"+suite+" checked: "+hash(o));once(suite+" public-name replay "+hash(b));
-	const rows=[];
+	const rows=[],local={};
 	for(const route of routes)
 	{
 		const rootRoute=join(root,route),obs=o.rows[route],handoff=join(rootRoute,"first/handoff");let first;
@@ -65,18 +68,26 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 			{await rm(scratch,{recursive: true});}
 		}
 		const react=await independentExchangeReact(cwd,handoff,pkg,lock);
+		if(repair)local[route]={};
 		for(const n of names)
 		{
 			const {report,engines}=ticket?obs[n]:obs,recorded=b.rows[route][n];
 			once(route+"/"+n+" closed-feed calls "+hash(recorded));
 			const node=await replayFiveConsumers(handoff,report,cwd,o.toolchain,files[n],false,undefined,installSuccessorNpmSetByName);
 			checkExchangeNpmClient(recorded,{facts: first,node,react,pkg,report,engines,plainEntry});
+			if(repair)
+			{
+				const browsers=await runNamedExchangeBrowsers({cwd,handoff,files: files[n],pkg,report,engines});
+				local[route][n]=compareExchangeInstall(recorded,{receipt: first.receipt,node,browsers});
+			}
 			if(ticket)first.consumers[n].replay=node;else first.replay=node;
 		}
 		rows.push(first);
 	}
 	if(ticket)for(const n of names)assert.deepEqual(compareIncomingPackages(o.rows.ordinary[n].report,o.rows.reviewed[n].report),o.pair);
 	const hosted={run: lane.run,job: job.id,attempt: 1,conclusion: job.conclusion,suiteConclusion: "success",upload: a.id,bytes: a.size_in_bytes,digest: a.digest};
-	const r={schemaVersion: 1,scope: "successor-installed-by-name-npm-"+suite,candidate,verifier,suite,hosted,log: sha256(log),comparison: hash(o),toolchain: o.toolchain,sources: o.sources,rows,named: b,...ticket?{inputs,pair: o.pair}:{}};
-	const raw=canonicalJson({...r,positions: fiveIdentityPositions(r,"npm-"+suite)});clean();await writeFile(out,raw,{flag: "wx"});console.log(suite+" installed by name: "+sha256(raw));
+	const r={schemaVersion: 1,scope: (repair?"repaired":"successor")+"-installed-by-name-npm-"+suite,candidate,verifier,suite,hosted,log: sha256(log),comparison: hash(o),toolchain: o.toolchain,sources: o.sources,rows,named: b,...ticket?{inputs,pair: o.pair}:{},...repair?{local}:{}};
+	r.positions=fiveIdentityPositions(r,"npm-"+suite);
+	if(repair)r.deliveries=compareRepairedExchanges(await readFile(new URL("../docs/evidence/successor-c601940/npm-"+suite+"-exchange-hosted.json",import.meta.url)),r);
+	const raw=canonicalJson(r);clean();await writeFile(out,raw,{flag: "wx"});console.log(suite+" installed by name: "+sha256(raw));
 });
