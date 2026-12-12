@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {directIdentityPositions,identityRoutes} from "./candidate-callable-identity.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const directCallParents={
 	"npm-corpus": ["8282b47c2eff1d3bf537c7742fee95eaf0eef74ce347ad6004428a23646cd2cc","node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"]
@@ -13,6 +14,20 @@ export const directCallParents={
 	, "rubygems-corpus": ["f3a5d39da8356ed4c572c2a2c419f5bc5af79b7437a6e5a90d8687de1c20bf49","ruby"]
 	, "perl-callables": ["f5ddc0565d7e56a8e5b195db4076deefa10b86cc40c8e5bdc30b47587dee74dd","perl"]
 };
+export const repairedDirectParents={
+	"npm-corpus": "198317ec5df2218aefc90cca0adad4ff407be4a93b54c4f07eb538c2d8b22438"
+	, "jvm-corpus": "3db30d390d0fdbb61ac722552abddccfb58430fac0ea77fa5c90bdc27d75b25a"
+	, "cargo-corpus": "efbe6ad6f19db98026d54e9a5d0f0e8299712540bc0bc3b2b4a8d0400f0e145b"
+	, "nuget-corpus": "5b3c0ea6cd79a990a2ef99ec89c23b2dbcef5be129ca1dcec38c6fe011e32588"
+	, "pypi-corpus": "f6e14670eba46a03c77099130110b105ebba7b9cafaa740c15ccd033f4f4871e"
+	, "rubygems-corpus": "342b0a86d10b79406e9c5dd7eb3338b19e3a04f1e862dc01538239e65f9223b8"
+};
+/**
+ * Select the existing package receipt (npm stores its seven original documents together).
+ *
+ * @param key - Repaired package corpus.
+ */
+export const repairedDirectFile=key=>key==="npm-corpus"?"npm-original-corpus.json":key+"-hosted.json";
 
 /**
  * A managed report, a JavaScript engine observation and an emitted TS client provide different evidence.
@@ -21,11 +36,14 @@ export const directCallParents={
  * @param key - Pinned primary receipt (not the archive ecosystem inferred from a filename).
  * @param parent - Already qualified exact installed calls on this release.
  * @param r - Additional byte-verified ownership witnesses for that same archive.
+ * @param repair - Require the independently qualified repaired release archive.
  */
-export function directCallSites(key,parent,r)
+export function directCallSites(key,parent,r,repair=false)
 {
-	const [pin,...hosts]=directCallParents[key],npm=key==="npm-corpus",perl=key==="perl-callables",base=npm?parent.documents["npm-direct-corpus"]:parent;
-	assert.deepEqual([sha256(canonicalJson(parent)),r.parent,parent.product??parent.candidate,r.product],[pin,pin,successorNpmProduct,successorNpmProduct]);
+	const [original,...hosts]=directCallParents[key],npm=key==="npm-corpus",perl=key==="perl-callables",base=npm?parent.documents["npm-direct-corpus"]:parent;
+	if(repair)assert.ok(Object.hasOwn(repairedDirectParents,key));
+	const pin=repair?repairedDirectParents[key]:original,product=repair?workshopPackageProduct:successorNpmProduct;
+	assert.deepEqual([sha256(canonicalJson(parent)),r.parent,parent.product??parent.candidate,r.product],[pin,pin,product,product]);
 	assert.equal(r.lean,"1517248d4bc1c592c3b1e9907203792f904a1057f8182d1af9b376a317b937c0");
 	const h=base.hosted;assert.deepEqual([r.upload,r.digest],[h.artifact?.id??h.upload??h.id,h.artifact?.apiDigest??h.digest]);
 	const rows=perl?base.rows:base.results.callables;
@@ -68,4 +86,33 @@ export function directCallSites(key,parent,r)
 		}
 	}
 	return ids.sort();
+}
+/**
+ * Compare each observed lifetime with the same public calls from the previous qualification.
+ *
+ * @param prior - Intact earlier coverage receipt, not a list of supported shape names.
+ * @param key - Original language package corpus.
+ * @param parent - Accepted repaired archive and installed consumer receipt.
+ * @param r - New direct-call inspection and (for TypeScript) the newly compiled and relocated client.
+ */
+export function compareDirectRepair(prior,key,parent,r)
+{
+	assert.equal(sha256(prior),"7aa077c3956268007445f72d724a81aff27ce1f8a70e95ac39bc907554b061b0");
+	const old=JSON.parse(prior).cases[key],positions=directCallSites(key,parent,r,true);
+	assert.notEqual(r.upload,old.upload);assert.deepEqual(positions,old.positions);assert.equal(r.lean,old.lean);
+	return r.routes.map((w,i)=>{
+		const before=old.routes[i];assert.deepEqual([w.path,w.contract],[before.path,before.contract]);
+		for(const [host,newCaller] of Object.entries(w.callers))
+		{
+			const previous=before.callers[host];
+			if(host==="node-typescript")
+			{
+				assert.deepEqual([newCaller.sourceSha256,newCaller.result,newCaller.relocated],[previous.sourceSha256,previous.result,true]);
+				for(const digest of [newCaller.emittedSha256,newCaller.compilerSha256])assert.match(digest,/^[0-9a-f]{64}$/u);
+				assert.ok(newCaller.tsc&&newCaller.node);
+			}
+			else assert.deepEqual(newCaller,previous);
+		}
+		return {path: w.path,earlier: before.receipt,repaired: w.receipt,bindingChanged: w.binding!==before.binding};
+	});
 }

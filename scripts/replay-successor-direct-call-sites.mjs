@@ -11,18 +11,20 @@ import {callbackSubtypeHostedDigest} from "../tests/helpers/callback-subtype-hos
 import {readClosedPackageTarGz} from "../tests/helpers/closed-package-tar.mjs";
 import {directIdentityContract,directIdentitySource,identityRoutes} from "./lib/candidate-callable-identity.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
-import {successorNpmProduct as product} from "./lib/candidate-npm-corpus.mjs";
+import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {runStrictResolvedNpmCaller} from "./lib/candidate-ts-records.mjs";
 import {downloadOwnedCandidateZip} from "./lib/owned-candidate-replay.mjs";
-import {directCallSites,directCallParents} from "./lib/successor-direct-call-sites.mjs";
+import {directCallSites,directCallParents,repairedDirectParents,repairedDirectFile} from "./lib/successor-direct-call-sites.mjs";
 import {installSuccessorNpmByName} from "./lib/successor-npm-name-install.mjs";
 
-const [key,checkout,out,saved,...extra]=process.argv.slice(2);assert.ok(Object.hasOwn(directCallParents,key)&&out&&!extra.length,"Expected PARENT CHECKOUT NEW_RECEIPT [ORIGINAL_ZIP]");
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const product=repair?workshopPackageProduct:successorNpmProduct,[key,checkout,out,saved,...extra]=args;assert.ok(Object.hasOwn(repair?repairedDirectParents:directCallParents,key)&&out&&!extra.length,"Expected [--repair] PARENT CHECKOUT NEW_RECEIPT [ORIGINAL_ZIP]");
 const cwd=await realpath(checkout),output=resolve(out),previous=saved&&await realpath(saved);
 const git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}),source=p=>git("show",product+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
 clean();process.chdir(cwd);
-const [pin,...hosts]=directCallParents[key],raw=await readFile(new URL("../docs/evidence/successor-c601940/"+key+"-hosted.json",import.meta.url));
+const [originalPin,...hosts]=directCallParents[key],pin=repair?repairedDirectParents[key]:originalPin,raw=await readFile(new URL("../docs/evidence/"+(repair?"package-repair-f3376a0/"+repairedDirectFile(key):"successor-c601940/"+key+"-hosted.json"),import.meta.url));
 assert.equal(sha256(raw),pin);const parent=JSON.parse(raw),npm=key==="npm-corpus",perl=key==="perl-callables",base=npm?parent.documents["npm-direct-corpus"]:parent;
 const constructors=source("tests/fixtures/onboarding/callables/Callables.lean");
 for(const s of ["def callUInt32 (value : UInt32) (callback : UInt32 → UInt32) : UInt32 := callback value","def makeUInt32 (captured : UInt32) : Bool → UInt32 → UInt32 := fun useCaptured value => if useCaptured then captured else value"])assert.ok(constructors.includes(s));
@@ -93,7 +95,7 @@ try
 		}
 		routes.push(first);
 	}
-	const result={parent: pin,product,lean: sha256(constructors),upload,digest,routes};const positions=directCallSites(key,parent,result);
+	const result={parent: pin,product,lean: sha256(constructors),upload,digest,routes};const positions=directCallSites(key,parent,result,repair);
 	clean();await writeFile(output,canonicalJson({...result,positions}),{flag: "wx"});console.log(key,positions.length,"positions");
 }
 finally

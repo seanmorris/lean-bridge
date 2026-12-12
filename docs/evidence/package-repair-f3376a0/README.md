@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,702 of 6,698 installed cases** are verified on the repaired release. Of the 2,996 still needed, 2,186 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**3,746 of 6,698 installed cases** are verified on the repaired release. Of the 2,952 still needed, 2,142 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -406,4 +406,17 @@ for suite in wit-callables wit-structured-callables wit-compounds wit-collection
   node scripts/check-successor-wit-upload.mjs "$suite" "$scratch/$suite.json" --repair || exit 1
 done
 node scripts/assemble-repaired-wit-sdk.mjs --repair "$scratch" "$scratch/wit-sdk.json"
+```
+
+## Borrowed callbacks and returned closures
+
+The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.
+
+To reproduce the 44 cases, start with an empty scratch directory. This reopens six existing repaired-release uploads one at a time. It does not rebuild the Lean packages or schedule another CI run.
+
+```sh
+for key in npm-corpus jvm-corpus cargo-corpus nuget-corpus pypi-corpus rubygems-corpus; do
+  node scripts/replay-successor-direct-call-sites.mjs --repair "$key" "$PRODUCT" "$scratch/$key.json" || exit 1
+done
+node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scratch/direct-callable-sites.json"
 ```

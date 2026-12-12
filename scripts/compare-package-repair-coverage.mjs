@@ -21,6 +21,7 @@ import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {verifiedRepairedNestedCases} from "./lib/repaired-portable-nested-observations.mjs";
 import {repairedComposerInventory} from "./lib/repaired-composer-inventory.mjs";
 import {managedRefinementReceiptCases} from "./lib/repaired-managed-refinement-deliveries.mjs";
+import {compareDirectRepair,directCallSites,repairedDirectFile,repairedDirectParents} from "./lib/successor-direct-call-sites.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
@@ -33,6 +34,15 @@ const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.ur
 const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
+const directRaw=await bytes("direct-callable-sites.json"),direct=JSON.parse(directRaw),directIds=[],priorDirect=await bytes("../successor-c601940/direct-callable-sites.json");
+assert.equal(sha256(directRaw),"d19c6ea859e9c4026a98387fb6bd52c326bbc4b39662fde2fcb6fcd4255ba4d5");
+assert.equal(direct.scope,"installed-repaired-direct-callable-sites");assert.deepEqual(Object.keys(direct.cases).sort(),Object.keys(repairedDirectParents).sort());
+for(const [key,r] of Object.entries(direct.cases))
+{
+	const p=JSON.parse(await bytes(repairedDirectFile(key)));assert.deepEqual(direct.comparisons[key],compareDirectRepair(priorDirect,key,p,r));
+	const ids=directCallSites(key,p,r,true);assert.deepEqual(ids,r.positions);directIds.push(...ids);
+}
+assert.deepEqual(directIds.sort(),direct.positions);current.push(...directIds);
 current.push(...verifiedRepairedNestedCases(await bytes("../candidate-226b7fe8/portable-nested-records.json"),await bytes("portable-nested.json")));
 for(const kind of ["fin","subtype"])current.push(...managedRefinementReceiptCases(kind,await bytes("../candidate-226b7fe8/managed-callback-"+kind+".json"),await bytes("managed-callback-"+kind+".json")));
 const composer=await bytes("native-php-corpus-hosted.json");assert.equal(sha256(composer),"d9128279dac27b0a83825fa3448385adf9a1bd4964c3f404074497e8ec7cfc18");
