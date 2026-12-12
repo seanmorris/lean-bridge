@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 205
     env:
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') }}
       LEAN_WASM_RUNTIME_PROFILE: threaded-task
       LEAN_WASM_RUNTIME_FACET: core
@@ -66,6 +66,7 @@ jobs:
           args=()
           if [[ "$SUCCESSOR" == true ]]; then
             args+=(--successor)
+            node ../verifier/scripts/check-workshop-author-cli.mjs "$PWD"
             node ../verifier/scripts/run-successor-workshop-object-clients.mjs "$PWD" --preflight
           fi
           node ../verifier/scripts/run-candidate-workshop-objects.mjs "${args[@]}" "$PWD" --preflight

@@ -8,10 +8,11 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
-import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkWorkshopObjectsBrowser,prepareWorkshopObjects,workshopFiles,workshopObjectContract,workshopReview} from "./lib/candidate-workshop-objects.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",product=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),successor=args[0]==="--successor",product=successor?workshopPackageProduct:corpusCandidate;
 const [candidate,dest,...extra]=successor?args.slice(1):args;assert.ok(candidate && dest && !extra.length);
 const fixture="tests/fixtures/javascript-threaded-host-callbacks",cwd=await realpath(candidate),git=(...xs)=>execFileSync("git",xs,{cwd});
 assert.equal(await realpath(process.cwd()),cwd);const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
