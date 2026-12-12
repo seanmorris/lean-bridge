@@ -18,15 +18,16 @@ const load=f=>import(new URL("../../"+f,import.meta.url));
  * @param identity - Expected architecture, version and threading configuration.
  * @param mode - Prebuilt XS or XS-only fallback.
  * @param output - New trace directory for this installation.
+ * @param [options] - Optional component-only resolver and immutable product helper loader.
  */
-export async function perlFinConsumer(handoff,ref,command,identity,mode,output)
+export async function perlFinConsumer(handoff,ref,command,identity,mode,output,options={})
 {
 	const receiptPath=join(handoff,"package-set-receipt.json");
 	assert.equal(sha256(await readFile(receiptPath)),ref.receipt);
 	const {receipt}=await readVerifiedPackageSetReceipt({receiptPath});assert.equal(receipt.source.treeSha256,ref.tree);
 	const {packages}=receipt;assert.deepEqual(Object.fromEntries(packages.map(p=>[p.role,p.artifacts[0].sha256])),ref.archives);
 	const caller=await readFile(fixture("valid.pl"));
-	const row=await runVerifiedPerlInstall({load,configuration: identity.configuration,command,mode,handoff,packages,caller,output},
+	const row=await runVerifiedPerlInstall({load: options.loadCandidate??load,resolveComponent: options.resolveComponent,configuration: identity.configuration,command,mode,handoff,packages,caller,output},
 		"LeanBridge::FinReplies",async({root,runCopied,copiedCleanEnvironment,interpreter})=>{
 			assert.deepEqual(interpreter,identity);
 			await copyFile(fixture("boundary.pl"),join(root,"boundary.pl"));
