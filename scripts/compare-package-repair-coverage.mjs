@@ -20,6 +20,7 @@ import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {verifiedRepairedNestedCases} from "./lib/repaired-portable-nested-observations.mjs";
 import {repairedComposerInventory} from "./lib/repaired-composer-inventory.mjs";
+import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
 import {managedRefinementReceiptCases} from "./lib/repaired-managed-refinement-deliveries.mjs";
 import {compareDirectRepair,directCallSites,repairedDirectFile,repairedDirectParents} from "./lib/successor-direct-call-sites.mjs";
 import {sha256} from "../src/capsule/node.mjs";
@@ -48,6 +49,8 @@ for(const kind of ["fin","subtype"])current.push(...managedRefinementReceiptCase
 const composer=await bytes("native-php-corpus-hosted.json");assert.equal(sha256(composer),"d9128279dac27b0a83825fa3448385adf9a1bd4964c3f404074497e8ec7cfc18");
 const php=JSON.parse(composer);assert.equal(php.scope,"repaired-installed-native-composer-corpus");
 const phpSites=repairedComposerInventory(await bytes("../successor-c601940/native-php-corpus-hosted.json"),php.suites);assert.deepEqual(php.positions,phpSites);current.push(...phpSites);
+const wasm=await bytes("php-wasm-corpus-hosted.json");assert.equal(sha256(wasm),"6b8c44336572a0ef0a36b0e5c35cbc957843410212cef770c7835e3059a65c3f");
+current.push(...repairedPhpWasmInventory(await bytes("../successor-c601940/php-wasm-corpus-hosted.json"),JSON.parse(wasm)));
 const corpus=await bytes("npm-original-corpus.json");
 for(const suite of Object.keys(repairedCheckedUploads))
 	current.push(...repairedNpmCheckedCases(suite,await bytes("npm-"+suite+".json"),await bytes("../successor-c601940/npm-"+suite+"-hosted.json"),corpus));

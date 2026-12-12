@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,746 of 6,698 installed cases** are verified on the repaired release. Of the 2,952 still needed, 2,142 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**4,016 of 6,698 installed cases** are verified on the repaired release. Of the 2,682 still needed, 1,872 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -324,7 +324,9 @@ node scripts/check-successor-php-wasm-install.mjs --rehearse-repair aliases "$PR
   "$PHP_WASM_0_1_0_TARBALL" "$scratch/aliases-control.json"
 ```
 
-After the [repaired PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48979317933/job/150648045627) finishes successfully, run the paired verifier. Give it a new directory and at least 3 GiB of scratch space. It downloads each of the six ZIPs once, checks both original builds, and runs the relocated component-only installation from the same bytes. The resulting `php-wasm-corpus-hosted.json` lists the public results and any package changes for each author route.
+The [repaired PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48979317933/job/150648045627) and [independent install receipt](php-wasm-corpus-hosted.json) verify **270 distinct PHP-Wasm cases**. The API and component archives changed on both authoring routes in all six suites; the shared runtime and public results matched the earlier release. The relocated installs used only the component as a direct dependency. They exercised strict and weak PHP with both startup and lazy loading.
+
+To reproduce the receipt, give the paired verifier a new output directory and at least 3 GiB of scratch space. It downloads each of the six ZIPs once, checks both original builds and runs the relocated installation from those same bytes. Its output separates changes to the delivered packages from changes to observable behavior.
 
 ```sh
 node scripts/replay-repaired-php-wasm-pair.mjs --repair 48979317933 150648045627 \

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {phpWasmCorpusPositions,phpWasmInventory} from "./successor-php-wasm-observations.mjs";
+import {repairedPhpWasmJob} from "./successor-php-wasm-origin.mjs";
 
 const jobLog="7670b0cead8f4f0d59b255885dd3e356c4e53803945a32a6d31a7ef0e607071b";
 const archives={
@@ -46,4 +47,18 @@ export function repairedPhpWasmDeliveries(prior,suites,job)
 	}
 	assert.deepEqual([uploads.size,logs.size],[6,1]);const positions=[...ids].sort();assert.deepEqual(positions,expected);
 	return {deliveries,positions};
+}
+
+/**
+ * Derive the repaired inventory from both records for each installation, not from the claimed total.
+ *
+ * @param prior - Original authenticated predecessor corpus.
+ * @param bundle - Six paired archive and independently installed consumer records.
+ */
+export function repairedPhpWasmInventory(prior,bundle)
+{
+	assert.equal(bundle.scope,"paired-repaired-php-wasm-corpus");
+	const [run,job]=repairedPhpWasmJob,{deliveries,positions}=repairedPhpWasmDeliveries(prior,bundle.suites,{run,job});
+	assert.deepEqual(bundle.deliveries,deliveries);assert.deepEqual(bundle.positions,positions);
+	return positions;
 }
