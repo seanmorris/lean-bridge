@@ -60,12 +60,21 @@ The independent verifier for the [repaired callback job](https://github.com/sean
 
 The independent [checked-record receipt](portable-callback-checked-record.json) establishes 24 cases: checked records and their erased proof fields at callback inputs and returns, on both routes in Python, Ruby and Rust. The [scalar subtype receipt](portable-callback-subtype.json) establishes 12 more at those two callback positions. Both Python versions are required for every Python case; the second interpreter does not double the case count. Together with Workshop, the repair has 96 verified installed cases.
 
+The [recursive-value receipt](portable-recursive.json) adds **24** previously unverified cases. Each named wheel, gem and crate passed its original caller and boundary checks before and after relocation. The public function and its borrowed callback both take and return a recursive tree. Those four positions count on each authoring route in each of the three languages. The array inside the tree does not, by itself, prove a separate field crossing.
+
 ```sh
 node scripts/replay-candidate-portable-checked.mjs --successor "$PRODUCT" \
   "$LEAN_BRIDGE_FIN_SUITE" "$LEAN_BRIDGE_CALLBACK_REVIEW" "$OUTPUT"
 ```
 
 Run each suite with a fresh output file and the same interpreter variables as above. The optional `LEAN_BRIDGE_CHECKED_ZIP_DIR` lets the verifier read a saved `<upload-id>.zip`; it still authenticates the ZIP against GitHub. On an older Linux host, `LEAN_BRIDGE_SCRIPTING_RUNNER_JSON` can supply an argument array for a compatible userspace with the same absolute paths for Node, the project and scratch storage. Only Python and Ruby use that wrapper. Cargo runs natively. Set `TMPDIR` to a filesystem with room for one ZIP, its extraction and an isolated install.
+
+For the [recursive build](https://github.com/seanmorris/lean-bridge/actions/runs/48965725934/job/150604949141), use the same tool selection. The Ruby userspace must also provide libyaml for RubyGems to read the package specification.
+
+```sh
+node scripts/replay-candidate-portable-nested.mjs "$PRODUCT" \
+  48965725934 150604949141 "$scratch/recursive.json" --repair-recursive
+```
 
 ## Proof-valued results stop at the compiler
 
@@ -108,6 +117,10 @@ node scripts/check-repaired-npm-clients.mjs "$PRODUCT" "$scratch/npm-build.json"
 ```
 
 Use the [first-attempt downstream run and job](https://github.com/seanmorris/lean-bridge/actions/runs/48965325938/job/150603676028): `CLIENT_RUN_ID=48965325938` and `CLIENT_JOB_ID=150603676028`. Both verifiers require completed jobs and read access to their GitHub Actions artifacts. Give `TMPDIR` room for the original upload and one expanded build. Generating the build receipt alone does not add npm coverage.
+
+The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
+
+With the JVM, Workshop and portable receipts above, **1,882 of 6,698 installed cases** are verified on the repaired release. Of the 4,816 still needed, 3,892 passed on the earlier release only and 924 have no verified result on either. All 34 compiler-only controls passed separately.
 
 ## Replaying the C# corpus
 

@@ -1,0 +1,1046 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 150604949141,
+    "run": 48965725934,
+    "uploads": {
+      "ordinary": {
+        "bytes": 155206310,
+        "digest": "sha256:6440806dcd1e6f5fd8d172197dd6897ba48ce41fc1548c2aecfceb6c6fcf2441",
+        "id": 16613491523
+      },
+      "reviewed": {
+        "bytes": 155494471,
+        "digest": "sha256:d0412f046416f07b8b5eebb3a14259183b566dfd720afee92273916f051c3625",
+        "id": 16612534351
+      }
+    }
+  },
+  "log": "3bafe3b939eddb59216f94b31d52e7dc9af32e4679dc4072d4b955a9bce31b7e",
+  "qualified": [
+    "python",
+    "ruby",
+    "rust"
+  ],
+  "routes": [
+    {
+      "archives": [
+        [
+          {
+            "bytes": 51493949,
+            "path": "archives/structured-api-1.0.0.crate",
+            "sha256": "c283a82da3eec37f6933b611f8065014529431b33c5db4da1a1309c378a3e68f"
+          }
+        ],
+        [
+          {
+            "bytes": 51507281,
+            "path": "archives/structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74"
+          }
+        ],
+        [
+          {
+            "bytes": 50237952,
+            "path": "archives/structured-api-1.0.0-x86_64-linux.gem",
+            "sha256": "c295d948873462284400519f4389e600c5f238c2e872b00f28fa98e355a4d2a2"
+          }
+        ]
+      ],
+      "binding": "803fc6a968edfdc5fe18b83ab9a12efad8ba68e351f4ee0dad2783a3fda565ff",
+      "comparison": "ecd37b505bf639d41bed195b3cb4cdc95a9adee38f96c5478fc32113adb46609",
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+            "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "36074b15cb690fd2dcdc9f7c70b1df920ea0598133400445ad2a323bbf12d418",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "structured-api==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "structured-api",
+                  "requested": true,
+                  "sha256": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+                  "version": "1.0.0"
+                },
+                {
+                  "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                  "name": "typing-extensions",
+                  "requested": false,
+                  "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                  "version": "4.16.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+            "support": {
+              "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+            },
+            "version": "3.11.18"
+          },
+          {
+            "archive": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+            "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+            "dependency": null,
+            "inner": "36074b15cb690fd2dcdc9f7c70b1df920ea0598133400445ad2a323bbf12d418",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "structured-api==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "structured-api",
+                  "requested": true,
+                  "sha256": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+            "support": {
+              "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+            },
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "c295d948873462284400519f4389e600c5f238c2e872b00f28fa98e355a4d2a2",
+          "bounds": "96b21e973a6e7183cb9ea8bfce17dc2514e4e4b79fc4ad3e8383116076887ae8",
+          "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "observations": [
+            {
+              "outputs": [
+                "{\"checks\":379}\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "{\"checks\":379}\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "resolution": {
+            "archive": "c295d948873462284400519f4389e600c5f238c2e872b00f28fa98e355a4d2a2",
+            "file": "structured-api-1.0.0-x86_64-linux.gem",
+            "manager": "gem",
+            "requested": [
+              "structured-api=1.0.0"
+            ],
+            "selected": "structured-api",
+            "specs": [
+              "structured-api-1.0.0-x86_64-linux.gemspec"
+            ],
+            "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+            "toolVersion": "3.5.22",
+            "version": "1.0.0"
+          },
+          "source": "212884a3751b4b642a21ebb9da482497d8e509330655709d7d9227099b42e7ec",
+          "support": {
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+          }
+        },
+        "rust": {
+          "archive": "c283a82da3eec37f6933b611f8065014529431b33c5db4da1a1309c378a3e68f",
+          "bounds": "77c88c9d3d562775b28d7b0eda9c738bee78e54ce570e44027400bc9a4fd67c4",
+          "executables": {
+            "bounds": "e40be004fcca7aa48d57d00ba562d71c948ecb9f2a078c01b6ba79b203cfd997",
+            "consumer": "f134e14315ae7b459d31de608f0d576a9cd4207a29398327d0bfed16ab74d9ad"
+          },
+          "inner": "de0887f8f00f38f9b6820caed8eb710a683523e6c34afdd6f41c98ccd909bc2d",
+          "lock": "4ff6b18108ad48de3e529f73ab397e8cf983d7a06048a8ba2632b41749da182d",
+          "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+          "observations": [
+            {
+              "outputs": [
+                "recursive-rust-ok:2349\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "recursive-rust-ok:2349\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "resolution": {
+            "requested": [
+              "structured-api=1.0.0"
+            ],
+            "selected": {
+              "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "structured-api-1.0.0": "c283a82da3eec37f6933b611f8065014529431b33c5db4da1a1309c378a3e68f",
+              "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+            },
+            "source": "registry+https://github.com/rust-lang/crates.io-index"
+          },
+          "source": "f2da6e44dfe0c85c04ba4ddf4e514ab75b3ee4f8ce874f7c6562409833d37df3",
+          "sourceRemoved": true
+        }
+      },
+      "model": "f3972e27117dfa40c191a057051544d865d65b51d7a04a4ea34c625815bb9319",
+      "receipt": "127534af69343a2d05c054801facdbc8493fd48697c07d46a3c316adcecce5dd",
+      "review": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+      "route": "ordinary",
+      "rows": {
+        "python": {
+          "archive": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+          "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+          "inner": "36074b15cb690fd2dcdc9f7c70b1df920ea0598133400445ad2a323bbf12d418",
+          "inventory": "49dba2e072259e648b20eb718416c3a7fa859e24da2462770ad970e4b940bc33",
+          "observation": "bc6b28781458c0dd8e01d3b588a2d6284c7cfd4c39d9b01358e1abfe8b6bc2fe",
+          "runs": [
+            {
+              "archive": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+              "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+              "dependency": {
+                "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+                "bytes": 45571,
+                "name": "typing_extensions",
+                "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                "version": "4.16.0"
+              },
+              "inner": "36074b15cb690fd2dcdc9f7c70b1df920ea0598133400445ad2a323bbf12d418",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [
+                "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+              ],
+              "resolution": {
+                "pip": "24.0",
+                "requested": [
+                  "structured-api==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "structured-api",
+                    "requested": true,
+                    "sha256": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+                    "version": "1.0.0"
+                  },
+                  {
+                    "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                    "name": "typing-extensions",
+                    "requested": false,
+                    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                    "version": "4.16.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+              "support": {
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+              },
+              "version": "3.11.18"
+            },
+            {
+              "archive": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+              "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+              "dependency": null,
+              "inner": "36074b15cb690fd2dcdc9f7c70b1df920ea0598133400445ad2a323bbf12d418",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [
+                "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+              ],
+              "resolution": {
+                "pip": "25.0.1",
+                "requested": [
+                  "structured-api==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "structured-api",
+                    "requested": true,
+                    "sha256": "fac9c084245766b54661fc9f519dcfcf6a29ba586590559267035b5358078e74",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+              "support": {
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+              },
+              "version": "3.12.16"
+            }
+          ],
+          "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+          "support": {
+            "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+          }
+        },
+        "ruby": {
+          "archive": "c295d948873462284400519f4389e600c5f238c2e872b00f28fa98e355a4d2a2",
+          "bounds": "96b21e973a6e7183cb9ea8bfce17dc2514e4e4b79fc4ad3e8383116076887ae8",
+          "inner": "5d9dd2c70fa9105a0ae6428bfddf6e24300fe1970ae96378bf8f48bb7002c428",
+          "inventory": "3a4b0f5ce07d6840b5188c3fd72093a87b549aa403932177c7ed3e05834acdfa",
+          "observation": "2e2ef8298f2223d2dffcc5750e51bf00228f132015ab478592b2bd83ced842d2",
+          "runs": [
+            {
+              "archive": "c295d948873462284400519f4389e600c5f238c2e872b00f28fa98e355a4d2a2",
+              "bounds": "96b21e973a6e7183cb9ea8bfce17dc2514e4e4b79fc4ad3e8383116076887ae8",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":379}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":379}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "c295d948873462284400519f4389e600c5f238c2e872b00f28fa98e355a4d2a2",
+                "file": "structured-api-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "structured-api=1.0.0"
+                ],
+                "selected": "structured-api",
+                "specs": [
+                  "structured-api-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "212884a3751b4b642a21ebb9da482497d8e509330655709d7d9227099b42e7ec",
+              "support": {
+                "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+              }
+            }
+          ],
+          "source": "212884a3751b4b642a21ebb9da482497d8e509330655709d7d9227099b42e7ec",
+          "support": {
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+          }
+        },
+        "rust": {
+          "archive": "c283a82da3eec37f6933b611f8065014529431b33c5db4da1a1309c378a3e68f",
+          "bounds": "77c88c9d3d562775b28d7b0eda9c738bee78e54ce570e44027400bc9a4fd67c4",
+          "inner": "de0887f8f00f38f9b6820caed8eb710a683523e6c34afdd6f41c98ccd909bc2d",
+          "inventory": "20162447b2a8be36c0b66f2204bf1e53d852ed0d881a69eac23b588ddba09f5e",
+          "observation": "affeb08f0cda9ad1dc9ed07982d225733de520b2ca3ca69bd371f30c9de409e0",
+          "runs": [
+            {
+              "archive": "c283a82da3eec37f6933b611f8065014529431b33c5db4da1a1309c378a3e68f",
+              "bounds": "77c88c9d3d562775b28d7b0eda9c738bee78e54ce570e44027400bc9a4fd67c4",
+              "executables": {
+                "bounds": "d11034c1497e26546ec17794b0d3c64fbf403dceaa909d6ed738e47224ceb891",
+                "consumer": "bdbcce7f7d650f4a94c1c17e5506a664bb159bb31fd0abbb5bae266ec72d414f"
+              },
+              "inner": "de0887f8f00f38f9b6820caed8eb710a683523e6c34afdd6f41c98ccd909bc2d",
+              "lock": "4ff6b18108ad48de3e529f73ab397e8cf983d7a06048a8ba2632b41749da182d",
+              "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+              "observations": [
+                {
+                  "outputs": [
+                    "recursive-rust-ok:2349\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "recursive-rust-ok:2349\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "resolution": {
+                "requested": [
+                  "structured-api=1.0.0"
+                ],
+                "selected": {
+                  "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "structured-api-1.0.0": "c283a82da3eec37f6933b611f8065014529431b33c5db4da1a1309c378a3e68f",
+                  "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                },
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              },
+              "source": "f2da6e44dfe0c85c04ba4ddf4e514ab75b3ee4f8ce874f7c6562409833d37df3",
+              "sourceRemoved": true
+            }
+          ],
+          "source": "f2da6e44dfe0c85c04ba4ddf4e514ab75b3ee4f8ce874f7c6562409833d37df3",
+          "support": {},
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "849a329c7e95fe6359bd200fc0eafe604684b179799969f925adbbb3f8d1df9d",
+            "packages": 14
+          }
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "ade13e5eb924e1e5337f314b4d2c5677d0a8ea5ef1a222f5f0c7d2fdccb9cf80",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "tree": "2cf5cae6e2561aaca951b16ffcef05063a473e99033661085d9e61e82ff62d4e",
+      "unavailable": []
+    },
+    {
+      "archives": [
+        [
+          {
+            "bytes": 51508818,
+            "path": "archives/structured-api-1.0.0.crate",
+            "sha256": "7a7b702f82b74e1cc209d626012f51ac424b9bf3dc634674c8026303e6949692"
+          }
+        ],
+        [
+          {
+            "bytes": 51519489,
+            "path": "archives/structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b"
+          }
+        ],
+        [
+          {
+            "bytes": 50253312,
+            "path": "archives/structured-api-1.0.0-x86_64-linux.gem",
+            "sha256": "15c4ed88bd22002d41e36e0dcea091b0903383c905623a18989306760304f09f"
+          }
+        ]
+      ],
+      "binding": "f3856ade5d8e840327050603b5626f9e58039b6cf9bae9ed734aee07617070c8",
+      "comparison": "211a3e554544cb03b53d0642800e8c676b1892e7b3f12c4ae70e73b304759953",
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+            "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "585e08e9966ab175984f7cd6be065116354953e11be983fcaef0a214bf82d4e2",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "structured-api==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "structured-api",
+                  "requested": true,
+                  "sha256": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+                  "version": "1.0.0"
+                },
+                {
+                  "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                  "name": "typing-extensions",
+                  "requested": false,
+                  "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                  "version": "4.16.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+            "support": {
+              "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+            },
+            "version": "3.11.18"
+          },
+          {
+            "archive": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+            "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+            "dependency": null,
+            "inner": "585e08e9966ab175984f7cd6be065116354953e11be983fcaef0a214bf82d4e2",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                  "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "structured-api==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "structured-api",
+                  "requested": true,
+                  "sha256": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+            "support": {
+              "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+            },
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "15c4ed88bd22002d41e36e0dcea091b0903383c905623a18989306760304f09f",
+          "bounds": "96b21e973a6e7183cb9ea8bfce17dc2514e4e4b79fc4ad3e8383116076887ae8",
+          "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "observations": [
+            {
+              "outputs": [
+                "{\"checks\":379}\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "{\"checks\":379}\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "resolution": {
+            "archive": "15c4ed88bd22002d41e36e0dcea091b0903383c905623a18989306760304f09f",
+            "file": "structured-api-1.0.0-x86_64-linux.gem",
+            "manager": "gem",
+            "requested": [
+              "structured-api=1.0.0"
+            ],
+            "selected": "structured-api",
+            "specs": [
+              "structured-api-1.0.0-x86_64-linux.gemspec"
+            ],
+            "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+            "toolVersion": "3.5.22",
+            "version": "1.0.0"
+          },
+          "source": "212884a3751b4b642a21ebb9da482497d8e509330655709d7d9227099b42e7ec",
+          "support": {
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+          }
+        },
+        "rust": {
+          "archive": "7a7b702f82b74e1cc209d626012f51ac424b9bf3dc634674c8026303e6949692",
+          "bounds": "77c88c9d3d562775b28d7b0eda9c738bee78e54ce570e44027400bc9a4fd67c4",
+          "executables": {
+            "bounds": "4ccb37740cb8dde59d9e39b4bdbf6df839424465523df8d68945f88e30bd6a8f",
+            "consumer": "505c5e4a59022333876afc4e01bdb4d83890472fafe60371e55bdaf6931e5dff"
+          },
+          "inner": "9af9161c875e2bbc8682a0d41815ba39b9347a386b127f00f56019e23892b8e8",
+          "lock": "e48cf3d4ad0749bafd70815a5ddb6e42612e6f4c76cf3f577bcbca73a91dd6d3",
+          "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+          "observations": [
+            {
+              "outputs": [
+                "recursive-rust-ok:2349\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "recursive-rust-ok:2349\n",
+                "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "resolution": {
+            "requested": [
+              "structured-api=1.0.0"
+            ],
+            "selected": {
+              "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "structured-api-1.0.0": "7a7b702f82b74e1cc209d626012f51ac424b9bf3dc634674c8026303e6949692",
+              "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+            },
+            "source": "registry+https://github.com/rust-lang/crates.io-index"
+          },
+          "source": "f2da6e44dfe0c85c04ba4ddf4e514ab75b3ee4f8ce874f7c6562409833d37df3",
+          "sourceRemoved": true
+        }
+      },
+      "model": "b844452fd62596ae8fec3bc15ec48f5eaadbefa4c99e5f5fd4b34448e0706f61",
+      "receipt": "1837bb85380efd98a67646ffbe39002ad80475ba8f06d03b3368df968df3a89a",
+      "review": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+      "route": "reviewed",
+      "rows": {
+        "python": {
+          "archive": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+          "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+          "inner": "585e08e9966ab175984f7cd6be065116354953e11be983fcaef0a214bf82d4e2",
+          "inventory": "d86b2878ebdc86a5f2c23dd4be0fa7f45d4e27856159543c97b1f6c8800d26b9",
+          "observation": "643284673ccfe4d6513a856bc5af84e4eedec063f8d62a4aadaf19847828d05c",
+          "runs": [
+            {
+              "archive": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+              "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+              "dependency": {
+                "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+                "bytes": 45571,
+                "name": "typing_extensions",
+                "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                "version": "4.16.0"
+              },
+              "inner": "585e08e9966ab175984f7cd6be065116354953e11be983fcaef0a214bf82d4e2",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [
+                "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+              ],
+              "resolution": {
+                "pip": "24.0",
+                "requested": [
+                  "structured-api==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "structured-api",
+                    "requested": true,
+                    "sha256": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+                    "version": "1.0.0"
+                  },
+                  {
+                    "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                    "name": "typing-extensions",
+                    "requested": false,
+                    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                    "version": "4.16.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+              "support": {
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+              },
+              "version": "3.11.18"
+            },
+            {
+              "archive": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+              "bounds": "b28c2e5629b1b3bde66fc330f9044894023a1596ebc555da5d7882c66862ba3d",
+              "dependency": null,
+              "inner": "585e08e9966ab175984f7cd6be065116354953e11be983fcaef0a214bf82d4e2",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 925, \"calls\": 720, \"rejected\": 508}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [
+                "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+              ],
+              "resolution": {
+                "pip": "25.0.1",
+                "requested": [
+                  "structured-api==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "structured-api",
+                    "requested": true,
+                    "sha256": "7551ea8645f4f84a69f72c3047b035f33466ad34656a5ccef6d31c885fddba6b",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+              "support": {
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+              },
+              "version": "3.12.16"
+            }
+          ],
+          "source": "cd47d6bf67cd3c2f39c03fd529c639ee429627373d82fe9205173b4d1b43904a",
+          "support": {
+            "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037"
+          }
+        },
+        "ruby": {
+          "archive": "15c4ed88bd22002d41e36e0dcea091b0903383c905623a18989306760304f09f",
+          "bounds": "96b21e973a6e7183cb9ea8bfce17dc2514e4e4b79fc4ad3e8383116076887ae8",
+          "inner": "02cb57c9ae94cf30371f8af624f1472639ff5ea10ffd0615de25cf73c9e4fda1",
+          "inventory": "56427b1a9f1680ffb19ed8acb523dfd1dc8193f9cd2dc75bffe833a5b3226562",
+          "observation": "93f301120f647115e6db6bf8448c24ae5f9c75113afca6ffc4d3650d781e55c1",
+          "runs": [
+            {
+              "archive": "15c4ed88bd22002d41e36e0dcea091b0903383c905623a18989306760304f09f",
+              "bounds": "96b21e973a6e7183cb9ea8bfce17dc2514e4e4b79fc4ad3e8383116076887ae8",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":379}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":379}\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "15c4ed88bd22002d41e36e0dcea091b0903383c905623a18989306760304f09f",
+                "file": "structured-api-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "structured-api=1.0.0"
+                ],
+                "selected": "structured-api",
+                "specs": [
+                  "structured-api-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed structured-api-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "212884a3751b4b642a21ebb9da482497d8e509330655709d7d9227099b42e7ec",
+              "support": {
+                "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+              }
+            }
+          ],
+          "source": "212884a3751b4b642a21ebb9da482497d8e509330655709d7d9227099b42e7ec",
+          "support": {
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+          }
+        },
+        "rust": {
+          "archive": "7a7b702f82b74e1cc209d626012f51ac424b9bf3dc634674c8026303e6949692",
+          "bounds": "77c88c9d3d562775b28d7b0eda9c738bee78e54ce570e44027400bc9a4fd67c4",
+          "inner": "9af9161c875e2bbc8682a0d41815ba39b9347a386b127f00f56019e23892b8e8",
+          "inventory": "eac6901b956c5395c3c8fd5e2f64ba523fdebcb6265c18909d1e3ac4607b21de",
+          "observation": "9a2e81d5e440d197f5cd3cbe132a8a5e38c10c703068e6e5a82c16f628c45c65",
+          "runs": [
+            {
+              "archive": "7a7b702f82b74e1cc209d626012f51ac424b9bf3dc634674c8026303e6949692",
+              "bounds": "77c88c9d3d562775b28d7b0eda9c738bee78e54ce570e44027400bc9a4fd67c4",
+              "executables": {
+                "bounds": "2d50e73bb4c804d39e799c6dda74c3974488547c8e65e4a8d0ef8aeef50fe8e3",
+                "consumer": "a1ffad2f3f9b34a9a13964dee2c39d5ee7e0e4edf5e6467ac38930920c4a07b5"
+              },
+              "inner": "9af9161c875e2bbc8682a0d41815ba39b9347a386b127f00f56019e23892b8e8",
+              "lock": "e48cf3d4ad0749bafd70815a5ddb6e42612e6f4c76cf3f577bcbca73a91dd6d3",
+              "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+              "observations": [
+                {
+                  "outputs": [
+                    "recursive-rust-ok:2349\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "recursive-rust-ok:2349\n",
+                    "0,0,1\n1361129467683753853853498429727072845831,1361129467683753853853498429727072845831,1361129467683753853853498429727072845832\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "resolution": {
+                "requested": [
+                  "structured-api=1.0.0"
+                ],
+                "selected": {
+                  "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "structured-api-1.0.0": "7a7b702f82b74e1cc209d626012f51ac424b9bf3dc634674c8026303e6949692",
+                  "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                },
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              },
+              "source": "f2da6e44dfe0c85c04ba4ddf4e514ab75b3ee4f8ce874f7c6562409833d37df3",
+              "sourceRemoved": true
+            }
+          ],
+          "source": "f2da6e44dfe0c85c04ba4ddf4e514ab75b3ee4f8ce874f7c6562409833d37df3",
+          "support": {},
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "849a329c7e95fe6359bd200fc0eafe604684b179799969f925adbbb3f8d1df9d",
+            "packages": 14
+          }
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "ade13e5eb924e1e5337f314b4d2c5677d0a8ea5ef1a222f5f0c7d2fdccb9cf80",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "tree": "cfc782d7adf870cef8c7c52b064847319c251b78049addda719b436c48ca19fa",
+      "unavailable": []
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "reinstalled-named-repaired-portable-recursive",
+  "verifier": "5a930226b2923992c2c6fc429df26336412ac79b"
+}

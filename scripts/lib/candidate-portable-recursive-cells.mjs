@@ -19,6 +19,18 @@ export function addPortableRecursiveCells(exact,ledger,read)
 	const pin=ledger.portableRecursive;if(!pin)return 0;const raw=read(name),r=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),pin.sha256);
 	assert.ok(Number.isSafeInteger(pin.voComment) && pin.voComment>0);assert.deepEqual([r.schemaVersion,r.scope,r.verifier,r.candidate,ledger.candidate],[1,"installed-"+name,portableRecursiveVerifier,corpusCandidate,corpusCandidate]);
 	const h=r.hosted;assert.deepEqual([h.run,h.job,h.attempt],[48183459269,147892225748,1]);assert.equal(r.log,pin.log);digest(r.log);assert.deepEqual(h.uploads,pin.uploads);
+	const keys=portableRecursivePositions(r);
+	for(const k of keys)assert.ok(!exact.has(k),k);for(const k of keys)exact.set(k,{evidence: name,voComment: pin.voComment});return keys.length;
+}
+
+/**
+ * Project only public recursive-tree value crossings from an authenticated original job.
+ *
+ * @param r - Replayed original builds, installed package inventories and relocated caller results.
+ */
+export function portableRecursivePositions(r)
+{
+	const h=r.hosted;
 	assert.deepEqual(Object.keys(h.uploads),["ordinary","reviewed"]);assert.notEqual(h.uploads.ordinary.id,h.uploads.reviewed.id);
 	const qualified=qualifyPortableRecursive(r.routes,h.conclusion),contract=portableRecursiveContract(nativeRecursiveCallableReviewedIr());assert.deepEqual(qualified,r.qualified);
 	const keys=[];for(const b of r.routes)
@@ -37,5 +49,5 @@ export function addPortableRecursiveCells(exact,ledger,read)
 			for(const pos of contract.recursive)keys.push([host,"recursive",path,pos].join("/"));
 		}
 	}
-	assert.equal(new Set(keys).size,8*qualified.length);for(const k of keys)assert.ok(!exact.has(k),k);for(const k of keys)exact.set(k,{evidence: name,voComment: pin.voComment});return keys.length;
+	assert.equal(new Set(keys).size,8*qualified.length);return keys.sort();
 }

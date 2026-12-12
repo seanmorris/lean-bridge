@@ -9,6 +9,8 @@ import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlement
 import {repairedPortableReceipts,verifiedPortableRepairCases} from "./lib/repaired-portable-receipts.mjs";
 import {repairedProofControlPositions} from "./lib/repaired-proof-control.mjs";
 import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
+import {repairedRecursiveReceiptPositions} from "./lib/repaired-portable-recursive-receipt.mjs";
+import {repairedNamedReceiptPositions} from "./lib/repaired-npm-client-observations.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 
 assert.equal(process.argv.length,2);const cwd=fileURLToPath(new URL("../",import.meta.url));
@@ -20,6 +22,10 @@ const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.ur
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 current.push(...verifiedRepairedJvmCases(await readFile(new URL("../successor-c601940/jvm-corpus-hosted.json",evidence)),await readFile(new URL("jvm-corpus-hosted.json",evidence))));
+const recursive=await readFile(new URL("portable-recursive.json",evidence));assert.equal(sha256(recursive),"2b7a4195565515438801bf9a1e28f10f8482159bec8c99e843df13a3a1b9dac0");
+current.push(...repairedRecursiveReceiptPositions(JSON.parse(recursive)));
+const npm=await readFile(new URL("npm-named-corpus.json",evidence));assert.equal(sha256(npm),"319b77ca120be3c7c3478aa476d94dc3277eb3a1a51fc366965aa6e64b845e17");
+current.push(...repairedNamedReceiptPositions(await readFile(new URL("npm-original-corpus.json",evidence)),JSON.parse(npm)));
 for(const suite of Object.keys(repairedPortableReceipts))
 	current.push(...verifiedPortableRepairCases(suite,await readFile(new URL("portable-"+suite+".json",evidence))));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);

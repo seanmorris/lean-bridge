@@ -71,3 +71,36 @@ export function repairedNpmClientPositions(parent,named,facts)
 	const positions=npmCorpusClaims(parent,lane);assert.deepEqual(positions,parent.positions);
 	assert.equal(new Set(named.rows.map(r=>sha256(canonicalJson(r.calls)))).size,6);return positions;
 }
+
+/**
+ * Reconcile the two original jobs and the independent JS and TypeScript restores for each release.
+ *
+ * @param parentRaw - Exact independently verified producer receipt.
+ * @param r - Replayed downstream receipt for that same upload.
+ */
+export function repairedNamedReceiptPositions(parentRaw,r)
+{
+	const parentHash=sha256(parentRaw);assert.equal(parentHash,"198317ec5df2218aefc90cca0adad4ff407be4a93b54c4f07eb538c2d8b22438");
+	assert.deepEqual([r.scope,r.product,r.verifier,r.parent],["replayed-repaired-npm-named-consumers",repairedNpmLane.artifactProduct,"f0444189af20b2c3f46546c3be2188b5f5b17cf1",parentHash]);
+	assert.deepEqual(r.hosted,{
+		run: 48965325938
+		, job: 150603676028
+		, attempt: 1
+		, upload: 16613043719
+		, bytes: 7574
+		, digest: "sha256:82cdbd0cd58fccd30c1f5a2ac90583895de228dd46ac5598ced9b2fcf4a6462c"
+		, log: "dc2200efadac4df6bf2c4ce9f3e24ce97f2f2bf6b4650fa4faf4e0170a1166ff"
+	});
+	assert.equal(r.namedSha256,sha256(canonicalJson(r.named)));
+	const ids=repairedNpmClientPositions(JSON.parse(parentRaw),r.named,r.facts);assert.deepEqual(r.positions,ids);
+	assert.deepEqual(Object.keys(r.local).sort(),Object.keys(r.facts).sort());
+	for(const {suite,route,calls} of r.named.rows)
+	{
+		const local=r.local[suite+"/"+route];assert.deepEqual(Object.keys(local).sort(),["node-javascript","node-typescript"]);
+		for(const [profile,observed] of Object.entries(local))
+		{
+			const {node: hostedNode,...stable}=calls.profiles[profile];node(observed.node);assert.deepEqual(observed,{node: observed.node,hostedNode,comparison: sha256(canonicalJson(stable))});
+		}
+	}
+	return ids;
+}
