@@ -13,11 +13,12 @@ const hash=v=>sha256(canonicalJson(v));
 export const installPerlWorkerTrial=options=>installTrial(options,"worker");
 export const installPerlPairTrial=options=>installTrial(options,"pair");
 export const installPerlCursorTrial=options=>installTrial(options,"cursor");
-async function installTrial({load,configuration,command,mode,library,components,clients,report},kind){
-	const pair=kind==="pair",cursor=kind==="cursor",archiveOnly=pair||cursor;
+async function installTrial({load,configuration,command,mode,library,components,clients,report,archiveOnly:requestedArchiveOnly=false},kind){
+	const pair=kind==="pair",cursor=kind==="cursor",archiveOnly=pair||cursor||requestedArchiveOnly;
 	const roles=pair?pairRoles:cursor?["Runtime","Dials"]:["Runtime","Workshop","Peer"];assert.deepEqual(Object.keys(components).sort(),[...roles].sort());
 	assert.ok(["prebuilt-only","build-xs"].includes(mode));
-	if(archiveOnly){assert.equal(library,undefined);assert.deepEqual(Object.keys(clients).sort(),cursor?["consumer.pl","observations.pl"]:["failures.pl","installed-origin.pl","installed.pl"]);}
+	if(pair||cursor){assert.equal(library,undefined);assert.deepEqual(Object.keys(clients).sort(),cursor?["consumer.pl","observations.pl"]:["failures.pl","installed-origin.pl","installed.pl"]);}
+	if(kind==="worker"&&archiveOnly){assert.equal(typeof library,"string");assert.ok(library.length);assert.deepEqual(Object.keys(clients).sort(),["error-policy.pl","installed-pair.pl","public.pl"]);}
 	const {installCpanArchive}=await load("src/release/cpan-install.mjs"),{traceCpanInstall}=await load("src/release/cpan-install-trace.mjs");
 	const {probeCheckedRecordPerl,checkedRecordPerlInstalledFiles}=await load("tests/helpers/checked-record-perl-install.mjs");
 	const {copiedCleanEnvironment,runCopied}=await load("tests/helpers/copied-fixture-install.mjs");

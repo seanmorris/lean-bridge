@@ -7,9 +7,23 @@ import test from "node:test";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {capturePerlWorkerBuild,checkPerlWorkerBuilds,perlWorkerFrozenReview} from "../../scripts/lib/repaired-perl-worker-builds.mjs";
+import {installPerlWorkerTrial} from "../../scripts/lib/candidate-perl-worker-install.mjs";
 const base=new URL("../../docs/evidence/",import.meta.url);
 const old=JSON.parse(await readFile(new URL("candidate-226b7fe8/perl-workers.json",base)));
 const ir=await readFile(new URL("package-repair-f3376a0/perl-worker-review.json",base));assert.equal(sha256(ir),perlWorkerFrozenReview);
+test("the repaired CPAN runtime trace receives its authenticated manifest without reopening the deleted producer",async()=>{
+	const scratch=await mkdtemp(join(tmpdir(),"cpan-worker-archive-only-")),signal=new Error("runtime manifest checked"),archive=join(scratch,"rt.tar.gz");
+	try{
+		await writeFile(archive,"sample");const manifest={module:"LeanBridge::Runtime",files:{}},components={Runtime:{archive,sha:sha256("sample"),manifest},Workshop:{},Peer:{}};
+		const load=async()=>({copiedCleanEnvironment:{},probeCheckedRecordPerl:async()=>({identity:{archname:"demo"}}),
+			installCpanArchive:async({prefix})=>{const dir=join(prefix,"lib/perl5/demo/LeanBridge/Runtime");await mkdir(dir,{recursive:true});await writeFile(join(dir,"install-receipt.json"),"{}");},
+			traceCpanInstall:async({packageRoot})=>{assert.deepEqual(JSON.parse(await readFile(join(packageRoot,"lean-bridge-package.json"))),manifest);throw signal;}});
+		const input={load,archiveOnly:true,command:"perl",configuration:"5.36.3-threaded",mode:"prebuilt-only",library:"/scheduler",components,
+			clients:{"error-policy.pl":"","installed-pair.pl":"","public.pl":""},report:join(scratch,"report")};
+		await assert.rejects(installPerlWorkerTrial(input),e=>e===signal);
+		components.Runtime.sha=sha256("wrong");await assert.rejects(installPerlWorkerTrial(input),{code:"ERR_ASSERTION"});
+	}finally{await rm(scratch,{recursive:true});}
+});
 test("CPAN capture compares the actual return to both release archives, the native profile and the frozen review",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"cpan-worker-build-"));
 	try{
