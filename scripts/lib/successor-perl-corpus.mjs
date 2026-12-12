@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {cpanMirrorEntries,cpanResolverOutcomes} from "./successor-cpan-resolver.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const suites=["perl-callables","perl-collections","perl-structured-callables"];
 /**
@@ -10,19 +11,20 @@ const suites=["perl-callables","perl-collections","perl-structured-callables"];
  * @param suite - Original selected public caller suite.
  * @param run - First attempt of the hosted run.
  * @param job - Original job of that attempt.
+ * @param repair - Require the separate fixed product and immutable qualification tag.
  */
-export function successorPerlCorpusLane(suite,run,job)
+export function successorPerlCorpusLane(suite,run,job,repair=false)
 {
 	assert.ok(suites.includes(suite)&&[run,job].every(x=>Number.isSafeInteger(x)&&x>0));
 	return {
-		artifactProduct: "c601940973e36c37c08b118f29538180f435b2ae"
-		, verifier: "47f527e9c4b86893df25ed06256463df8480bb53"
+		artifactProduct: repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae"
+		, verifier: repair?"016fc9f7e5e53c819334dca20258b80c6063f782":"47f527e9c4b86893df25ed06256463df8480bb53"
 		, workflow: "candidate-successor-perl-corpus.yml"
-		, host: "perl",run,job,only: suite,tag: "unified-perl-corpus"
-		, title: "Stock CPAN module installs across four ABIs and two delivery modes"
+		, host: "perl",run,job,only: suite,tag: repair?"repaired-perl-corpus":"unified-perl-corpus"
+		, title: repair?"Repaired CPAN module installs on four Perl ABIs":"Stock CPAN module installs across four ABIs and two delivery modes"
 		, setup: ["Check out the immutable successor","Prepare stock cpanm and the producer","Verify or build all four interpreters"]
 		, execution: "Build twice and install by public module name"
-		, scope: "successor-installed-cpan-corpus",requireSuccess: true
+		, scope: (repair?"repaired":"successor")+"-installed-cpan-corpus",requireSuccess: true
 		, maxMiB: 280,expectedUploads: suites
 	};
 }

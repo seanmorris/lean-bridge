@@ -84,7 +84,7 @@ export function runPerlStructuredInstall(input)
 {
 	const {reference: ref,caller,mode,configuration,command}=input;
 	return runVerifiedPerlInstall(input,"LeanBridge::Structured",async({root,env,runCopied,interpreter,abis})=>{
-		assert.equal(ref.perlSha256,interpreter.executableSha256);
+		assert.equal(input.independentHost??ref.perlSha256,interpreter.executableSha256);
 		assert.deepEqual(abis,[ref.abi,ref.abi]);
 		const invoke=async dir=>{
 			const lib=join(dir,"installed/lib/perl5"),x=await runCopied(command,["consumer.pl"],dir,{...env,PERL5LIB: lib});

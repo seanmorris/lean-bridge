@@ -362,3 +362,21 @@ node scripts/replay-candidate-managed-callback-fin.mjs "$PRODUCT" 48980126726 15
 The verifier compares both independent builds, reinstalls the three named packages for each route, and checks the public results on all four hosts. It rejects a prior release's uploads even when that release's tests passed.
 
 For [Fin callbacks](https://github.com/seanmorris/lean-bridge/actions/runs/48981304640/job/150654582845), use run `48981304640`, job `150654582845`, and `fin --repair` after that job succeeds. This suite checks bounded callback arguments and record fields. Its Lean-produced closure return is not an example of a host supplying a bounded reply.
+
+## Installing the CPAN packages
+
+The Perl application requests one module from an offline CPAN mirror. Stock `cpanm` must find its runtime dependency without the application naming it. Test both delivery modes: use the prebuilt XS module, or rebuild only the generated XS glue. Neither mode may rebuild the Lean payload.
+
+The [four historical install controls](cpan-install-controls.json) exercise threaded and unthreaded Perl 5.36.3 and 5.38.2. They check the earlier packages against the same caller after moving its installed prefix. They do not qualify the repaired release.
+
+The full qualification covers both builds, both Lean author routes, all four Perl configurations and both delivery modes for each of the three suites. Set `LEAN_BRIDGE_CPAN_TOOLCHAINS` to the directory containing the four Perl installations. Use a host compatible with the shipped Linux payloads. If needed, set `LEAN_BRIDGE_PERL_RUNNER_JSON` to a JSON argument array for a compatible offline environment that mounts the package, verifier, scratch and toolchain directories at the same paths.
+
+```sh
+for suite in perl-callables perl-collections perl-structured-callables; do
+  node scripts/replay-candidate-perl-callables.mjs --repair "$suite" "$RUN" "$JOB" \
+    "$PRODUCT" "$scratch/$suite.json" || exit 1
+done
+node scripts/assemble-repaired-cpan-corpus.mjs --repair "$scratch" "$scratch/cpan-corpus-hosted.json"
+```
+
+Each replay compares the two original builds, independently installs the first build's archives for all 16 route/ABI/mode combinations, then compares the public results with the prior release. The combined receipt counts each public type position once, even when more than one suite exercises it.

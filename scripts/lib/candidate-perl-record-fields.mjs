@@ -78,7 +78,7 @@ export function runPerlRecordInstall(input)
 {
 	const {caller,command,mode,configuration,reference}=input;
 	return runVerifiedPerlInstall(input,"LeanBridge::Collections",async({root,env,runCopied,interpreter})=>{
-		assert.equal(reference.perlSha256,interpreter.executableSha256);assert.equal(reference.consumerSha256,sha256(caller));
+		assert.equal(input.independentHost??reference.perlSha256,interpreter.executableSha256);assert.equal(reference.consumerSha256,sha256(caller));
 		const invoke=async dir=>{
 			const lib=join(dir,"installed/lib/perl5"),run=await runCopied(command,["consumer.pl"],dir,{...env,PERL5LIB: lib});
 			assert.equal(run.stderr,"");const r=JSON.parse(run.stdout);assert.ok(r.api.startsWith(lib+"/"));r.api=relative(lib,r.api);

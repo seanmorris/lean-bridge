@@ -23,9 +23,20 @@ const paths=["ordinary-source","reviewed-ir"],passes=["first","second"],hash=v=>
 export function perlCorpusObservations(suite,r)
 {
 	const lane=successorPerlCorpusLane(suite,48931496963,150494614176),[,upload,zip]=perlCorpusReceipts[suite];
-	const {candidate,verifier,test,caller,originals,rows}=r,collections=suite==="perl-collections",structured=suite==="perl-structured-callables";
-	assert.deepEqual([r.schemaVersion,r.scope,r.suite,candidate,verifier],[1,lane.scope,suite,lane.artifactProduct,lane.verifier]);
+	assert.deepEqual([r.schemaVersion,r.scope,r.suite,r.candidate,r.verifier],[1,lane.scope,suite,lane.artifactProduct,lane.verifier]);
 	assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.attempt,r.hosted.upload,r.hosted.digest],[lane.run,lane.job,1,upload,"sha256:"+zip]);
+	return cpanPublicPositions(suite,r);
+}
+/**
+ * Inventory the actual public calls from both builds after the caller authenticates their producer.
+ *
+ * @param suite - Immutable CPAN caller suite.
+ * @param r - Independently checked original installs and projections.
+ */
+export function cpanPublicPositions(suite,r)
+{
+	assert.ok(Object.hasOwn(perlCorpusReceipts,suite));assert.equal(r.suite,suite);
+	const {candidate,verifier,test,caller,originals,rows}=r,collections=suite==="perl-collections",structured=suite==="perl-structured-callables";
 	assert.equal(r.comparison,sha256(canonicalJson({candidate,verifier,test,caller,originals,rows})));
 	assert.deepEqual(rows.map(v=>v.path),paths);assert.notEqual(rows[0].receipt,rows[1].receipt);
 	const observations=new Set(),required=[],configs=perlProofConfigs.flatMap(c=>perlProofModes.map(m=>[c,m]));

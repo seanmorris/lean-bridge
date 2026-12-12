@@ -1,0 +1,30 @@
+/** @file The public install verdict is tied to its actual ABI, archive pair, named request and observed output. */
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import test from "node:test";
+import {sha256} from "../src/capsule/node.mjs";
+import {checkFreshCpanInstall,compareRepairedCpanDeliveries} from "../scripts/lib/repaired-cpan-deliveries.mjs";
+import {perlCorpusReceipts} from "../scripts/lib/successor-perl-observations.mjs";
+const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
+const raw=read("package-repair-f3376a0/cpan-install-controls.json"),{controls}=JSON.parse(raw);
+test("four locally installed CPAN controls resolve the component alone and reproduce the original public result",()=>{
+	assert.equal(sha256(raw),"d9593cbe0540134de44fc04a8f7f1c6e277617da902a286b9a2fda22fdcf2146");
+	assert.equal(new Set(controls.map(c=>c.local.configuration)).size,4);
+	for(const {suite,route,local,parent,upload} of controls)
+	{
+		const previous=read("successor-c601940/"+suite+"-hosted.json"),p=JSON.parse(previous),row=p.rows.find(r=>r.path===route);
+		assert.deepEqual([sha256(previous),upload],[parent,perlCorpusReceipts[suite][1]]);
+		const i=row.installs.findIndex(h=>h.configuration===local.configuration&&h.mode===local.mode),check=f=>checkFreshCpanInstall(suite,p.caller,row,i,f);
+		check(local);
+		for(const change of [
+			{abi: {...local.abi,version: "0.0"}}
+			, {requested: ["LeanBridge::Runtime",...local.requested]}
+			, {installed: local.installed.toReversed()}
+			, {archives: {...local.archives,component: local.archives.runtime}}
+			, {semantic: "0".repeat(64)}
+			, {operations: ["rebuilt-lean","rebuilt-lean"]}
+			, {hostedInterpreter: "0".repeat(64)},{caller: "0".repeat(64)}
+		])assert.throws(()=>check({...local,...change}));
+		assert.throws(()=>compareRepairedCpanDeliveries(suite,previous,p),"historical controls cannot qualify a repaired release");
+	}
+});

@@ -22,12 +22,15 @@ import {structuredCallableArities,structuredCallableExports,structuredCallableRe
 import {requireCompleteSuiteUploads} from "./lib/candidate-suite-replay.mjs";
 import {installedArtifactName} from "./lib/candidate-installed-origin.mjs";
 import {successorPerlCorpusLane,perlSuiteEvents,checkCpanResolution} from "./lib/successor-perl-corpus.mjs";
+import {repairedCpanInputs} from "./lib/repaired-cpan-inputs.mjs";
+import {runCpanConsumer} from "./lib/repaired-perl-corpus-worker.mjs";
+import {compareRepairedCpanDeliveries} from "./lib/repaired-cpan-deliveries.mjs";
 
 // Record mode: --records RUN JOB CHECKOUT OUTPUT [ZIP]. The original callback invocation is unchanged.
-const args=process.argv.slice(2),unified=args[0]==="--successor",picked=unified?args.splice(0,4):null;
+const args=process.argv.slice(2),repair=args[0]==="--repair",unified=repair||args[0]==="--successor",picked=unified?args.splice(0,4):null;
 const projectExports=!unified&&args[0]==="--collection-exports",projectOption=!unified&&args[0]==="--option-field";
 const record=unified?picked[1]==="perl-collections":projectExports || args[0]==="--records",structured=unified?picked[1]==="perl-structured-callables":projectOption || args[0]==="--structured",multi=record||structured;
-const lane=unified?successorPerlCorpusLane(picked[1],Number(picked[2]),Number(picked[3])):multi?(structured?perlStructuredOrigin:perlFieldOrigin)(Number(args[1]),Number(args[2])):installedSuiteLanes.perl;
+const lane=unified?successorPerlCorpusLane(picked[1],Number(picked[2]),Number(picked[3]),repair):multi?(structured?perlStructuredOrigin:perlFieldOrigin)(Number(args[1]),Number(args[2])):installedSuiteLanes.perl;
 const candidate=lane.artifactProduct??corpusCandidate;
 const [checkout,out,zip,...extra]=args.slice(!unified&&multi ? 3 : 0);assert.ok(out && !extra.length);
 const cwd=await realpath(checkout),output=resolve(out),suite=lane.only,component=structured?"LeanBridge::Structured":record ? "LeanBridge::Collections" : "LeanBridge::Callables";
@@ -42,6 +45,7 @@ const list=api("runs/"+lane.run+"/artifacts?per_page=100");
 if(unified)requireCompleteSuiteUploads(lane,list,job);else assert.deepEqual([list.total_count,list.artifacts.length],[1,1]);
 const matches=list.artifacts.filter(a=>a.name===installedArtifactName(lane,suite));assert.equal(matches.length,1);
 const a=api("artifacts/"+matches[0].id);assert.equal(a.id,matches[0].id);checkInstalledSuiteOrigin(lane,suite,run,job,a);
+if(repair)assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id,job.runner_group_name],[run.head_branch,run.repository.id,run.repository.id,"GitHub Actions"]);
 const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 checkUploadEvent(events,a);
 assert.ok(events.some(s=>s.startsWith("Lean (version 4.32.2,") && s.includes("f3b06c705e6c85f5314019d5d3baab0fec5b580c")));
@@ -136,9 +140,31 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	assert.equal(new Set(tools.values()).size,4);
 	assert.equal(comparison.toString(),canonicalJson({candidate,verifier,test,caller,originals,rows}));clean();
 	const hosted={run: run.id,job: job.id,attempt: run.run_attempt,upload: a.id,digest: a.digest,bytes: a.size_in_bytes};
-	if(multi) hosted.conclusion=job.conclusion;
-	const compact=canonicalJson({schemaVersion: 1,scope: lane.scope??"installed-four-abi-perl-primitive-callables",candidate,verifier,test,caller,originals,rows,evidence,hosted,log: sha256(log),comparison: sha256(comparison),...unified?{suite,resolutions,projections}:{}});
+	if(multi||repair) hosted.conclusion=job.conclusion;
+	const extraFacts={};
+	if(repair)
+	{
+		const identity=repairedCpanInputs(suite,test,caller,rows.map(r=>r.sourceTree));
+		assert.equal(events.filter(e=>e===suite+" repaired inputs "+identity).length,1);
+		const bins=await realpath(process.env.LEAN_BRIDGE_CPAN_TOOLCHAINS),fresh={};
+		for(const row of rows)
+		{
+			const route=row.path,traces=[];fresh[route]=traces;
+			for(const c of perlProofConfigs)for(const m of perlProofModes)
+			{
+				traces.push(runCpanConsumer(cwd,root,suite,route,c,m,bins,sha256(comparison)));
+				console.log(suite+" "+route+" "+c+" "+m+": independently reinstalled");
+			}
+		}
+		extraFacts.inputs=identity;extraFacts.fresh=fresh;
+	}
+	const compact=canonicalJson({schemaVersion: 1,scope: lane.scope??"installed-four-abi-perl-primitive-callables",candidate,verifier,test,caller,originals,rows,evidence,hosted,log: sha256(log),comparison: sha256(comparison),...unified?{suite,resolutions,projections}:{},...extraFacts});
 	let result=compact;
+	if(repair)
+	{
+		const previous=await readFile(new URL("../docs/evidence/successor-c601940/"+suite+"-hosted.json",import.meta.url)),r=JSON.parse(compact);
+		result=canonicalJson({...r,...compareRepairedCpanDeliveries(suite,previous,r)});
+	}
 	if(projectExports)
 	{
 		const parent=await readFile(new URL("../docs/evidence/candidate-226b7fe8/perl-collections.json",import.meta.url));

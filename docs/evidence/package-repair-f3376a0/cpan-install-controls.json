@@ -1,0 +1,165 @@
+{
+  "controls": [
+    {
+      "local": {
+        "abi": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.36.3"
+        },
+        "archives": {
+          "component": "249f43a37902173d75be6bf1857028adb873526b4a56d2fafca408b79008ccba",
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "caller": "1231452ddc6e770c9a2425999d19d005e614e72aab82ca015434ad25a9d51baf",
+        "configuration": "5.36.3-threaded",
+        "files": "942ffd76e9e75a414d5b59d820afa1aa2580f142ee4a7827a875285c3d2dc8b1",
+        "host": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+        "hostedInterpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+        "installed": [
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Callables-1.000"
+        ],
+        "mode": "prebuilt-only",
+        "operations": [
+          "prebuilt-xs",
+          "prebuilt-xs"
+        ],
+        "requested": [
+          "LeanBridge::Callables"
+        ],
+        "resolution": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+        "semantic": "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483"
+      },
+      "parent": "f5ddc0565d7e56a8e5b195db4076deefa10b86cc40c8e5bdc30b47587dee74dd",
+      "route": "ordinary-source",
+      "scope": "historical-stock-cpan-control",
+      "suite": "perl-callables",
+      "upload": 16600422282
+    },
+    {
+      "local": {
+        "abi": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.36.3"
+        },
+        "archives": {
+          "component": "5cf695e6eb80664d481d98dd2475a001321bf31a3c629d17b51a62d8b22127e9",
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "caller": "1231452ddc6e770c9a2425999d19d005e614e72aab82ca015434ad25a9d51baf",
+        "configuration": "5.36.3-unthreaded",
+        "files": "58e70c528467ba06aa9fd597c2bbbe66777035494a1b2b2b009a8fa809223626",
+        "host": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+        "hostedInterpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+        "installed": [
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Callables-1.000"
+        ],
+        "mode": "build-xs",
+        "operations": [
+          "generated-xs-only",
+          "generated-xs-only"
+        ],
+        "requested": [
+          "LeanBridge::Callables"
+        ],
+        "resolution": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+        "semantic": "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225"
+      },
+      "parent": "f5ddc0565d7e56a8e5b195db4076deefa10b86cc40c8e5bdc30b47587dee74dd",
+      "route": "reviewed-ir",
+      "scope": "historical-stock-cpan-control",
+      "suite": "perl-callables",
+      "upload": 16600422282
+    },
+    {
+      "local": {
+        "abi": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.38.2"
+        },
+        "archives": {
+          "component": "cb4db68f974236867f624c885f22d0c3dfad769614beb3c515a1f5e06dfd2976",
+          "runtime": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+        },
+        "caller": "74dcbf42b03b7e87d817ea771f624d4f97f0f09a0b3c1c902bf62e61f1bf8c00",
+        "configuration": "5.38.2-threaded",
+        "files": "65b8bb1e86b24b246e1b95ba0a7ea7bc20aeeee442b13eebbfaacc597cd35da0",
+        "host": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+        "hostedInterpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+        "installed": [
+          "LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711",
+          "LeanBridge-Structured-1.000"
+        ],
+        "mode": "build-xs",
+        "operations": [
+          "generated-xs-only",
+          "generated-xs-only"
+        ],
+        "requested": [
+          "LeanBridge::Structured"
+        ],
+        "resolution": "9b58e54090016b092aaa844c213d6997b471b4e6e08fb5008613188306a14261",
+        "semantic": "f8fabff33e4cc403defa16a6a5c211fba5826e5f11ece1ef59f1a3419bdf8580"
+      },
+      "parent": "3a1d53fbd4d38f03d27b2b07fb89f05c2c0949dd861235ceae4b07451347fb9f",
+      "route": "ordinary-source",
+      "scope": "historical-stock-cpan-control",
+      "suite": "perl-structured-callables",
+      "upload": 16600557033
+    },
+    {
+      "local": {
+        "abi": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.38.2"
+        },
+        "archives": {
+          "component": "0601856d72f2daa14ed82c3ab946f1200a383da2230c62f2a0925f891dbb19a3",
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "caller": "8e413d1dbb177e7785b0da020c7890ed9393e80af91307cef63dff2aa6cb5e89",
+        "configuration": "5.38.2-unthreaded",
+        "files": "0a473b3b6c41b02ed3100f0cf7e69969fb61767c069b84537bc5129a9ee4c386",
+        "host": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+        "hostedInterpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+        "installed": [
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Collections-1.000"
+        ],
+        "mode": "build-xs",
+        "operations": [
+          "generated-xs-only",
+          "generated-xs-only"
+        ],
+        "requested": [
+          "LeanBridge::Collections"
+        ],
+        "resolution": "7f69bbc5485ca86a6c24ff316858fa7b54799dca7f06aa8d7955df33d934e296",
+        "semantic": "d38deec082b8ff212d845b8f34642e4cbf25a83cc9f44f41dfeda603154c86ce"
+      },
+      "parent": "a211ef368552b1cce44d0cf634943bd3a5c15710ed7ad96a267b051231e23bf5",
+      "route": "reviewed-ir",
+      "scope": "historical-stock-cpan-control",
+      "suite": "perl-collections",
+      "upload": 16600467263
+    }
+  ],
+  "scope": "independent-cpan-historical-controls"
+}
