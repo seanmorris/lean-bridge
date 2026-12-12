@@ -20,9 +20,11 @@ import {installSuccessorNpmSetByName} from "./successor-npm-name-install.mjs";
  * @param options.report - Original installed caller source and Wasm hashes.
  * @param options.engines - Original observations to compare per engine and execution context.
  * @param [options.workshop] - Run the thread-enabled host object fixture, with its dedicated worker and public entry point.
+ * @param [options.delivery] - Explicit delivery caller directory and expected observations for a consumer-only Workshop run.
  */
-export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false})
+export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false,delivery})
 {
+	if(delivery)assert.equal(workshop,true);
 	const req=createRequire(join(cwd,"package.json")),pw=req("playwright"),{build}=await import(pathToFileURL(req.resolve("vite")).href);
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),{startSiteServer}=await load("site/serve.mjs");
 	const {browserFrameworkArchives}=await load("tests/helpers/type-corpus-browser.mjs"),lock=JSON.parse(await readFile(join(cwd,"package-lock.json")));
@@ -36,11 +38,11 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 			const originals={};
 			for(const [name,path] of Object.entries(files))
 			{
-				const bytes=await readFile(join(cwd,"tests/fixtures",path));originals[name]=sha256(bytes);await writeFile(join(app,name),bytes,{flag: "wx"});
+				const bytes=await readFile(delivery?join(delivery.directory,path):join(cwd,"tests/fixtures",path));originals[name]=sha256(bytes);await writeFile(join(app,name),bytes,{flag: "wx"});
 			}
 			assert.deepEqual(originals,report.sourceHashes);
 			const entry=react?(workshop?"object-react.mjs":"page.mjs"):"plain.mjs";
-			if(!react)await writeFile(join(app,entry),await readFile(new URL(workshop?"../fixtures/npm-workshop-plain.mjs":"../fixtures/npm-exchange-plain.mjs",import.meta.url)),{flag: "wx"});
+			if(!react)await writeFile(join(app,entry),await readFile(new URL(delivery?"../fixtures/npm-delivery-plain.mjs":workshop?"../fixtures/npm-workshop-plain.mjs":"../fixtures/npm-exchange-plain.mjs",import.meta.url)),{flag: "wx"});
 			const entrySha256=sha256(await readFile(join(app,entry)));
 			const script=workshop&&react?'<script type="module">import {exercisePage} from "./object-react.mjs";recordReady.resolve(exercisePage)</script>':'<script type="module" src="./'+entry+'"></script>';
 			const mount=workshop?'<main id="component"></main>':'<main></main>';
@@ -60,10 +62,14 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 				return [...new Set(await Promise.all(names.map(async name=>sha256(await readFile(join(root,name))))))].sort();
 			};
 			const hashes=await assets(site);assert.deepEqual(hashes,report.installedBytes);
-			const run=dir=>runFiveBrowserEngines(dir,pw,startSiteServer,v=>assert.deepEqual(Object.keys(v).sort(),react?(workshop?["page","react","text","worker"]:["page","react","worker"]):["page","worker"]),workshop);
+			const run=dir=>runFiveBrowserEngines(dir,pw,startSiteServer,v=>{
+				if(delivery)
+{delivery.check(kind,v);return;}
+				assert.deepEqual(Object.keys(v).sort(),react?(workshop?["page","react","text","worker"]:["page","react","worker"]):["page","worker"]);
+			},workshop);
 			const first=await run(site);await rename(site,moved);assert.deepEqual(await assets(moved),hashes);
 			const relocated=await run(moved);assert.deepEqual(relocated,first);
-			for(const [engine,row] of Object.entries(first))
+			if(!delivery)for(const [engine,row] of Object.entries(first))
 			{
 				const expected=engines[engine].observations;
 				for(const [host,value] of Object.entries(row.observations))assert.deepEqual(value,expected[host],kind+"/"+engine+"/"+host);
