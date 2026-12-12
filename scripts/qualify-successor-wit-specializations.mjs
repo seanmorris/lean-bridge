@@ -16,10 +16,11 @@ import {directSubtypeWitSuite} from "./lib/successor-wit-direct-subtype.mjs";
 import {finFieldWitSuite} from "./lib/successor-wit-fin-field.mjs";
 import {witCheckedCallbackSuite} from "./lib/successor-wit-checked-callbacks.mjs";
 import {witFinRepliesSuite} from "./lib/successor-wit-fin-replies.mjs";
+import {witRecursiveFieldSuite} from "./lib/successor-wit-recursive-field.mjs";
 import {liveProduct as product,liveHarness as harness} from "./lib/successor-dependent-sdks.mjs";
 import {checkWitSpecialTrial,inspectWitSpecialPackage,witSpecialCaller,witSpecialConfig,witSpecialLean,witSpecialOutput,witSpecialPositions,witSpecialStem,witSpecialTrees} from "./lib/successor-wit-specializations.mjs";
 
-const scalarOrField={"values-wit-subtype": directSubtypeWitSuite,"values-wit-fin-field": finFieldWitSuite,"values-wit-subtype-callback": witCheckedCallbackSuite("subtype"),"values-wit-fin-callback": witCheckedCallbackSuite("fin"),"values-wit-fin-reply": witFinRepliesSuite};
+const scalarOrField={"values-wit-subtype": directSubtypeWitSuite,"values-wit-fin-field": finFieldWitSuite,"values-wit-subtype-callback": witCheckedCallbackSuite("subtype"),"values-wit-fin-callback": witCheckedCallbackSuite("fin"),"values-wit-fin-reply": witFinRepliesSuite,"values-wit-recursive-field": witRecursiveFieldSuite};
 const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists","fields-wit-variants",...Object.keys(scalarOrField)].includes(suite));
 const stock=scalarOrField[suite]??(suite.startsWith("fields-wit-")?witContainerFields(suite.slice("fields-wit-".length)):null),fin=suite==="fixed-fin-wit";
 const label=stock?.label??(fin?"Fixed Fin WIT":"Specialized WIT"),trees=stock?.trees??(fin?witFinTrees:witSpecialTrees);

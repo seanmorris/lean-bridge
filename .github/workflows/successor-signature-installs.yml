@@ -18,6 +18,7 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-values-wit-subtype-callback/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-values-wit-fin-callback/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-values-wit-fin-reply/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fields-wit-variants/{0}', github.sha))
     name: >-
       ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
@@ -32,6 +33,7 @@ jobs:
           startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype-callback/') && 'Installed Wasmtime Subtype callbacks' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-callback/') && 'Installed Wasmtime Fin callback inputs' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-reply/') && 'Installed Wasmtime optional Fin callback replies' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-recursive-field/') && 'Installed Wasmtime recursive record fields' ||
           'Optional arguments in C, C++ and Wasmtime' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
@@ -56,6 +58,7 @@ jobs:
             startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype-callback/') && 'values-wit-subtype-callback' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-callback/') && 'values-wit-fin-callback' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-reply/') && 'values-wit-fin-reply' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-recursive-field/') && 'values-wit-recursive-field' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'specialized-wit' || 'native-defaults' }}
       LEAN_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
