@@ -49,7 +49,12 @@ foreach (['app/composer.lock', 'app/vendor/composer/installed.json'] as $file) {
     }
     ksort($seen); requireSame($seen, $resolved, 'incorrect resolution');
 }
-foreach (['weak.php', 'strict.php', 'request.json'] as $f) rename($f, "app/$f");
+$callback = $input['callback'] ?? null;
+if ($callback !== null) {
+    $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks'];
+    requireSame($packages[$callback] ?? null, $name, 'incorrect callback component');
+}
+foreach ($callback === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php'] as $f) rename($f, "app/$f");
 unlink('component.zip'); unlink('brick.zip');
 $observations = [];
 foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
@@ -61,6 +66,13 @@ foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
     }
     foreach (['weak', 'strict'] as $mode) {
         $out = runTool([PHP_BINARY, '-d', 'ffi.enable=1', "$mode.php"], "$base/$dir", ['PATH' => '/unavailable']);
+        if ($callback !== null) {
+            $lib = readJson("$root/lean-bridge/component/native-component.json")['library'];
+            requireSame(basename($lib), $lib, 'native component path');
+            $observations[$phase][$mode] = ['stdout' => $out, 'api' => hash_file('sha256', "$root/src/Api.php"),
+                'component' => hash_file('sha256', "$root/native/linux-x64/$lib")];
+            continue;
+        }
         $o = json_decode($out, true, flags: JSON_THROW_ON_ERROR);
         if (isset($o['api'])) { requireSame($o['api'], "$root/src/Api.php", 'loaded API'); $o['api'] = 'src/Api.php'; }
         if (isset($o['libraries'])) {

@@ -12,9 +12,14 @@ import {callbackJvmLibraries} from "./candidate-callback-maven-mirror.mjs";
 import {lockedMavenRecord,readMavenLock} from "./candidate-jvm-maven-prerequisites.mjs";
 import {installUnitMaven} from "./successor-jvm-unit-install.mjs";
 
-const pkg="host-null-demo",base=pkg+"-1.0.0",coordinate="org.leanbridge:"+pkg+":1.0.0",member="org/leanbridge/"+pkg+"/1.0.0/"+base+".jar";
+const packages={
+	"host-null": ["host-null-demo","host_null_demo","d40bbf440828e16d945cd2fe3d645527d11ea2da2fd1bc247fafa58d1c14e482"]
+	, subtype: ["callbacksubtypes","callbacksubtypes","077790f37861d8688081c7a766ca42e5f76115ea26a2aacdbcd318b3678e19de"]
+	, fin: ["reviewedcallbacks","reviewedcallbacks","1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0"]
+};
+const select=kind=>{assert.ok(Object.hasOwn(packages,kind));return packages[kind];};
 const probes={java: "a294e88b7ae72debaf82d0f4b41ff48b6f0847f360854d555f1e4d8dcf6b11ce",kotlin: "e269961be49078ce308e17dc10921f5fadc41564a25a1c8b472480d29d686d5a"};
-const apiFile=p=>"org/leanbridge/host_null_demo/"+(p==="java"?"":"kotlin/")+"Api.class";
+const apiFile=(p,kind="host-null")=>"org/leanbridge/"+select(kind)[1]+"/"+(p==="java"?"":"kotlin/")+"Api.class";
 const digest=async p=>sha256(await readFile(p));
 /** Load the pinned compiler fixtures and vendor lock before the expensive upstream build. */
 export async function verifyNullMavenInputs()
@@ -30,13 +35,15 @@ export async function verifyNullMavenInputs()
  * @param r - Observed dependency resolution.
  * @param jar - Original JAR digest.
  * @param pom - Original POM digest.
+ * @param kind - Which original public package was requested.
  */
-export function checkNullMavenResolution(r,jar,pom)
+export function checkNullMavenResolution(r,jar,pom,kind="host-null")
 {
+	const [pkg,,consumerPom]=select(kind),coordinate="org.leanbridge:"+pkg+":1.0.0",member="org/leanbridge/"+pkg+"/1.0.0/"+pkg+"-1.0.0.jar";
 	assert.deepEqual(r.direct,[coordinate]);assert.equal(r.installedPom,pom);
 	assert.deepEqual(r.paths,[member,...Object.keys(callbackJvmLibraries)]);
 	assert.deepEqual(r.closure,{[member]: jar,...callbackJvmLibraries});
-	assert.deepEqual([r.seedFiles,r.seed,r.consumerPom],[460,"c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807","d40bbf440828e16d945cd2fe3d645527d11ea2da2fd1bc247fafa58d1c14e482"]);
+	assert.deepEqual([r.seedFiles,r.seed,r.consumerPom],[460,"c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",consumerPom]);
 }
 /**
  * Tie a relocated executable to its actual source, resolved dependencies, compiled classes
@@ -76,9 +83,11 @@ export function checkNullMavenDeployment(r,jar,pom,callers,apis)
  * @param opts.pkg - Component entry from the package-set receipt.
  * @param opts.source - Read the fixed-product Java or Kotlin caller.
  * @param opts.environment - Explicit downstream tool and verified third-party seed paths.
+ * @param kind - Fixed original public application and package coordinate.
  */
-export async function runNamedNullMaven({handoff,pkg: original,source,environment=process.env})
+export async function runNamedNullMaven({handoff,pkg: original,source,environment=process.env},kind="host-null")
 {
+	const [pkg]=select(kind),base=pkg+"-1.0.0",nullable=kind==="host-null";
 	assert.deepEqual([original.name,original.version,original.role,original.runtimeDelivery,original.requires],["org.leanbridge:"+pkg,"1.0.0","component","embedded",[]]);
 	const ordered=["jar","pom"].map(ext=>original.artifacts.find(v=>v.path==="archives/"+base+"."+ext));assert.equal(original.artifacts.length,2);
 	const [jar,pom]=ordered;assert.ok(jar&&pom);
@@ -93,21 +102,23 @@ export async function runNamedNullMaven({handoff,pkg: original,source,environmen
 		assert.match(versions.javac,/^javac 22\.0\.2\b/u);
 		for(const profile of ["java","kotlin"])
 		{
-			const api=apiFile(profile);apis[api]=sha256(execFileSync("unzip",["-p",join(handoff,jar.path),api],{maxBuffer: 4<<20}));
+			const api=apiFile(profile,kind);apis[api]=sha256(execFileSync("unzip",["-p",join(handoff,jar.path),api],{maxBuffer: 4<<20}));
 			const java=profile==="java",ext=java?"java":"kt",build=join(scratch,"build"),app=join(scratch,"app"),moved=join(scratch,profile+"-moved");
 			await mkdir(build);await mkdir(app);
 			const feed=join(build,"feed"),archives=join(feed,"archives");await mkdir(archives,{recursive: true});
 			for(const a of ordered)
 			{await copyFile(join(handoff,a.path),join(feed,a.path),constants.COPYFILE_FICLONE);assert.equal(await digest(join(feed,a.path)),a.sha256);}
 			const resolved=await installUnitMaven({artifact: pkg,project: join(build,"downstream"),seed,tools,handoff: feed,deploy: app,files,original: {resolvedDependencies,archiveSha256: jar.sha256,pomSha256: pom.sha256}});
-			checkNullMavenResolution(resolved,jar.sha256,pom.sha256);
-			const caller=source(profile),probe=await readFile(new URL("../../tests/fixtures/candidate-jvm-null/Bounds."+ext,import.meta.url));
-			const mainSource="Consumer."+ext,bounds="Bounds."+ext;await writeFile(join(build,mainSource),caller);await writeFile(join(build,bounds),probe);
+			checkNullMavenResolution(resolved,jar.sha256,pom.sha256,kind);
+			const caller=source(profile),probe=nullable?await readFile(new URL("../../tests/fixtures/candidate-jvm-null/Bounds."+ext,import.meta.url)):null;
+			const mainSource="Consumer."+ext,bounds="Bounds."+ext,sources=[mainSource];await writeFile(join(build,mainSource),caller);
+			if(probe)
+			{await writeFile(join(build,bounds),probe);sources.push(bounds);}
 			const classes=join(app,"classes");await mkdir(classes);const cp=resolved.paths.map(n=>join(app,n)).join(delimiter);
-			if(java)run(tools.javac,["-J-XX:ActiveProcessorCount=1","-J-Xmx256m",...javaCompilerOptions,"-cp",cp,"-d",classes,mainSource,bounds],build);
-			else run(tools.java,["-XX:ActiveProcessorCount=1","-Xmx384m","-cp",join(kotlin,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",kotlin,"-jdk-home",tools.jdk,...kotlinCompilerOptions,"-classpath",cp,"-d",classes,mainSource,bounds],build);
+			if(java)run(tools.javac,["-J-XX:ActiveProcessorCount=1","-J-Xmx256m",...javaCompilerOptions,"-cp",cp,"-d",classes,...sources],build);
+			else run(tools.java,["-XX:ActiveProcessorCount=1","-Xmx384m","-cp",join(kotlin,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",kotlin,"-jdk-home",tools.jdk,...kotlinCompilerOptions,"-classpath",cp,"-d",classes,...sources],build);
 			const outputNames=await nativeArtifactPaths(classes),main=java?"Consumer":"ConsumerKt";
-			assert.ok(outputNames.includes(main+".class")&&outputNames.includes("Bounds.class"));assert.ok(outputNames.every(p=>p.endsWith(".class")||p==="META-INF/main.kotlin_module"));
+			assert.ok(outputNames.includes(main+".class"));assert.equal(outputNames.includes("Bounds.class"),nullable);assert.ok(outputNames.every(p=>p.endsWith(".class")||p==="META-INF/main.kotlin_module"));
 			const outputs={...resolved.closure};for(const n of outputNames)outputs["classes/"+n]=await digest(join(classes,n));
 			const execute=async root=>{
 				assert.deepEqual(await nativeArtifactPaths(root),Object.keys(outputs).sort());
@@ -116,7 +127,10 @@ export async function runNamedNullMaven({handoff,pkg: original,source,environmen
 				try
 				{
 					const args=["-XX:ActiveProcessorCount=1","-XX:+UseSerialGC","-Xmx160m","-Duser.home="+home,"-Djava.io.tmpdir="+home,"--enable-native-access=ALL-UNNAMED","-cp",[join(root,"classes"),...resolved.paths.map(n=>join(root,n))].join(delimiter)];
-					const stdout=run(tools.java,[...args,main],home),probeRun=run(tools.java,[...args,"Bounds"],home),boundary="host-null-"+profile+":2-bounds:2-refusals:recovered\n";
+					const stdout=run(tools.java,[...args,main],home);
+					if(!nullable)
+					{assert.equal(stdout,"callback-"+kind+"-remaining-ok:"+(kind==="fin"?19:14)+"\n");return {stdout};}
+					const probeRun=run(tools.java,[...args,"Bounds"],home),boundary="host-null-"+profile+":2-bounds:2-refusals:recovered\n";
 					assert.equal(stdout,"host-null-"+profile+":22\n");assert.equal(probeRun,boundary+"api:"+apis[api]+"\n");
 					return {stdout,boundary,api: apis[api]};
 				}
@@ -126,10 +140,12 @@ export async function runNamedNullMaven({handoff,pkg: original,source,environmen
 			const first=await execute(app);
 			await rename(app,moved);await rm(build,{recursive: true});await assert.rejects(access(build),{code: "ENOENT"});await assert.rejects(access(app),{code: "ENOENT"});
 			const relocated=await execute(moved);assert.deepEqual(relocated,first);
-			profiles[profile]={resolved,caller: sha256(caller),probe: sha256(probe),classes: Object.fromEntries(outputNames.map(n=>[n,outputs["classes/"+n]])),deployed: sha256(canonicalJson(outputs)),first,relocated};
+			profiles[profile]={resolved,caller: sha256(caller),...nullable?{probe: sha256(probe)}:{api: apis[api]},classes: Object.fromEntries(outputNames.map(n=>[n,outputs["classes/"+n]])),deployed: sha256(canonicalJson(outputs)),first,relocated};
 		}
 		const r={archive: jar.sha256,pom: pom.sha256,versions,profiles};
-		checkNullMavenDeployment(r,jar.sha256,pom.sha256,Object.fromEntries(["java","kotlin"].map(p=>[p,sha256(source(p))])),apis);return r;
+		if(nullable)checkNullMavenDeployment(r,jar.sha256,pom.sha256,Object.fromEntries(["java","kotlin"].map(p=>[p,sha256(source(p))])),apis);
+		else assert.deepEqual(profiles.java.resolved,profiles.kotlin.resolved);
+		return r;
 	}
 	finally
 	{await rm(scratch,{recursive: true});}

@@ -30,27 +30,31 @@ export function normalizeComposerObservation(observation,pkg)
  * @param archive - Original component ZIP.
  * @param clients - Unmodified request and callers reconstructed from product sources.
  * @param original - Original PHP and Composer observations for this same route.
+ * @param callback - Select an original Fin or Subtype callback client with text output.
  */
-export async function reinstallComposer(row,archive,clients,original)
+export async function reinstallComposer(row,archive,clients,original,callback=null)
 {
 	const dir=await mkdtemp(join(tmpdir(),"lb-stock-composer-")),image=process.env.LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE;
 	const pkg=original.packageReceipt.name,version=original.packageReceipt.version;
 	try
 	{
+		if(callback!==null)
+		{assert.ok(["fin","subtype"].includes(callback));assert.equal(pkg,"lean-bridge/"+(callback==="fin"?"reviewedcallbacks":"callbacksubtypes"));}
 		const brick=(await brickMathRepository(dir)).package;
 		await copyFile(join(dir,"brick-math-1.0.0.zip"),join(dir,"brick.zip"));delete brick.dist;
 		assert.equal(sha256(await readFile(archive)),row.archive.sha256);await copyFile(archive,join(dir,"component.zip"));
-		const input={name: pkg,version,archive: row.archive.sha256,inner: row.facts.inner,brick,brickSha256: sha256(await readFile(join(dir,"brick.zip")))};
+		const input={name: pkg,version,archive: row.archive.sha256,inner: row.facts.inner,brick,brickSha256: sha256(await readFile(join(dir,"brick.zip"))),...callback?{callback}:{}};
 		await writeFile(join(dir,"input.json"),canonicalJson(input));
 		for(const mode of ["weak","strict"])
 		{assert.equal(sha256(clients.callers[mode]),row.facts.sources[mode]);await writeFile(join(dir,mode+".php"),clients.callers[mode]);}
-		assert.equal(sha256(clients.request),row.facts.request);await writeFile(join(dir,"request.json"),clients.request);
+		if(!callback)
+		{assert.equal(sha256(clients.request),row.facts.request);await writeFile(join(dir,"request.json"),clients.request);}
 		await copyFile(new URL("../reinstall-composer.php",import.meta.url),join(dir,"worker.php"));let raw;
 		const env={cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 4<<20};
 		if(image)
 		{
 			assert.match(image,/^sha256:[a-f0-9]{64}$/u);
-			execFileSync("tar",["-cf","payload.tar","component.zip","brick.zip","weak.php","strict.php","request.json","input.json","worker.php"],env);
+			execFileSync("tar",["-cf","payload.tar","component.zip","brick.zip","weak.php","strict.php",...callback?[]:["request.json"],"input.json","worker.php"],env);
 			const fd=await open(join(dir,"payload.tar"));
 			try
 			{raw=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64","--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 /usr/bin/php worker.php"],{...env,stdio: [fd.fd,"pipe","pipe"]});}
@@ -61,6 +65,11 @@ export async function reinstallComposer(row,archive,clients,original)
 		const checked=JSON.parse(raw);assert.equal(checked.php,original.version);
 		for(const h of [checked.phpSha256,checked.composerSha256])assert.match(h,/^[a-f0-9]{64}$/u);
 		assert.deepEqual(checked.direct,{[pkg]: version});assert.deepEqual(checked.resolved,{[pkg]: version,"brick/math": "1.0.0"});
+		if(callback)
+		{
+			const expected={stdout: "callback-"+callback+"-remaining-ok:"+(callback==="fin"?19:14)+"\n",api: row.facts.api,component: row.facts.component},modes={strict: expected,weak: expected};
+			assert.deepEqual(checked.observations,{installed: modes,relocated: modes});return checked;
+		}
 		const expected=Object.fromEntries(original.executions.map(({mode,observation})=>[mode,normalizeComposerObservation(observation,pkg)]));
 		assert.deepEqual(Object.keys(expected).sort(),["strict","weak"]);assert.deepEqual(checked.observations,{installed: expected,relocated: expected});
 		return {...checked,observations: Object.fromEntries(Object.entries(checked.observations).map(([phase,calls])=>[phase,Object.fromEntries(Object.entries(calls).map(([mode,o])=>[mode,{checks: o.checks,publicResult: sha256(canonicalJson(o)),libraries: o.native_libraries??o.libraries}]))]))};

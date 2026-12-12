@@ -5,8 +5,20 @@ import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackJvmLibraries} from "../scripts/lib/candidate-callback-maven-mirror.mjs";
-import {checkNullMavenDeployment} from "../scripts/lib/successor-managed-null-maven.mjs";
+import {checkNullMavenDeployment,checkNullMavenResolution} from "../scripts/lib/successor-managed-null-maven.mjs";
 import {admittedMavenNullPositions,checkManagedNullParity,mavenNullReceiptDigest} from "../scripts/lib/successor-managed-null-maven-positions.mjs";
+
+test("each callback client requires its own component as the sole direct Maven dependency",()=>{
+	const jar="a".repeat(64),pom="b".repeat(64),seed="c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807";
+	for(const [kind,id,consumerPom] of [["fin","reviewedcallbacks","1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0"],["subtype","callbacksubtypes","077790f37861d8688081c7a766ca42e5f76115ea26a2aacdbcd318b3678e19de"]])
+	{
+		const member="org/leanbridge/"+id+"/1.0.0/"+id+"-1.0.0.jar",closure={[member]: jar,...callbackJvmLibraries};
+		const resolved={direct: ["org.leanbridge:"+id+":1.0.0"],installedPom: pom,closure,paths: Object.keys(closure),consumerPom,seed,seedFiles: 460};
+		checkNullMavenResolution(resolved,jar,pom,kind);
+		for(const wrong of ["host-null",kind==="fin"?"subtype":"fin","constructor"])assert.throws(()=>checkNullMavenResolution(resolved,jar,pom,wrong));
+		resolved.direct.push("org.jetbrains.kotlin:kotlin-stdlib:2.2.0");assert.throws(()=>checkNullMavenResolution(resolved,jar,pom,kind));
+	}
+});
 
 test("the original JVM releases add twenty cases, bound to the hosted uploads and the NuGet runtime",()=>{
 	const read=(name,digest)=>{

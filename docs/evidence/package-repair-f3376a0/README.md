@@ -339,3 +339,13 @@ node scripts/run-candidate-managed-callback-fin.mjs "$PRODUCT" --preflight fin -
 ```
 
 Preflight compares the authors, executable consumer sources and parsed contracts with the earlier release. It does not build packages or run the acceptance calls. Each hosted qualification must build all three distributions twice and check the programs using those installed packages.
+
+To test the independent installers on the earlier release, run one original package set at a time. Give each command a new output path. The NuGet client needs .NET 8 (`LEAN_BRIDGE_DOTNET`); Maven needs JDK 22, Kotlin 2.2 and the verified third-party Maven repository. The PHP verifier uses PHP 8.3.6 with Composer and FFI; an offline image can be selected by digest with `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE`.
+
+```sh
+node scripts/rehearse-managed-refinement-installs.mjs "$EARLIER_PRODUCT" subtype ordinary nuget "$scratch/subtype-dotnet.json"
+node scripts/rehearse-managed-refinement-installs.mjs "$EARLIER_PRODUCT" subtype ordinary maven "$scratch/subtype-jvm.json"
+node scripts/rehearse-managed-refinement-installs.mjs "$EARLIER_PRODUCT" subtype ordinary php-native "$scratch/subtype-php.json"
+```
+
+The same commands accept `fin` and the `reviewed` route. Maven tests two public language clients; Composer repeats the PHP program in strict and weak modes. All three installers request only the component, then run the application from its relocated deployment. Historical results do not count toward the repaired release.
