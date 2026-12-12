@@ -15,6 +15,20 @@ export const functionsTest="tests/helpers/c-wit-application-installed.mjs",funct
 export const functionsTrees={ordinary: "633f04dc4cfdb1a48928e1ff6fd56aca82c0edfb0ac8762a60f85c172a156472",reviewed: "09727ad7f8181bdb4bcc3da507f86b504391db3202f0f7554640fa3e7c85648f"};
 export const functionsAuthor="a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
+/** The repaired checkout contains the approved stock test itself; no second checkout supplies consumer code. */
+export const nativeFunctionProductInputs=Object.freeze({
+	src: "66444f7b1a66bcb593dc2e86498a838187ef2b41"
+	, schema: "cfc23725515236993e028ee0277725177422e903"
+	, "tests/fixtures": "6096402044ebd915f0f932fe5016f9af9b19d110"
+	, [functionsTest]: "30ff509a9645488c11da846e826ca7d01f8fd3f4"
+	, "tests/helpers/staged-quote-project.mjs": "0ad50df2bb4d0b0399da67074b63513e410f05a3"
+	, "tests/helpers/owned-aggregate-fixture.mjs": "d60bff77d3084189bb72af7a48fa6eac70d8203b"
+	, "tests/helpers/owned-native-relocation.mjs": "4c20e5543fa94ca28b76378c4ef8fe7907363552"
+	, "tests/helpers/pkg-config-arguments.mjs": "d0a16baf0236dd1b3f69f17a6eeb99eb80ecacd8"
+	, "tests/helpers/stock-native-callers.mjs": "c6d3364b9f27f8d26f898c6db141af506fc7991d"
+	, "tests/helpers/stock-tariff-sdk.mjs": "0a1c39a5855a8a6fbaa9ac9cc7ddf7de24408cc5"
+	, "tests/helpers/copied-fixture-install.mjs": "c01dee025240773845c4cffedfadb39f65e819e4"
+});
 const publicSources={
 	"tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe"
 	, "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"

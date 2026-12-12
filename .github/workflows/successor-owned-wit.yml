@@ -4,15 +4,21 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-owned-wit/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-recursive-wit/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-functions/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-functions/') && 'Installed C, C++ and Wasmtime application functions' || startsWith(github.event.ref, 'ci/vo1224-unified-recursive-wit/') && 'Stock Wasmtime recursive callers on both author routes' || 'Stock Wasmtime ownership callers on both author routes' }}
+    if: >-
+      github.event.ref_type == 'tag' &&
+      (github.event.ref == format('ci/vo1224-unified-owned-wit/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-recursive-wit/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-native-functions/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-native-functions/{0}', github.sha))
+    name: ${{ contains(github.event.ref, '-native-functions/') && 'Installed C, C++ and Wasmtime application functions' || startsWith(github.event.ref, 'ci/vo1224-unified-recursive-wit/') && 'Stock Wasmtime recursive callers on both author routes' || 'Stock Wasmtime ownership callers on both author routes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') }}
       RECURSIVE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-recursive-wit/') }}
       HARNESS: b1ba5508940a8bc2af97183e6b7aaca2e556c8e2
-      FUNCTIONS: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-functions/') }}
+      FUNCTIONS: ${{ contains(github.event.ref, '-native-functions/') }}
       FUNCTIONS_HARNESS: 15e9028eb93e37dcbd9ebddb91cfa022d9c49418
       LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
       LEAN_NUM_THREADS: '1'
@@ -37,6 +43,7 @@ jobs:
             !/*/
             /src/
             /schema/
+            /site/
             /scripts/
             /tests/helpers/
             /tests/fixtures/
@@ -56,7 +63,7 @@ jobs:
             /tests/helpers/owned-native-relocation.mjs
             /tests/helpers/stock-native-callers.mjs
       - name: Check out the installed function application harness
-        if: env.FUNCTIONS == 'true'
+        if: env.FUNCTIONS == 'true' && env.REPAIR != 'true'
         uses: actions/checkout@v6
         with:
           path: function-harness
@@ -98,7 +105,9 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          if [[ "$FUNCTIONS" == true ]]; then
+          if [[ "$REPAIR" == true ]]; then
+            node ../verifier/scripts/qualify-successor-native-functions.mjs --repair . --preflight
+          elif [[ "$FUNCTIONS" == true ]]; then
             ln -s "$PWD/node_modules" ../function-harness/node_modules
             node ../verifier/scripts/qualify-successor-native-functions.mjs . ../function-harness --preflight
           elif [[ "$RECURSIVE" == true ]]; then
@@ -124,7 +133,9 @@ jobs:
           export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
-          if [[ "$FUNCTIONS" == true ]]; then
+          if [[ "$REPAIR" == true ]]; then
+            node ../verifier/scripts/qualify-successor-native-functions.mjs --repair . "$GITHUB_WORKSPACE/results"
+          elif [[ "$FUNCTIONS" == true ]]; then
             node ../verifier/scripts/qualify-successor-native-functions.mjs . ../function-harness "$GITHUB_WORKSPACE/results"
           elif [[ "$RECURSIVE" == true ]]; then
             node ../verifier/scripts/qualify-successor-recursive-wit.mjs . ../harness "$GITHUB_WORKSPACE/results"

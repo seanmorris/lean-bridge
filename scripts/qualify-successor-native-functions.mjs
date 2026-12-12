@@ -6,15 +6,20 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {functionsAuthor,functionsHarness as kit,functionsHosts as targets,functionsProduct as product,functionsRoutes,functionsTest as test,functionsTrees,inspectNativeFunctions} from "./lib/successor-native-functions.mjs";
+import {functionsAuthor,functionsHarness,functionsHosts as targets,functionsProduct,functionsRoutes,functionsTest as test,functionsTrees,inspectNativeFunctions,nativeFunctionProductInputs} from "./lib/successor-native-functions.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,harness,dest,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const checkout=args.shift(),harness=repair?checkout:args.shift(),[dest,...extra]=args;assert.ok(dest&&!extra.length);
+const product=repair?workshopPackageProduct:functionsProduct,kit=repair?product:functionsHarness;
 const p=await realpath(checkout),h=await realpath(harness),out=resolve(dest),preflight=dest==="--preflight",temp=tmpdir();
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=d=>git(d,"rev-parse","HEAD").toString().trim();
 const verifier=head(fileURLToPath(new URL("..",import.meta.url))),read=f=>git(p,"show",product+":"+f);
 const clean=()=>{for(const [d,id] of [[p,product],[h,kit]])
 {assert.equal(head(d),id);assert.equal(git(d,"status","--porcelain","--untracked-files=no").length,0);}};
-clean();for(const t of ["src","schema","tests/fixtures","tests/helpers/staged-quote-project.mjs","tests/helpers/owned-aggregate-fixture.mjs"])
+clean();if(repair)for(const [path,id] of Object.entries(nativeFunctionProductInputs))
+	assert.equal(git(p,"rev-parse",product+":"+path).toString().trim(),id,path);
+else for(const t of ["src","schema","tests/fixtures","tests/helpers/staged-quote-project.mjs","tests/helpers/owned-aggregate-fixture.mjs"])
 	assert.deepEqual(git(p,"rev-parse","HEAD:"+t),git(h,"rev-parse","HEAD:"+t));
 const source=git(h,"show",kit+":"+test);assert.deepEqual(await readFile(join(h,test)),source);
 const load=s=>import(pathToFileURL(join(p,s)));process.chdir(p);
@@ -69,6 +74,6 @@ for(const pass of preflight?["preflight"]:["first","second"])
 if(!preflight)
 {
 	assert.equal(new Set(Object.values(roots).flatMap(Object.values)).size,4);
-	const b=canonicalJson({product,harness: kit,verifier,test: sha256(source),roots,rows: observed.first,reports});
+	const b=canonicalJson({product,harness: kit,verifier,test: sha256(source),roots,rows: observed.first,reports,...repair?{inputs: nativeFunctionProductInputs}:{}});
 	await writeFile(join(out,"comparison.json"),b,{flag: "wx"});console.log("Native functions paired",sha256(b));
 }

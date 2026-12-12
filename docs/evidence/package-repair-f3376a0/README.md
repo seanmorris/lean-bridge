@@ -542,6 +542,16 @@ node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scra
 ```
 
 
+## Application functions in the installed C, C++ and Wasmtime SDKs
+
+The repaired product contains the original native function application test and its public C and C++ callers. The verifier checks the producer, schema, fixture and installation helper identities, then regenerates both Lean author trees before building. To run that preflight without invoking the compiler:
+
+```sh
+node scripts/qualify-successor-native-functions.mjs --repair "$PRODUCT" --preflight
+```
+
+The hosted test builds each of the six SDKs twice with caching disabled. The stock applications forward functions, recover from a failed call, exchange two distinct Tickets and release their ownership. Both CMake and pkg-config binaries must produce the same output after moving the SDK and after placing another SDK at its former location.
+
 ## Nullable values in C, C++, Rust and WIT/WASI
 
 The systems HostNull check uses one Lean fixture and four downstream applications on each author route. The original callers distinguish a missing optional value from an explicit null, including inside a record and across callbacks. C, C++ and WIT applications use the published package's discovery files. The Rust application requests only `host-null-demo = "=1.0.0"` and resolves its dependency graph through an offline Cargo registry.
