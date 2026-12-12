@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {checkInstalledCursorPressure,pressureSources} from "../scripts/lib/installed-cursor-pressure.mjs";
+import {checkInstalledCursorPressure,compareCursorPressure,pressureSources} from "../scripts/lib/installed-cursor-pressure.mjs";
 import {cursorPressureFiles} from "../scripts/lib/candidate-npm-gap-clients.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
@@ -13,6 +13,8 @@ test("each pressure test source in the verifier matches the installed caller",()
 test("both author inputs and all four installed builds exhibit refusal, cancellation, recovery and exactly-once cleanup",()=>{
 	const r=JSON.parse(read("docs/evidence/package-repair-f3376a0/async-cursor-install-controls.json"));
 	checkInstalledCursorPressure(old,r,true);assert.throws(()=>checkInstalledCursorPressure(old,r,false));
+	const replay=structuredClone(r);replay.rows[0].browser.engines.webkit.version="99.1";compareCursorPressure(r,replay);
+	delete replay.rows[0].browser.relocated.webkit;assert.throws(()=>compareCursorPressure(r,replay));
 	for(const mutate of [
 		x=>{x.original.upload++;}
 		, x=>{x.rows.pop();}

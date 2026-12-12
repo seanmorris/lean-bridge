@@ -7,6 +7,21 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const pressureSources={"calls.mjs": "208791141caa6ec466bcc75f2d873237c2da61b5118ce7bef6a08dd7450641e6","calls.d.mts": "7146178bb5cd1757926cd62abcd92528428f12520604fa560063a22e09bd449c","typed.mts": "1fe231816e66e63db56cb4fbb8c4b23094bad60dbec99d7f2649efa1d52457e9","page.mjs": "a5714a546659111ca5192cb5e047340a1dcc07f6ab09815da3889636b567cc65","worker.mjs": "560190b27b1bc101dc4c033352aad64e35764138af5576b48c5616521dd0e650"};
 const hash=s=>assert.match(s,/^[a-f0-9]{64}$/u);
 /**
+ * Browser version strings can change between CI and the reinstall. Every release byte, installed package and caller outcome must agree.
+ *
+ * @param hosted - Validated original observations.
+ * @param fresh - Independent installations of the same original upload.
+ */
+export function compareCursorPressure(hosted,fresh)
+{
+	const normalized=r=>{
+		const value=structuredClone(r);
+		for(const row of value.rows)for(const k of ["engines","relocated"])for(const e of Object.values(row.browser[k]))delete e.version;
+		return value;
+	};
+	assert.deepEqual(normalized(fresh),normalized(hosted));
+}
+/**
  * Validate the build and caller facts, not just matching hashes between repeated executions.
  *
  * @param previous - Authenticated original Workshop cursor receipt (not the same-named callback project).

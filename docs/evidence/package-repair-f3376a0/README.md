@@ -565,6 +565,12 @@ The [historical controls](async-cursor-install-controls.json) install all four o
 node scripts/run-installed-cursor-pressure.mjs --historical "$PRODUCT" "$scratch/cursor-controls.json"
 ```
 
+For the repaired build, use producer `99587f34e01694c6e6ea6b597db2f8e3622f6c7e`. After its first hosted attempt passes, run the following against its run and job IDs. It authenticates the four original builds and the logged observations, then installs each package again. No Lean rebuild is involved in the replay.
+
+```sh
+node scripts/replay-repaired-cursor-pressure.mjs "$RUN_ID" "$JOB_ID" "$PRODUCT" "$scratch/repaired-cursor.json"
+```
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
