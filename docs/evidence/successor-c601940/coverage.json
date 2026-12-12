@@ -10,11 +10,11 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 148,
-      "withoutSuccessorMatch": 28
+      "verifiedOnSuccessor": 156,
+      "withoutSuccessorMatch": 20
     }
   },
-  "distinctPreviouslyOpen": 1102,
+  "distinctPreviouslyOpen": 1110,
   "pendingInstalledSuites": [],
   "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -82,6 +82,20 @@
       "positions": 6,
       "run": 48906829736,
       "sha256": "7b0d056e3cbc85b5cdb377cf645d0fe80c109071a36c8e3b171aade5c27d1218"
+    },
+    "native-fin-callback-input-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48919101660,
+      "sha256": "a9f8e3193381bc8c97cfef4c562c03f95d113b37b83ce81d7f35a0db871abdb1"
+    },
+    "native-fin-callback-reply-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48919102108,
+      "sha256": "1cfd8eef0a5183a70c983172d2ff3a01d5a3e1e13dee674b4b6ec0a7d7241471"
     },
     "native-fixed-fin-hosted.json": {
       "additional": 8,

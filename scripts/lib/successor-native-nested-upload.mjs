@@ -10,6 +10,7 @@ import {inspectSubtypeSite,subtypeSiteFamily,subtypeSitePositions} from "./succe
 import {checkSpecializationControls,inspectSpecializations,specializationSdkPositions,specializationTrees} from "./successor-native-specializations.mjs";
 import {containerSpec} from "./successor-native-container-sites.mjs";
 import {fixedFinSpec} from "./successor-fixed-fin-sdk.mjs";
+import {nativeFinCallbackSpec} from "./successor-native-fin-callbacks.mjs";
 
 export const nestedSdkLane={
 	verifier: "cfe57d689e76d6f1c527d414bc8de7f912581922"
@@ -30,6 +31,7 @@ export const nestedSdkLane={
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),passes=["first","second"];
 const subtypeJobs={scalar: [48900230306,150389085846],field: [48900235450,150389103325]};
 const fieldJobs={aliases: [48904070039,150402285484],lists: [48904432102,150403531028]};
+const finCallbacks={"fin-callback-input": [48919101660,150453480927],"fin-callback-reply": [48919102108,150453481181]};
 /**
  * Select the pinned producer and mathematical sites before reading its upload.
  *
@@ -38,6 +40,12 @@ const fieldJobs={aliases: [48904070039,150402285484],lists: [48904432102,1504035
 export function stockSdkReplaySpec(suite)
 {
 	if(suite==="nested-records")return {lane: nestedSdkLane,scope: "successor-stock-nested-records",trees: nestedTrees,label: "Nested SDK",inspect: inspectNestedSdk,positions: nestedDeploymentPositions};
+	if(Object.hasOwn(finCallbacks,suite))
+	{
+		const [run,job]=finCallbacks[suite],{pins,inspect,positions}=nativeFinCallbackSpec(suite);
+		const lane={...nestedSdkLane,verifier: "0306df5d6f321333478677d70d60eb7371c3d723",run,job,only: "native-"+suite,tag: "unified-"+suite,title: suite+" – stock pkg-config and CMake"};
+		return {lane,scope: "successor-installed-"+suite,trees: pins,label: suite+" SDK",inspect,positions};
+	}
 	if(suite==="fixed-fin")
 	{
 		const lane={...nestedSdkLane,verifier: "f6ab42c3391810a647a9b100652b4a1faeea8631",run: 48908482405,job: 150417457165,tag: "unified-fixed-fin",only: "native-fixed-fin",title: "fixed-fin – stock pkg-config and CMake"};
@@ -93,7 +101,7 @@ export async function replayNestedSdk(root,events,read,suite="nested-records")
 		assert.deepEqual(rows,c.rows);assert.deepEqual(deployments[pass].map(hash),c.trials[pass]);
 	}
 	const comparison=sha256(raw);order.push(label+" paired "+comparison);
-	assert.deepEqual(events.filter(s=>/^(?:Nested|subtype-scalar|subtype-field|specializations|aliases|lists|fixed-fin) SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
+	assert.deepEqual(events.filter(s=>/^[A-Za-z0-9-]+ SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	return {...c,comparison,deployments,positions: await spec.positions(c.rows)};
 }
 /**
