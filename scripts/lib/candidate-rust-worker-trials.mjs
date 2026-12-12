@@ -21,10 +21,11 @@ const paths=[
  *
  * @param read - Reader supplying bytes at the immutable candidate revision.
  */
-export async function rustWorkerInputs(read)
+export async function rustWorkerInputs(read,repair=false)
 {
 	const inputs={};for(const p of paths)inputs[p]=sha256(await read(p));
-	assert.equal(sha256(paths.map(p=>p+"\0"+inputs[p]+"\n").join("")),"df176ff3f777cd343b6a6d1db2d3570c8175cdc6d6ae443b65e266f6db2e2f5a");
+	// The common tool helper changed its C/C++ relocation branch. The Rust fixtures and calls did not.
+	assert.equal(sha256(paths.map(p=>p+"\0"+inputs[p]+"\n").join("")),repair?"0cf0032ff797cf19e4dea048450af8cc8e6d28e2c9f6fbb55dfb318f54b34e39":"df176ff3f777cd343b6a6d1db2d3570c8175cdc6d6ae443b65e266f6db2e2f5a");
 	return inputs;
 }
 const executions=[

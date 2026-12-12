@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   crates:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-rust-workers/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-rust-workers/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-rust-workers/{0}', github.sha)) }}
     name: Rebuild worker crates twice and relocate downstream Cargo clients
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -13,7 +13,8 @@ jobs:
         working-directory: candidate
         shell: bash
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref,'ci/vo1224-repaired-rust-workers/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR: ${{ startsWith(github.event.ref,'ci/vo1224-repaired-rust-workers/') }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       MAKEFLAGS: -j1
@@ -59,7 +60,8 @@ jobs:
           cmp package-lock.json ../verifier/package-lock.json
           npm ci --ignore-scripts --no-fund --no-audit
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          node ../verifier/scripts/run-candidate-rust-workers.mjs "$PWD" --preflight
+          flags=(); if [[ "$REPAIR" == true ]]; then flags+=(--repair); fi
+          node ../verifier/scripts/run-candidate-rust-workers.mjs "${flags[@]}" "$PWD" --preflight
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -78,7 +80,8 @@ jobs:
           CARGO_NET_OFFLINE: 'true'
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-rust-workers.mjs "$PWD" "$GITHUB_WORKSPACE/rust-worker-crates"
+          flags=(); if [[ "$REPAIR" == true ]]; then flags+=(--repair); fi
+          node ../verifier/scripts/run-candidate-rust-workers.mjs "${flags[@]}" "$PWD" "$GITHUB_WORKSPACE/rust-worker-crates"
       - name: Retain original crates, receipts and independent consumer observations
         uses: actions/upload-artifact@v7
         with:
