@@ -10,7 +10,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {checkCpanResolution} from "./lib/successor-perl-corpus.mjs";
-import {perlTariffProducer,successorPerlTariffPositions} from "./lib/successor-perl-tariff.mjs";
+import {perlDirectTicketContract,perlTariffProducer,successorPerlTariffPositions} from "./lib/successor-perl-tariff.mjs";
 import {namedCandidateUploads} from "./lib/candidate-callback-upload-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {perlProofConfigs,perlProofModes} from "./lib/candidate-perl-proof.mjs";
@@ -36,7 +36,7 @@ for(const route of routes){
 	try{
 		const dir=join(scratch,"project");await prepareStagedQuoteProject(dir,route,"cpan",tariffOptions);
 		const review=route==="reviewed"?await readFile(join(dir,"api.binding-ir.json")):null;
-		if(review)perlTariffSites(JSON.parse(review));
+		if(review){perlTariffSites(JSON.parse(review));if(successor)perlDirectTicketContract(JSON.parse(review),clients["tariff-application.pl"].toString());}
 		authors[route]={tree:(await inspectLeanProject(dir)).sourceTreeSha256,lean:sha256(await readFile(join(dir,"Owned.lean"))),config:sha256(await readFile(join(dir,"lean-bridge.exports.json"))),review:review?sha256(review):null};
 	}finally{await rm(scratch,{recursive:true});}
 }
@@ -49,7 +49,7 @@ if(successor){
 }
 const json=async path=>{const b=await readFile(path),x=JSON.parse(b);assert.equal(b.toString(),canonicalJson(x));return x;};
 const result=await withBoundedCandidateArchive(uploads.control,null,16,async control=>{
-	const c=await json(join(control,"comparison.json")),paths=["comparison.json"],facts={},rows=new Map();
+	const c=await json(join(control,"comparison.json")),paths=["comparison.json"],facts={},directTickets={},rows=new Map();
 	const resolver={packages:{},reports:{},tools:events.filter(e=>/^[0-9a-f]{64}  (?:\/usr\/bin\/cpanm|\/usr\/share\/perl5\/App\/cpanminus\/script\.pm)$/u.test(e))};
 	assert.deepEqual([c.candidate,c.verifier,c.clients],[candidate,lane.verifier,Object.fromEntries(Object.entries(clients).map(([k,b])=>[k,sha256(b)]))]);
 	assert.deepEqual(c.facts.first,c.facts.second);
@@ -66,6 +66,7 @@ const result=await withBoundedCandidateArchive(uploads.control,null,16,async con
 					if(p.role==="runtime")return;
 					const parse=k=>JSON.parse(files.get(k+".json")),ir=parse("binding-ir"),model=parse("model"),native=parse("native-component");
 					checkStagedQuoteIdentities(model,ir,receipt.profiles[0],route,tariffOptions);
+					if(successor)directTickets[route]=perlDirectTicketContract(ir,clients["tariff-application.pl"].toString());
 					assert.deepEqual([model.sourceIdentity.sourceTreeSha256,model.sourceIdentity.exportConfigurationSha256,model.sourceIdentity.reviewedBindingIr?.sourceSha256??null],[f.identity.tree,f.identity.config,f.identity.review]);
 					assert.deepEqual(parse("binding-manifest").owned,m.ownedValues);
 					assert.deepEqual([m.ownedValues.bindingIrSha256,native.bindingIrSha256,native.runtimeIdentity],[model.bindingIrSha256,model.bindingIrSha256,p.runtimeIdentity]);
@@ -108,7 +109,7 @@ const result=await withBoundedCandidateArchive(uploads.control,null,16,async con
 	}
 	const comparison=tariffHash(c);checks.push("Verified two CPAN Tariff releases and all 32 installed applications: "+comparison);
 	assert.deepEqual(events.filter(s=>/^(first|second)\/(ordinary|reviewed) 5\.|^Verified two CPAN Tariff releases/u.test(s)),checks);
-	assert.deepEqual(await nativeArtifactPaths(control),paths.sort());return {comparison,facts,observations,clients:c.clients,...successor?{resolver}:{}};
+	assert.deepEqual(await nativeArtifactPaths(control),paths.sort());return {comparison,facts,observations,clients:c.clients,...successor?{resolver,directTickets}:{}};
 });
 const record={schemaVersion:1,scope:successor?"successor-stock-cpan-tariff":"installed-cpan-tariff",candidate,verifier:lane.verifier,...result,
 	hosted:{run:lane.run,job:lane.job,attempt:1,uploads:pins},log:sha256(log)};

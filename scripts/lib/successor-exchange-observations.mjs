@@ -1,5 +1,6 @@
 /** @file Reconstruct the installed Ticket observations from each independently replayed host group. */
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {fieldFiles} from "./candidate-managed-fields.mjs";
@@ -11,7 +12,20 @@ import {managedExchangeProducer,successorManagedFields} from "./successor-manage
 import {portableExchangeProducer,successorPortableFields} from "./successor-portable-exchange.mjs";
 
 const hash=o=>sha256(canonicalJson(o)),routes=["ordinary","reviewed"];
-const text=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
+// Normal (including shallow) checkouts already have the pinned bytes. Read the exact
+// Git object only if a later edit or sparse checkout means the file is no longer there.
+const text=(p,revision,expected)=>{
+	digest(expected);
+	try
+	{
+		const bytes=readFileSync(new URL("../../"+p,import.meta.url));
+		if(sha256(bytes)===expected)return bytes.toString("utf8");
+	}
+	catch(error)
+	{if(error.code!=="ENOENT")throw error;}
+	const blob=execFileSync("git",["show",revision+":"+p],{cwd: new URL("../../",import.meta.url)});
+	assert.equal(sha256(blob),expected,p);return blob.toString("utf8");
+};
 const authorSource="a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb";
 const digest=s=>assert.match(s,/^[0-9a-f]{64}$/u);
 export const exchangeReceiptPins={
@@ -82,15 +96,15 @@ export function successorExchangeObservation(family,r)
 	const input={scope: "same-job-"+scope,candidate: r.candidate,verifier,comparison: r.comparisons.author,packed: r.packed,...portable?{vendor: r.vendor}:{}};
 	digest(input.comparison);assert.equal(r.fields.parent,hash(input));assert.deepEqual(Object.keys(r.packed).sort(),routes);
 	const programs={},tickets={},product=p=>{
-		const path="tests/fixtures/"+p,value=text(path);assert.equal(sha256(value),r.inputs[path],path);return value;
+		const path="tests/fixtures/"+p;return text(path,r.candidate,r.inputs[path]);
 	};
 	for(const [h,file] of Object.entries(files))
 	{
-		programs[h]=text("scripts/fixtures/candidate-"+family+"-fields/"+file);
+		programs[h]=text("scripts/fixtures/candidate-"+family+"-fields/"+file,verifier,r.fields.sources[h]);
 		if(!portable)
 		{tickets[h]=product(exchangePrograms[h]);continue;}
 		const ext=portableExchangeHosts[h][1],src=name=>product("structured-types/tariff-"+name+"."+ext);
-		tickets[h]={application: src("application-function"),observer: src("incoming-observer"),tickets: h==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs"):src("ticket-application")};
+		tickets[h]={application: src("application-function"),observer: src("incoming-observer"),tickets: h==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs",verifier,portableRustSource):src("ticket-application")};
 	}
 	const rebuilt=(portable?successorPortableFields:successorManagedFields)(input,r.callers,r.fields.reports,programs,tickets);
 	assert.deepEqual(r.fields,{parent: hash(input),reports: r.fields.reports,...rebuilt});

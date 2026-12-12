@@ -5,8 +5,10 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {cpanMirrorEntries} from "../scripts/lib/successor-cpan-resolver.mjs";
-import {perlTariffProducer,successorPerlTariffPositions} from "../scripts/lib/successor-perl-tariff.mjs";
+import {perlDirectTicketContract,perlTariffProducer,successorPerlTariffPositions} from "../scripts/lib/successor-perl-tariff.mjs";
 import {successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
+import {leasedClosureFieldReviewedIr} from "./helpers/owned-aggregate-fixture.mjs";
+import {tariffOptions} from "../scripts/lib/candidate-perl-tariff.mjs";
 
 test("both Tariff builds use a stock component-only resolution tied to the exact XS traces on all four ABIs",()=>{
 	const path="docs/evidence/candidate-226b7fe8/perl-tariff.json";
@@ -17,6 +19,11 @@ test("both Tariff builds use a stock component-only resolution tied to the exact
 {if(e.code!=="ENOENT")throw e;r=JSON.parse(execFileSync("git",["show","HEAD:"+path]));}
 	assert.throws(()=>successorPerlTariffPositions(r));
 	r.candidate=successorNpmProduct;r.verifier=perlTariffProducer;r.scope="successor-stock-cpan-tariff";
+	const ir=leasedClosureFieldReviewedIr({staged: true,...tariffOptions}),caller=readFileSync(new URL("./fixtures/structured-types/tariff-application.pl",import.meta.url),"utf8");
+	const direct=perlDirectTicketContract(ir,caller);r.directTickets={ordinary: direct,reviewed: direct};
+	assert.throws(()=>perlDirectTicketContract(ir,caller.replace("ticket_serial($input)==$n","1")));
+	const lease=structuredClone(ir);lease.declarations.find(d=>d.id==="lean:Owned.newTicket").result.ownership="borrow";
+	assert.throws(()=>perlDirectTicketContract(lease,caller));
 	delete r.hosted.uploads["second-reviewed"];delete r.hosted.uploads["second-ordinary"];
 	const installer=sha256("test cpanm"),frontend=sha256("test frontend");
 	r.resolver={reports: {},packages: {},tools: [installer+"  /usr/bin/cpanm",frontend+"  /usr/share/perl5/App/cpanminus/script.pm"]};
@@ -34,7 +41,7 @@ test("both Tariff builds use a stock component-only resolution tied to the exact
 		const id=sha256(canonicalJson(report));r.resolver.packages[route]=pkgs;r.resolver.reports[id]=report;
 		for(const row of r.observations.filter(x=>x.route===route))row.resolution=id;
 	}
-	assert.equal(new Set(successorPerlTariffPositions(r)).size,20);
+	assert.equal(new Set(successorPerlTariffPositions(r)).size,24);
 	for(const mutate of [
 		x=>{x.observations.pop();}
 		, x=>{delete x.observations[0].resolution;}

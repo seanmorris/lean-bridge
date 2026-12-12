@@ -5,8 +5,29 @@ import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {installedPerlTariffPositions} from "./candidate-perl-tariff-cells.mjs";
 import {perlTariffModule} from "./candidate-perl-tariff.mjs";
 import {checkCpanResolution} from "./successor-perl-corpus.mjs";
+import {managedExchangeContract} from "./candidate-exchange-placements.mjs";
 
 export const perlTariffProducer="55e646acd4c08a48c1c469721824b6120b8260ce";
+/**
+ * Verify public calls on the Ticket itself, distinct from the callback argument and callback result.
+ *
+ * @param ir - Binding IR opened from the installed Tariff distribution.
+ * @param program - The pinned Perl application whose Ticket checkpoints were observed.
+ */
+export function perlDirectTicketContract(ir,program)
+{
+	const contract=managedExchangeContract(ir);
+	const markers=[
+		"for my $n (42,71)"
+		, "my $input=LeanBridge::TariffQuotes::new_ticket($n)"
+		, "my $reply=LeanBridge::TariffQuotes::new_ticket($n+1)"
+		, "LeanBridge::TariffQuotes::exchange_ticket($input,$cb)==$n+1"
+		, "LeanBridge::TariffQuotes::ticket_serial($input)==$n && LeanBridge::TariffQuotes::ticket_serial($recovery)==800"
+		, "$input->close; $reply->close; $recovery->close;"
+	];
+	for(const marker of markers)assert.ok(program.includes(marker),marker);
+	return {resource: contract.resource,make: contract.make,serial: contract.serial};
+}
 /**
  * Join each stock-CPAN installation to its route's original linked package set.
  *
@@ -29,6 +50,7 @@ export function successorPerlTariffPositions(r)
 	assert.equal(resolver.tools.length,2);
 	for(const route of routes)
 	{
+		assert.deepEqual(r.directTickets[route],{resource: "lean:Owned.Ticket",make: "lean:Owned.newTicket",serial: "lean:Owned.ticketSerial"});
 		for(const p of resolver.packages[route])assert.equal(p.artifacts[0].sha256,r.facts[route].packages[p.role].archive);
 	}
 	for(const x of r.observations)
@@ -38,5 +60,5 @@ export function successorPerlTariffPositions(r)
 		used.add(x.route+"/"+x.resolution);
 	}
 	assert.deepEqual(Object.keys(resolver.reports).sort(),[...new Set(r.observations.map(o=>o.resolution))].sort());
-	return keys;
+	return [...keys,...["ordinary-source","reviewed-ir"].flatMap(route=>["parameter","result"].map(site=>["perl","resource",route,site].join("/")))].sort();
 }
