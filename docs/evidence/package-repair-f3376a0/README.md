@@ -407,6 +407,13 @@ LEAN_BRIDGE_CHROMIUM=/usr/bin/chromium node scripts/replay-candidate-zend-worker
   --install-control "$PHP_WASM_0_1_0_TARBALL" "$EARLIER_PRODUCT" "$scratch/zend-control.json"
 ```
 
+The [repaired Zend worker job](https://github.com/seanmorris/lean-bridge/actions/runs/49036774655/job/150833393021) built the workshop, its reviewed counterpart and the sidekick twice. The [independent install receipt](zend-workers.json) covers **20 PHP-Wasm cases**. Both applications passed their embedded, Composer and Chromium calls, including callback failure and cleanup, before and after moving the installation. The repaired archives matched the earlier bytes. Reproduce using the repaired product checkout:
+
+```sh
+LEAN_BRIDGE_CHROMIUM=/usr/bin/chromium node scripts/replay-candidate-zend-workers.mjs \
+  --repair 49036774655 150833393021 "$PHP_WASM_0_1_0_TARBALL" "$PRODUCT" "$scratch/zend-workers.json"
+```
+
 PHP-Wasm is a separate distribution from native Composer. Before building its runtime, check that the repaired checkout produces the original weak and strict PHP programs on both author routes for all six suites:
 
 ```sh

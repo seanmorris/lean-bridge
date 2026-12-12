@@ -1,0 +1,1259 @@
+{
+  "applications": {
+    "ordinary": {
+      "installed": {
+        "composer": {
+          "direct": {
+            "example/php-sidekick": "1.0.0",
+            "example/php-workshop": "1.0.0"
+          },
+          "packages": {
+            "brick/math": {
+              "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+              "version": "1.0.0"
+            },
+            "example/php-sidekick": {
+              "shasum": "cebbf7faa2e887ed80bd8e088a95534f91f554eb",
+              "version": "1.0.0"
+            },
+            "example/php-workshop": {
+              "shasum": "c7f249020620693104b76c71d15f0a2b498421d4",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "npm": {
+          "direct": {
+            "@example/php-sidekick": "1.0.0",
+            "@example/php-workshop": "1.0.0"
+          },
+          "packages": {
+            "@example/php-sidekick": {
+              "archive": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "e80cef3ea0910e8353db3b0e86010446e5d96d287733ea611b594d5f48d65b59",
+              "integrity": "sha512-hzruVFa3hmW1enb8kriArKAZebX1dRLwqTiNK1PMMyYxu8zHin/TfIqp263CNJtKRXpEWpRYtQE4eHx2r2HuVw==",
+              "version": "1.0.0"
+            },
+            "@example/php-workshop": {
+              "archive": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "a3028631ea1e91047f0fa50fdfbab9fcf780e33c86c39e9ea436d4773117b252",
+              "integrity": "sha512-Y9b7Wwzn/MH78bZFiPxVriHjlafClWeTIwmklDSYmC0pWlatN5WWLHzFmMqPQLF13RMvyHCNGUZfvg00RdFIBw==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            }
+          }
+        }
+      },
+      "runs": {
+        "installed": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        },
+        "relocated": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        }
+      }
+    },
+    "reviewed": {
+      "installed": {
+        "composer": {
+          "direct": {
+            "example/php-sidekick": "1.0.0",
+            "example/php-workshop": "1.0.0"
+          },
+          "packages": {
+            "brick/math": {
+              "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+              "version": "1.0.0"
+            },
+            "example/php-sidekick": {
+              "shasum": "cebbf7faa2e887ed80bd8e088a95534f91f554eb",
+              "version": "1.0.0"
+            },
+            "example/php-workshop": {
+              "shasum": "f6ba847f64cd764b0530f6ea0eb4736c991f3fd0",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "npm": {
+          "direct": {
+            "@example/php-sidekick": "1.0.0",
+            "@example/php-workshop": "1.0.0"
+          },
+          "packages": {
+            "@example/php-sidekick": {
+              "archive": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "e80cef3ea0910e8353db3b0e86010446e5d96d287733ea611b594d5f48d65b59",
+              "integrity": "sha512-hzruVFa3hmW1enb8kriArKAZebX1dRLwqTiNK1PMMyYxu8zHin/TfIqp263CNJtKRXpEWpRYtQE4eHx2r2HuVw==",
+              "version": "1.0.0"
+            },
+            "@example/php-workshop": {
+              "archive": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "2783199b3026772ca6c263faf77b698ac868e5e3ba8ca0ee93a1f832ff84d337",
+              "integrity": "sha512-0twaZvy3SABf6LsNrLEb98v2cYwy5kABA3wZTTC0GHnR8sH29N4wfYDFuwzSGPRKG7C4j679lZj0UrJXBoU9fA==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            }
+          }
+        }
+      },
+      "runs": {
+        "installed": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        },
+        "relocated": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        }
+      }
+    }
+  },
+  "archives": {
+    "ordinary": {
+      "binding": "f6638b6db37a5b8b820b957c68e2fb19c261a00c94bf27be299d2b6c20f1235e",
+      "compiler": "f5ebe6baf079fc234c6dd3b892359b806c5e71d1eae1de599dbdc331c64edc4a",
+      "config": "55336a15a29b1f6b68fe3464938214f9aa6bbc481ff6debf296be0f0c3c1da1f",
+      "core": "7e86da1647942934837981a5b8e004567d8d1fbda61cc18e329553bb4856cd22",
+      "hosts": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+      "identity": "ea9f85c73c15dfc78a4e53aac13645aaf5c786fc1baac151956f5e8f7c5d1ff3",
+      "ir": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+      "receipt": "c479aad02b99b0a4d8b9ee338198dcc279a55135fd56886456e757bbccde5c06",
+      "review": null,
+      "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+      "sites": {
+        "checked": {
+          "effect": "EIO",
+          "errors": [
+            "error:EIO.Workshop.checked"
+          ],
+          "id": "lean:Workshop.checked",
+          "mode": "promise"
+        },
+        "either": {
+          "effect": "pure",
+          "errors": [],
+          "id": "lean:Workshop.either",
+          "mode": "promise"
+        },
+        "faulty": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.faulty",
+          "mode": "promise"
+        },
+        "openBroken": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:AsyncStep.Workshop.openBroken"
+          ],
+          "id": "lean:Workshop.openBroken",
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Workshop.closeBroken",
+            "next": "Workshop.pullBroken",
+            "open": "Workshop.openBroken"
+          }
+        },
+        "openCursor": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:AsyncStep.Workshop.openCursor"
+          ],
+          "id": "lean:Workshop.openCursor",
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Workshop.close",
+            "next": "Workshop.pull",
+            "open": "Workshop.openCursor"
+          }
+        },
+        "prepare": {
+          "effect": "IO",
+          "errors": [
+            "error:IO.Error",
+            "error:PhpCallbackException",
+            "error:TaskIO.Error"
+          ],
+          "id": "lean:Workshop.prepare",
+          "mode": "promise"
+        },
+        "read": {
+          "effect": "IO",
+          "errors": [
+            "error:IO.Error",
+            "error:PhpHostException"
+          ],
+          "id": "lean:Workshop.read",
+          "mode": "value"
+        },
+        "relay": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.relay",
+          "mode": "promise"
+        },
+        "sameBox": {
+          "effect": "IO",
+          "id": "lean:Workshop.sameBox",
+          "mode": "value"
+        },
+        "select": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.select",
+          "mode": "promise"
+        }
+      },
+      "tree": "2e412dee7b10bfb295f9cfcb59e8dd4ca0bdb4db59d83dff169fe0bf66e78a90"
+    },
+    "peer": {
+      "binding": "9e2cfb7d09de03ae0f464b8000ee2b5c695d53ff4efa0199864a03f495b0fec9",
+      "compiler": "1166bdd5403d025dc6cd31c9ab1fa33d663b7f34a9c42c4fea9fad96acf4c11a",
+      "config": "f05801d89bfbb2db1f6eebb8de1f19366109dcfb02ced263911f0bf918be14fe",
+      "core": "de20122b2e61d17b8394a198b6234dff6335745bae83e6376ee4d46adaa4909a",
+      "hosts": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+      "identity": "36055f740553b6d2f4a2eff9087fa26f2e04881da0dbee4250ea82980d28ec82",
+      "ir": "6d17bb5947111d4d637d608101609812a73bd6024a0e9033f4090050b8ca31a2",
+      "receipt": "6b02983117047ddc4f1b7e25b9954fdc766d98cab970cffd2d8e14876cabf4b3",
+      "review": null,
+      "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+      "sites": {
+        "checked": {
+          "effect": "EIO",
+          "errors": [
+            "error:EIO.Workshop.checked"
+          ],
+          "id": "lean:Workshop.checked",
+          "mode": "promise"
+        },
+        "either": {
+          "effect": "pure",
+          "errors": [],
+          "id": "lean:Workshop.either",
+          "mode": "promise"
+        },
+        "faulty": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.faulty",
+          "mode": "promise"
+        },
+        "openBroken": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:AsyncStep.Workshop.openBroken"
+          ],
+          "id": "lean:Workshop.openBroken",
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Workshop.closeBroken",
+            "next": "Workshop.pullBroken",
+            "open": "Workshop.openBroken"
+          }
+        },
+        "openCursor": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:AsyncStep.Workshop.openCursor"
+          ],
+          "id": "lean:Workshop.openCursor",
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Workshop.close",
+            "next": "Workshop.pull",
+            "open": "Workshop.openCursor"
+          }
+        },
+        "prepare": {
+          "effect": "IO",
+          "errors": [
+            "error:IO.Error",
+            "error:PhpCallbackException",
+            "error:TaskIO.Error"
+          ],
+          "id": "lean:Workshop.prepare",
+          "mode": "promise"
+        },
+        "read": {
+          "effect": "IO",
+          "errors": [
+            "error:IO.Error",
+            "error:PhpHostException"
+          ],
+          "id": "lean:Workshop.read",
+          "mode": "value"
+        },
+        "relay": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.relay",
+          "mode": "promise"
+        },
+        "sameBox": {
+          "effect": "IO",
+          "id": "lean:Workshop.sameBox",
+          "mode": "value"
+        },
+        "select": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.select",
+          "mode": "promise"
+        }
+      },
+      "tree": "bd0af070cc91b3fe1676e77c41c8c5ed2a18e877a64fb45242ef697943690082"
+    },
+    "reviewed": {
+      "binding": "f6638b6db37a5b8b820b957c68e2fb19c261a00c94bf27be299d2b6c20f1235e",
+      "compiler": "2292f6405569f420e5423db206a7602d835d2da2cc09acd05eb39342559c8055",
+      "config": "ad3937c39f7093dd0f7eb085aff29464efafc744b183a4cb9ea1d751f40e9b6b",
+      "core": "c480c6aa11c467a2e47924fda2de33c9337a93b5e0443dc03483a733660bce71",
+      "hosts": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+      "identity": "d7d6c18675372d7e7520d296f28c3ddcf72217b04e925e5105bbc2741072e8ce",
+      "ir": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+      "receipt": "9a3421e73b2d41d3e9b7e93c969bbf54e211c95452a0637b099dbf83c7a4ba26",
+      "review": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+      "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+      "sites": {
+        "checked": {
+          "effect": "EIO",
+          "errors": [
+            "error:EIO.Workshop.checked"
+          ],
+          "id": "lean:Workshop.checked",
+          "mode": "promise"
+        },
+        "either": {
+          "effect": "pure",
+          "errors": [],
+          "id": "lean:Workshop.either",
+          "mode": "promise"
+        },
+        "faulty": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.faulty",
+          "mode": "promise"
+        },
+        "openBroken": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:AsyncStep.Workshop.openBroken"
+          ],
+          "id": "lean:Workshop.openBroken",
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Workshop.closeBroken",
+            "next": "Workshop.pullBroken",
+            "open": "Workshop.openBroken"
+          }
+        },
+        "openCursor": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:AsyncStep.Workshop.openCursor"
+          ],
+          "id": "lean:Workshop.openCursor",
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Workshop.close",
+            "next": "Workshop.pull",
+            "open": "Workshop.openCursor"
+          }
+        },
+        "prepare": {
+          "effect": "IO",
+          "errors": [
+            "error:IO.Error",
+            "error:PhpCallbackException",
+            "error:TaskIO.Error"
+          ],
+          "id": "lean:Workshop.prepare",
+          "mode": "promise"
+        },
+        "read": {
+          "effect": "IO",
+          "errors": [
+            "error:IO.Error",
+            "error:PhpHostException"
+          ],
+          "id": "lean:Workshop.read",
+          "mode": "value"
+        },
+        "relay": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.relay",
+          "mode": "promise"
+        },
+        "sameBox": {
+          "effect": "IO",
+          "id": "lean:Workshop.sameBox",
+          "mode": "value"
+        },
+        "select": {
+          "effect": "BaseIO",
+          "errors": [
+            "error:TaskIO.Error",
+            "error:PhpCallbackException"
+          ],
+          "id": "lean:Workshop.select",
+          "mode": "promise"
+        }
+      },
+      "tree": "64c48dfa0c4a36b311b823a8c928191c1869d8ee259405fe931e435c37a2aba4"
+    }
+  },
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "captures": [
+    {
+      "builds": [
+        {
+          "author": "f90c4ef0e59a43229126422541991571c28d16827b501ec4d88c7f10dcc80abd",
+          "binding": "9e2cfb7d09de03ae0f464b8000ee2b5c695d53ff4efa0199864a03f495b0fec9",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "inventory": "c39fa0442543f70d19baba5edcad02e3cdeed7f980c6963e7957c2fcf7cc59e2",
+          "output": "c7e219aebb44ef12ea711757e87c9afa9931f85a4e24fe918ea3b694ce42e63e",
+          "packages": [
+            {
+              "name": "example/php-sidekick",
+              "role": "api",
+              "sha256": "c20a5b5925ae8d66d9fa1fbe9ab94dbebe1dfee40294f6a3fc4315735d3ff2bd"
+            },
+            {
+              "name": "@example/php-sidekick",
+              "role": "component",
+              "sha256": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091"
+            },
+            {
+              "name": "@lean-bridge/runtime",
+              "role": "runtime",
+              "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+            }
+          ],
+          "profile": "php-wasm-threaded-task-v1",
+          "receipt": "6b02983117047ddc4f1b7e25b9954fdc766d98cab970cffd2d8e14876cabf4b3",
+          "review": null,
+          "route": "peer",
+          "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+          "targets": [
+            "php-wasm"
+          ],
+          "tree": "bd0af070cc91b3fe1676e77c41c8c5ed2a18e877a64fb45242ef697943690082"
+        },
+        {
+          "author": "d7e0df3eb421e870b5257f0b4df18a51c3f31c6edda0d307a20572e85ea7d241",
+          "binding": "f6638b6db37a5b8b820b957c68e2fb19c261a00c94bf27be299d2b6c20f1235e",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "inventory": "c39fa0442543f70d19baba5edcad02e3cdeed7f980c6963e7957c2fcf7cc59e2",
+          "output": "a68b8a47ccbce287a8f750b68c2b11fe16eb63f01cd289f16a637044bbeefdc6",
+          "packages": [
+            {
+              "name": "example/php-workshop",
+              "role": "api",
+              "sha256": "b3ca0c83b1a06d6bba9551112a03d6249de527475506182b876f9adaa1bd81f2"
+            },
+            {
+              "name": "@example/php-workshop",
+              "role": "component",
+              "sha256": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9"
+            },
+            {
+              "name": "@lean-bridge/runtime",
+              "role": "runtime",
+              "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+            }
+          ],
+          "profile": "php-wasm-threaded-task-v1",
+          "receipt": "c479aad02b99b0a4d8b9ee338198dcc279a55135fd56886456e757bbccde5c06",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+          "targets": [
+            "php-wasm"
+          ],
+          "tree": "2e412dee7b10bfb295f9cfcb59e8dd4ca0bdb4db59d83dff169fe0bf66e78a90"
+        },
+        {
+          "author": "33a1695c113b3d1cbf09ca82cd0978a78eb745750452a1c0ecc1bec1bb685e9e",
+          "binding": "f6638b6db37a5b8b820b957c68e2fb19c261a00c94bf27be299d2b6c20f1235e",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "inventory": "c39fa0442543f70d19baba5edcad02e3cdeed7f980c6963e7957c2fcf7cc59e2",
+          "output": "10ad8ccf6dccb1499a69d1eb4a9dfd1e905dac09ca6aa53f2a97df01f4978963",
+          "packages": [
+            {
+              "name": "example/php-workshop",
+              "role": "api",
+              "sha256": "aae077525ad0dc4ed613f0b9a94655e7ecbc266ae82a2e1fba720c7a4c18cbd1"
+            },
+            {
+              "name": "@example/php-workshop",
+              "role": "component",
+              "sha256": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215"
+            },
+            {
+              "name": "@lean-bridge/runtime",
+              "role": "runtime",
+              "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+            }
+          ],
+          "profile": "php-wasm-threaded-task-v1",
+          "receipt": "9a3421e73b2d41d3e9b7e93c969bbf54e211c95452a0637b099dbf83c7a4ba26",
+          "review": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+          "route": "reviewed",
+          "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+          "targets": [
+            "php-wasm"
+          ],
+          "tree": "64c48dfa0c4a36b311b823a8c928191c1869d8ee259405fe931e435c37a2aba4"
+        }
+      ],
+      "pass": "first"
+    },
+    {
+      "builds": [
+        {
+          "author": "6482e44686a1e8211f6531c96e151aad8cbc4d9ffdc046addf2e1dbb92d29e31",
+          "binding": "9e2cfb7d09de03ae0f464b8000ee2b5c695d53ff4efa0199864a03f495b0fec9",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "inventory": "c39fa0442543f70d19baba5edcad02e3cdeed7f980c6963e7957c2fcf7cc59e2",
+          "output": "300d55e7cce4c89e1c485a1adc51e57327ab3dcb89e1b1f53603f6d62904ec25",
+          "packages": [
+            {
+              "name": "example/php-sidekick",
+              "role": "api",
+              "sha256": "c20a5b5925ae8d66d9fa1fbe9ab94dbebe1dfee40294f6a3fc4315735d3ff2bd"
+            },
+            {
+              "name": "@example/php-sidekick",
+              "role": "component",
+              "sha256": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091"
+            },
+            {
+              "name": "@lean-bridge/runtime",
+              "role": "runtime",
+              "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+            }
+          ],
+          "profile": "php-wasm-threaded-task-v1",
+          "receipt": "6b02983117047ddc4f1b7e25b9954fdc766d98cab970cffd2d8e14876cabf4b3",
+          "review": null,
+          "route": "peer",
+          "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+          "targets": [
+            "php-wasm"
+          ],
+          "tree": "bd0af070cc91b3fe1676e77c41c8c5ed2a18e877a64fb45242ef697943690082"
+        },
+        {
+          "author": "ba991faea898fa8052a8de15f0d715e24b6e8f6f9510b8c8ac67eb97e3d1a911",
+          "binding": "f6638b6db37a5b8b820b957c68e2fb19c261a00c94bf27be299d2b6c20f1235e",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "inventory": "c39fa0442543f70d19baba5edcad02e3cdeed7f980c6963e7957c2fcf7cc59e2",
+          "output": "a0f6b912e0dd76bab8195163075d2b3011854d5d34b889fe1774a6b8a9e43546",
+          "packages": [
+            {
+              "name": "example/php-workshop",
+              "role": "api",
+              "sha256": "b3ca0c83b1a06d6bba9551112a03d6249de527475506182b876f9adaa1bd81f2"
+            },
+            {
+              "name": "@example/php-workshop",
+              "role": "component",
+              "sha256": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9"
+            },
+            {
+              "name": "@lean-bridge/runtime",
+              "role": "runtime",
+              "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+            }
+          ],
+          "profile": "php-wasm-threaded-task-v1",
+          "receipt": "c479aad02b99b0a4d8b9ee338198dcc279a55135fd56886456e757bbccde5c06",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+          "targets": [
+            "php-wasm"
+          ],
+          "tree": "2e412dee7b10bfb295f9cfcb59e8dd4ca0bdb4db59d83dff169fe0bf66e78a90"
+        },
+        {
+          "author": "594014bb633ea16a508403bcce27fa7dd90cb3337d5bb1f944d9e8a31b2ec6ca",
+          "binding": "f6638b6db37a5b8b820b957c68e2fb19c261a00c94bf27be299d2b6c20f1235e",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "inventory": "c39fa0442543f70d19baba5edcad02e3cdeed7f980c6963e7957c2fcf7cc59e2",
+          "output": "9bec051178e042b1b1edab0e65c59168d9b3d9d231bdd5407a4e02417ffa5515",
+          "packages": [
+            {
+              "name": "example/php-workshop",
+              "role": "api",
+              "sha256": "aae077525ad0dc4ed613f0b9a94655e7ecbc266ae82a2e1fba720c7a4c18cbd1"
+            },
+            {
+              "name": "@example/php-workshop",
+              "role": "component",
+              "sha256": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215"
+            },
+            {
+              "name": "@lean-bridge/runtime",
+              "role": "runtime",
+              "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+            }
+          ],
+          "profile": "php-wasm-threaded-task-v1",
+          "receipt": "9a3421e73b2d41d3e9b7e93c969bbf54e211c95452a0637b099dbf83c7a4ba26",
+          "review": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+          "route": "reviewed",
+          "runtime": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+          "targets": [
+            "php-wasm"
+          ],
+          "tree": "64c48dfa0c4a36b311b823a8c928191c1869d8ee259405fe931e435c37a2aba4"
+        }
+      ],
+      "pass": "second"
+    }
+  ],
+  "comparison": "26effe9a993bc12aa59b143c8f4cca31040ccd9e63dce7997661a37c6acbc7bc",
+  "engine": {
+    "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+    "version": "0.1.0"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 150833393021,
+    "run": 49036774655,
+    "uploads": {
+      "control": {
+        "bytes": 10252,
+        "digest": "sha256:14932ae384a3b8ee6cb53c2012b55824a3a3e59c007cd1e8fff41ec177d0c232",
+        "upload": 16644110039
+      },
+      "first": {
+        "bytes": 2774339,
+        "digest": "sha256:03bbd26ba8121cff77c7557ead68690dd575234da193986c9cfe193847e94522",
+        "upload": 16643199951
+      },
+      "second": {
+        "bytes": 2774339,
+        "digest": "sha256:e883e87c4de21b041636a9fe5e76284c68ceb93810249a9488b64981646aa544",
+        "upload": 16643522917
+      }
+    }
+  },
+  "installed": {
+    "ordinary": {
+      "installed": {
+        "composer": {
+          "direct": {
+            "example/php-sidekick": "1.0.0",
+            "example/php-workshop": "1.0.0"
+          },
+          "packages": {
+            "brick/math": {
+              "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+              "version": "1.0.0"
+            },
+            "example/php-sidekick": {
+              "shasum": "cebbf7faa2e887ed80bd8e088a95534f91f554eb",
+              "version": "1.0.0"
+            },
+            "example/php-workshop": {
+              "shasum": "c7f249020620693104b76c71d15f0a2b498421d4",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "npm": {
+          "direct": {
+            "@example/php-sidekick": "1.0.0",
+            "@example/php-workshop": "1.0.0",
+            "php-wasm": "0.1.0"
+          },
+          "packages": {
+            "@example/php-sidekick": {
+              "archive": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "e80cef3ea0910e8353db3b0e86010446e5d96d287733ea611b594d5f48d65b59",
+              "integrity": "sha512-hzruVFa3hmW1enb8kriArKAZebX1dRLwqTiNK1PMMyYxu8zHin/TfIqp263CNJtKRXpEWpRYtQE4eHx2r2HuVw==",
+              "version": "1.0.0"
+            },
+            "@example/php-workshop": {
+              "archive": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "a3028631ea1e91047f0fa50fdfbab9fcf780e33c86c39e9ea436d4773117b252",
+              "integrity": "sha512-Y9b7Wwzn/MH78bZFiPxVriHjlafClWeTIwmklDSYmC0pWlatN5WWLHzFmMqPQLF13RMvyHCNGUZfvg00RdFIBw==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "php-wasm": {
+              "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+              "dependencies": {},
+              "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+              "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+              "version": "0.1.0"
+            }
+          }
+        }
+      },
+      "runs": {
+        "installed": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        },
+        "relocated": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        }
+      }
+    },
+    "reviewed": {
+      "installed": {
+        "composer": {
+          "direct": {
+            "example/php-sidekick": "1.0.0",
+            "example/php-workshop": "1.0.0"
+          },
+          "packages": {
+            "brick/math": {
+              "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+              "version": "1.0.0"
+            },
+            "example/php-sidekick": {
+              "shasum": "cebbf7faa2e887ed80bd8e088a95534f91f554eb",
+              "version": "1.0.0"
+            },
+            "example/php-workshop": {
+              "shasum": "f6ba847f64cd764b0530f6ea0eb4736c991f3fd0",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "npm": {
+          "direct": {
+            "@example/php-sidekick": "1.0.0",
+            "@example/php-workshop": "1.0.0",
+            "php-wasm": "0.1.0"
+          },
+          "packages": {
+            "@example/php-sidekick": {
+              "archive": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "e80cef3ea0910e8353db3b0e86010446e5d96d287733ea611b594d5f48d65b59",
+              "integrity": "sha512-hzruVFa3hmW1enb8kriArKAZebX1dRLwqTiNK1PMMyYxu8zHin/TfIqp263CNJtKRXpEWpRYtQE4eHx2r2HuVw==",
+              "version": "1.0.0"
+            },
+            "@example/php-workshop": {
+              "archive": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "2783199b3026772ca6c263faf77b698ac868e5e3ba8ca0ee93a1f832ff84d337",
+              "integrity": "sha512-0twaZvy3SABf6LsNrLEb98v2cYwy5kABA3wZTTC0GHnR8sH29N4wfYDFuwzSGPRKG7C4j679lZj0UrJXBoU9fA==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "php-wasm": {
+              "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+              "dependencies": {},
+              "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+              "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+              "version": "0.1.0"
+            }
+          }
+        }
+      },
+      "runs": {
+        "installed": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        },
+        "relocated": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        }
+      }
+    }
+  },
+  "log": "db49e19a10d5c1f3aac4b9cc67f63cbfc5a480d83f630ade0df30910c2c77008",
+  "rows": {
+    "ordinary": {
+      "consumer": {
+        "installed": {
+          "composer": {
+            "direct": {
+              "example/php-sidekick": "1.0.0",
+              "example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "brick/math": {
+                "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                "version": "1.0.0"
+              },
+              "example/php-sidekick": {
+                "shasum": "cebbf7faa2e887ed80bd8e088a95534f91f554eb",
+                "version": "1.0.0"
+              },
+              "example/php-workshop": {
+                "shasum": "c7f249020620693104b76c71d15f0a2b498421d4",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "npm": {
+            "direct": {
+              "@example/php-sidekick": "1.0.0",
+              "@example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "@example/php-sidekick": {
+                "archive": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "e80cef3ea0910e8353db3b0e86010446e5d96d287733ea611b594d5f48d65b59",
+                "integrity": "sha512-hzruVFa3hmW1enb8kriArKAZebX1dRLwqTiNK1PMMyYxu8zHin/TfIqp263CNJtKRXpEWpRYtQE4eHx2r2HuVw==",
+                "version": "1.0.0"
+              },
+              "@example/php-workshop": {
+                "archive": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "a3028631ea1e91047f0fa50fdfbab9fcf780e33c86c39e9ea436d4773117b252",
+                "integrity": "sha512-Y9b7Wwzn/MH78bZFiPxVriHjlafClWeTIwmklDSYmC0pWlatN5WWLHzFmMqPQLF13RMvyHCNGUZfvg00RdFIBw==",
+                "version": "1.0.0"
+              },
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              }
+            }
+          }
+        },
+        "runs": {
+          "installed": {
+            "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "trap": "callback trap preserved; peer refused; new work refused"
+          },
+          "relocated": {
+            "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "trap": "callback trap preserved; peer refused; new work refused"
+          }
+        }
+      },
+      "identity": {
+        "config": "55336a15a29b1f6b68fe3464938214f9aa6bbc481ff6debf296be0f0c3c1da1f",
+        "hosts": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+        "tree": "2e412dee7b10bfb295f9cfcb59e8dd4ca0bdb4db59d83dff169fe0bf66e78a90"
+      },
+      "ir": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+      "original": {
+        "executions": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        },
+        "packages": [
+          {
+            "packages": [
+              {
+                "name": "example/php-sidekick",
+                "role": "api",
+                "sha256": "c20a5b5925ae8d66d9fa1fbe9ab94dbebe1dfee40294f6a3fc4315735d3ff2bd"
+              },
+              {
+                "name": "@example/php-sidekick",
+                "role": "component",
+                "sha256": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091"
+              },
+              {
+                "name": "@lean-bridge/runtime",
+                "role": "runtime",
+                "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+              }
+            ],
+            "receipt": "6b02983117047ddc4f1b7e25b9954fdc766d98cab970cffd2d8e14876cabf4b3",
+            "route": "peer"
+          },
+          {
+            "packages": [
+              {
+                "name": "example/php-workshop",
+                "role": "api",
+                "sha256": "b3ca0c83b1a06d6bba9551112a03d6249de527475506182b876f9adaa1bd81f2"
+              },
+              {
+                "name": "@example/php-workshop",
+                "role": "component",
+                "sha256": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9"
+              },
+              {
+                "name": "@lean-bridge/runtime",
+                "role": "runtime",
+                "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+              }
+            ],
+            "receipt": "c479aad02b99b0a4d8b9ee338198dcc279a55135fd56886456e757bbccde5c06",
+            "route": "ordinary"
+          }
+        ],
+        "route": "ordinary",
+        "sources": {
+          "installed-realms.mjs": "2541dab75224e5b86c9be7c0bb84637d5bc5cdb3f218710388ea6636cbe9bb24",
+          "installed.mjs": "107b28c979947fc81d6c8b1484ec11c5b37d6bf4f37db15a6c9c96ed8b75bbc4",
+          "zend-functions.php": "5ec234c3fe10d43e3784fb297fde92a614f3412b9204d916420b34de15b786f2",
+          "zend-installed.php": "39495dd7bf4efe7c2998c3a24b36b3e5d122b3bcfa032ddd506d77a2ba3eb6a6"
+        }
+      },
+      "packages": [
+        {
+          "name": "example/php-workshop",
+          "role": "api",
+          "sha256": "b3ca0c83b1a06d6bba9551112a03d6249de527475506182b876f9adaa1bd81f2"
+        },
+        {
+          "name": "@example/php-workshop",
+          "role": "component",
+          "sha256": "e4ad701c0974510c40cfb8ec836a464d84746e1d3cfda6ac201f687fd6cbf2d9"
+        },
+        {
+          "name": "@lean-bridge/runtime",
+          "role": "runtime",
+          "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+        }
+      ],
+      "receipt": "c479aad02b99b0a4d8b9ee338198dcc279a55135fd56886456e757bbccde5c06"
+    },
+    "peer": {
+      "identity": {
+        "config": "f05801d89bfbb2db1f6eebb8de1f19366109dcfb02ced263911f0bf918be14fe",
+        "hosts": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+        "tree": "bd0af070cc91b3fe1676e77c41c8c5ed2a18e877a64fb45242ef697943690082"
+      },
+      "ir": "6d17bb5947111d4d637d608101609812a73bd6024a0e9033f4090050b8ca31a2",
+      "packages": [
+        {
+          "name": "example/php-sidekick",
+          "role": "api",
+          "sha256": "c20a5b5925ae8d66d9fa1fbe9ab94dbebe1dfee40294f6a3fc4315735d3ff2bd"
+        },
+        {
+          "name": "@example/php-sidekick",
+          "role": "component",
+          "sha256": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091"
+        },
+        {
+          "name": "@lean-bridge/runtime",
+          "role": "runtime",
+          "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+        }
+      ],
+      "receipt": "6b02983117047ddc4f1b7e25b9954fdc766d98cab970cffd2d8e14876cabf4b3"
+    },
+    "reviewed": {
+      "consumer": {
+        "installed": {
+          "composer": {
+            "direct": {
+              "example/php-sidekick": "1.0.0",
+              "example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "brick/math": {
+                "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                "version": "1.0.0"
+              },
+              "example/php-sidekick": {
+                "shasum": "cebbf7faa2e887ed80bd8e088a95534f91f554eb",
+                "version": "1.0.0"
+              },
+              "example/php-workshop": {
+                "shasum": "f6ba847f64cd764b0530f6ea0eb4736c991f3fd0",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "npm": {
+            "direct": {
+              "@example/php-sidekick": "1.0.0",
+              "@example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "@example/php-sidekick": {
+                "archive": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "e80cef3ea0910e8353db3b0e86010446e5d96d287733ea611b594d5f48d65b59",
+                "integrity": "sha512-hzruVFa3hmW1enb8kriArKAZebX1dRLwqTiNK1PMMyYxu8zHin/TfIqp263CNJtKRXpEWpRYtQE4eHx2r2HuVw==",
+                "version": "1.0.0"
+              },
+              "@example/php-workshop": {
+                "archive": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "2783199b3026772ca6c263faf77b698ac868e5e3ba8ca0ee93a1f832ff84d337",
+                "integrity": "sha512-0twaZvy3SABf6LsNrLEb98v2cYwy5kABA3wZTTC0GHnR8sH29N4wfYDFuwzSGPRKG7C4j679lZj0UrJXBoU9fA==",
+                "version": "1.0.0"
+              },
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              }
+            }
+          }
+        },
+        "runs": {
+          "installed": {
+            "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "trap": "callback trap preserved; peer refused; new work refused"
+          },
+          "relocated": {
+            "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+            "trap": "callback trap preserved; peer refused; new work refused"
+          }
+        }
+      },
+      "identity": {
+        "config": "ad3937c39f7093dd0f7eb085aff29464efafc744b183a4cb9ea1d751f40e9b6b",
+        "hosts": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+        "tree": "64c48dfa0c4a36b311b823a8c928191c1869d8ee259405fe931e435c37a2aba4"
+      },
+      "ir": "a42191ffd91ff49ef58d2ecc3b2a4da37631963ec20a16833b9e2da2c4c5477c",
+      "original": {
+        "executions": {
+          "chromium": "Chromium: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "composer": "composer: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "embedded": "embedded: PHP Zend API: installed class bindings, typed errors, scoped cancellation and cursors passed; zero live owners",
+          "trap": "callback trap preserved; peer refused; new work refused"
+        },
+        "packages": [
+          {
+            "packages": [
+              {
+                "name": "example/php-sidekick",
+                "role": "api",
+                "sha256": "c20a5b5925ae8d66d9fa1fbe9ab94dbebe1dfee40294f6a3fc4315735d3ff2bd"
+              },
+              {
+                "name": "@example/php-sidekick",
+                "role": "component",
+                "sha256": "268f64ae8ed16bd6810029b6b82fe68d3340e6e8719b4c092d36e6b52e205091"
+              },
+              {
+                "name": "@lean-bridge/runtime",
+                "role": "runtime",
+                "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+              }
+            ],
+            "receipt": "6b02983117047ddc4f1b7e25b9954fdc766d98cab970cffd2d8e14876cabf4b3",
+            "route": "peer"
+          },
+          {
+            "packages": [
+              {
+                "name": "example/php-workshop",
+                "role": "api",
+                "sha256": "aae077525ad0dc4ed613f0b9a94655e7ecbc266ae82a2e1fba720c7a4c18cbd1"
+              },
+              {
+                "name": "@example/php-workshop",
+                "role": "component",
+                "sha256": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215"
+              },
+              {
+                "name": "@lean-bridge/runtime",
+                "role": "runtime",
+                "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+              }
+            ],
+            "receipt": "9a3421e73b2d41d3e9b7e93c969bbf54e211c95452a0637b099dbf83c7a4ba26",
+            "route": "reviewed"
+          }
+        ],
+        "route": "reviewed",
+        "sources": {
+          "installed-realms.mjs": "2541dab75224e5b86c9be7c0bb84637d5bc5cdb3f218710388ea6636cbe9bb24",
+          "installed.mjs": "107b28c979947fc81d6c8b1484ec11c5b37d6bf4f37db15a6c9c96ed8b75bbc4",
+          "zend-functions.php": "5ec234c3fe10d43e3784fb297fde92a614f3412b9204d916420b34de15b786f2",
+          "zend-installed.php": "39495dd7bf4efe7c2998c3a24b36b3e5d122b3bcfa032ddd506d77a2ba3eb6a6"
+        }
+      },
+      "packages": [
+        {
+          "name": "example/php-workshop",
+          "role": "api",
+          "sha256": "aae077525ad0dc4ed613f0b9a94655e7ecbc266ae82a2e1fba720c7a4c18cbd1"
+        },
+        {
+          "name": "@example/php-workshop",
+          "role": "component",
+          "sha256": "c0e561fef65aa470c9060eee25a50a1fe90d118e9eddae064f3fb4a80caaf215"
+        },
+        {
+          "name": "@lean-bridge/runtime",
+          "role": "runtime",
+          "sha256": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98"
+        }
+      ],
+      "receipt": "9a3421e73b2d41d3e9b7e93c969bbf54e211c95452a0637b099dbf83c7a4ba26"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "repaired-installed-zend-workers",
+  "sources": {
+    "tests/fixtures/c-host-closures/Closures.lean": "a467f0038fb639129cac3e602fb3c68e9f4c277c474d9bd8b6959bf9fe6a93bd",
+    "tests/fixtures/php-host-tasks/Workshop.lean": "b843b44a696fbcf30a973daff41f37984b9f4e7998c44ccbd7d1679422af346a",
+    "tests/fixtures/php-host-tasks/lean-bridge.exports.json": "8949070d3200ff6c392914dcabd706192cd479a6b7bfd968190725255e733d63",
+    "tests/fixtures/php-wasm-task-owner/ZendMembers.lean": "e61e835345c2f6668824b5d09d30bbb012dad53ded5c8ba053ff90cf3b028dc9",
+    "tests/fixtures/php-wasm-task-owner/installed-realms.mjs": "2541dab75224e5b86c9be7c0bb84637d5bc5cdb3f218710388ea6636cbe9bb24",
+    "tests/fixtures/php-wasm-task-owner/installed.mjs": "107b28c979947fc81d6c8b1484ec11c5b37d6bf4f37db15a6c9c96ed8b75bbc4",
+    "tests/fixtures/php-wasm-task-owner/trap.mjs": "56e81b34272fedffb01f0862107b7219bf54c079206f8338d24351ab6fd0d22d",
+    "tests/fixtures/php-wasm-task-owner/zend-functions.php": "5ec234c3fe10d43e3784fb297fde92a614f3412b9204d916420b34de15b786f2",
+    "tests/fixtures/php-wasm-task-owner/zend-installed.php": "39495dd7bf4efe7c2998c3a24b36b3e5d122b3bcfa032ddd506d77a2ba3eb6a6",
+    "tests/fixtures/php-wasm-task-owner/zend-trap.php": "da39424875aa1e04adbeada71ed65b0ba575d42893c9b8a51245807819a9dcf9",
+    "tests/helpers/javascript-wasm-installed-browser.mjs": "af3df02786f0a3b9feb8e7f3d4482ff1c6c401e1071cc7dbadc5ed448610dcc8",
+    "tests/helpers/php-wasm-task-browser.mjs": "8bf05b88fc5d48be570d51bc2c5bd1f869eb2776b2d288c1b11c63fbab249437",
+    "tests/helpers/php-wasm-task-installed.mjs": "abfb0a00c981cf57b3f02147b560276030e76f5d4feea53bc4e9f66fdf33066f",
+    "tests/helpers/php-wasm-zend-packages.mjs": "ffecc53684ba679fe014845b007c7a272951c537f435f3c0b44c8dc76929ea25",
+    "tests/helpers/php-wasm-zend-project.mjs": "328d249abe47ce6f672aebaa093ec552b62b1c6071f90a249e8687c2b47fb387"
+  },
+  "taps": {
+    "first": "2f355eb9b34d131f4f028cc0f59281af4d214a0146fecfa2cfdf5230140f668a",
+    "second": "3089d273d1e2c0ecc9b2174f5095bcbc7e3f169b7b638da85136dfccb4492fbf"
+  },
+  "verifier": "c588d59e27321ce58b7935d70d58658fce4d87e9"
+}
