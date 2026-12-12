@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {mkdtemp,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {isAbsolute,join} from "node:path";
+import {fileURLToPath} from "node:url";
 import {sha256} from "../../src/capsule/node.mjs";
 import {namedCheckedCargo} from "./successor-portable-checked-cargo.mjs";
 import {reinstallCollectionDotnet} from "./repaired-collection-dotnet.mjs";
@@ -20,6 +21,18 @@ export async function reinstallCollectionClient(host,row,dir,file)
 {
 	assert.equal(host,row.host);const handoff=join(dir,"handoff");
 	if(host==="dotnet")return reinstallCollectionDotnet(row,join(handoff,row.archive.path),file("tests/fixtures/collection-consumers/dotnet.cs"));
+	if(host==="python"||host==="ruby")
+	{
+		const py=host==="python",wrap=JSON.parse(process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON??"[]");
+		assert.ok(Array.isArray(wrap)&&wrap.every(v=>typeof v==="string")&&(!wrap.length||isAbsolute(wrap[0])));
+		const script=fileURLToPath(new URL("../reinstall-collection-scripted-host.mjs",import.meta.url)),source=file("tests/fixtures/collection-consumers/"+host+"."+(py?"py":"rb")).toString();
+		const env=Object.fromEntries(["PATH","TMPDIR","LEAN_BRIDGE_PYTHON_TYPING_WHEELS"].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
+		const commands=py?JSON.parse(process.env.LEAN_BRIDGE_COLLECTION_PYTHONS):[process.env.LEAN_BRIDGE_RUBY];
+		assert.equal(commands.length,py?2:1);assert.ok(commands.every(isAbsolute));
+		return (py?[["3.11.18",commands[0],"4.6.0"],["3.11.18",commands[0],"4.16.0"],["3.12.16",commands[1],"4.16.0"]]:[["3.3.12",commands[0],process.env.LEAN_BRIDGE_GEM]]).map(([v,cmd,arg],index)=>{
+			const [exe,...args]=[...wrap,process.execPath,script,dir,host,v,cmd,arg];return JSON.parse(execFileSync(exe,args,{env,input: JSON.stringify({row,source,index}),timeout: 360000,maxBuffer: 1<<20}));
+		});
+	}
 	assert.equal(host,"rust");
 	const source=file("tests/fixtures/collection-consumers/rust.rs"),[calls]=row.calls;assert.equal(sha256(source),calls.source);
 	const guide=file("docs/consume/rust.md").toString().split("### Arrays and records\n")[1].split("\n### ")[0],bounds=guide.match(/```rust\n([^]*?)\n```/u)[1]+"\n";

@@ -8,7 +8,7 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {collectionReceiptPins,successorCollectionPositions} from "./lib/successor-collection-receipts.mjs";
 import {reinstallCollectionClient} from "./lib/repaired-collection-installs.mjs";
-const [host,out,saved,...extra]=process.argv.slice(2);assert.ok(["dotnet","rust"].includes(host)&&out&&!extra.length);
+const [host,out,saved,...extra]=process.argv.slice(2);assert.ok(Object.hasOwn(collectionReceiptPins,host)&&out&&!extra.length);
 const raw=await readFile(new URL("../docs/evidence/successor-c601940/"+host+"-collections-hosted.json",import.meta.url)),r=JSON.parse(raw),[parent,run,,upload,bytes,digest]=collectionReceiptPins[host];
 assert.equal(sha256(raw),parent);assert.equal(successorCollectionPositions(host,r).length,42);
 const file=p=>execFileSync("git",["show",r.product+":"+p]);

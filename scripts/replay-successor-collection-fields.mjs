@@ -33,11 +33,8 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	{
 		added.inputs=checkCollectionInputs(host,{test: evidence.test,caller: evidence.caller,trees: evidence.routes.map(x=>x.sourceTree)});
 		assert.deepEqual(events.filter(s=>s.startsWith(host+" repaired collection inputs ")),[host+" repaired collection inputs "+added.inputs]);
-		if(["dotnet","rust"].includes(host))
-		{
-			added.named=[];
-			for(const row of evidence.routes)added.named.push(await reinstallCollectionClient(host,row,join(root,"first",row.path),p=>git("show",product+":"+p)));
-		}
+		added.named=[];
+		for(const row of evidence.routes)added.named.push(await reinstallCollectionClient(host,row,join(root,"first",row.path),p=>git("show",product+":"+p)));
 	}
 	const compact=canonicalJson({scope: repair?"repaired-collection-fields-replay":"successor-installed-collection-fields",suite,product,verifier,hosted,log: sha256(log),...evidence,...added});
 	await writeFile(output,compact,{flag: "wx"});console.log(suite+" installed replay: "+sha256(compact));

@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {repairedDotnetCollectionPositions} from "../scripts/lib/repaired-collection-inventory.mjs";
+import {checkNamedCollectionCargo,checkNamedScriptedCollections,repairedDotnetCollectionPositions} from "../scripts/lib/repaired-collection-inventory.mjs";
+import {sha256} from "../src/capsule/node.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
 test("the two counterchecked NuGet releases supply forty new field cases",()=>{
 	const base="package-repair-f3376a0/dotnet-collections",old=read("successor-c601940/dotnet-collections-hosted.json"),control=read(base+"-control.json"),r=JSON.parse(read(base+".json"));
@@ -22,3 +23,16 @@ test("the two counterchecked NuGet releases supply forty new field cases",()=>{
 	}
 	overlap.add(ids[0]);assert.throws(()=>check(r));
 });
+for(const [host,pin] of [["rust","4bd6a62de83dbe414dc0443c7b12a02faa89fb6ca68a9267dc697f02e26c2095"],["ruby","2629ebabc94bee314e7beb215ebb4434c16c9168253923792e59790be12eff1e"],["python","ecf5a0cff939235652d44822335b023c2b6b0e29e5fc1c51e3ba81dd0aa21dd0"]])
+	test(host+" collection controls used the closed registry and repeated both public programs or stages",()=>{
+		const old=JSON.parse(read("successor-c601940/"+host+"-collections-hosted.json")),raw=read("package-repair-f3376a0/"+host+"-collections-control.json"),r=JSON.parse(raw);
+		assert.equal(sha256(raw),pin);assert.equal(r.product,old.product);assert.equal(r.scope,"historical-collection-"+host+"-installs");
+		const check=host==="rust"?checkNamedCollectionCargo:checkNamedScriptedCollections;
+		for(const [i,row] of old.routes.entries())
+		{
+			const before=r.named[i];check(row,before,before);assert.throws(()=>check(row,r.named[1-i],before));
+			const bad=structuredClone(before);
+			if(host==="rust")bad.resolution.source="path";else bad[0].stages.pop();
+			assert.throws(()=>check(row,bad,bad));
+		}
+	});

@@ -495,6 +495,16 @@ node scripts/replay-successor-collection-fields.mjs --repair dotnet 49001773476 
 
 The first command verifies the [earlier packages as controls](dotnet-collections-control.json). Only the second can establish results for the repaired release.
 
+The other hosts use the same two commands with the corresponding host name and original run and job IDs. Their controls deliberately exercise package-manager behavior that the original hosted suite alone does not establish:
+
+| Host | Verified install |
+| --- | --- |
+| [Rust](rust-collections-control.json) | Cargo 1.90.0 resolves only `collections-api=1.0.0` as the client's direct dependency in a closed registry. Its lockfile identifies the component and every transitive dependency by checksum. After removing the registry and build tree, both the original consumer and the documentation example run before and after relocation. |
+| [Ruby](ruby-collections-control.json) | RubyGems installs `collections-api=1.0.0` by name. The original MRI 3.3.12 application identifies the four loaded libraries inside the selected gem and checks the same public results again from the moved installation. |
+| [Python](python-collections-control.json) | pip installs `collections-api==1.0.0` by name. Python 3.11.18 is tested twice, with `typing_extensions` 4.6.0 and 4.16.0; Python 3.12.16 selects no backport. All three configurations reproduce the full hosted output before and after moving the virtual environment. |
+
+Set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to the Rust toolchain executables. Python and Ruby use the interpreter settings described in [Shop and Telemetry](#shop-and-telemetry-executable-lean-oracles), including the offline typing wheels. Supply a fresh output path for each command.
+
 ## C and C++ collections and compounds
 
 The [eight native installer controls](native-value-install-controls.json) used the exact collections and compounds SDKs built for the earlier release. For each suite and author route, the C11 and C++20 applications compiled and linked with the unmodified pkg-config flags and CMake package configuration. Each executable ran after moving the SDK and again with the old prefix reoccupied. The loader still selected the libraries from the moved SDK. Collections also reported the paths from the running application. The verifier resolves those paths before comparing operation counts.

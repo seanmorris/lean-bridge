@@ -1,0 +1,117 @@
+{
+  "named": [
+    {
+      "archive": "07c2b2d1aec72d4f761b06b6373aa6b0704bd1cb50be411f918e6ddb1080da55",
+      "bounds": "6905c493d1805d0730e410fe7732ed4c0584e2c07b628d6a0f7ae251ffce3ebc",
+      "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+      "executables": {
+        "bounds": "f9047ea1b836bb2ebf21d0db2ca25ce5c3d893fda655d8a6428a0fea7dae0a32",
+        "consumer": "78869f4a0827acbf0f3d70ca496fb5fd84707d881f148b9749f6c19c1bd647a9"
+      },
+      "inner": "d3584fb3da5a5263c64e058fab6fb945cfb7e93c7f0ec86264f76a0041e46aa7",
+      "lock": "3d34872f425b7c5f8b9a5bdb8a0576d7c782741b053ca5f1e7863e04e96e305f",
+      "manifest": "3d9557d20aff5fe9a6fd623759e5b749b9755b03befec7aa7af71c572752382f",
+      "observations": [
+        {
+          "outputs": [
+            "collections-rust-ok:321191:3274:12\n",
+            "[1, 2, 3]\n42\n"
+          ],
+          "relocated": false
+        },
+        {
+          "outputs": [
+            "collections-rust-ok:321191:3274:12\n",
+            "[1, 2, 3]\n42\n"
+          ],
+          "relocated": true
+        }
+      ],
+      "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+      "resolution": {
+        "requested": [
+          "collections-api=1.0.0"
+        ],
+        "selected": {
+          "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+          "collections-api-1.0.0": "07c2b2d1aec72d4f761b06b6373aa6b0704bd1cb50be411f918e6ddb1080da55",
+          "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+          "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+          "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+        },
+        "source": "registry+https://github.com/rust-lang/crates.io-index"
+      },
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "source": "7b7469b40b5fdfde9b32d1abbaa71f37fa051de01b2fbfa2c396f7edfb68f763",
+      "sourceRemoved": true
+    },
+    {
+      "archive": "1854b6065aa1764fb49fd486fea37e2ad3c50bc3ce5516a64cc2ca369f557ea7",
+      "bounds": "6905c493d1805d0730e410fe7732ed4c0584e2c07b628d6a0f7ae251ffce3ebc",
+      "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+      "executables": {
+        "bounds": "ed4b373639367e33464349c4a9983e1bb8349ff89d1ce69c32a0cc3bb7f5f76d",
+        "consumer": "4cee3b8db53bfbb503eb187f9847b053db1cb5161a7d27e55295dce19f3d0d81"
+      },
+      "inner": "3a4e91f0897ed6f74b8c9efe80f3c37082b950032f8a139c286705f78cf6a079",
+      "lock": "7bc433d758cda5c321f9680363808429565b7ef8c87b9a5a1580d1b752b0bd57",
+      "manifest": "3d9557d20aff5fe9a6fd623759e5b749b9755b03befec7aa7af71c572752382f",
+      "observations": [
+        {
+          "outputs": [
+            "collections-rust-ok:321191:3274:12\n",
+            "[1, 2, 3]\n42\n"
+          ],
+          "relocated": false
+        },
+        {
+          "outputs": [
+            "collections-rust-ok:321191:3274:12\n",
+            "[1, 2, 3]\n42\n"
+          ],
+          "relocated": true
+        }
+      ],
+      "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+      "resolution": {
+        "requested": [
+          "collections-api=1.0.0"
+        ],
+        "selected": {
+          "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+          "collections-api-1.0.0": "1854b6065aa1764fb49fd486fea37e2ad3c50bc3ce5516a64cc2ca369f557ea7",
+          "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+          "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+          "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+        },
+        "source": "registry+https://github.com/rust-lang/crates.io-index"
+      },
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "source": "7b7469b40b5fdfde9b32d1abbaa71f37fa051de01b2fbfa2c396f7edfb68f763",
+      "sourceRemoved": true
+    }
+  ],
+  "parent": "a4a38510ba28550fd59950757e813cc6adb28d2e4d922187fcc936665db1fd13",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "historical-collection-rust-installs"
+}
