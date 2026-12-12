@@ -505,6 +505,8 @@ The other hosts use the same two commands with the corresponding host name and o
 
 Set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to the Rust toolchain executables. Python and Ruby use the interpreter settings described in [Shop and Telemetry](#shop-and-telemetry-executable-lean-oracles), including the offline typing wheels. Supply a fresh output path for each command.
 
+The [repaired Cargo run](https://github.com/seanmorris/lean-bridge/actions/runs/49002523842/job/150722383406) passed on its first attempt. The [independent registry replay](rust-collections.json) verified both crates and their dependency checksums. Each invocation of the original Rust client made 3,274 calls with 12 expected rejections; the documentation example printed the original input array and the record value `42` from each location. The two crates establish **40 new Rust field cases** beyond the two already-verified array fields. To repeat this check, use host `rust`, run `49002523842`, and job `150722383406`.
+
 ## C and C++ collections and compounds
 
 The [eight native installer controls](native-value-install-controls.json) used the exact collections and compounds SDKs built for the earlier release. For each suite and author route, the C11 and C++20 applications compiled and linked with the unmodified pkg-config flags and CMake package configuration. Each executable ran after moving the SDK and again with the old prefix reoccupied. The loader still selected the libraries from the moved SDK. Collections also reported the paths from the running application. The verifier resolves those paths before comparing operation counts.

@@ -2,9 +2,24 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {checkNamedCollectionCargo,checkNamedScriptedCollections,repairedDotnetCollectionPositions} from "../scripts/lib/repaired-collection-inventory.mjs";
+import {checkNamedCollectionCargo,checkNamedScriptedCollections,repairedDotnetCollectionPositions,repairedRustCollectionPositions} from "../scripts/lib/repaired-collection-inventory.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
+test("the rebuilt Rust fields require a named, locked registry install on both routes",()=>{
+	const old=read("successor-c601940/rust-collections-hosted.json"),base="package-repair-f3376a0/rust-collections",control=read(base+"-control.json"),r=JSON.parse(read(base+".json"));
+	const overlap=new Set(["rust/array/ordinary-source/field","rust/array/reviewed-ir/field"]);
+	const check=x=>repairedRustCollectionPositions(old,control,x,overlap);assert.equal(check(r).length,40);
+	for(const mutate of [
+		x=>{x.named[0].resolution.source="path";}
+		, x=>{delete x.named[0].resolution.selected["collections-api-1.0.0"];}
+		, x=>{x.named[1].observations.pop();}
+		, x=>{x.named[1].sourceRemoved=false;}
+		, x=>{x.routes.reverse();}
+		, x=>{x.hosted.job=JSON.parse(old).hosted.job;}
+	]){
+		const bad=structuredClone(r);mutate(bad);assert.throws(()=>check(bad));
+	}
+});
 test("the two counterchecked NuGet releases supply forty new field cases",()=>{
 	const base="package-repair-f3376a0/dotnet-collections",old=read("successor-c601940/dotnet-collections-hosted.json"),control=read(base+"-control.json"),r=JSON.parse(read(base+".json"));
 	const overlap=new Set(["dotnet/array/ordinary-source/field","dotnet/array/reviewed-ir/field"]),check=x=>repairedDotnetCollectionPositions(old,control,x,overlap);

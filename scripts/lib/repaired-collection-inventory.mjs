@@ -79,6 +79,22 @@ export function checkNamedCollectionCargo(row,named,before)
 }
 
 /**
+ * Count only the Rust fields beyond the two previous array observations.
+ *
+ * @param previous - Earlier authenticated collection receipt.
+ * @param controls - Independent named installs from the earlier archives.
+ * @param r - Repaired Cargo upload with independent named installs.
+ * @param existing - Previously qualified positions on this product.
+ */
+export function repairedRustCollectionPositions(previous,controls,r,existing)
+{
+	const h={run: 49002523842,job: 150722383406,upload: 16628633247,bytes: 110920129,digest: "sha256:6826e7924525d089674f1b7d7eec7c0b3dd9bcaadaf4d8d1d822c4c2dba145bb"};
+	const ids=checkCollectionRoutes("rust",previous,controls,r,h,checkNamedCollectionCargo);
+	assert.deepEqual(ids.filter(id=>existing.has(id)),["rust/array/ordinary-source/field","rust/array/reviewed-ir/field"]);
+	return ids.filter(id=>!existing.has(id));
+}
+
+/**
  * Verify each named pip/gem resolution, both relocation observations and every interpreter floor.
  *
  * @param row - Corresponding original collection route.
