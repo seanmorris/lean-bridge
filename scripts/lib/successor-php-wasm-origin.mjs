@@ -1,5 +1,6 @@
 /** @file Select one of six original PHP-Wasm uploads from the immutable combined job. */
 import assert from "node:assert/strict";
+import {stripVTControlCharacters} from "node:util";
 import {installedSuiteLanes,phpWasmFieldOrigin} from "./candidate-installed-origin.mjs";
 
 const names=["callables","compounds","structured-callables","collections","aliases","variants"].map(n=>"php-wasm-"+n);
@@ -22,4 +23,23 @@ export function successorPhpWasmOrigin(suite,run,job)
 		, expectedUploads: names
 		, verifierInputs: suite==="php-wasm-collections"?phpWasmFieldOrigin.verifierInputs:[]
 	};
+}
+
+/**
+ * Read the tool versions and two-pass markers from the caller execution step,
+ * not the SDK installer, echoed shell commands or subsequent artifact steps.
+ *
+ * @param events - Timestamp-stripped original job log.
+ */
+export function successorPhpWasmBuildEvents(events)
+{
+	const command='node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-wasm-corpus" php-wasm "${selection[@]}"';
+	const hits=events.map((e,i)=>stripVTControlCharacters(e)===command?i:-1).filter(i=>i>=0);assert.equal(hits.length,1);
+	const group=events.slice(0,hits[0]).findLast(e=>e.startsWith("##[group]")||e==="##[endgroup]");
+	assert.equal(group,"##[group]Run set -euo pipefail");
+	const rest=events.slice(hits[0]+1),start=rest.indexOf("##[endgroup]");
+	assert.ok(start>=0&&!rest.slice(0,start).some(e=>e.startsWith("##[group]")));
+	const output=rest.slice(start+1),end=output.findIndex(e=>e.startsWith("##[group]Run "));
+	assert.ok(end>0);assert.equal(output[end],"##[group]Run actions/upload-artifact@v7");
+	return output.slice(0,end);
 }

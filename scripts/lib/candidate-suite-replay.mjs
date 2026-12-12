@@ -26,6 +26,34 @@ export function requireCompleteSuiteUploads(lane,list,job)
 }
 
 /**
+ * Authenticate the original hosted job, its terminal uploads and the selected archive.
+ *
+ * @param lane - Expected immutable producer, tag, suite and host.
+ * @param suite - Selected upload in this job.
+ */
+export function installedSuiteUpload(lane,suite)
+{
+	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=lane.expectedUploads?singleAttemptJob(api,run):api("jobs/"+lane.job);
+	assert.equal(run.status,"completed","Wait for terminal Actions evidence");
+	const list=api("runs/"+run.id+"/artifacts?per_page=100"); assert.equal(list.artifacts.length,list.total_count);
+	if(lane.expectedUploads)
+		requireCompleteSuiteUploads(lane,list,job);
+	else
+	{assert.ok(list.total_count<=3);if(lane.only) assert.equal(list.total_count,1);}
+	const matching=list.artifacts.filter(a=>a.name===installedArtifactName(lane,suite)); assert.equal(matching.length,1);
+	const a=api("artifacts/"+matching[0].id); assert.equal(a.id,matching[0].id); checkInstalledSuiteOrigin(lane,suite,run,job,a);
+	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
+	assert.ok(events.some(s=>s.startsWith("Lean (version 4.32.2,") && s.includes("commit f3b06c705e6c85f5314019d5d3baab0fec5b580c")));
+	if(lane.expectedUploads)
+	{
+		assert.equal(job.runner_group_name,"GitHub Actions");
+		assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
+		checkUploadEvent(events,a);
+	}
+	return {run,job,a,log,events};
+}
+
+/**
  * Assert the original selection on each pass before running the host-specific
  * checks against the caller sources and tools. Writes nothing on rejection.
  *
@@ -47,23 +75,7 @@ export async function replayInstalledSuite(lane,args,checkBuild,inspect)
 		const original=git("show",product+":"+p);assert.deepEqual(await readFile(join(verifierRoot,p)),original,p);
 		if(lane.expectedUploads)assert.deepEqual(await readFile(join(cwd,p)),original,p);
 	}
-	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=lane.expectedUploads?singleAttemptJob(api,run):api("jobs/"+lane.job);
-	assert.equal(run.status,"completed","Wait for terminal Actions evidence");
-	const list=api("runs/"+run.id+"/artifacts?per_page=100"); assert.equal(list.artifacts.length,list.total_count);
-	if(lane.expectedUploads)
-		requireCompleteSuiteUploads(lane,list,job);
-	else
-	{assert.ok(list.total_count<=3);if(lane.only) assert.equal(list.total_count,1);}
-	const matching=list.artifacts.filter(a=>a.name===installedArtifactName(lane,suite)); assert.equal(matching.length,1);
-	const a=api("artifacts/"+matching[0].id); assert.equal(a.id,matching[0].id); checkInstalledSuiteOrigin(lane,suite,run,job,a);
-	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
-	assert.ok(events.some(s=>s.startsWith("Lean (version 4.32.2,") && s.includes("commit f3b06c705e6c85f5314019d5d3baab0fec5b580c")));
-	if(lane.expectedUploads)
-	{
-		assert.equal(job.runner_group_name,"GitHub Actions");
-		assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
-		checkUploadEvent(events,a);
-	}
+	const {run,job,a,log,events}=installedSuiteUpload(lane,suite);
 	await withBoundedCandidateArchive(a,previous,lane.maxMiB,async root=>{
 		const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw),first=join(root,"first");
 		const label=suite+" checked: ";assert.deepEqual(events.filter(e=>e.startsWith(label)),[label+sha256(raw)]);
