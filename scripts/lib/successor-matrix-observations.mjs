@@ -11,6 +11,7 @@ import {witObjectLane,witObjectUpload} from "./successor-wit-object-lane.mjs";
 import {witObjectReportPositions} from "./successor-wit-object-reports.mjs";
 import {pythonOracleClaims} from "./successor-python-oracle.mjs";
 import {npmCorpusClaims,successorNpmLane} from "./successor-npm-corpus.mjs";
+import {systemCorpusClaims} from "./successor-system-corpus.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -108,6 +109,14 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	assert.deepEqual([jvm.hosted.upload,jvm.hosted.bytes,jvm.hosted.digest],[16595554250,633201073,"sha256:efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"]);
 	assert.deepEqual(jvm.positions,jvmCorpusClaims(jvm));
 	for(const id of jvm.positions)add(id,jvmFile);
+	const systemCorpora=[
+		["rust","cargo-corpus-hosted.json","41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e",16596854171,332989332,"sha256:ae91c884f45f3733925138402369ca66ae9eb97bec34d8404d177e15a182c797"]
+	];
+	for(const [profile,file,digest,id,bytes,zip] of systemCorpora)
+	{
+		const r=await read(file,digest);assert.deepEqual([r.product,r.hosted.id,r.hosted.bytes,r.hosted.digest],[ledger.product,id,bytes,zip]);
+		assert.deepEqual(r.positions,systemCorpusClaims(profile,r));for(const position of r.positions)add(position,file);
+	}
 	const proofFile="proof-refusal-control-hosted.json",control=await read(proofFile,"cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a");
 	assert.deepEqual([control.scope,control.product,control.hosted.run,control.hosted.attempt],["successor-compiler-control-no-installed-calls",ledger.product,48923188734,1]);
 	assert.deepEqual(control.positions,inspectProofControl(control.routes));assert.deepEqual(control.positions,[...refused].sort());
