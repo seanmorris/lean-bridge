@@ -8,13 +8,15 @@ jobs:
   php-native:
     if: >-
       github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-php-corpus/{0}', github.sha) ||
-      github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha))
-    name: ${{ github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'Installed successor native PHP corpus' || 'Installed native PHP callbacks and compound values' }}
+      github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-php-native-corpus/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-php-native-corpus/') && 'Install repaired native Composer packages' || github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'Installed successor native PHP corpus' || 'Installed native PHP callbacks and compound values' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 155
     env:
-      CANDIDATE: ${{ github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
-      UNIFIED: ${{ github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'yes' || 'no' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-php-native-corpus/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      UNIFIED: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-php-native-corpus/') && 'yes' || github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'yes' || 'no' }}
+      REPAIRED: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-php-native-corpus/') && 'yes' || 'no' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -66,7 +68,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/bootstrap-toolchains.sh --lean-only
-      - name: ${{ env.UNIFIED == 'yes' && 'Build and execute the six successor PHP suites twice' || 'Build and execute the three original PHP suites twice' }}
+      - name: ${{ env.REPAIRED == 'yes' && 'Build and execute the six repaired PHP suites twice' || env.UNIFIED == 'yes' && 'Build and execute the six successor PHP suites twice' || 'Build and execute the three original PHP suites twice' }}
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -83,6 +85,10 @@ jobs:
             /usr/bin/php -r 'if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 3 || PHP_INT_SIZE !== 8) exit(1);'
             getconf GNU_LIBC_VERSION
             selection=(--successor-all)
+            if [[ "$REPAIRED" == yes ]]; then
+              node ../verifier/scripts/check-repaired-composer-inputs.mjs .
+              selection=(--repair-all)
+            fi
           fi
           node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-corpus" php-native "${selection[@]}"
       - name: Retain php-callables originals
