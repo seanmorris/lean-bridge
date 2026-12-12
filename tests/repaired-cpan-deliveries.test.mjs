@@ -10,6 +10,20 @@ import {repairedCpanOwnershipCases} from "../scripts/lib/repaired-cpan-ownership
 import {repairedCpanInventory} from "../scripts/lib/repaired-cpan-inventory.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
 const raw=read("package-repair-f3376a0/cpan-install-controls.json"),{controls}=JSON.parse(raw);
+test("the repaired matrix needs all 48 CPAN installs and four distinct ownership cases",()=>{
+	const {suites,positions}=JSON.parse(read("package-repair-f3376a0/cpan-corpus-hosted.json"));
+	const earlier=Object.fromEntries(Object.keys(perlCorpusReceipts).map(s=>[s,read("successor-c601940/"+s+"-hosted.json")]));
+	const direct=read("successor-c601940/direct-callable-sites.json"),verify=s=>repairedCpanInventory(earlier,direct,s);
+	assert.equal(positions.length,260);assert.deepEqual(verify(suites),positions);
+	for(const change of [
+		b=>{b["perl-collections"].fresh["reviewed-ir"].pop();}
+		, b=>{b["perl-callables"].directPositions.pop();}
+		, b=>{b["perl-collections"].hosted=b["perl-structured-callables"].hosted;}
+		, b=>{delete b["perl-callables"];}
+	]){
+		const bad=structuredClone(suites);change(bad);assert.throws(()=>verify(bad));
+	}
+});
 test("Perl callable and collection archives cannot be exchanged or taken from a retry",()=>{
 	const h={run: 48982489131,job: 150658351825,attempt: 1,conclusion: "success",upload: 16622927155,bytes: 209992136,digest: "sha256:0e4e649d15d07fafc180c22633c1b6f8bc27a1b705358b5a8215eb9107ec66d4"};
 	const log="bfb391e07a5ecd28a95261caf1b30a6569996f028cf782c98daed8208aed5014";

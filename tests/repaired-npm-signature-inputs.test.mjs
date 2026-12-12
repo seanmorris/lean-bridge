@@ -4,7 +4,21 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {signatureInputs,signatureReceiptInputs} from "../scripts/lib/repaired-npm-signature-inputs.mjs";
-import {checkSignatureControl,compareSignatureDeliveries} from "../scripts/lib/repaired-npm-signature-deliveries.mjs";
+import {checkSignatureControl,compareSignatureDeliveries,repairedSignatureInventory} from "../scripts/lib/repaired-npm-signature-deliveries.mjs";
+test("140 repaired positions require every authentic upload and its own installed results",()=>{
+	const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
+	const prior=read("successor-c601940/npm-signatures-hosted.json"),bundle=JSON.parse(read("package-repair-f3376a0/npm-signatures.json"));
+	assert.equal(repairedSignatureInventory(prior,bundle).length,140);
+	for(const change of [
+		b=>{delete b.suites.specializations;}
+		, b=>{b.suites.specializations.hosted=b.suites["host-null"].hosted;}
+		, b=>{b.suites["direct-dependent"].positions.pop();}
+		, b=>{b.suites["fin-callbacks"].hosted.attempt++;}
+		, b=>{b.positions.pop();}
+	]){
+		const bad=structuredClone(bundle);change(bad);assert.throws(()=>repairedSignatureInventory(prior,bad));
+	}
+});
 test("ten named historical installs match both independent Node callers and all original browser phases",()=>{
 	const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
 	const prior=read("successor-c601940/npm-signatures-hosted.json"),controls=read("package-repair-f3376a0/npm-signature-install-controls.json");

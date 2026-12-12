@@ -394,7 +394,7 @@ The Perl application requests one module from an offline CPAN mirror. Stock `cpa
 
 The [four historical install controls](cpan-install-controls.json) exercise threaded and unthreaded Perl 5.36.3 and 5.38.2. They check the earlier packages against the same caller after moving its installed prefix. They do not qualify the repaired release.
 
-The [repaired qualification](https://github.com/seanmorris/lean-bridge/actions/runs/48982489131/job/150658351825) covers both builds, both Lean author routes, all four Perl configurations and both delivery modes for each of the three suites. Use run `48982489131` and job `150658351825` after the run succeeds. Set `LEAN_BRIDGE_CPAN_TOOLCHAINS` to the directory containing the four Perl installations. Use a host compatible with the shipped Linux payloads. If needed, set `LEAN_BRIDGE_PERL_RUNNER_JSON` to a JSON argument array for a compatible offline environment that mounts the package, verifier, scratch and toolchain directories at the same paths.
+The [repaired qualification](https://github.com/seanmorris/lean-bridge/actions/runs/48982489131/job/150658351825) built both releases on each Lean author route. All [48 independent installs](cpan-corpus-hosted.json) passed: three suites, two author routes, four Perl configurations and two delivery modes. They verify 256 payload positions and four distinct callable ownership positions. To replay run `48982489131`, job `150658351825`, set `LEAN_BRIDGE_CPAN_TOOLCHAINS` to the directory containing the four Perl installations. Use a host compatible with the shipped Linux payloads. If needed, set `LEAN_BRIDGE_PERL_RUNNER_JSON` to a JSON argument array for a compatible offline environment that mounts the package, verifier, scratch and toolchain directories at the same paths.
 
 ```sh
 for suite in perl-callables perl-collections perl-structured-callables; do
@@ -542,7 +542,7 @@ The [ten historical install controls](npm-signature-install-controls.json) passe
 node scripts/rehearse-repaired-npm-signatures.mjs "$PRODUCT" host-null "$scratch/host-null.json"
 ```
 
-After the [repaired npm signatures job](https://github.com/seanmorris/lean-bridge/actions/runs/48986969136/job/150672569161) succeeds, use its first-attempt IDs: `RUN=48986969136` and `JOB=150672569161`. Each command writes a new file and checks both author routes.
+All five suites passed in the [repaired npm signatures job](https://github.com/seanmorris/lean-bridge/actions/runs/48986969136/job/150672569161). The [independent replays](npm-signatures.json) qualify 140 positions across both author routes. To reproduce them, set `RUN=48986969136` and `JOB=150672569161`. Each command writes a new file and checks both routes.
 
 ```sh
 for suite in host-null optional-parameter direct-dependent fin-callbacks specializations; do
