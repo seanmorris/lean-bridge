@@ -6,17 +6,17 @@ import {tmpdir} from "node:os";
 import {basename,delimiter,join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {exchangeBindingHash,managedExchangeContract} from "./lib/candidate-exchange-placements.mjs";
+import {managedFieldSites} from "./lib/candidate-managed-fields.mjs";
+import {callbackJvmLibraries} from "./lib/candidate-callback-maven-mirror.mjs";
 
-const [checkout,group,inbox,dest,...extra]=process.argv.slice(2);
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,group,inbox,dest,...extra]=successor?args.slice(1):args;
 const groups={jvm: ["java","kotlin"],dotnet: ["dotnet"],php: ["php-native"]},files={java: "Fields.java",kotlin: "Fields.kt",dotnet: "Fields.cs","php-native": "fields.php"};
 assert.ok(checkout && !extra.length && (group==="--preflight"?!inbox && !dest:Object.hasOwn(groups,group) && inbox && dest));
 const cwd=await realpath(checkout),load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
-const donorRaw=await readFile(new URL("../docs/evidence/candidate-226b7fe8/managed-exchange.json",import.meta.url)),donor=JSON.parse(donorRaw),original=sha256(donorRaw);
-assert.equal(original,"91971b32796a29d4302e2cbd5cfd1afca0524e6799414e0ec918cb6dbfe6483d");
-assert.deepEqual([donor.candidate,donor.run,donor.job,donor.conclusion],[candidate,48160815516,147812504134,"success"]);
 const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs"),{installMavenTasks}=await load("tests/helpers/jvm-maven-installed.mjs");
 const {installCopiedConsumer,runCopied,copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
 const {ownedDotnetRuntimeOnly}=await load("tests/helpers/owned-dotnet-installed.mjs"),{installOwnedPhpArchive}=await load("tests/helpers/owned-php-installed.mjs");
@@ -24,6 +24,18 @@ const sources={},bodies={},base=new URL("./fixtures/candidate-managed-fields/",i
 for(const [host,file] of Object.entries(files))
 {const b=await readFile(new URL(file,base),"utf8");sources[host]=sha256(b);bodies[host]=b;}
 const review=(await load("tests/helpers/owned-aggregate-fixture.mjs")).leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+if(successor&&group==="--preflight")
+{
+	managedExchangeContract(review);for(const [h,src] of Object.entries(bodies))managedFieldSites(h,src);
+	console.log("Verified the successor field contract, four public callers and stock installer imports");process.exit(0);
+}
+const donorRaw=await readFile(successor?join(inbox,"../field-input.json"):new URL("../docs/evidence/candidate-226b7fe8/managed-exchange.json",import.meta.url)),donor=JSON.parse(donorRaw),original=sha256(donorRaw);
+if(successor)assert.deepEqual([donor.scope,donor.candidate,donor.verifier],["same-job-managed-exchange",candidate,process.env.GITHUB_SHA]);
+else
+{
+	assert.equal(original,"91971b32796a29d4302e2cbd5cfd1afca0524e6799414e0ec918cb6dbfe6483d");
+	assert.deepEqual([donor.candidate,donor.run,donor.job,donor.conclusion],[candidate,48160815516,147812504134,"success"]);
+}
 for(const p of Object.values(donor.packed)) assert.deepEqual(managedExchangeContract(review),p.contract);
 if(group==="--preflight")
 {console.log("Verified original donor, reviewed callable ownership contract, four callers and installer entry points");process.exit(0);}
@@ -59,7 +71,8 @@ for(const route of ["ordinary","reviewed"])
 			for(const jar of jars)
 			{copies[basename(jar)]=await digest(jar);await rename(jar,join(deployed,basename(jar)));}
 			// Same offline Kotlin/annotations dependencies as the original accepted installation.
-			assert.deepEqual(copies,donor.callers.jvm.facts[route].java.hostFacts.deployed);await rm(project,{recursive: true});
+			const expectedJars=successor?Object.fromEntries([["tariff-quotes-1.0.0.jar",packed.archive],...Object.entries(callbackJvmLibraries).map(([k,v])=>[basename(k),v])]):donor.callers.jvm.facts[route].java.hostFacts.deployed;
+			assert.equal(Object.keys(expectedJars).length,3);assert.deepEqual(copies,expectedJars);await rm(project,{recursive: true});
 			for(const [index,place] of [deployed,moved].entries())
 			{
 				if(index) await rename(deployed,moved);

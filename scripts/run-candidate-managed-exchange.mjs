@@ -6,9 +6,10 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,stage,dest,...other]=process.argv.slice(2),clients={
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,stage,dest,...other]=successor||args[0]==="--frozen"?args.slice(1):args,clients={
 	jvm: ["jvm-function-fields-installed","Java and Kotlin clients retain, repack and return functions from installed Maven packages","JVM"]
 	, dotnet: ["dotnet-application-installed","both NuGet author routes forward application delegates and exchange distinct Tickets","DOTNET"]
 	, php: ["php-application-installed","ordinary and reviewed Composer consumers forward application functions and exchange Tickets","PHP"]
