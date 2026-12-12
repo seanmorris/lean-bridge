@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {phpWasmInputDigest,phpWasmInputPins} from "../scripts/lib/repaired-php-wasm-inputs.mjs";
-import {phpWasmReplayArgs,successorPhpWasmOrigin} from "../scripts/lib/successor-php-wasm-origin.mjs";
+import {phpWasmReplayArgs,repairedPhpWasmJob,successorPhpWasmOrigin} from "../scripts/lib/successor-php-wasm-origin.mjs";
 import {repairedPhpWasmDeliveries} from "../scripts/lib/repaired-php-wasm-deliveries.mjs";
 test("six wasm32 suites require the original test, both PHP modes and both author inputs",()=>{
 	const raw=readFileSync(new URL("../docs/evidence/successor-c601940/php-wasm-corpus-hosted.json",import.meta.url));
@@ -22,7 +22,8 @@ test("a repaired replay requires separate product, producer and inputs; an earli
 	const prior=readFileSync(new URL("../docs/evidence/successor-c601940/php-wasm-corpus-hosted.json",import.meta.url));
 	const {suites}=JSON.parse(prior),before=suites.aliases.hosted.hosted;
 	const {run,job,args}=phpWasmReplayArgs(["--repair",String(before.run),String(before.job),"pkg"]);assert.deepEqual(args,["pkg"]);
-	const old=successorPhpWasmOrigin("php-wasm-aliases",run,job),now=successorPhpWasmOrigin("php-wasm-aliases",run,job,true);
+	const old=successorPhpWasmOrigin("php-wasm-aliases",run,job),now=successorPhpWasmOrigin("php-wasm-aliases",...repairedPhpWasmJob,true);
+	assert.throws(()=>successorPhpWasmOrigin("php-wasm-aliases",run,job,true));
 	assert.notEqual(old.artifactProduct,now.artifactProduct);assert.notEqual(old.verifier,now.verifier);
 	assert.deepEqual(now.requiredEvents.toSorted(),Object.entries(phpWasmInputPins).map(([slug,h])=>"php-wasm-"+slug+" repaired inputs "+h).sort());
 	assert.throws(()=>phpWasmReplayArgs(["--repair","0","1","pkg"]));

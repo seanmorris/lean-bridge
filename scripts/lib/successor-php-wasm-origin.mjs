@@ -6,6 +6,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {phpWasmInputPins} from "./repaired-php-wasm-inputs.mjs";
 
 const names=["callables","compounds","structured-callables","collections","aliases","variants"].map(n=>"php-wasm-"+n);
+export const repairedPhpWasmJob=[48979317933,150648045627];
 /**
  * Select a combined release's run and job, or leave the frozen invocation unchanged.
  *
@@ -29,6 +30,7 @@ export function phpWasmReplayArgs(args)
 export function successorPhpWasmOrigin(suite,run,job,repair=false)
 {
 	assert.ok(names.includes(suite)&&[run,job].every(n=>Number.isSafeInteger(n)&&n>0));
+	if(repair)assert.deepEqual([run,job],repairedPhpWasmJob,"Wrong original repaired PHP-Wasm run/job");
 	return {...installedSuiteLanes.phpWasm
 		, artifactProduct: repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae"
 		, verifier: repair?"e1d623b848b4d751477f9cd3daab8c31d723ac12":"3ffa96f94561cf165fcfe9cfdeae668cac97d302"

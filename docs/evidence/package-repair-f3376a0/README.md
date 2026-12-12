@@ -322,10 +322,10 @@ node scripts/check-successor-php-wasm-install.mjs --rehearse-repair aliases "$PR
   "$PHP_WASM_0_1_0_TARBALL" "$scratch/aliases-control.json"
 ```
 
-After the repaired PHP-Wasm job finishes successfully, pass its run and job IDs to the paired verifier. Give it a new directory and at least 3 GiB of scratch space. It downloads each of the six ZIPs once, checks both original builds, and runs the relocated component-only installation from the same bytes. The resulting `php-wasm-corpus-hosted.json` lists the public results and any package changes for each author route.
+After the [repaired PHP-Wasm job](https://github.com/seanmorris/lean-bridge/actions/runs/48979317933/job/150648045627) finishes successfully, run the paired verifier. Give it a new directory and at least 3 GiB of scratch space. It downloads each of the six ZIPs once, checks both original builds, and runs the relocated component-only installation from the same bytes. The resulting `php-wasm-corpus-hosted.json` lists the public results and any package changes for each author route.
 
 ```sh
-node scripts/replay-repaired-php-wasm-pair.mjs --repair "$RUN_ID" "$JOB_ID" \
+node scripts/replay-repaired-php-wasm-pair.mjs --repair 48979317933 150648045627 \
   "$PRODUCT" "$PHP_WASM_0_1_0_TARBALL" "$scratch/repaired-php-wasm"
 ```
 
