@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {basename,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
+import {hostPublicHash} from "../../src/analyze/host-records.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {valuesProduct as product} from "./successor-native-values.mjs";
@@ -39,6 +39,16 @@ export async function workshopSdk(root,host,route,pass)
 	assert.ok(Object.hasOwn(pins,host)&&["ordinary","peer","reviewed"].includes(route)&&["first","second"].includes(pass));
 	const raw=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/workshop-"+host+".json",import.meta.url));assert.equal(sha256(raw),pins[host]);
 	const ref=JSON.parse(raw).routes.find(r=>r.route===route),dir=join(root,pass,host,route),blobs=join(root,"first",host,route,"handoff");
+	return inspectHostSdk({dir,blobs,ref,host,route,expectedApi: imports=>workshopReview(host,imports,route==="peer"?"peer":"workshop"),caller: workshopPins[host].caller});
+}
+/**
+ * Validate the receipt and every archived file against the independent source and expected host API.
+ *
+ * @param spec - Isolated one-package handoff, expected author inputs and original caller.
+ */
+export async function inspectHostSdk(spec)
+{
+	const {dir,blobs,ref,host,route,expectedApi,caller}=spec;
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(dir,"handoff/package-set-receipt.json"),artifactRoot: blobs});
 	const [pkg]=receipt.packages,[archive]=pkg.artifacts,name=route==="peer"?"peer":"workshop",profile="native-"+host+"-host-v1",stem=name+"-1.0.0-"+host;
 	assert.deepEqual([receipt.packages.length,pkg.artifacts.length,pkg.name,pkg.target,pkg.profile,pkg.runtimeDelivery,pkg.requires,receipt.source.treeSha256,archive.path,receipt.component.id],[1,1,name,host,profile,"embedded",[],ref.sourceTree,"archives/"+stem+".tar.gz",name+"@1.0.0"]);
@@ -50,12 +60,12 @@ export async function workshopSdk(root,host,route,pass)
 	const {library,hostDomain}=manifest;assert.match(library,/^liblb_(?:c|cpp)_host_\w+\.so$/u);assert.match(hostDomain,/^liblb_(?:c|cpp)_host_\w+\.so$/u);assert.notEqual(hostDomain,library);
 	assert.deepEqual([manifest.name,manifest.version,manifest.ecosystem,manifest.profile,manifest.runtimeIdentity,manifest.bindingIrSha256,manifest.pkgConfig,manifest.cmakePackage,manifest.cmakeTarget,manifest.glibcMinimumVersion],[name,"1.0.0",host,profile,pkg.runtimeIdentity,ref.binding,name,"LeanBridge"+name[0].toUpperCase()+name.slice(1),"LeanBridge::"+name,"2.38"]);
 	const api=await readFile(join(dir,"binding-ir.json")),elab=await readFile(join(dir,"host-export-evidence.json")),e=JSON.parse(elab);
-	const imports=files.get("share/lean-bridge/host-imports.json"),review=workshopReview(host,JSON.parse(imports),name);
+	const imports=files.get("share/lean-bridge/host-imports.json"),review=expectedApi(JSON.parse(imports));
 	assert.deepEqual(api,files.get("share/lean-bridge/binding-ir.json"));assert.deepEqual(elab,files.get("share/lean-bridge/elaboration.json"));assert.equal(api.toString(),canonicalJson(review));
-	assert.deepEqual([hashBindingIr(review),manifest.hostImportsSourceSha256,e.hostImportsSourceSha256,e.reviewedSourceSha256,e.sourceTreeSha256],[ref.binding,sha256(imports),sha256(imports),ref.review,ref.sourceTree]);
+	assert.deepEqual([hostPublicHash(review),manifest.hostImportsSourceSha256,e.hostImportsSourceSha256,e.reviewedSourceSha256,e.sourceTreeSha256],[ref.binding,sha256(imports),sha256(imports),ref.review,ref.sourceTree]);
 	assert.equal(sha256(files.get("share/lean-bridge/runtime.json")),pkg.runtimeIdentity);
 	const libs=[library,hostDomain,"liblean_bridge_native.so","libleanshared.so"];for(const lib of libs)assert.ok(manifest.files["lib/"+lib]);
 	assert.equal(basename(archivePath),stem+".tar.gz");files.clear();
 	const record={host,route,tree: ref.sourceTree,receipt: result.receiptSha256,archive,runtime: pkg.runtimeIdentity,binding: ref.binding,document: sha256(api),elaboration: sha256(elab)};
-	return {manifest,archivePath,record,manifestSha256: sha256(mr),caller: workshopPins[host].caller};
+	return {manifest,archivePath,record,manifestSha256: sha256(mr),caller};
 }
