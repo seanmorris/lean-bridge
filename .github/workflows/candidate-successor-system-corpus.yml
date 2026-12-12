@@ -9,6 +9,7 @@ jobs:
       github.event.ref == format('ci/vo1224-repaired-dotnet-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-repaired-rust-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-repaired-ruby-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-python-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-dotnet-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-rust-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-python-corpus/{0}', github.sha) ||
@@ -17,6 +18,7 @@ jobs:
       ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') && 'Install repaired C# corpus by NuGet package name' ||
       startsWith(github.event.ref, 'ci/vo1224-repaired-rust-') && 'Install repaired Rust corpus by registry name' ||
       startsWith(github.event.ref, 'ci/vo1224-repaired-ruby-') && 'Install repaired Ruby corpus by gem name' ||
+      startsWith(github.event.ref, 'ci/vo1224-repaired-python-') && 'Install repaired wheels by name on both CPythons' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-dotnet-') && 'Installed successor NuGet corpus' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-rust-') && 'Installed successor Cargo corpus' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-python-') && 'Installed successor Python corpus' ||
@@ -33,7 +35,7 @@ jobs:
       TARGET: >-
         ${{ (startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') || startsWith(github.event.ref, 'ci/vo1224-unified-dotnet-')) && 'dotnet' ||
         (startsWith(github.event.ref, 'ci/vo1224-repaired-rust-') || startsWith(github.event.ref, 'ci/vo1224-unified-rust-')) && 'rust' ||
-        startsWith(github.event.ref, 'ci/vo1224-unified-python-') && 'python' || 'ruby' }}
+        (startsWith(github.event.ref, 'ci/vo1224-repaired-python-') || startsWith(github.event.ref, 'ci/vo1224-unified-python-')) && 'python' || 'ruby' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       CARGO_BUILD_JOBS: "1"
@@ -110,7 +112,7 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          if [[ "$MODE" == --repair && "$TARGET" != ruby ]]; then
+          if [[ "$MODE" == --repair && ( "$TARGET" == rust || "$TARGET" == dotnet ) ]]; then
             node ../verifier/scripts/check-successor-system-corpus.mjs "$TARGET" . --check-repaired-inputs
           fi
           if [[ "$TARGET" == python || "$TARGET" == ruby ]]; then
@@ -139,6 +141,7 @@ jobs:
             "$LEAN_BRIDGE_CARGO" --version
             sha256sum "$LEAN_BRIDGE_RUSTC" "$LEAN_BRIDGE_CARGO"
           elif [[ "$TARGET" == python ]]; then
+            export LEAN_BRIDGE_COLLECTION_MYPY_PYTHON="$PWD/build/python-collection-typecheck/bin/python"
             export LEAN_BRIDGE_PYTHON="$PY311" LEAN_BRIDGE_COLLECTION_PYTHONS
             LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312")
             sha256sum "$PY311" "$PY312"

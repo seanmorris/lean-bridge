@@ -195,3 +195,15 @@ After the [repaired RubyGems job](https://github.com/seanmorris/lean-bridge/acti
 node scripts/check-successor-scripted-corpus.mjs ruby 48970260033 150619229213 \
   "$scratch/rubygems.json" --repair "$PRODUCT"
 ```
+
+## Rehearsing the Python wheel install
+
+Each corpus app names one distribution at version 1.0.0. Pip resolves it from a closed feed in a fresh venv. The verifier checks the archive pip selected, the installed module path and files, and the public caller's output before and after moving the app. For the structured package it also runs the published example, fault tests, and strict typing checks (including the original 13 invalid programs). It compares each interpreter with its own original output.
+
+Set `LEAN_BRIDGE_COLLECTION_PYTHONS` to a JSON array containing the absolute paths to CPython 3.11.18 and 3.12.16, in that order. Set `LEAN_BRIDGE_COLLECTION_MYPY_PYTHON` to a separate Python interpreter with the pinned mypy 2.3.1 toolchain; the application itself does not install mypy. To replay the earlier release:
+
+```sh
+node scripts/rehearse-scripted-corpus.mjs --python "$EARLIER_PRODUCT" "$scratch/pip-control.json"
+```
+
+A saved original ZIP can be supplied after the output path. As with the Ruby control, this does not verify the repaired product.

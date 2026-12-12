@@ -9,6 +9,7 @@ import { corpusCandidate,successorNpmProduct } from "./lib/candidate-npm-corpus.
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {cargoCorpusInputs,reinstallCargoRelease} from "./lib/repaired-cargo-corpus.mjs";
 import {replayRubyInstall} from "./lib/repaired-ruby-corpus.mjs";
+import {replayPythonInstall} from "./lib/repaired-python-corpus.mjs";
 import {retainJvmSecondByReference} from "./lib/repaired-jvm-shared-archives.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmContainerFixtures,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
@@ -20,7 +21,7 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-const repair=mode==="--repair";assert.ok(!mode||(repair&&["dotnet-corpus","jvm-corpus","rust-corpus","ruby-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
+const repair=mode==="--repair";assert.ok(!mode||(repair&&["dotnet-corpus","jvm-corpus","rust-corpus","ruby-corpus","python-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
 const product=repair?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
@@ -79,11 +80,12 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			if(target==="ruby" && fixture==="callables") await runRubyCallableRelocation(cwd,folder);
 			if(target==="python" && fixture!=="structured-callables") await runPythonCorpusRelocation(cwd,folder,fixture);
 			const rows = await checkBuild(folder,fixture);
-			if(repair&&target==="ruby"&&pass==="first")
+			if(repair&&["python","ruby"].includes(target)&&pass==="first")
 			{
-				const installs={};for(const row of rows)installs[row.path]=replayRubyInstall(cwd,fixture,join(folder,row.path),row);
+				const installs={},replay=target==="python"?replayPythonInstall:replayRubyInstall;
+				for(const row of rows)installs[row.path]=replay(cwd,fixture,join(folder,row.path),row);
 				const raw=canonicalJson(installs);await writeFile(join(folder,"by-name.json"),raw,{flag: "wx"});
-				console.log(fixture+" named RubyGems releases "+sha256(raw));
+				console.log(fixture+" named "+(target==="python"?"pip":"RubyGems")+" releases "+sha256(raw));
 			}
 			if(repair&&target==="rust"&&pass==="first")
 			{
