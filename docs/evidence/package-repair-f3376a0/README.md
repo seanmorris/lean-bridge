@@ -470,6 +470,13 @@ node scripts/check-repaired-recursive-wit-upload.mjs --control "$scratch/earlier
 
 The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49031120733/job/150815101998) produced byte-identical SDKs and package receipts in two uncached builds per author. The [independent installs](wit-recursive-sdk.json) passed the same four public clients, library selections and boundary cases. These **12 installed positions** cover recursive arguments, returns and callbacks plus aliases at the callback boundary. They do not cover a recursive field inside a record. Omit `--control` in the command above and use a fresh output file to replay the repaired archives.
 
+**Signatures and field types.** Eleven Wasmtime fixtures exercise 32 distinct positions, including closed generic signatures, fixed bounds, container fields, and callback arguments and replies. Their author and caller inputs can be checked without a build. The [closed-specialization installer control](wit-specialized-install-control.json) linked both original clients with stock pkg-config; each ran 2,021 checks before and after moving its SDK. To preflight the repaired sources and independently replay the earlier archives:
+
+```sh
+node scripts/qualify-successor-wit-specializations.mjs --repair "$PRODUCT" "$PRODUCT" --preflight specialized-wit
+node scripts/check-repaired-wit-site-upload.mjs --control specialized-wit "$scratch/earlier-specialized-wit.json"
+```
+
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 
 Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.

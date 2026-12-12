@@ -5,6 +5,8 @@ import {join} from "node:path";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {liveProduct,liveHarness} from "./successor-dependent-sdks.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkRecursiveWitBuilds} from "./repaired-recursive-wit-builds.mjs";
 import {defaultsLane} from "./successor-native-defaults-upload.mjs";
 import {inspectWitSpecialPackage,checkWitSpecialTrial,witSpecialPositions,witSpecialTrees} from "./successor-wit-specializations.mjs";
 import {inspectWitFin,checkFinWitTrial,finWitPositions} from "./successor-wit-fin.mjs";
@@ -31,7 +33,8 @@ const specialSuite={scope,label: "Specialized WIT",trees: witSpecialTrees,inspec
  */
 export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite)
 {
-	const rows=[],order=[],inventory=["comparison.json"];
+	const rows=[],order=[],inventory=["comparison.json"],repair=lane.artifactProduct===workshopPackageProduct;
+	const raw=await readFile(join(root,"comparison.json")),captures=repair?JSON.parse(raw).captures:undefined;
 	for(const route of Object.keys(suite.trees))
 	{
 		let first;const trials=[];
@@ -40,7 +43,12 @@ export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite
 			const dir=join(route,pass),folder=join(root,dir),row=await suite.inspect(folder,route,join(root,route,"first/handoff"));
 			const raw=await readFile(join(folder,"trial.json")),trial=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(trial));
 			suite.check(trial,row.providers,route);trials.push(trial);const prefix=suite.label+" "+route+" "+pass+" ";
-			order.push(prefix+"started "+trial.author,prefix+"verified "+hash({row,trial}));
+			order.push(prefix+"started "+trial.author);
+			if(repair){
+				const capture=captures.find(b=>b.pass===pass).builds.find(b=>b.route===route);
+				order.push(prefix+"call "+hash(capture));
+			}
+			order.push(prefix+"verified "+hash({row,trial}));
 			for(const f of ["trial.json","model.json","handoff/package-set-receipt.json","handoff/package-set-receipt.json.sha256"])inventory.push(join(dir,f));
 			if(pass==="first")
 			{first=row;inventory.push(join(dir,"handoff",row.archive.path));}else assert.deepEqual(row,first);
@@ -48,7 +56,8 @@ export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite
 		rows.push({...first,trials});
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
-	const c={product: liveProduct,harness: liveHarness,verifier: lane.verifier,rows},raw=await readFile(join(root,"comparison.json"));assert.equal(raw.toString(),canonicalJson(c));
+	if(repair)checkRecursiveWitBuilds(captures,rows.map(r=>({...r,path:r.route})));
+	const c={product:repair?workshopPackageProduct:liveProduct,harness:liveHarness,verifier:lane.verifier,rows,...repair?{captures}:{}};assert.equal(raw.toString(),canonicalJson(c));
 	const comparison=sha256(raw);order.push(suite.label+" paired "+comparison);assert.deepEqual(events.filter(l=>[...Object.keys(suite.trees),"paired"].some(k=>l.startsWith(suite.label+" "+k+" "))),order);
 	return {scope: suite.scope,...c,comparison,positions: suite.positions(rows)};
 }

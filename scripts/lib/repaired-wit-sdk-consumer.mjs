@@ -32,22 +32,7 @@ export async function reinstallWitSdk(suite,ref,root,comparison)
 			await copyFile(join(artifactRoot,built.archive.path),join(scratch,i+".tar.gz"),constants.COPYFILE_EXCL|constants.COPYFILE_FICLONE);
 			rows.push({name,route: built.route,archive: built.archive.sha256,runtime: built.runtime,caller: built.caller,libraries,expected});
 		}
-		await writeFile(join(scratch,"witness.json"),JSON.stringify({suite,rows}),{flag: "wx"});await mkdir(join(scratch,"lib"));
-		await copyFile(new URL("../reinstall-wit-sdk.mjs",import.meta.url),join(scratch,"check.mjs"));
-		await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));
-		const opts={cwd: scratch,timeout: 420000,encoding: "utf8",maxBuffer: 4<<20};let stdout;
-		if(image)
-		{
-			assert.match(image,/^sha256:[0-9a-f]{64}$/u);
-			execFileSync("/usr/bin/tar",["-cf","payload.tar","check.mjs","lib","witness.json","0.c","0.tar.gz","1.c","1.tar.gz"],opts);
-			const fd=await open(join(scratch,"payload.tar"));try
-			{
-				stdout=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64","--memory=2048m","--tmpfs","/tmp:rw,exec,size=1100m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 360 node check.mjs"],{...opts,stdio: [fd.fd,"pipe","pipe"]});
-			}finally
-			{await fd.close();}
-		}
-		else stdout=execFileSync(process.execPath,["check.mjs"],opts);
-		const result=JSON.parse(stdout);assert.equal(result.suite,suite);assert.equal(result.rows.length,2);
+		const result=await runStockWitClients(scratch,suite,rows,image);
 		for(const [i,r] of result.rows.entries())
 		{
 			const v=rows[i];assert.deepEqual([r.route,r.archive,r.caller,r.decoy],[v.route,v.archive,v.caller,rows[1-i].archive]);assert.match(r.binary,/^[0-9a-f]{64}$/u);
@@ -58,4 +43,25 @@ export async function reinstallWitSdk(suite,ref,root,comparison)
 	}
 	finally
 	{await rm(scratch,{recursive: true});}
+}
+/** Run two staged public C programs using only the prepared inputs. Callers validate the result against their own contract. */
+export async function runStockWitClients(scratch,suite,rows,image){
+	await writeFile(join(scratch,"witness.json"),JSON.stringify({suite,rows}),{flag: "wx"});await mkdir(join(scratch,"lib"));
+	await copyFile(new URL("../reinstall-wit-sdk.mjs",import.meta.url),join(scratch,"check.mjs"));
+	await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));
+	const opts={cwd: scratch,timeout: 420000,encoding: "utf8",maxBuffer: 4<<20};let stdout;
+	if(image)
+	{
+		assert.match(image,/^sha256:[0-9a-f]{64}$/u);
+		execFileSync("/usr/bin/tar",["-cf","payload.tar","check.mjs","lib","witness.json","0.c","0.tar.gz","1.c","1.tar.gz"],opts);
+		const fd=await open(join(scratch,"payload.tar"));try
+		{
+			const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;if(cpu!==undefined)assert.match(cpu,/^\d+$/u);
+			stdout=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1",...cpu?["--cpuset-cpus",cpu]:[],"--cpu-shares=64","--memory=2048m","--tmpfs","/tmp:rw,exec,size=1100m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 360 node check.mjs"],{...opts,stdio: [fd.fd,"pipe","pipe"]});
+		}finally
+		{await fd.close();}
+	}
+	else stdout=execFileSync(process.execPath,["check.mjs"],opts);
+	const result=JSON.parse(stdout);assert.equal(result.suite,suite);assert.equal(result.rows.length,2);
+	return result;
 }

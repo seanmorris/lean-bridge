@@ -31,10 +31,12 @@ for(const [i,v] of rows.entries())
 		const elf=run("/usr/bin/readelf",["-dW",exe]);assert.deepEqual([...elf.matchAll(/\((?:RPATH|RUNPATH)\)[^\n]+\[([^\]]*)\]/gu)].map(x=>x[1]),["$ORIGIN/../lib"]);
 		const trace=run("/lib64/ld-linux-x86-64.so.2",["--list",exe]),stdout=run(exe,[]),selected={};
 		let observed;
-		if(suite==="wit-callables")
+		if(v.textOutput===true)observed={stdout};
+		else if(suite==="wit-callables")
 		{const m=/^callable-wit-ok:(\d+)\n$/u.exec(stdout);assert.ok(m);observed={checks: Number(m[1])};}
 		else observed=JSON.parse(stdout);
-		const reported=observed.libraries??observed.loadedLibraries;delete observed.libraries;delete observed.loadedLibraries;assert.deepEqual(observed,v.expected);
+		const reported=observed.libraries??observed.loadedLibraries;delete observed.libraries;delete observed.loadedLibraries;
+		if(v.textOutput!==true)assert.deepEqual(observed,v.expected);
 		for(const [p,d] of Object.entries(v.libraries))
 		{
 			const lib=basename(p),entries=[...trace.matchAll(/^\s*(\S+) => (.+?) \(0x[\da-f]+\)\s*$/gmu)].filter(m=>m[1]===lib);assert.equal(entries.length,1);

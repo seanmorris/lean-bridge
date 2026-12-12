@@ -1,0 +1,41 @@
+/** @file Anchor Wasmtime site results to their own original job, author calls, hosted events and deployed applications. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {checkRecursiveWitBuilds} from "./repaired-recursive-wit-builds.mjs";
+import {recursiveConsumerImage} from "./repaired-recursive-wit-consumer.mjs";
+import {checkWitSiteConsumers} from "./repaired-wit-site-consumers.mjs";
+import {verifiedWitSpecialPositions,witValueUploads} from "./successor-wit-specializations-replay.mjs";
+const refs={
+	"specialized-wit":["specializations","8beda0093f870fa5e895e00fa6bbfd98c29f9fe44da4d225b1a85d7b1fbd7643"],
+	"fixed-fin-wit":["fixed-fin","dac69dce8005274d35b080cd64e32aeb0305a569595b103bdb07607d88978d08"],
+	"fields-wit-aliases":["aliases-fields","fb3850a22244f1873f26cd35bde72a89430f7b96bac09d36d67a288f48c28fa5"],
+	"fields-wit-lists":["lists-fields","938061fb4edbfc87e0da719fa38f2a5042d83731bd931c745bdf3149beada2bc"],
+	"fields-wit-variants":["variants-fields","7c1c7a1267ca76c586477873631ee509311e7047c25a25ef5cbb51bde329a285"],
+	"values-wit-subtype":["subtype","fdaa2d47b1685fac6fd0dafdacdebe505a1df00204b8fd6016b294489df0a0c1"],
+	"values-wit-fin-field":["fin-field","41f9ade53a7650033a078b1a5731402765f6512a4893b88278c194c7bd3e110b"],
+	"values-wit-subtype-callback":["subtype-callback","1eb73020c48a358c1fa4358860e878b70c7e38e23a15aa6adbc40d74bf884cf2"],
+	"values-wit-fin-callback":["fin-callback","fa8564e1c31ec36bb08b43c446fa0fe78ec20361fc7e3b7673dc2954b5b82c65"],
+	"values-wit-fin-reply":["fin-reply","6868000e7c0d645d99df0a4971c7ea840081b6a04eae22ab4955a2e8163d9ee0"],
+	"values-wit-recursive-field":["recursive-field","67847b78a95b10128b9946b989c74ccf9336647eaf4f9de104295ae87a513b1d"],
+};
+export async function witSiteControl(key){
+	assert.ok(Object.hasOwn(refs,key));const [stem,pin]=refs[key],raw=await readFile(new URL("../../docs/evidence/successor-c601940/wit-"+stem+"-hosted.json",import.meta.url));
+	assert.equal(sha256(raw),pin);const r=JSON.parse(raw),{lane,suite}=witValueUploads["--"+key];verifiedWitSpecialPositions(r,lane,suite);return r;
+}
+export async function checkWitSiteInstallerControl(key,raw,pin){
+	assert.equal(sha256(raw),pin);const old=await witSiteControl(key),r=JSON.parse(raw);
+	const {image,scope,installs,key:saved,...copy}=r;assert.deepEqual([image,scope,saved],[recursiveConsumerImage,"historical-wit-site-installer-control",key]);
+	assert.deepEqual({...copy,scope:old.scope},old);checkWitSiteConsumers(key,old.rows,installs);return old;
+}
+export async function repairedWitSitePositions(key,r,lane,occupied){
+	const old=await witSiteControl(key),{suite}=witValueUploads["--"+key],{product,harness,verifier,rows,captures,hosted}=r;
+	assert.deepEqual([r.scope,r.image,r.key,product,harness,verifier,hosted.run,hosted.job,hosted.attempt],["repaired-wit-site-installs",recursiveConsumerImage,key,lane.artifactProduct,old.harness,lane.verifier,lane.run,lane.job,1]);
+	assert.ok([hosted.upload,hosted.bytes].every(n=>Number.isSafeInteger(n)&&n>0));assert.ok(hosted.bytes<=lane.maxMiB*2**20);
+	assert.match(hosted.digest,/^sha256:[0-9a-f]{64}$/u);assert.match(hosted.log,/^[0-9a-f]{64}$/u);
+	checkRecursiveWitBuilds(captures,rows.map(r=>({...r,path:r.route})));
+	assert.equal(r.comparison,sha256(canonicalJson({product,harness,verifier,rows,captures})));
+	for(const [i,row] of rows.entries())for(const name of ["route","tree","binding","contract"])assert.deepEqual(row[name],old.rows[i][name]);
+	checkWitSiteConsumers(key,rows,r.installs);const ids=suite.positions(rows);assert.deepEqual(ids,r.positions);assert.deepEqual(ids,old.positions);
+	for(const id of ids)assert.ok(!occupied.has(id),id);return ids;
+}

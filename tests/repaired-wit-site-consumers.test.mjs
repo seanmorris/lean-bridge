@@ -1,0 +1,23 @@
+/** @file Validate original host program sources, exact outputs and library selection independently of paired producer success. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {checkWitSiteConsumers} from "../scripts/lib/repaired-wit-site-consumers.mjs";
+import {checkWitSiteInstallerControl,witSiteControl} from "../scripts/lib/repaired-wit-sites.mjs";
+const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
+test("each Wasmtime site suite selects its own historical public positions",async()=>{
+	const keys=["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists","fields-wit-variants","values-wit-subtype","values-wit-fin-field","values-wit-subtype-callback","values-wit-fin-callback","values-wit-fin-reply","values-wit-recursive-field"];
+	const unique=new Set();for(const key of keys){const r=await witSiteControl(key);for(const id of r.positions){assert.ok(id.startsWith("wit-wasi/"));assert.ok(!unique.has(id),id);unique.add(id);}}
+	assert.equal(unique.size,32);
+});
+test("the stock specialized caller rejects wrong package, library, output or lost relocation evidence",async()=>{
+	const key="specialized-wit",raw=await read("wit-specialized-install-control.json"),pin="394c1bd6cb45dc0a835a9ede453dc382e97d1c178e1665ce88325a3c9e5ca747";
+	const old=await checkWitSiteInstallerControl(key,raw,pin),r=JSON.parse(raw);assert.equal(old.positions.length,6);
+	await assert.rejects(checkWitSiteInstallerControl("fixed-fin-wit",raw,pin));
+	for(const mutate of [
+		s=>{s.original.rows[1]=s.original.rows[0];},s=>{s.original.rows[0].stages.pop();},
+		s=>{s.original.rows[1].decoy=s.original.rows[1].archive;},s=>{s.original.rows[1].caller=s.original.rows[1].binary;},
+		s=>{s.original.rows[1].stages[1].observed.stdout="specialization-ok:1\n";},
+		s=>{delete s.original.rows[0].stages[2].selected["lib/libwasmtime.so"];}
+	]){const copy=structuredClone(r.installs);mutate(copy);assert.throws(()=>checkWitSiteConsumers(key,r.rows,copy));}
+});
