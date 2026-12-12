@@ -553,6 +553,8 @@ The [list-field job](https://github.com/seanmorris/lean-bridge/actions/runs/4903
 
 The [variant-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49038808566/job/150839998039) and [installed Wasmtime clients](wit-sites-variants.json) verify record fields containing variants on both routes. The client exercised 281 constructors, including a 257-case variant, and rejected 53 invalid calls in each installation stage.
 
+The [Subtype job](https://github.com/seanmorris/lean-bridge/actions/runs/49039745289/job/150843038770) and [independent Wasmtime installs](wit-sites-subtype.json) verify direct Subtype arguments and results on both author routes. Each client ran 9,262 checks, including 1,042 rejections and 12 snapshot controls, at the installed path, after relocation, and with a different SDK at the original path. Callback and record-field positions are separate.
+
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
 
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.

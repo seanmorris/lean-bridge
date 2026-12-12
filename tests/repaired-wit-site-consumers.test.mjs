@@ -19,6 +19,14 @@ test("each Wasmtime site suite selects its own historical public positions",asyn
 	const unique=new Set();for(const key of keys){const r=await witSiteControl(key);for(const id of r.positions){assert.ok(id.startsWith("wit-wasi/"));assert.ok(!unique.has(id),id);unique.add(id);}}
 	assert.equal(unique.size,32);
 });
+test("Subtype checks include the original rejected inputs and snapshot controls after relocation",async()=>{
+	const key="values-wit-subtype",r=JSON.parse(await read("wit-sites-subtype.json"));
+	for(const row of r.installs.original.rows)for(const stage of row.stages)
+		assert.deepEqual(JSON.parse(stage.observed.stdout),{checks:9262,rejections:1042,snapshotControls:12});
+	const changed=structuredClone(r.installs);
+	changed.original.rows[1].stages[2].observed.stdout='{"checks":9262,"rejections":0,"snapshotControls":12}\n';
+	assert.throws(()=>checkWitSiteConsumers(key,r.rows,changed));
+});
 test("the stock specialized caller rejects wrong package, library, output or lost relocation evidence",async()=>{
 	const key="specialized-wit",raw=await read("wit-specialized-install-control.json"),pin="394c1bd6cb45dc0a835a9ede453dc382e97d1c178e1665ce88325a3c9e5ca747";
 	const old=await checkWitSiteInstallerControl(key,raw,pin),r=JSON.parse(raw);assert.equal(old.positions.length,6);
