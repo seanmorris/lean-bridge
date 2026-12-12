@@ -1,0 +1,58 @@
+name: Check proof-result refusals on the release successor
+on: create
+permissions:
+  contents: read
+jobs:
+  compiler:
+    if: github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-proof-control/{0}', github.sha)
+    runs-on: ubuntu-24.04
+    name: Fresh Lean on ordinary and reviewed proof results
+    timeout-minutes: 15
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: verifier
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          sparse-checkout: |
+            scripts
+            schema
+            src
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Install pinned compiler and locked dependencies
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Request a proof-valued runtime export on both author routes
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          node ../verifier/scripts/qualify-successor-proof-control.mjs . "$(lean --print-prefix)" "$RUNNER_TEMP/proof-control"
+      - name: Retain the original compiler reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-proof-control-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ${{ runner.temp }}/proof-control/
+          if-no-files-found: error
+          retention-days: 14
