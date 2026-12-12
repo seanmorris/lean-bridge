@@ -59,6 +59,8 @@ The [NuGet collection receipt](dotnet-collections-hosted.json) verifies 21 publi
 
 The separate managed exchange job exercises Java, Kotlin, C# and PHP against the same native component packaged for Maven, NuGet and Composer. To verify a completed job, run `node scripts/replay-candidate-managed-exchange.mjs --successor RUN_ID JOB_ID "$CLEAN_PRODUCT_CHECKOUT" new-exchange.json`. The replay compares all four field callers before and after moving each installation. A source check alone does not count as an installed call.
 
+For the Python, Ruby and Rust exchange job, append `--portable` to that replay command. The verifier opens the wheel, gem and crate, checks the Cargo dependency files against the shipped lockfile, and compares each field client's output before and after relocation. Both Python 3.11 and 3.12 must pass. A passing exchange test in one language cannot stand in for a missing field call in another.
+
 The [native Composer receipt](native-php-corpus-hosted.json) covers 270 distinct positions. The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48936612221) built six packages twice from both authoring routes. Each application requested only the component. Composer installed Brick Math as a dependency, and PHP loaded the embedded Lean runtime after relocation. Both strict and weak callers ran against those installed bytes. To reproduce:
 
 ```sh

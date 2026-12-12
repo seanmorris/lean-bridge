@@ -36,18 +36,31 @@ export function checkPortableFieldReport(record,host,donor,sources,reference)
 {
 	assert.ok(Object.hasOwn(portableFieldFiles,host));assert.equal(sha256(canonicalJson(donor)),portableDonorDigest);assert.equal(sha256(canonicalJson(reference)),referenceDigest);
 	assert.deepEqual([record.schemaVersion,record.candidate,record.verifier,record.host,record.original,record.sources],[1,corpusCandidate,portableFieldOrigin.verifier,host,portableDonorDigest,sources]);
+	checkPortableFieldRows(record,host,donor,sources);
+	for(const [route,row] of Object.entries(record.rows))
+		for(const floor of row.floors)assert.deepEqual(floor.runs,reference.groups.jvm.rows[route].facts.java.runs);
+}
+/**
+ * Compare the public caller and its relocation to the original installed exchange package and tool.
+ *
+ * @param record - Field report read from the authenticated upload.
+ * @param host - Selected stock downstream host.
+ * @param donor - Independently reopened packages, offline Cargo closure and original exchange observations.
+ * @param sources - Expected hashes of the committed public field programs.
+ */
+export function checkPortableFieldRows(record,host,donor,sources)
+{
 	assert.deepEqual(Object.keys(record.rows).sort(),["ordinary","reviewed"]);
 	const target={python: "pypi",ruby: "rubygems",rust: "cargo"}[host],expected=[0n,40n,4294967294n].map(n=>[n,43,44,2,...[2n,3n,4n].map(k=>BigInt.asUintN(32,n+k))].join(",")+"\n").join("");
 	for(const [route,row] of Object.entries(record.rows))
 	{
 		const p=donor.packed[route],pkg=p.packages[target],original=donor.callers[host].facts[route][host].floors;
 		assert.deepEqual([row.tree,row.receipt,row.component,row.archive],[p.tree,p.receipt,p.component,pkg.archive]);
-		const observed=reference.groups.jvm.rows[route].facts.java.runs;assert.deepEqual(observed,[expected,expected]);
 		assert.equal(row.floors.length,host==="python"?2:1);assert.equal(row.floors.length,original.length);
 		for(const [i,f] of row.floors.entries())
 		{
-			assert.deepEqual([f.version,f.tool,f.program],[original[i].version,original[i].tool,sources[host]]);assert.deepEqual(f.runs,observed);
-			if(host==="python") assert.deepEqual(f.details,{python: f.version.replace(/^Python /u,""),dependency: null});
+			assert.deepEqual([f.version,f.tool,f.program],[original[i].version,original[i].tool,sources[host]]);assert.deepEqual(f.runs,[expected,expected]);
+			if(host==="python") assert.deepEqual(f.details,{python: f.version.replace(/^Python /u,""),dependency: original[i].dependency});
 			else if(host==="ruby") assert.deepEqual(f.details,{cache: pkg.archive});
 			else
 			{
