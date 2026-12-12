@@ -9,13 +9,13 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {nestedProduct} from "./lib/successor-native-nested.mjs";
 import {replayNestedSdk,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
-import {pulseLane,pulseScope,replayPulseUpload,verifiedPulsePositions} from "./lib/successor-pulse-upload.mjs";
+import {effectUploads,replayEffectUpload,verifiedEffectPositions} from "./lib/successor-effect-upload.mjs";
 
 const args=process.argv.slice(2),suite=args[0]?.startsWith("--")?args.shift().slice(2):"nested-records";
 const [out,zip,...extra]=args;assert.ok(out&&!extra.length,"Expected [--suite-name] new-receipt-path [original.zip]");
-const pulse=suite==="pulse",{lane,scope}=pulse?{lane: pulseLane,scope: pulseScope}:stockSdkReplaySpec(suite);
+const effect=Object.hasOwn(effectUploads,suite)?effectUploads[suite]:null,{lane,scope}=effect??stockSdkReplaySpec(suite);
 const {a,events,log}=singleSuccessorUpload(lane),repo=fileURLToPath(new URL("..",import.meta.url)),read=p=>execFileSync("git",["-C",repo,"show",nestedProduct+":"+p]);
-const checked=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>pulse?replayPulseUpload(root,events,read):replayNestedSdk(root,events,read,suite));
+const checked=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>effect?replayEffectUpload(effect,root,events,read):replayNestedSdk(root,events,read,suite));
 const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
-const result={scope,hosted,...checked},ids=pulse?verifiedPulsePositions(result):await verifiedNestedSdkPositions(result,suite);
+const result={scope,hosted,...checked},ids=effect?verifiedEffectPositions(effect,result):await verifiedNestedSdkPositions(result,suite);
 await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log("Verified",ids.length,suite,"C and C++ deployment positions");

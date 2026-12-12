@@ -5,8 +5,9 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {pulseBinding,pulseReview} from "../scripts/lib/successor-pulse-contract.mjs";
 import {pulseCallers,pulseClient,pulseCmake,pulseOutput,pulsePositions,pulseTrees} from "../scripts/lib/successor-pulse-sdk.mjs";
-import {pulseLane,pulseScope,verifiedPulsePositions} from "../scripts/lib/successor-pulse-upload.mjs";
+import {effectUploads,verifiedEffectPositions} from "../scripts/lib/successor-effect-upload.mjs";
 import {nestedProduct} from "../scripts/lib/successor-native-nested.mjs";
+const {lane: pulseLane,scope: pulseScope}=effectUploads.pulse,verifiedPulsePositions=r=>verifiedEffectPositions(effectUploads.pulse,r);
 
 const rows=()=>["ordinary","reviewed"].flatMap(route=>["c","cpp"].map(h=>{
 	const libraries=["liblbc_pulse.so","liblean_bridge_native.so","libleanshared.so"],id=sha256(h+route);
@@ -40,6 +41,7 @@ test("a receipt cannot borrow a different job or reuse a build root even if its 
 	const deployments=parts((p,r)=>trial(r,p)),trials=parts((p,r,i)=>hash(deployments[p][i])),roots=parts((p,r,i)=>hash(p+i));
 	const core={product: nestedProduct,verifier: pulseLane.verifier,roots,rows: rr,trials},hosted={run: pulseLane.run,job: pulseLane.job,attempt: 1,upload: 123,bytes: 456,log: sha256("log"),digest: "sha256:"+sha256("zip")};
 	const receipt={...core,scope: pulseScope,hosted,deployments,positions: pulsePositions(rr,deployments),comparison: hash(core)};
+	assert.throws(()=>verifiedEffectPositions(effectUploads.journal,receipt));
 	assert.equal(verifiedPulsePositions(receipt).length,12);assert.throws(()=>verifiedPulsePositions({...receipt,hosted: {...hosted,job: 1}}));
 	assert.throws(()=>verifiedPulsePositions({...receipt,positions: [...receipt.positions,"c/io/ordinary-source/signature"]}));
 	roots.second[0]=roots.first[0];assert.throws(()=>verifiedPulsePositions({...receipt,comparison: hash(core)}));
