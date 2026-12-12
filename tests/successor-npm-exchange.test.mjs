@@ -5,9 +5,36 @@ import test from "node:test";
 import {fiveIdentityPositions} from "../scripts/lib/candidate-five-identity-cells.mjs";
 import {installedArtifactName} from "../scripts/lib/candidate-installed-origin.mjs";
 import {checkExchangeNpmClient} from "../scripts/lib/successor-npm-exchange-clients.mjs";
-import {exchangeNpmSuites,npmExchangeArtifact,npmExchangeLane} from "../scripts/lib/successor-npm-exchange-origin.mjs";
+import {exchangeNpmSuites,exchangeSuiteEvents,npmExchangeArtifact,npmExchangeLane} from "../scripts/lib/successor-npm-exchange-origin.mjs";
+import {namedExchangePositions,npmExchangePins} from "../scripts/lib/successor-npm-exchange-positions.mjs";
+import {readFileSync} from "node:fs";
+import {sha256} from "../src/capsule/node.mjs";
+
+for(const [suite,[pin]] of Object.entries(npmExchangePins))test(suite+": verify installed identity, dependency graphs and each relocated npm realm",()=>{
+	const path="docs/evidence/successor-c601940/npm-"+suite+"-exchange-hosted.json";
+	let raw;
+	try
+	{raw=readFileSync(new URL("../"+path,import.meta.url));}
+	catch(e)
+	{if(e.code!=="ENOENT")throw e;raw=execFileSync("git",["show","HEAD:"+path]);}
+	assert.equal(sha256(raw),pin);const r=JSON.parse(raw),ids=namedExchangePositions(suite,r);
+	assert.equal(new Set(ids).size,({ticket: 50,tariff: 40,"application-callbacks": 30})[suite]);
+	const name=suite==="ticket"?"incoming":suite;
+	for(const change of [v=>{v.hosted.upload++;},v=>{v.positions.pop();},v=>{v.named.rows.reviewed[name].browsers.react.framework.pop();},v=>{v.named.rows.ordinary[name].node.resolved.direct["@lean-bridge/runtime"]="manual";},v=>{delete v.named.rows.reviewed[name].browsers.plain.relocated.webkit;}])
+	{const bad=structuredClone(r);change(bad);assert.throws(()=>namedExchangePositions(suite,bad));}
+});
 
 const snapshot=suite=>JSON.parse(execFileSync("git",["show","HEAD:docs/evidence/candidate-226b7fe8/npm-"+suite+".json"],{cwd: new URL("../",import.meta.url)}));
+test("a sibling's identical status line neither duplicates nor substitutes for the selected execution",()=>{
+	const start=s=>"##[group]Run bash ../verifier/scripts/run-successor-npm-exchange.sh "+s,end="##[group]Run actions/upload-artifact@v7";
+	const same="ordinary first relocated JS, emitted TS, Chromium, Firefox and WebKit";
+	const log=[start("tariff"),same,"tariff-only",end,start("application-callbacks"),same,end];
+	assert.deepEqual(exchangeSuiteEvents(log,"tariff"),[same,"tariff-only"]);
+	assert.deepEqual(exchangeSuiteEvents(log,"application-callbacks"),[same]);
+	assert.deepEqual(exchangeSuiteEvents(log.filter((_,i)=>i!==5),"application-callbacks"),[]);
+	assert.throws(()=>exchangeSuiteEvents([...log,start("tariff")],"tariff"));
+	assert.throws(()=>exchangeSuiteEvents(log.filter(e=>e!==end),"tariff"));
+});
 test("public programs determine the placements, not claims from the uploaded report",()=>{
 	const positions=[];
 	for(const suite of exchangeNpmSuites)

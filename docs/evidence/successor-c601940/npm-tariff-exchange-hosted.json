@@ -1,0 +1,2098 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "comparison": "65d14e0ebf1b770d6527c64674d5ec0651610bfb075de3f8c03f7c8c8b81ee1f",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 7083656,
+    "conclusion": "success",
+    "digest": "sha256:0acc2c1f7db56788c58ba7485c7fa4859eec4b63a1f934a45218ee23900bc21a",
+    "job": 150537061565,
+    "run": 48944508993,
+    "suiteConclusion": "success",
+    "upload": 16605191956
+  },
+  "log": "d7b5e42eeeb6cf56e4a4b44e315af1d9da36a8d416abf23f7e2e5076e2f369cd",
+  "named": {
+    "comparison": "65d14e0ebf1b770d6527c64674d5ec0651610bfb075de3f8c03f7c8c8b81ee1f",
+    "product": "c601940973e36c37c08b118f29538180f435b2ae",
+    "rows": {
+      "ordinary": {
+        "tariff": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "c46b214cec840ae99a558162cc110a9155bce001945386c94abd6bdd53497790"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "9bb35e0e23a44a81bf0c4cd45a8ac41faa9f2b057a1ac9504fb9ef9e1ed8a57b",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "bbd0defc8d85ac3592100043518ef9c5bf5cb734ebb681a824d1d890dfeaf2c2",
+                    "integrity": "sha512-wsII3GnsfbfXfadWbTo2m8TMGYe690Uv5uoURwY0sDUlnBsXJr1lCp16LYt1rKiy6sK+mAbeDVQoaEnpV06yzA==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "c46b214cec840ae99a558162cc110a9155bce001945386c94abd6bdd53497790"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "9bb35e0e23a44a81bf0c4cd45a8ac41faa9f2b057a1ac9504fb9ef9e1ed8a57b",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "bbd0defc8d85ac3592100043518ef9c5bf5cb734ebb681a824d1d890dfeaf2c2",
+                    "integrity": "sha512-wsII3GnsfbfXfadWbTo2m8TMGYe690Uv5uoURwY0sDUlnBsXJr1lCp16LYt1rKiy6sK+mAbeDVQoaEnpV06yzA==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "bc34640cc7904749848eb56dae5bd50d8ba5ea4ec5f4ded56877f01df97304a5",
+            "node": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@example/tariff-quotes": "1.0.0"
+              },
+              "packages": {
+                "@example/tariff-quotes": {
+                  "archive": "9bb35e0e23a44a81bf0c4cd45a8ac41faa9f2b057a1ac9504fb9ef9e1ed8a57b",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "bbd0defc8d85ac3592100043518ef9c5bf5cb734ebb681a824d1d890dfeaf2c2",
+                  "integrity": "sha512-wsII3GnsfbfXfadWbTo2m8TMGYe690Uv5uoURwY0sDUlnBsXJr1lCp16LYt1rKiy6sK+mAbeDVQoaEnpV06yzA==",
+                  "version": "1.0.0"
+                },
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 1,
+              "value": 42
+            }
+          },
+          "receipt": "3438703ef24ae0f8df993731f34620974be9e09c049fbaadffaa845c0a3d59e2"
+        }
+      },
+      "reviewed": {
+        "tariff": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "39f54a625bc33e0d1dd194ba518bf4a19ee1dd7634e9db3f88e447d733d974bb",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "bf558969f29b252919e3d5c5836d0ac77d003b52ee797a061e83cbf717ba25c9",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "0e14ba189e6a06a52523c540bab7fa12ec081328e1c93d2a1e529b91601e1f1c",
+                    "integrity": "sha512-BPSjGLquRVUdWTfrWXXw190uwgeT8EtNYla3rOVgI5tIuUJfi9SHXdBHACRwpP8jKRnJLWWUjDE/SihH2W1JuA==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "39f54a625bc33e0d1dd194ba518bf4a19ee1dd7634e9db3f88e447d733d974bb",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 42,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 44
+                    },
+                    "react": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    },
+                    "worker": {
+                      "after": 0,
+                      "applicationField": {
+                        "first": 42,
+                        "innerCalls": 2,
+                        "recovered": 42,
+                        "second": 42,
+                        "visits": 2
+                      },
+                      "baseline": 0,
+                      "entries": 0,
+                      "held": 2,
+                      "keptValue": 73,
+                      "nextValue": 42,
+                      "stageCalls": 1,
+                      "stagedValue": 75
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "bf558969f29b252919e3d5c5836d0ac77d003b52ee797a061e83cbf717ba25c9",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "0e14ba189e6a06a52523c540bab7fa12ec081328e1c93d2a1e529b91601e1f1c",
+                    "integrity": "sha512-BPSjGLquRVUdWTfrWXXw190uwgeT8EtNYla3rOVgI5tIuUJfi9SHXdBHACRwpP8jKRnJLWWUjDE/SihH2W1JuA==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "bc34640cc7904749848eb56dae5bd50d8ba5ea4ec5f4ded56877f01df97304a5",
+            "node": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@example/tariff-quotes": "1.0.0"
+              },
+              "packages": {
+                "@example/tariff-quotes": {
+                  "archive": "bf558969f29b252919e3d5c5836d0ac77d003b52ee797a061e83cbf717ba25c9",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "0e14ba189e6a06a52523c540bab7fa12ec081328e1c93d2a1e529b91601e1f1c",
+                  "integrity": "sha512-BPSjGLquRVUdWTfrWXXw190uwgeT8EtNYla3rOVgI5tIuUJfi9SHXdBHACRwpP8jKRnJLWWUjDE/SihH2W1JuA==",
+                  "version": "1.0.0"
+                },
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 1,
+              "value": 42
+            }
+          },
+          "receipt": "98da799a147adf0e3a15dcdc6ce5d17a4c35f14ff6bcd208bf882e93d653c226"
+        }
+      }
+    },
+    "scope": "successor-by-name-npm-exchange",
+    "suite": "tariff",
+    "verifier": "79216ba65f1fdeb16904e1f5ef1f320e17bceba8"
+  },
+  "positions": [
+    "browser-javascript/callback/ordinary-source/field",
+    "browser-javascript/callback/reviewed-ir/field",
+    "browser-javascript/closure/ordinary-source/callback-result",
+    "browser-javascript/closure/ordinary-source/field",
+    "browser-javascript/closure/ordinary-source/parameter",
+    "browser-javascript/closure/reviewed-ir/callback-result",
+    "browser-javascript/closure/reviewed-ir/field",
+    "browser-javascript/closure/reviewed-ir/parameter",
+    "browser-react/callback/ordinary-source/field",
+    "browser-react/callback/reviewed-ir/field",
+    "browser-react/closure/ordinary-source/callback-result",
+    "browser-react/closure/ordinary-source/field",
+    "browser-react/closure/ordinary-source/parameter",
+    "browser-react/closure/reviewed-ir/callback-result",
+    "browser-react/closure/reviewed-ir/field",
+    "browser-react/closure/reviewed-ir/parameter",
+    "browser-worker/callback/ordinary-source/field",
+    "browser-worker/callback/reviewed-ir/field",
+    "browser-worker/closure/ordinary-source/callback-result",
+    "browser-worker/closure/ordinary-source/field",
+    "browser-worker/closure/ordinary-source/parameter",
+    "browser-worker/closure/reviewed-ir/callback-result",
+    "browser-worker/closure/reviewed-ir/field",
+    "browser-worker/closure/reviewed-ir/parameter",
+    "node-javascript/callback/ordinary-source/field",
+    "node-javascript/callback/reviewed-ir/field",
+    "node-javascript/closure/ordinary-source/callback-result",
+    "node-javascript/closure/ordinary-source/field",
+    "node-javascript/closure/ordinary-source/parameter",
+    "node-javascript/closure/reviewed-ir/callback-result",
+    "node-javascript/closure/reviewed-ir/field",
+    "node-javascript/closure/reviewed-ir/parameter",
+    "node-typescript/callback/ordinary-source/field",
+    "node-typescript/callback/reviewed-ir/field",
+    "node-typescript/closure/ordinary-source/callback-result",
+    "node-typescript/closure/ordinary-source/field",
+    "node-typescript/closure/ordinary-source/parameter",
+    "node-typescript/closure/reviewed-ir/callback-result",
+    "node-typescript/closure/reviewed-ir/field",
+    "node-typescript/closure/reviewed-ir/parameter"
+  ],
+  "rows": [
+    {
+      "binding": "93b3b4d1734c2f7462a91f7d1e9763f554e41ff6fae5ef44820bdb440f67fe66",
+      "browsers": "4ef3a99abb545cbfc0a867aaaaa93dce6338624a2fa369de5144e338efb9b31f",
+      "component": "9bb35e0e23a44a81bf0c4cd45a8ac41faa9f2b057a1ac9504fb9ef9e1ed8a57b",
+      "contract": {
+        "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+        "field": "quote",
+        "function": "bridge:Callbackc76efe1884eeff08ff2b",
+        "placements": [
+          "callback/field",
+          "closure/field",
+          "closure/parameter",
+          "closure/callback-result"
+        ],
+        "record": "lean:Owned.Tariff"
+      },
+      "core": "c46b214cec840ae99a558162cc110a9155bce001945386c94abd6bdd53497790",
+      "declarations": "91420d8a15c78baf84ff0b3f391be7292aa4361ca643044694bd0c892aeee1a9",
+      "engines": {
+        "chromium": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "react": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            },
+            "worker": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            }
+          },
+          "version": "151.0.7922.34"
+        },
+        "firefox": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "react": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            },
+            "worker": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            }
+          },
+          "version": "153.0"
+        },
+        "webkit": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "react": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            },
+            "worker": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            }
+          },
+          "version": "26.5"
+        }
+      },
+      "identity": "d93281708eee4d30e578fce414aeeb9ff9d2046f154c631c6f44a856b582cb52",
+      "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+      "receipt": "3438703ef24ae0f8df993731f34620974be9e09c049fbaadffaa845c0a3d59e2",
+      "replay": {
+        "emitted": "bc34640cc7904749848eb56dae5bd50d8ba5ea4ec5f4ded56877f01df97304a5",
+        "node": {
+          "after": 0,
+          "applicationField": {
+            "first": 42,
+            "innerCalls": 2,
+            "recovered": 42,
+            "second": 42,
+            "visits": 2
+          },
+          "baseline": 0,
+          "entries": 0,
+          "held": 2,
+          "keptValue": 42,
+          "nextValue": 42,
+          "stageCalls": 1,
+          "stagedValue": 44
+        },
+        "relocated": true,
+        "resolved": {
+          "direct": {
+            "@example/tariff-quotes": "1.0.0"
+          },
+          "packages": {
+            "@example/tariff-quotes": {
+              "archive": "9bb35e0e23a44a81bf0c4cd45a8ac41faa9f2b057a1ac9504fb9ef9e1ed8a57b",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              },
+              "files": "bbd0defc8d85ac3592100043518ef9c5bf5cb734ebb681a824d1d890dfeaf2c2",
+              "integrity": "sha512-wsII3GnsfbfXfadWbTo2m8TMGYe690Uv5uoURwY0sDUlnBsXJr1lCp16LYt1rKiy6sK+mAbeDVQoaEnpV06yzA==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+              "dependencies": {},
+              "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+              "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+              "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+            }
+          }
+        },
+        "typed": {
+          "after": 0,
+          "applicationField": {
+            "first": 42,
+            "innerCalls": 2,
+            "recovered": 42,
+            "second": 42,
+            "visits": 2
+          },
+          "baseline": 0,
+          "entries": 0,
+          "held": 1,
+          "value": 42
+        }
+      },
+      "report": "adbff3da6531b2ec105fe260011ec44282f8fa4937c5f6977cf94e05d762a940",
+      "reviewed": null,
+      "route": "ordinary",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+      "sourceTree": "38066fc127f5c98803d23cc1256ebd135c1bc474d326e74859fce269b9038eca"
+    },
+    {
+      "binding": "a7404dd7deedeb275f072b61cd0f197f8ddf19e0612d31d62a5decf44546a815",
+      "browsers": "4ef3a99abb545cbfc0a867aaaaa93dce6338624a2fa369de5144e338efb9b31f",
+      "component": "bf558969f29b252919e3d5c5836d0ac77d003b52ee797a061e83cbf717ba25c9",
+      "contract": {
+        "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+        "field": "quote",
+        "function": "bridge:Callbackc76efe1884eeff08ff2b",
+        "placements": [
+          "callback/field",
+          "closure/field",
+          "closure/parameter",
+          "closure/callback-result"
+        ],
+        "record": "lean:Owned.Tariff"
+      },
+      "core": "39f54a625bc33e0d1dd194ba518bf4a19ee1dd7634e9db3f88e447d733d974bb",
+      "declarations": "f6ef9315b074b95cab8228424803ff36ba62e91f48109ee3dd9805d3f1b01bde",
+      "engines": {
+        "chromium": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "react": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            },
+            "worker": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            }
+          },
+          "version": "151.0.7922.34"
+        },
+        "firefox": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "react": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            },
+            "worker": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            }
+          },
+          "version": "153.0"
+        },
+        "webkit": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 42,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 44
+            },
+            "react": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            },
+            "worker": {
+              "after": 0,
+              "applicationField": {
+                "first": 42,
+                "innerCalls": 2,
+                "recovered": 42,
+                "second": 42,
+                "visits": 2
+              },
+              "baseline": 0,
+              "entries": 0,
+              "held": 2,
+              "keptValue": 73,
+              "nextValue": 42,
+              "stageCalls": 1,
+              "stagedValue": 75
+            }
+          },
+          "version": "26.5"
+        }
+      },
+      "identity": "6aedd0fce94156f25771f00f2c583052b1bade9adf0a345a509ce3f2208ecf0c",
+      "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+      "receipt": "98da799a147adf0e3a15dcdc6ce5d17a4c35f14ff6bcd208bf882e93d653c226",
+      "replay": {
+        "emitted": "bc34640cc7904749848eb56dae5bd50d8ba5ea4ec5f4ded56877f01df97304a5",
+        "node": {
+          "after": 0,
+          "applicationField": {
+            "first": 42,
+            "innerCalls": 2,
+            "recovered": 42,
+            "second": 42,
+            "visits": 2
+          },
+          "baseline": 0,
+          "entries": 0,
+          "held": 2,
+          "keptValue": 42,
+          "nextValue": 42,
+          "stageCalls": 1,
+          "stagedValue": 44
+        },
+        "relocated": true,
+        "resolved": {
+          "direct": {
+            "@example/tariff-quotes": "1.0.0"
+          },
+          "packages": {
+            "@example/tariff-quotes": {
+              "archive": "bf558969f29b252919e3d5c5836d0ac77d003b52ee797a061e83cbf717ba25c9",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              },
+              "files": "0e14ba189e6a06a52523c540bab7fa12ec081328e1c93d2a1e529b91601e1f1c",
+              "integrity": "sha512-BPSjGLquRVUdWTfrWXXw190uwgeT8EtNYla3rOVgI5tIuUJfi9SHXdBHACRwpP8jKRnJLWWUjDE/SihH2W1JuA==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+              "dependencies": {},
+              "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+              "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+              "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+            }
+          }
+        },
+        "typed": {
+          "after": 0,
+          "applicationField": {
+            "first": 42,
+            "innerCalls": 2,
+            "recovered": 42,
+            "second": 42,
+            "visits": 2
+          },
+          "baseline": 0,
+          "entries": 0,
+          "held": 1,
+          "value": 42
+        }
+      },
+      "report": "bd0c23b0c6184aab21bdffd27a4e269b9d8059b1ce8ba8e162dcbaf59caea686",
+      "reviewed": "06e3bca440b81160b0c06e47c953e2e26cd438766e1ce1b50e8273bac4226aae",
+      "route": "reviewed",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+      "sourceTree": "20987749ff8ababb19b067974bc3e032ac597afa15af89296b883809d4783b84"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-installed-by-name-npm-tariff",
+  "sources": {
+    "calls.mjs": "229b9cfabdf373c817f6256c1e0779d47fd871cc069b6009479d13060a08afcb",
+    "host-field.d.mts": "46125e8b7f98f8907c968bc14615fe99efdd717669578a1dec9aa20590794cc5",
+    "host-field.mjs": "fdaf8d7cd6aab70d4148aaea705b76ec899948efbf64ccd17bdab09bc7ffd8f0",
+    "observer.d.mts": "9e6c6195be14acc33e1bea4af52680abeed0fb597ac54e0ff1a80f4c97e0b78c",
+    "observer.mjs": "aa0116bad442b8d501c54c68a089e4873381b0b9309f1c2f691e4d6f464f0997",
+    "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+    "typed.mts": "90eb0eb80a96d8015ce9de1ca02e7f31847d8a5fdf59cf101d7f0c28aa584d52",
+    "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+  },
+  "suite": "tariff",
+  "toolchain": {
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  },
+  "verifier": "79216ba65f1fdeb16904e1f5ef1f320e17bceba8"
+}

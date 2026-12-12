@@ -16,7 +16,7 @@ import {tariffFiles} from "./lib/candidate-tariff.mjs";
 import {applicationFiles} from "./lib/candidate-application-callback.mjs";
 import {inspectTariffPass} from "./lib/candidate-tariff-replay.mjs";
 import {checkExchangeNpmClient,independentExchangeReact} from "./lib/successor-npm-exchange-clients.mjs";
-import {exchangeNpmProducer as verifier,npmExchangeLane,npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
+import {exchangeNpmProducer as verifier,exchangeSuiteEvents,npmExchangeLane,npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
 import {installSuccessorNpmSetByName} from "./lib/successor-npm-name-install.mjs";
 
 const [suite,run,jobId,checkout,dest,zip,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
@@ -37,7 +37,7 @@ const plainEntry=sha256(execFileSync("git",["show",verifier+":scripts/fixtures/n
 if(dest==="--preflight")
 {console.log("Verified "+suite+" public program inputs and pinned plain browser entry");process.exit(0);}
 const {a,job,log,events}=npmExchangeOriginal(lane);
-const once=e=>assert.equal(events.filter(v=>v===e).length,1,e);
+const ownEvents=exchangeSuiteEvents(events,suite),once=e=>assert.equal(ownEvents.filter(v=>v===e).length,1,e);
 await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	const o=await json(join(root,"comparison.json")),b=await json(join(root,"by-name.json"));
 	assert.deepEqual([o.candidate,o.verifier,o.sources],[candidate,verifier,ticket?sources:sources[suite]]);

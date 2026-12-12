@@ -18,6 +18,7 @@ import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observ
 import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
 import {nativePhpInventory} from "./successor-native-php-inventory.mjs";
 import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
+import {namedExchangePositions,npmExchangePins} from "./successor-npm-exchange-positions.mjs";
 import {directCallParents,directCallSites} from "./successor-direct-call-sites.mjs";
 import {parentFinReceipt,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 import {collectionReceiptPins,successorCollectionPositions} from "./successor-collection-receipts.mjs";
@@ -163,6 +164,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	const sigFile="npm-signatures-hosted.json",sig=await read(sigFile,"1f10e0a4808b33c622a80b6e813966d9eff8c7253939a35468274d397ca1d6f8");
 	assert.equal(sig.scope,"successor-installed-npm-signatures");assert.deepEqual(sig.positions,npmSignatureInventory(sig.suites));
 	for(const id of sig.positions)add(id,sigFile);
+	for(const [suite,[pin]] of Object.entries(npmExchangePins))
+	{
+		const file="npm-"+suite+"-exchange-hosted.json";
+		for(const id of namedExchangePositions(suite,await read(file,pin)))add(id,file);
+	}
 	const jvmFieldFile="jvm-fields-hosted.json";for(const id of successorJvmFieldKeys(await read(jvmFieldFile,jvmFieldsDigest)))add(id,jvmFieldFile);
 	const exchange={};
 	for(const [family,pin] of Object.entries(exchangeReceiptPins))
