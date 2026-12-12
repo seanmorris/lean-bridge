@@ -11,15 +11,18 @@ import {inspectNestedSdk,nestedDeploymentPositions,nestedHosts,nestedProduct as 
 import {inspectSubtypeSite,siteCaller,subtypeSiteFamily,subtypeSitePositions} from "./lib/successor-native-subtype-sites.mjs";
 import {inspectSpecializations,specializationCaller,specializationSdkPositions,specializationTrees} from "./lib/successor-native-specializations.mjs";
 import {nativeSpecializationProbes} from "./lib/candidate-native-specialization-probes.mjs";
+import {containerSpec} from "./lib/successor-native-container-sites.mjs";
 
 const [checkout,dest,suite="nested-records",...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
-assert.ok(["nested-records","subtype-scalar","subtype-field","specializations"].includes(suite));
+const container=["aliases","lists"].includes(suite);
+assert.ok(container||["nested-records","subtype-scalar","subtype-field","specializations"].includes(suite));
 const family=suite.startsWith("subtype-")?suite.slice(8):null,site=family&&subtypeSiteFamily(family),special=suite==="specializations",label=suite==="nested-records"?"Nested SDK":suite+" SDK";
 const p=await realpath(checkout),out=resolve(dest),preflight=dest==="--preflight";process.chdir(p);
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=d=>git(d,"rev-parse","HEAD").toString().trim(),read=f=>git(p,"show",product+":"+f);
 const clean=()=>{assert.equal(head(p),product);assert.equal(git(p,"status","--porcelain","--untracked-files=no").length,0);};clean();
 const verifier=head(fileURLToPath(new URL("..",import.meta.url))),load=f=>import(pathToFileURL(join(p,f)));
 const setup=async ()=>{
+	if(container)return containerSpec(suite);
 	if(special)
 	{
 		const {nativeSpecializationSignatures: s,nativeSpecializations: forms,nativeSpecializationTargets: t}=await load("tests/helpers/native-specialization-install.mjs");
@@ -53,7 +56,7 @@ const setup=async ()=>{
 		, positions: nestedDeploymentPositions
 		, caller: async(r,h)=>assert.equal(sha256(await nested.nestedCheckedRecordNativeCaller(h,r,"full")),(await nestedReference(r)).callers[h].source)};
 };
-const {fixture,pins,config,review,inspect,positions,caller: checkCaller}=await setup();
+const {fixture,pins,config,review,inspect,positions,caller: checkCaller,reviewFile="api.binding-ir.json"}=await setup();
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{buildCanonicalProject}=await load("src/build/canonical-build.mjs");
 const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),{retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const environment=nativeFixtureEnvironment(nestedHosts),rows={},roots={},trials={},trees={},hash=v=>sha256(canonicalJson(v));
@@ -67,7 +70,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		try
 		{
 			await cp(join(p,fixture),projectRoot,{recursive: true});await writeFile(join(projectRoot,"lean-bridge.exports.json"),canonicalJson(config(route)));
-			if(route==="reviewed")await writeFile(join(projectRoot,"api.binding-ir.json"),canonicalJson(review()),{flag: "wx"});
+			if(route==="reviewed")await writeFile(join(projectRoot,reviewFile),canonicalJson(review()),{flag: "wx"});
 			for(const h of nestedHosts)await checkCaller(route,h);
 			const tree=(await inspectLeanProject(projectRoot)).sourceTreeSha256;if(trees[route])assert.equal(tree,trees[route]);trees[route]=tree;
 			assert.equal(tree,pins[route]);
@@ -82,7 +85,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		const checked=await inspect(dir,route,read,async ({row,archive,caller,values,stdout: expected})=>callbackSdkMove(row,archive,caller,{
 			...special?{checkInstalledHeader: include=>nativeSpecializationProbes(row.profile,include)}:{}
 			, normalize: stdout=>{
-				if(family==="scalar"||special)
+				if(family==="scalar"||special||container)
 				{assert.equal(stdout,expected);return stdout;}
 				assert.deepEqual(JSON.parse(stdout),values);return canonicalJson(values);
 			}
