@@ -18,10 +18,10 @@ test("independent proof-erasure installs on both repaired routes contribute twen
 	const {positions,deliveries}=check(r);assert.equal(positions.length,20);assert.deepEqual(deliveries.map(v=>v.changed),[[],[]]);
 	assert.throws(()=>check(c));assert.throws(()=>check(old));assert.throws(()=>check(r,new Set([positions[0]])));
 });
-test("the real direct-proof control matches both earlier receipts but does not qualify the repair",()=>{
-	const old=evidence("successor-c601940/npm-direct-proof-hosted.json"),raw=evidence("package-repair-f3376a0/npm-direct-proof-install-control.json"),r=JSON.parse(raw);
-	assert.equal(sha256(raw),"c8a99cf9757031e8d2d50338fa098775038f4a618e9eff2437927f398700f9c9");
-	checkRecordHistoricalControl(old,r);const bad=structuredClone(r);bad.independent.ordinary=bad.independent.reviewed;assert.throws(()=>checkRecordHistoricalControl(old,bad));
+for(const [suite,pin] of [["direct-proof","c8a99cf9757031e8d2d50338fa098775038f4a618e9eff2437927f398700f9c9"],["nested-records","226acfeb09b8dd655e4608bca0b861885a3dcfe85fb0ac6dadf7d1d08b51f743"]])test(suite+": the real control matches each earlier route but does not qualify the repair",()=>{
+	const old=evidence("successor-c601940/npm-"+suite+"-hosted.json"),raw=evidence("package-repair-f3376a0/npm-"+suite+"-install-control.json"),r=JSON.parse(raw);
+	assert.equal(sha256(raw),pin);
+	checkRecordHistoricalControl(old,r);const bad=structuredClone(r),[a,b]=Object.keys(bad.independent);bad.independent[a]=bad.independent[b];assert.throws(()=>checkRecordHistoricalControl(old,bad));
 	assert.throws(()=>compareRepairedRecords(old,evidence("package-repair-f3376a0/npm-original-corpus.json"),r));
 });
 for(const suite of Object.keys(recordReceiptPins))test(suite+": compare all variants and their anchored repaired runtime before assigning sites",()=>{

@@ -1,0 +1,61 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "fingerprint": "828f6cdfd9df343f55f55c6ec730f3999d867f5e0111b0a90457c2c8a9b77ce0",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 7244538,
+    "conclusion": "success",
+    "digest": "sha256:0c53ec8350f85f4072efb9bb36a94dff71956384075096026b4047c5e607b2f2",
+    "job": 150562959123,
+    "run": 48952548856,
+    "suiteConclusion": "success",
+    "upload": 16610209769
+  },
+  "independent": {
+    "ordinary-full": {
+      "hosted": "1908ade0f968655e3bbea90f3175e9cf378a189a650a7b031a68859d1f6fc551",
+      "local": "1908ade0f968655e3bbea90f3175e9cf378a189a650a7b031a68859d1f6fc551",
+      "versions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "node": "v22.23.5",
+        "webkit": "26.5"
+      }
+    },
+    "ordinary-result-only": {
+      "hosted": "b19bcc8e9ada04d483e5d0180be839405e74d9e88e5c98f1f3759ed714f15f01",
+      "local": "b19bcc8e9ada04d483e5d0180be839405e74d9e88e5c98f1f3759ed714f15f01",
+      "versions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "node": "v22.23.5",
+        "webkit": "26.5"
+      }
+    },
+    "reviewed-full": {
+      "hosted": "870fc98ed5818a3a5080bac25c15f96afd111e78d83c7d82d6fd658e758d4857",
+      "local": "870fc98ed5818a3a5080bac25c15f96afd111e78d83c7d82d6fd658e758d4857",
+      "versions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "node": "v22.23.5",
+        "webkit": "26.5"
+      }
+    },
+    "reviewed-result-only": {
+      "hosted": "6317d051a6cc6555a5f3b08446c5dfbfa328150265e468280ff1d97396103a22",
+      "local": "6317d051a6cc6555a5f3b08446c5dfbfa328150265e468280ff1d97396103a22",
+      "versions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "node": "v22.23.5",
+        "webkit": "26.5"
+      }
+    }
+  },
+  "log": "6b985a17487910ca1e987d847b2bc4556dd950108f7ca16de7f6c742a8383548",
+  "original": "ed174275b01db0f6cc233e317b6b4a4b9f9fb6a13197d236d27389e6452829b1",
+  "scope": "historical-npm-record-installs",
+  "suite": "nested-records",
+  "verifier": "acd0cc1f5279d291effc7dec3dfe3f84a85c5df4"
+}

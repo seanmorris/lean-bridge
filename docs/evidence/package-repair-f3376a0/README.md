@@ -746,7 +746,7 @@ done
 
 Each replay installs the original packages by name for JavaScript, TypeScript, browser pages, workers and React. The verifier checks public results, resolved dependencies and relocation against the hosted executions. Node and browser versions are recorded on each run. To exercise the verifier on the earlier release without earning repaired coverage, use `--repair-controls`, run `48952548856`, and job `150562959123`.
 
-The [independent direct-proof control](npm-direct-proof-install-control.json) reproduced the complete earlier client transcripts on both author routes. Vite, TypeScript and Playwright must be available at the versions in the product lockfile; the browser builders check the tool installation as well as the isolated consumer dependencies.
+The [direct-proof control](npm-direct-proof-install-control.json) and [nested-record control](npm-nested-records-install-control.json) reproduced the earlier client transcripts on every author route. They do not qualify the repaired packages. Vite, TypeScript and Playwright must be available at the versions in the product lockfile; the browser builders check the tool installation as well as the isolated consumer dependencies.
 
 The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
 
