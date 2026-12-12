@@ -45,4 +45,9 @@ if(r.ownership)
 	const full=r.ownership==="full",count=r.profile==="cpp"?(full?197:3):(full?928:14);assert.equal(count,r.checks);
 	stock={ownerSanitizer: full&&r.profile==="cpp",normalize: out=>{assert.equal(out,"owned-checked-record-"+(full?"":"result-only-")+r.profile+":"+count+"\n");return out;}};
 }
+if(r.recursiveSdk)
+{
+	assert.ok(!stock);assert.ok(["c","cpp"].includes(r.profile));assert.equal(r.checks,r.profile==="c"?10207:14073);
+	stock={}; // The original caller checks recursive values and aliases; use the package's own link interfaces.
+}
 process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));
