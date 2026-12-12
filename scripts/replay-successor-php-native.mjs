@@ -10,8 +10,12 @@ import {checkContainerAuthor} from "./lib/candidate-native-container-author.mjs"
 import {replayInstalledSuite} from "./lib/candidate-suite-replay.mjs";
 import {nativePhpCorpusLane,nativePhpCorpusPositions} from "./lib/successor-native-php-corpus.mjs";
 import {nativePhpInstallGraph} from "./lib/successor-native-php-install.mjs";
+import {composerInputs} from "./lib/repaired-composer-inputs.mjs";
+import {reinstallComposer} from "./lib/repaired-composer-install.mjs";
+import {compareComposerDeliveries} from "./lib/repaired-composer-deliveries.mjs";
 
-const [run,job,checkout,suite,out,...saved]=process.argv.slice(2),lane=nativePhpCorpusLane(suite,Number(run),Number(job));
+const args=process.argv.slice(2),repair=args.at(-1)==="--repair";if(repair)args.pop();
+const [run,job,checkout,suite,out,...saved]=args,lane=nativePhpCorpusLane(suite,Number(run),Number(job),repair);
 await replayInstalledSuite(lane,[checkout,suite,out,...saved],checkPhpBuild,async({cwd,git,first,second,rows,events})=>{
 	const helper=n=>import(pathToFileURL(join(cwd,"tests/helpers",n+".mjs"))),slug=suite.slice(4);
 	const type={collections: "collection",aliases: "alias",variants: "variant",callables: "callable",compounds: "compound","structured-callables": "structured-callable"}[slug];
@@ -20,7 +24,8 @@ await replayInstalledSuite(lane,[checkout,suite,out,...saved],checkPhpBuild,asyn
 	const starts=events.filter(e=>e===suite+" first started"||e===suite+" second started"||e.startsWith(suite+" checked: "));
 	assert.deepEqual(starts.slice(0,2),[suite+" first started",suite+" second started"]);assert.equal(starts.length,3);
 	assert.ok(events.includes("glibc 2.39"));
-	const installs={},zipSums={};
+	const installs={},zipSums={},fresh={},inputs=repair?await composerInputs(cwd,slug):null;
+	if(repair)assert.deepEqual(events.filter(e=>e===suite+" repaired inputs "+inputs.identity).length,1);
 	for(const row of rows)
 	{
 		const zip=await readFile(join(first,row.path,"handoff",row.archive.path));assert.equal(sha256(zip),row.archive.sha256);
@@ -37,6 +42,7 @@ await replayInstalledSuite(lane,[checkout,suite,out,...saved],checkPhpBuild,asyn
 			const runtime=(slug==="structured-callables"?original.installation:original).php;
 			const install=nativePhpInstallGraph(pkg,runtime,zipSums[route]);
 			if(base===first)installs[route]=install;else assert.deepEqual(install,installs[route]);
+			if(repair && base===first)fresh[route]=await reinstallComposer(row,join(dir,"handoff",row.archive.path),inputs.clients[route],runtime);
 			if(["aliases","variants"].includes(slug))assert.equal(await checkContainerAuthor(slug,route,dir,git,helper,"php-native",lane.artifactProduct),row.sourceTree);
 			const ir=JSON.parse(await readFile(join(dir,"model.json"))).bindingIr;
 			for(const mode of ["weak","strict"])
@@ -49,5 +55,7 @@ await replayInstalledSuite(lane,[checkout,suite,out,...saved],checkPhpBuild,asyn
 			for(const [digest,bin] of [[row.facts.host,"php"],[row.facts.tool,"composer"]])assert.equal(events.filter(e=>e===digest+"  /usr/bin/"+bin).length,1);
 		}
 	}
-	return {source: sha256(source),installs,positions: Object.values(claims).flat().sort()};
+	const result={source: sha256(source),installs,positions: Object.values(claims).flat().sort()};if(!repair)return result;
+	const prior=await readFile(new URL("../docs/evidence/successor-c601940/native-php-corpus-hosted.json",import.meta.url));
+	return {...result,fresh,inputs: inputs.identity,deliveries: compareComposerDeliveries(prior,slug,{...result,fresh,rows,candidate: lane.artifactProduct})};
 });

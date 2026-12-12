@@ -4,6 +4,7 @@ import {installedSuiteLanes} from "./candidate-installed-origin.mjs";
 import {componentRecordFields} from "./candidate-component-record-fields.mjs";
 import {phpContainerMembers} from "./candidate-php-container-fields.mjs";
 import {phpPositionFacts} from "./candidate-php-positions.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const slugs=["callables","compounds","structured-callables","collections","aliases","variants"];
 /**
@@ -12,8 +13,9 @@ const slugs=["callables","compounds","structured-callables","collections","alias
  * @param suite - Original PHP suite name.
  * @param run - Hosted run ID.
  * @param job - First attempt's job ID.
+ * @param repair - Select the separately built fixed Composer product.
  */
-export function nativePhpCorpusLane(suite,run,job)
+export function nativePhpCorpusLane(suite,run,job,repair=false)
 {
 	const expectedUploads=slugs.map(s=>"php-"+s);assert.ok(expectedUploads.includes(suite));
 	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
@@ -23,12 +25,12 @@ export function nativePhpCorpusLane(suite,run,job)
 		, only: suite
 		, expectedUploads
 		, requireSuccess: true
-		, artifactProduct: "c601940973e36c37c08b118f29538180f435b2ae"
-		, verifier: "415c8e8287354bc43c9a299bf02ce8621393c43d"
-		, tag: "unified-php-native-corpus"
-		, title: "Installed successor native PHP corpus"
-		, execution: "Build and execute the six successor PHP suites twice"
-		, scope: "successor-installed-composer-corpus"};
+		, artifactProduct: repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae"
+		, verifier: repair?"2e2f7c215824325c8c69f4a5be1721310a115043":"415c8e8287354bc43c9a299bf02ce8621393c43d"
+		, tag: repair?"repaired-php-native-corpus":"unified-php-native-corpus"
+		, title: repair?"Install repaired native Composer packages":"Installed successor native PHP corpus"
+		, execution: repair?"Build and execute the six repaired PHP suites twice":"Build and execute the six successor PHP suites twice"
+		, scope: repair?"repaired-installed-composer-corpus":"successor-installed-composer-corpus"};
 }
 
 /**

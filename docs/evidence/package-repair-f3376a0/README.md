@@ -254,3 +254,23 @@ node scripts/check-successor-callback-upload.mjs cpp-callables "$scratch/cpp-rep
 ```
 
 The [C++ callable receipt](cpp-callables-sdk.json) and [C callable receipt](c-callables-sdk.json) each add **154 distinct cases**. On both authoring routes, the public headers, caller results, package archives and loaded libraries matched the earlier release. Fresh pkg-config and CMake consumers ran before and after relocation.
+
+## Replaying native PHP with Composer
+
+The application asks Composer for the component by name and version. A local repository supplies the component ZIP and Brick Math; no Composer plugins or lifecycle scripts run. The verifier runs the original weak and strict PHP programs, moves the application, then runs both again. The observed values and loaded library hashes must match the original job on both authoring routes.
+
+The verifier needs PHP 8.3.6 with FFI and ZIP, and Composer 2.7.1. To use a compiler-free Linux container, build the supplied Dockerfile and select the resulting immutable local image. Only the two ZIPs, caller inputs and verifier enter the network-disabled container.
+
+```sh
+docker build -t lean-bridge-composer-replay - < scripts/containers/composer-replay.Dockerfile
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE="$(docker image inspect lean-bridge-composer-replay --format '{{.Id}}')"
+node scripts/check-repaired-composer-inputs.mjs "$PRODUCT"
+node scripts/rehearse-composer-install.mjs "$PRODUCT" callables "$scratch/php-control.json"
+```
+
+The rehearsal uses an **earlier** verified Composer ZIP. It checks the installer and earns no repaired-release credit. For a successful repaired run, select its first-attempt job, one of the six original suite names, and a fresh output path:
+
+```sh
+node scripts/replay-successor-php-native.mjs "$RUN_ID" "$JOB_ID" "$PRODUCT" \
+  php-callables "$scratch/php-callables.json" --repair
+```
