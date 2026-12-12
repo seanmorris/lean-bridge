@@ -6,14 +6,17 @@ import {mkdir,mkdtemp,open,readFile,realpath,rm,symlink,writeFile} from "node:fs
 import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {managedCallbackFinInputs,finHosts,finRoutes,checkManagedCallbackFinRoute} from "./lib/candidate-managed-callback-fin.mjs";
 import {callbackJvmLibraries,checkCallbackMavenMirror,localCallbackMavenTools} from "./lib/candidate-callback-maven-mirror.mjs";
 import {stageIndependentSubtypeHelper} from "./lib/candidate-independent-subtype.mjs";
 import {checkWitCallbackRoute} from "./lib/candidate-wit-checked-callbacks.mjs";
 
-const [checkout,dest,kind="fin",delivery="managed",...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);
-const cwd=await realpath(checkout),source=await managedCallbackFinInputs(cwd,kind,delivery),root=resolve(dest),hash=v=>sha256(canonicalJson(v));
+const args=process.argv.slice(2),repair=args.at(-1)==="--repair";if(repair)args.pop();
+const [checkout,dest,kind="fin",delivery="managed",...rest]=args;assert.ok(checkout&&dest&&!rest.length);
+const candidate=repair?workshopPackageProduct:corpusCandidate;
+const cwd=await realpath(checkout),source=await managedCallbackFinInputs(cwd,kind,delivery,repair),root=resolve(dest),hash=v=>sha256(canonicalJson(v));
 const wit=delivery==="wit",hosts=wit?["wit-wasi"]:finHosts,cohort=wit?"WIT":"Managed";
 const {test:finTest,title:finTitle,label,mapping}=source.spec,envKey="LEAN_BRIDGE_CALLBACK_"+kind.toUpperCase()+"_REMAINING_",sub=kind==="subtype";
 const {authors,inputs,callers,contract}=source,settings={candidate,authors,inputs,callers,contract};

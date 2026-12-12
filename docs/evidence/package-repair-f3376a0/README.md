@@ -328,3 +328,14 @@ After the repaired PHP-Wasm job finishes successfully, pass its run and job IDs 
 node scripts/replay-repaired-php-wasm-pair.mjs --repair "$RUN_ID" "$JOB_ID" \
   "$PRODUCT" "$PHP_WASM_0_1_0_TARBALL" "$scratch/repaired-php-wasm"
 ```
+
+## Checked callbacks in C#, Java, Kotlin and native PHP
+
+The `subtype` suite passes positive naturals through public callbacks and checks the enclosing return. The `fin` suite uses naturals with an upper bound. Each suite has two Lean authors, four unchanged consumer programs, and three distributions: Java and Kotlin share the same Maven artifact.
+
+```sh
+node scripts/run-candidate-managed-callback-fin.mjs "$PRODUCT" --preflight subtype --repair
+node scripts/run-candidate-managed-callback-fin.mjs "$PRODUCT" --preflight fin --repair
+```
+
+Preflight compares the authors, executable consumer sources and parsed contracts with the earlier release. It does not build packages or run the acceptance calls. Each hosted qualification must build all three distributions twice and check the programs using those installed packages.

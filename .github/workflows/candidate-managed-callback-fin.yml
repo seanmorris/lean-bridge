@@ -4,13 +4,19 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-managed-callback-fin/{0}', github.sha) || github.event.ref == format('ci/vo1224-managed-callback-subtype/{0}', github.sha)) }}
-    name: Installed checked callbacks in C#, Java, Kotlin and native PHP
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-managed-callback-fin/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-managed-callback-subtype/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-managed-callback-fin/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-managed-callback-subtype/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-managed-callback-') && 'Install repaired checked callbacks in C#, Java, Kotlin and native PHP' || 'Installed checked callbacks in C#, Java, Kotlin and native PHP' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      KIND: ${{ startsWith(github.event.ref, 'ci/vo1224-managed-callback-subtype/') && 'subtype' || 'fin' }}
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      KIND: ${{ contains(github.event.ref, 'managed-callback-subtype/') && 'subtype' || 'fin' }}
+      MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-managed-callback-') && '--repair' || '' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-managed-callback-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_NUM_THREADS: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       MAKEFLAGS: -j1
@@ -71,7 +77,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-managed-callback-fin-checks.mjs
-          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" --preflight "$KIND"
+          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" --preflight "$KIND" ${MODE:+"$MODE"}
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
@@ -114,7 +120,8 @@ jobs:
           "$LEAN_BRIDGE_PHP" --version
           "$LEAN_BRIDGE_COMPOSER" --version
           sha256sum "$LEAN_BRIDGE_JAVA" "$LEAN_BRIDGE_JAVAC" "$LEAN_BRIDGE_KOTLINC" "$LEAN_BRIDGE_DOTNET" "$LEAN_BRIDGE_PHP" "$LEAN_BRIDGE_COMPOSER"
-          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" "$GITHUB_WORKSPACE/fin" "$KIND"
+          if [[ "$MODE" == --repair ]]; then export LEAN_BRIDGE_CACHE=off; fi
+          node ../verifier/scripts/run-candidate-managed-callback-fin.mjs "$PWD" "$GITHUB_WORKSPACE/fin" "$KIND" ${MODE:+"$MODE"}
       - name: Retain the comparison, test output and Maven resolution evidence
         if: ${{ !cancelled() && (steps.builds.outcome == 'success' || steps.builds.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
