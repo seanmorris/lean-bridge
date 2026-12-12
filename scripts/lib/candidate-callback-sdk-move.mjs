@@ -146,6 +146,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 			for(const [path,id] of Object.entries(manifest.files))assert.equal(await deploymentFileHash(join(dir,path)),id.sha256,path);
 		};
 		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,sourceName(row.profile)),caller);
+		if(stock?.prepareClient)await stock.prepareClient(app);
 		await compileSdkClient(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project);const buildTree=await observeSdkClient(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
 		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observeSdkClient(join(dir,"bin",n),dir,root,row,manifest,stock)])));

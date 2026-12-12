@@ -13,23 +13,39 @@ import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {oracleLibraries,oracleProfiles,oracleRoutes,oracleTargets,replayOraclePackageSet} from "./lib/candidate-oracle-handoff.mjs";
 import {checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
 import {scriptedOracleInstall} from "./lib/successor-scripted-oracle.mjs";
+import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.mjs";
+import {nativeOracleInputPins} from "./lib/repaired-native-oracle-inputs.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {repairedNativeOracleProducer} from "./lib/repaired-native-oracle-deliveries.mjs";
 
 const [library,route,dest,...options]=process.argv.slice(2),scripted=options[0]==="--scripted-installs";
-const [saved,...rest]=scripted?options.slice(1):options;
-assert.ok(dest && !rest.length && oracleLibraries.includes(library) && oracleRoutes.includes(route));
-const verifier="5aacc062c03e49ce9e27353113e48e0623754a48",product="c601940973e36c37c08b118f29538180f435b2ae",runId=48869299929;
-const tag="ci/vo1224-successor-native-oracle/"+verifier,repo="seanmorris/lean-bridge",api=path=>JSON.parse(corpusApi(path));
-const only=xs=>{assert.equal(xs.length,1);return xs[0];},run=api("runs/"+runId);
+const repair=options[0]==="--repair",fresh=repair||options[0]==="--rehearse-repair",[saved,...rest]=scripted||fresh?options.slice(1):options;
+assert.ok(dest&&!rest.length&&!saved?.startsWith("--")&&oracleLibraries.includes(library)&&oracleRoutes.includes(route));
+const verifier=repair?repairedNativeOracleProducer:"5aacc062c03e49ce9e27353113e48e0623754a48",product=repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae";
+const tag="ci/vo1224-"+(repair?"repaired":"successor")+"-native-oracle/"+verifier,repo="seanmorris/lean-bridge",api=path=>JSON.parse(corpusApi(path));
+const only=xs=>{assert.equal(xs.length,1);return xs[0];};
+const runId=repair?only(api("workflows/successor-native-oracle.yml/runs?head_sha="+verifier+"&event=create&per_page=100").workflow_runs.filter(r=>r.head_branch===tag)).id:48869299929,run=api("runs/"+runId);
 assert.deepEqual([run.id,run.run_attempt,run.event,run.head_branch,run.head_sha,run.path],[runId,1,"create",tag,verifier,".github/workflows/successor-native-oracle.yml"]);
 assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,repo]);
 const job=only(api("runs/"+runId+"/attempts/1/jobs?per_page=100").jobs.filter(j=>j.name===library+" / "+route+" – original Lean oracle and stock native consumers"));
 assert.deepEqual([job.run_id,job.head_sha,job.status,job.conclusion],[runId,verifier,"completed","success"]);
 for(const name of ["Compare two fresh builds and execute installed clients against the independent Lean oracle","Retain content-addressed original packages and consumer observations"])
 	assert.equal(only(job.steps.filter(s=>s.name===name)).conclusion,"success");
-const a=api("artifacts/"+only(api("runs/"+runId+"/artifacts?per_page=100").artifacts.filter(a=>a.name==="oracle-"+library+"-"+route+"-"+product)).id);
+const artifacts=api("runs/"+runId+"/artifacts?per_page=100").artifacts;
+if(fresh)
+{
+	assert.deepEqual([run.status,run.conclusion,job.runner_group_name],["completed","success","GitHub Actions"]);
+	assert.deepEqual(artifacts.map(a=>a.name).sort(),oracleLibraries.flatMap(l=>oracleRoutes.map(r=>"oracle-"+l+"-"+r+"-"+product)).sort());
+}
+const a=api("artifacts/"+only(artifacts.filter(a=>a.name==="oracle-"+library+"-"+route+"-"+product)).id);
 assert.deepEqual([a.expired,a.workflow_run.id,a.workflow_run.head_sha,a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[false,runId,verifier,tag,run.repository.id,run.repository.id]);
-const log=scripted?corpusApi("jobs/"+job.id+"/logs"):null;
-if(scripted)checkUploadEvent(log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2)),a);
+const log=scripted||fresh?corpusApi("jobs/"+job.id+"/logs"):null;
+if(log)
+{
+	const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
+	checkUploadEvent(events,a);
+	if(repair)assert.equal(events.filter(e=>e===library+"/"+route+" repaired oracle inputs "+nativeOracleInputPins[library+"/"+route]).length,1);
+}
 const old=async(key,pin)=>{
 	const bytes=await readFile(new URL("../docs/evidence/candidate-226b7fe8/native-oracle-"+key+".json",import.meta.url));
 	assert.equal(sha256(bytes),pin);return JSON.parse(bytes);
@@ -41,7 +57,7 @@ const result=await withBoundedCandidateArchive(a,saved,320,async root=>{
 	const q=JSON.parse(await readFile(join(root,"qualification.json"))),bytes=await readFile(join(root,"runs.json")),runs=JSON.parse(bytes);
 	assert.deepEqual([q.product,q.verifier,q.library,q.route,q.oracle,q.runs,runs.map(r=>r.profile)],[product,verifier,library,route,base.oracle,sha256(bytes),oracleProfiles]);
 	assert.equal(q.copies.length,2);assert.deepEqual(q.copies[0],q.copies[1]);const [copy]=q.copies;
-	const blobs=new Set(),native={},installs={},positions=new Set();let model;
+	const blobs=new Set(),native={},installs={},reinstalls={},positions=new Set();let model;
 	for(const pass of ["release-0","release-1"])
 	{
 		const dir=join(root,library,route,pass),{receipt,result}=await replayOraclePackageSet(root,dir),raw=await readFile(join(dir,"model.json"));
@@ -63,10 +79,10 @@ const result=await withBoundedCandidateArchive(a,saved,320,async root=>{
 		assert.deepEqual([r.receiptSha256,r.bindingIrSha256,r.sourceTreeSha256,r.declarationEvidence.modelSha256,r.oracleEvidence.resultSha256],[copy.receipt,base.bindingIr,base.source,base.model,base.oracle]);
 		assert.equal(sha256(canonicalJson(r.oracle)),base.oracle);validateCorpusObservation(l,cases,r.oracle,r.observation);
 		for(const k of ["sourcesRemovedBeforeInstall","compilerPathDisabled","offlineInstall"])assert.equal(r.isolation[k],true);
-		if(scripted)
+		if(scripted||fresh)
 		{
 			if(["python","ruby"].includes(r.profile))installs[r.profile]=scriptedOracleInstall({root,library: l,route,product,model,copy,cases,row: r,log: log.toString()});
-			continue;
+			if(scripted)continue;
 		}
 		if(!["c","cpp"].includes(r.profile))continue;
 		const projection=q.native[r.profile],priorTrial=only(prior.filter(t=>t.profile===r.profile)),e=r.cFamily;
@@ -106,9 +122,33 @@ const result=await withBoundedCandidateArchive(a,saved,320,async root=>{
 			for(const c of entry.coverage)for(const p of c.positions)positions.add([r.profile,c.shape,route,p].join("/"));
 		}
 		native[r.profile]={...projection,results: obs.results.length,errors: obs.errors.length};
+		if(fresh)
+		{
+			const header=await readFile(new URL("../tests/fixtures/type-corpus/consumers/c-family.h",import.meta.url));
+			assert.equal(sha256(header),"27088f9c3fa70ccec3503d81378210cd3b852f06ec9271a9081a9888ac3d0469");
+			const names=Object.fromEntries(Object.entries(selected).map(([p,d])=>[basename(p),d]));
+			const row={
+				profile: r.profile
+				, path: route
+				, receipt: copy.receipt
+				, binding: base.bindingIr
+				, runtime
+				, manifest: sha256(rawManifest)
+				, archive
+				, caller: priorTrial.source
+				, libraries: Object.keys(names).sort()
+				, checks: obs.results.length
+				, stdout: projection.stock.cmake.stdout
+				, oracle: {header: sha256(header),errors: obs.errors.length}
+			};
+			assert.equal(row.stdout,projection.stock["pkg-config"].stdout);
+			const trial=await replayNativeCallbackInstall(library+"/"+r.profile,row,join(root,"blobs",archive.sha256),corpusCFamilySource(l,r.profile),names,header);
+			reinstalls[r.profile]={row,selected: names,trial};
+		}
 	}
 	if(scripted)return {scope: "successor-scripted-oracle-primary-installations",receipt: copy.receipt,model: base.model,source: base.source,oracle: base.oracle,installs,log: sha256(log),runs: q.runs,python312: "not-observed"};
-	return {receipt: copy.receipt,model: base.model,source: base.source,oracle: base.oracle,native,observedPositions: [...positions].sort()};
+	const original={receipt: copy.receipt,model: base.model,source: base.source,oracle: base.oracle,native,observedPositions: [...positions].sort()};
+	return fresh?{...original,scope: repair?"repaired-native-oracle-install":"historical-native-oracle-install-control",...repair?{inputs: nativeOracleInputPins[library+"/"+route]}:{},log: sha256(log),runs: q.runs,scripted: installs,reinstalls}:original;
 });
 const hosted={run: runId,attempt: 1,job: job.id,upload: a.id,digest: a.digest,bytes: a.size_in_bytes};
 await writeFile(resolve(dest),canonicalJson({product,verifier,library,route,hosted,...result}),{flag: "wx"});

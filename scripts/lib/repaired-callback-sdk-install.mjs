@@ -7,6 +7,7 @@ import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {callbackSdkFailures} from "./candidate-callback-sdk-verdict.mjs";
 import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
+import {requireOracleMoves} from "./repaired-native-oracle-deliveries.mjs";
 
 /**
  * Install independently of the producer. On an older Linux system, a locally available
@@ -17,22 +18,25 @@ import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
  * @param archive - Path to the exact prebuilt SDK tarball.
  * @param caller - Original public caller bytes.
  * @param selected - Library digests taken from the original package manifest.
+ * @param oracleHeader - Original public client header for the Shop and Telemetry applications.
  */
-export async function replayNativeCallbackInstall(suite,row,archive,caller,selected)
+export async function replayNativeCallbackInstall(suite,row,archive,caller,selected,oracleHeader=null)
 {
 	assert.equal(await deploymentFileHash(archive),row.archive.sha256);
+	assert.equal(Boolean(row.oracle),Boolean(oracleHeader));
 	const dir=await mkdtemp(join(tmpdir(),"lb-stock-callback-")),image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;
 	const worker=new URL("../reinstall-callback-sdk.mjs",import.meta.url);
 	const run=(cmd,args)=>execFileSync(cmd,args,{cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 2<<20});
 	try
 	{
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
+		if(oracleHeader)await writeFile(join(dir,"c-family.h"),oracleHeader,{flag: "wx"});
 		await writeFile(join(dir,"row.json"),JSON.stringify(row),{flag: "wx"});let output;
 		if(image)
 		{
 			assert.match(image,/^sha256:[a-f0-9]{64}$/u);await mkdir(join(dir,"lib"));await copyFile(worker,join(dir,"worker.mjs"));
 			for(const file of ["candidate-callback-sdk-move.mjs","candidate-deployment-digest.mjs"])await copyFile(new URL(file,import.meta.url),join(dir,"lib",file));
-			run("tar",["-cf","payload.tar","sdk.tar.gz","caller","row.json","worker.mjs","lib"]);
+			run("tar",["-cf","payload.tar","sdk.tar.gz","caller","row.json","worker.mjs","lib",...oracleHeader?["c-family.h"]:[]]);
 			const payload=await open(join(dir,"payload.tar"));
 			try
 			{
@@ -43,6 +47,7 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 		}
 		else output=run(process.execPath,[fileURLToPath(worker)]);
 		const trial=JSON.parse(output);assert.deepEqual(callbackSdkFailures(trial,row,suite),[]);
+		if(oracleHeader)requireOracleMoves(suite,row,selected,trial);
 		for(const stage of [trial.buildTree,...Object.values(trial.installed),...Object.values(trial.relocated)])assert.deepEqual(stage.selected,selected);
 		return trial;
 	}

@@ -1,5 +1,18 @@
 /** @file Compile and run the unchanged public caller against a prebuilt SDK, before and after moving it. */
-import {readFile} from "node:fs/promises";
-import {callbackSdkMove} from "./lib/candidate-callback-sdk-move.mjs";
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {callbackBytes,callbackSdkMove} from "./lib/candidate-callback-sdk-move.mjs";
 const [row,archive,caller]=await Promise.all(["row.json","sdk.tar.gz","caller"].map(file=>readFile(file)));
-process.stdout.write(JSON.stringify(await callbackSdkMove(JSON.parse(row),archive,caller)));
+const r=JSON.parse(row);let stock;
+if(r.oracle)
+{
+	const header=await readFile("c-family.h");assert.equal(callbackBytes(header),r.oracle.header);
+	stock={
+		prepareClient: app=>writeFile(join(app,"c-family.h"),header,{flag: "wx"})
+		, normalize: stdout=>{
+			const o=JSON.parse(stdout);assert.deepEqual([o.results.length,o.errors.length],[r.checks,r.oracle.errors]);return stdout;
+		}
+	};
+}
+process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));

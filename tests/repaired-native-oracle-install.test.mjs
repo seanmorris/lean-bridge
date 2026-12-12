@@ -1,0 +1,29 @@
+/** @file Exercise the release verifier against the four actual earlier oracle uploads and their fresh consumer programs. */
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import test from "node:test";
+import {sha256} from "../src/capsule/node.mjs";
+import {compareNativeOracleDelivery} from "../scripts/lib/repaired-native-oracle-deliveries.mjs";
+import {nativeOracleInputPins} from "../scripts/lib/repaired-native-oracle-inputs.mjs";
+const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
+test("both stock linkers load the moved SDK for each C and C++ oracle; a historical control cannot qualify the repair",()=>{
+	const bytes=read("package-repair-f3376a0/native-oracle-controls.json"),{scope,suites}=JSON.parse(bytes);assert.equal(sha256(bytes),"6d9ea8709ea8b85d6da0d6adb71433068c013ce4d4eece837f13d5553e844739");
+	assert.equal(scope,"historical-native-oracle-controls");assert.deepEqual(Object.keys(suites).sort(),Object.keys(nativeOracleInputPins).sort());
+	for(const [pair,{parent,scriptedParent,upload,reinstalls}] of Object.entries(suites))
+	{
+		const name=pair.replace("/","-")+"-hosted.json",old=read("successor-c601940/"+name),sc=read("successor-c601940/scripted-oracle/"+name);
+		const o=JSON.parse(old),s=JSON.parse(sc);assert.deepEqual([parent,scriptedParent,upload],[sha256(old),sha256(sc),o.hosted.upload]);
+		const r={...o,reinstalls,scope: "historical-native-oracle-install-control",log: s.log,runs: s.runs,scripted: s.installs};
+		assert.deepEqual(compareNativeOracleDelivery(old,sc,r,true).map(d=>d.changed),[false,false]);
+		assert.throws(()=>compareNativeOracleDelivery(old,sc,r,false));
+		for(const change of [
+			x=>{x.cpp.row.caller=x.c.row.caller;}
+			, x=>{x.c.trial.reoccupied.pkg.providers["libgmp.so.10"]="installed sdk/lib/libgmp.so.10";}
+			, x=>{x.c.trial.installed.config.search[0].paths=["/usr/lib"];}
+			, x=>{x.cpp.trial.relocated.config.stdout="f".repeat(64);}
+			, x=>{delete x.c.trial.reoccupied.config;}
+		]){
+			const bad=structuredClone(reinstalls);change(bad);assert.throws(()=>compareNativeOracleDelivery(old,sc,{...r,reinstalls: bad},true));
+		}
+	}
+});

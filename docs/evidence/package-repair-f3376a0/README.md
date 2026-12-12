@@ -427,6 +427,23 @@ for library in shop telemetry; do
 done
 ```
 
+
+The [historical native install controls](native-oracle-controls.json) include eight clean C/C++ SDK installs. Every application passed using pkg-config and CMake, including after moving the install and putting libraries back at the old path. The C loader had to select all six libraries from the moved SDK; the C++ loader had to select all four. The verifier checks the returned values and errors against the original Lean-oracle results. These controls do not qualify the repaired release.
+
+To repeat the controls, set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the local image ID for a compatible compiler container or run on a compatible host. A container gets the released SDK, original caller and its header; it runs without network access or a mounted checkout.
+
+```sh
+for library in shop telemetry; do
+  for route in ordinary-source reviewed-ir; do
+    node scripts/check-successor-native-oracle-upload.mjs "$library" "$route" \
+      "$scratch/$library-$route-control.json" --rehearse-repair || exit 1
+  done
+done
+node scripts/assemble-repaired-native-oracles.mjs --controls "$scratch" "$scratch/controls.json"
+```
+
+For the repaired packages, use `--repair` for both commands and name each suite's output `$library-$route.json`. A C or C++ case counts only when both Shop and Telemetry pass on the same authoring route. The verifier preserves the hosted Python and Ruby observations separately.
+
 ## Borrowed callbacks and returned closures
 
 The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.

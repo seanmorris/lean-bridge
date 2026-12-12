@@ -1,0 +1,24 @@
+/** @file Credit a C/C++ position only when both independent Lean applications observed it on the same route. */
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {oracleLibraries,oracleRoutes} from "./lib/candidate-oracle-handoff.mjs";
+import {compareNativeOracleDelivery} from "./lib/repaired-native-oracle-deliveries.mjs";
+import {pairedOraclePositions} from "./lib/successor-oracle-intersection.mjs";
+const [mode,dir,output,...extra]=process.argv.slice(2),control=mode==="--controls";assert.ok((control||mode==="--repair")&&dir&&output&&!extra.length);
+const read=p=>readFile(new URL("../docs/evidence/successor-c601940/"+p,import.meta.url)),suites={},claims={},jobs=new Set(),uploads=new Set(),runs=new Set(),positions=new Set();
+for(const library of oracleLibraries)for(const route of oracleRoutes)
+{
+	const pair=library+"/"+route,stem=library+"-"+route,f=stem+"-hosted.json",old=await read(f),sc=await read("scripted-oracle/"+f);
+	const raw=await readFile(join(dir,stem+(control?"-control":"")+".json"),"utf8"),r=JSON.parse(raw);
+	assert.equal(raw,canonicalJson(r));assert.deepEqual([r.library,r.route],[library,route]);const deliveries=compareNativeOracleDelivery(old,sc,r,control);
+	claims[pair]=new Set(r.observedPositions);
+	jobs.add(r.hosted.job);uploads.add(r.hosted.upload);runs.add(r.hosted.run);
+	suites[pair]=control?{parent: sha256(old),scriptedParent: sha256(sc),upload: r.hosted.upload,reinstalls: r.reinstalls}:{r,deliveries};
+}
+assert.deepEqual([jobs.size,uploads.size,runs.size],[4,4,1]);
+for(const route of oracleRoutes)for(const id of pairedOraclePositions(claims["shop/"+route],claims["telemetry/"+route],route))positions.add(id);
+assert.equal(positions.size,164);
+const b=canonicalJson({scope: control?"historical-native-oracle-controls":"repaired-native-oracle-corpus",suites,...control?{}:{positions: [...positions].sort()}});
+await writeFile(output,b,{flag: "wx"});console.log((control?"Historical controls: ":"Paired observations: ")+sha256(b));
