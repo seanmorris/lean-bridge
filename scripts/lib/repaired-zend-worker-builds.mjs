@@ -34,7 +34,13 @@ export async function observeZendWorkerBuild(stdout,{cli,cliPkg,project,out,rout
 	const raw=await readFile(join(out,"package-set-receipt.json")),receipt=JSON.parse(raw);
 	assert.deepEqual([v.status,v.exitCode,v.project,v.cache,v.selection.targets],["ok",0,author,{policy:"off",directory:null},["php-wasm"]]);
 	const child=JSON.parse(await readFile(join(out,"packages/php-wasm/package-set-receipt.json")));
-	assert.deepEqual([b.output,b.targets,b.packages,b.source],[output,["php-wasm"],child.packages,receipt.source]);
+	assert.deepEqual([b.output,b.targets,b.source],[output,["php-wasm"],receipt.source]);
+	// The compiler returns runtime then component then API. Its receipt writer sorts
+	// coordinates (including the API's dependencies) before persisting the same graph.
+	assert.deepEqual(child.packages.map(p=>p.role),["api","component","runtime"]);
+	const [api,component,runtime]=child.packages,ref=({ecosystem,name,version})=>({ecosystem,name,version});
+	assert.deepEqual([api.requires,component.requires,runtime.requires],[[ref(component),ref(runtime)],[ref(runtime)],[]]);
+	assert.deepEqual(b.packages,[runtime,component,{...api,requires:[ref(runtime),ref(component)]}]);
 	assert.deepEqual(receipt.packages,child.packages.map(p=>({...p,artifacts:p.artifacts.map(a=>({...a,path:"packages/php-wasm/"+a.path}))})));
 	assert.deepEqual(receipt.profiles,[{id:"php-wasm-threaded-task-v1",bindingIrSha256:b.bindingIrSha256,runtimeIdentity:b.runtimeIdentity}]);
 	assert.equal(b.profile,receipt.profiles[0].id);assert.equal(b.reviewedSourceSha256,route==="reviewed"?zendWorkerFrozenReview:null);

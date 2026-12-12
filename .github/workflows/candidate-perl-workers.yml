@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   candidate:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-perl-workers/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-perl-workers/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-perl-workers/{0}', github.sha)) }}
     name: Install CPAN worker packages on four Perl ABIs
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '1' || '0' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -25,11 +26,17 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            tests/helpers
-            tests/fixtures
+            /package*.json
+            /scripts/
+            /src/
+            /schema/
+            /config/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/perl-workers.json
+            /docs/evidence/package-repair-f3376a0/perl-worker-review.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -58,8 +65,13 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-perl-workers.mjs "$PWD" --preflight
-          node --test ../verifier/tests/helpers/candidate-perl-worker-checks.mjs
+          mode=()
+          if [[ "$REPAIR" == 1 ]]; then
+            mode=(--repair)
+            node --test ../verifier/tests/helpers/repaired-perl-worker-checks.mjs
+          fi
+          LEAN_BRIDGE_TEST_REPAIRED_CPAN="$REPAIR" node --test ../verifier/tests/helpers/candidate-perl-worker-checks.mjs
+          node ../verifier/scripts/run-candidate-perl-workers.mjs "${mode[@]}" "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Restore the four CPAN interpreters at their original absolute prefix
         uses: actions/cache/restore@v4
@@ -85,7 +97,9 @@ jobs:
           export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38 LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR=2.38
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-perl-workers.mjs "$PWD" "$GITHUB_WORKSPACE/perl-workers"
+          mode=()
+          if [[ "$REPAIR" == 1 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-perl-workers.mjs "${mode[@]}" "$PWD" "$GITHUB_WORKSPACE/perl-workers"
       - name: Retain first ordinary package for diagnosis if execution fails
         if: ${{ failure() && steps.exercise.outcome == 'failure' }}
         uses: actions/upload-artifact@v7

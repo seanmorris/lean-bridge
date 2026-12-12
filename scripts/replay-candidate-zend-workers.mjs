@@ -29,9 +29,9 @@ const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",product+":
 assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const load=p=>import(pathToFileURL(join(cwd,p)).href),{prepareZendAuthorProject}=await load("tests/helpers/php-wasm-zend-project.mjs");
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs");
-const lane={tag:repair?"repaired-zend-workers":"zend-workers",verifier:repair?"f467154e4eb3490f157f56f180101b0d9ef1aea6":"403e6791656aed7d1ce25cff8721821aba223a97",run:originalRun,job:originalJob,artifactStem:"zend-workers",artifactProduct:product,
+const lane={tag:repair?"repaired-zend-workers":"zend-workers",verifier:repair?"e4cf9c3f82a02f88ec40b2ef40c052c0465324a8":"403e6791656aed7d1ce25cff8721821aba223a97",run:originalRun,job:originalJob,artifactStem:"zend-workers",artifactProduct:product,
 	workflow:"candidate-zend-workers.yml",title:"Run the Zend worker pair in Node and Chromium",
-	setup:["Check out verifier","Check out the immutable candidate","Check author sources and install the exact PHP interpreter","Build the pinned pthread SDK"],
+	setup:["Check out verifier","Check out the immutable candidate",...repair?["Check out pinned Lean sources without fetching their history"]:[],"Check author sources and install the exact PHP interpreter","Build the pinned pthread SDK"],
 	execution:"Build independently twice and run the original and by-name installed PHP callers"};
 const passes=["first","second"],routes=["ordinary","reviewed"],fixture="tests/fixtures/php-wasm-task-owner/",hash=x=>sha256(canonicalJson(x));
 const caller=zendWorkerCallerPins(get),sources=Object.fromEntries([...Object.keys(caller).map(p=>fixture+p),fixture+"ZendMembers.lean",

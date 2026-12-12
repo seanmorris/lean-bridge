@@ -29,14 +29,20 @@ test("repaired captures require six fresh roots, real installed CLIs, cache-off 
 				await writeFile(join(project,"lean-bridge.exports.json"),canonicalJson(route==="reviewed"?{}:{exports:["Workshop.makeBox"]}));
 				if(route==="reviewed")await writeFile(join(project,"workshop.binding-ir.json"),canonicalJson(review));
 				const profile="php-wasm-threaded-task-v1",source={treeSha256:tree},tags=[{id:profile,bindingIrSha256:binding,runtimeIdentity:runtime}];
-				const packs=["api","component","runtime"].map(role=>({name:role,role,artifacts:[{path:role,sha256:sha256(role)}]}));
+				const packs=["api","component","runtime"].map(role=>({name:role,role,version:"1.0.0",ecosystem:role==="api"?"composer":"npm",requires:[],artifacts:[{path:role,sha256:sha256(role)}]}));
+				const ref=({ecosystem,name,version})=>({ecosystem,name,version}),[api,component,runtimePkg]=packs;
+				component.requires=[ref(runtimePkg)];api.requires=[ref(component),ref(runtimePkg)];
+				const cliPacks=[runtimePkg,component,{...api,requires:[ref(runtimePkg),ref(component)]}];
 				const child={packages:packs,profiles:tags,source},receipt={...child,packages:packs.map(p=>({...p,artifacts:p.artifacts.map(a=>({...a,path:"packages/php-wasm/"+a.path}))}))};
 				await writeFile(join(out,"packages/php-wasm/package-set-receipt.json"),canonicalJson(child));
 				await writeFile(join(out,"package-set-receipt.json"),canonicalJson(receipt));
-				const result={output:out,targets:["php-wasm"],packages:packs,source,profile,runtimeIdentity:runtime,bindingIrSha256:binding,
+				const result={output:out,targets:["php-wasm"],packages:cliPacks,source,profile,runtimeIdentity:runtime,bindingIrSha256:binding,
 					reviewedSourceSha256:route==="reviewed"?zendWorkerFrozenReview:null,taskInputsSha256:sha256("SDK")};
 				const v={status:"ok",exitCode:0,project,cache:{policy:"off",directory:null},selection:{targets:["php-wasm"]},result},options={cli,cliPkg,project,out,route};
 				await assert.rejects(observeZendWorkerBuild(canonicalJson({...v,cache:{policy:"use",directory:null}}),options));
+				for(const broken of [[runtimePkg,component,{...api,requires:[ref(component)]}],[runtimePkg,runtimePkg,api],
+					[runtimePkg,{...component,artifacts:runtimePkg.artifacts},cliPacks[2]]])
+					await assert.rejects(observeZendWorkerBuild(canonicalJson({...v,result:{...result,packages:broken}}),options));
 				await observeZendWorkerBuild(canonicalJson(v),options);builds.push(JSON.parse(await readFile(join(dest,route+".json"))));
 				rows[route]={identity:{tree},receipt:sha256(canonicalJson(receipt)),packages:packs.map(p=>({name:p.name,role:p.role,sha256:p.artifacts[0].sha256}))};
 			}captures.push({pass,builds});

@@ -465,6 +465,14 @@ The [Fin callback run](https://github.com/seanmorris/lean-bridge/actions/runs/48
 
 ## Installing the CPAN packages
 
+The Perl worker fixture has two separately named modules, `LeanBridge::Workshop` and `LeanBridge::Peer`. The [reviewed Workshop contract](perl-worker-review.json) was recovered from both [original reviewed archives](https://github.com/seanmorris/lean-bridge/actions/runs/48318305631/job/148353640931). Reconstruct all three author trees and verify the public Perl callers before starting the four-ABI build:
+
+```sh
+node scripts/check-repaired-perl-worker-inputs.mjs "$PRODUCT"
+```
+
+The worker producer builds each author twice without caching, removes the author and build directories, and supplies only the archives and verified package metadata to the installer. It exercises prebuilt XS and XS-only compilation separately. A source preflight does not qualify either mode.
+
 For Tariff, each installation requests only `LeanBridge::TariffQuotes` from an offline CPAN mirror. Its package metadata selects the runtime. The installer runs the original field, host, incoming-callback and Ticket applications before and after moving the install. It tests threaded and unthreaded Perl 5.36.3 and 5.38.2, once with prebuilt XS and once compiling only the XS shim.
 
 The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49024854729/job/150794872435) reproduced both releases and completed 32 installs. A separate consumer installed all 16 combinations and matched both hosted builds on every application result. The [verified receipt](perl-tariff.json) covers **24 Perl cases**: callbacks, closures and resources. It does not claim a separate case for each ABI or install mode.
@@ -515,6 +523,8 @@ node scripts/check-repaired-wit-site-upload.mjs --control specialized-wit "$scra
 For fixed bounds, the [earlier installer control](wit-fixed-fin-install-control.json) runs two distinct programs against each SDK. The original caller checks 2,027 cases, including 1,013 rejected inputs. The boundary caller adds 14 checks, including a bound wider than 64 bits. Use `fixed-fin-wit` in place of `specialized-wit` above to repeat it.
 
 The [alias-field installer control](wit-aliases-install-control.json) covers 27 aliases through 2,653 calls, including 43 rejections on each author route. The same caller and library selections survived relocation and replacement of the original SDK. To repeat the historical control, select `fields-wit-aliases`.
+
+The [repaired alias-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49035935201/job/150830672391) and [independent installed clients](wit-sites-aliases.json) reproduced those results in stock Wasmtime. This verifies two record-field positions, one for each author route.
 
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
 

@@ -1,0 +1,1234 @@
+{
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "workshop@1.0.0",
+    "name": "workshop",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Jobs.boxes; close on exhaustion or early exit."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:AsyncStep.Jobs.boxes"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.boxes",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "boxes",
+      "overloadKey": "Jobs.boxes",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "fail",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "bool"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "async-iterator",
+      "source": {
+        "declaration": "Jobs.boxes",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [],
+            "close": [],
+            "pull": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Jobs.close",
+            "next": "Jobs.next",
+            "open": "Jobs.boxes"
+          },
+          "lean-bridge.dev/step-error-payload-site": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Await the Lean task returned by Jobs.echo."
+      },
+      "effects": [
+        "async",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.echo",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "echo",
+      "overloadKey": "Jobs.echo",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "promise",
+      "source": {
+        "declaration": "Jobs.echo",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/delivery": "Task",
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Jobs.ioBoxes; close on exhaustion or early exit."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:AsyncStep.Jobs.ioBoxes"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.ioBoxes",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "io_boxes",
+      "overloadKey": "Jobs.ioBoxes",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "async-iterator",
+      "source": {
+        "declaration": "Jobs.ioBoxes",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [],
+            "close": [],
+            "pull": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Jobs.ioClose",
+            "next": "Jobs.ioNext",
+            "open": "Jobs.ioBoxes"
+          },
+          "lean-bridge.dev/step-failure": "IO.Error",
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Await the Lean task returned by Jobs.outcome."
+      },
+      "effects": [
+        "async"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.outcome",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "outcome",
+      "overloadKey": "Jobs.outcome",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "uint32"
+            },
+            {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          ],
+          "constructor": "result",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "promise",
+      "source": {
+        "declaration": "Jobs.outcome",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/delivery": "Task",
+          "lean-lang.org/effect": "pure"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Await the Lean task returned by Jobs.recover."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "host-call",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:TaskIO.Error",
+          "error:PerlCallbackException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.recover",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "recover",
+      "overloadKey": "Jobs.recover",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "immutable",
+          "name": "visit",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "bridge:Retained_host3_Box_to_host3_Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "promise",
+      "source": {
+        "declaration": "Jobs.recover",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/task-failure": "IO.Error",
+          "lean-lang.org/delivery": "Task",
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Await the Lean task returned by Jobs.refuse."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:EIO.Jobs.refuse"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.refuse",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "refuse",
+      "overloadKey": "Jobs.refuse",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "promise",
+      "source": {
+        "declaration": "Jobs.refuse",
+        "extensions": {
+          "lean-bridge.dev/error-payload-site": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          },
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/delivery": "Task",
+          "lean-lang.org/effect": "EIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Await the Lean task returned by Jobs.relay."
+      },
+      "effects": [
+        "async",
+        "fails",
+        "host-call",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:TaskIO.Error",
+          "error:PerlCallbackException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.relay",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "relay",
+      "overloadKey": "Jobs.relay",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "immutable",
+          "name": "visit",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "bridge:Retained_host3_Box_to_host3_Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "promise",
+      "source": {
+        "declaration": "Jobs.relay",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/task-failure": "IO.Error",
+          "lean-lang.org/delivery": "Task",
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Await the Lean task returned by Jobs.scalar."
+      },
+      "effects": [
+        "async"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Jobs.scalar",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "scalar",
+      "overloadKey": "Jobs.scalar",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "n",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "promise",
+      "source": {
+        "declaration": "Jobs.scalar",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": []
+          },
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/delivery": "Task",
+          "lean-lang.org/effect": "pure"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.identity."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PerlHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.identity",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "identity",
+      "overloadKey": "Workshop.identity",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.identity",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [
+              "LeanBridge.Host.Perl.Box.identity"
+            ]
+          },
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.identity"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.make."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "host-call",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PerlHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.make",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "make",
+      "overloadKey": "Workshop.make",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.make",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [
+              "LeanBridge.Host.Perl.Box.create"
+            ]
+          },
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.create"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous EIO entry Workshop.mapped."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:EIO.Workshop.mapped"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.mapped",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "mapped",
+      "overloadKey": "Workshop.mapped",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.mapped",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [
+              "LeanBridge.Host.Perl.Box.read"
+            ]
+          },
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.read"
+          ],
+          "lean-lang.org/effect": "EIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.read."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PerlHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.read",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "read",
+      "overloadKey": "Workshop.read",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.read",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [
+              "LeanBridge.Host.Perl.Box.read"
+            ]
+          },
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Workshop.update."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource",
+        "writes-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PerlHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Workshop.update",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "update",
+      "overloadKey": "Workshop.update",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "box",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Workshop.update",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "aa8f9bb3b70835c571318e92db86d97812ce7435f00354d50a982cd6e43486d0",
+          "lean-bridge.dev/host-member-phases": {
+            "call": [
+              "LeanBridge.Host.Perl.Box.getLevel",
+              "LeanBridge.Host.Perl.Box.setLevel"
+            ]
+          },
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Perl.Box.getLevel",
+            "LeanBridge.Host.Perl.Box.setLevel"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled host-object API for workshop."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A terminal IO failure from the selected Lean task."
+      },
+      "id": "error:TaskIO.Error",
+      "name": "TaskIOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A retained Perl callback propagated its original exception."
+      },
+      "id": "error:PerlCallbackException",
+      "name": "PerlCallbackException",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "An exception raised by a bound Perl object and propagated through the original Lean IO error."
+      },
+      "id": "error:PerlHostException",
+      "name": "PerlHostException",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Jobs.boxes."
+      },
+      "id": "error:AsyncStep.Jobs.boxes",
+      "name": "AsyncStep_Jobs_boxes",
+      "payload": {
+        "id": "host:meter.Box",
+        "kind": "named"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Jobs.ioBoxes."
+      },
+      "id": "error:AsyncStep.Jobs.ioBoxes",
+      "name": "AsyncStep_Jobs_ioBoxes",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Typed synchronous failure of Jobs.refuse."
+      },
+      "id": "error:EIO.Jobs.refuse",
+      "name": "EIO_Jobs_refuse",
+      "payload": {
+        "id": "host:meter.Box",
+        "kind": "named"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Typed synchronous failure of Workshop.mapped."
+      },
+      "id": "error:EIO.Workshop.mapped",
+      "name": "EIO_Workshop_mapped",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": [
+    {
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "host-call"
+        ],
+        "failure": {
+          "errors": [
+            "error:PerlCallbackException"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "mutability": "write",
+            "name": "value",
+            "optional": false,
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous host callable retained until its exporting task settles or is cancelled."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:Retained_host3_Box_to_host3_Box",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "Retained_host3_Box_to_host3_Box",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Retained_host3_Box_to_host3_Box",
+        "extensions": {
+          "lean-bridge.dev/callback-scheduler": "owner-event-loop"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A Perl object with a read method."
+      },
+      "fields": [],
+      "host": {
+        "dynamic": false,
+        "identity": "weak-canonical",
+        "targets": [
+          "perl"
+        ]
+      },
+      "id": "host:meter.Box",
+      "kind": "resource",
+      "mutability": "write",
+      "name": "Box",
+      "representation": "identity",
+      "resource": {
+        "cycles": "explicit-cut",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "kindId": "resource:meter.Box"
+      },
+      "source": {
+        "declaration": "LeanBridge.Host.Perl.Box",
+        "extensions": {},
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}
