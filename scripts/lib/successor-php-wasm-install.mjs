@@ -10,6 +10,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {copiedEngineIntegrity,installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
+import {embeddedPhpInputs} from "./repaired-php-wasm-inputs.mjs";
 
 const integrity=b=>"sha512-"+createHash("sha512").update(b).digest("base64"),run=promisify(execFile);
 const runtime="@lean-bridge/php-wasm-copied-runtime";
@@ -82,12 +83,10 @@ export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper)
 	}
 	const pkgs=corpusPhpPackages(slug,entries),app=pkgs[0].name,route=row.path;
 	const alias={aliases: "Alias",variants: "Variant",collections: "Collection",compounds: "Compound"}[slug],e=row.phpWasm??row;
-	const files={};assert.ok(["ordinary-source","reviewed-ir"].includes(route));
+	const sources=await embeddedPhpInputs(slug,route,git,helper),files={...sources};
 	if(alias)
 	{
-		const f=await helper("php-wasm-"+alias.toLowerCase()+"-fixture");
-		files["request-embedded.json"]=f["phpWasm"+alias+"Request"]("embedded");assert.equal(sha256(files["request-embedded.json"]),e.requests.embedded);
-		for(const mode of ["weak","strict"])files[mode+".php"]=f["phpWasm"+alias+"Consumer"](mode,route);
+		assert.equal(sha256(files["request-embedded.json"]),e.requests.embedded);
 		for(const [file,name] of [["driver","php-wasm"],["node","php-wasm-node"]])files[file+".mjs"]=git("tests/fixtures/type-corpus/consumers/"+name+".mjs");
 		for(const [f,b] of Object.entries(files))assert.equal(sha256(b),e.deployment[f].sha256,f);
 		for(const [f,h] of Object.entries(e.host.files))assert.equal(engine.files.get(f),h.sha256,f);
@@ -97,9 +96,8 @@ export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper)
 	{
 		const caller=join(dir,"caller");
 		for(const f of ["strict.php","weak.php","driver.mjs","node.mjs"])files[f]=await readFile(join(caller,f));
-		const source=(slug==="callables"?git("tests/fixtures/callable-consumers/php-wasm.php").toString().replace("const PARAMETER_PREFIX = 'arg';","const PARAMETER_PREFIX = '"+(route==="reviewed-ir"?"value":"arg")+"';"):await (await helper("php-wasm-structured-callable-fixture")).phpWasmStructuredCallableConsumer(route)).replace("require 'vendor/autoload.php';","");
-		assert.equal(sha256(source),row.consumerSha256);
-		for(const mode of ["weak","strict"])assert.equal(files[mode+".php"].toString(),source.replace("declare(strict_types=0);","declare(strict_types="+Number(mode==="strict")+");"));
+		assert.equal(sha256(sources["weak.php"]),row.consumerSha256);
+		for(const mode of ["weak","strict"])assert.equal(files[mode+".php"].toString(),sources[mode+".php"]);
 		const spec=git("tests/helpers/copied-fixture-php-wasm.mjs").toString().split('await saveLakeFile(root, "node.mjs", `');assert.equal(spec.length,2);
 		assert.equal(files["node.mjs"].toString(),spec[1].split('`);')[0].replace('${JSON.stringify(name)}',JSON.stringify(app)));
 		const tools=JSON.parse(await readFile(join(caller,"tools.json")));

@@ -4,8 +4,15 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {normalizeComposerObservation} from "../scripts/lib/repaired-composer-install.mjs";
 import {compareComposerDeliveries} from "../scripts/lib/repaired-composer-deliveries.mjs";
+import {repairedComposerInventory} from "../scripts/lib/repaired-composer-inventory.mjs";
 import {nativePhpCorpusLane} from "../scripts/lib/successor-native-php-corpus.mjs";
 const earlier=readFileSync(new URL("../docs/evidence/successor-c601940/native-php-corpus-hosted.json",import.meta.url));
+test("a complete prior Composer bundle, a partial bundle, or a renamed job cannot qualify the repair",()=>{
+	const {suites}=JSON.parse(earlier);assert.throws(()=>repairedComposerInventory(earlier,suites));
+	assert.throws(()=>repairedComposerInventory(earlier,{aliases: suites.aliases}));
+	for(const r of Object.values(suites))Object.assign(r,{run: 48976964458,job: 150640560559});
+	assert.throws(()=>repairedComposerInventory(earlier,suites));
+});
 test("only the authenticated installation root may vary across Composer replays",()=>{
 	const pkg="lean-bridge-callables/api",base="/tmp/example/php-native/relocated/vendor/"+pkg+"/",lib="native/linux-x64/libcallables.so";
 	assert.deepEqual(normalizeComposerObservation({checks: 3,libraries: {[base+lib]: "payload"}},pkg),{checks: 3,libraries: {[lib]: "payload"}});

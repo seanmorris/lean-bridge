@@ -283,6 +283,8 @@ node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$PRODUCT"
   php-callables "$scratch/php-callables.json" --repair
 ```
 
+After collecting all six `php-<suite>.json` files in that directory, run `node scripts/assemble-successor-native-php.mjs "$scratch" "$scratch/native-php-corpus.json" --repair` to count distinct cases. Replaying weak and strict PHP or moving an installation does not count the same case twice.
+
 ## Nested records on Python, Ruby and Rust
 
 Test four packages on each host: the ordinary and reviewed author routes, each with the full API and a result-only API. Each client asks its package manager for `nestedcheckedrecords` version `1.0.0`, prints the same projected field values before and after moving the application, and checks a value wider than a machine integer. A separate Rust program imports all eleven input functions: it must compile for a full package and fail with the missing-import diagnostic for a result-only package. A different compiler failure does not pass.
@@ -312,3 +314,10 @@ node scripts/check-repaired-php-wasm-inputs.mjs "$PRODUCT"
 ```
 
 This checks the test and caller sources, including the embedded requests where the fixture uses request files. It does not execute the packages. Qualification requires two clean wasm32 builds, real calls in Node and Chromium, and a separate relocated install that requests only the public component and resolves its runtime and interpreter automatically.
+
+To exercise the downstream installer with an earlier package, point it to the upstream `php-wasm@0.1.0` tarball and an empty output path. It verifies the interpreter tarball's integrity, compares the actual relocated PHP results with the original job, and labels the output as historical:
+
+```sh
+node scripts/check-successor-php-wasm-install.mjs --rehearse-repair aliases "$PRODUCT" \
+  "$PHP_WASM_0_1_0_TARBALL" "$scratch/aliases-control.json"
+```
