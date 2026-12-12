@@ -12,6 +12,7 @@ import {witObjectReportPositions} from "./successor-wit-object-reports.mjs";
 import {pythonOracleClaims} from "./successor-python-oracle.mjs";
 import {npmCorpusClaims,successorNpmLane} from "./successor-npm-corpus.mjs";
 import {systemCorpusClaims} from "./successor-system-corpus.mjs";
+import {scriptedCorpusClaims,scriptedCorpusLane} from "./successor-scripted-corpus.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -117,6 +118,17 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	{
 		const r=await read(file,digest);assert.deepEqual([r.product,r.hosted.id,r.hosted.bytes,r.hosted.digest],[ledger.product,id,bytes,zip]);
 		assert.deepEqual(r.positions,systemCorpusClaims(profile,r));for(const position of r.positions)add(position,file);
+	}
+	const scriptedCorpora=[
+		["python","pypi-corpus-hosted.json","c1a3e8c8867849dab3af85a7de238478a13d600a5dada617afa2518646b54e6d",48929744331,150488809134,16597932582,317396947,"sha256:fa9c9495cc3859b6cea4117df54fb76a90fb14657ff32a71a1c4ff775b7ebeb1"]
+		, ["ruby","rubygems-corpus-hosted.json","f3a5d39da8356ed4c572c2a2c419f5bc5af79b7437a6e5a90d8687de1c20bf49",48930025283,150489737164,16598442184,309697536,"sha256:c15a3ecda1eaa92e5d5ec1ddf3dc5c2214c4f8642a6dd7984280389bf05275fc"]
+	];
+	for(const [profile,file,digest,run,job,id,bytes,zip] of scriptedCorpora)
+	{
+		const r=await read(file,digest);
+		assert.deepEqual([r.product,r.hosted.id,r.hosted.bytes,r.hosted.digest],[ledger.product,id,bytes,zip]);
+		assert.deepEqual(r.positions,scriptedCorpusClaims(profile,scriptedCorpusLane(profile,run,job),r));
+		for(const position of r.positions)add(position,file);
 	}
 	const proofFile="proof-refusal-control-hosted.json",control=await read(proofFile,"cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a");
 	assert.deepEqual([control.scope,control.product,control.hosted.run,control.hosted.attempt],["successor-compiler-control-no-installed-calls",ledger.product,48923188734,1]);
