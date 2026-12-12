@@ -21,12 +21,21 @@ jobs:
             /scripts/
             /schema/
             /config/
+            /.github/actions/bounded-apt/
             /tests/helpers/
             /tests/fixtures/
             /docs/evidence/successor-c601940/native-callbacks/*-callables-hosted.json
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
+      - uses: ./.github/actions/bounded-apt
+      - name: Install downstream C and C++ build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake pkg-config python3
+          /usr/bin/cmake --version
+          /usr/bin/cc -dumpfullversion
+          /usr/bin/c++ -dumpfullversion
       - name: Check pinned parent receipts and original clients
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
