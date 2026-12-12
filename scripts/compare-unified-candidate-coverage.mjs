@@ -75,7 +75,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["native-functions-hosted.json","c-cpp-wit-application-functions","installed",nativeFunctionsLane.run,verifiedNativeFunctionPositions]
 	, ["native-defaults-hosted.json","c-cpp-wit-optional-parameters","installed",defaultsLane.run,verifiedDefaultsPositions]
 	, ["native-nested-sdk-hosted.json","c-cpp-nested-records","deployment",nestedSdkLane.run,verifiedNestedSdkPositions]
-	, ...["subtype-scalar","subtype-field","specializations","aliases"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"deployment",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
+	, ...["subtype-scalar","subtype-field","specializations","aliases","lists"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"deployment",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
 ]) {
 	try
 	{await readFile(join(folder,file));}

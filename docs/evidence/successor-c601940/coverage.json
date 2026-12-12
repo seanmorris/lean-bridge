@@ -10,16 +10,15 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 82,
-      "withoutSuccessorMatch": 94
+      "verifiedOnSuccessor": 88,
+      "withoutSuccessorMatch": 88
     }
   },
-  "distinctPreviouslyOpen": 968,
-  "pendingInstalledSuites": [
-    "c-cpp-wit-optional-parameters"
-  ],
+  "distinctPreviouslyOpen": 974,
+  "pendingInstalledSuites": [],
   "pendingSdkSuites": [
-    "c-cpp-aliases"
+    "c-cpp-aliases",
+    "c-cpp-lists"
   ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
@@ -65,6 +64,13 @@
       "positions": 40,
       "run": 48879891829,
       "sha256": "04cf4aa809609918b0a4998c2e2e4251619092a597c43c834dd5bfafc738c466"
+    },
+    "native-defaults-hosted.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48902784910,
+      "sha256": "c23b1de505a7017c6eb13ce702dedbf147c5a1cdaffeaeb023b976f7c14b8f48"
     },
     "native-functions-hosted.json": {
       "additional": 30,

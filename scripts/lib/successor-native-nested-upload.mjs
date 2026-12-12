@@ -28,7 +28,7 @@ export const nestedSdkLane={
 };
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),passes=["first","second"];
 const subtypeJobs={scalar: [48900230306,150389085846],field: [48900235450,150389103325]};
-const fieldJobs={aliases: [48904070039,150402285484]};
+const fieldJobs={aliases: [48904070039,150402285484],lists: [48904432102,150403531028]};
 /**
  * Select the pinned producer and mathematical sites before reading its upload.
  *
