@@ -16,6 +16,7 @@ import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { listReviewedIr, listSignatures } from "./helpers/list-fixture.mjs";
 import { installCopiedConsumer, nativeFixtureEnvironment } from "./helpers/copied-fixture-install.mjs";
 import { nativeListConsumer } from "./helpers/native-list-consumers.mjs";
+import { moveCopiedClient } from "./helpers/copied-native-loader.mjs";
 import { checkNativeListFaults } from "./helpers/native-list-faults.mjs";
 import { checkGmpListFaults } from "./helpers/c-gmp-faults.mjs";
 
@@ -39,7 +40,7 @@ test("ordinary and reviewed List packages preserve C/C++ values after offline in
 			, ...(path === "ordinary-source" ? { exports: listSignatures.map(item => item.name) } : {}) }));
 		if(path === "reviewed-ir") await saveLakeFile(projectRoot, "reviewed.binding-ir.json", canonicalJson(listReviewedIr()));
 		t.diagnostic(`${path}: compiling C and C++`);
-		const built = await buildCanonicalProject({ projectRoot, outputRoot, targets: ["c", "cpp"], environment }).catch(error => {
+		const built = await buildCanonicalProject({ projectRoot, outputRoot, targets: ["c", "cpp"], environment, cache: {policy: "off", directory: null} }).catch(error => {
 			error.message += `: ${JSON.stringify(error.details)}`; throw error;
 		});
 		const model = JSON.parse(await readFile(join(outputRoot, "native/component/model.json")));
@@ -58,9 +59,11 @@ test("ordinary and reviewed List packages preserve C/C++ values after offline in
 			const observation = await installCopiedConsumer({ profile
 				, consumer, handoff, packages, environment
 				, fixture: { source: nativeListConsumer, success: "list-ok" } });
+			const pkg = packages.find(item => item.role === "component"), directory = `${pkg.name}-${pkg.version}-${profile}`;
+			const deployment = await moveCopiedClient(join(consumer, profile), join(consumer, profile+"-relocated"), directory, `list-ok:${observation.checks}\n`);
 			reports.push({ profile
 				, path, signatures
-				, ...observation
+				, ...observation, deployment
 				, packages, faultChecks
 				, bindingIrSha256: built.bindingIrSha256
 				, sourceTreeSha256: model.sourceIdentity.sourceTreeSha256
