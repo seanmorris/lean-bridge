@@ -145,3 +145,16 @@ node scripts/check-successor-system-corpus.mjs dotnet "$PRODUCT" "$scratch/nuget
 Those identifiers select the [first repaired NuGet job](https://github.com/seanmorris/lean-bridge/actions/runs/48966660540/job/150607863939). To rehearse the installer against the earlier release, pass its checkout and use `--nuget-restore-control` instead of the repair flag and identifiers. That output is explicitly marked as a historical control and does not count toward the repair.
 
 The [independently restored NuGet receipt](nuget-corpus-hosted.json) adds **218 C# cases**. All six package archives and original caller results matched their earlier counterparts. The Unit callback parameter is not counted on either route: those callers do not inspect the argument.
+
+## Replaying the Rust corpus
+
+The [repaired Cargo job](https://github.com/seanmorris/lean-bridge/actions/runs/48968399790/job/150613361850) builds three crates through both authoring routes. Each consumer requests exactly one crate by name and version. Cargo resolves it offline, and the verifier checks the resolved crate and every registry dependency against the archived checksums.
+
+Set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to the absolute paths of Cargo and rustc 1.90.0. After the job succeeds, replay all six installs:
+
+```sh
+node scripts/check-successor-system-corpus.mjs rust "$PRODUCT" "$scratch/cargo.json" \
+  --repair 48968399790 150613361850
+```
+
+The verifier compiles the original callers and checks that the compiler rejects each original invalid program at the expected source with the expected diagnostic. It deletes the consumer sources and registry, then runs both binaries before and after moving them. Use `--cargo-restore-control` with the earlier checkout instead of the repair flag and IDs to rehearse that process; a historical rehearsal does not count as repaired coverage.

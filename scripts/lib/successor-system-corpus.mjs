@@ -5,6 +5,7 @@ import {joinCallableCorpus} from "./candidate-callable-join.mjs";
 import {nugetFixtures} from "./candidate-nuget-corpus.mjs";
 import {rustFixtures} from "./candidate-rust-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {compareCargoInstalls} from "./repaired-cargo-corpus.mjs";
 
 const common={
 	artifactProduct: "c601940973e36c37c08b118f29538180f435b2ae"
@@ -30,6 +31,16 @@ const valid=h=>assert.match(h,/^[a-f0-9]{64}$/u);
 export const repairedNugetLane=(run,job)=>{
 	assert.deepEqual([run,job],[48966660540,150607863939],"Expected the first repaired NuGet producer");
 	return {...systemLanes.dotnet,artifactProduct: workshopPackageProduct,verifier: "4937567bcbae0e06cc8ffcd2a0b04d5fe2ba730a",run,job,tag: "repaired-dotnet-corpus",title: "Install repaired C# corpus by NuGet package name"};
+};
+/**
+ * Pin the actual immutable job that installed all three repaired crates by registry name.
+ *
+ * @param run - Original Actions run.
+ * @param job - Single Rust job in that run.
+ */
+export const repairedCargoLane=(run,job)=>{
+	assert.deepEqual([run,job],[48968399790,150613361850],"Expected the first repaired Cargo producer");
+	return {...systemLanes.rust,artifactProduct: workshopPackageProduct,verifier: "eab60cc4622034662d240e7476030c020f847322",run,job,tag: "repaired-rust-corpus",title: "Install repaired Rust corpus by registry name"};
 };
 /**
  * Join only the sites inspected in the executed, source-bound public callers.
@@ -81,12 +92,23 @@ export function systemPositions(profile,r)
  *
  * @param profile - Requested host.
  * @param r - Compact, independently replayed hosted receipt.
- * @param [l] - Selected original producer; only the documented repaired NuGet selector may override the default.
+ * @param [l] - Selected original producer; repaired NuGet and Cargo jobs have separate pinned identities.
  */
 export function systemCorpusClaims(profile,r,l=systemLanes[profile])
 {
 	assert.ok(Object.hasOwn(systemLanes,profile));const h=r.hosted,repair=l.artifactProduct===workshopPackageProduct;
-	if(repair)
+	if(repair&&profile==="rust")
+	{
+		assert.deepEqual(l,repairedCargoLane(h.run,h.job));
+		for(const block of [r.installs,r.named,r.namedDigests])assert.deepEqual(Object.keys(block).sort(),Object.keys(rustFixtures).sort());
+		for(const [f,rows] of Object.entries(r.results))
+		{
+			assert.equal(sha256(canonicalJson(r.named[f])),r.namedDigests[f]);
+			for(const block of [r.installs[f],r.named[f]])assert.deepEqual(Object.keys(block).sort(),["ordinary-source","reviewed-ir"]);
+			for(const row of rows)compareCargoInstalls(f,row,r.named[f][row.path],r.installs[f][row.path]);
+		}
+	}
+	else if(repair)
 	{
 		assert.equal(profile,"dotnet");assert.deepEqual(l,repairedNugetLane(h.run,h.job));
 		assert.deepEqual(Object.keys(r.installs).sort(),Object.keys(nugetFixtures).sort());
@@ -108,7 +130,8 @@ export function systemCorpusClaims(profile,r,l=systemLanes[profile])
 		}
 	}
 	else assert.deepEqual(l,systemLanes[profile]);
-	assert.deepEqual([r.scope,r.profile,r.product,r.verifier,h.run,h.job,h.attempt],[repair?"repaired-installed-nuget-corpus":"successor-installed-system-corpus",profile,l.artifactProduct,l.verifier,l.run,l.job,1]);
+	const scope=repair?(profile==="rust"?"repaired-installed-cargo-corpus":"repaired-installed-nuget-corpus"):"successor-installed-system-corpus";
+	assert.deepEqual([r.scope,r.profile,r.product,r.verifier,h.run,h.job,h.attempt],[scope,profile,l.artifactProduct,l.verifier,l.run,l.job,1]);
 	assert.match(h.digest,/^sha256:[0-9a-f]{64}$/u);valid(h.log);assert.ok(h.id>0&&h.bytes>0&&h.bytes<=l.maxMiB*1024**2);
 	assert.equal(r.comparison,sha256(canonicalJson({candidate: r.product,verifier: r.verifier,results: r.results,failures: []})));
 	return systemPositions(profile,r);
@@ -123,10 +146,25 @@ export function systemCorpusClaims(profile,r,l=systemLanes[profile])
 export function compareNugetDeliveries(raw,repaired)
 {
 	assert.equal(sha256(raw),"c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5");
-	const old=JSON.parse(raw);assert.deepEqual(systemCorpusClaims("dotnet",old),old.positions);
-	assert.deepEqual(systemCorpusClaims("dotnet",repaired,repairedNugetLane(repaired.hosted.run,repaired.hosted.job)),repaired.positions);
+	return compareSystems("dotnet",JSON.parse(raw),repaired,repairedNugetLane);
+}
+
+/**
+ * Compare the repaired crate builds to the independently verified earlier Cargo corpus.
+ *
+ * @param raw - Earlier release corpus receipt bytes.
+ * @param repaired - Replayed repaired Cargo corpus, including named clients.
+ */
+export function compareCargoDeliveries(raw,repaired)
+{
+	assert.equal(sha256(raw),"41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e");
+	return compareSystems("rust",JSON.parse(raw),repaired,repairedCargoLane);
+}
+const compareSystems=(profile,old,repaired,select)=>{
+	assert.deepEqual(systemCorpusClaims(profile,old),old.positions);
+	assert.deepEqual(systemCorpusClaims(profile,repaired,select(repaired.hosted.run,repaired.hosted.job)),repaired.positions);
 	const rows=[];
-	for(const f of Object.keys(nugetFixtures))for(const [i,row] of repaired.results[f].entries())
+	for(const f of Object.keys(profile==="rust"?rustFixtures:nugetFixtures))for(const [i,row] of repaired.results[f].entries())
 	{
 		const earlier=old.results[f][i];assert.equal(earlier.path,row.path);
 		const comparison=r=>({...r.results[f][i],input: r.inputs[f],positions: r.scopes[f]});
@@ -134,4 +172,4 @@ export function compareNugetDeliveries(raw,repaired)
 		rows.push({fixture: f,route: row.path,earlierArchive: earlier.archive.sha256,repairedArchive: row.archive.sha256,changed: Object.keys(a).filter(k=>canonicalJson(a[k])!==canonicalJson(b[k])).sort()});
 	}
 	return {earlierProduct: old.product,earlierUpload: old.hosted.id,repairedUpload: repaired.hosted.id,rows};
-}
+};

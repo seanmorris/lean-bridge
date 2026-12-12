@@ -15,6 +15,32 @@ const probes={
 	, compounds: "fn main() { assert_eq!(compounds_api::result_uint32(&Err(u32::MAX)).unwrap(), Ok(u32::MAX)); }\n"
 };
 /**
+ * Compare independently resolved crate checksums, actual successful executions, and compiler diagnostics.
+ * Caller binary hashes may differ between compilers' scratch paths, not within a relocation.
+ *
+ * @param suite - Exact crate and original client.
+ * @param row - Unchanged output of both original builds.
+ * @param hosted - Named install recorded by the producer.
+ * @param local - Independent named install of the same immutable bytes.
+ */
+export function compareCargoInstalls(suite,row,hosted,local)
+{
+	const name=rustFixtures[suite][1],marker=(suite==="structured-callables"?"structured":stem[suite])+"-rust-ok:"+row.facts.checks+"\n";
+	const stable=v=>{
+		const {executables,...facts}=v;
+		assert.deepEqual(Object.keys(executables).sort(),["bounds","consumer"]);assert.notEqual(executables.bounds,executables.consumer);
+		for(const h of [...Object.values(executables),v.manifest,v.lock,...Object.values(v.resolution.selected)])assert.match(h,/^[a-f0-9]{64}$/u);
+		assert.deepEqual([v.archive,v.inner,v.source,v.bounds,v.registry],[row.archive.sha256,row.inner,row.facts.caller,suite==="structured-callables"?row.facts.documentedSourceSha256:sha256(probes[suite]),row.vendor]);
+		assert.equal(v.resolution.source,"registry+https://github.com/rust-lang/crates.io-index");
+		assert.deepEqual(v.resolution.requested,[name+"=1.0.0"]);assert.equal(v.resolution.selected[name+"-1.0.0"],v.archive);
+		for(const pkg of ["num-bigint-0.4.6","sha2-0.10.9"])assert.ok(Object.hasOwn(v.resolution.selected,pkg));
+		assert.deepEqual(v.rejected,row.facts.rejected);assert.equal(v.sourceRemoved,true);
+		assert.deepEqual(v.observations,[false,true].map(relocated=>({relocated,outputs: [marker,""]})));
+		return facts;
+	};
+	assert.deepEqual(stable(hosted),stable(local));
+}
+/**
  * Read public and documented examples from the selected product, independently of the build directory.
  *
  * @param suite - One of the three Rust package suites.

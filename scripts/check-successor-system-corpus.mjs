@@ -12,7 +12,7 @@ import {replayPackageSuites} from "./lib/candidate-package-suites.mjs";
 import {checkRustBuild,rustFixtures} from "./lib/candidate-rust-corpus.mjs";
 import {rustPositionFacts} from "./lib/candidate-rust-positions.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
-import {compareNugetDeliveries,repairedNugetLane,systemCorpusClaims,systemLanes} from "./lib/successor-system-corpus.mjs";
+import {compareCargoDeliveries,compareNugetDeliveries,repairedCargoLane,repairedNugetLane,systemCorpusClaims,systemLanes} from "./lib/successor-system-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {reinstallNugetRelease} from "./lib/repaired-nuget-resolution.mjs";
 import {cargoCorpusInputs,cargoNegativeSources,reinstallCargoRelease} from "./lib/repaired-cargo-corpus.mjs";
@@ -20,11 +20,12 @@ import {cargoCorpusInputs,cargoNegativeSources,reinstallCargoRelease} from "./li
 const args=process.argv.slice(2),control=["--nuget-restore-control","--cargo-restore-control"].includes(args.at(-1))?args.pop():null;
 const repair=args.at(-3)==="--repair",ids=repair?args.splice(-3).slice(1):[];
 for(const id of ids)assert.match(id,/^[1-9]\d*$/u);
-const [profile,checkout,output,saved,...rest]=args;if(control)assert.equal(profile,control==="--nuget-restore-control"?"dotnet":"rust");if(repair)assert.equal(profile,"dotnet");assert.ok(!(control&&repair));
+const [profile,checkout,output,saved,...rest]=args;if(control)assert.equal(profile,control==="--nuget-restore-control"?"dotnet":"rust");assert.ok(!(control&&repair));
 assert.ok(Object.hasOwn(systemLanes,profile)&&output&&!rest.length);
 const preflightRepair=output==="--check-repaired-inputs";
 if(control||repair)assert.ok(!output.startsWith("--"));
-const cwd=await realpath(checkout),lane=repair?repairedNugetLane(...ids.map(Number)):systemLanes[profile],product=preflightRepair?workshopPackageProduct:lane.artifactProduct,clr=profile==="dotnet";
+const cwd=await realpath(checkout),clr=profile==="dotnet",select=clr?repairedNugetLane:repairedCargoLane;
+const lane=repair?select(...ids.map(Number)):systemLanes[profile],product=preflightRepair?workshopPackageProduct:lane.artifactProduct;
 const git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};clean();
 const file=p=>git("show",product+":"+p),sources={},inputs={},fixtures=clr?nugetFixtures:rustFixtures;
@@ -68,8 +69,13 @@ else
 		assert.ok(file("scripts/bootstrap-rust-ci.sh").includes("= bff8974f2d3ee6c0e6ac926b533f65bbdd3697d2c2b925bdae5f45b9eed10a67"));
 	}
 	for(const f of Object.keys(fixtures))for(const pass of ["first","second"])assert.equal(events.filter(e=>e===f+" "+pass+" started").length,1);
-	const installs={};
+	const installs={},named={},namedDigests={};
 	const replay=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
+		if(repair&&!clr)for(const f of Object.keys(fixtures))
+		{
+			const b=await readFile(join(root,f,"first/by-name.json"));named[f]=JSON.parse(b);assert.equal(b.toString(),canonicalJson(named[f]));
+			namedDigests[f]=sha256(b);assert.equal(events.filter(e=>e===f+" named Cargo releases "+namedDigests[f]).length,1);
+		}
 		const inspect=async(f,row,dir)=>{
 			if(!control&&!repair)return;
 			// The archive checker proves equality before resolving shared second-pass bytes.
@@ -81,9 +87,14 @@ else
 		return {...batch,comparison: sha256(raw)};
 	});clean();
 	const hosted={run: lane.run,job: lane.job,attempt: 1,id: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
-	const receipt={scope: repair?"repaired-installed-nuget-corpus":"successor-installed-system-corpus",profile,product,verifier: lane.verifier,hosted,inputs,...replay,...repair?{installs}:{}};
+	const scope=repair?"repaired-installed-"+(clr?"nuget":"cargo")+"-corpus":"successor-installed-system-corpus";
+	const receipt={scope,profile,product,verifier: lane.verifier,hosted,inputs,...replay,...repair?{installs}:{},...repair&&!clr?{named,namedDigests}:{}};
 	receipt.positions=systemCorpusClaims(profile,receipt,lane);
-	if(repair)receipt.earlierDeliveries=compareNugetDeliveries(await readFile(new URL("../docs/evidence/successor-c601940/nuget-corpus-hosted.json",import.meta.url)),receipt);
+	if(repair)
+	{
+		const earlier=await readFile(new URL("../docs/evidence/successor-c601940/"+(clr?"nuget":"cargo")+"-corpus-hosted.json",import.meta.url));
+		receipt.earlierDeliveries=(clr?compareNugetDeliveries:compareCargoDeliveries)(earlier,receipt);
+	}
 	if(control)
 	{
 		for(const f of Object.keys(fixtures))assert.deepEqual(Object.keys(installs[f]).sort(),["ordinary-source","reviewed-ir"]);
