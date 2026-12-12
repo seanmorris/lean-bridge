@@ -5,6 +5,21 @@ import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkJvmWorkerInstalls,repairedJvmWorkerBuildReceipt,repairedJvmWorkerPositions} from "../scripts/lib/repaired-jvm-worker-inventory.mjs";
 const raw=p=>readFile(new URL("../docs/evidence/"+p+".json",import.meta.url));
+test("the recovered JVM releases qualify forty distinct installed positions without borrowing host, route or cursor evidence",async()=>{
+	const h=k=>raw("candidate-226b7fe8/jvm-"+k),r=k=>raw("package-repair-f3376a0/jvm-worker-"+k);
+	const receipts={old: await h("workers"),delivery: await h("worker-delivery"),oldCursors: await h("async-iterators"),builds: await r("builds"),control: await r("install-controls"),cursors: await r("cursor-interfaces"),fresh: await r("installs")};
+	assert.equal(sha256(receipts.fresh),"3c8abc19128293f83e572c2dd7484d21d6fd8caf66c35edbc4790b57b263c0bd");
+	const check=(v,existing=new Set())=>repairedJvmWorkerPositions(v,existing),keys=check(receipts);
+	assert.equal(keys.length,40);assert.equal(keys.filter(k=>k.includes("/async-iterator/")).length,4);
+	assert.throws(()=>check(receipts,new Set([keys[0]])));
+	for(const edit of [
+		v=>{v.groups.reviewed[1]=v.groups.ordinary[1];}
+		, v=>{v.groups.ordinary[0].semantic.outputs.pop();}
+		, v=>{v.groups.reviewed[0].semantic.compiled["InstalledKtClientKt.class"]="f".repeat(64);}
+	]){
+		const d=JSON.parse(receipts.fresh);edit(d);assert.throws(()=>check({...receipts,fresh: canonicalJson(d)}));
+	}
+});
 test("verified repaired cursor declarations and earlier clients do not establish a repaired installed call",async()=>{
 	const old=await raw("candidate-226b7fe8/jvm-workers"),builds=await raw("package-repair-f3376a0/jvm-worker-builds");
 	const delivery=await raw("candidate-226b7fe8/jvm-worker-delivery"),control=await raw("package-repair-f3376a0/jvm-worker-install-controls");

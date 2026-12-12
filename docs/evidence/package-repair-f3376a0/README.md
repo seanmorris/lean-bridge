@@ -571,6 +571,8 @@ The [JVM build receipt](jvm-worker-builds.json) authenticates [all four uploads]
 
 The [cursor interface check](jvm-worker-cursor-interfaces.json) reopens the ordinary and reviewed JARs and examines the Java publisher, Kotlin flow and their Lean open/next/close operations. Run `node scripts/inspect-repaired-jvm-worker-cursors.mjs "$PRODUCT" "$scratch/cursors.json"` to repeat it. Checking these declarations alone does not establish that an installed client observed an item, an error, cancellation or end-of-stream.
 
+The [independent repaired installations](jvm-worker-installs.json) add 40 positions across Java and Kotlin: 16 host-object positions, 20 effect, error, task and cancellation signatures, and four async-iterator signatures. Each author route used two fresh Maven installs. The four programs reproduced the [historical control](jvm-worker-install-controls.json) on the resolved packages, including after moving the application to a standalone JRE. The iterator cases use the separately inspected JAR interfaces above and the clients’ observed values, exhaustion, error and cancellation behavior.
+
 ## Managed ownership
 
 The separate managed ownership producer uses the original .NET, JVM and native PHP clients. Each ecosystem builds its full and result-only packages from both ordinary and reviewed projects, twice. The observer checks the original compiler arguments, turns caching off, and records the resulting source tree, binding, archive receipt and real output directory. Run `node scripts/run-candidate-managed-owned-checks.mjs --repair "$PRODUCT" --preflight` to verify all 12 author selections. These producer checks do not qualify a managed package until its own upload and installations are verified.
