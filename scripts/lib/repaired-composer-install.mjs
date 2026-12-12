@@ -54,24 +54,7 @@ export async function reinstallComposer(row,archive,clients,original,application
 		{assert.equal(sha256(clients.callers[mode]),row.facts.sources[mode]);await writeFile(join(dir,mode+".php"),clients.callers[mode]);}
 		if(!application)
 		{assert.equal(sha256(clients.request),row.facts.request);await writeFile(join(dir,"request.json"),clients.request);}
-		await copyFile(new URL("../reinstall-composer.php",import.meta.url),join(dir,"worker.php"));let raw;
-		const env={cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 4<<20};
-		if(image)
-		{
-			assert.match(image,/^sha256:[a-f0-9]{64}$/u);
-			execFileSync("tar",["-cf","payload.tar","component.zip","brick.zip","weak.php","strict.php",...application?[]:["request.json"],"input.json","worker.php"],env);
-			const fd=await open(join(dir,"payload.tar"));
-			try
-			{
-				const cpu=process.env.LEAN_BRIDGE_REPLAY_CPU;
-				if(cpu!==undefined)assert.match(cpu,/^\d+$/u);
-				raw=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 /usr/bin/php worker.php"],{...env,stdio: [fd.fd,"pipe","pipe"]});
-			}
-			finally
-			{await fd.close();}
-		}
-		else raw=execFileSync("/usr/bin/php",["worker.php"],env);
-		const checked=JSON.parse(raw);assert.equal(checked.php,original.version);
+		const checked=await runStockComposer(dir,["component.zip","brick.zip","weak.php","strict.php",...application?[]:["request.json"]],image);assert.equal(checked.php,original.version);
 		for(const h of [checked.phpSha256,checked.composerSha256])assert.match(h,/^[a-f0-9]{64}$/u);
 		assert.deepEqual(checked.direct,{[pkg]: version});assert.deepEqual(checked.resolved,{[pkg]: version,"brick/math": "1.0.0"});
 		if(application)
@@ -85,4 +68,25 @@ export async function reinstallComposer(row,archive,clients,original,application
 	}
 	finally
 	{await rm(dir,{recursive: true});}
+}
+/** Stage only the named archives and downstream client files, never the producer checkout. */
+export async function runStockComposer(dir,files,image){
+	await copyFile(new URL("../reinstall-composer.php",import.meta.url),join(dir,"worker.php"));let raw;
+	const env={cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 4<<20};
+	if(image)
+	{
+		assert.match(image,/^sha256:[a-f0-9]{64}$/u);
+		execFileSync("tar",["-cf","payload.tar",...files,"input.json","worker.php"],env);
+		const fd=await open(join(dir,"payload.tar"));
+		try
+		{
+			const cpu=process.env.LEAN_BRIDGE_REPLAY_CPU;
+			if(cpu!==undefined)assert.match(cpu,/^\d+$/u);
+			raw=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 /usr/bin/php worker.php"],{...env,stdio: [fd.fd,"pipe","pipe"]});
+		}
+		finally
+		{await fd.close();}
+	}
+	else raw=execFileSync("/usr/bin/php",["worker.php"],env);
+	return JSON.parse(raw);
 }

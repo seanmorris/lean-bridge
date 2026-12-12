@@ -28,11 +28,17 @@ foreach (['home', 'cache', 'app'] as $dir) if (!mkdir($dir)) throw new RuntimeEx
 $zip = new ZipArchive(); requireSame($zip->open('component.zip'), true, 'open ZIP');
 $component = json_decode($zip->getFromName('composer.json'), true, flags: JSON_THROW_ON_ERROR); $zip->close();
 requireSame($component['name'], $name, 'component'); requireSame($component['version'], $version, 'version');
-$brick = $input['brick']; $parts = [];
-foreach ([[$component, 'component.zip', $input['archive']], [$brick, 'brick.zip', $input['brickSha256']]] as [$pkg, $file, $digest]) {
+$brick = $input['brick']; $parts = []; $sources = [];
+$workers = ($input['application'] ?? null) === 'workers';
+$archives = [[$component, 'component.zip', $input['archive']], [$brick, 'brick.zip', $input['brickSha256']]];
+if ($workers) {
+    foreach ($input['scheduler'] as $s) $archives[] = [$s['package'], $s['file'], $s['sha256']];
+}
+foreach ($archives as [$pkg, $file, $digest]) {
     requireSame(hash_file('sha256', $file), $digest, 'archive digest');
     $pkg['dist'] = ['type' => 'zip', 'url' => 'file://' . $base . '/' . $file, 'shasum' => sha1_file($file)];
     $parts[] = ['type' => 'package', 'package' => $pkg];
+    $sources[$pkg['name']] = $pkg;
 }
 $manifest = ['require' => [$name => $version], 'config' => ['allow-plugins' => false],
     'repositories' => [['packagist.org' => false], ...$parts]];
@@ -40,11 +46,13 @@ file_put_contents('app/composer.json', json_encode($manifest, JSON_THROW_ON_ERRO
 $cmd = [PHP_BINARY, '/usr/bin/composer', '--no-plugins', '--no-scripts', '--no-interaction', 'install', '--no-dev'];
 runTool($cmd, "$base/app", $env); $lock = hash_file('sha256', 'app/composer.lock'); runTool($cmd, "$base/app", $env);
 requireSame(hash_file('sha256', 'app/composer.lock'), $lock, 'lock changed');
-$resolved = [$name => $version, 'brick/math' => '1.0.0']; ksort($resolved);
+$resolved = [$name => $version, 'brick/math' => '1.0.0'];
+if ($workers) $resolved += ['amphp/amp' => 'v3.1.3', 'revolt/event-loop' => 'v1.1.0'];
+ksort($resolved);
 foreach (['app/composer.lock', 'app/vendor/composer/installed.json'] as $file) {
     $seen = [];
     foreach (readJson($file)['packages'] as $p) {
-        $seen[$p['name']] = $p['version']; $source = $parts[$p['name'] === $name ? 0 : 1]['package'];
+        $seen[$p['name']] = $p['version']; $source = $sources[$p['name']];
         requireSame($p['dist'], $source['dist'], 'resolved ZIP'); requireSame($p['require'], $source['require'], 'transitive requirements');
     }
     ksort($seen); requireSame($seen, $resolved, 'incorrect resolution');
@@ -52,11 +60,12 @@ foreach (['app/composer.lock', 'app/vendor/composer/installed.json'] as $file) {
 $application = $input['application'] ?? null;
 if ($application !== null) {
     $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks',
-        'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only'];
+        'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only',
+        'workers' => 'lean-bridge/workshop'];
     requireSame($packages[$application] ?? null, $name, 'incorrect application component');
 }
-foreach ($application === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php'] as $f) rename($f, "app/$f");
-unlink('component.zip'); unlink('brick.zip');
+foreach ($workers ? ['client.php'] : ($application === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php']) as $f) rename($f, "app/$f");
+foreach ($archives as [, $file]) unlink($file);
 $observations = [];
 foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
     if ($phase === 'relocated') { rename('app', 'moved'); requireSame(file_exists('app'), false, 'original app remains'); }
@@ -64,6 +73,28 @@ foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
     requireSame(hash_file('sha256', $receipt), $input['inner'], 'installed receipt');
     foreach (readJson($receipt)['files'] as $path => $id) {
         requireSame(filesize("$root/$path"), $id['bytes'], $path); requireSame(hash_file('sha256', "$root/$path"), $id['sha256'], $path);
+    }
+    if ($workers) {
+        requireSame(hash_file('sha256', "$dir/client.php"), $input['caller'], 'original public client source');
+        $prefix = "$base/$dir/native-log";
+        $out = runTool([PHP_BINARY, '-n', '-d', 'extension=ffi', '-d', 'ffi.enable=1', 'client.php'], "$base/$dir",
+            ['PATH' => '/unavailable', 'LANG' => 'C.UTF-8', 'TMPDIR' => "$base/$dir", 'LEAN_NUM_THREADS' => '1', 'LD_DEBUG' => 'libs', 'LD_DEBUG_OUTPUT' => $prefix]);
+        $selected = [];
+        foreach (glob("$prefix.*") as $trace) {
+            preg_match_all('/calling init: (.+?)\s*$/m', file_get_contents($trace), $paths);
+            foreach ($paths[1] as $path) {
+                $lib = basename($path);
+                if (!array_key_exists($lib, $input['libraries'])) continue;
+                $actual = realpath($path);
+                requireSame($actual, "$root/native/linux-x64/$lib", 'wrong provider: ' . $lib);
+                $selected[$lib] = hash_file('sha256', $actual);
+            }
+            unlink($trace);
+        }
+        ksort($selected); $want = $input['libraries']; ksort($want); requireSame($selected, $want, 'loaded PHP worker libraries: ' . implode(', ', array_keys($selected)));
+        $observations[$phase] = ['result' => json_decode($out, true, flags: JSON_THROW_ON_ERROR), 'libraries' => $selected,
+            'api' => hash_file('sha256', "$root/src/Api.php"), 'receipt' => hash_file('sha256', $receipt)];
+        continue;
     }
     foreach (['weak', 'strict'] as $mode) {
         $out = runTool([PHP_BINARY, '-d', 'ffi.enable=1', "$mode.php"], "$base/$dir", ['PATH' => '/unavailable']);

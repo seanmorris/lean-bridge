@@ -1,6 +1,8 @@
 /** Authenticate each restored Composer dependency and the original installed-worker result. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {checkPhpWorkerBuilds} from "./repaired-php-worker-builds.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkCorpusTap,corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {phpWorkerObservation,phpWorkerTitle} from "./candidate-php-worker-contract.mjs";
 
@@ -17,8 +19,13 @@ export function phpWorkerInstall(x,pack,version,distSha1){
 		["brick/math","1.0.0","e20e8331979e666b341940339c75f2fb0e9244ea"],
 		["lean-bridge/workshop","1.0.0",distSha1],["revolt/event-loop","v1.1.0","01b94470b2e463249178fadc949be29fa7af610e"]]);
 }
-export function checkPhpWorkerControl(c,pins,originals,taps,events){
-	assert.deepEqual(c,{schemaVersion:1,candidate:corpusCandidate,verifier:phpWorkerLane.verifier,trials:c.trials,pins,tools:c.tools});
+export function repairedPhpWorkerLane(run,job){
+	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));return {...phpWorkerLane,run,job,verifier:"884c2aa8c11c5282cbce6c8fa73da34410132500",tag:"repaired-php-workers",artifactStem:"php-workers",artifactProduct:workshopPackageProduct};
+}
+export function checkPhpWorkerControl(c,pins,originals,taps,events,lane=phpWorkerLane){
+	const repair=lane.tag==="repaired-php-workers";
+	assert.deepEqual(c,{schemaVersion:1,candidate:repair?workshopPackageProduct:corpusCandidate,verifier:lane.verifier,trials:c.trials,pins,tools:c.tools,...repair?{captures:c.captures}:{}});
+	if(repair)checkPhpWorkerBuilds(c.captures,c.trials);
 	assert.match(c.tools.php,/^8\.3\.\d+$/u);assert.match(c.tools.composer,/^Composer version 2\./u);assert.match(c.tools.binary,/^[a-f0-9]{64}$/u);
 	assert.deepEqual(c.trials.map(t=>t.pass),passes);const logs=[];
 	for(const t of c.trials){
@@ -34,9 +41,10 @@ export function checkPhpWorkerControl(c,pins,originals,taps,events){
 		}
 		assert.notEqual(t.packs.ordinary.receipt,t.packs.reviewed.receipt);assert.notEqual(t.packs.ordinary.tree,t.packs.reviewed.tree);
 		assert.equal(t.packs.ordinary.review,t.packs.reviewed.review);
+		if(repair)logs.push("Native PHP worker "+t.pass+" build calls "+hash(c.captures.find(v=>v.pass===t.pass).builds));
 	}
 	assert.deepEqual(c.trials[0].packs,c.trials[1].packs);assert.deepEqual(c.trials[0].runs,c.trials[1].runs);
 	const comparison=hash(c);logs.push("Verified native PHP worker releases "+comparison);
-	assert.deepEqual(events.filter(l=>/^Starting (?:first|second) native PHP worker build|^(?:first|second)\/(?:ordinary|reviewed) installed and relocated PHP worker caller |^Verified native PHP worker releases /u.test(l)),logs);
+	assert.deepEqual(events.filter(l=>/^Starting (?:first|second) native PHP worker build|^(?:first|second)\/(?:ordinary|reviewed) installed and relocated PHP worker caller |^Verified native PHP worker releases |^Native PHP worker (?:first|second) build calls /u.test(l)),logs);
 	return comparison;
 }

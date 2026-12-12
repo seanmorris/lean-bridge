@@ -334,7 +334,13 @@ The PHP worker fixture passes application objects through callbacks, tasks and a
 node scripts/run-candidate-php-workers.mjs --repair "$PRODUCT" --preflight
 ```
 
-The build and installation checks are separate. A preflight pass alone does not verify a PHP worker position.
+The [worker installer control](php-worker-install-control.json) uses the earlier release. Composer resolves the workshop by name, including its Brick Math, Amp and Revolt dependencies, with the network disabled. The original PHP client completes 43 checks with no live PHP references. The loader trace identifies all five native libraries inside the installation both before and after moving it. Neither this control nor a build preflight counts as a repaired-release verification.
+
+To repeat the worker control, point `LEAN_BRIDGE_PHP_SCHEDULER_CACHE` at the directory containing the two pinned scheduler ZIPs (the workflow records their URLs and digests), then run:
+
+```sh
+node scripts/replay-candidate-php-workers.mjs --install-control "$EARLIER_PRODUCT" "$scratch/php-worker-control.json"
+```
 
 The application asks Composer for the component by name and version. A local repository supplies the component ZIP and Brick Math; no Composer plugins or lifecycle scripts run. The verifier runs the original weak and strict PHP programs, moves the application, then runs both again. The observed values and loaded library hashes must match the original job on both authoring routes.
 
@@ -608,6 +614,8 @@ The [collections](https://github.com/seanmorris/lean-bridge/actions/runs/4899507
 ## C and C++ nested records
 
 The [alias-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49031425941/job/150816095642) and its [independent installed clients](native-sites-aliases.json) cover aliases inside records. On each author route, the C client passed 720 checks and C++ passed 366; both still used the moved libraries when a working SDK occupied the original path. These are four field positions, separate from aliases passed through callbacks.
+
+The [list-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49032377902/job/150819166704) and [installed clients](native-sites-lists.json) verify list-valued record fields in C and C++ on both author routes. The original C and C++ programs completed 31,077 and 30,942 checks respectively. Independent pkg-config and CMake installations reproduced the original results after relocation, including with another SDK at the original path. This adds four field positions; it does not count callback arguments or results.
 
 The [C/C++ nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/49026836366/job/150801243375) produced four SDKs from two uncached builds on each author route. A [separate stock installation](native-sites-nested-records.json) linked each original caller with pkg-config and CMake, moved the SDK, and reoccupied the old prefix. Both executables still loaded the moved libraries. On each route the C caller passed 3,369 checks and the C++ caller passed 3,884. This qualifies **20 installed positions**: checked-record parameters, returns and fields, fixed-bound fields and proof-erased fields in C and C++. To repeat, use the independent Linux image described below and a new output file:
 
