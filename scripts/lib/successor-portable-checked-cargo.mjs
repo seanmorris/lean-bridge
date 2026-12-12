@@ -69,6 +69,13 @@ export async function namedCheckedCargo(options)
 	const manifest='[package]\nname="checked-consumer"\nversion="1.0.0"\nedition="2021"\n[dependencies]\n'+pkg.name+'="='+pkg.version+'"\n[profile.dev]\ndebug=0\nincremental=false\n'+(selection?'[features]\nresult-only=[]\nreviewed=[]\n':'');
 	await writeFile(join(app,"Cargo.toml"),manifest);await writeFile(join(app,".cargo/config.toml"),'[source.crates-io]\nreplace-with="closed"\n[source.closed]\ndirectory='+JSON.stringify(vendor)+'\n');
 	for(const [n,b] of [["consumer",source],["bounds",bounds]])await writeFile(join(app,"src/bin",n+".rs"),b);
+	const observer=options.ticketObserver,binaries=["consumer","bounds"];
+	if(observer)
+	{
+		assert.equal(pkg.name,"tariff-quotes");const dir=join(app,"src/bin/observed");await mkdir(dir);
+		await writeFile(join(dir,"main.rs"),observer.program,{flag: "wx"});await writeFile(join(dir,"consumer.rs"),observer.application,{flag: "wx"});
+		binaries.push("observed");
+	}
 	const cargo=async(...a)=>(await runCopied(env.LEAN_BRIDGE_CARGO,a,app,ce)).stdout;
 	await cargo("generate-lockfile","--offline");const appLock=await readFile(join(app,"Cargo.lock"),"utf8");
 	const resolution=checkedCargoResolution(JSON.parse(await cargo("metadata","--offline","--locked","--format-version","1")),appLock,pkg,deps.record);
@@ -77,13 +84,15 @@ export async function namedCheckedCargo(options)
 	const probes=options.checkInstalledRust?await options.checkInstalledRust(app,env,copiedCleanEnvironment,ce):undefined;
 	assert.equal(await readFile(join(app,"Cargo.lock"),"utf8"),appLock);
 	const bin=join(root,"bin"),moved=join(root,"relocated"),executables={},observations=[];await mkdir(bin);
-	for(const n of ["consumer","bounds"])
+	for(const n of binaries)
 	{await copyFile(join(target,"debug",n),join(bin,n));executables[n]=sha256(await readFile(join(bin,n)));}
 	await rm(build,{recursive: true});assert.deepEqual(await readdir(root),["bin"]);
 	for(const relocated of [false,true])
 	{
-		if(relocated)await rename(bin,moved);const cwd=relocated?moved:bin,run=n=>runCopied(join(cwd,n),[],cwd,copiedCleanEnvironment);
-		observations.push({relocated,outputs: check(await run("consumer"),await run("bounds"))});
+		if(relocated)await rename(bin,moved);const cwd=relocated?moved:bin;
+		const run=n=>options.runInstalled?options.runInstalled(join(cwd,n),cwd):runCopied(join(cwd,n),[],cwd,copiedCleanEnvironment);
+		const outputs=[];for(const n of binaries)outputs.push(await run(n));
+		observations.push({relocated,outputs: check(...outputs)});
 	}
-	return {archive: file.sha256,source: sha256(source),bounds: sha256(bounds),registry: deps.record.sha256,inner,resolution,manifest: sha256(manifest),lock: sha256(appLock),executables,sourceRemoved: true,observations,...rejected?{rejected}:{},...probes?{probes}:{}};
+	return {archive: file.sha256,source: sha256(source),bounds: sha256(bounds),registry: deps.record.sha256,inner,resolution,manifest: sha256(manifest),lock: sha256(appLock),executables,sourceRemoved: true,observations,...observer?{observer: sha256(observer.program),application: sha256(observer.application)}:{},...rejected?{rejected}:{},...probes?{probes}:{}};
 }

@@ -59,7 +59,10 @@ export async function runLanguageFinClient(options)
 			const archive=join(feed,basename(file.path));await copyFile(join(handoff,file.path),archive);
 			for(const [name,b] of [["original",source],["bounds",bounds]]) await writeFile(join(original,name+"."+ext),b,{flag: "wx"});
 			const support=Object.entries(policy.support??{});for(const [n,b] of support)
-			{assert.equal(n,profile+"-values."+ext);await writeFile(join(original,n),b,{flag: "wx"});}
+			{
+				const allowed=[profile+"-values",...named==="tariff-quotes"?["application","tickets","observer"]:[]].map(k=>k+"."+ext);
+				assert.ok(allowed.includes(n));await writeFile(join(original,n),b,{flag: "wx"});
+			}
 			if(support.length)extra.support=Object.fromEntries(support.map(([n,b])=>[n,sha256(b)]));
 			let execute;
 			if(profile==="python")

@@ -644,6 +644,16 @@ node scripts/replay-candidate-managed-exchange.mjs --repair "$RUN_ID" "$JOB_ID" 
   "$PRODUCT" "$scratch/portable-ticket.json" --portable
 ```
 
+The [historical named installs](portable-ticket-install-controls.json) verified both Python floors, RubyGems and Cargo on both routes. Each application requests only `tariff-quotes`. The Rust check compiles the original Ticket and field programs plus their ownership observer, removes the registry and sources, and executes all three binaries twice. The Python and Ruby checks run each original caller with its ownership observer in a fresh interpreter.
+
+Use the tools configured for the portable collections checks. If the build host's glibc is too old for the archives, set `LEAN_BRIDGE_SCRIPTING_RUNNER_JSON` to the compatible consumer runner; it also runs the already-compiled Rust executables. The checker does not supply replacement shared libraries to the application.
+
+```sh
+node scripts/replay-portable-ticket-installs.mjs --controls "$PRODUCT" "$scratch/old-portable-installs.json"
+node scripts/replay-portable-ticket-installs.mjs --repair "$PRODUCT" \
+  "$scratch/portable-installs.json" "$scratch/portable-ticket.json"
+```
+
 ## npm Ticket ownership and callable fields
 
 The [npm Ticket and Tariff producer](https://github.com/seanmorris/lean-bridge/commit/78c4b504c90faadbcc1af50bb1d4864c943c1b1a) checks three uses of a function: passing a Ticket and a callable across the language boundary, calling a function stored in a Lean record, and supplying an application function for Lean to call. Applications request only the component; npm resolves the runtime. The React app also requests React and React DOM.
