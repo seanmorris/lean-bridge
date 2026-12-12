@@ -6,11 +6,13 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {checkPortableRecursiveResult,portableRecursiveContract,recursiveBoundary,recursivePortableHosts as hosts,recursivePortableReview,recursivePortableSources,recursivePortableTrees} from "./lib/candidate-portable-recursive.mjs";
 
-const [checkout,route,dest,...extra]=process.argv.slice(2);assert.ok(checkout && ["ordinary","reviewed"].includes(route) && dest && !extra.length);
+const [checkout,route,dest,mode,...extra]=process.argv.slice(2);assert.ok(checkout && ["ordinary","reviewed"].includes(route) && dest && (!mode||mode==="--repair") && !extra.length);
+const repair=mode==="--repair",candidate=repair?workshopPackageProduct:corpusCandidate;
 const cwd=await realpath(checkout),load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();assert.equal(await realpath("."),cwd);
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -76,7 +78,7 @@ for(const [profile,[,target]] of Object.entries(hosts))try
 {
 	const {source,bounds,support}=clients[profile],pkg=receipt.packages.find(p=>p.target===target);
 	const policy={module: "lean_structured",resolvePython: true,parseResult: out=>checkPortableRecursiveResult(profile,out),support,boundary: recursiveBoundary,success: "recursive-rust-ok",checks: 2349};
-	const run=python=>runLanguageFinClient({load,profile,pkg,source,bounds,deps,env,handoff,python,policy});
+	const run=python=>runLanguageFinClient({load,profile,pkg,source,bounds,deps,env,handoff,python,policy,...repair?{requestName: "structured-api"}:{}});
 	if(profile==="python")
 	{
 		const rows=[];for(const python of floors)rows.push(await run(python));assert.deepEqual(rows.map(r=>r.version),["3.11.18","3.12.16"]);assert.equal(rows[1].dependency,null);

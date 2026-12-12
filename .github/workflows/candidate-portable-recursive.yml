@@ -5,12 +5,12 @@ permissions:
   actions: read
 jobs:
   languages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-recursive/{0}', github.sha) }}
-    name: Installed recursive trees and nested aliases on two CPythons, MRI and Rust
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-portable-recursive/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-portable-recursive/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-portable-recursive/') && 'Install repaired recursive clients by package name on CPython, MRI and Rust' || 'Installed recursive trees and nested aliases on two CPythons, MRI and Rust' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-portable-recursive/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -68,8 +68,14 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           test ! -e docs/evidence
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          sources=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            test -s /etc/apt/sources.list.d/ubuntu.sources
+            sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            echo 'RECURSIVE_MODE=--repair' >> "$GITHUB_ENV"
+          fi
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -79,7 +85,9 @@ jobs:
           PY311: ${{ steps.py311.outputs.python-path }}
         run: |
           set -euo pipefail
-          for route in ordinary reviewed; do node ../verifier/scripts/run-candidate-portable-recursive.mjs "$PWD" "$route" --preflight; done
+          args=()
+          if [[ -n "${RECURSIVE_MODE:-}" ]]; then args+=("$RECURSIVE_MODE"); fi
+          for route in ordinary reviewed; do node ../verifier/scripts/run-candidate-portable-recursive.mjs "$PWD" "$route" --preflight "${args[@]}"; done
           "$PY311" -m pip download --no-deps --only-binary=:all: --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
           echo '481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  build/python-typing-wheels/4.16.0/typing_extensions-4.16.0-py3-none-any.whl' | sha256sum -c -
       - name: Select pinned downstream tools
@@ -109,7 +117,9 @@ jobs:
           set -euo pipefail
           source scripts/env.sh
           status=0
-          node ../verifier/scripts/run-candidate-portable-recursive.mjs "$PWD" "$AUTHOR_ROUTE" "$GITHUB_WORKSPACE/portable-recursive-$AUTHOR_ROUTE" || status=$?
+          args=()
+          if [[ -n "${RECURSIVE_MODE:-}" ]]; then args+=("$RECURSIVE_MODE"); fi
+          node ../verifier/scripts/run-candidate-portable-recursive.mjs "$PWD" "$AUTHOR_ROUTE" "$GITHUB_WORKSPACE/portable-recursive-$AUTHOR_ROUTE" "${args[@]}" || status=$?
           if test -s "$GITHUB_WORKSPACE/portable-recursive-ordinary/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain ordinary exact releases and installed results
@@ -131,7 +141,9 @@ jobs:
           set -euo pipefail
           source scripts/env.sh
           status=0
-          node ../verifier/scripts/run-candidate-portable-recursive.mjs "$PWD" "$AUTHOR_ROUTE" "$GITHUB_WORKSPACE/portable-recursive-$AUTHOR_ROUTE" || status=$?
+          args=()
+          if [[ -n "${RECURSIVE_MODE:-}" ]]; then args+=("$RECURSIVE_MODE"); fi
+          node ../verifier/scripts/run-candidate-portable-recursive.mjs "$PWD" "$AUTHOR_ROUTE" "$GITHUB_WORKSPACE/portable-recursive-$AUTHOR_ROUTE" "${args[@]}" || status=$?
           if test -s "$GITHUB_WORKSPACE/portable-recursive-reviewed/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain reviewed exact releases and installed results
