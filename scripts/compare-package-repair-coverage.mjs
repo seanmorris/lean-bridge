@@ -40,7 +40,7 @@ import {repairedPortableFinPositions} from "./lib/repaired-portable-direct-fin-i
 import {repairedSystemsNullPositions} from "./lib/repaired-systems-null-inventory.mjs";
 import {repairedScriptingNullPositions} from "./lib/repaired-scripting-null-inventory.mjs";
 import {repairedJvmWorkerPositions} from "./lib/repaired-jvm-worker-inventory.mjs";
-import {repairedManagedNugetPositions} from "./lib/repaired-managed-owned-inventory.mjs";
+import {repairedManagedNugetPositions,repairedManagedOwnedPositions} from "./lib/repaired-managed-owned-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -151,6 +151,8 @@ current.push(...repairedJvmWorkerPositions({
 	, fresh:jvmInstalled},new Set(current)));
 const installedNuget=await bytes("owned-nuget-installs.json");assert.equal(sha256(installedNuget),"27c7a7f6308856f7e99bd6e4ca3263172a1eb3447032f5a7825f210395b253d0");
 current.push(...repairedManagedNugetPositions(await bytes("../candidate-226b7fe8/owned-nuget.json"),await bytes("owned-nuget-install-controls.json"),await bytes("owned-nuget.json"),installedNuget,new Set(current)));
+const ownedPhp=await bytes("owned-composer-installs.json");assert.equal(sha256(ownedPhp),"00739a8bf4e9e84bc14a2df9a79d73a28cf1286a8bee7dfdd675602579bf8f8f");
+current.push(...repairedManagedOwnedPositions("php",await bytes("../candidate-226b7fe8/owned-native-php.json"),await bytes("owned-composer-install-controls.json"),await bytes("owned-composer.json"),ownedPhp,new Set(current)));
 for(const suite of ["direct-proof","nested-records"]){
 	const name="npm-"+suite;
 	current.push(...repairedRecordInventory(suite,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set(current)).positions);

@@ -607,6 +607,8 @@ The [repaired builds](owned-nuget.json) and [independent C# clients](owned-nuget
 
 For native PHP, the [stock Composer controls](owned-composer-install-controls.json) install each package by name. The application requires only the owned-record package; Composer resolves its dependency on `brick/math`. The test removes the package archives, runs the weak and strict PHP callers, moves the application, and runs both callers again. It verifies every file in the embedded package receipt at both locations. The two full clients ran 180 checks per invocation; the two result-only clients ran four. These are historical controls, not evidence for the repaired release.
 
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49019043863/job/150775996978) reproduced all four archives across two cache-disabled builds. The [verified build receipts](owned-composer.json) and [independent Composer installs](owned-composer-installs.json) qualify 20 native PHP positions. Both install locations matched the historical package, runtime, native library digests, and public results in both strictness modes.
+
 To repeat the controls, set `PRODUCT` to the clean `226b7fe8` checkout and `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE` to the immutable offline PHP 8.3.6/Composer image identified in the receipt. The output path must be new:
 
 ```sh
