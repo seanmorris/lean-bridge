@@ -19,6 +19,7 @@ import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {verifiedRepairedNestedCases} from "./lib/repaired-portable-nested-observations.mjs";
+import {repairedComposerInventory} from "./lib/repaired-composer-inventory.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
@@ -32,6 +33,9 @@ const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 current.push(...verifiedRepairedNestedCases(await bytes("../candidate-226b7fe8/portable-nested-records.json"),await bytes("portable-nested.json")));
+const composer=await bytes("native-php-corpus-hosted.json");assert.equal(sha256(composer),"d9128279dac27b0a83825fa3448385adf9a1bd4964c3f404074497e8ec7cfc18");
+const php=JSON.parse(composer);assert.equal(php.scope,"repaired-installed-native-composer-corpus");
+const phpSites=repairedComposerInventory(await bytes("../successor-c601940/native-php-corpus-hosted.json"),php.suites);assert.deepEqual(php.positions,phpSites);current.push(...phpSites);
 const corpus=await bytes("npm-original-corpus.json");
 for(const suite of Object.keys(repairedCheckedUploads))
 	current.push(...repairedNpmCheckedCases(suite,await bytes("npm-"+suite+".json"),await bytes("../successor-c601940/npm-"+suite+"-hosted.json"),corpus));

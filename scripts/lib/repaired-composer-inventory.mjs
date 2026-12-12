@@ -5,6 +5,16 @@ import {composerInputPins} from "./repaired-composer-inputs.mjs";
 import {compareComposerDeliveries} from "./repaired-composer-deliveries.mjs";
 import {nativePhpCorpusLane} from "./successor-native-php-corpus.mjs";
 import {composerUploads,nativePhpInventory} from "./successor-native-php-inventory.mjs";
+// Both locations and both PHP modes on both author routes, from fresh named installs
+// of the ORIGINAL six archives. The hashes include public results and loaded library names/digests.
+const controls={
+	aliases: [16619102711,"7baa9ce27a19bbb103b2eed6099cbca296f926b1170e70f7cad8ff94b210cf1c"]
+	, variants: [16618738253,"e6e37b6c2a657b409830171057763fbd2d95aebe2d75daf35bb8244d64dad732"]
+	, callables: [16619377090,"46ad134260d6535b64ae676d97b8b943b40a669257d38e2bc2148b81f468aa55"]
+	, compounds: [16619461296,"b5e1af9c54fb8d535cdc195c485894f42de48c745f6b317e12357b35da7828d8"]
+	, "structured-callables": [16619456256,"26df0badc2332c353bbba2cdeb63ec182cf880b2fecbd5a0eebc5b8297b36db8"]
+	, collections: [16618738239,"955e528cb9e0041d2392ed0adaea77efdd6b3517a690bc2a80ba8f0334e3a5f4"]
+};
 
 /**
  * Each receipt was written only after replaying the original ZIP. Reject mixed jobs,
@@ -26,6 +36,9 @@ export function repairedComposerInventory(prior,suites)
 		const h=r.hosted;assert.deepEqual([h.attempt,h.conclusion],[1,"success"]);assert.match(h.digest,/^sha256:[0-9a-f]{64}$/u);
 		assert.ok(Number.isSafeInteger(h.bytes)&&h.bytes>0&&h.bytes<=lane.maxMiB*2**20);
 		assert.ok(Number.isSafeInteger(h.upload)&&h.upload>0&&!Object.values(composerUploads).includes(h.upload));uploads.add(h.upload);
+		assert.equal(h.upload,controls[slug][0]);assert.equal(r.log,"214816e2f0363e198a9436f020f09a6fa1462f2da4244986fe1e4bc1433d32bd");
+		const observations=Object.fromEntries(Object.entries(r.fresh).map(([route,v])=>[route,v.observations]));
+		assert.equal(sha256(canonicalJson(observations)),controls[slug][1],slug+" original vs repaired Composer calls");
 		assert.match(r.log,/^[a-f0-9]{64}$/u);logs.add(r.log);assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);
 		for(const o of Object.values(r.originals))for(const k of ["tap","report"])assert.match(o[k],/^[a-f0-9]{64}$/u);
 		assert.equal(r.comparison,sha256(canonicalJson({candidate: r.candidate,verifier: r.verifier,suite: r.suite,test: r.test,rows: r.rows})));

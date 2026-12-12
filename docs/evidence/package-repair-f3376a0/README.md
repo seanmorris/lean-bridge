@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,392 of 6,698 installed cases** are verified on the repaired release. Of the 3,306 still needed, 2,456 passed on the earlier release only and 850 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**3,662 of 6,698 installed cases** are verified on the repaired release. Of the 3,036 still needed, 2,186 passed on the earlier release only and 850 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -276,7 +276,7 @@ node scripts/check-repaired-composer-inputs.mjs "$PRODUCT"
 node scripts/rehearse-composer-install.mjs "$PRODUCT" callables "$scratch/php-control.json"
 ```
 
-The rehearsal uses an **earlier** verified Composer ZIP. It checks the installer and earns no repaired-release credit. After the [repaired Composer job](https://github.com/seanmorris/lean-bridge/actions/runs/48976964458/job/150640560559) succeeds, replay one of its six original suite names into a fresh output path:
+The rehearsal uses an **earlier** verified Composer ZIP. It checks the installer and earns no repaired-release credit. To reproduce the [independent six-suite receipt](native-php-corpus-hosted.json), replay each original upload from the [successful repaired Composer job](https://github.com/seanmorris/lean-bridge/actions/runs/48976964458/job/150640560559) into a fresh output path:
 
 ```sh
 node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$PRODUCT" \
@@ -284,6 +284,8 @@ node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$PRODUCT"
 ```
 
 After collecting all six `php-<suite>.json` files in that directory, run `node scripts/assemble-successor-native-php.mjs "$scratch" "$scratch/native-php-corpus.json" --repair` to count distinct cases. Replaying weak and strict PHP or moving an installation does not count the same case twice.
+
+All twelve component archives matched the earlier release. Installed and relocated applications reproduced the outputs and loaded library hashes of the independently restored older archives. The repaired release now has evidence for all 270 distinct cases in this corpus.
 
 ## Nested records on Python, Ruby and Rust
 
