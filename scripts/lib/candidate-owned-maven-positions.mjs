@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {managedOwnedRoutes as routes} from "./candidate-managed-owned-origin.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {ownedModuleSource} from "./candidate-owned-record-model.mjs";
 import {mavenOwnedCallers} from "./candidate-owned-maven-api.mjs";
 
@@ -11,15 +12,17 @@ const digest=v=>assert.match(v,/^[a-f0-9]{64}$/u),base="org.leanbridge.owned_che
  * Match both public class descriptors and both source-free reports to each original JAR/POM pair.
  *
  * @param r - Managed candidate receipt authenticated by the common upload and two-build check.
+ * @param product - Exact release; historical callers retain the original candidate by default.
  */
-export function ownedMavenPositions(r)
+export function ownedMavenPositions(r,product=corpusCandidate)
 {
 	const s=r.sites,profiles=["java","kotlin"];
-	assert.deepEqual([s.schemaVersion,s.scope,s.candidate,s.reports],[1,"owned-maven-installed-sites",corpusCandidate,r.observations.map(o=>o.reportSha256)]);
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));assert.equal(r.candidate,product);
+	assert.deepEqual([s.schemaVersion,s.scope,s.candidate,s.reports],[1,"owned-maven-installed-sites",product,r.observations.map(o=>o.reportSha256)]);
 	assert.deepEqual(s.rows.map(v=>v.route),routes);assert.deepEqual(r.routes.map(v=>v.route),routes);
 	for(const o of r.observations)
 	{
-		assert.deepEqual([o.kind,o.lane,o.producerCommit,o.tests,o.routes.map(v=>v.route)],["owned-checked-record-hosted-replay","jvm",corpusCandidate,6,routes]);
+		assert.deepEqual([o.kind,o.lane,o.producerCommit,o.tests,o.routes.map(v=>v.route)],["owned-checked-record-hosted-replay","jvm",product,6,routes]);
 		digest(o.reportSha256);digest(o.acceptanceLogSha256);
 	}
 	for(const [i,a] of s.rows.entries())

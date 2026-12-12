@@ -18,11 +18,21 @@ mkdir /work/native
 for stage in installed relocated; do
   if test "$stage" = relocated; then mv /work/installed /work/relocated; test ! -e /work/installed; fi
   cd "/work/$stage"
-  for main in RecursiveChecks RecursiveExample "$1"; do
+  for main do
     /work/runtime/bin/java --enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=/work/native -classpath 'classes:package.jar:dependencies/*' "$main"
     test -z "$(ls -A /work/native)"
   done
 done`;
+
+/** Only the packaged application and a linked java.base JRE enter the networkless runtime. */
+export async function runRelocatedJvm(release,scratch,mains){
+	assert.ok(mains.length&&mains.every(n=>/^[A-Za-z][A-Za-z0-9]*$/u.test(n)));
+	const tar=join(scratch,"runtime.tar");execFileSync("tar",["-cf",tar,"-C",release,"installed","runtime"]);
+	const fd=await open(tar),cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
+	try{
+		return execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",...mains],{stdio:[fd.fd,"pipe","pipe"],encoding:"utf8",timeout:360000,maxBuffer:4<<20});
+	}finally{await fd.close();}
+}
 
 export async function installRecursiveJvmCaller(install,handoff,result,profile,original,wire){
 	const r=result.jvm,java=profile==="java",ext=java?"java":"kt";
@@ -54,11 +64,7 @@ export async function installRecursiveJvmCaller(install,handoff,result,profile,o
 			assert.equal(refusals.length,java?10:12);
 			await jvmRun(tools.jlink,["-J-XX:ActiveProcessorCount=1","--module-path",join(tools.jdk,"jmods"),"--add-modules","java.base","--no-header-files","--no-man-pages","--output",join(release,"runtime")],project,clean);
 			await rm(project,{recursive:true});
-			const tar=join(scratch,"runtime.tar");execFileSync("tar",["-cf",tar,"-C",release,"installed","runtime"]);
-			const fd=await open(tar),cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
-			let output;try{
-				output=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",java?"Consumer":"ConsumerKt"],{stdio:[fd.fd,"pipe","pipe"],encoding:"utf8",timeout:360000,maxBuffer:4<<20});
-			}finally{await fd.close();}
+			const output=await runRelocatedJvm(release,scratch,["RecursiveChecks","RecursiveExample",java?"Consumer":"ConsumerKt"]);
 			const lines=output.trimEnd().split("\n");assert.equal(lines.length,10);
 			const stages=["installed","relocated"].map((stage,i)=>{
 				const j=i*5,recursive=JSON.parse(lines[j]),guide=lines.slice(j+1,j+4).join("\n")+"\n",seen=JSON.parse(lines[j+4]);

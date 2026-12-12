@@ -7,6 +7,7 @@ import {managedOwnerRoots} from "./repaired-managed-owner-builds.mjs";
 
 const pins={
 	dotnet: ["2c36a5d8b3663d0593bd8b08180c2cc19da10c5ac201f6243cbba174fb54a69a",48206874662,147972868342]
+	, jvm: ["b4ebc5ab8c7086f1cebb96a5e74f0cfcd0c898055e18a97c43d108d777a9f8c9",48206874813,147972868632]
 	, php: ["c1a8cc34bd9f6d763a34160af652ed4cc72d7b76e34c0bd72b52567815cd8293",48202729974,147958887095]};
 /**
  * Require the correct pinned checkout, ordered build captures, job conclusion and all original upload events.
@@ -26,6 +27,7 @@ export function managedOwnedInstallParent(group,cwd,raw,repair)
 	const ids={run: r.hosted.run,job: r.hosted.job};
 	if(!repair)assert.deepEqual(ids,{run: oldRun,job: oldJob});
 	else if(group==="dotnet")assert.deepEqual(ids,{run: 49016462448,job: 150767670913});
+	else if(group==="jvm")assert.deepEqual(ids,{run:49042264206,job:150851243255});
 	else if(group==="php")assert.deepEqual(ids,{run: 49019043863,job: 150775996978});
 	assert.deepEqual([r.scope,r.group,r.candidate,r.verifier,r.hosted.attempt],
 		[repair?"repaired-managed-owned-checked-records":"managed-owned-checked-records",group,candidate,repair?repairedManagedOwnedVerifier:managedOwnedVerifier,1]);

@@ -814,6 +814,17 @@ node scripts/check-successor-wit-object-upload.mjs --repair "$PRODUCT" "$scratch
 
 The separate managed ownership producer uses the original .NET, JVM and native PHP clients. Each ecosystem builds its full and result-only packages from both ordinary and reviewed projects, twice. The observer checks the original compiler arguments, turns caching off, and records the resulting source tree, binding, archive receipt and real output directory. Run `node scripts/run-candidate-managed-owned-checks.mjs --repair "$PRODUCT" --preflight` to verify all 12 author selections. These producer checks do not qualify a managed package until its own upload and installations are verified.
 
+For JVM ownership, the independent application asks Maven for either `org.leanbridge:owned-checked-records:1.0.0` or its `-result-only` variant. The application POM does not name Kotlin libraries or supply native libraries. Use the JDK, Kotlin compiler and locked third-party Maven feed listed under the Java/Kotlin corpus. The two modes accept different products and authenticated parent receipts:
+
+```sh
+node scripts/reinstall-managed-owned-maven.mjs --controls "$EARLIER_PRODUCT" \
+  docs/evidence/candidate-226b7fe8/owned-maven.json "$scratch/earlier-ownership.json"
+node scripts/replay-candidate-managed-owned-checks.mjs --repair jvm \
+  49042264206 150851243255 "$scratch/repaired-ownership-builds.json"
+node scripts/reinstall-managed-owned-maven.mjs --repair "$PRODUCT" \
+  "$scratch/repaired-ownership-builds.json" "$scratch/repaired-ownership-installs.json"
+```
+
 Authenticate the [NuGet producer](https://github.com/seanmorris/lean-bridge/actions/runs/49016462448/job/150767670913) after it completes, then use its four packages as a downstream C# developer would. Choose a local x86-64 Linux image with glibc 2.38 or newer and ICU. The verifier supplies only the original application and .NET shared framework to the offline container.
 
 ```sh
