@@ -42,6 +42,7 @@ import {repairedScriptingNullPositions} from "./lib/repaired-scripting-null-inve
 import {repairedJvmWorkerPositions} from "./lib/repaired-jvm-worker-inventory.mjs";
 import {repairedManagedNugetPositions,repairedManagedOwnedPositions} from "./lib/repaired-managed-owned-inventory.mjs";
 import {repairedOwnedWitPositions} from "./lib/repaired-owned-wit-installs.mjs";
+import {repairedWitObjectPositions} from "./lib/repaired-wit-object-installs.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -156,6 +157,8 @@ const ownedPhp=await bytes("owned-composer-installs.json");assert.equal(sha256(o
 current.push(...repairedManagedOwnedPositions("php",await bytes("../candidate-226b7fe8/owned-native-php.json"),await bytes("owned-composer-install-controls.json"),await bytes("owned-composer.json"),ownedPhp,new Set(current)));
 const ownedWit=await bytes("owned-wit.json");assert.equal(sha256(ownedWit),"9c2446091d0e8713df4b797e2407a492a36756a223140823bb5d0e31a93509da");
 current.push(...await repairedOwnedWitPositions(await bytes("owned-wit-install-controls.json"),ownedWit,new Set(current)));
+const witObjects=await bytes("wit-objects.json");assert.equal(sha256(witObjects),"9df29730eb5b22cf38060e2193940640b9db983719b169d9f13250b325a7ae0e");
+current.push(...await repairedWitObjectPositions(await bytes("../successor-c601940/wit-objects-hosted.json"),witObjects,new Set(current)));
 for(const suite of ["direct-proof","nested-records"]){
 	const name="npm-"+suite;
 	current.push(...repairedRecordInventory(suite,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set(current)).positions);

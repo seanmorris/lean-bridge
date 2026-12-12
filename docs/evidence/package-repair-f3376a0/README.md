@@ -588,6 +588,12 @@ The repaired command requires the [pinned hosted job](https://github.com/seanmor
 
 The [repaired ownership installs](owned-wit.json) qualify 24 WIT/WASI positions. All four SDK archives reproduced the historical bytes. The independent CMake and pkg-config applications returned the expected results and loaded only the six package libraries after relocation. A resource inside a callback record counts as a field, not a direct resource-typed callback argument.
 
+**WIT objects, effects and cancellation.** The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/49022532526/job/150787347364) built five SDKs twice with caching disabled: ordinary and reviewed Workshop, ordinary and reviewed Meters, and a separately authored Gauge. The [independent replay](wit-objects.json) reconstructed all five archives byte for byte, installed them, and moved them before running guest programs against their public interfaces. The guests distinguished equal-valued objects, recovered from a rejected callback, checked errors and cancellation, and used a retained Meters field from Gauge in both package orders. These calls qualify 22 additional WIT/WASI positions.
+
+```sh
+node scripts/check-successor-wit-object-upload.mjs --repair "$PRODUCT" "$scratch/wit-objects.json"
+```
+
 The separate managed ownership producer uses the original .NET, JVM and native PHP clients. Each ecosystem builds its full and result-only packages from both ordinary and reviewed projects, twice. The observer checks the original compiler arguments, turns caching off, and records the resulting source tree, binding, archive receipt and real output directory. Run `node scripts/run-candidate-managed-owned-checks.mjs --repair "$PRODUCT" --preflight` to verify all 12 author selections. These producer checks do not qualify a managed package until its own upload and installations are verified.
 
 Authenticate the [NuGet producer](https://github.com/seanmorris/lean-bridge/actions/runs/49016462448/job/150767670913) after it completes, then use its four packages as a downstream C# developer would. Choose a local x86-64 Linux image with glibc 2.38 or newer and ICU. The verifier supplies only the original application and .NET shared framework to the offline container.
