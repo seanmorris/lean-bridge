@@ -10,6 +10,8 @@ import {inspectWitSpecialPackage,checkWitSpecialTrial,witSpecialPositions,witSpe
 import {inspectWitFin,checkFinWitTrial,finWitPositions} from "./successor-wit-fin.mjs";
 import {witFinTrees} from "./candidate-wit-direct-fin.mjs";
 import {witContainerFields} from "./successor-wit-container-fields.mjs";
+import {directSubtypeWitSuite} from "./successor-wit-direct-subtype.mjs";
+import {finFieldWitSuite} from "./successor-wit-fin-field.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),scope="successor-installed-wit-specializations";
 export const witSpecialLane={...defaultsLane,verifier: "89c5ce377deb6bc34b2ce055d6042c8640ab776b",run: 48908016519,job: 150415874943,tag: "unified-specialized-wit",only: "specialized-wit",title: "Closed specializations in Wasmtime",execution: "Build both author routes twice and exercise the installed consumers after relocation",maxMiB: 180};
@@ -71,4 +73,11 @@ for(const [name,shape,verifier,run,job] of [
 ]){
 	const only="fields-wit-"+name,lane={...witSpecialLane,verifier,run,job,only,tag: "unified-"+only,title: "Installed Wasmtime "+shape+" record fields"};
 	witValueUploads["--"+only]={lane,suite: witContainerFields(name)};
+}
+for(const [only,suite,title,run,job] of [
+	["values-wit-subtype",directSubtypeWitSuite,"Installed Wasmtime Subtype arguments and results",48916233096,150443816206]
+	, ["values-wit-fin-field",finFieldWitSuite,"Installed Wasmtime Fin record fields",48916402824,150444392494]
+]) {
+	const verifier="0ad8b88e9fe9d30c8bf7bb06790e262ab591bbe5";
+	witValueUploads["--"+only]={suite,lane: {...witSpecialLane,only,title,run,job,verifier,tag: "unified-"+only}};
 }

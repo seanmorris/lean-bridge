@@ -88,6 +88,10 @@ for(const [file,suite,category,run,positions] of [
 		const {lane,suite}=witValueUploads["--fields-wit-"+name];
 		return ["wit-"+name+"-fields-hosted.json","wit-"+name+"-fields","installed",lane.run,r=>verifiedWitSpecialPositions(r,lane,suite)];
 	})
+	, ...["subtype","fin-field"].map(name=>{
+		const {lane,suite}=witValueUploads["--values-wit-"+name];
+		return ["wit-"+name+"-hosted.json","wit-"+name,"installed",lane.run,r=>verifiedWitSpecialPositions(r,lane,suite)];
+	})
 	, ["native-unit-hosted.json","c-cpp-unit-callback","deployment",unitLane.run,verifiedUnitPositions]
 	, ["workshop-moves-hosted.json","workshop-peer","deployment",workshopMoveLane.run,verifiedWorkshopPositions]
 	, ...[["pulse","c-cpp-task-cancel-stream"],["journal","c-cpp-sync-io-errors"]].map(([s,name])=>["native-"+s+"-hosted.json",name,"deployment",effectUploads[s].lane.run,r=>verifiedEffectPositions(effectUploads[s],r)])

@@ -60,3 +60,7 @@ The installed Wasmtime [alias](wit-aliases-fields-hosted.json) and [list](wit-li
 Replay either original upload by passing `--fields-wit-aliases` or `--fields-wit-lists` and a new receipt filename to `node scripts/check-successor-dependent-sdks-upload.mjs`.
 
 The [variant field receipt](wit-variants-fields-hosted.json) checks `Packet.current` inside the nested value passed to `echo-nested`. The original caller exercises 281 constructors and 257 wide cases. Both author routes passed on each of the three installed paths. Replay with `--fields-wit-variants` and a new receipt filename.
+
+The [Subtype receipt](wit-subtype-hosted.json) checks both sides of `StructuralSubtypes.scalar`: the caller rejects zero at the parameter, receives a positive result for a wide input, and continues to own the copied result after the Wasmtime session closes. The [Fin field receipt](wit-fin-field-hosted.json) checks a different contract: `FinRecords.bump` accepts a tile with digit 4 and wraps it to 0, but rejects digit 5 without changing the caller's input or output slot.
+
+Both clients run unchanged after the SDK moves. Each ordinary execution is repeated with loader diagnostics; the output must match, and all six SDK libraries must come from the current installation. The checker resolves type aliases in both the WIT text and the compiled component before comparing the underlying types. Replay with `--values-wit-subtype` or `--values-wit-fin-field` and a new receipt filename.
