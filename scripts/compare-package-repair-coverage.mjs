@@ -46,6 +46,8 @@ import {repairedOwnedWitPositions} from "./lib/repaired-owned-wit-installs.mjs";
 import {repairedWitObjectPositions} from "./lib/repaired-wit-object-installs.mjs";
 import {repairedRecursiveInstalls} from "./lib/repaired-recursive-sdk.mjs";
 import {installedNativeSiteInventory,repairedNativeSitePins} from "./lib/repaired-native-site-inventory.mjs";
+import {repairedPythonWorkerPositions} from "./lib/repaired-python-worker-installs.mjs";
+import {structuralNpmPositions} from "./lib/repaired-structural-npm-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -198,6 +200,10 @@ const cpanTariff=await bytes("perl-tariff.json");assert.equal(sha256(cpanTariff)
 const tariffCells=await repairedTariffPositions(JSON.parse(cpanTariff));for(const cell of tariffCells)assert.ok(!current.includes(cell),cell);current.push(...tariffCells);
 for(const suite of Object.keys(repairedNativeSitePins))
 	current.push(...await installedNativeSiteInventory(suite,await bytes("native-sites-"+suite+".json"),new Set(current)));
+const structuralNpm=await bytes("structural-npm.json");assert.equal(sha256(structuralNpm),"ab880daa338f834b2c48883b9f4fc1ad24ed6869e453768dbac0d8a2342bcdd9");
+current.push(...structuralNpmPositions(JSON.parse(structuralNpm),await bytes("npm-original-corpus.json"),new Set(current)));
+const workerWheels=await bytes("python-workers.json");assert.equal(sha256(workerWheels),"4bd61ef69f8a5b57fe8b35bd68c208e3c6c70716cab108b62b285e71b355df05");
+const workerIds=await repairedPythonWorkerPositions(JSON.parse(workerWheels));for(const k of workerIds)assert.ok(!current.includes(k),k);current.push(...workerIds);
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

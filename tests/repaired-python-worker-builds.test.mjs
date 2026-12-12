@@ -46,3 +46,12 @@ test("real offline Python installer controls include both applications before an
 	}
 	await assert.rejects(repairedPythonWorkerPositions(r));
 });
+test("18 repaired Python cases require both ABIs, two releases, peer and reinstalled callers",async()=>{
+	const r=JSON.parse(await readFile(new URL("../docs/evidence/package-repair-f3376a0/python-workers.json",import.meta.url)));
+	const ids=await repairedPythonWorkerPositions(r);assert.deepEqual([ids.length,new Set(ids).size],[18,18]);
+	for(const mutate of [v=>{v.hosted.artifact++;},v=>{v.evidence["312"]=v.evidence["311"];},
+		v=>{delete v.evidence["311"].independent.reviewed.applications["peers.py"].relocated;},
+		v=>{delete v.evidence["312"].trial.releases.peer;},v=>{v.captures[0].builds[1].packs.component=v.captures[0].builds[2].packs.component;},
+		v=>{v.evidence["312"].independent.reviewed.report.python=[3,11,16];}])
+	{const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedPythonWorkerPositions(copy));}
+});

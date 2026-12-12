@@ -264,10 +264,12 @@ The worker-wheel check uses two public components, `lean-meter` and `lean-meter-
 
 ```sh
 export PY311=/absolute/path/to/python3.11 PY312=/absolute/path/to/python3.12
-node scripts/replay-candidate-python-workers.mjs --repair "$run" "$job" "$scratch/python-workers.json"
+node scripts/replay-candidate-python-workers.mjs --repair 49028006056 150805033951 "$scratch/python-workers.json"
 ```
 
-To test the installer against known wheels, use `--rehearse-repair 48221544832 148022705019` instead of `--repair "$run" "$job"`. The [recorded rehearsal](python-worker-install-control.json) passed on both CPython ABIs. It does not qualify the repaired release.
+The [hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/49028006056/job/150805033951) recorded 12 uncached CLI builds: primary, reviewed and peer, twice per ABI. The [independent installs](python-workers.json) ran the public applications on CPython 3.11.16 and 3.12.14. The checks cover nominal object identity, owner-thread callbacks, typed errors, tasks, iterator cleanup and cancellation. They qualify **18 positions**; the two CPython versions validate the same positions rather than doubling the count.
+
+To test the installer against known wheels, use `--rehearse-repair 48221544832 148022705019` in place of the repaired run and job. The [recorded rehearsal](python-worker-install-control.json) passed on both CPython ABIs. It does not qualify the repaired release.
 
 Each corpus app names one distribution at version 1.0.0. Pip resolves it from a closed feed in a fresh venv. The verifier checks the archive pip selected, the installed module path and files, and the public caller's output before and after moving the app. For the structured package it also runs the published example, fault tests, and strict typing checks (including the original 13 invalid programs). It compares each interpreter with its own original output.
 
@@ -889,6 +891,8 @@ node scripts/reinstall-repaired-structural-npm.mjs "$PRODUCT" "$scratch/structur
 ```
 
 The replay checks the parameter's refinement in the packaged binding IR, installs the component by name, and runs the JavaScript, strict TypeScript, page, worker and React clients. The typed client sends a 101-bit natural, checks that zero is rejected, and successfully calls the same component again. No coverage is inferred from a projection of a Subtype result or from a refined field inside a record.
+
+The [independent structural npm installs](structural-npm.json) passed. The ordinary and reviewed applications each performed 3,028 checks including 1,020 rejections in Node. The browser applications passed on Chromium, Firefox and WebKit, including worker restarts and React remounts. These **10 positions** finish all five npm profiles on the repaired release.
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
 

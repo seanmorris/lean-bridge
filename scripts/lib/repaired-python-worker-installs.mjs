@@ -14,6 +14,8 @@ export async function repairedPythonWorkerPositions(r)
 	assert.deepEqual([r.scope,r.schemaVersion,candidate,verifier,hosted.attempt],["reinstalled-repaired-python-workers",1,workshopPackageProduct,repairedPythonWorkerProducer,1]);
 	assert.ok([hosted.run,hosted.job,hosted.artifact,hosted.bytes].every(n=>Number.isSafeInteger(n)&&n>0)&&hosted.bytes<=144*2**20);
 	assert.match(hosted.zip,/^sha256:[a-f0-9]{64}$/u);assert.match(r.log,/^[a-f0-9]{64}$/u);
+	assert.deepEqual(hosted,{run:49028006056,job:150805033951,attempt:1,artifact:16639389311,bytes:51692509,zip:"sha256:9b93ef1c720e45f4cee8e0f07309e7933c5dca6aa9be0a846fc40f0b823ec238"});
+	assert.equal(r.log,"665ef998d3b0a0af09d9d12b90e0b97b7b57f2f61ff8fa5e431f0159229b307d");
 	const bytes=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/python-workers.json",import.meta.url));
 	assert.equal(sha256(bytes),"f7aab1f68fc2865f370898d1c74e064b036226a09c0f8538227069b73714e9f2");const old=JSON.parse(bytes);
 	assert.equal(r.client,old.client);assert.deepEqual(inputs,old.inputs);

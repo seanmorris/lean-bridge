@@ -51,6 +51,7 @@ export function checkStructuralClients(row)
 export function structuralNpmPositions(r,corpus,occupied)
 {
 	const {product,verifier,input,routes,site,rootHash,hosted,rows}=r;
+	assert.deepEqual(hosted,{...structuralNpmOrigin,upload:16638839018,bytes:6985737,digest:"sha256:dab29ea58f423cf1e012576c79002ea624f7d161e83487df9018272ccb1817a9",log:"e79846216394db992d2d52c5230459a96074330689a374c65fea05bdc054b466"});
 	assert.deepEqual([r.scope,product,verifier,hosted.verifier,hosted.run,hosted.job],["repaired-stock-structural-npm",workshopPackageProduct,structuralNpmOrigin.verifier,verifier,structuralNpmOrigin.run,structuralNpmOrigin.job]);
 	assert.equal(rootHash,checkStructuralNpmRoots(routes));assert.equal(input,hash(structuralNpmInputs));assert.deepEqual(site,structuralNpmArgument(structuralSubtypeReview()));
 	assert.equal(r.comparison,hash({product,verifier,input,routes,site,rootHash}));assert.deepEqual(rows.map(i=>i.route),["ordinary","reviewed"]);
