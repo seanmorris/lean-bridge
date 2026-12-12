@@ -14,6 +14,7 @@ import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {checkFieldResolution} from "./lib/successor-npm-field-positions.mjs";
 import {repairedNpmLane,successorNpmLane} from "./lib/successor-npm-corpus.mjs";
 import {relocatedNpmCorpusBrowsers} from "./lib/repaired-npm-corpus-browser.mjs";
+import {checkNamedCorpusRow} from "./lib/repaired-npm-client-observations.mjs";
 
 const [checkout,dest,filter,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
 const control=dest==="--node-control"||dest==="--browser-control",preflight=dest==="--preflight",lane=control?successorNpmLane:repairedNpmLane;
@@ -30,6 +31,17 @@ for(const [suite,c] of Object.entries(npmCorpusClients))
 if(preflight)
 {console.log("Authenticated downstream callers:",Object.fromEntries(Object.entries(clients).map(([k,c])=>[k,sha256(c)])));process.exit(0);}
 const {a,log}=singleSuccessorUpload(lane),rows=[];
+let historical;
+if(dest==="--browser-control")
+{
+	const path="docs/evidence/successor-c601940/npm-corpus-hosted.json";
+	const bytes=await readFile(new URL("../"+path,import.meta.url)).catch(err=>{
+		if(err.code!=="ENOENT")throw err;
+		return execFileSync("git",["show","HEAD:"+path],{cwd: new URL("../",import.meta.url),maxBuffer: 1<<20});
+	});
+	assert.equal(sha256(bytes),"8282b47c2eff1d3bf537c7742fee95eaf0eef74ce347ad6004428a23646cd2cc");
+	historical=JSON.parse(bytes);
+}
 await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 	delete process.env.GH_TOKEN;delete process.env.GITHUB_TOKEN;
 	const comparison=JSON.parse(await readFile(join(root,"comparison.json")));
@@ -52,7 +64,8 @@ await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 				for(const [profile,p] of Object.entries(calls.profiles))
 					checkFieldResolution(pkg,p.resolved,facts,profile==="browser-react"?p.browser.framework:[]);
 				if(dest!=="--node-control")calls.browsers=await relocatedNpmCorpusBrowsers({cwd,scratch,handoff,suite,caller,load,lock,facts});
-				rows.push({suite,route,facts,calls});console.log(suite,route,"named clients",sha256(canonicalJson(calls)));
+				const result={suite,route,facts,calls};if(historical)checkNamedCorpusRow(historical,result,facts);
+				rows.push(result);console.log(suite,route,"named clients",sha256(canonicalJson(calls)));
 			}
 			finally
 			{await rm(scratch,{recursive: true});}
