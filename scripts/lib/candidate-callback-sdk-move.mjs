@@ -30,8 +30,9 @@ const ok=(bin,args,cwd,env=build)=>{
  * @param m - Validated package manifest.
  * @param profile - C or C++.
  * @param callbacks - Link the system thread and loader APIs used by the callback caller.
+ * @param project - Optional pinned original CMake project and its executable target.
  */
-async function compile(app,sdk,m,profile,callbacks)
+async function compile(app,sdk,m,profile,callbacks,project)
 {
 	const cpp=profile==="cpp",file=sourceName(profile),standard=cpp?20:11,lang=cpp?"CXX":"C";
 	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",m.pkgConfig],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
@@ -50,7 +51,9 @@ async function compile(app,sdk,m,profile,callbacks)
 		, "target_link_libraries(config PRIVATE "+m.cmakeTarget+(callbacks?" Threads::Threads ${CMAKE_DL_LIBS}":"")+")"
 		, "install(TARGETS config RUNTIME DESTINATION bin)"
 	];
-	await writeFile(join(app,"CMakeLists.txt"),cmake.join("\n")+"\n");
+	if(project)assert.match(project.target,/^[a-z][a-z0-9-]*$/u);
+	const cmakeSource=project?project.source+"\nset_target_properties("+project.target+" PROPERTIES OUTPUT_NAME config)\ntarget_compile_options("+project.target+" PRIVATE -UNDEBUG)\ninstall(TARGETS "+project.target+" RUNTIME DESTINATION bin)\n":cmake.join("\n")+"\n";
+	await writeFile(join(app,"CMakeLists.txt"),cmakeSource);
 	const out=join(app,"build");ok("/usr/bin/cmake",["-S",app,"-B",out,"-DCMAKE_PREFIX_PATH="+sdk,"-DCMAKE_INSTALL_PREFIX="+sdk],app);
 	ok("/usr/bin/cmake",["--build",out,"--parallel","1"],app);ok("/usr/bin/cmake",["--install",out],app);
 }
@@ -115,7 +118,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 			for(const [path,id] of Object.entries(manifest.files))assert.equal(await deploymentFileHash(join(dir,path)),id.sha256,path);
 		};
 		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,sourceName(row.profile)),caller);
-		await compile(app,sdk,manifest,row.profile,!stock);const buildTree=await observe(join(app,"build/config"),sdk,root,row,manifest,stock);
+		await compile(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project);const buildTree=await observe(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
 		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observe(join(dir,"bin",n),dir,root,row,manifest,stock)])));
 		const hashes=async dir=>Promise.all(binaries.map(n=>deploymentFileHash(join(dir,"bin",n))));
