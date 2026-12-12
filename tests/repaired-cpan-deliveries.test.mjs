@@ -3,13 +3,21 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
-import {checkFreshCpanInstall,compareRepairedCpanDeliveries} from "../scripts/lib/repaired-cpan-deliveries.mjs";
+import {checkCpanUpload,checkFreshCpanInstall,compareRepairedCpanDeliveries} from "../scripts/lib/repaired-cpan-deliveries.mjs";
 import {perlCorpusReceipts} from "../scripts/lib/successor-perl-observations.mjs";
 import {perlCorpusObservations} from "../scripts/lib/successor-perl-observations.mjs";
 import {repairedCpanOwnershipCases} from "../scripts/lib/repaired-cpan-ownership.mjs";
 import {repairedCpanInventory} from "../scripts/lib/repaired-cpan-inventory.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
 const raw=read("package-repair-f3376a0/cpan-install-controls.json"),{controls}=JSON.parse(raw);
+test("Perl callable and collection archives cannot be exchanged or taken from a retry",()=>{
+	const h={run: 48982489131,job: 150658351825,attempt: 1,conclusion: "success",upload: 16622927155,bytes: 209992136,digest: "sha256:0e4e649d15d07fafc180c22633c1b6f8bc27a1b705358b5a8215eb9107ec66d4"};
+	const log="bfb391e07a5ecd28a95261caf1b30a6569996f028cf782c98daed8208aed5014";
+	checkCpanUpload("perl-callables",h,log);assert.throws(()=>checkCpanUpload("perl-collections",h,log));
+	for(const changes of [{attempt: 2},{bytes: h.bytes-1},{conclusion: "cancelled"},{upload: h.upload+1}])
+		assert.throws(()=>checkCpanUpload("perl-callables",{...h,...changes},log));
+	assert.throws(()=>checkCpanUpload("perl-callables",h,h.digest.slice(7)));
+});
 test("incomplete or previous-release CPAN suites cannot be assembled into repaired evidence",()=>{
 	const suites=Object.keys(perlCorpusReceipts),old=Object.fromEntries(suites.map(s=>[s,read("successor-c601940/"+s+"-hosted.json")]));
 	const direct=read("successor-c601940/direct-callable-sites.json"),records=Object.fromEntries(suites.map(s=>[s,JSON.parse(old[s])]));

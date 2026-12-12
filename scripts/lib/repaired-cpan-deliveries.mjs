@@ -8,6 +8,24 @@ import {successorPerlCorpusLane} from "./successor-perl-corpus.mjs";
 import {repairedCpanInputs} from "./repaired-cpan-inputs.mjs";
 import {cpanModules} from "./repaired-perl-corpus-installs.mjs";
 const hex=h=>assert.match(h,/^[a-f0-9]{64}$/u),roles=["runtime","component"];
+const uploaded={
+	"perl-callables": [16622927155,209992136,"0e4e649d15d07fafc180c22633c1b6f8bc27a1b705358b5a8215eb9107ec66d4"]
+	, "perl-collections": [16623366013,210934447,"e02089b780fa6e0989b8eb250d6cd4d39903607a3b108779fae509200d841e1a"]
+	, "perl-structured-callables": [16623011905,213470457,"9498cde0ce23cbd95488d26e1b29cae4e249f908c2f41f615b7e1d08817e34de"]
+};
+/**
+ * Require the exact original first-attempt upload and its build log before crediting a fresh install.
+ *
+ * @param suite - Selected Perl module family.
+ * @param h - Receipt's original hosted delivery.
+ * @param log - Content hash of the original runner log.
+ */
+export function checkCpanUpload(suite,h,log)
+{
+	assert.ok(Object.hasOwn(uploaded,suite));const [id,bytes,digest]=uploaded[suite];
+	assert.deepEqual([h.run,h.job,h.attempt,h.conclusion,h.upload,h.bytes,h.digest],[48982489131,150658351825,1,"success",id,bytes,"sha256:"+digest]);
+	assert.equal(log,"bfb391e07a5ecd28a95261caf1b30a6569996f028cf782c98daed8208aed5014");
+}
 /**
  * Check a physically distinct interpreter against its ABI, its named resolution and original public outputs.
  *
@@ -39,6 +57,7 @@ export function compareRepairedCpanDeliveries(suite,previous,r)
 {
 	assert.equal(sha256(previous),perlCorpusReceipts[suite][0]);const old=JSON.parse(previous),before=perlCorpusObservations(suite,old);
 	const h=r.hosted,lane=successorPerlCorpusLane(suite,h.run,h.job,true);
+	checkCpanUpload(suite,h,r.log);
 	assert.deepEqual([r.schemaVersion,r.suite,r.scope,r.verifier,r.candidate,h.attempt],[1,suite,lane.scope,lane.verifier,lane.artifactProduct,1]);
 	assert.ok(Number.isSafeInteger(h.bytes)&&h.bytes>0&&h.bytes<=lane.maxMiB*2**20);assert.match(h.digest,/^sha256:[a-f0-9]{64}$/u);
 	assert.ok(Number.isSafeInteger(h.upload)&&h.upload>0&&!Object.values(perlCorpusReceipts).some(p=>p[1]===h.upload));hex(r.log);

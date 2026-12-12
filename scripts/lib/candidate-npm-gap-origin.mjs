@@ -5,6 +5,7 @@ import {corpusApi} from "./candidate-corpus-upload.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const repairedSyncGapProducer="023befbd824048394463e9f1abcf931682b9eb2b";
+export const repairedSyncGapJob={run: 48989918412,job: 150681854777};
 const shared={run: 48191923111,job: 147921725425,verifier: "697cab5287f7f327ecc9274177b119bfd60861d1",workflow: "candidate-npm-sync-gaps.yml",tag: "npm-sync-gaps",title: "Share one Wasm toolchain across the Pulls, Gauge and Inspector builds",setup: ["Verify the two independent author routes and install pinned compiler tools","Build the pinned ordinary Wasm runtime once"]};
 export const gapOrigins={
 	Pulls: {...shared,suite: "npm-pulls",compile: "Compile both Pulls author routes twice",upload: "Retain both pairs of exact Pulls archives"}
@@ -22,7 +23,7 @@ export function originalNpmGapRelease(module,repaired=null)
 	const p={...gapOrigins[module]};assert.ok(p.suite);let product=corpusCandidate;
 	if(repaired)
 	{
-		assert.ok(["Pulls","Gauge"].includes(module));assert.ok([repaired.run,repaired.job].every(k=>Number.isSafeInteger(k)&&k>0));
+		assert.ok(["Pulls","Gauge"].includes(module));assert.deepEqual(repaired,repairedSyncGapJob);
 		Object.assign(p,{run: repaired.run,job: repaired.job,verifier: repairedSyncGapProducer,tag: "repaired-npm-sync-gaps"});product=workshopPackageProduct;
 	}
 	const api=k=>JSON.parse(corpusApi(k)),run=api("runs/"+p.run),job=singleAttemptJob(api,run);
