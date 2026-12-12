@@ -8,6 +8,14 @@ import {checkRustWorkerBuilds} from "./repaired-rust-worker-builds.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {repairedRustWorkerProducer} from "./repaired-rust-worker-origin.mjs";
 const hash=v=>sha256(canonicalJson(v));
+/** Admit only the repaired hosted archive and the independently executed, byte-pinned Cargo receipt. */
+export async function installedRustWorkerInventory(raw,occupied)
+{
+	assert.equal(sha256(raw),"40fd3f0b1e93a4cc8655d1a31c1e6f89426e33ab4d17f38b62671c78e9e11055");const r=JSON.parse(raw);
+	assert.deepEqual(r.hosted,{artifact:16639869879,attempt:1,bytes:51666816,job:150807628255,run:49028810635,zip:"sha256:b2e121e73a07119dcf81cddffb5a172937d9a4ca7e9e63fbe1b9096be776d05b"});
+	assert.equal(r.log,"6e77435d85696dc953b8d5941adf700c1b80dab37f17c4d5193522c4df958d90");
+	const ids=await repairedRustWorkerPositions(r);for(const id of ids)assert.ok(!occupied.has(id),id);return ids;
+}
 export async function repairedRustWorkerPositions(r)
 {
 	const {candidate,verifier,client,tools,inputs,semantic,captures,extraConsumers,hosted}=r;

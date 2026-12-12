@@ -5,7 +5,7 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkRustWorkerBuilds,repairedRustCli} from "../scripts/lib/repaired-rust-worker-builds.mjs";
 import {repairedRustWorkerProducer,repairedRustWorkerSpec} from "../scripts/lib/repaired-rust-worker-origin.mjs";
-import {repairedRustWorkerPositions} from "../scripts/lib/repaired-rust-worker-installs.mjs";
+import {installedRustWorkerInventory,repairedRustWorkerPositions} from "../scripts/lib/repaired-rust-worker-installs.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 const old=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/rust-workers.json",import.meta.url))),releases=old.semantic.releases;
 const events=["first","second"].map(pass=>({pass,builds:["ordinary","reviewed","peer"].map(route=>{
@@ -48,4 +48,13 @@ test("the two independently compiled historical Cargo controls match the origina
 		assert.deepEqual(extraConsumers[route].evidence,old.semantic.observations[route]);
 	}
 	await assert.rejects(repairedRustWorkerPositions({...original,extraConsumers}));
+});
+test("only the original repaired Cargo upload and independent consumers can enter the release ledger",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/rust-workers.json",import.meta.url)),r=JSON.parse(raw);
+	const ids=await installedRustWorkerInventory(raw,new Set());assert.equal(ids.length,18);
+	await assert.rejects(installedRustWorkerInventory(raw,new Set([ids[0]])));
+	const wrong=structuredClone(r);wrong.hosted.artifact=old.hosted.artifact;await assert.rejects(installedRustWorkerInventory(canonicalJson(wrong),new Set()));
+	for(const change of [v=>{v.extraConsumers.reviewed.evidence.provider="wrong";},v=>{delete v.extraConsumers.ordinary.evidence.relocated;},
+		v=>{v.captures[1].builds[2].receipt=v.captures[1].builds[0].receipt;},v=>{v.passes[0].terminal=v.passes[1].terminal;}])
+	{const v=structuredClone(r);change(v);await assert.rejects(repairedRustWorkerPositions(v));}
 });
