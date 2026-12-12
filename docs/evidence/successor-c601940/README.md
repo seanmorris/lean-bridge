@@ -30,6 +30,8 @@ node scripts/replay-candidate-managed-host-null.mjs --successor jvm "$CLEAN_PROD
 
 The reader authenticates both original uploads, reinstalls each release, and compares the Lean inputs and all four embedded native libraries against the separately verified NuGet packages.
 
+The [Maven receipt](jvm-host-null-hosted.json) adds **20 installed cases**: five nullable positions each for Java and Kotlin on each of the two authoring routes. Both the [hosted job](https://github.com/seanmorris/lean-bridge/actions/runs/48956531018/job/150575738463) and an independent offline reinstall ran the compiled consumers after relocation.
+
 The Workshop object control uses two different meters with the same initial reading. It checks that Lean returns the same object, that a callback can return the *other* meter, and that a foreign object is rejected without damaging the running component. Node and strict TypeScript run the public callers; the plain page, mounted React application and dedicated worker run in Chromium, Firefox and WebKit. The plain app requests only the component by name. React is declared only by the app that mounts it. Both run again after relocation, with no build tree.
 
 Run `node scripts/run-successor-workshop-object-clients.mjs "$CLEAN_PRODUCT_CHECKOUT" --frozen-control` with the locked Node dependencies and three Playwright browsers installed. This diagnostic verifies both original author routes and both builds of each. It does not add successor coverage.

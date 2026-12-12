@@ -6,7 +6,32 @@ import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackJvmLibraries} from "../scripts/lib/candidate-callback-maven-mirror.mjs";
 import {checkNullMavenDeployment} from "../scripts/lib/successor-managed-null-maven.mjs";
-import {checkManagedNullParity} from "../scripts/lib/successor-managed-null-maven-positions.mjs";
+import {admittedMavenNullPositions,checkManagedNullParity,mavenNullReceiptDigest} from "../scripts/lib/successor-managed-null-maven-positions.mjs";
+
+test("the original JVM releases add twenty cases, bound to the hosted uploads and the NuGet runtime",()=>{
+	const read=(name,digest)=>{
+		const path="docs/evidence/successor-c601940/"+name+"-host-null-hosted.json";let raw;
+		try
+		{raw=readFileSync(new URL("../"+path,import.meta.url));}
+		catch(e)
+		{if(e.code!=="ENOENT")throw e;raw=execFileSync("git",["show","HEAD:"+path]);}
+		assert.equal(sha256(raw),digest);return JSON.parse(raw);
+	};
+	const r=read("jvm",mavenNullReceiptDigest),net=read("dotnet","f660348311d020a8ef0740e28a4e556f49ae4126500f327f0f084c4e6defad92");
+	const ids=admittedMavenNullPositions(r,net.rows);
+	for(const profile of ["java","kotlin"])for(const route of ["ordinary-source","reviewed-ir"])
+		assert.equal(ids.filter(id=>id.startsWith(profile+"/host-null/"+route+"/")).length,5);
+	for(const alter of [
+		v=>{v.hosted.uploads.ordinary=v.hosted.uploads.reviewed;}
+		, v=>{v.rows[1].local.profiles.kotlin.relocated.boundary="not executed";}
+		, v=>{v.rows[0].local.profiles.java.first.api=v.rows[0].archive;}
+		, v=>{v.rows[1].stock.second=v.rows[0].stock.second;}
+		, v=>{v.hosted.job++;}
+		, v=>{v.log=v.verifier;}
+	]){const bad=structuredClone(r);alter(bad);assert.throws(()=>admittedMavenNullPositions(bad,net.rows));}
+	const wrong=structuredClone(net.rows);delete wrong[1].embedded.runtime[Object.keys(wrong[1].embedded.runtime)[0]];
+	assert.throws(()=>admittedMavenNullPositions(r,wrong));
+});
 
 test("two language facades cannot substitute a supplied JAR, manual stdlib, missing bounds or unmoved classpath",()=>{
 	const bytes=p=>readFileSync(new URL("../tests/fixtures/"+p,import.meta.url)),jar="a".repeat(64),pom="b".repeat(64);

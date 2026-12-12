@@ -18,6 +18,7 @@ import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observ
 import {successorPerlTariffPositions} from "./successor-perl-tariff.mjs";
 import {successorScriptingNullPositions} from "./successor-scripting-null-positions.mjs";
 import {successorNugetNullPositions} from "./successor-managed-null-positions.mjs";
+import {admittedMavenNullPositions,mavenNullReceiptDigest} from "./successor-managed-null-maven-positions.mjs";
 import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
 import {nativePhpInventory} from "./successor-native-php-inventory.mjs";
 import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
@@ -213,6 +214,8 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	assert.deepEqual(netNull.rows.map(x=>[x.route,x.runtimeIdentity]),scripting.rows.map(x=>[x.route,x.runtime]));
 	assert.equal(netNull.rows[1].embedded.review,scripting.rows[1].reviewSha);
 	for(const id of successorNugetNullPositions(netNull))add(id,netNullFile);
+	const mavenNullFile="jvm-host-null-hosted.json",mavenNull=await read(mavenNullFile,mavenNullReceiptDigest);
+	for(const id of admittedMavenNullPositions(mavenNull,netNull.rows))add(id,mavenNullFile);
 	for(const id of resolvedFinPositions(resolvedFin,await read("perl-fin-replies-hosted.json",parentFinReceipt)))
 	{assert.ok(refs.has(id));add(id,finFile);}
 	const directFile="direct-callable-sites.json",direct=await read(directFile,"7aa077c3956268007445f72d724a81aff27ce1f8a70e95ac39bc907554b061b0");

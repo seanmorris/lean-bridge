@@ -7,6 +7,23 @@ import {checkManagedNullObservation} from "./candidate-managed-null-route.mjs";
 import {checkNullMavenDeployment} from "./successor-managed-null-maven.mjs";
 
 const hash=h=>assert.match(h,/^[a-f0-9]{64}$/u);
+export const mavenNullReceiptDigest="8f1d58810700d0b8a6314e2c8d5a09ad7323825871e0c4edb584e15ced551765";
+/**
+ * Admit only the two original Maven releases, after reconciling their runtime with NuGet.
+ *
+ * @param record - Independently replayed Maven receipt.
+ * @param netRows - Route rows from the authenticated NuGet receipt.
+ */
+export function admittedMavenNullPositions(record,netRows)
+{
+	assert.deepEqual(record.hosted.uploads,{
+		ordinary: {id: 16610060091,bytes: 51478619,digest: "sha256:38e7215ec6d0920c8b74a8d6e1da1e12865900126cc10b04cf6af4ab819439b7"}
+		, reviewed: {id: 16609651059,bytes: 51482150,digest: "sha256:3a7d6825f693055db0d03538d680179d9401adc68529d70ec1fba555c23062a9"}
+	});
+	assert.equal(record.log,"83f039c180acab465b4898bc512478b2b8f5a2b384cf22bb39a5c0d6de2441bb");
+	const positions=successorMavenNullPositions(record,{verifier: stockNullMavenVerifier,run: 48956531018,job: 150575738463});
+	checkManagedNullParity(record.rows,netRows);return positions;
+}
 /**
  * Match each route to its logged comparison and original first-attempt upload before
  * interpreting any consumer results. The expected origin is supplied independently of the receipt.
