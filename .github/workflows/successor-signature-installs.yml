@@ -7,6 +7,17 @@ jobs:
     if: >-
       github.event.ref_type == 'tag' &&
       (github.event.ref == format('ci/vo1224-unified-defaults/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/specialized-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fixed-fin-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fields-wit-aliases/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fields-wit-lists/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fields-wit-variants/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-subtype/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-fin-field/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-subtype-callback/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-fin-callback/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-fin-reply/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-dependent/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-proof-sdk/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-specialized-wit/{0}', github.sha) ||
@@ -21,7 +32,8 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-values-wit-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fields-wit-variants/{0}', github.sha))
     name: >-
-      ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
+      ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-wit/') && 'Repaired Wasmtime public signatures and values' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'Proof erasure in C, C++ and Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'Closed specializations in Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'Fixed Fin bounds in Wasmtime' ||
@@ -38,7 +50,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      REPAIR_WIT: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-wit/') && '1' || '0' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-wit/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
       HARNESS: >-
         ${{ (startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') || startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-') || startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-')) && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'ca279e6c8af2bb1809e2b45d90982f3bf760d60f' || '4693134eff4216096c854a40baed22df93003307' }}
@@ -84,6 +97,7 @@ jobs:
             schema
             config
       - name: Check out maintained consumer harness
+        if: env.REPAIR_WIT != '1'
         uses: actions/checkout@v6
         with:
           path: harness
@@ -109,6 +123,17 @@ jobs:
           cache: npm
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
+      - name: Select the pinned repaired Wasmtime fixture
+        if: env.REPAIR_WIT == '1'
+        env:
+          WIT_REF: ${{ github.event.ref }}
+        run: |
+          set -euo pipefail
+          selection=${WIT_REF#ci/vo1224-repaired-sites-wit/}
+          suite=${selection%/*}
+          test "$WIT_REF" = "ci/vo1224-repaired-sites-wit/$suite/$GITHUB_SHA"
+          echo "SUITE=$suite" >> "$GITHUB_ENV"
+          echo "QUALIFIER=qualify-successor-wit-specializations.mjs" >> "$GITHUB_ENV"
       - name: Check pinned authors and install toolchains
         env:
           GH_TOKEN: ${{ github.token }}
@@ -117,10 +142,12 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          ln -s "$PWD/node_modules" ../harness/node_modules
+          mode=()
+          kit=../harness
+          if [[ "$REPAIR_WIT" == 1 ]]; then mode=(--repair); kit=.; else ln -s "$PWD/node_modules" ../harness/node_modules; fi
           suite_args=()
           if [[ "$QUALIFIER" == qualify-successor-wit-specializations.mjs ]]; then suite_args+=("$SUITE"); fi
-          node "../verifier/scripts/$QUALIFIER" . ../harness --preflight "${suite_args[@]}"
+          node "../verifier/scripts/$QUALIFIER" "${mode[@]}" . "$kit" --preflight "${suite_args[@]}"
           apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
           test -s /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get "${apt_sources[@]}" update
@@ -143,7 +170,10 @@ jobs:
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
           suite_args=()
           if [[ "$QUALIFIER" == qualify-successor-wit-specializations.mjs ]]; then suite_args+=("$SUITE"); fi
-          node "../verifier/scripts/$QUALIFIER" . ../harness "$GITHUB_WORKSPACE/results" "${suite_args[@]}"
+          mode=()
+          kit=../harness
+          if [[ "$REPAIR_WIT" == 1 ]]; then mode=(--repair); kit=.; fi
+          node "../verifier/scripts/$QUALIFIER" "${mode[@]}" . "$kit" "$GITHUB_WORKSPACE/results" "${suite_args[@]}"
       - name: Retain original SDKs and compiler and consumer records
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

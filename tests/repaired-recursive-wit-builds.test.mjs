@@ -13,7 +13,8 @@ test("recursive WIT observes the compiler-facing package summary and emitted rec
 		await Promise.all([mkdir(projectRoot),mkdir(join(outputRoot,"native/component"),{recursive:true}),mkdir(folder)]);
 		const pkg={name:"structured",version:"1.0.0",runtimeIdentity:b.runtime,artifacts:[b.archive]};
 		const receipt={source:{treeSha256:b.tree},profiles:[{bindingIrSha256:b.binding,runtimeIdentity:b.runtime}],packages:[pkg]};
-		await writeFile(join(projectRoot,"lean-bridge.exports.json"),canonicalJson({exports:["Structured.foo"]}));
+		// Ordinary declarations can be annotated in Lean; no explicit exports array is required.
+		await writeFile(join(projectRoot,"lean-bridge.exports.json"),canonicalJson({modules:["Structured"]}));
 		await writeFile(join(outputRoot,"native/component/model.json"),canonicalJson({sourceIdentity:{sourceTreeSha256:b.tree},bindingIrSha256:b.binding}));
 		await writeFile(join(outputRoot,"package-set-receipt.json"),canonicalJson(receipt));
 		const req={projectRoot,outputRoot,targets:["wit-wasi"]},result={packages:[{archive:basename(b.archive.path),name:pkg.name,version:pkg.version,sha256:b.archive.sha256,bytes:b.archive.bytes,compilerAccess:false}]};
@@ -21,6 +22,10 @@ test("recursive WIT observes the compiler-facing package summary and emitted rec
 		assert.equal(await observeRecursiveWitBuild(run,req,folder),result);assert.ok(invoked);
 		const captured=JSON.parse(await readFile(join(folder,"ordinary-source.json")));assert.deepEqual([captured.tree,captured.receipt,captured.archive],[b.tree,sha256(canonicalJson(receipt)),b.archive.sha256]);
 		await assert.rejects(observeRecursiveWitBuild(async()=>({packages:receipt.packages}),req,folder),{code:"ERR_ASSERTION"});
+		const review="api.binding-ir.json",source=canonicalJson({reviewed:true});await writeFile(join(projectRoot,review),source);
+		await writeFile(join(outputRoot,"native/component/model.json"),canonicalJson({sourceIdentity:{sourceTreeSha256:b.tree,reviewedBindingIr:{path:review,sourceSha256:sha256(source)}},bindingIrSha256:b.binding}));
+		await observeRecursiveWitBuild(run,req,folder);assert.equal(JSON.parse(await readFile(join(folder,"reviewed-ir.json"))).route,"reviewed-ir");
+		await writeFile(join(projectRoot,review),"changed");await assert.rejects(observeRecursiveWitBuild(run,req,folder),{code:"ERR_ASSERTION"});
 	}finally{await rm(base,{recursive:true,force:true});}
 });
 test("a sibling Wasmtime SDK, copied roots, stale binding, or cache hit cannot witness the paired builds",()=>{
