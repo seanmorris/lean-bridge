@@ -11,7 +11,8 @@ import { addInstalledFieldCells } from "../../scripts/lib/candidate-installed-fi
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { primitiveFields } from "./record-fixture.mjs";
 import { installedFieldWitness,checkInstalledPythonFeed } from "../../scripts/lib/candidate-installed-fields-replay.mjs";
-import { checkInstalledFieldsOrigin,installedFieldLane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
+import { checkInstalledFieldsOrigin,installedFieldLane,successorInstalledFieldLane } from "../../scripts/lib/candidate-installed-fields-origin.mjs";
+import {checkInstalledSuiteOrigin,installedArtifactName} from "../../scripts/lib/candidate-installed-origin.mjs";
 import { stageObservedPackageTest } from "../../scripts/lib/candidate-handoff-observer.mjs";
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 
@@ -61,6 +62,21 @@ test("the hosted sparse verifier contains every tracked static import of the ins
 		}
 	}
 	await walk("scripts/run-candidate-c-family-corpus.mjs");assert.ok(seen.has("tests/fixtures/type-corpus/cases.mjs"));
+});
+test("successor Collections replay refuses another host's tag, an omitted toolchain or a frozen archive",()=>{
+	const repo={full_name: "seanmorris/lean-bridge"};
+	for(const host of Object.keys(collectionHosts))
+	{
+		const lane=successorInstalledFieldLane(host,21,22),{verifier: v,only}=lane;
+		const run={id: 21,head_sha: v,head_branch: "ci/vo1224-unified-collections-"+host+"/"+v,repository: repo,head_repository: repo,event: "create",path: ".github/workflows/candidate-installed-fields.yml",run_attempt: 1,status: "completed",conclusion: "success"};
+		const job={id: 22,head_sha: v,run_id: 21,run_attempt: 1,name: lane.title,labels: ["ubuntu-24.04"],status: "completed",conclusion: "success",started_at: "2026-12-12T01:01Z",completed_at: "2026-12-12T01:03Z",steps: [...lane.setup,lane.execution,lane.uploadStep].map(name=>({name,conclusion: "success"}))};
+		const a={id: 23,name: installedArtifactName(lane,only),workflow_run: {id: 21,head_sha: v},expired: false,digest: "sha256:"+sha256("test"),size_in_bytes: 29,created_at: "2026-12-12T01:02Z"};
+		checkInstalledSuiteOrigin(lane,only,run,job,a);
+		assert.throws(()=>checkInstalledSuiteOrigin(lane,only,{...run,head_branch: "ci/vo1224-installed-fields/"+v},job,a));
+		assert.throws(()=>checkInstalledSuiteOrigin(lane,only,run,{...job,steps: job.steps.slice(1)},a));
+		assert.throws(()=>checkInstalledSuiteOrigin(lane,only,run,job,{...a,name: a.name.replace(lane.artifactProduct,corpusCandidate)}));
+	}
+	assert.throws(()=>successorInstalledFieldLane("perl",21,22));
 });
 for(const host of Object.keys(collectionHosts)) test(host+" requires the original public record caller and the relocated release",()=>{
 	const client=original("tests/fixtures/collection-consumers/"+({python: "python.py",ruby: "ruby.rb",dotnet: "dotnet.cs",rust: "rust.rs"})[host]);

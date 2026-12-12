@@ -12,7 +12,7 @@ import { pythonTypingWheels } from "../../tests/helpers/python-wheel-install.mjs
 import { checkInstalledCollections,collectionHosts } from "./candidate-installed-collections.mjs";
 import { inspectCorpusWheel } from "./candidate-python-corpus.mjs";
 import { checkRustVendor } from "./candidate-rust-corpus.mjs";
-import { corpusCandidate } from "./candidate-npm-corpus.mjs";
+import { corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
 
 const srcNames={python: "python.py",ruby: "ruby.rb",dotnet: "dotnet.cs",rust: "rust.rs"};
 const facade={python: "lean_collections/__init__.pyi",ruby: "lib/lean_bridge/collections.rb",dotnet: "lean-bridge/dotnet/src/LeanBridge.Collections/Api.cs",rust: "src/lib.rs"};
@@ -91,13 +91,15 @@ async function payload(host,archive,dir)
  * @param events - Lines from the selected, finished producer job.
  * @param verifier - Full producer commit.
  * @param original - Reader bound to the immutable candidate revision.
+ * @param [product] - Frozen default or the exact successor, selected by the authenticated workflow.
  */
-export async function replayInstalledFields(root,host,events,verifier,original)
+export async function replayInstalledFields(root,host,events,verifier,original,product=corpusCandidate)
 {
+	assert.ok([corpusCandidate,successorNpmProduct].includes(product));
 	const suite=host+"-collections",file=(...p)=>readFile(join(root,...p)),first=join(root,"first"),second=join(root,"second");
 	const rows=await checkInstalledCollections(first,suite);assert.deepEqual(await checkInstalledCollections(second,suite,first),rows);
 	const test=sha256(original("tests/"+suite+".test.mjs")),caller=installedFieldWitness(host,original("tests/fixtures/collection-consumers/"+srcNames[host]));
-	const raw=await file("comparison.json");assert.equal(raw.toString(),canonicalJson({candidate: corpusCandidate,verifier,suite,test,rows}));
+	const raw=await file("comparison.json");assert.equal(raw.toString(),canonicalJson({candidate: product,verifier,suite,test,rows}));
 	assert.deepEqual(events.filter(l=>l.startsWith(suite+" checked: ")),[suite+" checked: "+sha256(raw)]);
 	const reports=[],originals={};
 	for(const pass of ["first","second"])

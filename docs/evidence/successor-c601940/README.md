@@ -45,6 +45,8 @@ The [Python wheel receipt](pypi-corpus-hosted.json) covers 220 positions exercis
 
 The [Ruby gem receipt](rubygems-corpus-hosted.json) covers 220 positions exercised on MRI 3.3.12. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48930025283) built the same three suites on both authoring routes. Replay with `node scripts/check-successor-scripted-corpus.mjs ruby 48930025283 150489737164 new-ruby.json`. Both receipts overlap with earlier installed calls; the full inventory counts a position only once.
 
+The `Collections` qualification jobs for NuGet, Cargo, PyPI and RubyGems use one host per tag. They build the same ordinary and reviewed package twice; the second build must match the first before its redundant archive is omitted. After a hosted job succeeds, run `node scripts/replay-successor-collection-fields.mjs HOST RUN_ID JOB_ID "$CLEAN_PRODUCT_CHECKOUT" new-collections.json` with `dotnet`, `rust`, `python` or `ruby`. The checker requires the sole job and upload for that host and verifies both sets of reports, the public caller, the installed files and the package itself. Scheduling a job does not change the installed matrix.
+
 The [PHP-Wasm producer](https://github.com/seanmorris/lean-bridge/actions/runs/48931390576) tests calls in Node and Chromium. Its test app requests the component, runtime and interpreter explicitly. To test what a downstream npm user does, run the separate component-only check once for each suite (`aliases`, `variants`, `collections`, `compounds`, `callables`, `structured-callables`):
 
 ```sh

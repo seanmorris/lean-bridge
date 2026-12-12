@@ -1,6 +1,6 @@
 /** @file Pin each record upload to its own completed job, archive, toolchain and immutable candidate. */
 import assert from "node:assert/strict";
-import { corpusCandidate } from "./candidate-npm-corpus.mjs";
+import { corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
 
 const original={prefix: "ci/vo1224-installed-fields/",verifier: "b33219c98881195c393125cf405a507b60bdbabe",run: 48075604906,jobs: {rust: 147509633678,dotnet: 147509634096,ruby: 147509635318}};
 const python={prefix: "ci/vo1224-installed-python-fields/",verifier: "79d9464746b02baab8f75393329996880d95c050",run: 48077780555,jobs: {python: 147517255986}};
@@ -15,6 +15,34 @@ const setup={dotnet: ["Select the pinned .NET 8 SDK"],rust: ["Install pinned Rus
 export function installedFieldLane(host)
 {
 	const lane=Object.hasOwn(componentFieldHosts,host) ? component : host==="python" ? python : original;assert.ok(Object.hasOwn(lane.jobs,host));return lane;
+}
+/**
+ * Select the successor's single-host run, never an original multi-host run or another collection tag.
+ *
+ * @param host - One of the four independently scheduled package formats.
+ * @param run - Terminal first attempt.
+ * @param job - Sole matrix job.
+ */
+export function successorInstalledFieldLane(host,run,job)
+{
+	assert.ok(Object.hasOwn(setup,host)&&[run,job].every(n=>Number.isSafeInteger(n)&&n>0));
+	const setupSteps=["Check out the verifier","Check out the immutable candidate","Install pinned Lean and native tooling",...setup[host]];
+	return {
+		artifactProduct: successorNpmProduct
+		, verifier: "785294c71335efdd82e2f406c0b0085995d6a287"
+		, workflow: "candidate-installed-fields.yml"
+		, tag: "unified-collections-"+host
+		, host
+		, only: host+"-collections"
+		, run
+		, job
+		, maxMiB: 256
+		, requireSuccess: true
+		, title: "Installed "+host+" record fields"
+		, setup: setupSteps
+		, execution: "Build twice and run installed record callers"
+		, uploadStep: "Retain installed record archives and observations"
+	};
 }
 /**
  * A green job may be replayed as soon as its artifact and terminal logs are available.
