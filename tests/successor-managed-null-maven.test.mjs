@@ -1,10 +1,12 @@
 /** @file A compiled caller needs a component-only Maven resolution and an independent relocated invocation. */
 import assert from "node:assert/strict";
 import test from "node:test";
+import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackJvmLibraries} from "../scripts/lib/candidate-callback-maven-mirror.mjs";
 import {checkNullMavenDeployment} from "../scripts/lib/successor-managed-null-maven.mjs";
+import {checkManagedNullParity} from "../scripts/lib/successor-managed-null-maven-positions.mjs";
 
 test("two language facades cannot substitute a supplied JAR, manual stdlib, missing bounds or unmoved classpath",()=>{
 	const bytes=p=>readFileSync(new URL("../tests/fixtures/"+p,import.meta.url)),jar="a".repeat(64),pom="b".repeat(64);
@@ -33,5 +35,24 @@ test("two language facades cannot substitute a supplied JAR, manual stdlib, miss
 		, v=>{v.probe=jar;}
 	]) {
 		const bad=structuredClone(r);edit(bad.profiles.kotlin);assert.throws(()=>checkNullMavenDeployment(bad,jar,pom,callers,apis));
+	}
+});
+
+test("cross-language nullable parity checks the native library bytes and Lean inputs on each route",()=>{
+	const path="docs/evidence/candidate-226b7fe8/managed-host-null.json";let raw;
+	try
+{raw=readFileSync(new URL("../"+path,import.meta.url));}
+	catch(error)
+{if(error.code!=="ENOENT")throw error;raw=execFileSync("git",["show","HEAD:"+path]);}
+	assert.equal(sha256(raw),"cfcfd69f44e7d7280021813764babd220f39477524d99ce71ba43e5341fe0036");
+	const {jvm,dotnet}=JSON.parse(raw).groups;checkManagedNullParity(jvm.rows,dotnet.rows);
+	for(const edit of [
+		row=>{row.embedded.runtime[Object.keys(row.embedded.runtime)[0]]="a".repeat(64);}
+		, row=>{row.embedded.runtime["another/libleanshared.so"]="b".repeat(64);}
+		, row=>{delete row.inputs["tests/fixtures/onboarding/host-null/HostNullDemo.lean"];}
+		, row=>{row.embedded.review=null;}
+		, row=>{row.runtimeIdentity="a".repeat(64);}
+	]){
+		const altered=structuredClone(jvm.rows);edit(altered[1]);assert.throws(()=>checkManagedNullParity(altered,dotnet.rows));
 	}
 });

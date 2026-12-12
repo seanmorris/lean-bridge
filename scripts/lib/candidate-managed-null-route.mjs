@@ -11,7 +11,7 @@ import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 import {installedNullPositions} from "./candidate-npm-contracts.mjs";
 import {corpusCandidate,successorNpmProduct} from "./candidate-npm-corpus.mjs";
-import {managedPositions,managedProfiles,managedVerifier,stockNullNuget} from "./candidate-managed-null-origin.mjs";
+import {managedPositions,managedProfiles,managedVerifier} from "./candidate-managed-null-origin.mjs";
 
 const fixture="tests/fixtures/onboarding/host-null/",ext={java: "java",kotlin: "kt",dotnet: "cs"};
 const json=async file=>{const bytes=await readFile(file),obj=JSON.parse(bytes);assert.equal(bytes.toString(),canonicalJson(obj));return obj;};
@@ -83,10 +83,11 @@ export function checkManagedNullObservation(o,group,profile,source,embedded)
  * @param options.comparison - Logged comparison digest.
  * @param options.reinstall - Optional separate clean-install client runner, never included in an inspection-only result.
  * @param options.named - Independently logged SHA-256s for both fixed-product component-only deployments.
+ * @param [options.namedVerifier] - Verifier authenticated against the original hosted run.
  */
-export async function replayManagedNullRoute({root,cwd,group,route,comparison,reinstall,named})
+export async function replayManagedNullRoute({root,cwd,group,route,comparison,reinstall,named,namedVerifier})
 {
-	const candidate=named?successorNpmProduct:corpusCandidate;if(named)assert.equal(group,"dotnet");
+	const candidate=named?successorNpmProduct:corpusCandidate;
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),blob=p=>execFileSync("git",["show",candidate+":"+p],{cwd});
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 	const {hostNullProjection,hostNullArities,hostNullReviewedIr}=await load("tests/helpers/host-null-fixture.mjs");
@@ -95,9 +96,9 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 	const review=hostNullReviewedIr(),inputs={},caller=p=>"tests/fixtures/host-null-consumers/"+p+"."+ext[p];
 	const authorFiles=["HostNullDemo.lean","lakefile.toml","lean-toolchain","package.json"];
 	for(const p of ["tests/"+group+"-host-null-contract.test.mjs","scripts/check-host-null-managed-ci.mjs","tests/helpers/host-null-managed-installed.mjs","tests/helpers/host-null-fixture.mjs",...profiles.map(caller),...authorFiles.map(f=>fixture+f)]) inputs[p]=sha256(blob(p));
-	if(named)for(const p of ["tests/helpers/fin-container-edge-dotnet-closure.mjs","tests/helpers/copied-fixture-install.mjs"])inputs[p]=sha256(blob(p));
+	if(named)for(const p of ["tests/helpers/fin-container-edge-"+group+"-closure.mjs","tests/helpers/copied-fixture-install.mjs",...jvm?["tests/helpers/type-corpus-jvm-tools.mjs"]:[]])inputs[p]=sha256(blob(p));
 	const c=await json(join(root,"comparison.json"));assert.equal(sha256(canonicalJson(c)),comparison);
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.group,c.route,c.profiles,c.inputs,c.builds.map(b=>b.pass)],[1,candidate,named?stockNullNuget.verifier:managedVerifier,group,route,profiles,inputs,["first","second"]]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.group,c.route,c.profiles,c.inputs,c.builds.map(b=>b.pass)],[1,candidate,named?namedVerifier:managedVerifier,group,route,profiles,inputs,["first","second"]]);
 	const config={schemaVersion: 1,modules: ["HostNullDemo"],hostProjections: [hostNullProjection],targets: {[target]: {name: pkgName,version: "1.0.0"}}};
 	if(route==="ordinary") Object.assign(config,{exports: review.declarations.map(d=>d.source.declaration),arities: hostNullArities});
 	const scratch=await mkdtemp(join(tmpdir(),"lb-managed-null-author-"));
@@ -119,7 +120,7 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 		const file=join(handoff,archive[0].path),facts=c.builds[0].facts;assert.deepEqual(c.builds[1].facts,facts);
 		assert.deepEqual(facts,{tree,binding: release.bindingIrSha256,model: facts.model,receipt: result.receiptSha256,artifacts});
 		const embedded=await inspectManagedNull(group,file,facts,release.runtimeIdentity,route==="reviewed"?review:null),inventory=["comparison.json",...fileNames.map(n=>"first/handoff/"+n)],observations=[];
-		const stock={},archiveSha512=named?createHash("sha512").update(await readFile(file)).digest("base64"):null;
+		const stock={},archiveSha512=named&&!jvm?createHash("sha512").update(await readFile(file)).digest("base64"):null;
 		for(const b of c.builds)
 		{
 			const d=join(root,b.pass),r=await json(join(d,"report.json")),tap=await readFile(join(d,"run.tap")),v=await json(join(d,"verified.json"));
@@ -134,8 +135,14 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 			const names=["configuration.json","HostNullDemo.lean","report.json","run.tap","verified.json"];
 			if(named)
 			{
-				const proof=await json(join(d,"named-nuget.json"));assert.deepEqual([b.named,sha256(canonicalJson(proof))],[named[b.pass],named[b.pass]]);
-				assert.equal(proof.resolved.archiveSha512,archiveSha512);names.push("named-nuget.json");stock[b.pass]=proof;
+				const receiptName=jvm?"named-maven.json":"named-nuget.json",proof=await json(join(d,receiptName));assert.deepEqual([b.named,sha256(canonicalJson(proof))],[named[b.pass],named[b.pass]]);
+				if(jvm)
+				{
+					const {checkNullMavenDeployment}=await import("./successor-managed-null-maven.mjs");
+					const [pom]=pkg.artifacts.filter(a=>a.path.endsWith(".pom"));checkNullMavenDeployment(proof,archive[0].sha256,pom.sha256,Object.fromEntries(profiles.map(p=>[p,inputs[caller(p)]])),embedded.apis);
+				}
+				else assert.equal(proof.resolved.archiveSha512,archiveSha512);
+				names.push(receiptName);stock[b.pass]=proof;
 			}
 			for(const o of r.observations)
 			{
@@ -146,8 +153,8 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 		}
 		assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 		await rm(author,{recursive: true});
-		const local=reinstall?await reinstall({cwd,scratch,file,archive: archive[0].sha256,group,profiles,source: p=>blob(caller(p))}):null;
-		return {route,comparison,inputs,facts,builds: c.builds.map(({pass,report,tap,originalCheck,...more})=>({pass,report,tap,originalCheck,...named?{named: more.named}:{}})),runtimeIdentity: release.runtimeIdentity,archive: archive[0].sha256,embedded,observations,local,...named?{stock,archiveSha512}:{}};
+		const local=reinstall?await reinstall({cwd,scratch,handoff,pkg,file,archive: archive[0].sha256,group,profiles,source: p=>blob(caller(p))}):null;
+		return {route,comparison,inputs,facts,builds: c.builds.map(({pass,report,tap,originalCheck,...more})=>({pass,report,tap,originalCheck,...named?{named: more.named}:{}})),runtimeIdentity: release.runtimeIdentity,archive: archive[0].sha256,embedded,observations,local,...named?{stock,...jvm?{}:{archiveSha512}}:{}};
 	}
 	finally
 	{await rm(scratch,{recursive: true});}

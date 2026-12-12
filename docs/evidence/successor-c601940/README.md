@@ -21,6 +21,15 @@ node scripts/seed-candidate-jvm-maven.mjs "$SCRATCH/maven.tar.gz" "$LEAN_BRIDGE_
 node scripts/run-candidate-managed-host-null.mjs --successor jvm "$CLEAN_PRODUCT_CHECKOUT" --frozen-control
 ```
 
+For a completed fixed-product Maven run, use the same tool settings and cache. Set `RUN_ID` and `JOB_ID` to the original producer's GitHub Actions IDs:
+
+```sh
+node scripts/replay-candidate-managed-host-null.mjs --successor jvm "$CLEAN_PRODUCT_CHECKOUT" \
+  --execute new-jvm-null.json "$RUN_ID" "$JOB_ID"
+```
+
+The reader authenticates both original uploads, reinstalls each release, and compares the Lean inputs and all four embedded native libraries against the separately verified NuGet packages.
+
 The npm field workflow qualifies five packages independently: `lists`, `compounds`, `aliases`, `variants` and `recursive`. It builds each package twice from both author routes. Fresh Node and TypeScript applications request the component by name and run again after relocation. Chromium, Firefox and WebKit exercise the same fields in a page, React and a dedicated worker. The workflow shares the toolchain build, but each suite has its own upload; a failure in one does not discard results from the others. A historical archive can exercise the verifier with `node scripts/run-successor-npm-field-clients.mjs "$CLEAN_PRODUCT_CHECKOUT" compounds --frozen-control`; that mode does not write or credit successor evidence.
 
 Replay one suite with `node scripts/replay-successor-npm-fields.mjs SUITE 48947402605 150546354585 "$CLEAN_PRODUCT_CHECKOUT" new-fields.json`. The reader verifies the selected suite's steps, ZIP and original build reports. It reruns the installed Node and strict TypeScript callers, reconstructs the dependency graphs, and checks the recorded browser results against the original product tests.
