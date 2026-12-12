@@ -5,7 +5,9 @@ import { access,mkdir,mkdtemp,open,readFile,realpath,rename,rm,unlink,writeFile 
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
-import { corpusCandidate } from "./lib/candidate-npm-corpus.mjs";
+import { corpusCandidate,successorNpmProduct } from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {retainJvmSecondByReference} from "./lib/repaired-jvm-shared-archives.mjs";
 import { stageObservedPackageTest } from "./lib/candidate-handoff-observer.mjs";
 import { checkJvmCorpusBuild,jvmContainerFixtures,jvmFieldFixtures,jvmFixtures } from "./lib/candidate-jvm-corpus.mjs";
 import { checkNugetBuild,nugetFixtures,nugetPacketFixtures } from "./lib/candidate-nuget-corpus.mjs";
@@ -16,8 +18,8 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-assert.ok(!mode||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
-const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
+const repair=mode==="--repair";assert.ok(!mode||(repair&&lane==="jvm-corpus")||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
+const product=repair?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
 	, "jvm-fields": ["jvm",jvmFieldFixtures,checkJvmCorpusBuild]
@@ -49,8 +51,8 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 		try
 		{
 			await mkdir(folder,{recursive: true});
-			const namedExample=lane==="jvm-structured"||(mode==="--successor"&&lane==="jvm-corpus"&&fixture==="structured-callables");
-			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",mode==="--successor"&&lane==="jvm-fields");
+			const namedExample=lane==="jvm-structured"||(mode&&lane==="jvm-corpus"&&fixture==="structured-callables");
+			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",repair?"repaired-corpus":mode==="--successor"&&lane==="jvm-fields");
 			const input = git("show",product+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});
@@ -80,6 +82,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			else
 			{
 				assert.deepEqual(rows,results[fixture],"Relocated builds disagree for "+fixture);
+				if(repair)console.log(fixture+" second shared original archives "+await retainJvmSecondByReference(join(output,fixture),fixture,rows));
 				// Keep both receipts and reports. Only collapse already verified, identical
 				// archives in this job's own second evidence directory.
 				if(target!=="jvm"&&!packets) for(const row of rows) await unlink(join(folder,row.path,"handoff",row.archive.path));

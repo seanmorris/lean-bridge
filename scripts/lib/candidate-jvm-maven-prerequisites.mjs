@@ -53,7 +53,7 @@ export async function buildLockedMavenFeed(record,receive,workers=2){
 /** Replace only the online author bootstrap. The candidate still installs its new JAR and POM with offline Maven. */
 export async function provideLockedMavenDependencies({handoff,pkg},seed=process.env.LEAN_BRIDGE_PACKET_MAVEN_FEED){
 	const record=lockedMavenRecord(await readMavenLock());assert.ok(seed,"No verified third-party Maven feed");
-	assert.ok(["org.leanbridge:aliases","org.leanbridge:variants","org.leanbridge:collections"].includes(pkg.name));
+	assert.ok(["aliases","variants","collections","callables","structured","compounds"].map(s=>"org.leanbridge:"+s).includes(pkg.name));
 	for(const ext of ["jar","pom"]){
 		const item=pkg.artifacts.filter(a=>a.path.endsWith("."+ext));assert.equal(item.length,1);
 		assert.equal(item[0].path,"archives/"+pkg.name.split(":")[1]+"-1.0.0."+ext);

@@ -5,21 +5,25 @@ import {mkdtemp,readFile,realpath,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {stageObservedPackageTest} from "./lib/candidate-handoff-observer.mjs";
-import {jvmFieldFixtures,jvmContainerFixtures} from "./lib/candidate-jvm-corpus.mjs";
+import {jvmFixtures,jvmFieldFixtures,jvmContainerFixtures} from "./lib/candidate-jvm-corpus.mjs";
 import {lockedMavenRecord,readMavenLock} from "./lib/candidate-jvm-maven-prerequisites.mjs";
 import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {structuredExampleSource} from "./lib/candidate-jvm-doc-example.mjs";
 
-const [checkout,...extra]=process.argv.slice(2);assert.ok(checkout&&!extra.length,"Expected clean successor checkout");
+const [checkout,mode,...extra]=process.argv.slice(2);assert.ok(checkout&&(!mode||mode==="--repair-corpus")&&!extra.length);
+const repair=mode==="--repair-corpus",product=repair?workshopPackageProduct:successorNpmProduct;
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
-const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const {files}=lockedMavenRecord(await readMavenLock());assert.equal(Object.keys(files).length,460);assert.ok(!Object.keys(files).some(p=>p.startsWith("org/leanbridge/")));
-for(const [suite,[flag,,,,title]] of Object.entries({...jvmFieldFixtures,...jvmContainerFixtures}))
+if(repair)for(const profile of ["java","kotlin"])structuredExampleSource(git("show",product+":docs/consume/"+profile+".md").toString(),profile);
+for(const [suite,[flag,,,,title]] of Object.entries(repair?jvmFixtures:{...jvmFieldFixtures,...jvmContainerFixtures}))
 {
 	const name="jvm-"+suite+".test.mjs",tmp=await mkdtemp(join(tmpdir(),"lb-jvm-field-preflight-"));
 	try
 	{
-		const test=await stageObservedPackageTest(cwd,name,tmp,join(tmp,"evidence"),false,"native",suite==="collections");
-		assert.deepEqual(await readFile(test),git("show",successorNpmProduct+":tests/"+name));
+		const test=await stageObservedPackageTest(cwd,name,tmp,join(tmp,"evidence"),suite==="structured-callables","native",repair?"repaired-corpus":suite==="collections");
+		assert.deepEqual(await readFile(test),git("show",product+":tests/"+name));
 		const tools=await readFile(join(tmp,"tests/helpers/type-corpus-jvm-tools.mjs"),"utf8");assert.ok(tools.includes("provideLockedMavenDependencies as prepareJvmCorpusDependencies"));
 		const tap=execFileSync(process.execPath,["--test","--test-reporter=tap",test],{cwd,encoding: "utf8",env: {...process.env,["LEAN_BRIDGE_JVM_"+flag+"_TEST"]: "0"}});
 		assert.ok(tap.includes("ok 1 - "+title+" # SKIP"));assert.match(tap,/# tests 1\n/u);assert.match(tap,/# skipped 1\n/u);assert.doesNotMatch(tap,/^not ok /mu);
