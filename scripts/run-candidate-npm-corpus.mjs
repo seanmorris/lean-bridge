@@ -5,12 +5,13 @@ import { access,mkdir,mkdtemp,open,realpath,rename,rm,writeFile } from "node:fs/
 import { tmpdir } from "node:os";
 import { join,resolve } from "node:path";
 import { canonicalJson } from "../src/capsule/node.mjs";
-import { checkCorpusBuild,corpusCandidate,npmBatches } from "./lib/candidate-npm-corpus.mjs";
+import { checkCorpusBuild,corpusCandidate,npmBatches,successorNpmProduct } from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [candidateDir,dest,lane="npm-corpus",mode,field,...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length && (!mode||(mode==="--successor"&&(lane==="npm-corpus"||lane==="npm-fields"))));
+assert.ok(candidateDir && dest && !extra.length && (!mode||(mode==="--successor"&&(lane==="npm-corpus"||lane==="npm-fields"))||(mode==="--repair"&&lane==="npm-corpus")));
 if(field)assert.ok(mode==="--successor"&&lane==="npm-fields"&&Object.hasOwn(npmBatches[lane],field));
-const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
+const product=mode==="--repair"?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 assert.ok(Object.hasOwn(npmBatches,lane)); const corpusPackages = npmBatches[lane];
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
