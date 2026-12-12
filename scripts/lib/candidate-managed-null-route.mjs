@@ -1,5 +1,6 @@
 /** @file Reconstruct a managed author and bind both hosted executions to the actual interface, runtime and caller. */
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -9,8 +10,8 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 import {installedNullPositions} from "./candidate-npm-contracts.mjs";
-import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-import {managedPositions,managedProfiles,managedVerifier} from "./candidate-managed-null-origin.mjs";
+import {corpusCandidate,successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {managedPositions,managedProfiles,managedVerifier,stockNullNuget} from "./candidate-managed-null-origin.mjs";
 
 const fixture="tests/fixtures/onboarding/host-null/",ext={java: "java",kotlin: "kt",dotnet: "cs"};
 const json=async file=>{const bytes=await readFile(file),obj=JSON.parse(bytes);assert.equal(bytes.toString(),canonicalJson(obj));return obj;};
@@ -81,10 +82,12 @@ export function checkManagedNullObservation(o,group,profile,source,embedded)
  * @param options.route - Selected author route.
  * @param options.comparison - Logged comparison digest.
  * @param options.reinstall - Optional separate clean-install client runner, never included in an inspection-only result.
+ * @param options.named - Independently logged SHA-256s for both fixed-product component-only deployments.
  */
-export async function replayManagedNullRoute({root,cwd,group,route,comparison,reinstall})
+export async function replayManagedNullRoute({root,cwd,group,route,comparison,reinstall,named})
 {
-	const load=p=>import(pathToFileURL(join(cwd,p)).href),blob=p=>execFileSync("git",["show",corpusCandidate+":"+p],{cwd});
+	const candidate=named?successorNpmProduct:corpusCandidate;if(named)assert.equal(group,"dotnet");
+	const load=p=>import(pathToFileURL(join(cwd,p)).href),blob=p=>execFileSync("git",["show",candidate+":"+p],{cwd});
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 	const {hostNullProjection,hostNullArities,hostNullReviewedIr}=await load("tests/helpers/host-null-fixture.mjs");
 	const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
@@ -92,8 +95,9 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 	const review=hostNullReviewedIr(),inputs={},caller=p=>"tests/fixtures/host-null-consumers/"+p+"."+ext[p];
 	const authorFiles=["HostNullDemo.lean","lakefile.toml","lean-toolchain","package.json"];
 	for(const p of ["tests/"+group+"-host-null-contract.test.mjs","scripts/check-host-null-managed-ci.mjs","tests/helpers/host-null-managed-installed.mjs","tests/helpers/host-null-fixture.mjs",...profiles.map(caller),...authorFiles.map(f=>fixture+f)]) inputs[p]=sha256(blob(p));
+	if(named)for(const p of ["tests/helpers/fin-container-edge-dotnet-closure.mjs","tests/helpers/copied-fixture-install.mjs"])inputs[p]=sha256(blob(p));
 	const c=await json(join(root,"comparison.json"));assert.equal(sha256(canonicalJson(c)),comparison);
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.group,c.route,c.profiles,c.inputs,c.builds.map(b=>b.pass)],[1,corpusCandidate,managedVerifier,group,route,profiles,inputs,["first","second"]]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.group,c.route,c.profiles,c.inputs,c.builds.map(b=>b.pass)],[1,candidate,named?stockNullNuget.verifier:managedVerifier,group,route,profiles,inputs,["first","second"]]);
 	const config={schemaVersion: 1,modules: ["HostNullDemo"],hostProjections: [hostNullProjection],targets: {[target]: {name: pkgName,version: "1.0.0"}}};
 	if(route==="ordinary") Object.assign(config,{exports: review.declarations.map(d=>d.source.declaration),arities: hostNullArities});
 	const scratch=await mkdtemp(join(tmpdir(),"lb-managed-null-author-"));
@@ -115,18 +119,24 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 		const file=join(handoff,archive[0].path),facts=c.builds[0].facts;assert.deepEqual(c.builds[1].facts,facts);
 		assert.deepEqual(facts,{tree,binding: release.bindingIrSha256,model: facts.model,receipt: result.receiptSha256,artifacts});
 		const embedded=await inspectManagedNull(group,file,facts,release.runtimeIdentity,route==="reviewed"?review:null),inventory=["comparison.json",...fileNames.map(n=>"first/handoff/"+n)],observations=[];
+		const stock={},archiveSha512=named?createHash("sha512").update(await readFile(file)).digest("base64"):null;
 		for(const b of c.builds)
 		{
 			const d=join(root,b.pass),r=await json(join(d,"report.json")),tap=await readFile(join(d,"run.tap")),v=await json(join(d,"verified.json"));
 			assert.deepEqual([b.report,b.tap,b.originalCheck],[sha256(canonicalJson(r)),sha256(tap),sha256(canonicalJson(v))]);
 			const title="installed "+(jvm?"Maven":"NuGet")+" HostNull preserves all absence states on both author routes",lines=tap.toString().split(/\r?\n/u);
 			for(const x of ["ok 1 - "+title,"1..1","# pass 1","# fail 0","# skipped 0"]) assert.equal(lines.filter(s=>s===x).length,1,x);
-			assert.deepEqual(v,{group,producerCommit: corpusCandidate,routes: ["ordinary","reviewed"],profiles,checks: 44*profiles.length,executions: 4*profiles.length});
-			assert.deepEqual([r.producerCommit,r.group,r.route,r.profiles,r.sourceTreeSha256,r.modelSha256,r.bindingIrSha256,r.receiptSha256,r.packages],[corpusCandidate,group,route,profiles,tree,facts.model,facts.binding,facts.receipt,receipt.packages]);
+			assert.deepEqual(v,{group,producerCommit: candidate,routes: ["ordinary","reviewed"],profiles,checks: 44*profiles.length,executions: 4*profiles.length});
+			assert.deepEqual([r.producerCommit,r.group,r.route,r.profiles,r.sourceTreeSha256,r.modelSha256,r.bindingIrSha256,r.receiptSha256,r.packages],[candidate,group,route,profiles,tree,facts.model,facts.binding,facts.receipt,receipt.packages]);
 			for(const k of ["sourceRemovedBeforeInstallation","installationHandoffRemovedBeforeRelocatedExecution","offlineInstall","compilerFreePath","relocatedInstallation"]) assert.equal(r[k],true,k);
 			assert.deepEqual(await json(join(d,"configuration.json")),config);assert.deepEqual(await readFile(join(d,"HostNullDemo.lean")),blob(fixture+"HostNullDemo.lean"));
 			assert.deepEqual(r.observations.map(o=>o.profile),profiles);
 			const names=["configuration.json","HostNullDemo.lean","report.json","run.tap","verified.json"];
+			if(named)
+			{
+				const proof=await json(join(d,"named-nuget.json"));assert.deepEqual([b.named,sha256(canonicalJson(proof))],[named[b.pass],named[b.pass]]);
+				assert.equal(proof.resolved.archiveSha512,archiveSha512);names.push("named-nuget.json");stock[b.pass]=proof;
+			}
 			for(const o of r.observations)
 			{
 				const f=o.profile+"/consumer."+ext[o.profile];names.push(f);const p=caller(o.profile);
@@ -137,7 +147,7 @@ export async function replayManagedNullRoute({root,cwd,group,route,comparison,re
 		assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 		await rm(author,{recursive: true});
 		const local=reinstall?await reinstall({cwd,scratch,file,archive: archive[0].sha256,group,profiles,source: p=>blob(caller(p))}):null;
-		return {route,comparison,inputs,facts,builds: c.builds.map(({pass,report,tap,originalCheck})=>({pass,report,tap,originalCheck})),runtimeIdentity: release.runtimeIdentity,archive: archive[0].sha256,embedded,observations,local};
+		return {route,comparison,inputs,facts,builds: c.builds.map(({pass,report,tap,originalCheck,...more})=>({pass,report,tap,originalCheck,...named?{named: more.named}:{}})),runtimeIdentity: release.runtimeIdentity,archive: archive[0].sha256,embedded,observations,local,...named?{stock,archiveSha512}:{}};
 	}
 	finally
 	{await rm(scratch,{recursive: true});}
