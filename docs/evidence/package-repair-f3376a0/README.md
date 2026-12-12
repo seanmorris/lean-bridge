@@ -392,3 +392,18 @@ node scripts/check-repaired-wit-inputs.mjs "$PRODUCT"
 ```
 
 The structured caller uses resource names derived from the actual compiled binding model. Preflight checks its source templates; the build regenerates and checks the complete C program. The repaired qualification runs one suite at a time, with two independent, cache-disabled builds per suite.
+
+The [independent historical controls](wit-sdk-install-controls.json) cover all four suites and both authors. The verifier sends only the two verified SDKs, the public callers and the checker to the standalone consumer. To use a compatible, network-disabled Docker toolchain, set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to its local image ID (full SHA-256). Otherwise the local system must provide the SDK's glibc floor, a C compiler, pkg-config, readelf, and Python 3.
+
+```sh
+node scripts/check-successor-wit-upload.mjs wit-callables "$scratch/wit-callables-control.json" --unified --rehearse
+```
+
+After all four repaired hosted suites pass, run the independent check for each suite and combine the receipts:
+
+```sh
+for suite in wit-callables wit-structured-callables wit-compounds wit-collections; do
+  node scripts/check-successor-wit-upload.mjs "$suite" "$scratch/$suite.json" --repair || exit 1
+done
+node scripts/assemble-repaired-wit-sdk.mjs --repair "$scratch" "$scratch/wit-sdk.json"
+```
