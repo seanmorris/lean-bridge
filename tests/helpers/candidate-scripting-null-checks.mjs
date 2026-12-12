@@ -6,6 +6,21 @@ import {checkScriptingNullOutput} from "../../scripts/lib/candidate-scripting-nu
 import {checkScriptingLanguageReceipt} from "../../scripts/lib/candidate-scripting-null-replay.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addScriptingNullCells} from "../../scripts/lib/candidate-scripting-null-cells.mjs";
+import {successorNpmProduct} from "../../scripts/lib/candidate-npm-corpus.mjs";
+import {scriptingNullProducer} from "../../scripts/lib/candidate-scripting-null-replay.mjs";
+import {successorScriptingNullPositions} from "../../scripts/lib/successor-scripting-null-positions.mjs";
+
+test("a direct-file installation cannot become a stock installation by relabeling the old receipt",()=>{
+	const r=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/scripting-host-null.json",import.meta.url)));
+	assert.throws(()=>successorScriptingNullPositions(r));
+	r.candidate=successorNpmProduct;r.verifier=scriptingNullProducer;r.scope="successor-stock-scripting-host-null";
+	for(const row of r.rows)
+	{
+		const {route,inputs,reviewSha,builds,runs,tools}=row;
+		row.comparison=sha256(canonicalJson({schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,inputs,reviewSha,builds,runs,tools}));
+	}
+	assert.throws(()=>successorScriptingNullPositions(r),/Missing named pip installation/u);
+});
 
 test("a moved scripting application must load its API from the selected venv, gem or CPAN install",()=>{
 	const paths={python: "venv/lib/python3.11/site-packages/lean_host_null_demo/__init__.py",ruby: "gems/gems/host-null-demo-api-1.0.0/lib/lean_bridge/host_null_demo.rb",perl: "installed/lib/perl5/LeanBridge/HostNullDemo.pm"};

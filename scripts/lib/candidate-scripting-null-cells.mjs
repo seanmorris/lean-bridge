@@ -23,13 +23,25 @@ export function addScriptingNullCells(exact,ledger,read)
 	assert.deepEqual(r.hosted,{attempt: 1,conclusion: "success",run: scriptingOrigin.run,job: scriptingOrigin.job,uploads: pin.uploads});
 	assert.deepEqual(Object.keys(pin.uploads).sort(),scriptingRoutes);assert.notEqual(pin.uploads.ordinary.id,pin.uploads.reviewed.id);
 	hash(r.log);assert.equal(r.log,pin.log);assert.ok(Number.isSafeInteger(pin.voComment) && pin.voComment>0);
+	for(const row of r.rows)assert.equal(row.comparison,pin.comparisons[row.route]);
+	const keys=installedScriptingNullPositions(r);for(const k of keys)assert.ok(!exact.has(k),k);
+	for(const k of keys)exact.set(k,{evidence: name,voComment: pin.voComment});return keys.length;
+}
+/**
+ * Derive nullable input, result, field, callback argument and callback result from both installed
+ * releases. The caller separately authenticates the historical or successor producer and uploads.
+ *
+ * @param r - Authenticated original scripting release and the observed downstream calls.
+ */
+export function installedScriptingNullPositions(r)
+{
 	assert.deepEqual(r.rows.map(x=>x.route),scriptingRoutes);const keys=[];
 	for(const row of r.rows)
 	{
-		const {route,inputs,reviewSha,builds,runs,tools,packages}=row,up=pin.uploads[route];
+		const {route,inputs,reviewSha,builds,runs,tools,packages}=row,up=r.hosted.uploads[route];
 		assert.ok(Number.isSafeInteger(up.id) && up.id>0 && Number.isSafeInteger(up.bytes) && up.bytes>0 && up.bytes<=240*1024**2);assert.match(up.digest,/^sha256:[a-f0-9]{64}$/u);
 		const comparison={schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,inputs,reviewSha,builds,runs,tools};
-		assert.equal(digest(comparison),row.comparison);assert.equal(row.comparison,pin.comparisons[route]);
+		assert.equal(digest(comparison),row.comparison);
 		assert.equal(reviewSha,"8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633");assert.equal(builds.length,2);assert.deepEqual(builds[0],builds[1]);
 		const archives=[packages.python.archive,packages.ruby.archive,packages.perl.component.archive,packages.perl.runtime.archive];assert.equal(new Set(archives).size,4);
 		assert.deepEqual(archives.sort(),builds[0].artifacts.map(a=>a.sha256).sort());
@@ -56,6 +68,5 @@ export function addScriptingNullCells(exact,ledger,read)
 	const [a,b]=r.rows;assert.deepEqual(a.inputs,b.inputs);assert.deepEqual(a.tools,b.tools);assert.equal(a.runtime,b.runtime);
 	assert.equal(a.builds[0].semantic,b.builds[0].semantic);for(const k of ["tree","binding","model","receipt"]) assert.notEqual(a.builds[0][k],b.builds[0][k]);
 	assert.deepEqual(a.packages.perl.runtime,b.packages.perl.runtime);
-	assert.equal(new Set(keys).size,30);for(const k of keys) assert.ok(!exact.has(k),k);
-	for(const k of keys) exact.set(k,{evidence: name,voComment: pin.voComment});return keys.length;
+	assert.equal(new Set(keys).size,30);return keys.sort();
 }
