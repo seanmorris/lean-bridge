@@ -593,6 +593,8 @@ The [collections](https://github.com/seanmorris/lean-bridge/actions/runs/4899507
 
 ## C and C++ nested records
 
+The [alias-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49031425941/job/150816095642) and its [independent installed clients](native-sites-aliases.json) cover aliases inside records. On each author route, the C client passed 720 checks and C++ passed 366; both still used the moved libraries when a working SDK occupied the original path. These are four field positions, separate from aliases passed through callbacks.
+
 The [C/C++ nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/49026836366/job/150801243375) produced four SDKs from two uncached builds on each author route. A [separate stock installation](native-sites-nested-records.json) linked each original caller with pkg-config and CMake, moved the SDK, and reoccupied the old prefix. Both executables still loaded the moved libraries. On each route the C caller passed 3,369 checks and the C++ caller passed 3,884. This qualifies **20 installed positions**: checked-record parameters, returns and fields, fixed-bound fields and proof-erased fields in C and C++. To repeat, use the independent Linux image described below and a new output file:
 
 ```sh
