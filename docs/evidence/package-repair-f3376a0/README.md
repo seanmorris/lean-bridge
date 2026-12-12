@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**2,564 of 6,698 installed cases** are verified on the repaired release. Of the 4,134 still needed, 3,234 passed on the earlier release only and 900 have no verified result on either. All 34 compiler-only controls passed separately.
+**2,784 of 6,698 installed cases** are verified on the repaired release. Of the 3,914 still needed, 3,014 passed on the earlier release only and 900 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -209,7 +209,7 @@ node scripts/check-successor-scripted-corpus.mjs ruby 48970260033 150619229213 \
   "$scratch/rubygems.json" --repair "$PRODUCT"
 ```
 
-## Rehearsing the Python wheel install
+## Replaying the Python wheel install
 
 Each corpus app names one distribution at version 1.0.0. Pip resolves it from a closed feed in a fresh venv. The verifier checks the archive pip selected, the installed module path and files, and the public caller's output before and after moving the app. For the structured package it also runs the published example, fault tests, and strict typing checks (including the original 13 invalid programs). It compares each interpreter with its own original output.
 
@@ -221,7 +221,7 @@ node scripts/rehearse-scripted-corpus.mjs --python "$EARLIER_PRODUCT" "$scratch/
 
 A saved original ZIP can be supplied after the output path. As with the Ruby control, this does not verify the repaired product.
 
-To independently reinstall the wheels from the [repaired Python job](https://github.com/seanmorris/lean-bridge/actions/runs/48971693713/job/150623752374) after a successful upload, use the same two interpreters and checker:
+The [wheel receipt](pypi-corpus-hosted.json) adds **220 installed Python cases**. All six wheels and original caller results matched the earlier release, including each interpreter's distinct callable count. To reinstall the original archives from the [repaired Python job](https://github.com/seanmorris/lean-bridge/actions/runs/48971693713/job/150623752374), use the same two interpreters and checker:
 
 ```sh
 node scripts/check-successor-scripted-corpus.mjs python 48971693713 150623752374 \
