@@ -11,6 +11,7 @@ import { checkCorpusTap,corpusCandidate,successorNpmProduct } from "./candidate-
 import { runDependentConsumers } from "./candidate-dependent-install.mjs";
 import { npmContractArchive,npmContractProfiles,npmContractSuites,nullTitle,optionalTitle } from "./candidate-npm-contracts.mjs";
 import { runStrictNpmCaller } from "./candidate-ts-records.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 /**
  * Inspect only one named original. For optional parameters the candidate
@@ -24,7 +25,7 @@ import { runStrictNpmCaller } from "./candidate-ts-records.mjs";
  */
 export async function inspectNpmContract(folder,suite,cwd,product=corpusCandidate,replay=null)
 {
-	assert.ok([corpusCandidate,successorNpmProduct].includes(product));
+	assert.ok([corpusCandidate,successorNpmProduct,workshopPackageProduct].includes(product));
 	const cfg=npmContractSuites[suite],git=f=>execFileSync("git",["show",product+":"+f],{cwd}),caller=git("tests/fixtures/"+cfg.caller).toString();
 	const summary={test: sha256(git("tests/"+cfg.test)),caller: sha256(caller),originals: {},routes: []};
 	const routes=["ordinary-source","reviewed-ir"],observations={};
@@ -71,7 +72,7 @@ export async function inspectNpmContract(folder,suite,cwd,product=corpusCandidat
 	const [a,b]=summary.routes;assert.equal(a.runtime,b.runtime);assert.notEqual(a.receipt,b.receipt);assert.notEqual(a.component,b.component);
 	for(const r of summary.routes)
 	{
-		if(product===successorNpmProduct)
+		if(product!==corpusCandidate)
 		{
 			const scratch=await mkdtemp(join(tmpdir(),"lb-contract-installed-"));
 			try

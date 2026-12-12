@@ -8,9 +8,11 @@ import { canonicalJson,sha256 } from "../src/capsule/node.mjs";
 import { corpusCandidate,successorNpmProduct } from "./lib/candidate-npm-corpus.mjs";
 import { inspectNpmContract } from "./lib/candidate-npm-contract-build.mjs";
 import { npmContractSuites } from "./lib/candidate-npm-contracts.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkSignatureInputs} from "./lib/repaired-npm-signature-inputs.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor";if(successor)args.shift();
-const candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor";if(successor)args.shift();
+const candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,dest,suite,...extra]=args;assert.ok(Object.hasOwn(npmContractSuites,suite) && !extra.length);
 const cwd=await realpath(checkout),out=resolve(dest),git=(...xs)=>execFileSync("git",xs,{cwd}).toString().trim();
 const clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no"),"");assert.equal(git("rev-parse","HEAD"),candidate);clean();
@@ -18,6 +20,12 @@ assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,"chromium,firefox,webk
 if(dest==="--preflight")
 {
 	const cfg=npmContractSuites[suite];
+	if(repair)
+	{
+		const blob=p=>sha256(execFileSync("git",["show","HEAD:"+p],{cwd}));
+		const inputs={test:blob("tests/"+cfg.test),caller:blob("tests/fixtures/"+cfg.caller),checker:suite==="optional-parameter"?blob("scripts/check-optional-parameter-npm-ci.mjs"):null};
+		console.log(suite+" repaired inputs "+checkSignatureInputs(suite,inputs));
+	}
 	for(const path of ["tests/"+cfg.test,"tests/fixtures/"+cfg.caller,...suite==="optional-parameter"?["scripts/run-optional-parameter-npm-ci.sh","scripts/check-optional-parameter-npm-ci.mjs"]:[]])
 		assert.equal((await readFile(join(cwd,path),"utf8")).trim(),git("show",candidate+":"+path));
 	console.log("Verified "+suite+" original installed test and caller at "+candidate);process.exit(0);

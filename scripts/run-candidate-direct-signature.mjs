@@ -14,9 +14,11 @@ import {npmContractArchive} from "./lib/candidate-npm-contracts.mjs";
 import {specializationFixture,specializationSelection} from "./lib/candidate-specialization.mjs";
 import {finContract,finFixture,finSelection} from "./lib/candidate-npm-fin-callbacks.mjs";
 import {elaborateFinAuthors} from "./lib/candidate-fin-author-preflight.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkSignatureInputs} from "./lib/repaired-npm-signature-inputs.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor";if(successor)args.shift();
-const candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor";if(successor)args.shift();
+const candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,dest,mode,...rest]=args;assert.ok(checkout && dest && !rest.length && [undefined,"direct-dependent","specializations","fin-callbacks"].includes(mode));
 const fin=mode==="fin-callbacks",specialized=mode==="specializations",suite=mode??"direct-dependent",leanFile=fin?"ReviewedCallbacks.lean":specialized?"Specialized.lean":"DependentSignatures.lean";
 const cwd=await realpath(checkout),out=resolve(dest),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -59,6 +61,20 @@ if(fin)
 if(dest==="--preflight")
 {
 	for(const route of dependentPaths) assert.equal(select(route).reviewed,route==="reviewed-ir");
+	if(repair)
+	{
+		const trees=[],{inspectLeanProject}=await load("src/analyze/lean-project.mjs"),scratch=await mkdtemp(join(tmpdir(),"lb-signature-inputs-"));
+		try{for(const route of dependentPaths)
+		{
+			const project=join(scratch,route),spec=select(route);await cp(join(cwd,fixture),project,{recursive:true});
+			await save(project,"lean-bridge.exports.json",canonicalJson(spec.configuration));if(spec.reviewed)await save(project,"api.binding-ir.json",canonicalJson(spec.expected));
+			trees.push((await inspectLeanProject(project)).sourceTreeSha256);
+		}}finally{await rm(scratch,{recursive:true});}
+		const client="tests/fixtures/candidate-npm-consumers/",hashSource=async p=>sha256(await readFile(new URL("../"+p,import.meta.url)));
+		const source=await hashSource(specialized?"tests/fixtures/specialization-consumers/javascript.mjs":client+suite+".mjs");
+		const typed=await hashSource(client+(fin?"reviewedcallbacks":specialized?"specialized":"dependentsignatures")+".ts"),extra=specialized?await hashSource(client+"specialized-node.mjs"):null;
+		console.log(suite+" repaired inputs "+checkSignatureInputs(suite,{sources,source,typed,extra,trees}));
+	}
 	if(fin && process.env.LEAN_BRIDGE_LEAN_PREFIX) await elaborateFinAuthors(cwd,load,process.env.LEAN_BRIDGE_LEAN_PREFIX);
 	console.log("Verified "+suite+" candidate source, both author route selections and helper imports");process.exit(0);
 }

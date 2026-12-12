@@ -7,8 +7,10 @@ case "${1:-}" in
   *) exit 2 ;;
 esac
 suite=$1
+selection=${SELECTION:---successor}
+case "$selection" in --successor|--repair) ;; *) exit 2 ;; esac
 if [[ $# == 2 && $2 == --preflight ]]; then
-  exec node "$GITHUB_WORKSPACE/verifier/scripts/$entry" --successor "$PWD" --preflight "$suite"
+  exec node "$GITHUB_WORKSPACE/verifier/scripts/$entry" "$selection" "$PWD" --preflight "$suite"
 fi
 [[ $# == 1 ]]
 node_bin=$(dirname "$(command -v node)")
@@ -16,5 +18,5 @@ source scripts/env.sh
 export PATH="$node_bin:$PATH"
 mkdir -p "$GITHUB_WORKSPACE/signatures"
 dest="$GITHUB_WORKSPACE/signatures/$suite"
-node "$GITHUB_WORKSPACE/verifier/scripts/$entry" --successor "$PWD" "$dest" "$suite"
+node "$GITHUB_WORKSPACE/verifier/scripts/$entry" "$selection" "$PWD" "$dest" "$suite"
 sha256sum "$dest/comparison.json"
