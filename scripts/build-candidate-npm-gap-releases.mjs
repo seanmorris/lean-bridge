@@ -9,9 +9,12 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {readNpmGapReview,prepareNpmGapProject} from "./lib/candidate-npm-gap-projects.mjs";
 import {gapProjects,inspectGapArchive} from "./lib/candidate-npm-gap-archives.mjs";
-const [checkout,module,dest,...rest]=process.argv.slice(2);assert.ok(["Pulls","Gauge","Workshop"].includes(module) && checkout && dest && !rest.length);
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+const [checkout,module,dest,...rest]=process.argv.slice(2),repair=rest.length===1&&rest[0]==="--repair";
+assert.ok(["Pulls","Gauge","Workshop"].includes(module)&&checkout&&dest&&(!rest.length||repair&&module!=="Workshop"));
+const product=repair?workshopPackageProduct:corpusCandidate;
 const cwd=await realpath(checkout),out=resolve(dest),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);assert.equal(process.cwd(),cwd);
-const clean=()=>{assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),corpusCandidate);assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd}).length,0);};clean();
+const clean=()=>{assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),product);assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd}).length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),{inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const preflight=dest==="--preflight",rows=[];if(!preflight) await mkdir(out);
 for(const project of module==="Gauge"?["Inspector","Gauge"]:[module])
@@ -29,7 +32,7 @@ for(const project of module==="Gauge"?["Inspector","Gauge"]:[module])
 				if(preflight) continue;
 				console.log("Compiling "+project+" "+route+" "+pass);
 				try
-				{execFileSync(process.execPath,[join(cwd,"scripts/lean-bridge.mjs"),"build","--project",src,"--target","npm","--output",release,"--json","--progress","none"],{cwd,timeout: 600000,env: {...process.env,LEAN_BRIDGE_BUILD_BACKEND: "auto"}});}
+				{execFileSync(process.execPath,[join(cwd,"scripts/lean-bridge.mjs"),"build","--project",src,"--target","npm","--output",release,"--json","--progress","none",...repair?["--no-cache"]:[]],{cwd,timeout: 600000,env: {...process.env,LEAN_BRIDGE_BUILD_BACKEND: repair?"nix":"auto"}});}
 				catch(error)
 				{console.error(String(error.stdout??"").slice(-4000));throw error;}
 				const set=join(dir,pass);await retainPackageSetEvidence(join(release,"packages/npm"),set);builds.push(await inspectGapArchive(set,project,route));
@@ -46,6 +49,6 @@ else
 {
 	const [a,b]=rows.filter(r=>r.module===module);assert.notEqual(a.receipt,b.receipt);assert.notEqual(a.component.sha256,b.component.sha256);assert.notEqual(a.tree,b.tree);
 	for(const r of rows) assert.deepEqual([r.runtime,r.main,r.runtimeIdentity],[a.runtime,a.main,a.runtimeIdentity]);
-	const bytes=canonicalJson({schemaVersion: 1,scope: "twice-built-npm-"+module,candidate: corpusCandidate,verifier,rows});
+	const bytes=canonicalJson({schemaVersion: 1,scope: "twice-built-npm-"+module,candidate: product,verifier,rows});
 	await writeFile(join(out,"builds.json"),bytes,{flag: "wx"});console.log(module+" exact releases "+sha256(bytes));
 }

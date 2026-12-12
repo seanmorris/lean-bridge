@@ -11,6 +11,7 @@ import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs
 import {gapProjects} from "./candidate-npm-gap-archives.mjs";
 import {gapClientFiles,gapResult,gapTyped} from "./candidate-npm-gap-clients.mjs";
 import {runFiveBrowserEngines} from "./candidate-five-browser.mjs";
+import {installSuccessorNpmSetByName,installSuccessorNpmPeersByName} from "./successor-npm-name-install.mjs";
 
 /**
  * Verify installed bytes, not just receipt metadata, and execute JS, emitted TS, page, mounted React and a module worker.
@@ -24,8 +25,9 @@ import {runFiveBrowserEngines} from "./candidate-five-browser.mjs";
  * @param options.peerSet - Gauge only: independent Inspector release directory.
  * @param options.peer - Gauge only: verified Inspector hashes.
  * @param options.nodeOnly - Skip browser builds and execution for the independent local replay.
+ * @param options.named - Resolve public component names and let npm supply the common runtime.
  */
-export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,peer,nodeOnly=false})
+export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,peer,nodeOnly=false,named=false})
 {
 	const threaded=module==="Workshop",req=createRequire(join(cwd,"package.json")),load=p=>import(pathToFileURL(join(cwd,p)).href);
 	assert.equal(Boolean(peer && peerSet),module==="Gauge");if(peer) assert.deepEqual([peer.runtime,peer.broker],[facts.runtime,facts.broker]);
@@ -33,7 +35,7 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 	const npm=await realpath(join(dirname(process.execPath),"npm")),tsc=req.resolve("typescript/lib/tsc"),tree={},archives=[];
 	const clean={PATH: dirname(process.execPath),HOME: work,TMPDIR: work,LC_ALL: "C",npm_config_userconfig: "/dev/null",npm_config_update_notifier: "false"};
 	const noTools={...clean,PATH: "/no-author-tools"},run=(dir,args,env)=>execFileSync(process.execPath,args,{cwd: dir,env,encoding: "utf8",timeout: 150000}).trim();
-	await mkdir(app);await writeFile(join(app,"package.json"),'{"type":"module","private":true}');
+	await mkdir(app);
 	for(const [name,base,archive] of [[gapProjects[module].name,set,facts.component],["@lean-bridge/runtime",set,facts.runtime],...peer?[[gapProjects.Inspector.name,peerSet,peer.component]]:[]])
 	{
 		const path=join(base,archive.path),bytes=await readFile(path);assert.equal(sha256(bytes),archive.sha256);
@@ -41,8 +43,21 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 	}
 	const verify=async root=>{for(const [name,expected] of Object.entries(tree))
 	{const pkg=join(root,"node_modules",name),actual={};for(const f of await nativeArtifactPaths(pkg)) actual[f]=sha256(await readFile(join(pkg,f)));assert.deepEqual(actual,expected,name);}};
-	const frameworks=nodeOnly?[]:await (await load("tests/helpers/javascript-ledger-delivery.mjs")).ledgerFrameworkArchives(work);
-	run(app,[npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(work,"empty-cache"),...archives,...frameworks],clean);
+	let resolved;
+	if(named)
+	{
+		const lock=JSON.parse(await readFile(join(cwd,"package-lock.json")));
+		const react=nodeOnly?null:{base: work,framework: await (await load("tests/helpers/type-corpus-browser.mjs")).browserFrameworkArchives(work),lock};
+		const pkg=gapProjects[module].name;
+		resolved=peer?await installSuccessorNpmPeersByName(app,set,pkg,peerSet,gapProjects.Inspector.name,react):await installSuccessorNpmSetByName(app,set,pkg,react);
+		assert.equal(Object.hasOwn(resolved.direct,"@lean-bridge/runtime"),false);
+	}
+	else
+	{
+		await writeFile(join(app,"package.json"),'{"type":"module","private":true}');
+		const frameworks=nodeOnly?[]:await (await load("tests/helpers/javascript-ledger-delivery.mjs")).ledgerFrameworkArchives(work);
+		run(app,[npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(work,"empty-cache"),...archives,...frameworks],clean);
+	}
 	await verify(app);const sources={};
 	for(const [name,p] of Object.entries(gapClientFiles(module)))
 	{
@@ -60,7 +75,7 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 		if(peer) assert.equal(run(dir,["original-typed.mjs"],noTools),"typed record reached independent peer");return {js,typed};
 	};
 	const before=execute(app);await rename(app,moved);await verify(moved);const after=execute(moved);assert.deepEqual(after,before);
-	const installed={before,after,emitted,driver: sha256(driver),sources,compiler: sha256(await readFile(req.resolve("typescript/lib/_tsc.js"))),tsc: req("typescript/package.json").version};
+	const installed={before,after,emitted,driver: sha256(driver),sources,compiler: sha256(await readFile(req.resolve("typescript/lib/_tsc.js"))),tsc: req("typescript/package.json").version,...named?{resolved}:{}};
 	if(nodeOnly) return installed;
 	const deps=join(moved,"node_modules")+sep,audit=()=>({name: "gap-installed-only",load: id=>{if(!id.startsWith("\0") && id.includes(sep+"node_modules"+sep)) assert.ok(id.startsWith(deps),id);return null;}});
 	await writeFile(join(moved,"index.html"),'<main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./page.mjs"></script>');

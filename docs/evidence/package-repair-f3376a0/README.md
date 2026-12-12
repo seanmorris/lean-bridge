@@ -457,6 +457,21 @@ done
 node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scratch/direct-callable-sites.json"
 ```
 
+
+## npm iterators and host-object fields
+
+Pulls opens an iterator, reads values and closes it, including after an error. Gauge passes an application-owned object through a record field to a separately installed Inspector package. The caller requires a real object of the declared class: a lookalike must fail, and a later valid value must succeed.
+
+The [historical install controls](npm-sync-gap-install-controls.json) install the public component names, never the runtime by name or tarball. Gauge requests both components because the application uses both; npm resolves one runtime for them. JavaScript and compiled strict TypeScript call each author route’s installed package (both builds must produce identical archives) before and after a move. The separate bundled app runs its page, React and worker callers in Chromium, Firefox and WebKit. Historical controls do not count toward the repaired product.
+
+```sh
+for module in Pulls Gauge; do
+  node scripts/run-candidate-npm-gap-clients.mjs "$PRODUCT" "$module" "$scratch/$module-control.json" --rehearse-named || exit 1
+  node scripts/run-candidate-npm-gap-clients.mjs "$PRODUCT" "$module" "$scratch/$module-browser-control.json" --rehearse-named-browsers || exit 1
+done
+node scripts/assemble-npm-sync-gap-controls.mjs "$scratch" "$scratch/controls.json"
+```
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.

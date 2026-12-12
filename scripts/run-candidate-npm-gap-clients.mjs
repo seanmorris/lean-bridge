@@ -11,9 +11,11 @@ import {gapOrigins,originalNpmGapRelease} from "./lib/candidate-npm-gap-origin.m
 import {inspectGapArchive} from "./lib/candidate-npm-gap-archives.mjs";
 import {executeNpmGapConsumers} from "./lib/candidate-npm-gap-execute.mjs";
 import {checkGapRow} from "./lib/candidate-npm-gap-clients.mjs";
-const [checkout,module,dest,mode,...extra]=process.argv.slice(2);assert.ok(checkout && Object.hasOwn(gapOrigins,module) && dest && (!mode || mode==="--node-only") && !extra.length);
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {compareNamedGap,syncGapParents} from "./lib/repaired-npm-gap-deliveries.mjs";
+const [checkout,module,dest,mode,...extra]=process.argv.slice(2),browsers=mode==="--rehearse-named-browsers",named=mode==="--rehearse-named"||browsers,nodeOnly=Boolean(mode)&&!browsers;assert.ok(checkout && Object.hasOwn(gapOrigins,module) && dest && (!mode || mode==="--node-only" || named&&Object.hasOwn(syncGapParents,module)) && !extra.length);
 const cwd=await realpath(checkout),out=resolve(dest),p=gapOrigins[module],verifier=process.env.GITHUB_SHA??null;if(!mode) assert.match(verifier,/^[0-9a-f]{40}$/u);
-const clean=()=>{assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),corpusCandidate);assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd}).length,0);};clean();
+const clean=()=>{assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),named?workshopPackageProduct:corpusCandidate);assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd}).length,0);};clean();
 const {a,job,log,events}=originalNpmGapRelease(module),once=s=>assert.equal(events.filter(x=>x===s).length,1,s);
 const original={run: p.run,job: p.job,attempt: 1,conclusion: job.conclusion,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,verifier: p.verifier,log: sha256(log)};
 const rows=[];await withBoundedCandidateArchive(a,null,64,async root=>{
@@ -35,12 +37,13 @@ const rows=[];await withBoundedCandidateArchive(a,null,64,async root=>{
 		const work=await mkdtemp(join(tmpdir(),"lb-npm-gap-clients-"));
 		try
 		{
-			const result=await executeNpmGapConsumers({cwd,work,module,set: join(root,module,facts.route,"first"),facts,peerSet,peer,nodeOnly: Boolean(mode)});
-			const row={route: facts.route,receipt: facts.receipt,...result};checkGapRow(module,row,facts,peer,Boolean(mode));rows.push(row);console.log(module+" "+facts.route+" installed clients "+sha256(canonicalJson(row)));
+			const result=await executeNpmGapConsumers({cwd,work,module,set: join(root,module,facts.route,"first"),facts,peerSet,peer,nodeOnly,named});
+			const row={route: facts.route,receipt: facts.receipt,...result};checkGapRow(module,row,facts,peer,nodeOnly);rows.push(row);console.log(module+" "+facts.route+" installed clients "+sha256(canonicalJson(row)));
 		}
 		finally
 		{await rm(work,{recursive: true});}
 	}
 });clean();
-const raw=canonicalJson({schemaVersion: 1,scope: mode?"node-only-npm-gap":"installed-npm-gap",module,candidate: corpusCandidate,verifier,original,rows});
+if(named)compareNamedGap(module,{original,rows},await readFile(new URL("../docs/evidence/candidate-226b7fe8/npm-"+module.toLowerCase()+".json",import.meta.url)),true,browsers);
+const raw=canonicalJson({schemaVersion: 1,scope: named?"historical-named-sync-gap-control":mode?"node-only-npm-gap":"installed-npm-gap",module,candidate: corpusCandidate,verifier,original,rows});
 await writeFile(out,raw,{flag: "wx"});console.log(module+" installed receipt "+sha256(raw));
