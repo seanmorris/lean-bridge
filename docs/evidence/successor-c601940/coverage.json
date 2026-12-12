@@ -10,12 +10,15 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 164,
-      "withoutSuccessorMatch": 12
+      "verifiedOnSuccessor": 168,
+      "withoutSuccessorMatch": 8
     }
   },
-  "distinctPreviouslyOpen": 1118,
-  "pendingInstalledSuites": [],
+  "distinctPreviouslyOpen": 1122,
+  "pendingInstalledSuites": [
+    "native-host-worker-c",
+    "native-host-worker-cpp"
+  ],
   "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
@@ -110,6 +113,13 @@
       "positions": 30,
       "run": 48897154439,
       "sha256": "425ec319e1d3f59300a900e24a43df6c85f011deb2f6072bb6d8b12170372924"
+    },
+    "native-host-fields-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48921760126,
+      "sha256": "4a964fa045834748593bc1426bbbe0260637f4fa44c64a3667d179c23885d13e"
     },
     "native-journal-hosted.json": {
       "additional": 12,

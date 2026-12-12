@@ -25,6 +25,7 @@ import {effectUploads,verifiedEffectPositions} from "./lib/successor-effect-uplo
 import {unitLane,verifiedUnitPositions} from "./lib/successor-native-unit-upload.mjs";
 import {workshopMoveLane,verifiedWorkshopPositions} from "./lib/successor-workshop-upload.mjs";
 import {nestedSdkLane,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
+import {hostLanes,verifiedNativeHost} from "./lib/successor-native-host-uploads.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
 const listRemaining=output==="--remaining";if(listRemaining)assert.equal(mode,undefined);
@@ -77,6 +78,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["perl-fin-replies-hosted.json","perl-optional-fin-replies","installed",perlFinOrigin.run,verifiedPerlFinPositions]
 	, ["native-recursive-sdk-hosted.json","c-cpp-recursive-sdk","deployment",recursiveOrigin.run,verifiedRecursiveSdkPositions]
 	, ["native-variant-fields-hosted.json","c-cpp-variant-fields","installed",variantOrigin.run,verifiedVariantPositions]
+	, ...Object.entries(hostLanes).map(([s,lane])=>["native-"+s+"-hosted.json","native-"+s,"installed",lane.run,r=>verifiedNativeHost(r,s)])
 	, ["wit-ownership-hosted.json","wit-ownership","deployment",ownedWitOrigin.run,verifiedOwnedWitPositions]
 	, ["wit-recursive-sdk-hosted.json","wit-recursive-sdk","deployment",recursiveWitOrigin.run,verifiedRecursiveWitPositions]
 	, ["native-functions-hosted.json","c-cpp-wit-application-functions","installed",nativeFunctionsLane.run,verifiedNativeFunctionPositions]
