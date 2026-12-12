@@ -1,10 +1,25 @@
 /** @file Verify the selected NuGet release, declared dependency and runtime assets are inseparable. */
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {checkNugetAssets} from "../scripts/lib/repaired-nuget-resolution.mjs";
-import {repairedNugetLane,systemLanes} from "../scripts/lib/successor-system-corpus.mjs";
+import {repairedNugetLane,systemCorpusClaims,systemLanes} from "../scripts/lib/successor-system-corpus.mjs";
+import {verifiedRepairedNugetCases} from "../scripts/lib/repaired-system-receipts.mjs";
+
+test("six replayed NuGet installs qualify 218 observed C# sites, without assuming the unused Unit callback arguments",async()=>{
+	const read=dir=>readFile(new URL("../docs/evidence/"+dir+"/nuget-corpus-hosted.json",import.meta.url));
+	const [raw,earlier]=await Promise.all([read("package-repair-f3376a0"),read("successor-c601940")]),ids=verifiedRepairedNugetCases(raw,earlier);
+	assert.equal(ids.length,218);assert.ok(ids.every(k=>k.startsWith("dotnet/")&&(!k.startsWith("dotnet/unit/")||!k.endsWith("/callback-parameter"))));
+	assert.throws(()=>verifiedRepairedNugetCases(earlier,raw));assert.throws(()=>verifiedRepairedNugetCases(raw,raw));
+	const r=JSON.parse(raw),lane=repairedNugetLane(r.hosted.run,r.hosted.job);
+	assert.equal(r.earlierDeliveries.rows.length,6);assert.ok(r.earlierDeliveries.rows.every(row=>row.earlierArchive===row.repairedArchive&&!row.changed.length));
+	for(const mutate of [v=>{delete v.installs.callables["reviewed-ir"];},v=>{v.installs.compounds["ordinary-source"].direct.push("Runtime/1.0.0");},v=>{v.installs.callables["ordinary-source"].assembly=v.comparison;}])
+	{
+		const bad=structuredClone(r);mutate(bad);assert.throws(()=>systemCorpusClaims("dotnet",bad,lane));
+	}
+});
 
 test("a green run of another NuGet product cannot supply repaired package evidence",()=>{
 	const lane=repairedNugetLane(48966660540,150607863939);

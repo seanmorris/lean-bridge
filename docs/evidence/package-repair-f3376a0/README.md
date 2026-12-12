@@ -120,7 +120,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-With the JVM, Workshop and portable receipts above, **1,882 of 6,698 installed cases** are verified on the repaired release. Of the 4,816 still needed, 3,892 passed on the earlier release only and 924 have no verified result on either. All 34 compiler-only controls passed separately.
+With the JVM, Workshop, portable and NuGet receipts, **2,100 of 6,698 installed cases** are verified on the repaired release. Of the 4,598 still needed, 3,674 passed on the earlier release only and 924 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -143,3 +143,5 @@ node scripts/check-successor-system-corpus.mjs dotnet "$PRODUCT" "$scratch/nuget
 ```
 
 Those identifiers select the [first repaired NuGet job](https://github.com/seanmorris/lean-bridge/actions/runs/48966660540/job/150607863939). To rehearse the installer against the earlier release, pass its checkout and use `--nuget-restore-control` instead of the repair flag and identifiers. That output is explicitly marked as a historical control and does not count toward the repair.
+
+The [independently restored NuGet receipt](nuget-corpus-hosted.json) adds **218 C# cases**. All six package archives and original caller results matched their earlier counterparts. The Unit callback parameter is not counted on either route: those callers do not inspect the argument.
