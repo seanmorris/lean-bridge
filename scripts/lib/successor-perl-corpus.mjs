@@ -16,6 +16,7 @@ const suites=["perl-callables","perl-collections","perl-structured-callables"];
 export function successorPerlCorpusLane(suite,run,job,repair=false)
 {
 	assert.ok(suites.includes(suite)&&[run,job].every(x=>Number.isSafeInteger(x)&&x>0));
+	if(repair)assert.deepEqual([run,job],[48982489131,150658351825],"Expected the immutable repaired four-ABI CPAN producer");
 	return {
 		artifactProduct: repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae"
 		, verifier: repair?"016fc9f7e5e53c819334dca20258b80c6063f782":"47f527e9c4b86893df25ed06256463df8480bb53"

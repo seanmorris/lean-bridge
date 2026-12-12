@@ -369,7 +369,7 @@ The Perl application requests one module from an offline CPAN mirror. Stock `cpa
 
 The [four historical install controls](cpan-install-controls.json) exercise threaded and unthreaded Perl 5.36.3 and 5.38.2. They check the earlier packages against the same caller after moving its installed prefix. They do not qualify the repaired release.
 
-The full qualification covers both builds, both Lean author routes, all four Perl configurations and both delivery modes for each of the three suites. Set `LEAN_BRIDGE_CPAN_TOOLCHAINS` to the directory containing the four Perl installations. Use a host compatible with the shipped Linux payloads. If needed, set `LEAN_BRIDGE_PERL_RUNNER_JSON` to a JSON argument array for a compatible offline environment that mounts the package, verifier, scratch and toolchain directories at the same paths.
+The [repaired qualification](https://github.com/seanmorris/lean-bridge/actions/runs/48982489131/job/150658351825) covers both builds, both Lean author routes, all four Perl configurations and both delivery modes for each of the three suites. Use run `48982489131` and job `150658351825` after the run succeeds. Set `LEAN_BRIDGE_CPAN_TOOLCHAINS` to the directory containing the four Perl installations. Use a host compatible with the shipped Linux payloads. If needed, set `LEAN_BRIDGE_PERL_RUNNER_JSON` to a JSON argument array for a compatible offline environment that mounts the package, verifier, scratch and toolchain directories at the same paths.
 
 ```sh
 for suite in perl-callables perl-collections perl-structured-callables; do
