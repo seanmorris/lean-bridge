@@ -4,6 +4,16 @@ import {readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkLiveDeployment,inspectLiveRoute,liveCallers,liveHarness,liveProduct,liveSdkTrees,liveTest} from "./successor-dependent-sdks.mjs";
+import {defaultsLane} from "./successor-native-defaults-upload.mjs";
+
+export const liveSdkLane={
+	...defaultsLane
+	, verifier: "9338f1b7eed2f308bb31eaba3e3a0f3342cc4c7a"
+	, run: 48905654256,job: 150407765083
+	, only: "native-dependent",tag: "unified-dependent"
+	, title: "Dependent Fin in C, C++ and Wasmtime"
+	, execution: "Build both author routes twice and exercise the installed consumers after relocation"
+};
 
 const routes=Object.keys(liveSdkTrees),hosts=Object.keys(liveCallers),hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u);
 /**
@@ -61,11 +71,10 @@ export async function replayLiveSdks(root,events,verifier,read)
  * Recheck a saved replay against the lane identity before granting any installed cell.
  *
  * @param r - Durable receipt.
- * @param lane - Expected original hosted workflow, never selected from the receipt.
  */
-export function verifiedLiveSdkPositions(r,lane)
+export function verifiedLiveSdkPositions(r)
 {
-	const {hosted,product,harness,verifier,test,taps,rows}=r;
+	const {hosted,product,harness,verifier,test,taps,rows}=r,lane=liveSdkLane;
 	assert.deepEqual([r.scope,product,harness,verifier,test,hosted.run,hosted.job,hosted.attempt],["successor-installed-dependent-sdks",liveProduct,liveHarness,lane.verifier,liveTest,lane.run,lane.job,1]);
 	assert.ok(Number.isSafeInteger(hosted.upload)&&hosted.upload>0&&Number.isSafeInteger(hosted.bytes)&&hosted.bytes>0&&hosted.bytes<=lane.maxMiB*1024**2);
 	assert.match(hosted.digest,/^sha256:[0-9a-f]{64}$/u);hex(hosted.log);

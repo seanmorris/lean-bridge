@@ -5,8 +5,8 @@
   "counts": {
     "deployment": {
       "baseline": 954,
-      "verifiedOnSuccessor": 886,
-      "withoutSuccessorMatch": 68
+      "verifiedOnSuccessor": 890,
+      "withoutSuccessorMatch": 64
     },
     "installed": {
       "baseline": 176,
@@ -14,10 +14,11 @@
       "withoutSuccessorMatch": 88
     }
   },
-  "distinctPreviouslyOpen": 974,
-  "pendingInstalledSuites": [],
+  "distinctPreviouslyOpen": 978,
+  "pendingInstalledSuites": [
+    "c-cpp-wit-dependent-signatures"
+  ],
   "pendingSdkSuites": [
-    "c-cpp-aliases",
     "c-cpp-lists"
   ],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -29,6 +30,13 @@
       "positions": 56,
       "run": 48873820878,
       "sha256": "d95ae4ba7355a3522f785840231da691d5fb72cd870295fb54caa3e955fcffa1"
+    },
+    "native-aliases-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48904070039,
+      "sha256": "d6e41b0b421143a844499c4d432dad705cc15b54e008eeeb70feba3ff7e8b7ed"
     },
     "native-callback-subtypes.json": {
       "additional": 8,

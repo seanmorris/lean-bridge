@@ -18,6 +18,7 @@ import {ownedWitOrigin,verifiedOwnedWitPositions} from "./lib/successor-owned-wi
 import {recursiveWitOrigin,verifiedRecursiveWitPositions} from "./lib/successor-recursive-wit-upload.mjs";
 import {nativeFunctionsLane,verifiedNativeFunctionPositions} from "./lib/successor-native-functions-upload.mjs";
 import {defaultsLane,verifiedDefaultsPositions} from "./lib/successor-native-defaults-upload.mjs";
+import {liveSdkLane,verifiedLiveSdkPositions} from "./lib/successor-dependent-sdk-replay.mjs";
 import {nestedSdkLane,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
@@ -74,6 +75,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["wit-recursive-sdk-hosted.json","wit-recursive-sdk","deployment",recursiveWitOrigin.run,verifiedRecursiveWitPositions]
 	, ["native-functions-hosted.json","c-cpp-wit-application-functions","installed",nativeFunctionsLane.run,verifiedNativeFunctionPositions]
 	, ["native-defaults-hosted.json","c-cpp-wit-optional-parameters","installed",defaultsLane.run,verifiedDefaultsPositions]
+	, ["native-dependent-hosted.json","c-cpp-wit-dependent-signatures","installed",liveSdkLane.run,verifiedLiveSdkPositions]
 	, ["native-nested-sdk-hosted.json","c-cpp-nested-records","deployment",nestedSdkLane.run,verifiedNestedSdkPositions]
 	, ...["subtype-scalar","subtype-field","specializations","aliases","lists"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"deployment",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
 ]) {
