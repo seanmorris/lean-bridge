@@ -4,6 +4,20 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {checkNativeFunctionInstalls} from "./repaired-native-function-installs.mjs";
 import {verifiedNativeFunctionPositions} from "./successor-native-functions-upload.mjs";
 /**
+ * Bind both sets of downstream applications to the terminal first-attempt run and its exact SDK archive.
+ *
+ * @param h - Origin authenticated during original upload replay.
+ */
+export function checkRepairedNativeFunctionsOrigin(h)
+{
+	assert.deepEqual(h,{
+		run: 49011708355,job: 150752315640,attempt: 1
+		, upload: 16633482759,bytes: 339948792
+		, digest: "sha256:5be4b9fdc292390226edf6989fffded5a9db8a21203b4a2c681530ecde403205"
+		, log: "d166a8cac8f81f942bc26db82a4b4e7c778275464a41fcddda11d17a9ef1aeff"
+	});
+}
+/**
  * Validate original control installs without counting their positions as repaired.
  *
  * @param previous - Authenticated historical stock SDKs.
@@ -27,6 +41,7 @@ export function nativeFunctionControls(previous,controls)
  */
 export function repairedNativeFunctionPositions(previous,controls,r,existing)
 {
+	checkRepairedNativeFunctionsOrigin(r.hosted);
 	const old=nativeFunctionControls(previous,controls),ids=verifiedNativeFunctionPositions(r,true);
 	checkNativeFunctionInstalls(r,r.independent);assert.deepEqual(ids,old.positions);assert.equal(r.test,old.test);
 	for(const [i,v] of r.rows.entries())

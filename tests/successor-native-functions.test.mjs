@@ -11,6 +11,17 @@ import {checkNativeFunctionInstalls} from "../scripts/lib/repaired-native-functi
 import {nativeFunctionControls,repairedNativeFunctionPositions} from "../scripts/lib/repaired-native-function-inventory.mjs";
 
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
+test("a repaired native function receipt must match the successful original upload and independent callers",()=>{
+	const dir="docs/evidence/",raw=read(dir+"successor-c601940/native-functions-hosted.json"),control=read(dir+"package-repair-f3376a0/native-functions-install-controls.json");
+	const r=JSON.parse(read(dir+"package-repair-f3376a0/native-functions.json")),check=(row,seen=new Set())=>repairedNativeFunctionPositions(raw,control,row,seen);
+	const ids=check(r);assert.equal(ids.length,30);assert.throws(()=>check(r,new Set([ids[4]])));
+	for(const change of [
+		v=>{v.hosted.upload--;}
+		, v=>{v.independent.reverse();}
+		, v=>{v.independent[1].trial.reoccupied.config.providers={};}
+		, v=>{v.roots.second.reviewed=v.roots.first.reviewed;}
+	]) {const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));}
+});
 test("independent historical native SDK installs do not qualify a repair or a substituted observer",()=>{
 	const raw=read("docs/evidence/successor-c601940/native-functions-hosted.json"),control=read("docs/evidence/package-repair-f3376a0/native-functions-install-controls.json");
 	const old=nativeFunctionControls(raw,control),{rows}=JSON.parse(control);

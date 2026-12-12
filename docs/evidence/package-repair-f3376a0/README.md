@@ -554,7 +554,7 @@ The hosted test builds each of the six SDKs twice with caching disabled. The sto
 
 Two sets of downstream callers reuse the same SDKs. The [application controls](native-functions-install-controls.json) build the original public applications with both stock discovery methods. The [field controls](native-tariff-field-controls.json) compile a different caller that uses functions stored in Tariff fields. Across the earlier SDKs its 12 trials reproduced the hosted output, library selection, loader search paths and error recovery. The executable digests may differ between the hosted and independent compilers; each executable must remain unchanged through its own relocation. These historical controls do not qualify a repaired package.
 
-To check the repaired releases when the native job finishes, run both verifiers under a compatible offline native consumer image:
+The [repaired native job](https://github.com/seanmorris/lean-bridge/actions/runs/49011708355/job/150752315640) passed. Each route reproduced the earlier SDK archive and runtime bytes on all three hosts. The [independently installed function callers](native-functions.json) qualify 30 distinct higher-order function and Ticket callback positions. To repeat the checks, run both verifiers under a compatible offline native consumer image:
 
 ```sh
 node scripts/check-successor-native-functions-upload.mjs --repair "$RUN" "$JOB" "$scratch/native-functions.json"

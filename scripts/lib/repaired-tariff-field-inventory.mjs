@@ -5,6 +5,7 @@ import {verifiedTariffPositions} from "./successor-tariff-upload.mjs";
 import {tariffFieldPositions,tariffOrigin} from "./successor-tariff-fields.mjs";
 import {checkNativeFunctionInstalls} from "./repaired-native-function-installs.mjs";
 import {verifiedNativeFunctionPositions} from "./successor-native-functions-upload.mjs";
+import {checkRepairedNativeFunctionsOrigin} from "./repaired-native-function-inventory.mjs";
 /**
  * Compare twelve third-party builds to the original job on the identical SDKs. Local compiler binary
  * hashes may differ; both executions must individually prove the binaries survived relocation.
@@ -39,6 +40,7 @@ export async function tariffControls(previous,controls)
 export async function repairedTariffFieldPositions(previous,controls,parentBytes,r,existing)
 {
 	const c=await tariffControls(previous,controls),parent=JSON.parse(parentBytes);
+	checkRepairedNativeFunctionsOrigin(parent.hosted);
 	const functions=verifiedNativeFunctionPositions(parent,true);checkNativeFunctionInstalls(parent,parent.independent);
 	assert.equal(r.scope,"repaired-stock-native-tariff-fields");
 	const ids=await tariffFieldPositions(r.data,parent,sha256(parentBytes));
