@@ -147,7 +147,7 @@ done
 node scripts/assemble-jvm-field-controls.mjs "$scratch" "$scratch/jvm-field-controls.json"
 ```
 
-For the repaired field run, use the same toolchain and feed. The verifier checks the first attempt of the [pinned producer](https://github.com/seanmorris/lean-bridge/commit/7db5aece00edf877135acb06e11078a14529723e), restores the second build's identical archives by digest, and checks the original Java and Kotlin calls and compiler rejections for both builds. Run it after all three suites have succeeded:
+For the repaired field run, use the same toolchain and feed. The [first producer](https://github.com/seanmorris/lean-bridge/actions/runs/48992456084/job/150689907640) did not include the alias and variant caller sources in its sparse verifier checkout. Its retained first builds passed when replayed with those files present, but that job did not finish both builds. The [corrected producer](https://github.com/seanmorris/lean-bridge/commit/0a6918723cff4bdd53d22999e9265e596cc5c7c8) checks all four Java and Kotlin packet caller inputs in preflight. The verifier checks the original job attempt, restores the second build's identical archives by digest, and checks the calls and compiler rejections for both builds. Run it after all three suites have succeeded:
 
 ```sh
 node scripts/check-repaired-jvm-fields.mjs "$PRODUCT" "$RUN_ID" "$JOB_ID" "$scratch/repaired-jvm-fields.json"

@@ -8,7 +8,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {jvmCollectionRejections} from "../../tests/helpers/jvm-collection-fixture.mjs";
 import {jvmAliasRejections} from "../../tests/helpers/jvm-alias-fixture.mjs";
 import {jvmVariantRejections} from "../../tests/helpers/jvm-variant-fixture.mjs";
-export const repairedJvmFieldProducer="7db5aece00edf877135acb06e11078a14529723e";
+export const repairedJvmFieldProducer="0a6918723cff4bdd53d22999e9265e596cc5c7c8";
 const hash=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 /**
  * Check the named packages and actual caller results, and enumerate only their observed fields.
