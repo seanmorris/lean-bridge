@@ -11,6 +11,7 @@ import {installSuccessorNpmByName} from "./successor-npm-name-install.mjs";
 import {checkSpecializedBrowserResult,specializedNode,specializedPackage} from "./candidate-specialization.mjs";
 import {checkFinBrowserResult,finOutcome,finPackage} from "./candidate-npm-fin-callbacks.mjs";
 import {checkFieldOutcome,fieldPackages} from "./candidate-npm-corpus.mjs";
+import {checkedNamedContracts} from "./successor-npm-checked-contract.mjs";
 
 const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs",import.meta.url);
 /**
@@ -36,6 +37,7 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 	const contracts={
 		"host-null": ["host-null-demo","checkHostNull",{checks: 39,rejections: 17,positions: 5,nestedOptionDistinct: true}]
 		, "optional-parameter": ["optional-parameters","checkOptionalParameters",{checks: 27,rejections: 7}]
+		, ...checkedNamedContracts
 	};
 	if(fieldOutcome)
 	{

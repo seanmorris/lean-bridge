@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
-import { corpusCandidate as candidate } from "./candidate-npm-corpus.mjs";
+import { corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
 import { runStrictNpmCaller } from "./candidate-ts-records.mjs";
 
 export const npmCheckedSuites={
@@ -52,9 +52,11 @@ export function checkNpmCheckedRepeats(sets,suite)
  * @param cwd - Clean checkout containing the candidate checkers.
  * @param folder - Original output root with one directory per pass.
  * @param suite - One of the allowlisted callback fixtures.
+ * @param candidate - Historical product by default; successor replay must name its fixed product.
  */
-export async function inspectNpmChecked(cwd,folder,suite)
+export async function inspectNpmChecked(cwd,folder,suite,candidate=corpusCandidate)
 {
+	assert.ok([corpusCandidate,successorNpmProduct].includes(candidate));
 	assert.ok(Object.hasOwn(npmCheckedSuites,suite));const cfg=npmCheckedSuites[suite];
 	const tool="scripts/check-"+suite+"-browser-ci.mjs",runner="scripts/run-"+suite+"-browser-ci.sh",original=p=>execFileSync("git",["show",candidate+":"+p],{cwd});
 	const files=[tool,runner,cfg.test,...["javascript.mjs","types.mts"].map(n=>"tests/fixtures/"+cfg.caller+"/"+n)];

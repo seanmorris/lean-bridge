@@ -36,7 +36,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
  */
 export function runStrictResolvedNpmCaller(handoff,pkg,install,identity=false)
 {
-	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","host-null-demo","optional-parameters",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
+	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
 	assert.ok(!identity||pkg==="callables");
 	return runInstalledTsCaller(handoff,pkg,identity,null,install);
 }
@@ -68,10 +68,12 @@ export function runStrictFinFieldCaller(handoff)
  * and pass proof-free replies through the installed Lean constructor.
  *
  * @param handoff - Archived checked-record component and runtime.
+ * @param [install] - Resolve only the public component from a closed registry for the stock gate.
  */
-export function runStrictCallbackProofCaller(handoff)
+export function runStrictCallbackProofCaller(handoff,install)
 {
-	return runInstalledTsCaller(handoff,"callbackcheckedrecords",false,"callback-proof");
+	if(install!==undefined)assert.equal(typeof install,"function");
+	return runInstalledTsCaller(handoff,"callbackcheckedrecords",false,"callback-proof",install);
 }
 
 /**
