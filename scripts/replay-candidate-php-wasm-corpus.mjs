@@ -9,8 +9,12 @@ import { replayInstalledSuite } from "./lib/candidate-suite-replay.mjs";
 import { checkPhpWasmBuild } from "./lib/candidate-php-wasm-build.mjs";
 import { replayWasmPackages } from "./lib/candidate-php-wasm-installed.mjs";
 import { phpPositionFacts } from "./lib/candidate-php-positions.mjs";
+import {successorPhpWasmOrigin} from "./lib/successor-php-wasm-origin.mjs";
 
-await replayInstalledSuite(installedSuiteLanes.phpWasm,process.argv.slice(2),checkPhpWasmBuild,async({cwd,git,suite,first,second,events})=>{
+const args=process.argv.slice(2),unified=args[0]==="--successor",ids=unified?args.splice(0,3):null;
+assert.ok(["php-wasm-callables","php-wasm-compounds","php-wasm-structured-callables"].includes(args[1]));
+const lane=unified?successorPhpWasmOrigin(args[1],Number(ids[1]),Number(ids[2])):installedSuiteLanes.phpWasm;
+await replayInstalledSuite(lane,args,checkPhpWasmBuild,async({cwd,git,suite,first,second,events})=>{
 	const read=async(p)=>readFile(p,"utf8"),helper=name=>import(pathToFileURL(join(cwd,"tests/helpers",name+".mjs")));
 	const structured=suite==="php-wasm-structured-callables",compound=suite==="php-wasm-compounds",routes={}; let positions;
 	for(const folder of [first,second])
