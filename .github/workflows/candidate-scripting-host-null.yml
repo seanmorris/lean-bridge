@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-scripting-host-null/{0}', github.sha) }}
-    name: Installed HostNull on two CPythons, MRI and four Perl ABIs
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-scripting-host-null/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-scripting-host-null/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'Stock package manager HostNull on two CPythons, MRI and four Perl ABIs' || 'Installed HostNull on two CPythons, MRI and four Perl ABIs' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 155
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') }}
       LEAN_NUM_THREADS: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       OMP_NUM_THREADS: '1'
@@ -29,6 +30,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            schema
             tests/helpers
             tests/fixtures
       - name: Check out the original author and downstream applications
@@ -64,11 +66,16 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           test ! -e docs/evidence
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y build-essential cmake cpanminus git jq libgmp-dev libperl-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          sha256sum /usr/bin/cpanm /usr/share/perl5/App/cpanminus/script.pm
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-scripting-host-null.mjs "$PWD" --preflight
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-scripting-host-null.mjs "${args[@]}" "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Restore all four Perl interpreter builds
         uses: actions/cache/restore@v4
@@ -82,6 +89,7 @@ jobs:
           for version in 5.36.3 5.38.2; do
             for mode in threaded unthreaded; do
               node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+              "$GITHUB_WORKSPACE/.toolchains/perl/$version-$mode/bin/perl" -I/usr/share/perl5 /usr/bin/cpanm --version
             done
           done
       - name: Rebuild the releases and run all source-free scripting hosts
@@ -98,7 +106,9 @@ jobs:
           LEAN_BRIDGE_GEM=$(command -v gem)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_COLLECTION_PYTHONS LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
           export LEAN_BRIDGE_PYTHON="$PY311"
-          node ../verifier/scripts/run-candidate-scripting-host-null.mjs "$PWD" "$GITHUB_WORKSPACE/scripting-null" "$GITHUB_WORKSPACE/.toolchains/perl"
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-scripting-host-null.mjs "${args[@]}" "$PWD" "$GITHUB_WORKSPACE/scripting-null" "$GITHUB_WORKSPACE/.toolchains/perl"
       - name: Retain the ordinary scripting releases and installer traces
         uses: actions/upload-artifact@v7
         with:

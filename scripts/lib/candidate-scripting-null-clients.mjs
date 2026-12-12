@@ -1,10 +1,11 @@
 /** @file Use the unchanged public nullable-value programs against exact offline packages on every scripting floor. */
 import assert from "node:assert/strict";
-import {copyFile,lstat,mkdir,mkdtemp,readFile,realpath,rename,rm,unlink,writeFile} from "node:fs/promises";
+import {copyFile,lstat,mkdir,mkdtemp,readFile,realpath,rename,rm,rmdir,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename,join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {runVerifiedPerlInstall} from "./candidate-perl-proof.mjs";
+import {checkNamedNullInstall,installNamedNullGem,installNamedNullWheel} from "./successor-scripting-null-install.mjs";
 
 /**
  * Preserve loaded file provenance, normalizing only the unique installation root.
@@ -56,32 +57,40 @@ export function runScriptingNullPerl(opts)
  * @param opts.handoff - Verified package-set root.
  * @param opts.pkg - Exact prepared package entry.
  * @param opts.caller - Unmodified public application source bytes.
+ * @param [opts.named] - Install by public name from a one-archive feed with dependencies enabled.
  */
-export async function runScriptingNullLanguage({load,profile,command,gemCommand,version,handoff,pkg,caller})
+export async function runScriptingNullLanguage({load,profile,command,gemCommand,version,handoff,pkg,caller,named=false})
 {
 	const python=profile==="python";assert.ok(python || profile==="ruby");assert.equal(pkg.artifacts.length,1);
-	const [a]=pkg.artifacts,tmp=await mkdtemp(join(tmpdir(),"lb-scripting-null-app-")),archive=join(tmp,basename(a.path)),original=join(tmp,"installed"),moved=join(tmp,"relocated"),n=python?"consumer.py":"consumer.rb";
+	const [a]=pkg.artifacts,tmp=await mkdtemp(join(tmpdir(),"lb-scripting-null-app-")),feed=named?join(tmp,"feed"):tmp,archive=join(feed,basename(a.path)),original=join(tmp,"installed"),moved=join(tmp,"relocated"),n=python?"consumer.py":"consumer.rb";
 	try
 	{
+		if(named)await mkdir(feed);
 		await mkdir(original);await copyFile(join(handoff,a.path),archive);await writeFile(join(original,n),caller,{flag: "wx"});
-		let invoke,verify;
+		let invoke,verify,resolution;
 		if(python)
 		{
 			const {installFinContainerEdgePython,runFinContainerEdgePython,verifyFinContainerEdgePythonEnvironment}=await load("tests/helpers/fin-container-edge-python-closure.mjs");
-			const {context}=await installFinContainerEdgePython({baseCommand: await realpath(command),root: original,archive,archiveSha256: a.sha256,receiptPath: "lean_host_null_demo/lean_bridge/package-receipt.json"});
+			const install=named?(await import("../../tests/helpers/fin-container-edge-python-closure.mjs")).installFinContainerEdgePython:installFinContainerEdgePython;
+			const result=await install({baseCommand: await realpath(command),root: original,archive,archiveSha256: a.sha256,receiptPath: "lean_host_null_demo/lean_bridge/package-receipt.json",installByName: named?installNamedNullWheel:null});
+			const {context}=result;resolution=result.resolution;
 			const at=r=>({...context,venv: join(r,"venv")});verify=r=>verifyFinContainerEdgePythonEnvironment(at(r));invoke=r=>runFinContainerEdgePython(at(r),[n],r);
 		}
 		else
 		{
 			const {installFinContainerEdgeRuby,runFinContainerEdgeRuby,verifyFinContainerEdgeRubyEnvironment}=await load("tests/helpers/fin-container-edge-ruby-closure.mjs");
-			const {context}=await installFinContainerEdgeRuby({command,gemCommand,root: original,archive,archiveSha256: a.sha256});
+			const install=named?(await import("../../tests/helpers/fin-container-edge-ruby-closure.mjs")).installFinContainerEdgeRuby:installFinContainerEdgeRuby;
+			const result=await install({command,gemCommand,root: original,archive,archiveSha256: a.sha256,installByName: named?installNamedNullGem:null});
+			const {context}=result;resolution=result.resolution;
 			const at=r=>({...context,gems: join(r,"gems")});verify=r=>verifyFinContainerEdgeRubyEnvironment(at(r));invoke=r=>runFinContainerEdgeRuby(at(r),[n],r);
 		}
-		await unlink(archive);const first=checkScriptingNullOutput(profile,await invoke(original),original,version);
+		await unlink(archive);
+		if(named){await rmdir(feed);await assert.rejects(lstat(feed),{code: "ENOENT"});checkNamedNullInstall(profile,resolution,a.sha256);}
+		const first=checkScriptingNullOutput(profile,await invoke(original),original,version);
 		await rename(original,moved);await assert.rejects(lstat(original),{code: "ENOENT"});
 		assert.deepEqual(await readFile(join(moved,n)),caller);const relocated=checkScriptingNullOutput(profile,await invoke(moved),moved,version);
 		assert.deepEqual(relocated,first);const closure=await verify(moved);
-		return {archive: a.sha256,caller: sha256(caller),interpreter: sha256(await readFile(command)),first,relocated,closure};
+		return {archive: a.sha256,caller: sha256(caller),interpreter: sha256(await readFile(command)),first,relocated,closure,...named?{resolution}:{}};
 	}
 	finally
 	{await rm(tmp,{recursive: true});}

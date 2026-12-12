@@ -1,0 +1,69 @@
+/** @file Resolve only the public HostNull component in a closed, one-archive Python or Ruby feed. */
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+import {basename,dirname,join} from "node:path";
+import {pathToFileURL} from "node:url";
+
+const name="host-null-demo-api",version="1.0.0";
+const files={python: "host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",ruby: "host-null-demo-api-1.0.0-x86_64-linux.gem"};
+/**
+ * Verify that pip selected the sole supplied wheel from a named requirement, not an archive argument.
+ *
+ * @param report - Installation report emitted by pip.
+ * @param archive - Sole wheel in the closed feed.
+ * @param digest - Expected package-set archive digest.
+ */
+export function namedNullWheelReport(report,archive,digest)
+{
+	assert.equal(report.version,"1");assert.match(report.pip_version,/^\d+\.\d+/u);
+	assert.equal(report.install.length,1);const [s]=report.install;assert.match(digest,/^[0-9a-f]{64}$/u);
+	assert.deepEqual([s.requested,s.is_direct,s.is_yanked],[true,false,false]);
+	assert.deepEqual([s.metadata.name.replace(/[-_.]+/gu,"-").toLowerCase(),s.metadata.version,s.metadata.requires_dist??[]],[name,version,[]]);
+	assert.equal(basename(archive),files.python);
+	assert.deepEqual([s.download_info.url,s.download_info.archive_info.hashes],[pathToFileURL(archive).href,{sha256: digest}]);
+	const observation={...s,download_info: {...s.download_info,url: pathToFileURL("/wheelhouse/"+files.python).href}};
+	return {requested: [name+"=="+version],selected: name,version,file: files.python,archive: digest,manager: "pip",toolVersion: report.pip_version,report: {...report,install: [observation]}};
+}
+/**
+ * Run stock pip with dependency resolution enabled, restricted to the original wheelhouse.
+ *
+ * @param input - Authenticated wheelhouse, empty venv and its isolated pip runner.
+ */
+export async function installNamedNullWheel(input)
+{
+	const {archive,archiveSha256,root,runPip}=input,feed=dirname(archive),report=join(root,"pip-install.json");
+	assert.deepEqual(await readdir(feed),[files.python]);
+	await runPip(["--disable-pip-version-check","install","--no-index","--find-links",feed,"--no-cache-dir","--no-compile","--only-binary=:all:","--report",report,name+"=="+version]);
+	return namedNullWheelReport(JSON.parse(await readFile(report)),archive,archiveSha256);
+}
+/**
+ * Resolve by gem name and verify the installed specification came from the original native gem.
+ *
+ * @param input - Single authenticated gem, empty gem home, and selected stock RubyGems CLI.
+ */
+export async function installNamedNullGem(input)
+{
+	const {archive,archiveSha256,gems,runGem}=input,feed=dirname(archive);assert.deepEqual(await readdir(feed),[files.ruby]);
+	const args=["install","--norc","--local","--no-document","--install-dir",gems,"--version",version,name];
+	const {stdout,stderr}=await runGem(args,feed);assert.equal(stderr,"");const full=files.ruby.slice(0,-4);
+	assert.deepEqual(stdout.trim().split(/\r?\n/u),["Successfully installed "+full,"1 gem installed"]);
+	const specs=await readdir(join(gems,"specifications"));assert.deepEqual(specs,[full+".gemspec"]);
+	const v=await runGem(["--version"],feed);assert.match(v.stdout.trim(),/^\d+\.\d+\.\d+$/u);assert.equal(v.stderr,"");
+	return {requested: [name+"="+version],selected: name,version,file: files.ruby,archive: archiveSha256,manager: "gem",toolVersion: v.stdout.trim(),stdout,specs};
+}
+/**
+ * Bind the recorded stock selection to the package-set archive.
+ *
+ * @param host - Independently selected package ecosystem.
+ * @param r - Captured stock resolver result.
+ * @param digest - Archive recovered from the release manifest.
+ */
+export function checkNamedNullInstall(host,r,digest)
+{
+	assert.ok(Object.hasOwn(files,host));assert.match(digest,/^[0-9a-f]{64}$/u);
+	assert.match(r.toolVersion,/^\d+\.\d+(?:\.\d+)*$/u);
+	if(host==="python")
+	{assert.deepEqual(r,namedNullWheelReport(r.report,"/wheelhouse/"+files.python,digest));return;}
+	const full=files.ruby.slice(0,-4);
+	assert.deepEqual(r,{requested: [name+"="+version],selected: name,version,file: files.ruby,archive: digest,manager: "gem",toolVersion: r.toolVersion,stdout: "Successfully installed "+full+"\n1 gem installed\n",specs: [full+".gemspec"]});
+}

@@ -5,13 +5,15 @@ import {lstat,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promis
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 import {installedNullPositions} from "./lib/candidate-npm-contracts.mjs";
 import {perlProofConfigs,perlProofModes} from "./lib/candidate-perl-proof.mjs";
 import {runScriptingNullLanguage,runScriptingNullPerl} from "./lib/candidate-scripting-null-clients.mjs";
 import {scriptingNullAuthor,scriptingPositions,scriptingRoutes,scriptingTargets} from "./lib/candidate-scripting-null-author.mjs";
 
-const [checkout,destination,toolchains,...rest]=process.argv.slice(2);assert.ok(checkout && destination && (toolchains || destination==="--preflight") && !rest.length);
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,destination,toolchains,...rest]=successor?args.slice(1):args;assert.ok(checkout && destination && (toolchains || destination==="--preflight") && !rest.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const {load,inputs,review,reviewSha,callers,semantic,configure}=await scriptingNullAuthor(cwd,p=>git("show",candidate+":"+p));
 const trees={},trial=await mkdtemp(join(tmpdir(),"lb-scripting-null-preflight-"));
@@ -67,11 +69,11 @@ for(const route of scriptingRoutes)
 		await assert.rejects(lstat(scratch),{code: "ENOENT"});clean();
 	}
 	const runs={python: [],ruby: null,perl: []},pkg=t=>receipt.packages.find(p=>p.target===t);
-	for(const [i,command] of pythons.entries()) runs.python.push(await runScriptingNullLanguage({load,profile: "python",command,version: tools.python[i],handoff,pkg: pkg("pypi"),caller: callers.python}));
-	runs.ruby=await runScriptingNullLanguage({load,profile: "ruby",command: env.LEAN_BRIDGE_RUBY,gemCommand: env.LEAN_BRIDGE_GEM,version: tools.ruby,handoff,pkg: pkg("rubygems"),caller: callers.ruby});
+	for(const [i,command] of pythons.entries()) runs.python.push(await runScriptingNullLanguage({load,profile: "python",command,version: tools.python[i],handoff,pkg: pkg("pypi"),caller: callers.python,named: successor}));
+	runs.ruby=await runScriptingNullLanguage({load,profile: "ruby",command: env.LEAN_BRIDGE_RUBY,gemCommand: env.LEAN_BRIDGE_GEM,version: tools.ruby,handoff,pkg: pkg("rubygems"),caller: callers.ruby,named: successor});
 	for(const configuration of perlProofConfigs) for(const mode of perlProofModes)
 	{
-		const r=await runScriptingNullPerl({load,configuration,command: commands[configuration],mode,handoff,packages: receipt.packages.filter(p=>p.target==="cpan"),caller: callers.perl,output: join(dir,"installs",configuration,mode)});runs.perl.push(r);
+		const r=await runScriptingNullPerl({load,configuration,command: commands[configuration],mode,handoff,packages: receipt.packages.filter(p=>p.target==="cpan"),caller: callers.perl,output: join(dir,"installs",configuration,mode),resolveComponent: successor?resolveCpanComponent:null});runs.perl.push(r);
 		console.log(route+" "+configuration+" "+mode+" installed and relocated "+sha256(canonicalJson(r)));
 	}
 	const compare={schemaVersion: 1,candidate,verifier,route,inputs,reviewSha,tools,builds,runs};await save(dir,"comparison.json",compare);

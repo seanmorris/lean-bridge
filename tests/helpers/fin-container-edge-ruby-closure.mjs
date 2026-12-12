@@ -103,8 +103,9 @@ export const runFinContainerEdgeRuby = async (context, args, cwd) => {
  * @param options.root - Consumer directory; its gems child must not exist.
  * @param options.archive - Original gem file.
  * @param options.archiveSha256 - Package-set digest of that gem.
+ * @param [options.installByName] - Optional stock resolver, checked against the same archive-derived file closure.
  */
-export const installFinContainerEdgeRuby = async ({ command, gemCommand, root, archive, archiveSha256 }) => {
+export const installFinContainerEdgeRuby = async ({ command, gemCommand, root, archive, archiveSha256, installByName }) => {
 	const gems = join(root, "gems");
 	await assert.rejects(lstat(gems), { code: "ENOENT" }, "refuse any pre-existing Ruby GEM_HOME");
 	assert.match(archiveSha256, /^[a-f0-9]{64}$/u);
@@ -135,8 +136,10 @@ export const installFinContainerEdgeRuby = async ({ command, gemCommand, root, a
 		, receiptBytes: original.receipt, interpreter: Object.freeze(interpreter)
 		, files: Object.freeze(Object.fromEntries(Object.entries(files).map(([path, entry]) => [path, Object.freeze(entry)])))
 		, expectedSha256: sha256(canonicalJson(files)) });
-	await runCopied(command, ["--disable-gems", gemCommand, "install", "--norc", archive, "--local", "--install-dir", gems, "--no-document", "--ignore-dependencies"], root, environment(gems));
+	const runGem = (args, cwd) => runCopied(command, ["--disable-gems", gemCommand, ...args], cwd, environment(gems));
+	const resolution = installByName ? await installByName({ root, gems, archive, archiveSha256, runGem }) : null;
+	if(!installByName) await runGem(["install", "--norc", archive, "--local", "--install-dir", gems, "--no-document", "--ignore-dependencies"], root);
 	assert.equal(sha256(await readFile(archive)), archiveSha256, "Ruby gem changed during installation");
 	await verifyFinContainerEdgeRubyEnvironment(context);
-	return { context, run: (args, cwd) => runFinContainerEdgeRuby(context, args, cwd) };
+	return { context, run: (args, cwd) => runFinContainerEdgeRuby(context, args, cwd), ...(installByName ? { resolution } : {}) };
 };
