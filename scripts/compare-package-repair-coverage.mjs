@@ -11,7 +11,7 @@ import {repairedProofControlPositions} from "./lib/repaired-proof-control.mjs";
 import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
 import {repairedRecursiveReceiptPositions} from "./lib/repaired-portable-recursive-receipt.mjs";
 import {repairedNamedReceiptPositions} from "./lib/repaired-npm-client-observations.mjs";
-import {verifiedRepairedNugetCases} from "./lib/repaired-system-receipts.mjs";
+import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repaired-system-receipts.mjs";
 import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {sha256} from "../src/capsule/node.mjs";
@@ -31,6 +31,7 @@ current.push(...repairedRecursiveReceiptPositions(JSON.parse(recursive)));
 const npm=await readFile(new URL("npm-named-corpus.json",evidence));assert.equal(sha256(npm),"319b77ca120be3c7c3478aa476d94dc3277eb3a1a51fc366965aa6e64b845e17");
 current.push(...repairedNamedReceiptPositions(await readFile(new URL("npm-original-corpus.json",evidence)),JSON.parse(npm)));
 current.push(...verifiedRepairedNugetCases(await readFile(new URL("nuget-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/nuget-corpus-hosted.json",evidence))));
+current.push(...verifiedRepairedCargoCases(await readFile(new URL("cargo-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/cargo-corpus-hosted.json",evidence))));
 for(const suite of Object.keys(repairedPortableReceipts))
 	current.push(...verifiedPortableRepairCases(suite,await readFile(new URL("portable-"+suite+".json",evidence))));
 for(const [file,parent,pin,field] of [

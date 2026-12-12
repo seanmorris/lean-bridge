@@ -136,7 +136,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-With the JVM, Workshop, portable and NuGet receipts, **2,112 of 6,698 installed cases** are verified on the repaired release. Of the 4,586 still needed, 3,674 passed on the earlier release only and 912 have no verified result on either. All 34 compiler-only controls passed separately.
+**2,332 of 6,698 installed cases** are verified on the repaired release. Of the 4,366 still needed, 3,454 passed on the earlier release only and 912 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -174,6 +174,8 @@ node scripts/check-successor-system-corpus.mjs rust "$PRODUCT" "$scratch/cargo.j
 ```
 
 The verifier compiles the original callers and checks that the compiler rejects each original invalid program at the expected source with the expected diagnostic. It deletes the consumer sources and registry, then runs both binaries before and after moving them. Use `--cargo-restore-control` with the earlier checkout instead of the repair flag and IDs to rehearse that process; a historical rehearsal does not count as repaired coverage.
+
+The [independently restored Cargo receipt](cargo-corpus-hosted.json) adds **220 installed Rust cases**. Both routes passed the original valid and boundary clients, and rustc rejected all 30 distinct invalid programs on each route. The six crate archives and the original caller observations match the earlier product.
 
 ## Rehearsing the RubyGems install
 

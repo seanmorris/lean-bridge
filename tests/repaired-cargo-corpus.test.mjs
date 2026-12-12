@@ -5,11 +5,21 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {cargoCorpusInputs,cargoNegativeSources,compareCargoInstalls} from "../scripts/lib/repaired-cargo-corpus.mjs";
-import {repairedCargoLane,repairedNugetLane,systemLanes} from "../scripts/lib/successor-system-corpus.mjs";
+import {repairedCargoLane,repairedNugetLane,systemCorpusClaims,systemLanes} from "../scripts/lib/successor-system-corpus.mjs";
+import {verifiedRepairedCargoCases} from "../scripts/lib/repaired-system-receipts.mjs";
 
 const path="docs/evidence/successor-c601940/cargo-corpus-hosted.json",raw=readFileSync(new URL("../"+path,import.meta.url));
 assert.equal(sha256(raw),"41a824ab63f9a6b2f1665efabb54b7d438d29a458577b21332a9449c48ecdd6e");const old=JSON.parse(raw);
 const file=path=>execFileSync("git",["show",old.product+":"+path],{cwd: new URL("../",import.meta.url),encoding: "utf8"});
+test("all six real registry installs verify 220 Rust positions and compare each original archive",()=>{
+	const v=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/cargo-corpus-hosted.json",import.meta.url)),r=JSON.parse(v);
+	const ids=verifiedRepairedCargoCases(v,raw);assert.equal(ids.length,220);assert.ok(ids.every(id=>id.startsWith("rust/")));assert.deepEqual(ids,r.positions);
+	assert.equal(r.earlierDeliveries.rows.length,6);assert.ok(r.earlierDeliveries.rows.every(d=>d.earlierArchive===d.repairedArchive&&!d.changed.length));
+	assert.throws(()=>verifiedRepairedCargoCases(raw,v));assert.throws(()=>verifiedRepairedCargoCases(v,v));
+	const lane=repairedCargoLane(r.hosted.run,r.hosted.job);
+	for(const change of [x=>{delete x.named.callables["reviewed-ir"];},x=>{x.installs.compounds["ordinary-source"].rejected.pop();},x=>{x.installs["structured-callables"]["reviewed-ir"].resolution.requested=[];}])
+	{const bad=structuredClone(r);change(bad);assert.throws(()=>systemCorpusClaims("rust",bad,lane));}
+});
 for(const [suite,stem] of [["callables","callable"],["compounds","compound"],["structured-callables","structured-callable"]])
 	test(suite+" replays the original Rust caller and all its rejected programs, not just diagnostic codes",()=>{
 		const rows=old.results[suite],{source,example}=cargoCorpusInputs(suite,file),helper=file("tests/helpers/rust-"+stem+"-install.mjs");
