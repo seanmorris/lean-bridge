@@ -2,10 +2,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
-import {historicalOwnerInstalls} from "../scripts/lib/repaired-owner-inventory.mjs";
+import {historicalOwnerInstalls,repairedOwnerPositions} from "../scripts/lib/repaired-owner-inventory.mjs";
 import {checkOwnerInstalls} from "../scripts/lib/repaired-owner-installs.mjs";
 import {verifiedOwnershipPositions} from "../scripts/lib/successor-owned-native.mjs";
 const raw=p=>readFile(new URL("../docs/evidence/"+p+".json",import.meta.url));
+test("repaired ownership qualifies only its 28 distinct cases from the new build and fresh installed runs",async()=>{
+	const [old,controls,buf]=await Promise.all(["successor-c601940/native-ownership-hosted","package-repair-f3376a0/native-ownership-install-controls","package-repair-f3376a0/native-ownership"].map(raw));
+	const r=JSON.parse(buf),check=(v,existing=new Set())=>repairedOwnerPositions(old,controls,v,existing);
+	const {positions,deliveries}=check(r);assert.equal(positions.length,28);assert.equal(deliveries.length,8);
+	assert.ok(deliveries.every(p=>p.earlier===p.repaired&&!p.runtimeChanged));assert.throws(()=>check(r,new Set([positions[0]])));
+	for(const edit of [v=>{v.hosted.upload=JSON.parse(old).hosted.upload;},v=>{v.independent[0].trial=v.independent[4].trial;},v=>{v.builds.second=v.builds.first;}])
+	{
+		const bad=structuredClone(r);edit(bad);assert.throws(()=>check(bad));
+	}
+});
 test("original ownership clients require all eight SDKs, both linkers, unchanged moved binaries and exercised C++ sanitizers",async()=>{
 	const previous=await raw("successor-c601940/native-ownership-hosted"),buf=await raw("package-repair-f3376a0/native-ownership-install-controls");
 	const old=historicalOwnerInstalls(previous,buf),entries=JSON.parse(buf).independent;
