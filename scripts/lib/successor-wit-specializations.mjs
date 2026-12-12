@@ -46,21 +46,34 @@ export function checkWitSpecialTrial(trial,providers)
  */
 export async function inspectWitSpecialPackage(folder,route,blobs=join(folder,"handoff"))
 {
-	const {expected,reviewed}=specializationSelection(route),tree=witSpecialTrees[route],modelBytes=await readFile(join(folder,"model.json")),model=JSON.parse(modelBytes);
+	const {expected}=specializationSelection(route);
+	return inspectWitValuePackage(folder,route,blobs,{expected,tree: witSpecialTrees[route],config: witSpecialConfig(route),module: "Specialized",lean: witSpecialLean,name: "specialized",contract: specializedApplications});
+}
+/**
+ * Verify the compiler inputs and nested files of an ordinary Wasmtime SDK, independently of the downstream program.
+ *
+ * @param folder - Compiler and package evidence.
+ * @param route - Author path.
+ * @param blobs - Directory containing the original archives.
+ * @param spec - Pinned source, package coordinates and independently supplied API.
+ */
+export async function inspectWitValuePackage(folder,route,blobs,spec)
+{
+	const {expected,tree,name}=spec,stem=name+"-1.0.0-wit-wasi",modelBytes=await readFile(join(folder,"model.json")),model=JSON.parse(modelBytes);
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(folder,"handoff/package-set-receipt.json"),artifactRoot: blobs});
 	assert.equal(modelBytes.toString(),canonicalJson(model));const si=model.sourceIdentity,ir=model.bindingIr;
-	assert.deepEqual([si.sourceTreeSha256,receipt.source.treeSha256,si.exportConfigurationSource,si.reviewedBindingIr?.source??null],[tree,tree,canonicalJson(witSpecialConfig(route)),reviewed?canonicalJson(expected):null]);
-	assert.deepEqual(si.modules.filter(m=>m.module==="Specialized").map(m=>m.source.sha256),[witSpecialLean]);
-	const contract=specializedApplications(ir);assert.deepEqual(contract,specializedApplications(expected));assert.equal(model.bindingIrSha256,hashBindingIr(ir));
+	assert.deepEqual([si.sourceTreeSha256,receipt.source.treeSha256,si.exportConfigurationSource,si.reviewedBindingIr?.source??null],[tree,tree,canonicalJson(spec.config),route==="reviewed-ir"?canonicalJson(expected):null]);
+	assert.deepEqual(si.modules.filter(m=>m.module===spec.module).map(m=>m.source.sha256),[spec.lean]);
+	const contract=spec.contract(ir);assert.deepEqual(contract,spec.contract(expected));assert.equal(model.bindingIrSha256,hashBindingIr(ir));spec.checkModel?.(model);
 	assert.equal(receipt.packages.length,1);const [pkg]=receipt.packages,[archive]=pkg.artifacts;
-	assert.deepEqual([pkg.target,pkg.role,pkg.profile,pkg.ecosystem,pkg.name,pkg.version,pkg.requires,pkg.runtimeDelivery,pkg.artifacts.length,archive.path],["wit-wasi","component","native-library-v1","wit-wasi","specialized","1.0.0",[],"embedded",1,"archives/"+witSpecialStem+".tar.gz"]);
-	const files=readClosedPackageTarGz(await readFile(join(blobs,archive.path)),{root: witSpecialStem}),raw=files.get("lean-bridge-package.json"),m=JSON.parse(raw);
+	assert.deepEqual([pkg.target,pkg.role,pkg.profile,pkg.ecosystem,pkg.name,pkg.version,pkg.requires,pkg.runtimeDelivery,pkg.artifacts.length,archive.path],["wit-wasi","component","native-library-v1","wit-wasi",name,"1.0.0",[],"embedded",1,"archives/"+stem+".tar.gz"]);
+	const files=readClosedPackageTarGz(await readFile(join(blobs,archive.path)),{root: stem}),raw=files.get("lean-bridge-package.json"),m=JSON.parse(raw);
 	assert.deepEqual([m.name,m.version,m.ecosystem,m.kind,m.wasmtime,m.glibcMinimumVersion,m.runtimeIdentity,m.bindingIrSha256],[pkg.name,pkg.version,pkg.target,"lean-bridge-ordinary-wit-package","42.0.1","2.38",pkg.runtimeIdentity,model.bindingIrSha256]);
 	assert.deepEqual([...files.keys()].sort(),["lean-bridge-package.json",...Object.keys(m.files)].sort());
 	for(const [p,id] of Object.entries(m.files))
 	{const b=files.get(p);assert.deepEqual(id,{bytes: b.length,sha256: sha256(b)},p);}
 	assert.deepEqual(files.get("share/lean-bridge/component/model.json"),modelBytes);assert.deepEqual(JSON.parse(files.get("share/lean-bridge/component/binding-ir.json")),ir);
-	assert.equal(sha256(files.get("share/lean-bridge/runtime.json")),pkg.runtimeIdentity);assert.equal(sha256(files.get("component/specialized.wasm")),m.componentSha256);
+	assert.equal(sha256(files.get("share/lean-bridge/runtime.json")),pkg.runtimeIdentity);assert.equal(sha256(files.get("component/"+name+".wasm")),m.componentSha256);
 	const document=f=>JSON.parse(files.get(f));
 	const required=[document("share/lean-bridge/component/native-component.json").library,document("share/lean-bridge/native-c-adapter.json").library,document("native-wit-adapter.json").library,"libwasmtime.so","liblean_bridge_native.so","libleanshared.so"];
 	const providers=Object.fromEntries(required.map(n=>[n,m.files["lib/"+n].sha256]));

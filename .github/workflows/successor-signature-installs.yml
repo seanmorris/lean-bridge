@@ -9,26 +9,29 @@ jobs:
       (github.event.ref == format('ci/vo1224-unified-defaults/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-dependent/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-proof-sdk/{0}', github.sha) ||
-       github.event.ref == format('ci/vo1224-unified-specialized-wit/{0}', github.sha))
+       github.event.ref == format('ci/vo1224-unified-specialized-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fixed-fin-wit/{0}', github.sha))
     name: >-
       ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'Proof erasure in C, C++ and Wasmtime' ||
           startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'Closed specializations in Wasmtime' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'Fixed Fin bounds in Wasmtime' ||
           'Optional arguments in C, C++ and Wasmtime' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       HARNESS: >-
-        ${{ (startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') || startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/')) && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' ||
+        ${{ (startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') || startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/')) && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'ca279e6c8af2bb1809e2b45d90982f3bf760d60f' || '4693134eff4216096c854a40baed22df93003307' }}
       LEAN_BRIDGE_SIGNATURE_FAMILY: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'direct-proof-erasure' || 'optional-parameter' }}
       QUALIFIER: >-
         ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'qualify-successor-dependent-sdks.mjs' ||
-            startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'qualify-successor-wit-specializations.mjs' || 'qualify-successor-native-defaults.mjs' }}
+            (startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/')) && 'qualify-successor-wit-specializations.mjs' || 'qualify-successor-native-defaults.mjs' }}
       SUITE: >-
         ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'native-dependent' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'native-proof-sdk' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'fixed-fin-wit' ||
             startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'specialized-wit' || 'native-defaults' }}
       LEAN_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
@@ -88,7 +91,9 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
           ln -s "$PWD/node_modules" ../harness/node_modules
-          node "../verifier/scripts/$QUALIFIER" . ../harness --preflight
+          suite_args=()
+          if [[ "$SUITE" == fixed-fin-wit ]]; then suite_args+=("$SUITE"); fi
+          node "../verifier/scripts/$QUALIFIER" . ../harness --preflight "${suite_args[@]}"
           sudo apt-get update
           sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -107,7 +112,9 @@ jobs:
           export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
-          node "../verifier/scripts/$QUALIFIER" . ../harness "$GITHUB_WORKSPACE/results"
+          suite_args=()
+          if [[ "$SUITE" == fixed-fin-wit ]]; then suite_args+=("$SUITE"); fi
+          node "../verifier/scripts/$QUALIFIER" . ../harness "$GITHUB_WORKSPACE/results" "${suite_args[@]}"
       - name: Retain original SDKs and compiler and consumer records
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
