@@ -22,9 +22,11 @@ import {installSuccessorNpmSetByName} from "./successor-npm-name-install.mjs";
  * @param [options.workshop] - Run the thread-enabled host object fixture, with its dedicated worker and public entry point.
  * @param [options.delivery] - Explicit delivery caller directory and expected observations for a consumer-only Workshop run.
  * @param [options.resolveSource] - Resolve verifier-owned public programs to their files, before their digests are checked.
+ * @param [options.isolatedReact] - Test only the mounted React component in this installation when a terminal guest fault cannot be run twice in one realm. Plain and worker run separately.
  */
-export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false,delivery,resolveSource})
+export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false,delivery,resolveSource,isolatedReact=false})
 {
+	if(isolatedReact)assert.ok(!workshop&&!delivery);
 	if(delivery)assert.equal(workshop,true);
 	const req=createRequire(join(cwd,"package.json")),pw=req("playwright"),{build}=await import(pathToFileURL(req.resolve("vite")).href);
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),{startSiteServer}=await load("site/serve.mjs");
@@ -56,8 +58,9 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 				return null;
 			};
 			const guard=()=>({name: "require-workshop-install",load: checkImport});
-			await build({root: app,configFile: false,envDir: false,publicDir: false,logLevel: "error",plugins: workshop?[guard()]:[],worker: {format: "es",plugins: ()=>workshop?[guard()]:[]},build: {target: "esnext",assetsInlineLimit: 0,minify: false}});
-			if(workshop)for(const name of Object.keys(resolved.packages))assert.ok([...imported].some(id=>id.startsWith(name+"/")),"Unused dependency "+name);
+			const guardImports=workshop||isolatedReact;
+			await build({root: app,configFile: false,envDir: false,publicDir: false,logLevel: "error",plugins: guardImports?[guard()]:[],worker: {format: "es",plugins: ()=>guardImports?[guard()]:[]},build: {target: "esnext",assetsInlineLimit: 0,minify: false}});
+			if(guardImports)for(const name of Object.keys(resolved.packages))assert.ok([...imported].some(id=>id.startsWith(name+"/")),"Unused dependency "+name);
 			const site=join(scratch,kind+"-site"),moved=join(scratch,kind+"-moved");await rename(join(app,"dist"),site);await rm(app,{recursive: true});
 			const assets=async dir=>{
 				const root=join(dir,"assets"),names=(await readdir(root)).filter(f=>f.endsWith(".wasm"));
@@ -67,7 +70,7 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 			const run=dir=>runFiveBrowserEngines(dir,pw,startSiteServer,v=>{
 				if(delivery)
 {delivery.check(kind,v);return;}
-				assert.deepEqual(Object.keys(v).sort(),react?(workshop?["page","react","text","worker"]:["page","react","worker"]):["page","worker"]);
+				assert.deepEqual(Object.keys(v).sort(),react?(isolatedReact?["react"]:workshop?["page","react","text","worker"]:["page","react","worker"]):["page","worker"]);
 			},workshop);
 			const first=await run(site);await rename(site,moved);assert.deepEqual(await assets(moved),hashes);
 			const relocated=await run(moved);assert.deepEqual(relocated,first);

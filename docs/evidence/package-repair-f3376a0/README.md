@@ -549,6 +549,12 @@ node scripts/assemble-repaired-npm-sync-gaps.mjs "$scratch" "$scratch/npm-sync-g
 
 The replay authenticates the original upload and build logs, checks both independent builds, and repeats the installed JavaScript, TypeScript, page, React and worker calls. It requires the original browser engines to have run in CI and those same three engines to run independently.
 
+A [second set of installed callers](pulls-failures.json) verifies 20 separate cases: declared errors and EIO signatures across the same five hosts and two author routes. All four Pulls builds reject an invalid argument before it has an effect, distinguish an error opening the iterator from an error reading it, and accept a valid call afterward. A separate diagnostic Wasm trap retires the runtime; subsequent calls cannot resume it. These checks cover synchronous calls, not asynchronous iterators. To repeat them against the same hosted upload:
+
+```sh
+node scripts/replay-repaired-pulls-failures.mjs --repair "$PRODUCT" "$scratch/pulls-failures.json"
+```
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
