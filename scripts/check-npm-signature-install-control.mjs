@@ -9,6 +9,7 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {npmContractArchive,npmContractSuites} from "./lib/candidate-npm-contracts.mjs";
 import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {replayNamedSignatureConsumers} from "./lib/successor-npm-signature-replay.mjs";
 
 const [checkout,suite,mode,...extra]=process.argv.slice(2);
 assert.ok(["direct-dependent","specializations","fin-callbacks",...Object.keys(npmContractSuites)].includes(suite));
@@ -29,11 +30,17 @@ await withBoundedCandidateArchive({id: h.upload,size_in_bytes: h.bytes,digest: h
 	const scratch=await mkdtemp(join(tmpdir(),"lb-signature-control-"));
 	try
 	{
-		const consumers=await runDependentConsumers({
+		const options={
 			handoff,scratch,load,route,facts,lock,nodeOnly: !mode
 			, specialized: suite==="specializations",fin: suite==="fin-callbacks"
 			, contractSuite: cfg?suite:undefined,contractCaller
-		});
+		};
+		const consumers=await runDependentConsumers(options);
+		if(mode)
+		{
+			const replay=await mkdtemp(join(scratch,"independent-"));
+			await replayNamedSignatureConsumers({...options,scratch: replay},consumers);
+		}
 		for(const [name,profile] of Object.entries(consumers.profiles))
 		{
 			const {direct,packages}=profile.resolved;

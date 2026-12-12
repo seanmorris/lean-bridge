@@ -4,6 +4,8 @@ The npm signature job runs five suites against these exact product sources: host
 
 To check the installer against a previously verified package, run `node scripts/check-npm-signature-install-control.mjs /path/to/c601940 host-null`. Add `--with-browsers` and set `LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit` to run the original public calls in all three engines. These frozen controls do **not** count as successor installs.
 
+After the hosted run finishes, use `node scripts/replay-successor-npm-signature.mjs SUITE RUN_ID JOB_ID /path/to/c601940 receipt.json`. The replay authenticates that suite's upload, verifies both author routes and builds, reinstalls the published names in fresh applications, runs the Node and emitted TypeScript callers, and checks the hosted browser observations. An optional final argument points to a retained original ZIP; its size and SHA-256 must still match GitHub.
+
 [coverage.json](coverage.json) compares the successor to positions that were open on the frozen release, `226b7fe8`. Each position is identified by host, type, author route and use in the public API. Multiple compilers, installation modes or builds can verify the same position; the total counts it once.
 
 To list exactly what still needs evidence, run this from the repository root:

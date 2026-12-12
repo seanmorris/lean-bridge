@@ -20,8 +20,9 @@ import { runStrictNpmCaller } from "./candidate-ts-records.mjs";
  * @param suite - Selected nullable-value or optional-argument fixture.
  * @param cwd - Clean checkout at the exact candidate revision.
  * @param product - Explicit frozen control or successor under qualification.
+ * @param replay - When reading an authenticated successor archive, verify the retained hosted callers separately.
  */
-export async function inspectNpmContract(folder,suite,cwd,product=corpusCandidate)
+export async function inspectNpmContract(folder,suite,cwd,product=corpusCandidate,replay=null)
 {
 	assert.ok([corpusCandidate,successorNpmProduct].includes(product));
 	const cfg=npmContractSuites[suite],git=f=>execFileSync("git",["show",product+":"+f],{cwd}),caller=git("tests/fixtures/"+cfg.caller).toString();
@@ -76,11 +77,12 @@ export async function inspectNpmContract(folder,suite,cwd,product=corpusCandidat
 			try
 			{
 				const load=p=>import(pathToFileURL(join(cwd,p)).href);
-				r.named=await runDependentConsumers({
+				const options={
 					handoff: observations[r.path],scratch,load,route: r.path,facts: r
 					, contractSuite: suite,contractCaller: caller
 					, lock: JSON.parse(git("package-lock.json"))
-				});
+				};
+				r.named=replay?await replay(options):await runDependentConsumers(options);
 			}
 			finally
 			{await rm(scratch,{recursive: true});}

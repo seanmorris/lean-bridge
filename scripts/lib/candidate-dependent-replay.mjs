@@ -13,7 +13,9 @@ import {dependentVerifier} from "./candidate-dependent-origin.mjs";
 import {fiveProducers} from "./candidate-five-origin.mjs";
 import {checkSpecializedBrowserResult,specializationFixture,specializationSelection,specializedContract} from "./candidate-specialization.mjs";
 import {npmContractArchive} from "./candidate-npm-contracts.mjs";
-import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {npmSignatureProducer} from "./successor-npm-signature-origin.mjs";
+import {replayNamedSignatureConsumers} from "./successor-npm-signature-replay.mjs";
 import {checkFinBrowserResult,finContract,finFixture,finPackage,finSelection} from "./candidate-npm-fin-callbacks.mjs";
 
 const original=async(root,p)=>{const b=await readFile(join(root,p)),data=JSON.parse(b);assert.equal(b.toString(),canonicalJson(data));return data;};
@@ -39,22 +41,24 @@ export function checkDependentSourcePlan(source,inputs,receiptTree)
  * @param comparison - Hosted comparison parsed from canonical bytes.
  * @param specialized - Select the finite generic fixture, never a dependent Fin parameter.
  * @param fin - Select the bounded callback fixture only for its authenticated producer.
+ * @param successor - Replay the separately pinned component-name-only qualification.
  */
-export async function replayDependentPackages(root,cwd,comparison,specialized=false,fin=false)
+export async function replayDependentPackages(root,cwd,comparison,specialized=false,fin=false,successor=false)
 {
 	assert.ok(!(fin && specialized));
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 	const {dependentSignatureFixture,dependentSignatureSelection}=await load("tests/helpers/dependent-signature-fixture.mjs");
 	const fixture=fin?finFixture:specialized?specializationFixture:dependentSignatureFixture,select=fin?finSelection:specialized?specializationSelection:dependentSignatureSelection;
-	const suite=fin?"fin-callbacks":specialized?"specializations":"direct-dependent",verifier=fin||specialized?fiveProducers["npm-"+suite].verifier:dependentVerifier;
-	assert.deepEqual([comparison.candidate,comparison.verifier],[corpusCandidate,verifier]);
+	const suite=fin?"fin-callbacks":specialized?"specializations":"direct-dependent",verifier=successor?npmSignatureProducer:fin||specialized?fiveProducers["npm-"+suite].verifier:dependentVerifier;
+	const product=successor?successorNpmProduct:corpusCandidate;
+	assert.deepEqual([comparison.candidate,comparison.verifier],[product,verifier]);
 	assert.deepEqual(Object.keys(comparison.routes).sort(),[...dependentPaths].sort());
-	const paths=git("ls-tree","-r","--name-only",corpusCandidate,"--",fixture).toString().trim().split("\n");
-	const sources=Object.fromEntries(paths.map(p=>[p.slice(fixture.length+1),sha256(git("show",corpusCandidate+":"+p))]));assert.deepEqual(sources,comparison.sources);
+	const paths=git("ls-tree","-r","--name-only",product,"--",fixture).toString().trim().split("\n");
+	const sources=Object.fromEntries(paths.map(p=>[p.slice(fixture.length+1),sha256(git("show",product+":"+p))]));assert.deepEqual(sources,comparison.sources);
 	const clientDir="tests/fixtures/candidate-npm-consumers/",callerFile=specialized?"tests/fixtures/specialization-consumers/javascript.mjs":clientDir+suite+".mjs";
 	const verifierFile=p=>execFileSync("git",["show",verifier+":"+p]),caller=sha256(verifierFile(callerFile)),typedCaller=sha256(verifierFile(clientDir+(fin?finPackage:specialized?"specialized":"dependentsignatures")+".ts"));
 	const nodeSource=specialized?sha256(verifierFile(clientDir+"specialized-node.mjs")):undefined;
-	if(specialized) assert.equal(caller,sha256(git("show",corpusCandidate+":"+callerFile)));
+	if(specialized) assert.equal(caller,sha256(git("show",product+":"+callerFile)));
 	const rows=[];
 	for(const route of dependentPaths)
 	{
@@ -86,12 +90,17 @@ export async function replayDependentPackages(root,cwd,comparison,specialized=fa
 		const scratch=await mkdtemp(join(tmpdir(),"lb-direct-dependent-replay-"));const facts=builds[0];
 		try
 		{
-			const local=await runDependentConsumers({handoff: join(dir,"first/handoff"),scratch,load,route,facts,nodeOnly: true,specialized,fin});assert.equal(local.source,caller);
-			if(specialized) assert.equal(local.nodeSource,nodeSource);
-			for(const [profile,x] of Object.entries(local.profiles))
+			const options={handoff: join(dir,"first/handoff"),scratch,load,route,facts,specialized,fin};
+			if(successor)await replayNamedSignatureConsumers({...options,lock: JSON.parse(git("show",product+":package-lock.json"))},c);
+			else
 			{
-				const hosted=c.profiles[profile];assert.equal(x.node,process.version);assert.match(hosted.node,/^v22\.\d+\.\d+$/u);
-				assert.deepEqual({...x,node: hosted.node},hosted);
+				const local=await runDependentConsumers({...options,nodeOnly: true});assert.equal(local.source,caller);
+				if(specialized) assert.equal(local.nodeSource,nodeSource);
+				for(const [profile,x] of Object.entries(local.profiles))
+				{
+					const hosted=c.profiles[profile];assert.equal(x.node,process.version);assert.match(hosted.node,/^v22\.\d+\.\d+$/u);
+					assert.deepEqual({...x,node: hosted.node},hosted);
+				}
 			}
 		}
 		finally
@@ -102,6 +111,7 @@ export async function replayDependentPackages(root,cwd,comparison,specialized=fa
 		{
 			const host=c.profiles[profile];checkDependentBrowserRun(profile,host,facts,fin?checkFinBrowserResult:specialized?(o,p)=>checkSpecializedBrowserResult(o,p,config.reviewed?"reviewed":"ordinary"):undefined);
 			browsers[profile]={digest: sha256(canonicalJson(host)),phases: host.phases.length,engines: Object.fromEntries(host.browser.executions.map(e=>[e.engine,e.observation.hostVersion]))};
+			if(successor)browsers[profile].resolved=host.resolved;
 		}
 		rows.push({route,...facts,contract: contracts[0],source: caller,...specialized?{nodeSource}:{},typed,node: c.profiles["node-javascript"],browsers});
 	}

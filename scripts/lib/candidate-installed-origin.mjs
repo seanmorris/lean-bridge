@@ -118,7 +118,7 @@ export function checkInstalledSuiteOrigin(lane,suite,run,job,a)
 	const step=name=>job.steps.filter(s=>s.name===name).map(s=>s.conclusion);
 	for(const name of [...lane.setup,lane.uploadStep??"Retain "+suite+" originals"]) assert.deepEqual(step(name),["success"]);
 	for(const other of lane.skippedUploads??[]) assert.deepEqual(step("Retain "+other+" originals"),["skipped"]);
-	assert.deepEqual(step(lane.execution),[run.conclusion]);
+	assert.deepEqual(step(lane.execution),[lane.independentSuite===true?"success":run.conclusion]);
 	assert.equal(a.name,installedArtifactName(lane,suite));
 	assert.deepEqual([a.workflow_run.id,a.workflow_run.head_sha,a.expired],[run.id,verifier,false]); assert.match(a.digest,/^sha256:[0-9a-f]{64}$/u);
 	assert.ok(Number.isSafeInteger(a.id) && a.id>0 && Number.isSafeInteger(a.size_in_bytes) && a.size_in_bytes>0 && a.size_in_bytes<=lane.maxMiB*1024**2);
