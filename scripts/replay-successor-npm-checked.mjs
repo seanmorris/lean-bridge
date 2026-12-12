@@ -10,7 +10,7 @@ import {successorNpmProduct as product} from "./lib/candidate-npm-corpus.mjs";
 import {inspectNpmChecked,npmCheckedSuites} from "./lib/candidate-npm-checked.mjs";
 import {checkNamedCallbackClients,namedCallbackInputs} from "./lib/successor-npm-checked-clients.mjs";
 import {npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
-import {checkedNpmLane} from "./lib/successor-npm-checked-origin.mjs";
+import {checkedNpmLane,checkedRegistration} from "./lib/successor-npm-checked-origin.mjs";
 import {namedCallbackPositions} from "./lib/successor-npm-checked-positions.mjs";
 
 const [suite,runId,jobId,checkout,dest,saved,...extra]=process.argv.slice(2);assert.ok(dest && !extra.length);
@@ -22,6 +22,7 @@ if(dest==="--preflight")
 {console.log(suite+": fixed-product callback inputs verified");process.exit(0);}
 const {a,events,job,log}=npmExchangeOriginal(lane,Object.keys(npmCheckedSuites).map(s=>checkedNpmLane(s,run,id)));
 const once=s=>assert.equal(events.filter(v=>v===s).length,1,s),json=async p=>{const raw=await readFile(p),v=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(v));return v;};
+once(checkedRegistration);assert.ok(events.indexOf(checkedRegistration)<events.indexOf(suite+" first started"));
 for(const pass of ["first","second"])once(suite+" "+pass+" started");
 await withBoundedCandidateArchive(a,saved,lane.maxMiB,async folder=>{
 	assert.deepEqual((await readdir(folder)).sort(),["comparison.json","first","named-callbacks.json","second"]);

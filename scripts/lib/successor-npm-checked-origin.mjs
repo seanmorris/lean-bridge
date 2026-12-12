@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {checkedNamedContracts} from "./successor-npm-checked-contract.mjs";
 
-export const checkedNpmProducer="cee680b4fe7d93af6deb27865c68a0aaa50fb17f";
-export const checkedNpmRun=48951015520,checkedNpmJob=150557986690;
+export const checkedNpmProducer="3e555640ada4e9cc3349a7a612aa45e1a0f31bd7";
+export const checkedNpmRun=48953127641,checkedNpmJob=150564799181;
+export const checkedRegistration="Both original tests registered; no acceptance calls ran. Read 2575143 bytes in 20 pinned source-history files.";
 /**
  * Match the requested suite to its own qualification and upload steps in the shared job.
  *
