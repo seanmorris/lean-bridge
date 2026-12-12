@@ -8,10 +8,11 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {checkTicketBrowser,checkTicketReport,ticketContract,ticketFiles,ticketSuites} from "./lib/candidate-ticket.mjs";
 
-const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout && dest && !extra.length);
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,dest,...extra]=successor?args.slice(1):args;assert.ok(checkout && dest && !extra.length);
 const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 const git=(...xs)=>execFileSync("git",xs,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),req=createRequire(join(cwd,"package.json")),pw=req("playwright");

@@ -1,0 +1,119 @@
+name: Installed npm exchange and callable fields on the unified candidate
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-npm-exchange/{0}', github.sha)
+    name: Installed successor Ticket and callable fields in five npm hosts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_NUM_THREADS: "1"
+      EMCC_CORES: "2"
+      LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+      LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier without retained evidence
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /site/
+      - name: Check out the exact product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - uses: cachix/install-nix-action@v31
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned tools and check the public exchange callers
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          for suite in ticket tariff application-callbacks; do
+            bash ../verifier/scripts/run-successor-npm-exchange.sh "$suite" --preflight
+          done
+          bash scripts/bootstrap-toolchains.sh
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Build the locked engine and shared Wasm runtime once
+        id: engine
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          nix build .#component-build-engine --out-link build/locked-lake-engine
+          test -x "$LEAN_BRIDGE_LAKE_ENGINE"
+          bash scripts/build-lean-link-spike.sh
+          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Qualify ticket from installed npm packages
+        id: ticket
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        timeout-minutes: 85
+        run: bash ../verifier/scripts/run-successor-npm-exchange.sh ticket
+      - name: Retain ticket builds and public-name calls
+        if: ${{ !cancelled() && steps.ticket.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-ticket-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: npm-exchange/ticket/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Qualify tariff from installed npm packages
+        id: tariff
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        timeout-minutes: 85
+        run: bash ../verifier/scripts/run-successor-npm-exchange.sh tariff
+      - name: Retain tariff builds and public-name calls
+        if: ${{ !cancelled() && steps.tariff.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-tariff-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: npm-exchange/tariff/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Qualify application-callbacks from installed npm packages
+        id: application_callbacks
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        timeout-minutes: 85
+        run: bash ../verifier/scripts/run-successor-npm-exchange.sh application-callbacks
+      - name: Retain application-callbacks builds and public-name calls
+        if: ${{ !cancelled() && steps.application_callbacks.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-application-callbacks-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: npm-exchange/application-callbacks/
+          retention-days: 30
+          if-no-files-found: error

@@ -5,6 +5,7 @@ import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 import {parseNpmPackageCoordinate,verifyComponentPackageReceipt} from "../../src/release/component-package-receipt.mjs";
+import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
 
@@ -20,10 +21,50 @@ export async function installSuccessorNpmByName(app,dir,pkg,react)
 {
 	const receiptPath=join(dir,"component-package-receipt.json");
 	await verifyComponentPackageReceipt({receiptPath});
-	const receipt=JSON.parse(await readFile(receiptPath)),packages=[];
-	for(const item of [receipt.package,receipt.runtime])
+	const receipt=JSON.parse(await readFile(receiptPath));
+	const entries=[receipt.package,receipt.runtime].map(item=>({...parseNpmPackageCoordinate(item.package),archive: item.archive,sha256: item.sha256}));
+	return installPair(app,dir,pkg,entries,react);
+}
+/**
+ * Resolve an authenticated npm-only package set by its component name, not its two tarball paths.
+ *
+ * @param app - Empty application directory.
+ * @param dir - Unmodified publisher handoff.
+ * @param pkg - Expected public application dependency.
+ * @param [react] - Locked framework packages for an application that actually uses React.
+ */
+export async function installSuccessorNpmSetByName(app,dir,pkg,react)
+{
+	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(dir,"package-set-receipt.json")});
+	assert.deepEqual([receipt.packages.length,receipt.profiles.length,result.archives],[2,1,2]);
+	const [component,runtime]=["component","runtime"].map(role=>{
+		const matches=receipt.packages.filter(p=>p.role===role);assert.equal(matches.length,1);return matches[0];
+	});
+	const expectedRuntime="@lean-bridge/runtime";
+	assert.deepEqual([component.name,runtime.name,component.runtimeDelivery,runtime.runtimeDelivery],[pkg,expectedRuntime,"dependency","provided"]);
+	assert.deepEqual(component.requires,[{ecosystem: "npm",name: expectedRuntime,version: runtime.version}]);assert.deepEqual(runtime.requires,[]);
+	const entries=[component,runtime].map(p=>{
+		assert.deepEqual([p.ecosystem,p.target,p.profile,p.runtimeIdentity,p.artifacts.length],["npm","npm",receipt.profiles[0].id,receipt.profiles[0].runtimeIdentity,1]);
+		return {name: p.name,version: p.version,archive: p.artifacts[0].path,sha256: p.artifacts[0].sha256};
+	});
+	return installPair(app,dir,pkg,entries,react);
+}
+
+/**
+ * Load only the validated, named artifacts; installer checks installed files against these archives.
+ *
+ * @param app - Empty downstream project.
+ * @param dir - Directory containing the verified receipt.
+ * @param pkg - Direct component name.
+ * @param entries - Ordered component/runtime descriptors from the verified receipt.
+ * @param react - Optional locked framework feed.
+ */
+async function installPair(app,dir,pkg,entries,react)
+{
+	const packages=[];
+	for(const item of entries)
 	{
-		const {name,version}=parseNpmPackageCoordinate(item.package),bytes=await readFile(join(dir,item.archive));
+		const {name,version}=item,bytes=await readFile(join(dir,item.archive));
 		assert.equal(sha256(bytes),item.sha256);
 		const files=readClosedPackageTarGz(bytes,{root: "package",maxInput: 24<<20,maxBytes: 72<<20});
 		const manifest=JSON.parse(files.get("package.json"));assert.deepEqual([manifest.name,manifest.version],[name,version]);

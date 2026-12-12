@@ -20,8 +20,9 @@ const sum=async path=>sha256(await readFile(path));
  * @param files - Trusted suite's candidate-relative client paths.
  * @param threaded - Start the original file entry point so pthread workers do not inherit eval-mode flags.
  * @param resolveSource - Locate an authenticated caller supplied by the candidate or by a separately pinned verifier.
+ * @param installByName - Optional closed-feed installation; the application requests only the named component.
  */
-export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,threaded=false,resolveSource=p=>join(cwd,"tests/fixtures",p))
+export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,threaded=false,resolveSource=p=>join(cwd,"tests/fixtures",p),installByName)
 {
 	const {receipt: {packages},result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 	assert.equal(result.receiptSha256,report.receiptSha256);
@@ -30,8 +31,17 @@ export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,thr
 	const scratch=await mkdtemp(join(tmpdir(),"lb-five-replay-")),app=join(scratch,"installed"),moved=join(scratch,"relocated");
 	try
 	{
-		await mkdir(app);await writeFile(join(app,"package.json"),'{"private":true,"type":"module"}');
-		execFileSync("npm",["install","--offline","--ignore-scripts","--no-fund","--no-audit","--cache",join(scratch,"empty-cache"),...packages.map(p=>join(handoff,p.artifacts[0].path))],{cwd: app,env: {...process.env,npm_config_offline: "true"}});
+		await mkdir(app);let resolved;
+		if(installByName)
+		{
+			const component=packages.find(p=>p.role==="component");resolved=await installByName(app,handoff,component.name);
+			assert.deepEqual(resolved.direct,{[component.name]: component.version});
+		}
+		else
+		{
+			await writeFile(join(app,"package.json"),'{"private":true,"type":"module"}');
+			execFileSync("npm",["install","--offline","--ignore-scripts","--no-fund","--no-audit","--cache",join(scratch,"empty-cache"),...packages.map(p=>join(handoff,p.artifacts[0].path))],{cwd: app,env: {...process.env,npm_config_offline: "true"}});
+		}
 		for(const [name,path] of Object.entries(files)) if(!["page.mjs","worker.mjs"].includes(name))
 		{
 			const src=resolveSource(path);assert.equal(await sum(src),report.sourceHashes[name],name);
@@ -43,7 +53,7 @@ export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,thr
 		const call=path=>{const node=JSON.parse(threaded?run(path,"object-node.mjs"):run(path,"--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'));
 			const typed=JSON.parse(run(path,"typed.mjs"));assert.deepEqual([node,typed],[report.node,report.typescript]);return {node,typed};};
 		const installed=call(app);await rename(app,moved);assert.deepEqual(call(moved),installed);
-		return {emitted,relocated: true,...installed};
+		return {emitted,relocated: true,...installed,...installByName?{resolved}:{}};
 	}
 	finally
 	{await rm(scratch,{recursive: true});}
