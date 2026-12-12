@@ -10,13 +10,16 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {checkCpanResolution} from "./lib/successor-perl-corpus.mjs";
-import {perlDirectTicketContract,perlTariffProducer,successorPerlTariffPositions} from "./lib/successor-perl-tariff.mjs";
+import {perlDirectTicketContract,perlTariffProducer,repairedPerlTariffProducer,successorPerlTariffPositions} from "./lib/successor-perl-tariff.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkPerlTariffBuilds,compareTariffInstall,repairedTariffPositions} from "./lib/repaired-perl-tariff.mjs";
+import {runTariffConsumer} from "./lib/repaired-perl-corpus-worker.mjs";
 import {namedCandidateUploads} from "./lib/candidate-callback-upload-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {perlProofConfigs,perlProofModes} from "./lib/candidate-perl-proof.mjs";
 import {qualifyPerlTracePair,verifiedPerlDistribution} from "./lib/candidate-perl-proof-install-check.mjs";
 import {perlTariffClients,perlTariffModule,perlTariffSites,checkTariffRuntime,tariffOptions,tariffHash} from "./lib/candidate-perl-tariff.mjs";
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,destination,...rest]=successor?args.slice(3):args;assert.ok(checkout&&destination&&!rest.length);
 const out=resolve(destination),cwd=await realpath(checkout);process.chdir(cwd);
 const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",candidate+":"+p);
@@ -29,6 +32,7 @@ const lane={tag:"perl-tariff",run:48329192092,job:148392605689,verifier:"04d252d
 	setup:["Check out the verifier","Check out the immutable candidate","Check immutable inputs and install pinned Lean","Verify or build four version and threading combinations"],
 	execution:"Build twice and run the four original Perl applications before and after relocation"};
 if(successor)Object.assign(lane,{tag:"unified-perl-tariff",artifactStem:"perl-tariff",artifactProduct:candidate,run:Number(args[1]),job:Number(args[2]),verifier:perlTariffProducer,title:"Stock CPAN Tariff functions and Ticket exchanges on four successor Perl ABIs"});
+if(repair)Object.assign(lane,{tag:"repaired-perl-tariff",verifier:repairedPerlTariffProducer,title:"Install repaired Tariff through stock CPAN on four Perl ABIs"});
 assert.ok([lane.run,lane.job].every(n=>Number.isSafeInteger(n)&&n>0));
 const authors={};
 for(const route of routes){
@@ -50,9 +54,14 @@ if(successor){
 const json=async path=>{const b=await readFile(path),x=JSON.parse(b);assert.equal(b.toString(),canonicalJson(x));return x;};
 const result=await withBoundedCandidateArchive(uploads.control,null,16,async control=>{
 	const c=await json(join(control,"comparison.json")),paths=["comparison.json"],facts={},directTickets={},rows=new Map();
+	const independent={},bins=repair?await realpath(process.env.LEAN_BRIDGE_CPAN_TOOLCHAINS):null;
 	const resolver={packages:{},reports:{},tools:events.filter(e=>/^[0-9a-f]{64}  (?:\/usr\/bin\/cpanm|\/usr\/share\/perl5\/App\/cpanminus\/script\.pm)$/u.test(e))};
 	assert.deepEqual([c.candidate,c.verifier,c.clients],[candidate,lane.verifier,Object.fromEntries(Object.entries(clients).map(([k,b])=>[k,sha256(b)]))]);
 	assert.deepEqual(c.facts.first,c.facts.second);
+	if(repair){
+		checkPerlTariffBuilds(c.captures,c.facts);
+		assert.deepEqual(events.filter(e=>e.startsWith("Tariff captured ")),c.captures.map(v=>["Tariff captured",v.pass,v.route,tariffHash(v)].join(" ")));
+	}
 	for(const key of keys.slice(1)){
 		const [build,route]=key.split("-"),f=c.facts[build][route];
 		await withBoundedCandidateArchive(uploads[key],null,200,async pack=>{
@@ -95,7 +104,14 @@ const result=await withBoundedCandidateArchive(uploads.control,null,16,async con
 					resolver.reports[row.resolution]=resolution;
 					assert.deepEqual(events.filter(s=>s.startsWith("perl-interpreter "+configuration+" ")),["perl-interpreter "+configuration+" "+row.interpreter.executableSha256]);
 				}
-				assert.ok(!rows.has(d));rows.set(d,{pass,route,configuration,mode,interpreter:row.interpreter.executableSha256,files:row.files,traces:row.traces,execution:tariffHash(row.cold),report:tariffHash(row),...successor?{resolution:row.resolution}:{}});
+				if(repair){
+					const id=[route,configuration,mode].join("/");
+					if(pass==="first"){
+						assert.ok(!Object.hasOwn(independent,id));independent[id]=runTariffConsumer(cwd,pack,configuration,mode,bins,f.receipt);
+					}
+					compareTariffInstall(independent[id],row,receipt.packages,f.receipt);
+				}
+				assert.ok(!rows.has(d));rows.set(d,{pass,route,configuration,mode,interpreter:row.interpreter.executableSha256,files:row.files,traces:row.traces,execution:tariffHash(row.cold),report:tariffHash(row),...successor?{resolution:row.resolution}:{},...repair?{observed:row.cold,identity:row.interpreter.identity}:{}});
 			}
 		});facts[route]=f;
 		console.log("Verified "+key+" CPAN Tariff archives and their installed applications");
@@ -109,8 +125,10 @@ const result=await withBoundedCandidateArchive(uploads.control,null,16,async con
 	}
 	const comparison=tariffHash(c);checks.push("Verified two CPAN Tariff releases and all 32 installed applications: "+comparison);
 	assert.deepEqual(events.filter(s=>/^(first|second)\/(ordinary|reviewed) 5\.|^Verified two CPAN Tariff releases/u.test(s)),checks);
-	assert.deepEqual(await nativeArtifactPaths(control),paths.sort());return {comparison,facts,observations,clients:c.clients,...successor?{resolver,directTickets}:{}};
+	assert.deepEqual(await nativeArtifactPaths(control),paths.sort());
+	if(repair)assert.equal(Object.keys(independent).length,16);
+	return {comparison,facts,observations,clients:c.clients,...successor?{resolver,directTickets}:{},...repair?{captures:c.captures,independent}:{}};
 });
-const record={schemaVersion:1,scope:successor?"successor-stock-cpan-tariff":"installed-cpan-tariff",candidate,verifier:lane.verifier,...result,
+const record={schemaVersion:1,scope:repair?"repaired-stock-cpan-tariff":successor?"successor-stock-cpan-tariff":"installed-cpan-tariff",candidate,verifier:lane.verifier,...result,
 	hosted:{run:lane.run,job:lane.job,attempt:1,uploads:pins},log:sha256(log)};
-const compact=canonicalJson(record);if(successor)successorPerlTariffPositions(JSON.parse(compact));await writeFile(out,compact,{flag:"wx"});console.log("Verified original CPAN Tariff evidence: "+sha256(compact));
+const compact=canonicalJson(record);if(repair)await repairedTariffPositions(JSON.parse(compact));else if(successor)successorPerlTariffPositions(JSON.parse(compact));await writeFile(out,compact,{flag:"wx"});console.log("Verified original CPAN Tariff evidence: "+sha256(compact));

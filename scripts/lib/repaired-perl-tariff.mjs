@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {sha256} from "../../src/capsule/node.mjs";
 import {successorPerlTariffPositions} from "./successor-perl-tariff.mjs";
+import {assertCheckedRecordPerlIdentity} from "../../tests/helpers/checked-record-perl-install.mjs";
+import {checkCpanResolution} from "./successor-perl-corpus.mjs";
+import {checkTariffRuntime,perlTariffModule,tariffHash} from "./candidate-perl-tariff.mjs";
 /** Load the authenticated earlier four-ABI/two-mode contract without granting it any repaired credit. */
 export async function perlTariffControl()
 {
@@ -29,4 +32,66 @@ export function checkPerlTariffBuilds(captures,facts)
 		assert.deepEqual([c.targets,c.cache,c.receipt,c.component,c.runtime],[["cpan"],{policy:"off",directory:null},f.receipt,f.packages.component.archive,f.packages.runtime.archive]);
 	}
 	return [...roots];
+}
+/**
+ * Compare real application observations across independently installed hosts. Only host ABI fields and the
+ * hash of that host's XS installation receipt are host-specific; ownership and rejection results must agree.
+ *
+ * @param local - Fresh component-only CPAN installation and calls from the selected interpreter.
+ * @param row - Authenticated primary observations for its configuration and forced mode.
+ * @param packages - The original two distributions.
+ * @param receipt - Verified package-set identity.
+ */
+export function compareTariffInstall(local,row,packages,receipt)
+{
+	const {configuration,mode}=row;
+	assert.deepEqual([local.receipt,local.configuration,local.mode,local.caller],[receipt,configuration,mode,row.caller]);
+	assert.equal(local.interpreter.configuration,configuration);assertCheckedRecordPerlIdentity(configuration,local.interpreter.identity);
+	checkTariffRuntime(local.observed,local.interpreter.identity);checkTariffRuntime(row.cold,row.interpreter.identity);
+	assert.deepEqual(row.cold,row.relocated);
+	assert.equal(tariffHash(local.observed),local.relocated,"independent execution after relocation");
+	const business=r=>{
+		const {version,arch,threads,installReceiptSha256,...fields}=r.fields;
+		return {...r,fields};
+	};
+	assert.deepEqual(business(local.observed),business(row.cold));
+	checkCpanResolution(local.resolution,packages,perlTariffModule,local.tools);
+	for(const p of packages)
+	{
+		const trace=local.traces[p.role];assert.deepEqual([trace.archive,trace.operation],[p.artifacts[0].sha256,mode==="build-xs"?"generated-xs-only":"prebuilt-xs"]);
+		assert.match(trace.receipt,/^[a-f0-9]{64}$/u);assert.match(trace.trace,/^[a-f0-9]{64}$/u);
+	}
+	assert.match(local.interpreter.executableSha256,/^[a-f0-9]{64}$/u);assert.match(local.files,/^[a-f0-9]{64}$/u);
+}
+/**
+ * Reconstruct the authenticated comparison from individual executions. The second host must
+ * agree with both builds on every application result, not just on the selected XS operation.
+ *
+ * @param r - The repaired primary release plus the 16 independently installed applications.
+ */
+export async function repairedTariffPositions(r)
+{
+	const positions=successorPerlTariffPositions(r,true),prior=await perlTariffControl();
+	assert.deepEqual([r.hosted.run,r.hosted.job],[49024854729,150794872435]);
+	assert.deepEqual(positions,successorPerlTariffPositions(prior));
+	for(const route of ["ordinary","reviewed"])assert.deepEqual(r.facts[route].identity,prior.facts[route].identity);
+	const facts={first:r.facts,second:r.facts},installs={first:{ordinary:[],reviewed:[]},second:{ordinary:[],reviewed:[]}},seen=new Set(),interpreters=new Map();
+	checkPerlTariffBuilds(r.captures,facts);
+	for(const x of r.observations)
+	{
+		const {pass,route,configuration,mode,files,traces,resolution}=x,caller=r.clients["tariff-fields.pl"];
+		const id=[route,configuration,mode].join("/"),local=r.independent[id];
+		assert.ok(local,id);seen.add(id);assertCheckedRecordPerlIdentity(configuration,x.identity);
+		const row={configuration,mode,files,traces,resolution,caller,interpreter:{configuration,identity:x.identity,executableSha256:x.interpreter},cold:x.observed,relocated:x.observed};
+		assert.equal(tariffHash(x.observed),x.execution,id);assert.equal(tariffHash(row),x.report,id);
+		compareTariffInstall(local,row,r.resolver.packages[route],r.facts[route].receipt);
+		if(interpreters.has(configuration))assert.equal(interpreters.get(configuration),local.interpreter.executableSha256);
+		else interpreters.set(configuration,local.interpreter.executableSha256);
+		installs[pass][route].push(x.report);
+	}
+	assert.deepEqual(Object.keys(r.independent).sort(),[...seen].sort());
+	assert.deepEqual([seen.size,new Set(interpreters.values()).size],[16,4]);
+	const {candidate,verifier,clients,captures}=r;
+	assert.equal(tariffHash({candidate,verifier,clients,facts,installs,captures}),r.comparison);
+	return positions;
 }

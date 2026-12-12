@@ -6,8 +6,10 @@ import {installedPerlTariffPositions} from "./candidate-perl-tariff-cells.mjs";
 import {perlTariffModule} from "./candidate-perl-tariff.mjs";
 import {checkCpanResolution} from "./successor-perl-corpus.mjs";
 import {managedExchangeContract} from "./candidate-exchange-placements.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const perlTariffProducer="55e646acd4c08a48c1c469721824b6120b8260ce";
+export const repairedPerlTariffProducer="d34f619632956590790326b2831372ccfd5acf75";
 /**
  * Verify public calls on the Ticket itself, distinct from the callback argument and callback result.
  *
@@ -32,10 +34,11 @@ export function perlDirectTicketContract(ir,program)
  * Join each stock-CPAN installation to its route's original linked package set.
  *
  * @param r - Authenticated successor receipt, including both independent builds.
+ * @param repair - Use the distinct current product and its own tagged producer.
  */
-export function successorPerlTariffPositions(r)
+export function successorPerlTariffPositions(r,repair=false)
 {
-	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.hosted.attempt],[1,"successor-stock-cpan-tariff",successorNpmProduct,perlTariffProducer,1]);
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.hosted.attempt],[1,repair?"repaired-stock-cpan-tariff":"successor-stock-cpan-tariff",repair?workshopPackageProduct:successorNpmProduct,repair?repairedPerlTariffProducer:perlTariffProducer,1]);
 	assert.ok([r.hosted.run,r.hosted.job].every(n=>Number.isSafeInteger(n)&&n>0));
 	const pins=r.hosted.uploads;assert.deepEqual(Object.keys(pins).sort(),["control","first-ordinary","first-reviewed"]);
 	assert.equal(new Set(Object.values(pins).map(p=>p.upload)).size,3);
