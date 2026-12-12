@@ -17,4 +17,5 @@ for(const [suite,{hosted}] of Object.entries(repairedNativeSitePins))
 			const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedSitePositions(copy,suite,lane));
 		}
 		const wrong=structuredClone(r);wrong.hosted.upload++;await assert.rejects(installedNativeSiteInventory(suite,canonicalJson(wrong),new Set()));
+		if(suite==="specializations"){const copy=structuredClone(r);delete copy.installs[0].controls;await assert.rejects(repairedSitePositions(copy,suite,lane));}
 	});

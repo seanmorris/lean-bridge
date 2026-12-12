@@ -570,6 +570,10 @@ The [C/C++ nested-record job](https://github.com/seanmorris/lean-bridge/actions/
 node scripts/check-repaired-native-site-upload.mjs nested-records 49026836366 150801243375 "$scratch/nested-records.json"
 ```
 
+## C and C++ closed specializations
+
+The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49028087530/job/150805299381) built C and C++ SDKs for three kinds of closed signatures: generic, implicit-argument and instance-argument. In the [independent install](native-sites-specializations.json), the C program ran 2,016 checks and C++ ran 2,011 per author route. Each compiler also refused four unsupported names and compiled a valid caller afterward. The public results and the libraries selected after relocation match both hosted builds. This adds **12 installed positions**.
+
 ## Borrowed callbacks and returned closures
 
 The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.
