@@ -19,6 +19,7 @@ export function nativePhpCorpusLane(suite,run,job,repair=false)
 {
 	const expectedUploads=slugs.map(s=>"php-"+s);assert.ok(expectedUploads.includes(suite));
 	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
+	if(repair)assert.deepEqual([run,job],[48976964458,150640560559]);
 	return {...installedSuiteLanes.php
 		, run
 		, job

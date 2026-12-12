@@ -276,9 +276,9 @@ node scripts/check-repaired-composer-inputs.mjs "$PRODUCT"
 node scripts/rehearse-composer-install.mjs "$PRODUCT" callables "$scratch/php-control.json"
 ```
 
-The rehearsal uses an **earlier** verified Composer ZIP. It checks the installer and earns no repaired-release credit. For a successful repaired run, select its first-attempt job, one of the six original suite names, and a fresh output path:
+The rehearsal uses an **earlier** verified Composer ZIP. It checks the installer and earns no repaired-release credit. After the [repaired Composer job](https://github.com/seanmorris/lean-bridge/actions/runs/48976964458/job/150640560559) succeeds, replay one of its six original suite names into a fresh output path:
 
 ```sh
-node scripts/replay-successor-php-native.mjs "$RUN_ID" "$JOB_ID" "$PRODUCT" \
+node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$PRODUCT" \
   php-callables "$scratch/php-callables.json" --repair
 ```

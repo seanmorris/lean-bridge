@@ -15,7 +15,9 @@ test("only the authenticated installation root may vary across Composer replays"
 });
 test("a green historical PHP job or another package is not a repaired consumer",()=>{
 	const suite="php-aliases",old=JSON.parse(earlier).suites.aliases,previous=nativePhpCorpusLane(suite,old.run,old.job);
-	const repaired=nativePhpCorpusLane(suite,old.run,old.job,true);
+	assert.throws(()=>nativePhpCorpusLane(suite,old.run,old.job,true));
+	assert.throws(()=>nativePhpCorpusLane(suite,48976964458,old.job,true));
+	const repaired=nativePhpCorpusLane(suite,48976964458,150640560559,true);
 	assert.notEqual(repaired.verifier,previous.verifier);assert.notEqual(repaired.artifactProduct,previous.artifactProduct);assert.notEqual(repaired.tag,previous.tag);
 	assert.throws(()=>compareComposerDeliveries(earlier,"aliases",old));
 	assert.throws(()=>compareComposerDeliveries(earlier,"variants",{...old,candidate: repaired.artifactProduct}));
