@@ -6,12 +6,13 @@ import {dirname,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {dependentBrowsers,dependentPackage,dependentOutcome,checkDependentBrowserResult,checkDependentBrowserRun} from "./candidate-dependent-contract.mjs";
-import {runStrictNpmCaller,runStrictResolvedNpmCaller} from "./candidate-ts-records.mjs";
+import {runStrictNestedCaller,runStrictNpmCaller,runStrictResolvedNpmCaller} from "./candidate-ts-records.mjs";
 import {installSuccessorNpmByName} from "./successor-npm-name-install.mjs";
 import {checkSpecializedBrowserResult,specializedNode,specializedPackage} from "./candidate-specialization.mjs";
 import {checkFinBrowserResult,finOutcome,finPackage} from "./candidate-npm-fin-callbacks.mjs";
 import {checkFieldOutcome,fieldPackages} from "./candidate-npm-corpus.mjs";
 import {checkedNamedContracts} from "./successor-npm-checked-contract.mjs";
+import {nestedNamedSelection,nestedPackage,nestedSuites} from "./successor-npm-nested-contract.mjs";
 
 const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs",import.meta.url);
 /**
@@ -36,9 +37,12 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 	assert.ok(!(fin && specialized));
 	const contracts={
 		"host-null": ["host-null-demo","checkHostNull",{checks: 39,rejections: 17,positions: 5,nestedOptionDistinct: true}]
+		, "direct-proof": ["direct-proof-erasure","checkDirectProofErasure",{checks: 1005,rejections: 4}]
 		, "optional-parameter": ["optional-parameters","checkOptionalParameters",{checks: 27,rejections: 7}]
 		, ...checkedNamedContracts
 	};
+	const nested=nestedSuites.includes(contractSuite)?nestedNamedSelection(contractSuite,route):null;
+	if(nested)contracts[contractSuite]=[nestedPackage,"checkNestedCheckedRecords",nested.outcome];
 	if(fieldOutcome)
 	{
 		assert.ok(Object.hasOwn(fieldPackages,contractSuite));checkFieldOutcome(contractSuite,fieldOutcome);
@@ -55,7 +59,8 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 	const browsers=nodeOnly ? null : await load("tests/helpers/type-corpus-browser.mjs");
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
 	const receipt=JSON.parse(await readFile(join(handoff,"component-package-receipt.json")));
-	const source=contract?Buffer.from('import { '+contract[1]+' as check } from "./original.mjs";\nexport const executeCorpus = (_request,api) => check(api);\n'):await readFile(fin?new URL("../../tests/fixtures/candidate-npm-consumers/fin-callbacks.mjs",import.meta.url):specialized?new URL("../../tests/fixtures/specialization-consumers/javascript.mjs",import.meta.url):caller);
+	const options=nested?",{resultOnly:"+String(nested.mode==="result-only")+"}":"";
+	const source=contract?Buffer.from('import { '+contract[1]+' as check } from "./original.mjs";\nexport const executeCorpus = (_request,api) => check(api'+options+');\n'):await readFile(fin?new URL("../../tests/fixtures/candidate-npm-consumers/fin-callbacks.mjs",import.meta.url):specialized?new URL("../../tests/fixtures/specialization-consumers/javascript.mjs",import.meta.url):caller);
 	const nodeSource=specialized?await readFile(new URL("../../tests/fixtures/candidate-npm-consumers/specialized-node.mjs",import.meta.url)):source;
 	const trees={};
 	for(const [name,item] of [[pkg,receipt.package],["@lean-bridge/runtime",receipt.runtime]])
@@ -104,7 +109,7 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 		profiles[profile]={browser,phases,...lock?{resolved}:{}};
 		checkDependentBrowserRun(profile,profiles[profile],facts,check);
 	}
-	const typed=lock?await runStrictResolvedNpmCaller(handoff,pkg,installSuccessorNpmByName):await runStrictNpmCaller(handoff,pkg);
+	const typed=nested?await runStrictNestedCaller(handoff,nested.mode,installSuccessorNpmByName):lock?await runStrictResolvedNpmCaller(handoff,pkg,installSuccessorNpmByName):await runStrictNpmCaller(handoff,pkg);
 	assert.deepEqual([typed.receiptSha256,typed.component,typed.runtime,typed.declarationsSha256],[facts.receipt,facts.component,facts.runtime,facts.declarations]);
 	return {source: sha256(source),...contract?{original: sha256(contractCaller)}:{},...specialized?{nodeSource: sha256(nodeSource)}:{},profiles: {...profiles,"node-typescript": typed}};
 }

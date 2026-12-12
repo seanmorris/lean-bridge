@@ -13,6 +13,8 @@ import {finPackage,finContract} from "./candidate-npm-fin-callbacks.mjs";
 import {checkJsFieldComparisons,inspectFieldPositions,npmFieldCallers} from "./candidate-npm-field-positions.mjs";
 import {checkedNamedContracts} from "./successor-npm-checked-contract.mjs";
 import {checkedCallbackContract} from "./candidate-npm-checked-positions.mjs";
+import {nestedNamedSites,nestedPackage,nestedSuites} from "./successor-npm-nested-contract.mjs";
+import {assertDirectProofErasureIr} from "../../tests/helpers/direct-proof-erasure-fixture.mjs";
 
 export const npmContractProfiles=["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"];
 export const npmContractSuites={
@@ -74,7 +76,8 @@ export function checkInstalledNullPositions(ir,source)
 export async function npmContractArchive(dir,suite,caller,route)
 {
 	const field=Object.hasOwn(npmFieldCallers,suite),callback=Object.hasOwn(checkedNamedContracts,suite);
-	const name=callback?checkedNamedContracts[suite][0]:field?suite:suite==="fin-callbacks"?finPackage:suite==="direct-dependent" ? dependentPackage : suite==="specializations"?specializedPackage:npmContractSuites[suite].name,path=join(dir,"component-package-receipt.json"),checked=await verifyComponentPackageReceipt({receiptPath: path});
+	const nested=nestedSuites.includes(suite);
+	const name=suite==="direct-proof"?"direct-proof-erasure":nested?nestedPackage:callback?checkedNamedContracts[suite][0]:field?suite:suite==="fin-callbacks"?finPackage:suite==="direct-dependent" ? dependentPackage : suite==="specializations"?specializedPackage:npmContractSuites[suite].name,path=join(dir,"component-package-receipt.json"),checked=await verifyComponentPackageReceipt({receiptPath: path});
 	const receipt=JSON.parse(await readFile(path));assert.equal(checked.package,name+"@1.0.0");
 	const read=async p=>readClosedPackageTarGz(await readFile(join(dir,receipt[p].archive)),{root: "package",maxInput: 16<<20,maxBytes: 64<<20});
 	const app=await read("package"),rt=await read("runtime");
@@ -93,7 +96,12 @@ export async function npmContractArchive(dir,suite,caller,route)
 	assert.ok(runtime.version.endsWith(runtime.leanBridge.runtimeIdentity));assert.match(runtime.leanBridge.runtimeIdentity,/^[a-f0-9]{64}$/u);
 	assert.ok(["ordinary-source","reviewed-ir"].includes(route));
 	if(field)checkJsFieldComparisons(suite,caller);
-	const positions=callback?checkedCallbackContract(suite,ir).positions:field?inspectFieldPositions(suite,ir):suite==="fin-callbacks" ? finContract(ir,app.get("index.d.ts").toString()).positions : suite==="host-null" ? checkInstalledNullPositions(ir,caller) : ["signature"];
+	const positions=nested?nestedNamedSites(suite,route,ir):callback?checkedCallbackContract(suite,ir).positions:field?inspectFieldPositions(suite,ir):suite==="fin-callbacks" ? finContract(ir,app.get("index.d.ts").toString()).positions : suite==="host-null" ? checkInstalledNullPositions(ir,caller) : suite==="direct-proof"?["parameter","signature"]:["signature"];
+	if(suite==="direct-proof")
+	{
+		assert.equal(ir.declarations.length,1);assertDirectProofErasureIr(ir,"DirectProofErasure",[route==="ordinary-source"?"arg0":"value"]);
+		assert.equal(sha256(caller),"c58379dadc7744f6736b4fad9492af2855136993e553960de661544463cbf4b9");
+	}
 	if(suite==="direct-dependent") directDependentContract(ir,app.get("index.mjs").toString(),app.get("index.d.ts").toString());
 	if(suite==="specializations") specializedContract(ir,app.get("index.d.ts").toString());
 	if(suite==="optional-parameter")

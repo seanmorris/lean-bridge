@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-checked/{0}', github.sha))
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'Installed successor checked callbacks in five npm hosts' || 'Installed successor collection fields in five npm hosts' }}
+    if: github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-records/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'Installed successor nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'Installed successor checked callbacks in five npm hosts' || 'Installed successor collection fields in five npm hosts' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
-      NPM_GATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'checked' || 'fields' }}
+      NPM_GATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'records' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'checked' || 'fields' }}
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       LEAN_NUM_THREADS: "1"
       EMCC_CORES: "2"
@@ -52,7 +52,7 @@ jobs:
           package-manager-cache: false
       - uses: cachix/install-nix-action@v31
       - uses: ./candidate/.github/actions/bounded-apt
-      - name: ${{ env.NPM_GATE == 'checked' && 'Install the pinned tools and check the public callback callers' || 'Install the pinned tools and check the public field callers' }}
+      - name: ${{ env.NPM_GATE == 'records' && 'Install the pinned tools and check the public record callers' || env.NPM_GATE == 'checked' && 'Install the pinned tools and check the public callback callers' || 'Install the pinned tools and check the public field callers' }}
         timeout-minutes: 45
         run: |
           set -euo pipefail
@@ -67,6 +67,10 @@ jobs:
           if [[ "$NPM_GATE" == checked ]]; then
             for suite in callback-checked-record callback-subtype; do
               node ../verifier/scripts/run-successor-npm-checked-clients.mjs "$PWD" "$suite" --preflight
+            done
+          elif [[ "$NPM_GATE" == records ]]; then
+            for suite in nested-records direct-proof; do
+              node ../verifier/scripts/run-successor-npm-record-clients.mjs "$PWD" "$suite" --preflight
             done
           else
             for suite in lists compounds aliases variants recursive; do
@@ -174,5 +178,31 @@ jobs:
         with:
           name: candidate-npm-callback-subtype-${{ env.CANDIDATE }}-${{ github.sha }}
           path: npm-checked/callback-subtype/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Qualify direct-proof from installed npm packages
+        id: direct_proof
+        if: ${{ !cancelled() && env.NPM_GATE == 'records' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 55
+        run: bash ../verifier/scripts/run-successor-npm-records.sh direct-proof
+      - name: Retain direct-proof builds and public-name calls
+        if: ${{ !cancelled() && steps.direct_proof.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-direct-proof-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: candidate/build/direct-proof-erasure-npm-ci/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Qualify nested-records from installed npm packages
+        id: nested_records
+        if: ${{ !cancelled() && env.NPM_GATE == 'records' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 105
+        run: bash ../verifier/scripts/run-successor-npm-records.sh nested-records
+      - name: Retain nested-records builds and public-name calls
+        if: ${{ !cancelled() && steps.nested_records.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-nested-records-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: candidate/build/nested-checked-record-browser-ci/
           if-no-files-found: error
           retention-days: 30

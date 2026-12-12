@@ -16,13 +16,14 @@ const digest=s=>assert.match(s,/^[0-9a-f]{64}$/u);
  * of the very same installed package. A result-only source proves no input.
  *
  * @param row - One replayed route and API mode.
+ * @param [candidate] - Exact product revision; historical ledgers keep their original default.
  */
-export function checkNestedBrowserSelection(row)
+export function checkNestedBrowserSelection(row,candidate=corpusCandidate)
 {
 	const {accepted: a,typescript: t,build,route}=row; assert.ok(nestedCheckedRecordNpmRoutes.includes(route));
 	const full=route.endsWith("-full"),mode=full ? "full" : "result-only";
 	assert.equal(sha256(canonicalJson(a)),row.original);
-	assert.deepEqual([a.route,a.mode,a.producerCommit,a.consumerCommit],[route,mode,corpusCandidate,corpusCandidate]);
+	assert.deepEqual([a.route,a.mode,a.producerCommit,a.consumerCommit],[route,mode,candidate,candidate]);
 	assert.deepEqual([a.engines,a.profiles,a.browserExecutions,a.lifecycleObservations],[engines,browsers,12,51]);
 	assert.deepEqual(Object.keys(a.browserVersions).sort(),engines);
 	for(const version of Object.values(a.browserVersions)) assert.match(version,/^\d+(?:\.\d+)+$/u);

@@ -36,7 +36,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
  */
 export function runStrictResolvedNpmCaller(handoff,pkg,install,identity=false)
 {
-	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","host-null-demo","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
+	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","host-null-demo","direct-proof-erasure","optional-parameters","callbacksubtypes","callbackcheckedrecords",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
 	assert.ok(!identity||pkg==="callables");
 	return runInstalledTsCaller(handoff,pkg,identity,null,install);
 }
@@ -46,21 +46,25 @@ export function runStrictResolvedNpmCaller(handoff,pkg,install,identity=false)
  *
  * @param handoff - Original offline package pair.
  * @param mode - Installed API selection.
+ * @param [install] - Optional component-by-name installer for a downstream application.
  */
-export function runStrictNestedCaller(handoff,mode)
+export function runStrictNestedCaller(handoff,mode,install)
 {
 	assert.ok(["full","result-only"].includes(mode));
-	return runInstalledTsCaller(handoff,"nestedcheckedrecords",false,mode);
+	if(install!==undefined)assert.equal(typeof install,"function");
+	return runInstalledTsCaller(handoff,"nestedcheckedrecords",false,mode,install);
 }
 
 /**
  * Exercise all ten legal digits and the two adjacent illegal values in an installed Packet.
  *
  * @param handoff - Original full-API nested checked-record package pair.
+ * @param [install] - Optional component-by-name installer for a downstream application.
  */
-export function runStrictFinFieldCaller(handoff)
+export function runStrictFinFieldCaller(handoff,install)
 {
-	return runInstalledTsCaller(handoff,"nestedcheckedrecords",false,"fin-field");
+	if(install!==undefined)assert.equal(typeof install,"function");
+	return runInstalledTsCaller(handoff,"nestedcheckedrecords",false,"fin-field",install);
 }
 
 /**
