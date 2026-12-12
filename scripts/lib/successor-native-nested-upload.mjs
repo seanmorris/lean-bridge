@@ -8,6 +8,7 @@ import {checkValueTrial} from "./successor-native-values.mjs";
 import {inspectNestedSdk,nestedDeploymentPositions,nestedHosts,nestedProduct,nestedRoutes,nestedTrees} from "./successor-native-nested.mjs";
 import {inspectSubtypeSite,subtypeSiteFamily,subtypeSitePositions} from "./successor-native-subtype-sites.mjs";
 import {checkSpecializationControls,inspectSpecializations,specializationSdkPositions,specializationTrees} from "./successor-native-specializations.mjs";
+import {containerSpec} from "./successor-native-container-sites.mjs";
 
 export const nestedSdkLane={
 	verifier: "cfe57d689e76d6f1c527d414bc8de7f912581922"
@@ -27,6 +28,7 @@ export const nestedSdkLane={
 };
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),passes=["first","second"];
 const subtypeJobs={scalar: [48900230306,150389085846],field: [48900235450,150389103325]};
+const fieldJobs={aliases: [48904070039,150402285484]};
 /**
  * Select the pinned producer and mathematical sites before reading its upload.
  *
@@ -35,6 +37,12 @@ const subtypeJobs={scalar: [48900230306,150389085846],field: [48900235450,150389
 export function stockSdkReplaySpec(suite)
 {
 	if(suite==="nested-records")return {lane: nestedSdkLane,scope: "successor-stock-nested-records",trees: nestedTrees,label: "Nested SDK",inspect: inspectNestedSdk,positions: nestedDeploymentPositions};
+	if(Object.hasOwn(fieldJobs,suite))
+	{
+		const [run,job]=fieldJobs[suite],{pins,inspect,positions}=containerSpec(suite);
+		const lane={...nestedSdkLane,verifier: "fe80d89af285f5d829cd7241ae577c2a50dcd91e",run,job,only: "native-"+suite,tag: "unified-"+suite,title: suite+" – stock pkg-config and CMake"};
+		return {lane,scope: "successor-stock-"+suite,trees: pins,label: suite+" SDK",inspect,positions};
+	}
 	assert.ok(["subtype-scalar","subtype-field","specializations"].includes(suite));
 	const spec=suite==="specializations",f=suite.slice(8),[run,job]=spec?[48901556351,150393612593]:subtypeJobs[f];
 	const verifier=spec?"12b69b36bee361afd2335ce202ce454f796454ae":"76d8c9ace62ff2af5764ac2655de64ae3fc145c9";
@@ -79,7 +87,7 @@ export async function replayNestedSdk(root,events,read,suite="nested-records")
 		assert.deepEqual(rows,c.rows);assert.deepEqual(deployments[pass].map(hash),c.trials[pass]);
 	}
 	const comparison=sha256(raw);order.push(label+" paired "+comparison);
-	assert.deepEqual(events.filter(s=>/^(?:Nested|subtype-scalar|subtype-field|specializations) SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
+	assert.deepEqual(events.filter(s=>/^(?:Nested|subtype-scalar|subtype-field|specializations|aliases|lists) SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	return {...c,comparison,deployments,positions: await spec.positions(c.rows)};
 }
 /**

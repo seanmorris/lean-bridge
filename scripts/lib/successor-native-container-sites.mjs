@@ -1,6 +1,6 @@
 /** @file Verify the actual C/C++ alias and list members read by the installed Packet consumers. */
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readFileSync} from "node:fs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {nativeAliasConsumer} from "../../tests/helpers/native-alias-consumers.mjs";
 import {nativeAliasReviewedIr,nativeAliasSignatures} from "../../tests/helpers/native-alias-fixture.mjs";
@@ -18,10 +18,10 @@ const info={
  *
  * @param name - Original public package.
  */
-export async function containerSpec(name)
+export function containerSpec(name)
 {
 	assert.ok(Object.hasOwn(info,name));const [folder,module,shape,source,pin]=info[name],alias=name==="aliases";
-	const raw=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/native-"+name+"-fields.json",import.meta.url));
+	const raw=readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/native-"+name+"-fields.json",import.meta.url));
 	assert.equal(sha256(raw),pin);const ref=JSON.parse(raw),old=(route,h)=>ref.rows.find(r=>r.path===(route==="ordinary"?"ordinary-source":"reviewed-ir")&&r.profile===h);
 	const pins=Object.fromEntries(nestedRoutes.map(r=>[r,old(r,"c").sourceTree])),review=alias?nativeAliasReviewedIr:listReviewedIr;
 	const fixture="tests/fixtures/onboarding/"+folder,config=route=>({schemaVersion: 1,modules: [module],targets: Object.fromEntries(nestedHosts.map(h=>[h,{name,version: "1.0.0"}])),...route==="ordinary"?{exports: (alias?nativeAliasSignatures:listSignatures).map(s=>s.name)}:{}});
