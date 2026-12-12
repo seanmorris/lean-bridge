@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {inspectLeanProject} from "../../src/analyze/lean-project.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-export async function checkContainerAuthor(fixture,route,dir,git,helper,host="native")
+export async function checkContainerAuthor(fixture,route,dir,git,helper,host="native",product=corpusCandidate)
 {
 	const alias=fixture==="aliases",variant=fixture==="variants",wasm=host==="php-wasm",php=host==="php-native"||wasm;assert.ok(["native","php-native","php-wasm"].includes(host));
 	assert.ok(alias||(php?variant:fixture==="lists"));assert.ok(["ordinary-source","reviewed-ir"].includes(route));
@@ -16,12 +16,12 @@ export async function checkContainerAuthor(fixture,route,dir,git,helper,host="na
 	const config={schemaVersion:1,modules:variant?[name,"Variants.Extra","PhpVariants"]:[name],targets,...route==="ordinary-source"?{exports:signatures.map(s=>s.name)}:{}};
 	const scratch=await mkdtemp(join(tmpdir(),"lb-container-author-"));
 	try {
-		const get=f=>git("show",corpusCandidate+":"+base+f);
+		const get=f=>git("show",product+":"+base+f);
 		const lean={[name]:get(name+".lean")};
 		for(const f of ["LICENSE","lean-toolchain","lakefile.toml","package.json"])await writeFile(join(scratch,f),variant&&f==="lakefile.toml"?get(f)+"\n[[lean_lib]]\nname = \"PhpVariants\"\n":get(f),{flag:"wx"});
 		if(variant){
-			lean["Variants.Extra"]=git("show",corpusCandidate+":tests/fixtures/variant-consumers/Extra.lean");
-			lean.PhpVariants=git("show",corpusCandidate+":tests/fixtures/variant-consumers/PhpVariants.lean");await mkdir(join(scratch,"Variants"));
+			lean["Variants.Extra"]=git("show",product+":tests/fixtures/variant-consumers/Extra.lean");
+			lean.PhpVariants=git("show",product+":tests/fixtures/variant-consumers/PhpVariants.lean");await mkdir(join(scratch,"Variants"));
 		}
 		for(const [module,b] of Object.entries(lean))await writeFile(join(scratch,module.replaceAll(".","/")+".lean"),b,{flag:"wx"});
 		for(const [n,data] of [["lean-bridge.exports.json",config],...route==="reviewed-ir"?[["reviewed.binding-ir.json",review]]:[]]){

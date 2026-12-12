@@ -6,13 +6,21 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-php-wasm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha)) }}
-    name: ${{ github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha) && 'Installed wasm32 PHP record fields' || 'Installed wasm32 PHP in Node and Chromium' }}
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-php-wasm-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-php-wasm-corpus/{0}', github.sha))
+    name: >-
+      ${{ github.event.ref == format('ci/vo1224-unified-php-wasm-corpus/{0}', github.sha) && 'Installed successor PHP-Wasm in Node and Chromium' ||
+      github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha) && 'Installed wasm32 PHP record fields' ||
+      'Installed wasm32 PHP in Node and Chromium' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
       FIELDS_ONLY: ${{ github.event.ref == format('ci/vo1224-php-wasm-fields/{0}', github.sha) && 'yes' || 'no' }}
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      UNIFIED: ${{ github.event.ref == format('ci/vo1224-unified-php-wasm-corpus/{0}', github.sha) && 'yes' || 'no' }}
+      CANDIDATE: ${{ github.event.ref == format('ci/vo1224-unified-php-wasm-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -34,6 +42,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            schema
             tests/helpers
             tests/fixtures
       - name: Check out the immutable candidate
@@ -64,6 +73,9 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          test -s docs/php.md
           test ! -e docs/evidence
           df -h .
           sudo apt-get update
@@ -108,9 +120,13 @@ jobs:
           df -h .
           selection=()
           if [[ "$FIELDS_ONLY" == yes ]]; then selection=(php-wasm-collections); fi
+          if [[ "$UNIFIED" == yes ]]; then
+            export LEAN_BRIDGE_CACHE=off
+            selection=(--successor-all)
+          fi
           node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-wasm-corpus" php-wasm "${selection[@]}"
       - name: Retain php-wasm-collections originals
-        if: always() && env.FIELDS_ONLY == 'yes'
+        if: always() && (env.FIELDS_ONLY == 'yes' || env.UNIFIED == 'yes')
         uses: actions/upload-artifact@v7
         with:
           name: candidate-php-wasm-collections-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -140,5 +156,21 @@ jobs:
         with:
           name: candidate-php-wasm-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
           path: php-wasm-corpus/php-wasm-structured-callables/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain php-wasm-aliases originals
+        if: ${{ !cancelled() && env.UNIFIED == 'yes' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-wasm-aliases-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-wasm-corpus/php-wasm-aliases/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain php-wasm-variants originals
+        if: ${{ !cancelled() && env.UNIFIED == 'yes' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-wasm-variants-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-wasm-corpus/php-wasm-variants/
           if-no-files-found: error
           retention-days: 30
