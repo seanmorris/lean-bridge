@@ -1,0 +1,68 @@
+{
+  "binarySha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "compiler": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "historical": {
+    "matchingReports": {
+      "ordinary": true,
+      "reviewed": true
+    },
+    "product": "c601940973e36c37c08b118f29538180f435b2ae",
+    "receipt": "cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a",
+    "run": 48923188734
+  },
+  "inputs": {
+    "package-lock.json": "e70d6c768064f6251597c50f8ecbad289bd7b5bb",
+    "schema": "cfc23725515236993e028ee0277725177422e903",
+    "src": "66444f7b1a66bcb593dc2e86498a838187ef2b41",
+    "tests/fixtures/onboarding/direct-proof-erasure": "c30c2355b390b0c3990e7c7558999494686a80f1"
+  },
+  "installedCalls": 0,
+  "passes": [
+    {
+      "ordinary": "5b42012ab9883d723049bb131d742d2a925bb0b00cd836a522f4931c525f49db",
+      "reviewed": "7346398fc71480723bc833472f069d7fcfc602ab06dd922fb2bfa55e088f5658"
+    },
+    {
+      "ordinary": "5b42012ab9883d723049bb131d742d2a925bb0b00cd836a522f4931c525f49db",
+      "reviewed": "7346398fc71480723bc833472f069d7fcfc602ab06dd922fb2bfa55e088f5658"
+    }
+  ],
+  "positions": [
+    "browser-javascript/proof/ordinary-source/result",
+    "browser-javascript/proof/reviewed-ir/result",
+    "browser-react/proof/ordinary-source/result",
+    "browser-react/proof/reviewed-ir/result",
+    "browser-worker/proof/ordinary-source/result",
+    "browser-worker/proof/reviewed-ir/result",
+    "c/proof/ordinary-source/result",
+    "c/proof/reviewed-ir/result",
+    "cpp/proof/ordinary-source/result",
+    "cpp/proof/reviewed-ir/result",
+    "dotnet/proof/ordinary-source/result",
+    "dotnet/proof/reviewed-ir/result",
+    "java/proof/ordinary-source/result",
+    "java/proof/reviewed-ir/result",
+    "kotlin/proof/ordinary-source/result",
+    "kotlin/proof/reviewed-ir/result",
+    "node-javascript/proof/ordinary-source/result",
+    "node-javascript/proof/reviewed-ir/result",
+    "node-typescript/proof/ordinary-source/result",
+    "node-typescript/proof/reviewed-ir/result",
+    "perl/proof/ordinary-source/result",
+    "perl/proof/reviewed-ir/result",
+    "php-native/proof/ordinary-source/result",
+    "php-native/proof/reviewed-ir/result",
+    "php-wasm/proof/ordinary-source/result",
+    "php-wasm/proof/reviewed-ir/result",
+    "python/proof/ordinary-source/result",
+    "python/proof/reviewed-ir/result",
+    "ruby/proof/ordinary-source/result",
+    "ruby/proof/reviewed-ir/result",
+    "rust/proof/ordinary-source/result",
+    "rust/proof/reviewed-ir/result",
+    "wit-wasi/proof/ordinary-source/result",
+    "wit-wasi/proof/reviewed-ir/result"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "scope": "two-local-repaired-compiler-controls-no-installed-calls"
+}

@@ -4,14 +4,13 @@ import {execFileSync} from "node:child_process";
 import {readFile,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
-import {validateElaboratedMetadata} from "../src/analyze/elaborated-metadata.mjs";
 import {nativeArtifactPaths} from "../src/build/native-artifacts.mjs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {closeDirectProofErasureMatrix} from "../tests/helpers/direct-proof-erasure-matrix.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {proofAuditPath} from "./lib/candidate-proof-refusals.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
-import {controlNames,inspectProofControl,moduleName,proofControlReview,proofHash,proofProduct} from "./lib/successor-proof-control.mjs";
+import {checkProofControlInputs,inspectProofControl,proofHash,proofProduct} from "./lib/successor-proof-control.mjs";
 
 const [out,zip,...extra]=process.argv.slice(2);assert.ok(out&&!extra.length);
 const lane={
@@ -33,14 +32,7 @@ const routes=await withBoundedCandidateArchive(a,zip&&resolve(zip),1,async root=
 	for(const route of ["ordinary","reviewed"])
 	{
 		const raw=await readFile(join(root,route+".json")),r=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(r));
-		const e=r.elaboration;validateElaboratedMetadata(e.metadata,e.request);
-		assert.equal(e.extractorSha256,sha256(blob("src/analyze/NativeExports.lean")));
-		assert.equal(e.request.metadata.toolchain,"leanprover/lean4:v4.32.2");
-		const config={schemaVersion: 1,modules: [moduleName],...route==="ordinary"?{exports: controlNames}:{}};
-		const expected=Object.fromEntries(["DirectProofErasure.lean","lakefile.toml","lean-toolchain","LICENSE","package.json"].map(f=>[f,sha256(blob("tests/fixtures/onboarding/direct-proof-erasure/"+f))]));
-		expected["lean-bridge.exports.json"]=proofHash(config);if(route==="reviewed")expected["api.binding-ir.json"]=proofHash(proofControlReview());
-		assert.deepEqual(Object.fromEntries(r.inputs.map(i=>[i.path,i.sha256])),expected);assert.equal(r.inputs.length,Object.keys(expected).length);
-		assert.deepEqual(e.request.metadata.modules.map(m=>[m.name,m.sourceSha256]),[[moduleName,expected[moduleName+".lean"]]]);
+		checkProofControlInputs(r,route,blob);
 		reports[route]=r;
 	}
 	return reports;

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {directProofErasureReview,directProofErasureProofs,directProofErasureProfiles} from "../../tests/helpers/direct-proof-erasure-fixture.mjs";
 import {corpusReviewedIr} from "../../tests/helpers/type-corpus-reviewed-ir.mjs";
+import {validateElaboratedMetadata} from "../../src/analyze/elaborated-metadata.mjs";
 
 export const proofProduct="c601940973e36c37c08b118f29538180f435b2ae",moduleName="DirectProofErasure";
 const proof=moduleName+".proofValue",keep=moduleName+".keep";
@@ -13,6 +14,27 @@ export const controlNames=[keep,proof];
  * @param x - Canonical JSON input.
  */
 export const proofHash=x=>sha256(canonicalJson(x));
+/**
+ * Verify a compiler report against the inputs at the exact product commit, including the
+ * generated reviewed interface or ordinary export selection. No backend package exists here.
+ *
+ * @param r - Fresh Lean report.
+ * @param route - Ordinary or reviewed authoring.
+ * @param blob - Read a tracked file at the product under review.
+ */
+export function checkProofControlInputs(r,route,blob)
+{
+	assert.ok(["ordinary","reviewed"].includes(route));
+	const e=r.elaboration;validateElaboratedMetadata(e.metadata,e.request);
+	assert.equal(e.extractorSha256,sha256(blob("src/analyze/NativeExports.lean")));
+	assert.equal(e.request.metadata.toolchain,"leanprover/lean4:v4.32.2");
+	const config={schemaVersion: 1,modules: [moduleName],...route==="ordinary"?{exports: controlNames}:{}};
+	const expected=Object.fromEntries(["DirectProofErasure.lean","lakefile.toml","lean-toolchain","LICENSE","package.json"].map(f=>[f,sha256(blob("tests/fixtures/onboarding/direct-proof-erasure/"+f))]));
+	expected["lean-bridge.exports.json"]=proofHash(config);
+	if(route==="reviewed")expected["api.binding-ir.json"]=proofHash(proofControlReview());
+	assert.deepEqual(Object.fromEntries(r.inputs.map(i=>[i.path,i.sha256])),expected);assert.equal(r.inputs.length,Object.keys(expected).length);
+	assert.deepEqual(e.request.metadata.modules.map(m=>[m.name,m.sourceSha256]),[[moduleName,expected[moduleName+".lean"]]]);
+}
 /** Ask for a real return value from a proof alongside a legitimate runtime export. */
 export function proofControlReview()
 {

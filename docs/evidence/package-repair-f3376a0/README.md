@@ -66,3 +66,21 @@ node scripts/replay-candidate-portable-checked.mjs --successor "$PRODUCT" \
 ```
 
 Run each suite with a fresh output file and the same interpreter variables as above. The optional `LEAN_BRIDGE_CHECKED_ZIP_DIR` lets the verifier read a saved `<upload-id>.zip`; it still authenticates the ZIP against GitHub. On an older Linux host, `LEAN_BRIDGE_SCRIPTING_RUNNER_JSON` can supply an argument array for a compatible userspace with the same absolute paths for Node, the project and scratch storage. Only Python and Ruby use that wrapper. Cargo runs natively. Set `TMPDIR` to a filesystem with room for one ZIP, its extraction and an isolated install.
+
+## Proof-valued results stop at the compiler
+
+Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
+
+Two local passes on the repaired checkout used independent Lake workspaces and produced identical reports. The reports also match the [earlier hosted compiler run](https://github.com/seanmorris/lean-bridge/actions/runs/48923188734) byte for byte. The compact receipt references those existing bytes; it does not describe that CI run as a build of the repair.
+
+To reproduce, set `LEAN_PREFIX` to the approved Lean 4.32.2 installation and `OUTPUT` to a new receipt path. From the verifier checkout:
+
+```sh
+scratch=$(mktemp -d)
+for pass in first second; do
+  LEAN_NUM_THREADS=1 node scripts/qualify-successor-proof-control.mjs \
+    "$PRODUCT" "$LEAN_PREFIX" "$scratch/$pass" --repair || exit 1
+done
+node scripts/check-repaired-proof-control.mjs "$PRODUCT" "$LEAN_PREFIX" \
+  "$scratch/first" "$scratch/second" "$OUTPUT"
+```

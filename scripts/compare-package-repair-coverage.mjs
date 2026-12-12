@@ -7,6 +7,8 @@ import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlementCases} from "./lib/workshop-package-repair-observations.mjs";
 import {repairedPortableReceipts,verifiedPortableRepairCases} from "./lib/repaired-portable-receipts.mjs";
+import {repairedProofControlPositions} from "./lib/repaired-proof-control.mjs";
+import {sha256} from "../src/capsule/node.mjs";
 
 assert.equal(process.argv.length,2);const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
@@ -20,4 +22,8 @@ for(const suite of Object.keys(repairedPortableReceipts))
 	current.push(...verifiedPortableRepairCases(suite,await readFile(new URL("portable-"+suite+".json",evidence))));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
-console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: 0},null,2));
+const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
+const controls=repairedProofControlPositions(JSON.parse(proof),await readFile(new URL("../successor-c601940/proof-refusal-control-hosted.json",evidence)));
+const installs=new Set([...Object.keys(previous.matched),...previous.remaining.map(r=>r.id),...current]);
+assert.ok(controls.every(k=>!installs.has(k)));assert.equal(controls.length,previous.compilerOnly);
+console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length},null,2));

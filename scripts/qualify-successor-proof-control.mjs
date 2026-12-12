@@ -7,10 +7,12 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson} from "../src/capsule/node.mjs";
 import {controlNames,inspectProofControl,moduleName,proofControlReview,proofHash,proofProduct} from "./lib/successor-proof-control.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,leanPath,dest,...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
+const [checkout,leanPath,dest,mode,...extra]=process.argv.slice(2);assert.ok(dest&&(!mode||mode==="--repair")&&!extra.length);
+const product=mode?workshopPackageProduct:proofProduct;
 const engineRoot=await realpath(checkout),leanPrefix=await realpath(leanPath),out=resolve(dest);
-const git=(...args)=>execFileSync("git",["-C",engineRoot,...args],{encoding: "utf8"}).trim(),clean=()=>{assert.equal(git("rev-parse","HEAD"),proofProduct);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
+const git=(...args)=>execFileSync("git",["-C",engineRoot,...args],{encoding: "utf8"}).trim(),clean=()=>{assert.equal(git("rev-parse","HEAD"),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
 clean();process.chdir(engineRoot);
 const load=f=>import(pathToFileURL(join(engineRoot,f))),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 const {prepareLakeEntryIntent}=await load("src/build/lake-entry-intent.mjs"),{resolveLakeBuildWorkspace}=await load("src/build/lake-build-workspace.mjs"),{elaborateLakeEntryModules}=await load("src/build/lake-entry-elaboration.mjs");
@@ -40,5 +42,5 @@ for(const route of ["ordinary","reviewed"])
 }
 const positions=inspectProofControl(routes);clean();await mkdir(out);
 for(const [route,r] of Object.entries(routes))await writeFile(join(out,route+".json"),canonicalJson(r),{flag: "wx"});
-console.log("Proof control",proofProduct,compiler);console.log("Proof control reports",proofHash(routes.ordinary),proofHash(routes.reviewed));
+console.log("Proof control",product,compiler);console.log("Proof control reports",proofHash(routes.ordinary),proofHash(routes.reviewed));
 console.log("Compiler-only dispositions:",positions.length,"; installed calls: 0");
