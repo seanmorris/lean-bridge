@@ -4,8 +4,22 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {portableExchangeHosts,portableExchangePositions} from "./candidate-portable-exchange.mjs";
 import {portableFieldFiles,portableFieldSites,checkPortableFieldRows} from "./candidate-portable-fields.mjs";
+import {portableResumeInput} from "./successor-portable-resume.mjs";
 
 export const portableExchangeProducer="3c2770efb2f4aa775bca40a64ae7428ade314dc5";
+export const portableFieldRepair="4772a11cde3f4cf3ad13035444cd92725e4cc3fe";
+/**
+ * Apply the same observations to a new downstream-only job after binding its inputs to the original producer.
+ *
+ * @param parent - The original seven-upload, SHA-pinned exchange receipt.
+ * @param reports - Three fresh field reports emitted by the field repair.
+ * @param programs - Field programs from the immutable repair.
+ * @param exchange - Original exchange sources from the immutable product and release producer.
+ */
+export function restoredPortableFields(parent,reports,programs,exchange)
+{
+	return inspectPortableFields(portableResumeInput(parent,portableFieldRepair),parent.callers,reports,programs,exchange);
+}
 /**
  * Recalculate positions and require the same results before and after relocation on all runtimes.
  *
@@ -18,6 +32,19 @@ export const portableExchangeProducer="3c2770efb2f4aa775bca40a64ae7428ade314dc5"
 export function successorPortableFields(input,callers,reports,programs,exchange)
 {
 	assert.deepEqual([input.scope,input.candidate,input.verifier],["same-job-portable-exchange",successorNpmProduct,portableExchangeProducer]);
+	return inspectPortableFields(input,callers,reports,programs,exchange);
+}
+/**
+ * Compare both installation locations to the archive, interpreter and calls of the authenticated parent.
+ *
+ * @param input - Verified package sets for this specific field job.
+ * @param callers - Original Ticket clients.
+ * @param reports - Reports actually emitted by the field clients.
+ * @param programs - Independent field source texts.
+ * @param exchange - Independent Ticket source texts.
+ */
+function inspectPortableFields(input,callers,reports,programs,exchange)
+{
 	const names=Object.keys(portableFieldFiles).sort(),parent=sha256(canonicalJson(input)),donor={...input,callers};
 	for(const values of [callers,reports,programs,exchange])assert.deepEqual(Object.keys(values).sort(),names);
 	const sources=Object.fromEntries(names.map(h=>[h,sha256(programs[h])])),positions=new Set(),outputs=new Set();

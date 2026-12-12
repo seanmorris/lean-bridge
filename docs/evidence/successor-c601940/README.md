@@ -77,6 +77,8 @@ node scripts/replay-candidate-managed-exchange.mjs --successor-exchange-only 489
   "$CLEAN_PRODUCT_CHECKOUT" new-portable-exchange.json --portable
 ```
 
+The field-only follow-up restores those same packages and Cargo dependencies by upload ID and SHA-256. It installs the wheel on both Python versions, the gem on Ruby and the crate on Rust, then moves each app and runs it again. After that job succeeds, run `node scripts/check-successor-portable-fields.mjs RUN_ID JOB_ID new-portable-fields.json`. This compares the three field results with those of the four managed hosts and separates new cases from the 54 already observed.
+
 The [native Composer receipt](native-php-corpus-hosted.json) covers 270 distinct positions. The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48936612221) built six packages twice from both authoring routes. Each application requested only the component. Composer installed Brick Math as a dependency, and PHP loaded the embedded Lean runtime after relocation. Both strict and weak callers ran against those installed bytes. To reproduce:
 
 ```sh
