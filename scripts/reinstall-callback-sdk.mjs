@@ -50,4 +50,18 @@ if(r.recursiveSdk)
 	assert.ok(!stock);assert.ok(["c","cpp"].includes(r.profile));assert.equal(r.checks,r.profile==="c"?10207:14073);
 	stock={}; // The original caller checks recursive values and aliases; use the package's own link interfaces.
 }
+if(r.siteSpec)
+{
+	assert.ok(!stock);const {suite,stdout:expected}=r.siteSpec;assert.equal(callbackBytes(expected),r.stdout);
+	const json=["nested-records","subtype-field"].includes(suite);
+	assert.ok(json||["specializations","subtype-scalar","aliases","lists","fixed-fin","fin-callback-input","fin-callback-reply","recursive-field"].includes(suite));
+	stock={normalize:out=>{
+		if(json)assert.deepEqual(JSON.parse(out),JSON.parse(expected));else assert.equal(out,expected);return expected;
+	}};
+	if(suite==="specializations")
+	{
+		const {nativeSpecializationProbes}=await import("./lib/candidate-native-specialization-probes.mjs");
+		stock.checkInstalledHeader=include=>nativeSpecializationProbes(r.profile,include);
+	}
+}
 process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));

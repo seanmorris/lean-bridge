@@ -92,7 +92,7 @@ export async function inspectStockValueSdk(folder,route,visit,blobs,spec)
 		const abi=spec.abi??name,libraries=[basename(loaded[0]),"lib"+abi+".so","liblean_bridge_native.so","libleanshared.so",...c?["lib"+abi+"_gmp.so","libgmp.so.10"]:[]].sort();
 		const selected=Object.fromEntries(libraries.map(n=>[n,m.files["lib/"+n].sha256]));
 		const row={profile,path: route==="ordinary"?"ordinary-source":"reviewed-ir",archive: a,receipt: result.receiptSha256,tree: si.sourceTreeSha256,model: sha256(modelBytes),caller: sha256(caller),header: sha256(header),binding: model.bindingIrSha256,runtime: pkg.runtimeIdentity,manifest: sha256(raw),libraries,sites,checks,stdout: sha256(stdout)};
-		files.clear();const trial=await visit({row,archive,caller,values,stdout});if(spec.checkControls)await spec.checkControls(row,trial);
+		files.clear();const trial=await visit({row,archive,caller,values,stdout,selected});if(spec.checkControls)await spec.checkControls(row,trial);
 		checkValueTrial(trial,row,name,selected);rows.push({row,trial});
 	}
 	return rows;

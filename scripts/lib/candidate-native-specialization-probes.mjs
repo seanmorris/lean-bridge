@@ -1,9 +1,10 @@
 /** @file Require the installed native header, not a caller convention, to expose only closed exports. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
+import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
-import {sha256} from "../../src/capsule/node.mjs";
+const sha256=b=>createHash("sha256").update(b).digest("hex");
 
 const cases=[["echo_word","echo"],["choose_word","choose"],["first_text_word","first"],["double_word","duplicate"]];
 /**

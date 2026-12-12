@@ -544,6 +544,17 @@ node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scra
 
 ## Application functions in the installed C, C++ and Wasmtime SDKs
 
+**C and C++ package checks.** The native installer also supports nested checked records, closed specializations, subtypes in arguments and record fields, aliases, lists, fixed Fin values, Fin callback arguments and replies, and recursive record fields. Each suite has an ordinary Lean project, a reviewed project, and a public application in each language. Preflight checks those inputs without compiling. The hosted run builds the projects twice without caching. The independent installer consumes the uploaded packages with no Lean checkout in its compiler container.
+
+```sh
+node scripts/qualify-successor-native-nested.mjs "$PRODUCT" --preflight nested-records --repair
+# Use an immutable downstream toolchain image and a new output filename.
+LEAN_BRIDGE_NATIVE_REPLAY_IMAGE="$image" node scripts/check-repaired-native-site-upload.mjs \
+  nested-records "$run" "$job" "$scratch/nested-records.json"
+```
+
+For an installer-only control, replace `nested-records "$run" "$job"` with `--control nested-records`. This runs the earlier archives and cannot qualify the current candidate.
+
 **Recursive C and C++ values.** The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49023388464/job/150790099865) reproduced four SDKs from ordinary and reviewed sources. The [independent offline installations](native-recursive-sdk.json) compiled the same public callers with pkg-config and CMake. C ran 10,207 checks and C++ ran 14,073 per caller execution, including recursive arguments, results and callbacks. After moving each installation, the applications selected the moved libraries even when the old path contained another copy. These installations qualify 24 recursive and alias positions, not a recursive record field.
 
 ```sh
