@@ -9,6 +9,7 @@ import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {deploymentFileHash as hash} from "./lib/candidate-deployment-digest.mjs";
 import {installWitSdk} from "./lib/successor-wit-install.mjs";
 import {selectWitProduct,witRoutes,witReference} from "./lib/successor-wit-fixtures.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [suite,folder,dest,mode,...rest]=process.argv.slice(2);
 const witProduct=selectWitProduct(process.env.LEAN_BRIDGE_WIT_EVIDENCE_REVISION);
@@ -34,7 +35,7 @@ for(const pass of ["first","second"])
 		for(const [i,route] of witRoutes.entries())
 		{
 			const dir=join(folder,route),artifactRoot=join(mode==="--deduplicated"?join(root,"first",route):dir,"handoff");
-			originals.push(await installWitSdk({suite,ref,row: ref.rows[i],built: comparison.rows[i],report: reports[i],dir,artifactRoot,sdk: join(scratch,route)}));
+			originals.push(await installWitSdk({suite,ref,row: ref.rows[i],built: comparison.rows[i],report: reports[i],dir,artifactRoot,sdk: join(scratch,route),repair:witProduct===workshopPackageProduct}));
 		}
 		const [a,b]=originals;assert.notEqual(a.built.archive.sha256,b.built.archive.sha256);
 		for(const [i,current] of originals.entries())

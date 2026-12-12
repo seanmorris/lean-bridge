@@ -8,10 +8,13 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
-import {selectWitProduct,witRoutes,witReference} from "./lib/successor-wit-fixtures.mjs";
+import {selectWitProduct,witRoutes,witReference,publicWitCaller} from "./lib/successor-wit-fixtures.mjs";
+import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [checkout,suite,dest,...extra]=process.argv.slice(2);assert.ok(dest && !extra.length,"Expected checkout, WIT suite and new destination");
 const witProduct=selectWitProduct(process.env.LEAN_BRIDGE_WIT_EVIDENCE_REVISION);
+const repair=witProduct===workshopPackageProduct;
 const cwd=await realpath(checkout),out=resolve(dest),git=(...args)=>execFileSync("git",["-C",cwd,...args],{encoding: "utf8"}).trim();
 const clean=()=>{assert.equal(git("rev-parse","HEAD"),witProduct);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
 clean();const ref=await witReference(suite),[,,flag,title]=ref.options;
@@ -64,8 +67,10 @@ for(const pass of ["first","second"])
 		{
 			const old=ref.rows[i],root=join(dir,r.path),model=await readFile(join(root,"model.json"));
 			const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(root,"handoff/package-set-receipt.json")});
-			assert.deepEqual([r.profile,r.sourceRemovedBeforeInstallation,r.sourceTreeSha256,receipt.source.treeSha256,r.modelSha256,sha256(model),r.bindingIrSha256],
-				["wit-wasi",true,old.sourceTree,old.sourceTree,old.model,old.model,old.binding]);
+			const ir=JSON.parse(model).bindingIr,caller=sha256(await publicWitCaller(suite,ir));
+			assert.deepEqual([r.profile,r.sourceRemovedBeforeInstallation,r.sourceTreeSha256,receipt.source.treeSha256,r.modelSha256,r.bindingIrSha256,caller],
+				["wit-wasi",true,old.sourceTree,old.sourceTree,sha256(model),hashBindingIr(ir),old.facts.caller]);
+			if(!repair)assert.deepEqual([r.modelSha256,r.bindingIrSha256],[old.model,old.binding]);
 			assert.deepEqual(receipt.packages,r.packages);assert.equal(receipt.packages.length,1);const [pkg]=r.packages;
 			assert.deepEqual([r.receiptSha256,pkg.target,pkg.artifacts.length,result.archives],[result.receiptSha256,"wit-wasi",1,1]);
 			const observation=structuredClone(r.result??r.observation??{checks: r.checks});
@@ -74,8 +79,8 @@ for(const pass of ["first","second"])
 			else assert.deepEqual([observation.calls,observation.rejections],[old.facts.calls,old.facts.rejected]);
 			const row={
 				route: r.path,archive: pkg.artifacts[0],receipt: r.receiptSha256
-				, binding: old.binding,model: old.model,source: old.sourceTree
-				, runtime: pkg.runtimeIdentity,caller: old.facts.caller
+				, binding: r.bindingIrSha256,model: r.modelSha256,source: r.sourceTreeSha256
+				, runtime: pkg.runtimeIdentity,caller
 				, observation: sha256(canonicalJson(observation)),checks: observation.checks
 			};
 			if(pass==="first")rows.push(row);else assert.deepEqual(row,rows[i],"Independent builds or observations differed: "+r.path);

@@ -9,6 +9,7 @@ import {witCompoundConsumer} from "../../tests/helpers/wit-compound-fixture.mjs"
 import {witCollectionConsumer} from "../../tests/helpers/wit-collection-fixture.mjs";
 import {witSuites} from "./candidate-wit-corpus.mjs";
 import {componentRecordSuites} from "./candidate-component-record-fields.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const witProduct="c668c046f43bbedf8744dc826828a4bc114862e1";
 export const unifiedWitProduct="c601940973e36c37c08b118f29538180f435b2ae";
@@ -19,7 +20,7 @@ export const unifiedWitProduct="c601940973e36c37c08b118f29538180f435b2ae";
  */
 export function selectWitProduct(revision=witProduct)
 {
-	assert.ok([witProduct,unifiedWitProduct].includes(revision),"Unknown WIT evidence revision");return revision;
+	assert.ok([witProduct,unifiedWitProduct,workshopPackageProduct].includes(revision),"Unknown WIT evidence revision");return revision;
 }
 /**
  * Select the immutable hosted producer, independently of the build environment.

@@ -380,3 +380,15 @@ node scripts/assemble-repaired-cpan-corpus.mjs --repair "$scratch" "$scratch/cpa
 ```
 
 Each replay compares the two original builds, independently installs the first build's archives for all 16 route/ABI/mode combinations, then compares the public results with the prior release. The combined receipt counts each public type position once, even when more than one suite exercises it.
+
+## WIT/WASI SDK installations
+
+The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
+
+Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.
+
+```sh
+node scripts/check-repaired-wit-inputs.mjs "$PRODUCT"
+```
+
+The structured caller uses resource names derived from the actual compiled binding model. Preflight checks its source templates; the build regenerates and checks the complete C program. The repaired qualification runs one suite at a time, with two independent, cache-disabled builds per suite.

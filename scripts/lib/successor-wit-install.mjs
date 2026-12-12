@@ -17,7 +17,7 @@ import {publicWitCaller} from "./successor-wit-fixtures.mjs";
  */
 export async function installWitSdk(options)
 {
-	const {suite,ref,row,built,report,dir,artifactRoot,sdk}=options;
+	const {suite,ref,row,built,report,dir,artifactRoot,sdk,repair=false}=options;
 	const receiptPath=join(dir,"handoff/package-set-receipt.json");
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath,artifactRoot});
 	assert.deepEqual([row.path,report.path,result.receiptSha256,receipt.source.treeSha256],[built.route,built.route,built.receipt,row.sourceTree]);
@@ -27,12 +27,13 @@ export async function installWitSdk(options)
 	const files=readPackage(await readFile(join(artifactRoot,built.archive.path)),name+"-"+pkg.version+"-wit-wasi");
 	const manifest=files.get("lean-bridge-package.json"),m=JSON.parse(manifest);
 	assert.equal(manifest.toString(),canonicalJson(m));assert.deepEqual([...files.keys()].sort(),["lean-bridge-package.json",...Object.keys(m.files)].sort());
-	assert.deepEqual([m.name,m.runtimeIdentity,m.bindingIrSha256,m.componentSha256,m.wasmtime],[name,built.runtime,row.binding,row.component,"42.0.1"]);
-	assert.equal(sha256(files.get("component/"+name+".wasm")),row.component);
+	const component=sha256(files.get("component/"+name+".wasm"));
+	assert.deepEqual([m.name,m.runtimeIdentity,m.bindingIrSha256,m.componentSha256,m.wasmtime],[name,built.runtime,built.binding,component,"42.0.1"]);
+	if(!repair)assert.deepEqual([component,built.model,built.binding],[row.component,row.model,row.binding]);
 	assert.equal(sha256(files.get("share/lean-bridge/runtime.json")),built.runtime);
 	const bytes=await readFile(join(dir,"model.json")),model=JSON.parse(bytes),ir=model.bindingIr;
 	assert.deepEqual(files.get("share/lean-bridge/component/model.json"),bytes);assert.deepEqual(JSON.parse(files.get("share/lean-bridge/component/binding-ir.json")),ir);
-	assert.deepEqual([sha256(bytes),built.model,hashBindingIr(ir),built.binding,built.source],[row.model,row.model,row.binding,row.binding,row.sourceTree]);
+	assert.deepEqual([sha256(bytes),report.modelSha256,hashBindingIr(ir),report.bindingIrSha256,built.source],[built.model,built.model,built.binding,built.binding,row.sourceTree]);
 	assert.deepEqual(model.sourceIdentity,m.sourceIdentity);assert.equal(model.sourceIdentity.sourceTreeSha256,row.sourceTree);
 	const config=JSON.parse(await readFile(join(dir,"lean-bridge.exports.json"))),review=model.sourceIdentity.reviewedBindingIr;
 	assert.deepEqual(config.targets["wit-wasi"],{name,version: pkg.version});assert.equal(Boolean(review),row.path==="reviewed-ir");
