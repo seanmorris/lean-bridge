@@ -1,0 +1,231 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "installs": [
+    {
+      "receipt": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+      "route": "ordinary-full",
+      "trace": {
+        "api": "882cac5460eb39b33959f9aba699a265c63857662fd0d902f691ef1b32503797",
+        "archive": "16ab8964c103d168590c0712ca5ef7a249c748d3a22f8ca0fb4f1e68e3544168",
+        "caller": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89",
+        "deployed": "4f6efc4fd58119613ba5e4e0fd480a28d61e8850afd02a76feb5a725c2a10a4c",
+        "files": "e2bb48395496ac4a600e95ef763b948d69540768616654ce708e2396c2636647",
+        "first": "owned-checked-record-dotnet:190\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 130744,
+            "sha256": "c532e75a3ce07c07b14a3ff3516bc3d4c5efa228174e5f0fd9b631e5549dfe22"
+          },
+          "runtimes/linux-x64/native/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libowned_checked_records_dotnet.so": {
+            "bytes": 131168,
+            "sha256": "0cc9a0e58850dcbca18ae2a4690d2d5dfdabd7f177e30983de568e52b29cca15"
+          }
+        },
+        "receipt": "1a33a8dc11c0b9de5339c9cf0af9bfecb1b9440d79e2ad12734418366c9a4cb9",
+        "relocated": "owned-checked-record-dotnet:190\n",
+        "resolved": {
+          "archiveSha512": "PatM+msoF0qhqTLTlqP5euiuFHgF0GmUnIZ3GrMK4NQQlolNhRr1Nygk9WlrzIuTv6OY2UZ7fhmtJE0fpcxX1Q==",
+          "compile": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "LeanBridge.OwnedCheckedRecords": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "LeanBridge.OwnedCheckedRecords/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        },
+        "version": "8.0.30"
+      },
+      "upload": 16635432026
+    },
+    {
+      "receipt": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+      "route": "ordinary-result-only",
+      "trace": {
+        "api": "5385b1c42e7ecf119f34464b0cdbc223e692dd3267a0772854a6ac5cb086ff06",
+        "archive": "40761392f998e94de272c4d77cc767441680cd0edb88b492fe091f674b36a202",
+        "caller": "499f93bc714b3d30fabc7b76feea7aaf357585328f7130babccf12222fd16f01",
+        "deployed": "a264b0f4718166e031e728cf9e16cbbd3f9cdcc3e17485a434a7ac291addddb4",
+        "files": "63056a4ed1fb9cac3f74d6ab072936c7ed7a189d85dce532c13865d3439158e4",
+        "first": "owned-checked-record-result-only-dotnet:4\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 60840,
+            "sha256": "ed6802f9f017b5d0932c0d19827770d5678fc04283a14ac565d764ec3f7c4e47"
+          },
+          "runtimes/linux-x64/native/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libowned_checked_records_dotnet.so": {
+            "bytes": 58480,
+            "sha256": "7df4e92007d2caccbcf41ef8179b91555472c3a1dabd0134fb5718f650dd6c07"
+          }
+        },
+        "receipt": "3f9c4193b8325bcd53829de361f260e8abb1e7680e60404e86e10a54bc134046",
+        "relocated": "owned-checked-record-result-only-dotnet:4\n",
+        "resolved": {
+          "archiveSha512": "OjRguH5linf48JXK2ZJIhUmyeUgfuI8onQX5bk58fNfN9vmRRaaXMsWNv+OnUzuPdE2H8B5GfN3OofKqQRhz/g==",
+          "compile": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "LeanBridge.OwnedCheckedRecords.ResultOnly": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "LeanBridge.OwnedCheckedRecords.ResultOnly/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        },
+        "version": "8.0.30"
+      },
+      "upload": 16635307385
+    },
+    {
+      "receipt": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+      "route": "reviewed-full",
+      "trace": {
+        "api": "8d164b77646ee70e27924e273ac86356c14da0558254e0ea2e0c462073e8800b",
+        "archive": "35e76848c654bb7c9871c3c128edd44db52dd0e3e2db97c23720d6c19b12ee87",
+        "caller": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89",
+        "deployed": "406d89c26a0e11a02f6f9fc18428b61ca1a1a2037ab2484184edd53cb18f335d",
+        "files": "e2bb48395496ac4a600e95ef763b948d69540768616654ce708e2396c2636647",
+        "first": "owned-checked-record-dotnet:190\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 130744,
+            "sha256": "cd233513f242606df1c93ca64319e052687521074d23c1e4932c8398d2df1167"
+          },
+          "runtimes/linux-x64/native/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libowned_checked_records_dotnet.so": {
+            "bytes": 131168,
+            "sha256": "1425a17db8e2fd03430d9df88b41249835ce5b4a68072efac18e46b1aa997382"
+          }
+        },
+        "receipt": "9e91e3339707639c7ccdb9c68ec97781a95ebda85e8e1e42f3ec88ec145e85b9",
+        "relocated": "owned-checked-record-dotnet:190\n",
+        "resolved": {
+          "archiveSha512": "NlIV5rOtBmNe8rhX7lukZkB6QEZ5NSvfjxofmCMEIkWTdlKgYH5DSCRZPqUN4B1SwbEnJ+Tpafn1TvEfM6utBQ==",
+          "compile": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "LeanBridge.OwnedCheckedRecords": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "LeanBridge.OwnedCheckedRecords/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        },
+        "version": "8.0.30"
+      },
+      "upload": 16635476945
+    },
+    {
+      "receipt": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+      "route": "reviewed-result-only",
+      "trace": {
+        "api": "284a105e259de6e7feb46526646f4d404e890eb4d79df11b7e9ba4e9a5fa2605",
+        "archive": "1a61e41dfc3dbe5df70440250624cfad918f231746e5631691b2407f60aec520",
+        "caller": "499f93bc714b3d30fabc7b76feea7aaf357585328f7130babccf12222fd16f01",
+        "deployed": "c415298f864740a4cda2733efff8dff728c431375520423cd406dbea98f704ba",
+        "files": "63056a4ed1fb9cac3f74d6ab072936c7ed7a189d85dce532c13865d3439158e4",
+        "first": "owned-checked-record-result-only-dotnet:4\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 60840,
+            "sha256": "58f4cea40ea50f10d1c19ccf95449359a89ade67740de5d8c8b7b8a1cf3c60e0"
+          },
+          "runtimes/linux-x64/native/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libowned_checked_records_dotnet.so": {
+            "bytes": 58480,
+            "sha256": "4e174dd0c93eaae31ef85777b0dcdf38c175ef8705fea4704b2347cadb18a65f"
+          }
+        },
+        "receipt": "172ce7f693f79faff8e64deae75f2e3c47a339bc9aa1f8d4b021f5200bb83a61",
+        "relocated": "owned-checked-record-result-only-dotnet:4\n",
+        "resolved": {
+          "archiveSha512": "FVzFgMtlhAx5Y4d6kvft0aDk1TmveHq/bm9ggBIeP6t/QjOST5aHFEfs8gs0ZLg/8t06CjVupg7ED8sbu13DFw==",
+          "compile": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "LeanBridge.OwnedCheckedRecords.ResultOnly": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "LeanBridge.OwnedCheckedRecords.ResultOnly/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        },
+        "version": "8.0.30"
+      },
+      "upload": 16635407041
+    }
+  ],
+  "parent": "9b9024b270fe3003778e2e3fff9b06e3a9715f435300c480653ff77fb44bde40",
+  "scope": "repaired-stock-owned-nuget"
+}

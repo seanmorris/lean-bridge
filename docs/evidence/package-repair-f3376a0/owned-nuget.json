@@ -1,0 +1,757 @@
+{
+  "builds": [
+    "96bb6d8705d94a72a68a0dc5a8d7fd571addb95c21449c12dff20501f592d2c2",
+    "96bb6d8705d94a72a68a0dc5a8d7fd571addb95c21449c12dff20501f592d2c2"
+  ],
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "captures": [
+    {
+      "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77": {
+        "author": "b4d19130e94699fa12e2ff48c007fcf50658163202d213ceb9769b8de071646b",
+        "binding": "077df1568c9922107329a0ef341586c1313bc81d80ece4df17815d5ae120f417",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "dac31e4ffb6803cd72c569a5152158db26f1b8b8bd3a018a5ff809a4fad2473e",
+        "receipt": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77"
+      },
+      "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222": {
+        "author": "c6c970c2b7c656b6baffd839e76505e67eb10af407d75dd2edd59a2e53a74c80",
+        "binding": "7c57abfcfd7a9087fd4805826a6f4e7585f8c4c483ee54b103ff12ad3ee47976",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "3e9ab549bee356d90fc7973b6a3039ea2fd1b87769e842a576be91082d885ce7",
+        "receipt": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222"
+      },
+      "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95": {
+        "author": "4ead9a6d17588eb5c9d933d0c52f8b8da1d251e35070d882e77a3989da008db0",
+        "binding": "fe0342f474cb69a34ddd0d2bc36f9f1c5776dcaf3c90abfb41f188cb5bfe86bf",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "01678545719de2000c666ac9e2b853870e869712dfc724514bf519f047fb42e4",
+        "receipt": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95"
+      },
+      "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3": {
+        "author": "9bceb95c9f92741c303ac393c0886037c4dc92ad793c4437576759f6d1e12e6c",
+        "binding": "b607b3ace9a3bccd06a8fbd883fbe12bbea5d362c51ec8bc1d688168f0cc01ad",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "3b818e0d5e1e8fc3d2ca0465cc7f9090f82653fb18ab0f57bb7fec77db056468",
+        "receipt": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3"
+      }
+    },
+    {
+      "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77": {
+        "author": "8e23b1e114603fcee3dabe1f023868b43ccb481b1c1b40deb968d72adb55eccc",
+        "binding": "077df1568c9922107329a0ef341586c1313bc81d80ece4df17815d5ae120f417",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "8fbb3be032f791c47263e92647422a4a79a05c268e40cab1d82c1c49d169eb6a",
+        "receipt": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77"
+      },
+      "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222": {
+        "author": "1a8feb5b76272df05cd4573bc768053c881b4ac5febf7bf2407ace0479541b24",
+        "binding": "7c57abfcfd7a9087fd4805826a6f4e7585f8c4c483ee54b103ff12ad3ee47976",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "27272b9b88d18a7393de40cd6a61c9e7c74fc3402994c9b12ca822867d37130d",
+        "receipt": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222"
+      },
+      "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95": {
+        "author": "bb5defa7339c5b93bb29c6ea42eb62685824963f398b05ef1752132d39ade4a3",
+        "binding": "fe0342f474cb69a34ddd0d2bc36f9f1c5776dcaf3c90abfb41f188cb5bfe86bf",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "71f0746b3b31e2bbf56fff9036ffa9491b1edf8474cf5d8b0abfd27badf2bbc3",
+        "receipt": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95"
+      },
+      "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3": {
+        "author": "63d05d2acdc9ccd43eaf3d4b24afeb70b22b12941afe4a2b6cc68a571811ff7c",
+        "binding": "b607b3ace9a3bccd06a8fbd883fbe12bbea5d362c51ec8bc1d688168f0cc01ad",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "ee9a53c6bf812308e707708537fe066b5bb37f73eb04392e07c24f8f6e314b1a",
+        "receipt": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+        "targets": [
+          "nuget"
+        ],
+        "tree": "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3"
+      }
+    }
+  ],
+  "comparison": "35c29bf7065cb4b31fe40034a52d688e21ee77f0845add4a6d85dcb7319c28c9",
+  "group": "dotnet",
+  "hosted": {
+    "attempt": 1,
+    "job": 150767670913,
+    "run": 49016462448,
+    "uploads": {
+      "observations": {
+        "bytes": 14830,
+        "digest": "sha256:257670ad145f7ad80a81b47008fce94ce4d19a6a1e206ea8ad02c780042b10f6",
+        "id": 16635157729
+      },
+      "ordinary-full": {
+        "bytes": 54019248,
+        "digest": "sha256:1e151746a099b41af639c39c0b13cbc2591da055397ca7bfc69eed55ffbbe9a3",
+        "id": 16635432026
+      },
+      "ordinary-result-only": {
+        "bytes": 53914392,
+        "digest": "sha256:18e6d58c0bda059060e25cc4796dee95a0eeaace6e9168734229cad4f1e6e219",
+        "id": 16635307385
+      },
+      "reviewed-full": {
+        "bytes": 54023027,
+        "digest": "sha256:d7a3c2f5424ad27c38bc40c5278900207705d2ae4014f7fff6e761dd12acfb20",
+        "id": 16635476945
+      },
+      "reviewed-result-only": {
+        "bytes": 53917592,
+        "digest": "sha256:942d857f98bcd492fb49272266f5d100e77074505008aa01ca180dda7df10148",
+        "id": 16635407041
+      }
+    }
+  },
+  "log": "cd1b4e437f1b414187d33c0a4616299e605e6b4aaff93d6d158f735c34ebf4dd",
+  "observations": [
+    {
+      "acceptanceLogSha256": "64b1318cfff6e2fe03eddf87a3b48e75d4fd6ef22ffe884e86335b9902177217",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "dotnet",
+      "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "reportSha256": "4d830ccd4d365526fe1469c9f2ad5879adffffb98aec96f8171698b1ee3247c8",
+      "routes": [
+        {
+          "archiveBytes": 54017484,
+          "archives": 1,
+          "checks": {
+            "dotnet": 190
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/ordinary-full/handoff",
+          "receiptSha256": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 53912584,
+          "archives": 1,
+          "checks": {
+            "dotnet": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords.ResultOnly",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/ordinary-result-only/handoff",
+          "receiptSha256": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 54021263,
+          "archives": 1,
+          "checks": {
+            "dotnet": 190
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/reviewed-full/handoff",
+          "receiptSha256": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 53915784,
+          "archives": 1,
+          "checks": {
+            "dotnet": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords.ResultOnly",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/reviewed-result-only/handoff",
+          "receiptSha256": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 6
+    },
+    {
+      "acceptanceLogSha256": "78d3fc43c0ac84827d8ce20866a43e071919cbb6f503b0cd8ef39d701f67bfe4",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "dotnet",
+      "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "reportSha256": "4d830ccd4d365526fe1469c9f2ad5879adffffb98aec96f8171698b1ee3247c8",
+      "routes": [
+        {
+          "archiveBytes": 54017484,
+          "archives": 1,
+          "checks": {
+            "dotnet": 190
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/ordinary-full/handoff",
+          "receiptSha256": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 53912584,
+          "archives": 1,
+          "checks": {
+            "dotnet": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords.ResultOnly",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/ordinary-result-only/handoff",
+          "receiptSha256": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 54021263,
+          "archives": 1,
+          "checks": {
+            "dotnet": 190
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/reviewed-full/handoff",
+          "receiptSha256": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 53915784,
+          "archives": 1,
+          "checks": {
+            "dotnet": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "nuget",
+              "name": "LeanBridge.OwnedCheckedRecords.ResultOnly",
+              "target": "nuget",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/dotnet/reviewed-result-only/handoff",
+          "receiptSha256": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 6
+    }
+  ],
+  "routes": [
+    {
+      "checks": {
+        "dotnet": 190
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54017484,
+              "path": "archives/LeanBridge.OwnedCheckedRecords.1.0.0.nupkg",
+              "sha256": "16ab8964c103d168590c0712ca5ef7a249c748d3a22f8ca0fb4f1e68e3544168"
+            }
+          ],
+          "ecosystem": "nuget",
+          "name": "LeanBridge.OwnedCheckedRecords",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "nuget",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+      "route": "ordinary-full",
+      "selection": {
+        "config": "47c40cc89799eb965a4d4e87bfe15954f1fe0363f9d29af13a071969ba62db28",
+        "ir": "8f6bb1d448ee28e42376f72d162acb25cb7e0f7e37e3a16ea1a50eaa73b8cae2",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77"
+      },
+      "tree": "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77"
+    },
+    {
+      "checks": {
+        "dotnet": 4
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53912584,
+              "path": "archives/LeanBridge.OwnedCheckedRecords.ResultOnly.1.0.0.nupkg",
+              "sha256": "40761392f998e94de272c4d77cc767441680cd0edb88b492fe091f674b36a202"
+            }
+          ],
+          "ecosystem": "nuget",
+          "name": "LeanBridge.OwnedCheckedRecords.ResultOnly",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "nuget",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+      "route": "ordinary-result-only",
+      "selection": {
+        "config": "e41875ef7467dd37c166874ef14b52ab99b213aaf36dad5537bd104854daa8e2",
+        "ir": "2b788dc047c67a7d13bbefffe9d507356bc83263544d832f59a88c66bad5f832",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95"
+      },
+      "tree": "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95"
+    },
+    {
+      "checks": {
+        "dotnet": 190
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54021263,
+              "path": "archives/LeanBridge.OwnedCheckedRecords.1.0.0.nupkg",
+              "sha256": "35e76848c654bb7c9871c3c128edd44db52dd0e3e2db97c23720d6c19b12ee87"
+            }
+          ],
+          "ecosystem": "nuget",
+          "name": "LeanBridge.OwnedCheckedRecords",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "nuget",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+      "route": "reviewed-full",
+      "selection": {
+        "config": "5fb86d03d46336f3ce5b422bab894e1be326edd7c8d5bea55dd0a0170ee1312a",
+        "ir": "8f6bb1d448ee28e42376f72d162acb25cb7e0f7e37e3a16ea1a50eaa73b8cae2",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3"
+      },
+      "tree": "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3"
+    },
+    {
+      "checks": {
+        "dotnet": 4
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53915784,
+              "path": "archives/LeanBridge.OwnedCheckedRecords.ResultOnly.1.0.0.nupkg",
+              "sha256": "1a61e41dfc3dbe5df70440250624cfad918f231746e5631691b2407f60aec520"
+            }
+          ],
+          "ecosystem": "nuget",
+          "name": "LeanBridge.OwnedCheckedRecords.ResultOnly",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "nuget",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+      "route": "reviewed-result-only",
+      "selection": {
+        "config": "95ef48b98f5dbaefe25622e29aaa4b1523685d68fef2455253561475825945e9",
+        "ir": "2b788dc047c67a7d13bbefffe9d507356bc83263544d832f59a88c66bad5f832",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222"
+      },
+      "tree": "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "repaired-managed-owned-checked-records",
+  "sites": {
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "group": "dotnet",
+    "reports": [
+      "4d830ccd4d365526fe1469c9f2ad5879adffffb98aec96f8171698b1ee3247c8",
+      "4d830ccd4d365526fe1469c9f2ad5879adffffb98aec96f8171698b1ee3247c8"
+    ],
+    "rows": [
+      {
+        "api": {
+          "interface": "882cac5460eb39b33959f9aba699a265c63857662fd0d902f691ef1b32503797",
+          "layout": "3ad996e56d05d99fed7323e2c968474c309e3177524a05f342c0fac255c92eea",
+          "surface": {
+            "assembly": "882cac5460eb39b33959f9aba699a265c63857662fd0d902f691ef1b32503797",
+            "claim": {
+              "constructors": [
+                [
+                  "Holder",
+                  "Quota"
+                ]
+              ],
+              "fields": [],
+              "properties": [
+                "Holder",
+                "Quota"
+              ]
+            },
+            "grant": {
+              "constructors": [
+                [
+                  "Holder",
+                  "Weight",
+                  "Limit"
+                ]
+              ],
+              "fields": [],
+              "properties": [
+                "Holder",
+                "Limit",
+                "Weight"
+              ]
+            },
+            "member": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+            "methods": [
+              "ClaimFor",
+              "EchoClaim",
+              "EchoGrant",
+              "NewTicket",
+              "Serial",
+              "WithClaimCallback"
+            ]
+          }
+        },
+        "archive": "16ab8964c103d168590c0712ca5ef7a249c748d3a22f8ca0fb4f1e68e3544168",
+        "archiveBytes": 54017484,
+        "binding": "077df1568c9922107329a0ef341586c1313bc81d80ece4df17815d5ae120f417",
+        "caller": {
+          "installed": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89",
+          "source": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89"
+        },
+        "checks": 190,
+        "contract": {
+          "callback": {
+            "argument": "proved Claim",
+            "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+            "export": "lean:OwnedCheckedRecords.withClaimCallback",
+            "reply": "OwnedCheckedRecords.mkClaim"
+          },
+          "constructor": "OwnedCheckedRecords.mkClaim",
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "4a8c4ec3334871901c9069ed9ef17da81f7433d9777a9cfe04a2cf48386be7f7",
+        "receipt": "6bdcec243e1f193000ce0ccb3a844e06f0dfaa1b6913394f34743ec0c4456eae",
+        "route": "ordinary-full",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "22f842abc9c144112ba94379584ea81f6b833eb05a38f96f8e5b4b9686b14b77"
+      },
+      {
+        "api": {
+          "interface": "5385b1c42e7ecf119f34464b0cdbc223e692dd3267a0772854a6ac5cb086ff06",
+          "layout": "3ad996e56d05d99fed7323e2c968474c309e3177524a05f342c0fac255c92eea",
+          "surface": {
+            "assembly": "5385b1c42e7ecf119f34464b0cdbc223e692dd3267a0772854a6ac5cb086ff06",
+            "claim": {
+              "constructors": [
+                [
+                  "Holder",
+                  "Quota"
+                ]
+              ],
+              "fields": [],
+              "properties": [
+                "Holder",
+                "Quota"
+              ]
+            },
+            "grant": null,
+            "member": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+            "methods": [
+              "ClaimFor",
+              "NewTicket",
+              "Serial"
+            ]
+          }
+        },
+        "archive": "40761392f998e94de272c4d77cc767441680cd0edb88b492fe091f674b36a202",
+        "archiveBytes": 53912584,
+        "binding": "fe0342f474cb69a34ddd0d2bc36f9f1c5776dcaf3c90abfb41f188cb5bfe86bf",
+        "caller": {
+          "installed": "499f93bc714b3d30fabc7b76feea7aaf357585328f7130babccf12222fd16f01",
+          "source": "499f93bc714b3d30fabc7b76feea7aaf357585328f7130babccf12222fd16f01"
+        },
+        "checks": 4,
+        "contract": {
+          "callback": null,
+          "constructor": null,
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "c49e6cde5a7c14e11709314f36c0d2b6a6a214e5d44da8e16834c6b87d807098",
+        "receipt": "df8f63a261402662557d5093e5baf1d6ff9956610757518beda0a6ccc0dbda36",
+        "route": "ordinary-result-only",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "9032790b700df653a51732c4d945cc4fceb84a06565467edd77058681bcbdd95"
+      },
+      {
+        "api": {
+          "interface": "8d164b77646ee70e27924e273ac86356c14da0558254e0ea2e0c462073e8800b",
+          "layout": "3ad996e56d05d99fed7323e2c968474c309e3177524a05f342c0fac255c92eea",
+          "surface": {
+            "assembly": "8d164b77646ee70e27924e273ac86356c14da0558254e0ea2e0c462073e8800b",
+            "claim": {
+              "constructors": [
+                [
+                  "Holder",
+                  "Quota"
+                ]
+              ],
+              "fields": [],
+              "properties": [
+                "Holder",
+                "Quota"
+              ]
+            },
+            "grant": {
+              "constructors": [
+                [
+                  "Holder",
+                  "Weight",
+                  "Limit"
+                ]
+              ],
+              "fields": [],
+              "properties": [
+                "Holder",
+                "Limit",
+                "Weight"
+              ]
+            },
+            "member": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+            "methods": [
+              "ClaimFor",
+              "EchoClaim",
+              "EchoGrant",
+              "NewTicket",
+              "Serial",
+              "WithClaimCallback"
+            ]
+          }
+        },
+        "archive": "35e76848c654bb7c9871c3c128edd44db52dd0e3e2db97c23720d6c19b12ee87",
+        "archiveBytes": 54021263,
+        "binding": "b607b3ace9a3bccd06a8fbd883fbe12bbea5d362c51ec8bc1d688168f0cc01ad",
+        "caller": {
+          "installed": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89",
+          "source": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89"
+        },
+        "checks": 190,
+        "contract": {
+          "callback": {
+            "argument": "proved Claim",
+            "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+            "export": "lean:OwnedCheckedRecords.withClaimCallback",
+            "reply": "OwnedCheckedRecords.mkClaim"
+          },
+          "constructor": "OwnedCheckedRecords.mkClaim",
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "2d72d3df002ceeedbde3267b414adc4388dc91a0e3f3a1c844140f3b49c97618",
+        "receipt": "28009444a9906d640adf095eb13980e6cd2f3995fc05fc3e866547d49a651dea",
+        "route": "reviewed-full",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "f9a08c58de78f82ef0489a71065e0bd20adc38d7629fe955475f02cb7a0a8cb3"
+      },
+      {
+        "api": {
+          "interface": "284a105e259de6e7feb46526646f4d404e890eb4d79df11b7e9ba4e9a5fa2605",
+          "layout": "3ad996e56d05d99fed7323e2c968474c309e3177524a05f342c0fac255c92eea",
+          "surface": {
+            "assembly": "284a105e259de6e7feb46526646f4d404e890eb4d79df11b7e9ba4e9a5fa2605",
+            "claim": {
+              "constructors": [
+                [
+                  "Holder",
+                  "Quota"
+                ]
+              ],
+              "fields": [],
+              "properties": [
+                "Holder",
+                "Quota"
+              ]
+            },
+            "grant": null,
+            "member": "lib/net8.0/LeanBridge.OwnedCheckedRecords.dll",
+            "methods": [
+              "ClaimFor",
+              "NewTicket",
+              "Serial"
+            ]
+          }
+        },
+        "archive": "1a61e41dfc3dbe5df70440250624cfad918f231746e5631691b2407f60aec520",
+        "archiveBytes": 53915784,
+        "binding": "7c57abfcfd7a9087fd4805826a6f4e7585f8c4c483ee54b103ff12ad3ee47976",
+        "caller": {
+          "installed": "499f93bc714b3d30fabc7b76feea7aaf357585328f7130babccf12222fd16f01",
+          "source": "499f93bc714b3d30fabc7b76feea7aaf357585328f7130babccf12222fd16f01"
+        },
+        "checks": 4,
+        "contract": {
+          "callback": null,
+          "constructor": null,
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "fbe0807214216d49d526457797c0820fc436c7a201d268e2f974c48de52689b8",
+        "receipt": "fc10b1bd8d427bf55b12127966d8386259dcebca4bfa6efaf6cad66239846db1",
+        "route": "reviewed-result-only",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "5e7dba5d43e3aa05c2c05df4fc49d5916114af6abb722d0aa7041c8a8a6d0222"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "owned-installed-sites"
+  },
+  "verifier": "f25c0c1536e9aeca9154213b004ddb6b5dd9857e"
+}

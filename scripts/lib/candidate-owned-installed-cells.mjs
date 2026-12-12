@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {managedOwnedVerifier,managedOwnedRoutes as routes} from "./candidate-managed-owned-origin.mjs";
 import {ownedModuleSource} from "./candidate-owned-record-model.mjs";
 import {checkOwnedNugetSurfaces} from "./candidate-owned-nuget-surface.mjs";
@@ -21,11 +22,13 @@ const callers={php: ["50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947f
  * @param s - Verified projection of the installed record shapes.
  * @param baseline - Route receipts from the independent build comparison.
  * @param reports - Authenticated hashes of the hosted consumer reports.
+ * @param product - Already authenticated release revision, defaulting to the historical product.
  */
-export function installedOwnedShapePositions(group,s,baseline,reports)
+export function installedOwnedShapePositions(group,s,baseline,reports,product=corpusCandidate)
 {
 	assert.ok(Object.hasOwn(host,group));const wit=group==="wit";
-	assert.deepEqual([s.schemaVersion,s.scope,s.candidate,s.group,s.reports],[1,"owned-installed-sites",corpusCandidate,group,reports]);
+	assert.ok(product===corpusCandidate || (!wit&&product===workshopPackageProduct));
+	assert.deepEqual([s.schemaVersion,s.scope,s.candidate,s.group,s.reports],[1,"owned-installed-sites",product,group,reports]);
 	assert.deepEqual(s.rows.map(v=>v.route),routes);assert.deepEqual(baseline.map(v=>v.route),routes);
 	assert.equal(reports.length,wit?1:2);reports.forEach(digest);
 	if(group==="dotnet")checkOwnedNugetSurfaces(s.rows.map(row=>row.api.surface));
@@ -98,7 +101,7 @@ export function addOwnedManagedCells(exact,ledger,read,group)
 		, dotnet: ["ownedNuget","owned-nuget",48206874662,147972868342]
 		, jvm: ["ownedMaven","owned-maven",48206874813,147972868632]};
 	assert.ok(Object.hasOwn(origins,group));const [key,name,run,job]=origins[group],pin=ledger[key];if(!pin)return 0;
-	const net=group==="dotnet",profile=host[group],r=readPin(read(name),pin.receipt);
+	const r=readPin(read(name),pin.receipt);
 	if(group!=="php")assert.deepEqual([pin.run,pin.job],[run,job]);
 	assert.deepEqual([ledger.candidate,r.schemaVersion,r.scope,r.candidate,r.verifier,r.group,r.hosted.run,r.hosted.job,r.hosted.attempt],
 		[corpusCandidate,1,"managed-owned-checked-records",corpusCandidate,managedOwnedVerifier,group,run,job,1]);
@@ -109,6 +112,20 @@ export function addOwnedManagedCells(exact,ledger,read,group)
 	{pos(a.id);pos(a.bytes);assert.match(a.digest,/^sha256:[a-f0-9]{64}$/u);}
 	assert.deepEqual(r.builds,[hash(r.routes),hash(r.routes)]);assert.deepEqual(r.routes.map(v=>v.route),routes);assert.equal(r.observations.length,2);
 	if(group==="jvm")return register(exact,ownedMavenPositions(r),name,pin.voComment);
+	return register(exact,managedOwnedShapeKeys(group,r,corpusCandidate),name,pin.voComment);
+}
+/**
+ * Derive the checked-record, proof, owned-field and refined-field sites from both observed application runs.
+ *
+ * @param group - NuGet or native PHP, which share these formal type positions.
+ * @param r - Release evidence with all four independently built variants.
+ * @param product - Revision selected and authenticated by the caller.
+ */
+export function managedOwnedShapeKeys(group,r,product)
+{
+	assert.ok(["php","dotnet"].includes(group));assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
+	assert.deepEqual([r.candidate,r.group,r.routes.map(v=>v.route),r.observations.length],[product,group,routes,2]);
+	const net=group==="dotnet",profile=host[group];
 	const baseline=r.routes.map(b=>{
 		const full=b.route.endsWith("-full"),count=full?(net?190:180):4,slug="owned-checked-records"+(full?"":"-result-only");
 		const id=net?"LeanBridge.OwnedCheckedRecords"+(full?"":".ResultOnly"):"leanbridge/"+slug;
@@ -120,7 +137,7 @@ export function addOwnedManagedCells(exact,ledger,read,group)
 	});
 	for(const p of r.observations)
 	{
-		assert.deepEqual([p.kind,p.lane,p.producerCommit,p.tests,p.routes.map(v=>v.route)],["owned-checked-record-hosted-replay",group,corpusCandidate,6,routes]);
+		assert.deepEqual([p.kind,p.lane,p.producerCommit,p.tests,p.routes.map(v=>v.route)],["owned-checked-record-hosted-replay",group,product,6,routes]);
 		digest(p.reportSha256);digest(p.acceptanceLogSha256);
 		for(const [i,v] of p.routes.entries())
 		{
@@ -129,7 +146,7 @@ export function addOwnedManagedCells(exact,ledger,read,group)
 			assert.deepEqual([r.sites.rows[i].tree,r.sites.rows[i].runtime],[r.routes[i].tree,p.runtimeIdentity]);
 		}
 	}
-	const keys=installedOwnedShapePositions(group,r.sites,baseline,r.observations.map(v=>v.reportSha256));
+	const keys=installedOwnedShapePositions(group,r.sites,baseline,r.observations.map(v=>v.reportSha256),product);
 	for(const path of ["ordinary-source","reviewed-ir"])for(const p of ["parameter","result","field","callback-parameter","callback-result"])keys.push([profile,"checked-record",path,p].join("/"));
-	return register(exact,keys,name,pin.voComment);
+	return keys;
 }
