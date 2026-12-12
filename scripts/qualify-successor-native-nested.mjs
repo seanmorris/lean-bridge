@@ -7,7 +7,9 @@ import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackSdkMove} from "./lib/candidate-callback-sdk-move.mjs";
-import {inspectNestedSdk,nestedDeploymentPositions,nestedHosts,nestedProduct as product,nestedReference,nestedRoutes,nestedTrees} from "./lib/successor-native-nested.mjs";
+import {inspectNestedSdk,nestedDeploymentPositions,nestedHosts,nestedProduct,nestedReference,nestedRoutes,nestedTrees} from "./lib/successor-native-nested.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {nativeSiteBuilds,nativeSiteControl} from "./lib/repaired-native-site-builds.mjs";
 import {inspectSubtypeSite,siteCaller,subtypeSiteFamily,subtypeSitePositions} from "./lib/successor-native-subtype-sites.mjs";
 import {inspectSpecializations,specializationCaller,specializationSdkPositions,specializationTrees} from "./lib/successor-native-specializations.mjs";
 import {nativeSpecializationProbes} from "./lib/candidate-native-specialization-probes.mjs";
@@ -16,7 +18,8 @@ import {fixedFinSpec} from "./lib/successor-fixed-fin-sdk.mjs";
 import {nativeFinCallbackSpec} from "./lib/successor-native-fin-callbacks.mjs";
 import {nativeRecursiveFieldSpec} from "./lib/successor-native-recursive-field.mjs";
 
-const [checkout,dest,suite="nested-records",...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
+const [checkout,dest,suite="nested-records",...extra]=process.argv.slice(2),repair=extra[0]==="--repair";assert.ok(dest);assert.deepEqual(extra,repair?["--repair"]:[]);
+const product=repair?workshopPackageProduct:nestedProduct;
 const container=["aliases","lists"].includes(suite);
 const finCallback=["fin-callback-input","fin-callback-reply"].includes(suite);
 assert.ok(container||finCallback||["nested-records","subtype-scalar","subtype-field","specializations","fixed-fin","recursive-field"].includes(suite));
@@ -64,12 +67,13 @@ const setup=async ()=>{
 		, config: r=>nested.nestedCheckedRecordNativeConfiguration(r,"full")
 		, inspect: inspectNestedSdk
 		, positions: nestedDeploymentPositions
-		, caller: async(r,h)=>assert.equal(sha256(await nested.nestedCheckedRecordNativeCaller(h,r,"full")),(await nestedReference(r)).callers[h].source)};
+		, caller: async(r,h)=>{const b=await nested.nestedCheckedRecordNativeCaller(h,r,"full");assert.equal(sha256(b),(await nestedReference(r)).callers[h].source);return b;}};
 };
 const {fixture,pins,config,review,inspect,positions,caller: checkCaller,reviewFile="api.binding-ir.json"}=await setup();
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{buildCanonicalProject}=await load("src/build/canonical-build.mjs");
 const {nativeFixtureEnvironment}=await load("tests/helpers/copied-fixture-install.mjs"),{retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const environment=nativeFixtureEnvironment(nestedHosts),rows={},roots={},trials={},trees={},hash=v=>sha256(canonicalJson(v));
+const control=repair?await nativeSiteControl(suite):null,captures=[];
 if(!preflight)await mkdir(out);
 for(const pass of preflight?["preflight"]:["first","second"])
 {
@@ -77,16 +81,28 @@ for(const pass of preflight?["preflight"]:["first","second"])
 	for(const route of nestedRoutes)
 	{
 		const dir=join(out,pass,route),work=await mkdtemp(join(tmpdir(),"nested-sdk-build-")),projectRoot=join(work,"author"),outputRoot=join(work,"release");
+		const path=route==="ordinary"?"ordinary-source":"reviewed-ir";let build;
 		try
 		{
 			await cp(join(p,fixture),projectRoot,{recursive: true});await writeFile(join(projectRoot,"lean-bridge.exports.json"),canonicalJson(config(route)));
 			if(route==="reviewed")await writeFile(join(projectRoot,reviewFile),canonicalJson(review()),{flag: "wx"});
-			for(const h of nestedHosts)await checkCaller(route,h);
+			for(const h of nestedHosts)
+			{
+				const program=await checkCaller(route,h);
+				if(repair)assert.equal(sha256(program),control.rows.find(r=>r.path===path&&r.profile===h).caller);
+			}
 			const tree=(await inspectLeanProject(projectRoot)).sourceTreeSha256;if(trees[route])assert.equal(tree,trees[route]);trees[route]=tree;
-			assert.equal(tree,pins[route]);
+			assert.equal(tree,pins[route]);if(repair)assert.equal(tree,control.trees[route]);
 			if(preflight)continue;
 			roots[pass][route]=sha256(work);console.log(label,pass,route,"started",roots[pass][route]);
-			await mkdir(dir,{recursive: true});await buildCanonicalProject({projectRoot,outputRoot,targets: nestedHosts,environment,cache: {policy: "off",directory: null}});
+			await mkdir(dir,{recursive: true});const options={projectRoot,outputRoot,targets:nestedHosts,environment,cache:{policy:"off",directory:null}};
+			const result=await buildCanonicalProject(options);
+			if(repair)
+			{
+				assert.deepEqual([result.project,result.output,result.targets],[projectRoot,outputRoot,nestedHosts]);
+				build={pass,route:path,author:sha256(await realpath(result.project)),output:sha256(await realpath(result.output)),tree,
+					cache:options.cache,targets:result.targets,binding:result.bindingIrSha256,runtime:result.nativeRuntimeIdentity};
+			}
 			assert.equal((await inspectLeanProject(projectRoot)).sourceTreeSha256,tree);
 			await retainPackageSetEvidence(outputRoot,join(dir,"handoff"));await copyFile(join(outputRoot,"native/component/model.json"),join(dir,"model.json"));
 		}
@@ -110,6 +126,11 @@ for(const pass of preflight?["preflight"]:["first","second"])
 				await rm(join(dir,"handoff",row.archive.path));
 			}
 		}
+		if(repair)
+		{
+			const capture={...build,receipt:checked[0].row.receipt,archives:checked.map(v=>v.row.archive.sha256)};
+			captures.push(capture);console.log("SDK build capture",suite,pass,route,hash(capture));
+		}
 		console.log(label,pass,route,"verified",hash(checked));clean();
 	}
 }
@@ -119,5 +140,6 @@ else
 {
 	assert.equal(new Set(Object.values(roots).flatMap(Object.values)).size,4);assert.deepEqual(rows.first,rows.second);
 	await positions(rows.first);
-	const b=canonicalJson({product,verifier,trees,roots,rows: rows.first,trials});await writeFile(join(out,"comparison.json"),b,{flag: "wx"});console.log(label+" paired",sha256(b));
+	const b=canonicalJson({product,verifier,trees,roots,rows: rows.first,trials,...repair?{captures,rootHash:nativeSiteBuilds(captures,rows.first,control)}:{}});
+	await writeFile(join(out,"comparison.json"),b,{flag: "wx"});console.log(label+" paired",sha256(b));
 }

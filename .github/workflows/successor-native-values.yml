@@ -8,6 +8,16 @@ jobs:
       github.event.ref_type == 'tag' &&
       (github.event.ref == format('ci/vo1224-native-values/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-native-values/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-nested-records/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-specializations/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-subtype-scalar/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-subtype-field/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-aliases/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-lists/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-fixed-fin/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-fin-callback-input/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-fin-callback-reply/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-scalar/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-field/{0}', github.sha) ||
@@ -33,6 +43,16 @@ jobs:
       matrix:
         suite: >-
           ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-unified-native-nested/') && '["nested-records"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-nested-records/') && '["nested-records"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-specializations/') && '["specializations"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-subtype-scalar/') && '["subtype-scalar"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-subtype-field/') && '["subtype-field"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-aliases/') && '["aliases"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-lists/') && '["lists"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-fixed-fin/') && '["fixed-fin"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-fin-callback-input/') && '["fin-callback-input"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-fin-callback-reply/') && '["fin-callback-reply"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-recursive-field/') && '["recursive-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-scalar/') && '["subtype-scalar"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-field/') && '["subtype-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-specializations/') && '["specializations"]' ||
@@ -49,7 +69,8 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-unified-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-workshop/') && '["workshop"]' || '["collections","compounds"]') }}
     env:
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-values/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      CANDIDATE: ${{ (startsWith(github.event.ref, 'ci/vo1224-repaired-sites-') || startsWith(github.event.ref, 'ci/vo1224-repaired-native-values/')) && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      REPAIR_SITES: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-') && '1' || '0' }}
       REPAIR_VALUES: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-values/') && '1' || '0' }}
       SUITE: ${{ matrix.suite }}
       LEAN_NUM_THREADS: "1"
@@ -80,6 +101,16 @@ jobs:
             /docs/evidence/candidate-226b7fe8/native-lists-fields.json
             /docs/evidence/candidate-226b7fe8/workshop-c.json
             /docs/evidence/candidate-226b7fe8/workshop-cpp.json
+            /docs/evidence/successor-c601940/native-nested-sdk-hosted.json
+            /docs/evidence/successor-c601940/native-specializations-hosted.json
+            /docs/evidence/successor-c601940/native-subtype-scalar-hosted.json
+            /docs/evidence/successor-c601940/native-subtype-field-hosted.json
+            /docs/evidence/successor-c601940/native-aliases-hosted.json
+            /docs/evidence/successor-c601940/native-lists-hosted.json
+            /docs/evidence/successor-c601940/native-fixed-fin-hosted.json
+            /docs/evidence/successor-c601940/native-fin-callback-input-hosted.json
+            /docs/evidence/successor-c601940/native-fin-callback-reply-hosted.json
+            /docs/evidence/successor-c601940/native-recursive-field-hosted.json
       - uses: actions/checkout@v6
         with:
           path: candidate
@@ -111,7 +142,9 @@ jobs:
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
             node ../verifier/scripts/qualify-successor-native-effects.mjs . --preflight "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
-            node ../verifier/scripts/qualify-successor-native-nested.mjs . --preflight "$SUITE"
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-nested.mjs . --preflight "$SUITE" "${args[@]}"
           elif [[ "$REPAIR_VALUES" == 1 ]]; then
             node ../verifier/scripts/qualify-successor-native-values.mjs . "$SUITE" --preflight --repair
           else
@@ -140,7 +173,9 @@ jobs:
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
             node ../verifier/scripts/qualify-successor-native-effects.mjs . "$GITHUB_WORKSPACE/results" "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
-            node ../verifier/scripts/qualify-successor-native-nested.mjs . "$GITHUB_WORKSPACE/results" "$SUITE"
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-nested.mjs . "$GITHUB_WORKSPACE/results" "$SUITE" "${args[@]}"
           else
             args=()
             if [[ "$REPAIR_VALUES" == 1 ]]; then args+=(--repair); fi
