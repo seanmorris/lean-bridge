@@ -18,6 +18,7 @@ test("Unit admission binds both passes of each original release to the small Uni
 		for(const route of unitRoutes)
 		{
 			const original=parent.routes[route],row=unitRow(host,route,original);assert.equal(row.caller,sha256(caller));assert.notEqual(row.caller,original.caller);
+			assert.equal(row.archive.path,host==="c"?"archives/callables-1.0.0-c.tar.gz":"archives/callables-api-1.0.0-cpp.tar.gz");
 			rows.push({parent: pin,row,contract: unitContract,trials: {first: trial(row),second: trial(row)}});
 		}
 	}

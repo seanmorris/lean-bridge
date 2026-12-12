@@ -13,8 +13,8 @@ import {checkValueTrial} from "./lib/successor-native-values.mjs";
 
 const [destination,...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length);
 const verifier=execFileSync("git",["rev-parse","HEAD"],{cwd: fileURLToPath(new URL("..",import.meta.url)),encoding: "utf8"}).trim();
-const rows=[],compilers={},preflight=destination==="--preflight",out=resolve(destination),hash=v=>sha256(canonicalJson(v));
-if(!preflight)await mkdir(out);
+const rows=[],compilers={},preflight=destination==="--preflight",archiveCheck=destination==="--check-archives",out=resolve(destination),hash=v=>sha256(canonicalJson(v));
+if(!preflight&&!archiveCheck)await mkdir(out);
 for(const host of ["c","cpp"])
 {
 	const {parent,pin,caller}=await unitInputs(host),h=parent.hosted;
@@ -27,6 +27,7 @@ for(const host of ["c","cpp"])
 			for(const pass of unitPasses)
 			{
 				const original=await unitArchive(root,host,pass,route,parent.routes[route]);if(row)assert.deepEqual(original.row,row);else row=original.row;
+				if(archiveCheck)continue;
 				const trial=await callbackSdkMove(row,original.bytes,caller,{});checkValueTrial(trial,row,"unit",row.selected);trials[pass]=trial;
 				console.log("Unit",host,route,pass,"verified",hash({row,trial}));
 			}
@@ -35,6 +36,7 @@ for(const host of ["c","cpp"])
 	});
 }
 if(preflight)console.log("Verified both successor two-build parent receipts and both original Unit applications");
+else if(archiveCheck)console.log("Verified both original ZIPs, all eight release records and both host-specific pkg-config coordinates; no client executed");
 else
 {
 	await nativeUnitPositions(rows);const result={product,verifier,compilers,rows};await writeFile(join(out,"comparison.json"),canonicalJson(result),{flag: "wx"});

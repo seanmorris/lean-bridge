@@ -12,6 +12,7 @@ import {checkValueTrial} from "./successor-native-values.mjs";
 
 const parents={c: "16685fcc72f47e8494745549c219d02031535020ca59d43f09f55776851f3999",cpp: "811ac357fca88a514add3d66978c8ca156ce3ba4d294ce08e6b5f5a74e025fa1"};
 const callers={c: "319acd38dada2628718af54c28c3838ab08ce6af0baba3d850e6a640262a3588",cpp: "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762"};
+const names={c: "callables",cpp: "callables-api"};
 export const unitContract={shape: "unit",position: "callback-parameter",callback: "bridge:Callback931987aafb5308e9a820",exports: ["lean:Callables.callUnit","lean:Callables.twiceUnit"]};
 export const unitRoutes=["ordinary-source","reviewed-ir"],unitPasses=["first","second"];
 /**
@@ -24,6 +25,7 @@ export async function unitInputs(host)
 	assert.ok(Object.hasOwn(parents,host));const bytes=await readFile(new URL("../../docs/evidence/successor-c601940/native-callbacks/"+host+"-callables-hosted.json",import.meta.url));
 	const caller=await readFile(new URL("../../tests/fixtures/candidate-unit-consumers/UnitCaller."+host,import.meta.url)),parent=JSON.parse(bytes);
 	assert.equal(sha256(bytes),parents[host]);assert.equal(sha256(caller),callers[host]);assert.deepEqual([parent.product,parent.suite,Object.keys(parent.routes).sort()],[product,host+"-callables",unitRoutes]);
+	for(const r of Object.values(parent.routes))assert.equal(r.archive.path,"archives/"+names[host]+"-1.0.0-"+host+".tar.gz");
 	return {host,parent,caller,pin: parents[host]};
 }
 /**
@@ -60,7 +62,7 @@ export async function unitArchive(root,host,pass,route,r)
 	assert.deepEqual([...files.keys()].sort(),["lean-bridge-package.json",...Object.keys(manifest.files)].sort());
 	for(const [path,expected] of Object.entries(manifest.files))
 	{const b=files.get(path);assert.deepEqual({bytes: b.length,sha256: sha256(b)},expected,path);}
-	assert.deepEqual([manifest.bindingIrSha256,manifest.runtimeIdentity,manifest.ecosystem,manifest.pkgConfig],[r.binding,r.runtime,host,"callables"]);
+	assert.deepEqual([manifest.bindingIrSha256,manifest.runtimeIdentity,manifest.ecosystem,p.name,manifest.pkgConfig],[r.binding,r.runtime,host,names[host],p.name]);
 	assert.deepEqual(files.get("share/lean-bridge/component/model.json"),model);assert.equal(sha256(files.get("include/callables."+(host==="c"?"h":"hpp"))),r.header);
 	for(const [n,d] of Object.entries(r.selected))assert.equal(manifest.files["lib/"+n].sha256,d);
 	files.clear();return {row: unitRow(host,route,r),bytes};
