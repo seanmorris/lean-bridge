@@ -10,6 +10,7 @@ import {fetchManagedOwnedOrigin,managedOwnedVerifier,repairedManagedOwnedVerifie
 import {installedOwnedCaller} from "./lib/candidate-owned-installed-shapes.mjs";
 import {managedOwnerRoots} from "./lib/repaired-managed-owner-builds.mjs";
 import {runNamedNullNuget} from "./lib/successor-managed-null-nuget.mjs";
+import {checkOwnedNugetInstalls} from "./lib/repaired-managed-owned-nuget-installs.mjs";
 
 const [mode,where,parent,dest,...extra]=process.argv.slice(2),repair=mode==="--repair";
 assert.ok((repair||mode==="--controls")&&where&&parent&&dest&&!extra.length);
@@ -53,4 +54,5 @@ for(const [i,row] of r.routes.entries())
 	installs.push({route,receipt: row.receipt,upload: a.id,trace});
 }
 const data={scope: repair?"repaired-stock-owned-nuget":"historical-stock-owned-nuget",candidate,parent: sha256(raw),installs};
+checkOwnedNugetInstalls(raw,data,repair);
 await writeFile(dest,canonicalJson(data),{flag: "wx"});console.log("Verified four independent .NET installs: "+hash(data));

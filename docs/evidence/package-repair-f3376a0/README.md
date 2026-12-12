@@ -586,6 +586,8 @@ node scripts/reinstall-managed-owned-nuget.mjs --repair "$PRODUCT" \
 
 The replay checks the two cache-off builds and their four archive uploads against the original CI transcript. The installer then restores each exact package from an otherwise empty feed, compiles the original C# caller, removes the build directory and cache, and runs the moved deployment. The result-only package has a different public package ID from the full package but ships an assembly with the same name. The installer checks both identities.
 
+The [historical NuGet control](owned-nuget-install-controls.json) passed all four routes. Each full C# client ran 190 checks and each result-only client ran four, both before and after relocation. The offline runtime contained the .NET 8.0.30 framework and five native libraries supplied by the selected package; no SDK or source checkout was available there. These control results do not count as repaired installs.
+
 ## C and C++ ownership
 
 The [independent ownership controls](native-ownership-install-controls.json) compile the original C11 and C++20 clients on eight earlier SDKs: full and result-only APIs on the ordinary and reviewed author routes. Each client runs through pkg-config and CMake after installation, after moving its SDK, and with its former prefix occupied. The full C++ clients also run a cold sanitizer baseline and repeat the exercised call on the same binary. Run `node scripts/check-successor-ownership-upload.mjs --controls "$scratch/controls.json"` to reproduce those installations; substitute `--repair` to inspect and install the repaired upload. The two runs write different receipts.
