@@ -31,14 +31,16 @@ const ok=(bin,args,cwd,env=build)=>{
  * @param profile - C or C++.
  * @param callbacks - Link the system thread and loader APIs used by the callback caller.
  * @param project - Optional pinned original CMake project and its executable target.
+ * @param pair - Second package and link order for the two-package Workshop application.
  */
-async function compile(app,sdk,m,profile,callbacks,project)
+export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair)
 {
 	const cpp=profile==="cpp",file=sourceName(profile),standard=cpp?20:11,lang=cpp?"CXX":"C";
-	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",m.pkgConfig],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
+	if(pair)assert.deepEqual(pair.toSorted(),["peer","workshop"]);
+	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",...(pair??[m.pkgConfig])],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
 	const args=JSON.parse(ok("/usr/bin/python3",["-c","import json,shlex,sys;print(json.dumps(shlex.split(sys.argv[1])))",flags],app));
 	await mkdir(join(sdk,"bin"),{recursive: true});
-	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",file,...args,...(callbacks?["-pthread","-ldl"]:[]),"-o",join(sdk,"bin/pkg")],app);
+	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",...pair&&cpp?["-DCHECK_COPIED_MEMBERS=1"]:[],file,...args,...(callbacks?["-pthread","-ldl"]:[]),"-o",join(sdk,"bin/pkg")],app);
 	for(const v of [m.cmakePackage,m.cmakeTarget])assert.match(v,/^[A-Za-z0-9_:]+$/u);
 	const cmake=[
 		"cmake_minimum_required(VERSION 3.20)"
@@ -67,7 +69,7 @@ async function compile(app,sdk,m,profile,callbacks,project)
  * @param manifest - Authenticated package file hashes.
  * @param stock - Retain actual provider paths and optionally normalize path-bearing output.
  */
-async function observe(bin,sdk,root,row,manifest,stock)
+export async function observeSdkClient(bin,sdk,root,row,manifest,stock)
 {
 	// Programs with observable filesystem effects get independent input directories,
 	// including pkg-config and CMake consumers executed concurrently at the same stage.
@@ -96,7 +98,21 @@ async function observe(bin,sdk,root,row,manifest,stock)
 	const call=cmd(bin,[],cwd,off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
 	const stdout=callbackBytes(stock?.normalize?await stock.normalize(call.stdout,sdk):call.stdout);assert.equal(stdout,row.stdout);
 	const effects=stock?.checkEffects?{effects: await stock.checkEffects(cwd)}:{};
-	return {status: "passed",exit: 0,checks: row.checks,stdout,search,selected,...(stock?{providers}:{}),...effects};
+	const live={};
+	if(stock?.traceInitializers)
+	{
+		const needed=[...elf.matchAll(/\(NEEDED\)\s+Shared library: \[([^\]]+)\]/gu)].map(m=>m[1]).filter(n=>stock.expectedNeeded.includes(n));
+		assert.deepEqual(needed,stock.expectedNeeded,"The linked executable does not use the requested component order");live.componentOrder=needed;
+		const traced=cmd(bin,[],cwd,{...off,LD_DEBUG: "libs"});assert.ifError(traced.error);assert.deepEqual([traced.status,traced.signal,traced.stdout],[0,null,call.stdout]);
+		const initialized=[];
+		for(const [,path] of traced.stderr.matchAll(/^\s*\d+:\s+calling init: (.+)$/gmu))
+		{
+			const name=basename(path);if(!/^lib(?:lb_|lean)/u.test(name))continue;
+			const file=await realpath(path);assert.equal(file,join(sdk,"lib",name));initialized.push(relative(root,file));
+		}
+		assert.deepEqual(initialized.sort(),Object.values(providers).sort());live.initialized=initialized;
+	}
+	return {status: "passed",exit: 0,checks: row.checks,stdout,search,selected,...(stock?{providers}:{}),...effects,...live};
 }
 /**
  * Use trusted original package bytes; no source checkout, runtime-path overrides or relinking after a move.
@@ -123,9 +139,9 @@ export async function callbackSdkMove(row,archive,caller,stock)
 			for(const [path,id] of Object.entries(manifest.files))assert.equal(await deploymentFileHash(join(dir,path)),id.sha256,path);
 		};
 		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,sourceName(row.profile)),caller);
-		await compile(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project);const buildTree=await observe(join(app,"build/config"),sdk,root,row,manifest,stock);
+		await compileSdkClient(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project);const buildTree=await observeSdkClient(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
-		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observe(join(dir,"bin",n),dir,root,row,manifest,stock)])));
+		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observeSdkClient(join(dir,"bin",n),dir,root,row,manifest,stock)])));
 		const hashes=async dir=>Promise.all(binaries.map(n=>deploymentFileHash(join(dir,"bin",n))));
 		const original=await hashes(sdk),installed=await stage(sdk);await rename(sdk,moved);await assert.rejects(access(sdk),{code: "ENOENT"});
 		assert.deepEqual(await hashes(moved),original);await verify(moved);const relocated=await stage(moved);
