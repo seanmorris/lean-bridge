@@ -167,7 +167,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**4,280 of 6,698 installed cases** are verified on the repaired release. Of the 2,418 still needed, 1,608 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+At the named-client milestone, 4,280 of 6,698 installed cases had been verified on the repaired release. For the current totals across all ecosystems, run `node scripts/compare-package-repair-coverage.mjs`. The 34 compiler-only controls are tracked separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -476,6 +476,8 @@ The [Python and Ruby install controls](scripted-oracle-install-controls.json) co
 For the repaired packages, use `--repair` for both commands with the native and scripting tools configured. Each producer upload contains all four languages. A position counts only when the installed applications for both Shop and Telemetry pass on the same authoring route. No historical rehearsal counts toward that total.
 
 A finished job's archive can be reinstalled while the other jobs are still queued. The assembler checks the first-attempt run, all four job results and all four uploads again before writing a combined receipt. A single Shop or Telemetry job cannot qualify a position on its own.
+
+All four jobs in the [repaired Shop and Telemetry run](https://github.com/seanmorris/lean-bridge/actions/runs/48998778839) passed. The [paired install receipt](native-oracles.json) records 328 cases witnessed by both applications across C, C++, Python and Ruby. Of those, 312 had already passed on the repaired release. The **16 new cases** are Boolean, integer, natural-number and string record fields in Python and Ruby, on both authoring routes.
 
 ## C and C++ collections and compounds
 

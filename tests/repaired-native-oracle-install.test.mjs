@@ -5,7 +5,29 @@ import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {checkOracleScriptedDelivery,compareNativeOracleDelivery} from "../scripts/lib/repaired-native-oracle-deliveries.mjs";
 import {nativeOracleInputPins} from "../scripts/lib/repaired-native-oracle-inputs.mjs";
+import {repairedNativeOracleInventory,repairedOracleUploads} from "../scripts/lib/repaired-native-oracle-inventory.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
+test("two applications must agree on the same route; only previously missing positions count",()=>{
+	const b=JSON.parse(read("package-repair-f3376a0/native-oracles.json")),parents={};
+	for(const pair of Object.keys(repairedOracleUploads))
+	{
+		const f=pair.replace("/","-")+"-hosted.json";parents[pair]=["","scripted-oracle/"].map(dir=>read("successor-c601940/"+dir+f));
+	}
+	const fresh=b.positions.filter(id=>/^(python|ruby)\/(bool|int|nat|string)\/[^/]+\/field$/u.test(id));
+	const existing=new Set(b.positions.filter(id=>!fresh.includes(id))),check=x=>repairedNativeOracleInventory(parents,x,existing);
+	assert.equal(fresh.length,16);assert.deepEqual(check(b),fresh);
+	for(const mutate of [
+		x=>{delete x.suites["shop/ordinary-source"];}
+		, x=>{x.suites["shop/reviewed-ir"]=x.suites["shop/ordinary-source"];}
+		, x=>{x.suites["telemetry/reviewed-ir"].r.hosted.upload=x.suites["shop/reviewed-ir"].r.hosted.upload;}
+		, x=>{x.suites["telemetry/ordinary-source"].r.product=JSON.parse(parents["telemetry/ordinary-source"][0]).product;}
+		, x=>{x.suites["telemetry/ordinary-source"].r.namedScripts.python.trials[0].stages.pop();}
+		, x=>{x.positions.push(x.positions[0]);}
+	]){
+		const changed=structuredClone(b);mutate(changed);assert.throws(()=>check(changed));
+	}
+	existing.add(fresh[0]);assert.throws(()=>check(b));
+});
 test("both Python floors and the Ruby install reproduce all values and errors after the packages move",()=>{
 	const raw=read("package-repair-f3376a0/scripted-oracle-install-controls.json"),b=JSON.parse(raw);
 	assert.equal(sha256(raw),"2ddeeb934c10c22a764a58e251cf3bf558b2ff63e71c5ed9dbff232f5ad39ea9");
