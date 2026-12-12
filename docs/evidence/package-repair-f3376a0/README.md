@@ -563,6 +563,10 @@ node scripts/reinstall-native-tariff-fields.mjs --repair "$scratch/native-functi
 
 The [repaired Tariff field receipt](native-tariff-fields.json) qualifies 30 additional positions. For both independent builds, a separate consumer installed each of the six SDKs and linked the field caller with CMake and pkg-config. The same binaries still found the intended libraries and produced the expected output after moving the SDK and after putting a different SDK at its old path. Repeating a build, linker or move does not add positions.
 
+## Java and Kotlin host workers
+
+The repaired Maven producer runs the original offline-installed CLI and the original Java and Kotlin clients twice. Each pass builds three packages: the ordinary author project, a reviewed version of the same public API, and a second component with different behavior. It records the six CLI responses' cache policies, source and output directories, and the receipts found at those output paths. The comparison requires twelve distinct directories and the original reviewed API fingerprint. A rejected reviewed API must still fail without producing a package. To preflight the 22 pinned CLI, fixture and caller inputs, run `node scripts/run-candidate-jvm-workers.mjs --repair "$PRODUCT" --preflight`. Preflight does not qualify any worker position.
+
 ## C and C++ ownership
 
 The [independent ownership controls](native-ownership-install-controls.json) compile the original C11 and C++20 clients on eight earlier SDKs: full and result-only APIs on the ordinary and reviewed author routes. Each client runs through pkg-config and CMake after installation, after moving its SDK, and with its former prefix occupied. The full C++ clients also run a cold sanitizer baseline and repeat the exercised call on the same binary. Run `node scripts/check-successor-ownership-upload.mjs --controls "$scratch/controls.json"` to reproduce those installations; substitute `--repair` to inspect and install the repaired upload. The two runs write different receipts.
