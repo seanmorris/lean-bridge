@@ -422,6 +422,8 @@ node scripts/check-repaired-php-wasm-inputs.mjs "$PRODUCT"
 
 This checks the test and caller sources, including the embedded requests where the fixture uses request files. It does not execute the packages. Qualification requires two clean wasm32 builds, real calls in Node and Chromium, and a separate relocated install that requests only the public component and resolves its runtime and interpreter automatically.
 
+For recursive callbacks, run `node scripts/replay-candidate-zend-recursive.mjs --repair "$PRODUCT" --preflight`. It reconstructs the two source trees from the repaired checkout and checks their reviewed interface, public callers and documentation against the [original recursive run](https://github.com/seanmorris/lean-bridge/actions/runs/48249962889/job/148117630959). Preflight is not an installed result. The repaired producer records four separate compiler calls; downstream qualification also requires independent npm and Composer installations and the unchanged Node and Chromium callers after relocation.
+
 To exercise the downstream installer with an earlier package, point it to the upstream `php-wasm@0.1.0` tarball and an empty output path. It verifies the interpreter tarball's integrity, compares the actual relocated PHP results with the original job, and labels the output as historical:
 
 ```sh
@@ -546,6 +548,8 @@ The [alias-field installer control](wit-aliases-install-control.json) covers 27 
 The [repaired alias-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49035935201/job/150830672391) and [independent installed clients](wit-sites-aliases.json) reproduced those results in stock Wasmtime. This verifies two record-field positions, one for each author route.
 
 The [list-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49037797764/job/150836703339) and [independent Wasmtime installs](wit-sites-lists.json) verify two more positions: lists in record fields, on each author route. Each client exercised 19 primitive element types, made 2,651 calls, rejected 60 invalid calls, and kept its copied values after closing the session. The checks passed at the installed path, after relocation, and with another valid SDK occupying the old path.
+
+The [variant-field job](https://github.com/seanmorris/lean-bridge/actions/runs/49038808566/job/150839998039) and [installed Wasmtime clients](wit-sites-variants.json) verify record fields containing variants on both routes. The client exercised 281 constructors, including a 257-case variant, and rejected 53 invalid calls in each installation stage.
 
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
 

@@ -6,12 +6,13 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-recursive/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-recursive/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-zend-recursive/{0}', github.sha)) }}
     name: Installed recursive PHP-Wasm callers in Node and isolated Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-recursive/') && '1' || '0' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-recursive/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -30,11 +31,13 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            tests/helpers
-            tests/fixtures
+            /scripts/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/zend-recursive.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -71,6 +74,10 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-recursive-checks.mjs
+          if [[ "$REPAIR" == 1 ]]; then
+            node ../verifier/scripts/replay-candidate-zend-recursive.mjs --repair . --preflight
+            node --test --test-concurrency=1 ../verifier/tests/helpers/repaired-zend-recursive-checks.mjs
+          fi
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/install-playwright-browsers.sh chromium
@@ -100,7 +107,9 @@ jobs:
           emcc --version
           sha256sum "$(command -v node)" "$CHROMIUM_PATH" /usr/bin/php /usr/bin/composer build/php-wasm-host/package-lock.json
           df -h .
-          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/zend-recursive" zend-recursive
+          args=()
+          if [[ "$REPAIR" == 1 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/zend-recursive" zend-recursive "${args[@]}"
       - name: Retain the original Zend packages and relocated execution records
         if: ${{ !cancelled() && (steps.builds.outcome == 'success' || steps.builds.outcome == 'failure') }}
         uses: actions/upload-artifact@v7

@@ -4,11 +4,13 @@ import {mkdir,readFile,symlink,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 const suite="php-wasm-recursive-callable-packages",accept="php-wasm-recursive-callable-packages.mjs",installer="php-wasm-graph-packages.mjs",hosts="php-wasm-recursive-callable-hosts.mjs";
-export async function stageZendRecursiveTest(cwd,scratch,folder){
+export async function stageZendRecursiveTest(cwd,scratch,folder,repair=false){
 	const tests=join(scratch,"tests"),helpers=join(tests,"helpers"),source=join(cwd,"tests/helpers");
 	await mkdir(helpers,{recursive:true});await symlink(join(cwd,"src"),join(scratch,"src"),"dir");
 	const test=join(tests,suite+".test.mjs"),bytes=await readFile(join(cwd,"tests",suite+".test.mjs"));
-	const body=await readFile(join(source,accept));await writeFile(test,bytes,{flag:"wx"});await writeFile(join(helpers,accept),body,{flag:"wx"});
+	const body=await readFile(join(source,accept));await writeFile(test,bytes,{flag:"wx"});
+	const observed=repair?(await import("./repaired-zend-recursive-builds.mjs")).observedZendRecursiveFixture(body):body;
+	await writeFile(join(helpers,accept),observed,{flag:"wx"});
 	const links=[...bytes.toString().matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu),...body.toString().matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
 	for(const f of [accept,installer,hosts])assert.equal(links.filter(k=>k===f).length,1);
 	for(const f of new Set(links.filter(k=>![accept,installer,hosts].includes(k))))await symlink(join(source,f),join(helpers,f));

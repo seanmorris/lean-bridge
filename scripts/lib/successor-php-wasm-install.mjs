@@ -46,7 +46,11 @@ export async function corpusPhpEngine(path)
  */
 export function corpusPhpPackages(slug,entries)
 {
-	assert.ok(Object.hasOwn(names,slug));assert.equal(entries.length,2);
+	assert.ok(Object.hasOwn(names,slug));return copiedPhpPackages("lean-bridge-"+names[slug]+"-wasm",entries);
+}
+export function copiedPhpPackages(expectedName,entries)
+{
+	assert.equal(entries.length,2);
 	const pkgs=entries.map(({name,version,bytes,sha256: hash})=>{
 		assert.equal(sha256(bytes),hash);
 		const files=readClosedPackageTarGz(bytes,{root: "package",maxInput: 24<<20,maxBytes: 72<<20});
@@ -54,7 +58,7 @@ export function corpusPhpPackages(slug,entries)
 		for(const k of ["scripts","bin","optionalDependencies","bundleDependencies","bundledDependencies","peerDependenciesMeta","overrides","workspaces"])assert.equal(m[k],undefined,k);
 		return {name,version,bytes,manifest: m,files,sha256: hash,integrity: integrity(bytes)};
 	});
-	const [app,rt]=pkgs;assert.deepEqual([app.name,app.version,rt.name],["lean-bridge-"+names[slug]+"-wasm","1.0.0",runtime]);
+	const [app,rt]=pkgs;assert.deepEqual([app.name,app.version,rt.name],[expectedName,"1.0.0",runtime]);
 	assert.match(rt.version,/^0\.0\.0-copied1\.[0-9a-f]{64}$/u);
 	assert.deepEqual([app.manifest.dependencies,app.manifest.peerDependencies,rt.manifest.dependencies??{},rt.manifest.peerDependencies??{}],[{[runtime]: rt.version},{"php-wasm": "0.1.0"},{},{}]);
 	return pkgs;

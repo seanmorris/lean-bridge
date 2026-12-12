@@ -15,7 +15,8 @@ import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-p
 const installedProfiles=["installed-fields","successor-installed-fields","repaired-installed-fields"];
 const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","zend-recursive","native-fields","native-container-fields","php-container-fields",...installedProfiles,"php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=installedProfiles.includes(profile);
-const repair=profile==="repaired-installed-fields"||(["php-native","php-wasm"].includes(profile)&&only==="--repair-all");
+const repairZend=profile==="zend-recursive"&&only==="--repair";
+const repair=repairZend||profile==="repaired-installed-fields"||(["php-native","php-wasm"].includes(profile)&&only==="--repair-all");
 const successor=repair||profile==="successor-installed-fields"||(["php-native","php-wasm"].includes(profile)&&only==="--successor-all"),product=repair?workshopPackageProduct:successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || successor || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && ["php-wasm-collections","php-wasm-aliases","php-wasm-variants"].includes(only)),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
@@ -96,13 +97,13 @@ const failures=[];
 for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 {
 	const dir=join(root,suite),input=git("show",product+":tests/"+suite+".test.mjs"); await mkdir(dir);
-	const first=join(dir,"first"); let baseline;
+	const first=join(dir,"first"),captures=[]; let baseline;
 	for(const pass of ["first","second"])
 	{
 		const folder=join(dir,pass),scratch=await mkdtemp(join(tmpdir(),"lb-native-build-")); await mkdir(folder);
 		try
 		{
-			const staged=profile==="zend-recursive"?await (await import("./lib/candidate-zend-recursive-stage.mjs")).stageZendRecursiveTest(cwd,scratch,folder):await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
+			const staged=profile==="zend-recursive"?await (await import("./lib/candidate-zend-recursive-stage.mjs")).stageZendRecursiveTest(cwd,scratch,folder,repairZend):await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
 			assert.deepEqual(await readFile(staged),input);
 			if(profile==="php-recursive")
 			{
@@ -116,7 +117,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{
 				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",...testFilter,staged],{
 					cwd
-					, env: {...process.env,TMPDIR: scratch,["LEAN_BRIDGE_"+target.toUpperCase().replaceAll("-","_")+"_"+flag+"_TEST"]: "1"}
+					, env: {...process.env,TMPDIR: scratch,...repairZend?{LEAN_BRIDGE_ZEND_RECURSIVE_CAPTURES:scratch}:{},["LEAN_BRIDGE_"+target.toUpperCase().replaceAll("-","_")+"_"+flag+"_TEST"]: "1"}
 					, stdio: ["ignore",tap.fd,tap.fd]
 				});
 			}
@@ -124,6 +125,10 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{ await tap.close(); }
 			await rename(original,join(folder,"report.json"));
 			const rows=await checkBuild(folder,suite);
+			if(repairZend){
+				const builds=await Promise.all(rows.map(r=>readFile(join(scratch,r.path+".json")).then(JSON.parse)));
+				captures.push({pass,builds});console.log("Recursive Zend "+pass+" author calls "+sha256(canonicalJson(builds)));
+			}
 			if((profile==="php-wasm"||(successor&&profile==="php-native"))&&["aliases","variants"].includes(fixture))
 			{
 				const {checkContainerAuthor}=await import("./lib/candidate-native-container-author.mjs");
@@ -134,6 +139,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			else
 			{
 				assert.deepEqual(rows,baseline,"Independent builds or installed observations disagree: "+suite);
+				if(repairZend)(await import("./lib/repaired-zend-recursive-builds.mjs")).checkRecursiveZendBuilds(captures,rows);
 				// Drop only this fresh second build's identical archive after both bytes and execution match.
 				if(profile!=="php-wasm" && profile!=="zend-recursive")
 				{
@@ -143,7 +149,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 				clean(); const comparison=canonicalJson({
 					candidate: product,verifier: process.env.GITHUB_SHA,suite
 					, test: sha256(input)
-					, rows,...profile==="php-recursive"?{probeHeader: phpProbeHeaderWitness}:{}
+					, rows,...repairZend?{captures}:{},...profile==="php-recursive"?{probeHeader: phpProbeHeaderWitness}:{}
 				});
 				await writeFile(join(dir,"comparison.json"),comparison,{flag: "wx"});
 				console.log(suite+" checked: "+sha256(comparison));
