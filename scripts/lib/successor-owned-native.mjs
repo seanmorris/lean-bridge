@@ -46,8 +46,9 @@ export function checkOwnerMove(seen,row)
  * @param root - One build's original reports, TAP output, and package set receipts.
  * @param read - Immutable product source reader.
  * @param blobs - Root with the actual retained package archives.
+ * @param [product] - Frozen source checkout used to build these releases.
  */
-export async function inspectOwnerBuild(root,read,blobs=root)
+export async function inspectOwnerBuild(root,read,blobs=root,product=ownerProduct)
 {
 	const refRaw=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/owned-native-pair-first-sites.json",import.meta.url));
 	assert.equal(sha256(refRaw),"24e4d54006f69de50d56b89bcef40c8c02532e82d2fd3698ddcefb12e4dec471");
@@ -75,7 +76,7 @@ export async function inspectOwnerBuild(root,read,blobs=root)
 		}
 		counts.push({route,receiptSha256: result.receiptSha256,checks});
 	}
-	const sites=await inspectOwnedSites("native",root,ownerProduct,sha256(raw),counts,read,blobs);
+	const sites=await inspectOwnedSites("native",root,product,sha256(raw),counts,read,blobs);
 	for(const [i,v] of sites.rows.entries())
 	{
 		const orig=ref[i];for(const k of ["route","tree","source","binding","contract","sites"])assert.deepEqual(v[k],orig[k],k);

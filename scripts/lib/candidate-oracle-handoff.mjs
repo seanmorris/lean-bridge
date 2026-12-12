@@ -127,8 +127,9 @@ export async function retainOracleBuild(built,project,output,library,route,targe
  */
 export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="type-corpus-native.mjs")
 {
-	assert.ok(["type-corpus-native.mjs","host-null-systems-installed.mjs"].includes(fixture));
-	const helper = pathToFileURL(resolve(candidate,"tests/helpers",fixture)).href;
+	const owner=fixture==="owned-checked-record-native-packaging.test.mjs";
+	assert.ok(owner||["type-corpus-native.mjs","host-null-systems-installed.mjs"].includes(fixture));
+	const helper = pathToFileURL(resolve(candidate,owner?"tests":"tests/helpers",fixture)).href;
 	const original = pathToFileURL(resolve(candidate,"src/build/canonical-build.mjs")).href;
 	const token = Symbol.for("lean-bridge-vo1224-positive-build-observer");
 	assert.ok(!Object.hasOwn(globalThis,token)); globalThis[token]=receive;
@@ -141,7 +142,7 @@ export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="ty
 		, "}"
 	].join("\n"));
 	const resolveImport = (specifier,context,next)=>{
-		if(context.parentURL===helper && specifier==="../../src/build/canonical-build.mjs") return {url: proxy,shortCircuit: true};
+		if(context.parentURL===helper && specifier===(owner?"../src/build/canonical-build.mjs":"../../src/build/canonical-build.mjs")) return {url: proxy,shortCircuit: true};
 		return next(specifier,context);
 	};
 	const hooks = registerHooks({resolve: resolveImport});
