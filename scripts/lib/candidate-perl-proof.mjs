@@ -83,10 +83,14 @@ export async function runVerifiedPerlInstall(input,componentModule,execute)
 	{
 		await mkdir(root); const tools=join(root,"tools"); await mkdir(tools);
 		const allowed=["make","tar","gzip","sh","cp","mv","rm","chmod","mkdir","touch","true"];
+		if(input.resolveComponent)
+		{allowed.push("gunzip");await symlink(command,join(tools,"perl"));}
 		if(mode==="build-xs") allowed.push("cc","gcc","x86_64-linux-gnu-gcc","as","ld");
 		for(const t of allowed) await symlink("/usr/bin/"+t,join(tools,t));
 		const environment={...copiedCleanEnvironment,PATH: tools,...mode==="build-xs" ? {CC: "/usr/bin/cc"} : {}};
 		const interpreter=await probeCheckedRecordPerl(configuration,command,root);
+		const resolution=input.resolveComponent?await input.resolveComponent({root,prefix,command,mode,environment,packages,handoff,module: componentModule,runCopied}):null;
+		if(resolution)await save("component-only.json",resolution);
 		let runtime;
 		assert.deepEqual(packages.map(p=>p.role).sort(),["component","runtime"]);
 		for(const role of ["runtime","component"])
@@ -103,7 +107,7 @@ export async function runVerifiedPerlInstall(input,componentModule,execute)
 			assert.equal(manifest.runtimeIdentity,runtime.runtimeIdentity);
 			assert.equal(manifest.nativeRuntimeIdentity,runtime.nativeRuntimeIdentity);
 			assert.deepEqual(pkg.requires,role==="runtime" ? [] : [{ecosystem: "cpan",name: runtime.distribution,version: runtime.version}]);
-			await installCpanArchive({archive,workingRoot: root,prefix,perl: command,mode,environment});
+			if(!resolution)await installCpanArchive({archive,workingRoot: root,prefix,perl: command,mode,environment});
 			const suffix=manifest.module.replaceAll("::","/")+"/install-receipt.json";
 			const files=(await nativeArtifactPaths(prefix)).filter(f=>f.endsWith("/"+suffix)); assert.equal(files.length,1);
 			const installRoot=join(prefix,files[0].slice(0,-suffix.length)), receipt=JSON.parse(await readFile(join(prefix,files[0])));
@@ -124,7 +128,7 @@ export async function runVerifiedPerlInstall(input,componentModule,execute)
 		const env={...copiedCleanEnvironment,PERL5LIB: join(prefix,"lib/perl5")};
 		const moved=await execute({root,env,runCopied,copiedCleanEnvironment,interpreter,abis});
 		assert.deepEqual(await checkedRecordPerlInstalledFiles(moved.prefix),files);
-		const row={configuration,mode,interpreter,traces,...moved.observation,caller: sha256(caller),files: sha256(canonicalJson(files))};
+		const row={configuration,mode,interpreter,traces,...moved.observation,caller: sha256(caller),files: sha256(canonicalJson(files)),...resolution?{resolution: sha256(canonicalJson(resolution))}:{}};
 		await save("report.json",row); return row;
 	}
 	finally

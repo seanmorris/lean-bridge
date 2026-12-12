@@ -15,14 +15,16 @@ import { checkPerlCallableTap,perlPrimitivePositions,runPerlCallableInstall } fr
 import { checkCorpusTap } from "./lib/candidate-npm-corpus.mjs";
 import { perlRecordFields,perlRecordTitle,runPerlRecordInstall } from "./lib/candidate-perl-record-fields.mjs";
 import {perlStructuredTitle,perlStructuredPositions,structuredPerlCaller,runPerlStructuredInstall} from "./lib/candidate-perl-structured.mjs";
+import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 
-const [checkout,dest,toolchains,selection="callables",...rest]=process.argv.slice(2);assert.ok(toolchains && !rest.length && ["collections","callables","structured-callables"].includes(selection));
+const [checkout,dest,toolchains,selection="callables",mode,...rest]=process.argv.slice(2);assert.ok(toolchains && !rest.length && ["collections","callables","structured-callables"].includes(selection));
+assert.ok(mode===undefined||mode==="--successor");const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate,resolveComponent=mode?resolveCpanComponent:null;
 const record=selection==="collections",suite="perl-"+selection;
 const structured=selection==="structured-callables",multi=structured||record;
 const cwd=await realpath(checkout),output=resolve(dest),bins=await realpath(toolchains);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
-assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);clean();await mkdir(output);
-const load=p=>import(pathToFileURL(join(cwd,p)).href),original=p=>git("show",corpusCandidate+":"+p);
+assert.equal(git("rev-parse","HEAD").toString().trim(),product);clean();await mkdir(output);
+const load=p=>import(pathToFileURL(join(cwd,p)).href),original=p=>git("show",product+":"+p);
 const name=suite+".test.mjs",source=original("tests/"+name),clients="tests/fixtures/"+(record ? "collection" : structured?"structured-callable":"callable")+"-consumers/";
 const checkedSources=structured?structuredPerlCaller(n=>original(clients+n)):null,caller=structured?checkedSources.caller:original(clients+"perl.pl");
 for(const n of Object.keys(checkedSources?.sources??{"perl.pl": true})) assert.deepEqual(await readFile(join(cwd,clients+n)),original(clients+n));
@@ -79,7 +81,7 @@ for(const pass of ["first","second"])
 			for(const [i,configuration] of perlProofConfigs.entries()) for(const mode of perlProofModes)
 			{
 				console.log(pass,r.path,configuration,mode);
-				const input={load,configuration,mode,command: commands[i],handoff,packages: r.packages,caller,output: join(dir,"installs",configuration,mode)};
+				const input={load,configuration,mode,command: commands[i],handoff,packages: r.packages,caller,output: join(dir,"installs",configuration,mode),resolveComponent};
 				if(multi)
 				{
 					const reference=refs[i];
@@ -109,5 +111,5 @@ for(const pass of ["first","second"])
 	finally
 	{ await rm(scratch,{recursive: true,force: true}); }
 }
-const comparison={candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,test: sha256(source),caller: sha256(caller),originals,rows: baseline};
+const comparison={candidate: product,verifier: process.env.GITHUB_SHA,test: sha256(source),caller: sha256(caller),originals,rows: baseline};
 await save(join(output,"comparison.json"),comparison);console.log(suite+" checked: "+sha256(canonicalJson(comparison)));

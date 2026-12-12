@@ -1,0 +1,123 @@
+name: Installed successor CPAN corpus
+on: create
+permissions:
+  contents: read
+jobs:
+  corpus:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-perl-corpus/{0}', github.sha) }}
+    name: Stock CPAN module installs across four ABIs and two delivery modes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_BRIDGE_CACHE: "off"
+      LEAN_NUM_THREADS: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /schema/
+            /src/
+            /tests/
+      - name: Check out the immutable successor
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Prepare stock cpanm and the producer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          test -s docs/consume/perl.md
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake cpanminus git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          test -f /usr/share/perl5/App/cpanminus/script.pm
+          sha256sum /usr/bin/cpanm /usr/share/perl5/App/cpanminus/script.pm
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --test ../verifier/tests/successor-cpan-resolver.test.mjs
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Restore the four CPAN interpreters
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build all four interpreters
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+              perlbin="$GITHUB_WORKSPACE/.toolchains/perl/$version-$mode/bin/perl"
+              "$perlbin" -I/usr/share/perl5 /usr/bin/cpanm --version
+              sha256sum "$perlbin"
+            done
+          done
+      - name: Build twice and install by public module name
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          lean --version
+          getconf GNU_LIBC_VERSION
+          mkdir "$GITHUB_WORKSPACE/installed"
+          failed=0
+          for suite in callables collections structured-callables; do
+            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/installed/perl-$suite" "$GITHUB_WORKSPACE/.toolchains/perl" "$suite" --successor || failed=1
+          done
+          exit "$failed"
+      - name: Retain perl-callables originals
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-perl-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: installed/perl-callables/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain perl-collections originals
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-perl-collections-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: installed/perl-collections/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain perl-structured-callables originals
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-perl-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: installed/perl-structured-callables/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
