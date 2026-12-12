@@ -58,3 +58,5 @@ node scripts/check-successor-workshop-moves.mjs workshop-moves-replay.json
 The installed Wasmtime [alias](wit-aliases-fields-hosted.json) and [list](wit-lists-fields-hosted.json) callers change `Packet.count` and `Packet.sequences` through public functions. Each receipt covers the ordinary and reviewed author routes. For each route, two clean builds produced identical archives. Each client ran before the SDK moved, after it moved, and with a copy of its libraries back at the old path. The recorded paths identify which copies it actually used.
 
 Replay either original upload by passing `--fields-wit-aliases` or `--fields-wit-lists` and a new receipt filename to `node scripts/check-successor-dependent-sdks-upload.mjs`.
+
+The [variant field receipt](wit-variants-fields-hosted.json) checks `Packet.current` inside the nested value passed to `echo-nested`. The original caller exercises 281 constructors and 257 wide cases. Both author routes passed on each of the three installed paths. Replay with `--fields-wit-variants` and a new receipt filename.

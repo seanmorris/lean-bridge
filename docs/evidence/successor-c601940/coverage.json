@@ -10,14 +10,12 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 104,
-      "withoutSuccessorMatch": 72
+      "verifiedOnSuccessor": 106,
+      "withoutSuccessorMatch": 70
     }
   },
-  "distinctPreviouslyOpen": 1058,
-  "pendingInstalledSuites": [
-    "wit-variants-fields"
-  ],
+  "distinctPreviouslyOpen": 1060,
+  "pendingInstalledSuites": [],
   "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
   "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
@@ -294,6 +292,13 @@
       "positions": 6,
       "run": 48908016519,
       "sha256": "8beda0093f870fa5e895e00fa6bbfd98c29f9fe44da4d225b1a85d7b1fbd7643"
+    },
+    "wit-variants-fields-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48915292110,
+      "sha256": "7c1c7a1267ca76c586477873631ee509311e7047c25a25ef5cbb51bde329a285"
     },
     "workshop-moves-hosted.json": {
       "additional": 8,
