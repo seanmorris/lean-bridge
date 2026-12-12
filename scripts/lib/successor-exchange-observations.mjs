@@ -14,6 +14,21 @@ const hash=o=>sha256(canonicalJson(o)),routes=["ordinary","reviewed"];
 const text=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const authorSource="a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb";
 const digest=s=>assert.match(s,/^[0-9a-f]{64}$/u);
+export const exchangeReceiptPins={
+	managed: {digest: "cf41529ac5789876d3b7914e382792667fd858dfbbff1e60da45e86a892defab",run: 48942048030,job: 150529091621,uploads: "c23e4542b0caed379ce32065d666403f5b46d089cc98e74f398687184b1fad77"}
+};
+/**
+ * Fail closed on a successful but unrelated run, a substituted upload or any change to the saved receipt.
+ *
+ * @param family - Independently selected pinned job.
+ * @param r - Parsed, canonical receipt.
+ */
+export function pinnedExchangeObservation(family,r)
+{
+	assert.ok(Object.hasOwn(exchangeReceiptPins,family));const pin=exchangeReceiptPins[family];
+	assert.deepEqual([r.run,r.job,hash(r.pins),hash(r)],[pin.run,pin.job,pin.uploads,pin.digest]);
+	return successorExchangeObservation(family,r);
+}
 /**
  * Check the actual ownership checkpoints in the compact exchange receipt. Different runtimes
  * have different idle counts; they all have to release their last lease at shutdown.

@@ -7,7 +7,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
 import {managedExchangeProducer} from "../scripts/lib/successor-managed-exchange.mjs";
 import {portableExchangeProducer} from "../scripts/lib/successor-portable-exchange.mjs";
-import {checkExchangeParity,successorExchangeObservation} from "../scripts/lib/successor-exchange-observations.mjs";
+import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation,successorExchangeObservation} from "../scripts/lib/successor-exchange-observations.mjs";
 
 const read=name=>{
 	const p="docs/evidence/candidate-226b7fe8/"+name+".json";
@@ -36,6 +36,22 @@ const control=family=>{
 	r.fields={parent,reports: f.groups,commonOutput: portable?f.groups.ruby.rows.reviewed.floors[0].runs[0]:f.groups.php.rows.ordinary.facts["php-native"].runs[0],positions: [...positions].sort(),sources: f.programs};
 	return r;
 };
+test("only the exact hosted uploads and successor commits can contribute exchange observations",()=>{
+	for(const [family,pin] of Object.entries(exchangeReceiptPins))
+	{
+		const path="docs/evidence/successor-c601940/"+family+"-exchange-hosted.json";
+		let bytes;
+		try
+		{bytes=readFileSync(new URL("../"+path,import.meta.url));}
+		catch(e)
+		{if(e.code!=="ENOENT")throw e;bytes=execFileSync("git",["show","HEAD:"+path]);}
+		assert.equal(sha256(bytes),pin.digest);const r=JSON.parse(bytes);
+		const obs=pinnedExchangeObservation(family,r);assert.equal(obs.positions.length,family==="managed"?96:72);
+		assert.throws(()=>pinnedExchangeObservation(family,{...r,job: pin.job+1}));
+		assert.throws(()=>pinnedExchangeObservation(family,{...r,log: "0".repeat(64)}));
+		assert.throws(()=>pinnedExchangeObservation(family,control(family)));
+	}
+});
 test("seven installed exchange callers must agree on the same Lean contract and results independently of their target archives",()=>{
 	const managed=control("managed"),portable=control("portable");
 	const m=successorExchangeObservation("managed",managed),p=successorExchangeObservation("portable",portable);

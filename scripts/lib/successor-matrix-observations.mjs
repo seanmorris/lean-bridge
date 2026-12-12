@@ -22,6 +22,7 @@ import {directCallParents,directCallSites} from "./successor-direct-call-sites.m
 import {parentFinReceipt,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 import {collectionReceiptPins,successorCollectionPositions} from "./successor-collection-receipts.mjs";
 import {jvmFieldsDigest,successorJvmFieldKeys} from "./successor-jvm-fields.mjs";
+import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation} from "./successor-exchange-observations.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -163,6 +164,13 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	assert.equal(sig.scope,"successor-installed-npm-signatures");assert.deepEqual(sig.positions,npmSignatureInventory(sig.suites));
 	for(const id of sig.positions)add(id,sigFile);
 	const jvmFieldFile="jvm-fields-hosted.json";for(const id of successorJvmFieldKeys(await read(jvmFieldFile,jvmFieldsDigest)))add(id,jvmFieldFile);
+	const exchange={};
+	for(const [family,pin] of Object.entries(exchangeReceiptPins))
+	{
+		const file=family+"-exchange-hosted.json";exchange[family]=pinnedExchangeObservation(family,await read(file,pin.digest));
+		for(const id of exchange[family].positions)add(id,file);
+	}
+	if(exchange.managed&&exchange.portable)checkExchangeParity(exchange.managed,exchange.portable);
 	for(const [host,[pin]] of Object.entries(collectionReceiptPins))
 	{
 		const file=host+"-collections-hosted.json",r=await read(file,pin);

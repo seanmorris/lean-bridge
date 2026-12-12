@@ -63,7 +63,12 @@ The [NuGet collection receipt](dotnet-collections-hosted.json) verifies 21 publi
 
 The [Cargo collection receipt](rust-collections-hosted.json) covers the same 21 fields on both routes. The [Rust job](https://github.com/seanmorris/lean-bridge/actions/runs/48941228622/job/150526426807) built twice and ran the installed public Rust caller with rustc 1.90.0. It recorded 3,274 calls and 12 rejected inputs per route. Six of the 42 positions had prior evidence, leaving **36 new installed Rust cases**.
 
-The separate managed exchange job exercises Java, Kotlin, C# and PHP against the same native component packaged for Maven, NuGet and Composer. To verify a completed job, run `node scripts/replay-candidate-managed-exchange.mjs --successor RUN_ID JOB_ID "$CLEAN_PRODUCT_CHECKOUT" new-exchange.json`. The replay compares all four field callers before and after moving each installation. A source check alone does not count as an installed call.
+The [managed exchange job](https://github.com/seanmorris/lean-bridge/actions/runs/48942048030/job/150529091621) exercised Java, Kotlin, C# and native PHP against the same native component on each author route, packaged for Maven, NuGet and Composer. Its [receipt](managed-exchange-hosted.json) adds **96 installed cases**, 24 per host. The four public callers agreed on the returned values before and after relocation, including unsigned wraparound. They also tested callback expiry, retained closures, distinct Ticket identities, and recovery after a caller failure. Each host released its last lease at shutdown. Replay the seven original uploads with:
+
+```sh
+node scripts/replay-candidate-managed-exchange.mjs --successor 48942048030 150529091621 \
+  "$CLEAN_PRODUCT_CHECKOUT" new-managed-exchange.json
+```
 
 For the Python, Ruby and Rust exchange job, append `--portable` to that replay command. The verifier opens the wheel, gem and crate, checks the Cargo dependency files against the shipped lockfile, and compares each field client's output before and after relocation. Both Python 3.11 and 3.12 must pass. A passing exchange test in one language cannot stand in for a missing field call in another.
 
