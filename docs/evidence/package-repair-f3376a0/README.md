@@ -420,3 +420,25 @@ for key in npm-corpus jvm-corpus cargo-corpus nuget-corpus pypi-corpus rubygems-
 done
 node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scratch/direct-callable-sites.json"
 ```
+
+## npm signatures and nullable values
+
+The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
+
+The producer builds the locked engine and shared Wasm runtime once for all five suites. The application installs the component by name; npm brings in the shared runtime. The qualification checks strict TypeScript and plain JavaScript plus page, React and worker calls in Chromium, Firefox and WebKit. The independent replay reinstalls the two Node clients and verifies each retained browser's actual execution, assets and recovery phases.
+
+The [ten historical install controls](npm-signature-install-controls.json) passed on both author routes in every suite. To run an earlier package through the independent installer without qualifying the new product:
+
+```sh
+node scripts/rehearse-repaired-npm-signatures.mjs "$PRODUCT" host-null "$scratch/host-null.json"
+```
+
+After the repaired run succeeds, supply its first-attempt run and job numbers. Each command writes a new file and checks both author routes.
+
+```sh
+for suite in host-null optional-parameter direct-dependent fin-callbacks specializations; do
+  node scripts/replay-successor-npm-signature.mjs --repair "$suite" "$RUN" "$JOB" \
+    "$PRODUCT" "$scratch/$suite.json" || exit 1
+done
+node scripts/assemble-successor-npm-signatures.mjs --repair "$scratch" "$scratch/npm-signatures.json"
+```

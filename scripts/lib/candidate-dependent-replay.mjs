@@ -14,7 +14,8 @@ import {fiveProducers} from "./candidate-five-origin.mjs";
 import {checkSpecializedBrowserResult,specializationFixture,specializationSelection,specializedContract} from "./candidate-specialization.mjs";
 import {npmContractArchive} from "./candidate-npm-contracts.mjs";
 import {corpusCandidate,successorNpmProduct} from "./candidate-npm-corpus.mjs";
-import {npmSignatureProducer} from "./successor-npm-signature-origin.mjs";
+import {npmSignatureProducer,repairedSignatureProducer} from "./successor-npm-signature-origin.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {replayNamedSignatureConsumers} from "./successor-npm-signature-replay.mjs";
 import {checkFinBrowserResult,finContract,finFixture,finPackage,finSelection} from "./candidate-npm-fin-callbacks.mjs";
 
@@ -42,15 +43,17 @@ export function checkDependentSourcePlan(source,inputs,receiptTree)
  * @param specialized - Select the finite generic fixture, never a dependent Fin parameter.
  * @param fin - Select the bounded callback fixture only for its authenticated producer.
  * @param successor - Replay the separately pinned component-name-only qualification.
+ * @param repair - Select the new immutable producer and repaired release, never the earlier evidence.
  */
-export async function replayDependentPackages(root,cwd,comparison,specialized=false,fin=false,successor=false)
+export async function replayDependentPackages(root,cwd,comparison,specialized=false,fin=false,successor=false,repair=false)
 {
 	assert.ok(!(fin && specialized));
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 	const {dependentSignatureFixture,dependentSignatureSelection}=await load("tests/helpers/dependent-signature-fixture.mjs");
 	const fixture=fin?finFixture:specialized?specializationFixture:dependentSignatureFixture,select=fin?finSelection:specialized?specializationSelection:dependentSignatureSelection;
-	const suite=fin?"fin-callbacks":specialized?"specializations":"direct-dependent",verifier=successor?npmSignatureProducer:fin||specialized?fiveProducers["npm-"+suite].verifier:dependentVerifier;
-	const product=successor?successorNpmProduct:corpusCandidate;
+	assert.ok(!repair||successor);
+	const suite=fin?"fin-callbacks":specialized?"specializations":"direct-dependent",verifier=repair?repairedSignatureProducer:successor?npmSignatureProducer:fin||specialized?fiveProducers["npm-"+suite].verifier:dependentVerifier;
+	const product=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 	assert.deepEqual([comparison.candidate,comparison.verifier],[product,verifier]);
 	assert.deepEqual(Object.keys(comparison.routes).sort(),[...dependentPaths].sort());
 	const paths=git("ls-tree","-r","--name-only",product,"--",fixture).toString().trim().split("\n");

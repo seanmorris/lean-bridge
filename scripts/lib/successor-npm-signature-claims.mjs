@@ -5,18 +5,21 @@ import {finOutcome,finPackage,finPositions} from "./candidate-npm-fin-callbacks.
 import {npmContractProfiles,npmContractSuites} from "./candidate-npm-contracts.mjs";
 import {specializedNode,specializedPackage,specializationShapes} from "./candidate-specialization.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
-import {npmSignatureProducer,npmSignatureSuites} from "./successor-npm-signature-origin.mjs";
+import {npmSignatureProducer,npmSignatureSuites,repairedSignatureProducer} from "./successor-npm-signature-origin.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 /**
  * Require a transcript that actually ran this host's consumer against these component and runtime bytes.
  *
  * @param report - Receipt from the original authenticated run, subsequently pinned by digest in the matrix.
+ * @param repair - Require the repaired release and its own hosted producer.
  */
-export function signatureClaims(report)
+export function signatureClaims(report,repair=false)
 {
 	const {suite,hosted}=report;
 	assert.ok(npmSignatureSuites.includes(suite));
-	assert.deepEqual([report.candidate,report.verifier,report.scope,hosted.attempt,hosted.suiteConclusion],[successorNpmProduct,npmSignatureProducer,"installed-by-name-npm-"+suite,1,"success"]);
+	assert.deepEqual([report.candidate,report.verifier,report.scope,hosted.attempt,hosted.suiteConclusion],[repair?workshopPackageProduct:successorNpmProduct,repair?repairedSignatureProducer:npmSignatureProducer,(repair?"reinstalled-repaired-npm-":"installed-by-name-npm-")+suite,1,"success"]);
+	if(repair)assert.equal(hosted.conclusion,"success");
 	assert.ok([hosted.run,hosted.job,hosted.upload,hosted.bytes].every(n=>Number.isSafeInteger(n)&&n>0));
 	assert.match(hosted.digest,/^sha256:[a-f0-9]{64}$/u);assert.match(report.comparison,/^[a-f0-9]{64}$/u);assert.match(report.log,/^[a-f0-9]{64}$/u);
 	const values=Object.hasOwn(npmContractSuites,suite),nullable=suite==="host-null",fin=suite==="fin-callbacks",specialized=suite==="specializations";
