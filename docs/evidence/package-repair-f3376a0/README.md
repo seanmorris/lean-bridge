@@ -15,6 +15,14 @@ Keep results for this product separate from the [c601940 inventory](../successor
 
 The [successful repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/48958990920/job/150583544539) and [independent receipt](npm-workshop-objects-hosted.json) establish **40 installed host-object cases**: parameter, result, callback parameter and callback result on both routes across all five npm hosts. Both authoring routes shipped the same runtime, but distinct components. Run `node scripts/compare-package-repair-coverage.mjs` to separate cases verified only on the earlier product, only on the repair, on both, or on neither. The earlier compiler-only controls are also reported separately.
 
+The [downstream task job](https://github.com/seanmorris/lean-bridge/actions/runs/48960206913/job/150587413050) used those four original handoffs without rebuilding Lean. It exercised pending tasks, cancellation, late replies, recovery, and React unmount. The [independent receipt](workshop-settlements-hosted.json) adds **20 task and cancellation cases**, for 60 installed cases on the repaired product. It verifies the hosted browser observations and independently repeats the relocated Node and TypeScript calls and React dependency installation. To reproduce it, choose a fresh output path:
+
+```sh
+node scripts/replay-successor-workshop-settlement.mjs \
+  c71896a23fc1713e02f81bdac093da85b14b9af3 48960206913 150587413050 "$PRODUCT" \
+  docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json "$OUTPUT"
+```
+
 ### Reusing earlier results
 
 Reconcile by release, not by case count. For each distinct earlier handoff, compare the component, every runtime or provider, the public declarations and the dependency closure with the two clean builds from the repaired product. If the deliverables are byte-identical, the original installed runs tested those same bytes. Retain links to both producer records, the original calls and their toolchain; check that the caller, negative probes and acceptance rules have not changed. Where they have changed, rerun the affected calls. Where a package or runtime differs, install and exercise the new bytes. Keep an earlier observation in the earlier column until its comparison has actually been made.

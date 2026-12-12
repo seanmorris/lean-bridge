@@ -5,6 +5,37 @@ import {readFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {sha256} from "../src/capsule/node.mjs";
 import {checkSettlementBrowser,checkSettlementSources} from "../scripts/lib/successor-workshop-settlement.mjs";
+import {workshopSettlementPositions} from "../scripts/lib/successor-workshop-settlement-positions.mjs";
+import {repairedWorkshopSettlementCases} from "../scripts/lib/workshop-package-repair-observations.mjs";
+
+/**
+ * Load a checked-in receipt even when the evidence directory is outside the sparse checkout.
+ *
+ * @param name - Filename in the repaired Workshop evidence directory.
+ */
+function receipt(name)
+{
+	const path="docs/evidence/package-repair-f3376a0/"+name;
+	try
+	{return readFileSync(new URL("../"+path,import.meta.url));}
+	catch(error)
+	{if(error.code!=="ENOENT")throw error;return execFileSync("git",["show","HEAD:"+path]);}
+}
+
+test("the second Workshop job admits only task and cancellation on the parent builds",()=>{
+	const parent=receipt("npm-workshop-objects-hosted.json"),raw=receipt("workshop-settlements-hosted.json"),r=JSON.parse(raw);
+	const ids=repairedWorkshopSettlementCases(parent,raw);assert.equal(new Set(ids).size,20);
+	assert.ok(ids.every(id=>/\/(task|cancellation)\/(ordinary-source|reviewed-ir)\/signature$/u.test(id)));
+	assert.throws(()=>repairedWorkshopSettlementCases(raw,parent));assert.throws(()=>repairedWorkshopSettlementCases(parent,Buffer.concat([raw,Buffer.from(" ")])));
+	for(const change of [
+		v=>{v.report.rows[0].named.browsers.react.relocated.webkit.observations.unmount.updates=1;}
+		, v=>{v.local[2].node.node.lateInspections=1;}
+		, v=>{v.report.rows.pop();}
+		, v=>{v.report.parentHosted.upload++;}
+	]){
+		const bad=structuredClone(r);change(bad);assert.throws(()=>workshopSettlementPositions(JSON.parse(parent),bad.report,bad.local));
+	}
+});
 
 test("ordinary and reviewed Workshop clients distinguish cancellation, recovery, stale replies and unmount",async()=>{
 	await checkSettlementSources();
