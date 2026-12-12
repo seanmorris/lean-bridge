@@ -273,8 +273,16 @@ const checkInstalledDependentFin = async (t, selected, reviewed = false) => {
 				if(attempt === 1)
 				{
 					const previous = reports.find(row => row.profile === profile);
-					assert.deepEqual([observation.checks, observation.consumerSha256, receiptSha256, deployment]
-						, [previous.checks, previous.consumerSha256, previous.receiptSha256, previous.deployments[0]]);
+					// Each consumer is compiled in its own private prefix. Its binary
+					// must survive its own move unchanged, not match the other build.
+					assert.deepEqual([observation.checks, observation.consumerSha256, receiptSha256]
+						, [previous.checks, previous.consumerSha256, previous.receiptSha256]);
+					for(const stage of ["installed","moved","reoccupied"])
+					{
+						const first = previous.deployments[0][stage], second = deployment[stage];
+						assert.equal(second.binary, deployment.installed.binary);
+						assert.deepEqual([second.stdout, second.providers], [first.stdout, first.providers]);
+					}
 					previous.deployments.push(deployment);
 					continue;
 				}
