@@ -9,7 +9,8 @@ import {portableFieldFiles} from "./candidate-portable-fields.mjs";
 import {portableExchangeHosts,portableExchangePositions,portableRustSource} from "./candidate-portable-exchange.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {managedExchangeProducer,successorManagedFields} from "./successor-managed-exchange.mjs";
-import {portableExchangeProducer,successorPortableFields} from "./successor-portable-exchange.mjs";
+import {portableExchangeProducer,portableFieldRepair,restoredPortableFields,successorPortableFields} from "./successor-portable-exchange.mjs";
+import {portableResumeInput} from "./successor-portable-resume.mjs";
 
 const hash=o=>sha256(canonicalJson(o)),routes=["ordinary","reviewed"];
 // Normal (including shallow) checkouts already have the pinned bytes. Read the exact
@@ -170,4 +171,33 @@ export function portableBaseObservation(r)
 		}
 	}
 	assert.equal(new Set(keys).size,54);return keys.sort();
+}
+
+export const portableRepairDigest="2e7c057163162d71d7b9d9ab10ad352f869a2da7b1d481bd6adf38ffa4795847";
+/**
+ * Derive the field-only contribution from the original packages and the relocated clients.
+ *
+ * @param r - Pinned repair receipt.
+ * @param parent - Independently replayed original exchange.
+ * @param managed - Authenticated comparison from the four managed callers.
+ */
+export function portableRepairObservation(r,parent,managed)
+{
+	const input=portableResumeInput(parent,portableFieldRepair);
+	assert.deepEqual([hash(r),r.schemaVersion,r.scope,r.product,r.verifier,r.parent,r.input],[portableRepairDigest,1,"restored-successor-portable-fields",successorNpmProduct,portableFieldRepair,input.parent,hash(input)]);
+	assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.attempt,r.hosted.upload],[48945798964,150541211872,1,16604617229]);
+	const programs={},exchange={};
+	for(const [h,[,ext]] of Object.entries(portableExchangeHosts))
+	{
+		programs[h]=text("scripts/fixtures/candidate-portable-fields/"+portableFieldFiles[h],r.verifier,r.sources[h]);
+		const get=name=>{
+			const path="tests/fixtures/structured-types/tariff-"+name+"."+ext;return text(path,parent.candidate,parent.inputs[path]);
+		};
+		exchange[h]={application: get("application-function"),observer: get("incoming-observer"),tickets: h==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs",parent.verifier,portableRustSource):get("ticket-application")};
+	}
+	const result=restoredPortableFields(parent,r.reports,programs,exchange),base=new Set(portableBaseObservation(parent));
+	assert.deepEqual(result,{sources: r.sources,commonOutput: r.commonOutput,positions: r.positions});
+	checkExchangeParity(managed,{family: "portable",source: parent.packed.ordinary.source,contract: parent.packed.ordinary.contract,output: result.commonOutput});
+	assert.ok([...base].every(id=>result.positions.includes(id)));
+	const added=result.positions.filter(id=>!base.has(id));assert.equal(added.length,18);assert.deepEqual(added,r.added);return added;
 }

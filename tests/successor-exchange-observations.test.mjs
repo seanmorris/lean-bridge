@@ -7,6 +7,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
 import {managedExchangeProducer} from "../scripts/lib/successor-managed-exchange.mjs";
 import {portableExchangeProducer} from "../scripts/lib/successor-portable-exchange.mjs";
+import {portableRepairObservation} from "../scripts/lib/successor-exchange-observations.mjs";
 import {checkExchangeParity,exchangeReceiptPins,pinnedExchangeObservation,portableBaseDigest,portableBaseJob,portableBaseObservation,portableBaseRun,portableBaseSteps,successorExchangeObservation} from "../scripts/lib/successor-exchange-observations.mjs";
 
 const read=name=>{
@@ -66,6 +67,22 @@ test("the red portable job contributes only its three completed original exchang
 	const names=["Require all portable exchange clients","Verify the fresh portable handoffs for the field callers","Install and relocate the three downstream field callers","Retain successor portable field reports"];
 	const job={run_id: portableBaseRun,id: portableBaseJob,head_sha: portableExchangeProducer,status: "completed",conclusion: "failure",steps: names.map((name,i)=>({name,conclusion: ["success","failure","skipped","skipped"][i]}))};
 	portableBaseSteps(job);job.steps[0].conclusion="failure";assert.throws(()=>portableBaseSteps(job));
+});
+test("the field-only repair adds six distinct positions per portable host and agrees with the managed callers",()=>{
+	const get=name=>{
+		const p="docs/evidence/successor-c601940/"+name+"-hosted.json";
+		try
+		{return JSON.parse(readFileSync(new URL("../"+p,import.meta.url)));}
+		catch(e)
+		{if(e.code!=="ENOENT")throw e;return JSON.parse(execFileSync("git",["show","HEAD:"+p]));}
+	};
+	const r=get("portable-fields"),base=get("portable-exchange-base"),managed=pinnedExchangeObservation("managed",get("managed-exchange"));
+	const ids=portableRepairObservation(r,base,managed);
+	for(const host of ["python","ruby","rust"])assert.equal(ids.filter(id=>id.startsWith(host+"/")).length,6);
+	assert.ok(!portableBaseObservation(base).some(id=>ids.includes(id)));
+	assert.throws(()=>portableRepairObservation({...r,added: r.positions},base,managed));
+	assert.throws(()=>portableRepairObservation(r,{...base,job: r.hosted.job},managed));
+	assert.throws(()=>portableRepairObservation(r,base,{...managed,output: ""}),/Cross-language exchange mismatch/u);
 });
 test("seven installed exchange callers must agree on the same Lean contract and results independently of their target archives",()=>{
 	const managed=control("managed"),portable=control("portable");
