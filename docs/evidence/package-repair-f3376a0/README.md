@@ -108,3 +108,16 @@ node scripts/check-repaired-npm-clients.mjs "$PRODUCT" "$scratch/npm-build.json"
 ```
 
 Use the [first-attempt downstream run and job](https://github.com/seanmorris/lean-bridge/actions/runs/48965325938/job/150603676028): `CLIENT_RUN_ID=48965325938` and `CLIENT_JOB_ID=150603676028`. Both verifiers require completed jobs and read access to their GitHub Actions artifacts. Give `TMPDIR` room for the original upload and one expanded build. Generating the build receipt alone does not add npm coverage.
+
+## Replaying the C# corpus
+
+The C# app declares exactly one package by its NuGet name and version. It restores from a local feed with no fallback, then builds and runs the original callers. Both authoring routes must agree across two clean builds. The repaired verifier restores each of the six original packages again with SDK 8.0.424, in a fresh consumer. It checks NuGet's resolved dependency graph and package hash, and reads the actual installed managed assembly, native libraries and component receipt.
+
+Set `LEAN_BRIDGE_DOTNET` to the absolute path of the SDK's `dotnet` executable. To replay a completed repaired job (no Lean rebuild), use:
+
+```sh
+node scripts/check-successor-system-corpus.mjs dotnet "$PRODUCT" "$scratch/nuget.json" \
+  --repair 48966660540 150607863939
+```
+
+Those identifiers select the [first repaired NuGet job](https://github.com/seanmorris/lean-bridge/actions/runs/48966660540/job/150607863939). To rehearse the installer against the earlier release, pass its checkout and use `--nuget-restore-control` instead of the repair flag and identifiers. That output is explicitly marked as a historical control and does not count toward the repair.
