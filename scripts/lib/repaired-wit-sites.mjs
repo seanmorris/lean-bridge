@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkRecursiveWitBuilds} from "./repaired-recursive-wit-builds.mjs";
 import {recursiveConsumerImage} from "./repaired-recursive-wit-consumer.mjs";
-import {checkWitSiteConsumers} from "./repaired-wit-site-consumers.mjs";
+import {checkWitSiteConsumers,repairedWitSiteLane} from "./repaired-wit-site-consumers.mjs";
 import {verifiedWitSpecialPositions,witValueUploads} from "./successor-wit-specializations-replay.mjs";
 const refs={
 	"specialized-wit":["specializations","8beda0093f870fa5e895e00fa6bbfd98c29f9fe44da4d225b1a85d7b1fbd7643"],
@@ -19,6 +19,16 @@ const refs={
 	"values-wit-fin-reply":["fin-reply","6868000e7c0d645d99df0a4971c7ea840081b6a04eae22ab4955a2e8163d9ee0"],
 	"values-wit-recursive-field":["recursive-field","67847b78a95b10128b9946b989c74ccf9336647eaf4f9de104295ae87a513b1d"],
 };
+export const installedWitSitePins={
+	"specialized-wit":{stem:"specialized",control:"394c1bd6cb45dc0a835a9ede453dc382e97d1c178e1665ce88325a3c9e5ca747",receipt:"f765dd87d3ee579d816cb534664422ca178c9b052f8d393bfe0b9d1abb9f469d",
+		hosted:{run:49032078697,job:150818193626,attempt:1,upload:16641835706,bytes:118751737,digest:"sha256:b66caca1c0727e15b3e47f72a2a56ee7d29a9b9f1554dca98df776ad7028934f",log:"fd2a329f5266b652d77933843dcc79c8ed3cc5fce20edfd9767cf9d0173c303e"}}
+};
+export async function installedWitSitePositions(key,read,occupied){
+	const {stem,receipt,control,hosted}=installedWitSitePins[key],old=await checkWitSiteInstallerControl(key,await read("wit-"+stem+"-install-control.json"),control);
+	const raw=await read("wit-sites-"+stem+".json");assert.equal(sha256(raw),receipt);const r=JSON.parse(raw);assert.deepEqual(r.hosted,hosted);
+	const packages=rows=>rows.map(({trials,...built})=>built);assert.deepEqual(packages(r.rows),packages(old.rows));
+	return repairedWitSitePositions(key,r,repairedWitSiteLane(key,hosted.run,hosted.job),occupied);
+}
 export async function witSiteControl(key){
 	assert.ok(Object.hasOwn(refs,key));const [stem,pin]=refs[key],raw=await readFile(new URL("../../docs/evidence/successor-c601940/wit-"+stem+"-hosted.json",import.meta.url));
 	assert.equal(sha256(raw),pin);const r=JSON.parse(raw),{lane,suite}=witValueUploads["--"+key];verifiedWitSpecialPositions(r,lane,suite);return r;

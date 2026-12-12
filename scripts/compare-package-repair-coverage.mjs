@@ -47,6 +47,7 @@ import {repairedWitObjectPositions} from "./lib/repaired-wit-object-installs.mjs
 import {repairedRecursiveInstalls} from "./lib/repaired-recursive-sdk.mjs";
 import {installedNativeSiteInventory,repairedNativeSitePins} from "./lib/repaired-native-site-inventory.mjs";
 import {installedRecursiveWitPositions} from "./lib/repaired-recursive-wit-inventory.mjs";
+import {installedWitSitePins,installedWitSitePositions} from "./lib/repaired-wit-sites.mjs";
 import {repairedPythonWorkerPositions} from "./lib/repaired-python-worker-installs.mjs";
 import {installedRustWorkerInventory} from "./lib/repaired-rust-worker-installs.mjs";
 import {installedRubyWorkerInventory} from "./lib/repaired-ruby-worker-installs.mjs";
@@ -204,6 +205,7 @@ const tariffCells=await repairedTariffPositions(JSON.parse(cpanTariff));for(cons
 for(const suite of Object.keys(repairedNativeSitePins))
 	current.push(...await installedNativeSiteInventory(suite,await bytes("native-sites-"+suite+".json"),new Set(current)));
 current.push(...await installedRecursiveWitPositions(await bytes("../successor-c601940/wit-recursive-sdk-hosted.json"),await bytes("wit-recursive-install-control.json"),await bytes("wit-recursive-sdk.json"),new Set(current)));
+for(const key of Object.keys(installedWitSitePins))current.push(...await installedWitSitePositions(key,bytes,new Set(current)));
 const structuralNpm=await bytes("structural-npm.json");assert.equal(sha256(structuralNpm),"ab880daa338f834b2c48883b9f4fc1ad24ed6869e453768dbac0d8a2342bcdd9");
 current.push(...structuralNpmPositions(JSON.parse(structuralNpm),await bytes("npm-original-corpus.json"),new Set(current)));
 const workerWheels=await bytes("python-workers.json");assert.equal(sha256(workerWheels),"4bd61ef69f8a5b57fe8b35bd68c208e3c6c70716cab108b62b285e71b355df05");

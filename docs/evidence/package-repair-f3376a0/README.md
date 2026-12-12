@@ -479,6 +479,8 @@ node scripts/check-repaired-wit-site-upload.mjs --control specialized-wit "$scra
 
 For fixed bounds, the [earlier installer control](wit-fixed-fin-install-control.json) runs two distinct programs against each SDK. The original caller checks 2,027 cases, including 1,013 rejected inputs. The boundary caller adds 14 checks, including a bound wider than 64 bits. Use `fixed-fin-wit` in place of `specialized-wit` above to repeat it.
 
+The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.
+
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 
 Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.

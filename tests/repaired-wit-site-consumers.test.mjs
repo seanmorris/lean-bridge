@@ -3,8 +3,17 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {checkWitSiteConsumers} from "../scripts/lib/repaired-wit-site-consumers.mjs";
-import {checkWitSiteInstallerControl,witSiteControl} from "../scripts/lib/repaired-wit-sites.mjs";
+import {checkWitSiteInstallerControl,installedWitSitePins,installedWitSitePositions,repairedWitSitePositions,witSiteControl} from "../scripts/lib/repaired-wit-sites.mjs";
+import {repairedWitSiteLane} from "../scripts/lib/repaired-wit-site-consumers.mjs";
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
+for(const [key,{stem,hosted}] of Object.entries(installedWitSitePins))
+	test(key+" uses its own cache-disabled builds before attributing any repaired positions",async()=>{
+		const ids=await installedWitSitePositions(key,read,new Set()),r=JSON.parse(await read("wit-sites-"+stem+".json"));
+		assert.deepEqual(r.positions,ids);await assert.rejects(installedWitSitePositions(key,read,new Set(ids)));
+		for(const mutate of [v=>v.captures[0].builds.pop(),v=>{v.captures[1].builds[0].output=v.captures[0].builds[0].output;},v=>{v.hosted.job++;},v=>v.positions.pop(),v=>{delete v.installs.original;}]){
+			const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedWitSitePositions(key,copy,repairedWitSiteLane(key,hosted.run,hosted.job),new Set()));
+		}
+	});
 test("each Wasmtime site suite selects its own historical public positions",async()=>{
 	const keys=["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists","fields-wit-variants","values-wit-subtype","values-wit-fin-field","values-wit-subtype-callback","values-wit-fin-callback","values-wit-fin-reply","values-wit-recursive-field"];
 	const unique=new Set();for(const key of keys){const r=await witSiteControl(key);for(const id of r.positions){assert.ok(id.startsWith("wit-wasi/"));assert.ok(!unique.has(id),id);unique.add(id);}}
