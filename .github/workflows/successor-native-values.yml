@@ -16,6 +16,7 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-fixed-fin/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fin-callback-input/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fin-callback-reply/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-pulse/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-journal/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-workshop/{0}', github.sha))
@@ -36,6 +37,7 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin/') && '["fixed-fin"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-fin-callback-input/') && '["fin-callback-input"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-fin-callback-reply/') && '["fin-callback-reply"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-unified-recursive-field/') && '["recursive-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-pulse/') && '["pulse"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-workshop/') && '["workshop"]' || '["collections","compounds"]') }}

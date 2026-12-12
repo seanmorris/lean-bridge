@@ -14,17 +14,19 @@ import {nativeSpecializationProbes} from "./lib/candidate-native-specialization-
 import {containerSpec} from "./lib/successor-native-container-sites.mjs";
 import {fixedFinSpec} from "./lib/successor-fixed-fin-sdk.mjs";
 import {nativeFinCallbackSpec} from "./lib/successor-native-fin-callbacks.mjs";
+import {nativeRecursiveFieldSpec} from "./lib/successor-native-recursive-field.mjs";
 
 const [checkout,dest,suite="nested-records",...extra]=process.argv.slice(2);assert.ok(dest&&!extra.length);
 const container=["aliases","lists"].includes(suite);
 const finCallback=["fin-callback-input","fin-callback-reply"].includes(suite);
-assert.ok(container||finCallback||["nested-records","subtype-scalar","subtype-field","specializations","fixed-fin"].includes(suite));
+assert.ok(container||finCallback||["nested-records","subtype-scalar","subtype-field","specializations","fixed-fin","recursive-field"].includes(suite));
 const family=suite.startsWith("subtype-")?suite.slice(8):null,site=family&&subtypeSiteFamily(family),special=suite==="specializations",label=suite==="nested-records"?"Nested SDK":suite+" SDK";
 const p=await realpath(checkout),out=resolve(dest),preflight=dest==="--preflight";process.chdir(p);
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=d=>git(d,"rev-parse","HEAD").toString().trim(),read=f=>git(p,"show",product+":"+f);
 const clean=()=>{assert.equal(head(p),product);assert.equal(git(p,"status","--porcelain","--untracked-files=no").length,0);};clean();
 const verifier=head(fileURLToPath(new URL("..",import.meta.url))),load=f=>import(pathToFileURL(join(p,f)));
 const setup=async ()=>{
+	if(suite==="recursive-field")return nativeRecursiveFieldSpec;
 	if(suite==="fixed-fin")return fixedFinSpec;
 	if(finCallback)
 	{
@@ -93,7 +95,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		const checked=await inspect(dir,route,read,async ({row,archive,caller,values,stdout: expected})=>callbackSdkMove(row,archive,caller,{
 			...special?{checkInstalledHeader: include=>nativeSpecializationProbes(row.profile,include)}:{}
 			, normalize: stdout=>{
-				if(family==="scalar"||special||container||finCallback||suite==="fixed-fin")
+				if(family==="scalar"||special||container||finCallback||suite==="fixed-fin"||suite==="recursive-field")
 				{assert.equal(stdout,expected);return stdout;}
 				assert.deepEqual(JSON.parse(stdout),values);return canonicalJson(values);
 			}
