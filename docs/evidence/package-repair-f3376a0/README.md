@@ -12,3 +12,24 @@ node scripts/replay-candidate-workshop-objects.mjs --successor "$PRODUCT" \
 ```
 
 Keep results for this product separate from the [c601940 inventory](../successor-c601940/README.md). The source repair alone does not certify any previously counted downstream package on the new revision.
+
+## Portable checked callbacks
+
+The portable producer builds the ordinary and reviewed projects twice for each of two suites: a callback that accepts and returns a checked record, and a callback with a checked scalar subtype. The checked-record boundary probe also inspects the runtime payload: the interval contains only its two data fields, with no proof field. Python, Ruby and Rust run the public caller and a separate boundary probe, then run both again after moving the application.
+
+Only the component is declared by the caller. Pip resolves the conditional typing dependency on Python 3.11.18 but not on 3.12.16. RubyGems selects the gem by name and exact version. Cargo selects the crate by name from a closed registry; the app declares no path dependency. A separate negative control rejects a changed lock checksum.
+
+To rehearse one route without compiling Lean, recover the submitted review from the verified [npm callback packages](../successor-c601940/README.md), then run the historical archive with the new installers. Use fresh output paths, the two pinned Python interpreters, Ruby 3.3.12 and Rust 1.90.0. The Python wheel requires glibc 2.38 or newer. Set the absolute tool paths in `LEAN_BRIDGE_COLLECTION_PYTHONS` (a JSON array), `LEAN_BRIDGE_RUBY`, `LEAN_BRIDGE_GEM`, `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO`.
+
+```sh
+export LEAN_BRIDGE_FIN_SUITE=callback-checked-record  # or callback-subtype
+export LEAN_BRIDGE_CALLBACK_ROUTE=ordinary           # or reviewed
+export LEAN_BRIDGE_CALLBACK_REVIEW="$SCRATCH/$LEAN_BRIDGE_FIN_SUITE.json"
+export GITHUB_SHA="$(git -C "$VERIFIER" rev-parse HEAD)"
+node "$VERIFIER/scripts/restore-candidate-callback-review.mjs" --successor \
+  "$LEAN_BRIDGE_FIN_SUITE" "$LEAN_BRIDGE_CALLBACK_REVIEW"
+cd "$PRODUCT"
+node "$VERIFIER/scripts/run-candidate-language-fin.mjs" --successor "$PWD" --frozen-control
+```
+
+The optional `LEAN_BRIDGE_CHECKED_CONTROL_HOST` limits this historical rehearsal to `python`, `ruby` or `rust`. It cannot select or skip a host in the qualifying build. A cached original upload may be supplied via `LEAN_BRIDGE_CHECKED_CONTROL_ZIP`; the checker still verifies its size and SHA-256. No historical rehearsal counts toward qualification of the repaired release.

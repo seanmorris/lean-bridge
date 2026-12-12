@@ -96,8 +96,25 @@ export async function checkFinVendor(dir,lock,description)
 	const desc=description??JSON.parse(await readFile(join(dir,"dependencies.json")));assert.equal(desc.archive,"rust-dependencies.tar.gz");
 	return checkFinVendorBytes(await readFile(join(dir,desc.archive)),lock,desc);
 }
-/** Match a separately retained dependency archive to the Cargo.lock inside the installed crate. */
+/**
+ * Match a separately retained dependency archive to the Cargo.lock inside the installed crate.
+ *
+ * @param bytes - Original third-party registry archive.
+ * @param lock - Cargo.lock embedded in the component.
+ * @param desc - Registry descriptor from the same handoff.
+ */
 export function checkFinVendorBytes(bytes,lock,desc)
+{
+	return readVerifiedFinVendor(bytes,lock,desc).facts;
+}
+/**
+ * Return the exact regular files that passed the Cargo.lock, directory checksum and closed-member checks.
+ *
+ * @param bytes - Original third-party registry archive.
+ * @param lock - Cargo.lock embedded in the component.
+ * @param desc - Registry descriptor from the same handoff.
+ */
+export function readVerifiedFinVendor(bytes,lock,desc)
 {
 	assert.equal(desc.archive,"rust-dependencies.tar.gz");assert.equal(desc.lockSha256,sha256(lock));assert.equal(sha256(bytes),desc.sha256);
 	const members=openTar(bytes,"dependencies"),seen=[];
@@ -108,5 +125,5 @@ export function checkFinVendorBytes(bytes,lock,desc)
 		for(const [relative,digest] of Object.entries(manifest.files))
 		{const p=directory+"/"+relative;assert.equal(sha256(members.get(p)),digest,p);seen.push(p);}
 	}
-	assert.deepEqual([...members.keys()].sort(),seen.sort());return {archive: desc.sha256,lock: desc.lockSha256,files: seen.length,packages: desc.packages.length};
+	assert.deepEqual([...members.keys()].sort(),seen.sort());return {members,facts: {archive: desc.sha256,lock: desc.lockSha256,files: seen.length,packages: desc.packages.length}};
 }

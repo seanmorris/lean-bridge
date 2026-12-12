@@ -43,13 +43,25 @@ export async function installNamedNullWheel(input)
  */
 export async function installNamedNullGem(input)
 {
-	const {archive,archiveSha256,gems,runGem}=input,feed=dirname(archive);assert.deepEqual(await readdir(feed),[files.ruby]);
-	const args=["install","--norc","--local","--no-document","--install-dir",gems,"--version",version,name];
-	const {stdout,stderr}=await runGem(args,feed);assert.equal(stderr,"");const full=files.ruby.slice(0,-4);
+	return installNamedReleaseGem(name,input);
+}
+/**
+ * Use normal RubyGems resolution in a directory containing only the authenticated component.
+ *
+ * @param component - Public name from the independently selected release.
+ * @param input - One-archive feed, fresh gem home and isolated RubyGems command.
+ */
+export async function installNamedReleaseGem(component,input)
+{
+	assert.match(component,/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
+	const file=component+"-"+version+"-x86_64-linux.gem",{archive,archiveSha256,gems,runGem}=input,feed=dirname(archive);
+	assert.equal(basename(archive),file);assert.deepEqual(await readdir(feed),[file]);
+	const args=["install","--norc","--local","--no-document","--install-dir",gems,"--version",version,component];
+	const {stdout,stderr}=await runGem(args,feed);assert.equal(stderr,"");const full=file.slice(0,-4);
 	assert.deepEqual(stdout.trim().split(/\r?\n/u),["Successfully installed "+full,"1 gem installed"]);
 	const specs=await readdir(join(gems,"specifications"));assert.deepEqual(specs,[full+".gemspec"]);
 	const v=await runGem(["--version"],feed);assert.match(v.stdout.trim(),/^\d+\.\d+\.\d+$/u);assert.equal(v.stderr,"");
-	return {requested: [name+"="+version],selected: name,version,file: files.ruby,archive: archiveSha256,manager: "gem",toolVersion: v.stdout.trim(),stdout,specs};
+	return {requested: [component+"="+version],selected: component,version,file,archive: archiveSha256,manager: "gem",toolVersion: v.stdout.trim(),stdout,specs};
 }
 /**
  * Bind the recorded stock selection to the package-set archive.

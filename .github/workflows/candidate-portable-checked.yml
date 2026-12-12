@@ -5,12 +5,13 @@ permissions:
   actions: read
 jobs:
   languages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-checked/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-portable-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-portable-checked/{0}', github.sha)) }}
     name: Installed checked callbacks on two CPythons, MRI and Rust
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-portable-checked/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      LEAN_BRIDGE_CHECKED_MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-portable-checked/') && 'successor' || 'historical' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -35,8 +36,13 @@ jobs:
             /package.json
             /tests/helpers/
             /tests/fixtures/
+            /site/paths.mjs
+            /site/serve.mjs
+            /schema/
             /docs/evidence/candidate-226b7fe8/npm-callback-checked-record.json
             /docs/evidence/candidate-226b7fe8/npm-callback-subtype.json
+            /docs/evidence/successor-c601940/npm-callback-checked-record-hosted.json
+            /docs/evidence/successor-c601940/npm-callback-subtype-hosted.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -85,7 +91,9 @@ jobs:
           for suite in callback-checked-record callback-subtype; do
             LEAN_BRIDGE_CALLBACK_REVIEW="$RUNNER_TEMP/$suite.binding-ir.json"
             export LEAN_BRIDGE_CALLBACK_REVIEW
-            node ../verifier/scripts/restore-candidate-callback-review.mjs "$suite" "$LEAN_BRIDGE_CALLBACK_REVIEW"
+            mode=()
+            if [[ "$LEAN_BRIDGE_CHECKED_MODE" == successor ]]; then mode=(--successor); fi
+            node ../verifier/scripts/restore-candidate-callback-review.mjs "${mode[@]}" "$suite" "$LEAN_BRIDGE_CALLBACK_REVIEW"
             LEAN_BRIDGE_FIN_SUITE="$suite" node ../verifier/scripts/run-candidate-language-fin.mjs "$PWD" --preflight
           done
           "$PY311" -m pip download --no-deps --only-binary=:all: --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0

@@ -6,18 +6,23 @@ import {tmpdir} from "node:os";
 import {basename,join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {finLanguages,finLanguageRoutes,finLanguageTrees,languageFinContract} from "./lib/candidate-language-fin.mjs";
 import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {optionRepliesFixture,optionRepliesReview,optionRepliesConfig,optionReplyContract,optionReplyTrees,optionReplyClient} from "./lib/candidate-fin-option-replies.mjs";
 import {portableChecked,portableCheckedClient,portableCheckedContract,readPortableCheckedReview} from "./lib/candidate-portable-checked.mjs";
 import {checkedCallbackCases} from "./lib/candidate-npm-checked-positions.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length);
+const args=process.argv.slice(2),flag=args[0]==="--successor",mode=process.env.LEAN_BRIDGE_CHECKED_MODE;
+assert.ok(mode===undefined || ["successor","historical"].includes(mode));assert.ok(!(flag && mode==="historical"));
+const successor=flag || mode==="successor",candidate=successor?workshopPackageProduct:corpusCandidate;
+const [checkout,dest,...rest]=flag?args.slice(1):args;assert.ok(checkout && dest && !rest.length);
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);assert.equal(await realpath(process.cwd()),cwd);
 const load=p=>import(pathToFileURL(join(cwd,p)).href),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const suite=process.env.LEAN_BRIDGE_FIN_SUITE??"language-fin",checked=Object.hasOwn(portableChecked,suite)?portableChecked[suite]:null;
+if(successor)assert.ok(checked,"Fixed-product stock installs currently cover the two reviewed callback suites");
 assert.ok(checked || ["language-fin","option-fin"].includes(suite));const optional=suite==="option-fin",packageName=checked?.name??(optional?"finreplies":"reviewedcallbacks");
 const {callbackFinConfiguration,callbackFinFixture,callbackFinReviewedIr}=await load("tests/helpers/callback-fin-fixture.mjs");
 const helper=checked?await load("tests/helpers/"+suite+"-fixture.mjs"):null;
@@ -74,6 +79,12 @@ const version=(command,args)=>execFileSync(command,args,{encoding: "utf8",env}).
 assert.deepEqual(tools.python,["Python 3.11.18","Python 3.12.16"]);assert.match(tools.ruby,/^ruby 3\.3\.12 /u);
 assert.match(tools.cargo,/^cargo 1\.90\.0 /u);assert.match(tools.rustc,/^rustc 1\.90\.0 /u);
 const selected=process.env.LEAN_BRIDGE_CALLBACK_ROUTE;if(selected)assert.ok(checked && finLanguageRoutes.includes(selected));
+if(dest==="--frozen-control")
+{
+	assert.ok(successor && selected);
+	const {runFrozenCheckedInstall}=await import("./lib/successor-portable-checked-control.mjs");
+	await runFrozenCheckedInstall({suite,route: selected,env,load,clients,floors,review});clean();process.exit(0);
+}
 const output=resolve(dest);await mkdir(output,{recursive: Boolean(selected)});const all=[];
 for(const route of selected?[selected]:finLanguageRoutes)
 {
@@ -114,7 +125,15 @@ for(const route of selected?[selected]:finLanguageRoutes)
 	const runs={},unavailable=[];for(const profile of profiles)
 	{
 		const pkg=receipt.packages.find(p=>p.target===finLanguages[profile].target);
-		const run=python=>runLanguageFinClient({profile,load,handoff,pkg,...clients[profile],env,python,deps,policy: checked?portableCheckedClient(suite,profile):optional?optionReplyClient:undefined});
+		const run=async python=>{
+			const trace=await runLanguageFinClient({profile,load,handoff,pkg,...clients[profile],env,python,deps,requestName: successor?packageName:undefined,policy: checked?portableCheckedClient(suite,profile):optional?optionReplyClient:undefined});
+			if(successor)
+			{
+				const {checkNamedPortableTrace}=await import("./lib/successor-portable-checked-resolution.mjs");
+				checkNamedPortableTrace({suite,profile,trace,pkg,vendor: deps.record,version: ["3.11.18","3.12.16"][floors.indexOf(python)],requires: trace.requires,client: sha256(clients[profile].source),bounds: sha256(clients[profile].bounds)});
+			}
+			return trace;
+		};
 		try
 		{
 			if(profile==="python")
