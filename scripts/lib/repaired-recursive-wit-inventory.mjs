@@ -5,6 +5,11 @@ import {checkRecursiveWitBuilds} from "./repaired-recursive-wit-builds.mjs";
 import {checkRecursiveConsumers,recursiveConsumerImage} from "./repaired-recursive-wit-consumer.mjs";
 import {recursiveWitPositions,repairedRecursiveWitLane,verifiedRecursiveWitPositions} from "./successor-recursive-wit-upload.mjs";
 const historical="57402d96bad8d891c76323d4a92ee2af726acc9d19454dcfc8ca1cf5003856e3";
+export async function installedRecursiveWitPositions(prior,control,raw,occupied){
+	const old=await checkRecursiveInstallerControl(prior,control);assert.equal(sha256(raw),"aaf4322843635354744c253026e918babef21d3c4d608a74731345c2f83c84cf");
+	const r=JSON.parse(raw);assert.deepEqual(r.hosted,{run:49031120733,job:150815101998,attempt:1,upload:16640922602,bytes:128397377,digest:"sha256:b6ba41ef03e5b2e5599e25f68760a95e1550fe0f2a99fcb0015a32f54425643b",log:"3333dd0b7945fc25d7372aaccdec15848ad592a9884fb3e6f4080206cc4ad7ef"});
+	assert.deepEqual(r.rows,old.rows);return checkRepairedRecursiveWit(r,old,occupied);
+}
 export async function checkRecursiveInstallerControl(prior,raw){
 	assert.equal(sha256(prior),historical);assert.equal(sha256(raw),"76fafccddc88c2ecdbeec0c6cef7073c9ce23f5b1a4e017680579f2ea4187de7");
 	const old=JSON.parse(prior),{installs,image,scope,...copy}=JSON.parse(raw);await verifiedRecursiveWitPositions(old);
