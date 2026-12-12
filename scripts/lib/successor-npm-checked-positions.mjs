@@ -1,13 +1,12 @@
 /** @file Qualify only the checked callback directions witnessed by the installed programs and shipped Lean contract. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
 import {npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {checkDependentBrowserRun,dependentBrowsers} from "./candidate-dependent-contract.mjs";
 import {checkedCallbackCases} from "./candidate-npm-checked-positions.mjs";
 import {proofSuite,proofLean,proofCaller} from "./candidate-npm-callback-proof.mjs";
 import {checkedNamedContracts,intervalKeys} from "./successor-npm-checked-contract.mjs";
-import {checkedNpmLane,checkedNpmProducer} from "./successor-npm-checked-origin.mjs";
+import {checkedNpmLane} from "./successor-npm-checked-origin.mjs";
 import {checkFieldResolution as checkNamedResolution} from "./successor-npm-field-positions.mjs";
 
 const hash=v=>assert.match(v,/^[a-f0-9]{64}$/u),routes=["ordinary","reviewed"],sites=["callback-parameter","callback-result"];
@@ -16,12 +15,13 @@ const hash=v=>assert.match(v,/^[a-f0-9]{64}$/u),routes=["ordinary","reviewed"],s
  * separate strict caller agree with the Lean source and the installed public metadata.
  *
  * @param r - Independently authenticated compact receipt for one successful suite.
+ * @param repair - Require the separately pinned repaired release.
  */
-export function namedCallbackPositions(r)
+export function namedCallbackPositions(r,repair=false)
 {
 	const {suite,base,named,hosted}=r;
-	checkedNpmLane(suite,hosted.run,hosted.job);
-	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,hosted.attempt,hosted.suiteConclusion],[1,"successor-stock-npm-callbacks",successorNpmProduct,checkedNpmProducer,1,"success"]);
+	const lane=checkedNpmLane(suite,hosted.run,hosted.job,repair);
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,hosted.attempt,hosted.suiteConclusion],[1,repair?"repaired-stock-npm-callbacks":"successor-stock-npm-callbacks",lane.artifactProduct,lane.verifier,1,"success"]);
 	assert.ok(["success","failure"].includes(hosted.conclusion));assert.ok([hosted.run,hosted.job,hosted.upload,hosted.bytes].every(n=>Number.isSafeInteger(n)&&n>0));
 	assert.ok(hosted.bytes<=100*2**20);assert.match(hosted.digest,/^sha256:[a-f0-9]{64}$/u);hash(r.log);
 	assert.deepEqual([base.candidate,base.verifier,base.suite],[r.candidate,r.verifier,suite]);

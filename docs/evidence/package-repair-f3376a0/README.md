@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**2,784 of 6,698 installed cases** are verified on the repaired release. Of the 3,914 still needed, 3,014 passed on the earlier release only and 900 have no verified result on either. All 34 compiler-only controls passed separately.
+**3,008 of 6,698 installed cases** are verified on the repaired release. Of the 3,690 still needed, 2,790 passed on the earlier release only and 900 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -151,13 +151,20 @@ node scripts/replay-successor-npm-fields.mjs SUITE 48967258329 150609761689 \
   "$PRODUCT" "$scratch/SUITE-fields.json" --repair
 ```
 
-The checker compares the component and caller with the earlier release and verifies that the chosen runtime matches the repaired core corpus. A field is counted only when a consumer reads or writes it through the installed package.
+The five verified receipts add **70 distinct installed field cases**: [compounds](npm-compounds-fields.json) contributes 30, and [lists](npm-lists-fields.json), [aliases](npm-aliases-fields.json), [variants](npm-variants-fields.json) and [recursive values](npm-recursive-fields.json) contribute 10 each. The checker compares the component and caller with the earlier release and verifies that the chosen runtime matches the repaired core corpus. A field is counted only when a consumer reads or writes it through the installed package.
 
 The checked-callback batch is separate from those collection fields. It builds both author routes twice for `callback-checked-record` and `callback-subtype`. To verify the original sources and rehearse an offline install on a Linux checkout, substitute either suite name below. The rehearsal uses a historical archive and does not qualify the repair.
 
 ```sh
 node scripts/run-successor-npm-checked-clients.mjs "$PRODUCT" callback-subtype --preflight --repair
 node scripts/run-successor-npm-checked-clients.mjs "$PRODUCT" callback-subtype --node-control --repair
+```
+
+To verify the actual [repaired callback job](https://github.com/seanmorris/lean-bridge/actions/runs/48974004370/job/150631091536), use its first-attempt IDs and a new output file for each suite:
+
+```sh
+node scripts/replay-successor-npm-checked.mjs callback-subtype 48974004370 150631091536 \
+  "$PRODUCT" "$scratch/npm-callback-subtype.json" --repair
 ```
 
 ## Replaying the C# corpus
@@ -245,3 +252,5 @@ The [repaired SDK run](https://github.com/seanmorris/lean-bridge/actions/runs/48
 ```sh
 node scripts/check-successor-callback-upload.mjs cpp-callables "$scratch/cpp-repaired.json" --repair
 ```
+
+The [C++ callable receipt](cpp-callables-sdk.json) adds **154 distinct cases**. On both authoring routes, the public headers, caller results, package archives and loaded libraries matched the earlier release. Fresh pkg-config and CMake consumers ran before and after relocation.

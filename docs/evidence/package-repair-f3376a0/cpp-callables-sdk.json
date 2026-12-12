@@ -1,0 +1,482 @@
+{
+  "comparison": "c03b965c463f74a7283a2250cb1cf92eba81ad75c5b4c5ced423327ce1ade801",
+  "deliveries": {
+    "earlierProduct": "c601940973e36c37c08b118f29538180f435b2ae",
+    "earlierUpload": 16570848645,
+    "rows": [
+      {
+        "changed": [],
+        "earlier": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b",
+        "repaired": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlier": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26",
+        "repaired": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26",
+        "route": "reviewed-ir"
+      }
+    ]
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106060957,
+    "digest": "sha256:f0a8765df2e25afcbf3a6906b72bfb07cf670bcb99a6a4181d7c7c09ca990bcc",
+    "job": 150629466823,
+    "run": 48973497496,
+    "upload": 16616975075
+  },
+  "installs": {
+    "ordinary-source": {
+      "archive": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b",
+      "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+      "buildTree": {
+        "checks": 23896,
+        "exit": 0,
+        "search": [
+          {
+            "paths": [
+              "$ORIGIN/../lib",
+              "<trial>/installed sdk/lib",
+              ""
+            ],
+            "tag": "RUNPATH"
+          }
+        ],
+        "selected": {
+          "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+          "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "status": "passed",
+        "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+      },
+      "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+      "installed": {
+        "config": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        },
+        "pkg": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        }
+      },
+      "manifest": "85cb7c6a0c465b9df1a806a36ee076c68da39eb27335edb2caf4fe17cf8775e8",
+      "receipt": "8e7ac2b9c2164cf9210dba10cfeb47f7c46459402a7f20de8dbbf29037af7a1d",
+      "relocated": {
+        "config": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        },
+        "pkg": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        }
+      },
+      "unchangedExecutables": true
+    },
+    "reviewed-ir": {
+      "archive": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26",
+      "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+      "buildTree": {
+        "checks": 23896,
+        "exit": 0,
+        "search": [
+          {
+            "paths": [
+              "$ORIGIN/../lib",
+              "<trial>/installed sdk/lib",
+              ""
+            ],
+            "tag": "RUNPATH"
+          }
+        ],
+        "selected": {
+          "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+          "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "status": "passed",
+        "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+      },
+      "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+      "installed": {
+        "config": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        },
+        "pkg": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        }
+      },
+      "manifest": "b2b9efde42fbf0aeb65a02b1b5caf3c08a46163c9ed2fa88fe3d84baaac5e238",
+      "receipt": "118eca5150316141960e56b7128a7173934325ae740430c93ec8f143089c1fa6",
+      "relocated": {
+        "config": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        },
+        "pkg": {
+          "checks": 23896,
+          "exit": 0,
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib"
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+        }
+      },
+      "unchangedExecutables": true
+    }
+  },
+  "log": "82c1110adce40a6384475ad7892a94f801e91510c964785a21e9666f55c085dc",
+  "observedPositions": [
+    "cpp/bool/ordinary-source/callback-parameter",
+    "cpp/bool/ordinary-source/callback-result",
+    "cpp/bool/ordinary-source/parameter",
+    "cpp/bool/ordinary-source/result",
+    "cpp/bool/reviewed-ir/callback-parameter",
+    "cpp/bool/reviewed-ir/callback-result",
+    "cpp/bool/reviewed-ir/parameter",
+    "cpp/bool/reviewed-ir/result",
+    "cpp/bytes/ordinary-source/callback-parameter",
+    "cpp/bytes/ordinary-source/callback-result",
+    "cpp/bytes/ordinary-source/parameter",
+    "cpp/bytes/ordinary-source/result",
+    "cpp/bytes/reviewed-ir/callback-parameter",
+    "cpp/bytes/reviewed-ir/callback-result",
+    "cpp/bytes/reviewed-ir/parameter",
+    "cpp/bytes/reviewed-ir/result",
+    "cpp/callback/ordinary-source/parameter",
+    "cpp/callback/reviewed-ir/parameter",
+    "cpp/char/ordinary-source/callback-parameter",
+    "cpp/char/ordinary-source/callback-result",
+    "cpp/char/ordinary-source/parameter",
+    "cpp/char/ordinary-source/result",
+    "cpp/char/reviewed-ir/callback-parameter",
+    "cpp/char/reviewed-ir/callback-result",
+    "cpp/char/reviewed-ir/parameter",
+    "cpp/char/reviewed-ir/result",
+    "cpp/closure/ordinary-source/result",
+    "cpp/closure/reviewed-ir/result",
+    "cpp/float32/ordinary-source/callback-parameter",
+    "cpp/float32/ordinary-source/callback-result",
+    "cpp/float32/ordinary-source/parameter",
+    "cpp/float32/ordinary-source/result",
+    "cpp/float32/reviewed-ir/callback-parameter",
+    "cpp/float32/reviewed-ir/callback-result",
+    "cpp/float32/reviewed-ir/parameter",
+    "cpp/float32/reviewed-ir/result",
+    "cpp/float64/ordinary-source/callback-parameter",
+    "cpp/float64/ordinary-source/callback-result",
+    "cpp/float64/ordinary-source/parameter",
+    "cpp/float64/ordinary-source/result",
+    "cpp/float64/reviewed-ir/callback-parameter",
+    "cpp/float64/reviewed-ir/callback-result",
+    "cpp/float64/reviewed-ir/parameter",
+    "cpp/float64/reviewed-ir/result",
+    "cpp/int/ordinary-source/callback-parameter",
+    "cpp/int/ordinary-source/callback-result",
+    "cpp/int/ordinary-source/parameter",
+    "cpp/int/ordinary-source/result",
+    "cpp/int/reviewed-ir/callback-parameter",
+    "cpp/int/reviewed-ir/callback-result",
+    "cpp/int/reviewed-ir/parameter",
+    "cpp/int/reviewed-ir/result",
+    "cpp/int16/ordinary-source/callback-parameter",
+    "cpp/int16/ordinary-source/callback-result",
+    "cpp/int16/ordinary-source/parameter",
+    "cpp/int16/ordinary-source/result",
+    "cpp/int16/reviewed-ir/callback-parameter",
+    "cpp/int16/reviewed-ir/callback-result",
+    "cpp/int16/reviewed-ir/parameter",
+    "cpp/int16/reviewed-ir/result",
+    "cpp/int32/ordinary-source/callback-parameter",
+    "cpp/int32/ordinary-source/callback-result",
+    "cpp/int32/ordinary-source/parameter",
+    "cpp/int32/ordinary-source/result",
+    "cpp/int32/reviewed-ir/callback-parameter",
+    "cpp/int32/reviewed-ir/callback-result",
+    "cpp/int32/reviewed-ir/parameter",
+    "cpp/int32/reviewed-ir/result",
+    "cpp/int64/ordinary-source/callback-parameter",
+    "cpp/int64/ordinary-source/callback-result",
+    "cpp/int64/ordinary-source/parameter",
+    "cpp/int64/ordinary-source/result",
+    "cpp/int64/reviewed-ir/callback-parameter",
+    "cpp/int64/reviewed-ir/callback-result",
+    "cpp/int64/reviewed-ir/parameter",
+    "cpp/int64/reviewed-ir/result",
+    "cpp/int8/ordinary-source/callback-parameter",
+    "cpp/int8/ordinary-source/callback-result",
+    "cpp/int8/ordinary-source/parameter",
+    "cpp/int8/ordinary-source/result",
+    "cpp/int8/reviewed-ir/callback-parameter",
+    "cpp/int8/reviewed-ir/callback-result",
+    "cpp/int8/reviewed-ir/parameter",
+    "cpp/int8/reviewed-ir/result",
+    "cpp/isize/ordinary-source/callback-parameter",
+    "cpp/isize/ordinary-source/callback-result",
+    "cpp/isize/ordinary-source/parameter",
+    "cpp/isize/ordinary-source/result",
+    "cpp/isize/reviewed-ir/callback-parameter",
+    "cpp/isize/reviewed-ir/callback-result",
+    "cpp/isize/reviewed-ir/parameter",
+    "cpp/isize/reviewed-ir/result",
+    "cpp/nat/ordinary-source/callback-parameter",
+    "cpp/nat/ordinary-source/callback-result",
+    "cpp/nat/ordinary-source/parameter",
+    "cpp/nat/ordinary-source/result",
+    "cpp/nat/reviewed-ir/callback-parameter",
+    "cpp/nat/reviewed-ir/callback-result",
+    "cpp/nat/reviewed-ir/parameter",
+    "cpp/nat/reviewed-ir/result",
+    "cpp/string/ordinary-source/callback-parameter",
+    "cpp/string/ordinary-source/callback-result",
+    "cpp/string/ordinary-source/parameter",
+    "cpp/string/ordinary-source/result",
+    "cpp/string/reviewed-ir/callback-parameter",
+    "cpp/string/reviewed-ir/callback-result",
+    "cpp/string/reviewed-ir/parameter",
+    "cpp/string/reviewed-ir/result",
+    "cpp/uint16/ordinary-source/callback-parameter",
+    "cpp/uint16/ordinary-source/callback-result",
+    "cpp/uint16/ordinary-source/parameter",
+    "cpp/uint16/ordinary-source/result",
+    "cpp/uint16/reviewed-ir/callback-parameter",
+    "cpp/uint16/reviewed-ir/callback-result",
+    "cpp/uint16/reviewed-ir/parameter",
+    "cpp/uint16/reviewed-ir/result",
+    "cpp/uint32/ordinary-source/callback-parameter",
+    "cpp/uint32/ordinary-source/callback-result",
+    "cpp/uint32/ordinary-source/parameter",
+    "cpp/uint32/ordinary-source/result",
+    "cpp/uint32/reviewed-ir/callback-parameter",
+    "cpp/uint32/reviewed-ir/callback-result",
+    "cpp/uint32/reviewed-ir/parameter",
+    "cpp/uint32/reviewed-ir/result",
+    "cpp/uint64/ordinary-source/callback-parameter",
+    "cpp/uint64/ordinary-source/callback-result",
+    "cpp/uint64/ordinary-source/parameter",
+    "cpp/uint64/ordinary-source/result",
+    "cpp/uint64/reviewed-ir/callback-parameter",
+    "cpp/uint64/reviewed-ir/callback-result",
+    "cpp/uint64/reviewed-ir/parameter",
+    "cpp/uint64/reviewed-ir/result",
+    "cpp/uint8/ordinary-source/callback-parameter",
+    "cpp/uint8/ordinary-source/callback-result",
+    "cpp/uint8/ordinary-source/parameter",
+    "cpp/uint8/ordinary-source/result",
+    "cpp/uint8/reviewed-ir/callback-parameter",
+    "cpp/uint8/reviewed-ir/callback-result",
+    "cpp/uint8/reviewed-ir/parameter",
+    "cpp/uint8/reviewed-ir/result",
+    "cpp/unit/ordinary-source/callback-result",
+    "cpp/unit/ordinary-source/parameter",
+    "cpp/unit/ordinary-source/result",
+    "cpp/unit/reviewed-ir/callback-result",
+    "cpp/unit/reviewed-ir/parameter",
+    "cpp/unit/reviewed-ir/result",
+    "cpp/usize/ordinary-source/callback-parameter",
+    "cpp/usize/ordinary-source/callback-result",
+    "cpp/usize/ordinary-source/parameter",
+    "cpp/usize/ordinary-source/result",
+    "cpp/usize/reviewed-ir/callback-parameter",
+    "cpp/usize/reviewed-ir/callback-result",
+    "cpp/usize/reviewed-ir/parameter",
+    "cpp/usize/reviewed-ir/result"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": {
+    "ordinary-source": {
+      "archive": {
+        "bytes": 51902391,
+        "path": "archives/callables-api-1.0.0-cpp.tar.gz",
+        "sha256": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b"
+      },
+      "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+      "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+      "checks": 23896,
+      "deployments": {
+        "first": "6ede57edb6b0d34675ba01d57c5034fae2ab3903d8a074bd3282e932faa70639",
+        "second": "6ede57edb6b0d34675ba01d57c5034fae2ab3903d8a074bd3282e932faa70639"
+      },
+      "header": "6b2bd52e6254fce008002e6a2f32c37743fc7aa4ec0229e26a0fb2cebe005252",
+      "manifest": "85cb7c6a0c465b9df1a806a36ee076c68da39eb27335edb2caf4fe17cf8775e8",
+      "model": "12cdffe9e140835199cbbc34139de92091f0a0826c4242ff6830389e70ec948e",
+      "receipt": "8e7ac2b9c2164cf9210dba10cfeb47f7c46459402a7f20de8dbbf29037af7a1d",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "selected": {
+        "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+        "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "source": "2d4a5546e481a87ea0018838d3d5e862f882ff0ad04deb2f92fa3ce329e4778a",
+      "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+    },
+    "reviewed-ir": {
+      "archive": {
+        "bytes": 51910041,
+        "path": "archives/callables-api-1.0.0-cpp.tar.gz",
+        "sha256": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26"
+      },
+      "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+      "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+      "checks": 23896,
+      "deployments": {
+        "first": "a98a176e7dab689f27c514847bb929228af41a0f698326bedd5c8fade0892934",
+        "second": "a98a176e7dab689f27c514847bb929228af41a0f698326bedd5c8fade0892934"
+      },
+      "header": "b05b8f64f27d4f149ce732f55ae93c58e02921960dbde59c0be6933364d15781",
+      "manifest": "b2b9efde42fbf0aeb65a02b1b5caf3c08a46163c9ed2fa88fe3d84baaac5e238",
+      "model": "d6ec9f53da0ee1b1bdc813d4fceb7cbf01559059da5eb285aa16d2b88dbd73ee",
+      "receipt": "118eca5150316141960e56b7128a7173934325ae740430c93ec8f143089c1fa6",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "selected": {
+        "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+        "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "source": "2d5363bc287e78ff312984a8f1210e6eaddf0d54bb72e5570a80177d36acf165",
+      "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa"
+    }
+  },
+  "scope": "repaired-installed-native-sdk",
+  "suite": "cpp-callables",
+  "taps": {
+    "first": "017d42736b44428e1ab0212f4889261269e5e2744fa94ebf382082328580d8d2",
+    "second": "bbdc6702f52889b51b019044651e6ea1d9ad6b67160ac0ba247337be15b58895"
+  },
+  "verifier": "15b8ea7ec377eec2a51c3fd0558326d5ad773c00"
+}

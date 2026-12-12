@@ -13,6 +13,7 @@ import {repairedRecursiveReceiptPositions} from "./lib/repaired-portable-recursi
 import {repairedNamedReceiptPositions} from "./lib/repaired-npm-client-observations.mjs";
 import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repaired-system-receipts.mjs";
 import {verifiedRepairedScriptedCases} from "./lib/repaired-scripted-receipts.mjs";
+import {repairedFieldUploads,repairedSdkUploads,verifiedRepairedFieldCases,verifiedRepairedSdkCases} from "./lib/repaired-field-sdk-receipts.mjs";
 import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
@@ -25,8 +26,14 @@ assert.equal(shape(workshopPackageProduct),shape(successorNpmProduct));
 const previous=JSON.parse(execFileSync(process.execPath,["scripts/compare-unified-candidate-coverage.mjs","docs/evidence/successor-c601940","--full-worklist"],{cwd,maxBuffer: 64<<20}));
 assert.equal(previous.product,successorNpmProduct);
 const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.url);
+const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
+const corpus=await bytes("npm-original-corpus.json");
+for(const suite of Object.keys(repairedFieldUploads))
+	current.push(...verifiedRepairedFieldCases(suite,await bytes("npm-"+suite+"-fields.json"),await bytes("../successor-c601940/npm-"+suite+"-fields-hosted.json"),corpus));
+for(const suite of Object.keys(repairedSdkUploads))
+	current.push(...verifiedRepairedSdkCases(suite,await bytes(suite+"-sdk.json"),await bytes("../successor-c601940/native-callbacks/"+suite+"-hosted.json")));
 current.push(...verifiedRepairedJvmCases(await readFile(new URL("../successor-c601940/jvm-corpus-hosted.json",evidence)),await readFile(new URL("jvm-corpus-hosted.json",evidence))));
 const recursive=await readFile(new URL("portable-recursive.json",evidence));assert.equal(sha256(recursive),"2b7a4195565515438801bf9a1e28f10f8482159bec8c99e843df13a3a1b9dac0");
 current.push(...repairedRecursiveReceiptPositions(JSON.parse(recursive)));
