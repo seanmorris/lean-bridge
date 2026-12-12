@@ -4,13 +4,14 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-dependent/{0}', github.sha)) }}
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' || 'Optional arguments in C, C++ and Wasmtime' }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-dependent/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-proof-sdk/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' || startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'Proof erasure in C, C++ and Wasmtime' || 'Optional arguments in C, C++ and Wasmtime' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
-      HARNESS: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'b5d8e263d1868e1c63e741ba3aaa010286c36f22' || '4693134eff4216096c854a40baed22df93003307' }}
+      HARNESS: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' || startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'ca279e6c8af2bb1809e2b45d90982f3bf760d60f' || '4693134eff4216096c854a40baed22df93003307' }}
+      LEAN_BRIDGE_SIGNATURE_FAMILY: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'direct-proof-erasure' || 'optional-parameter' }}
       QUALIFIER: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'qualify-successor-dependent-sdks.mjs' || 'qualify-successor-native-defaults.mjs' }}
       LEAN_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
@@ -72,7 +73,7 @@ jobs:
           ln -s "$PWD/node_modules" ../harness/node_modules
           node "../verifier/scripts/$QUALIFIER" . ../harness --preflight
           sudo apt-get update
-          sudo apt-get install -y build-essential libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
+          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-toolchains.sh --wasm-tools-only
           stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXXXX")
@@ -94,7 +95,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'native-dependent' || 'native-defaults' }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'native-dependent' || startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'native-proof-sdk' || 'native-defaults' }}-${{ env.CANDIDATE }}-${{ github.sha }}
           path: results/
           if-no-files-found: warn
           retention-days: 14

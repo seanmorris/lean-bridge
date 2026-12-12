@@ -10,7 +10,7 @@ import {dependentFinRefinements,dependentFinReviewedIr,dependentFinTargets} from
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {checkCorpusTap} from "./candidate-npm-corpus.mjs";
 
-export const liveProduct="c601940973e36c37c08b118f29538180f435b2ae",liveHarness="b5d8e263d1868e1c63e741ba3aaa010286c36f22",liveTest="4c40b2a87b6d42db47fc41b7157e0e1b049379777726099a6a713e44b776dbb5";
+export const liveProduct="c601940973e36c37c08b118f29538180f435b2ae",liveHarness="58f235fdb9d5a3a32e79409eaeca43f3424f4fb7",liveTest="4ff43b94dd99ea011bced35327c9f3cec5812bc24febc949a2da4834dbfd2469";
 export const liveSdkTrees={ordinary: "2ac70ed957d7120e0616a198daf7b2eb330639acdaf9f68f92bf2b957dd6aae0",reviewed: "fbcf4f2bcfdbc35cd97d416d731569e609ed59407c6c439f80772eaff103595e"};
 export const liveCallers={c: "0c724c694c1cde83e84578f3f258c1e984851dfe060dbe1a6492593f33eaeac9",cpp: "79241a4ae1b24b8f4c27c23578963f83d6f970bf990be86737e7c5ec850ba127","wit-wasi": "dff0c96a3f41cfc71eb0cf1dd0840977bd826205b62e17d1ce149b95dee2b3be"};
 export const liveTitles={ordinary: "source-free installed host packages check a direct dependent Fin against the live earlier argument",reviewed: "independently reviewed host packages check a direct dependent Fin after source-free installation"};
@@ -27,12 +27,15 @@ export function checkLiveDeployment(row)
 	assert.equal(checks,2036);const stdout=sha256("dependent-fin-ok:"+checks+"\n"),stem="dependentfin-1.0.0-"+profile;
 	const names=Object.keys(providers).sort(),components=names.filter(n=>/^libcomponent_[0-9a-f]{20}\.so$/u.test(n));assert.equal(components.length,1);
 	assert.deepEqual(names,[...components,"libdependentfin.so","liblean_bridge_native.so","libleanshared.so",...(profile==="c"?["libdependentfin_gmp.so","libgmp.so.10"]:profile==="wit-wasi"?["libdependentfin_wasmtime.so","libwasmtime.so"]:[])].sort());
-	Object.values(providers).forEach(hex);assert.equal(deployments.length,2);assert.deepEqual(deployments[0],deployments[1]);
-	const stages=deployments[0],binary=stages.installed.binary;hex(binary);assert.deepEqual(Object.keys(stages).sort(),["installed","moved","reoccupied"]);
-	for(const [stage,observed] of Object.entries(stages))
+	Object.values(providers).forEach(hex);assert.equal(deployments.length,2);
+	for(const stages of deployments)
 	{
-		const root=profile+(stage==="installed"?"":"-relocated")+"/"+stem+"/lib/";
-		assert.deepEqual(observed,{binary,stdout,providers: Object.fromEntries(names.map(n=>[n,{file: root+n,sha256: providers[n]}]))});
+		const binary=stages.installed.binary;hex(binary);assert.deepEqual(Object.keys(stages).sort(),["installed","moved","reoccupied"]);
+		for(const [stage,observed] of Object.entries(stages))
+		{
+			const root=profile+(stage==="installed"?"":"-relocated")+"/"+stem+"/lib/";
+			assert.deepEqual(observed,{binary,stdout,providers: Object.fromEntries(names.map(n=>[n,{file: root+n,sha256: providers[n]}]))});
+		}
 	}
 }
 /**

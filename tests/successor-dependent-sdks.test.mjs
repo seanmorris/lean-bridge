@@ -14,6 +14,8 @@ const deployment=(profile,caller)=>{
 };
 for(const [profile,caller] of Object.entries(liveCallers))test(profile+" dependent SDK rejects a substituted second executable or an old library provider",()=>{
 	const row=deployment(profile,caller);checkLiveDeployment(row);
+	for(const stage of Object.values(row.deployments[1]))stage.binary=sha256("independently compiled downstream application");
+	checkLiveDeployment(row);
 	for(const change of [r=>{r.deployments.pop();},r=>{r.deployments[1].moved.binary=sha256("other");},r=>{r.checks=1;},r=>{r.caller=sha256("other");},r=>{for(const d of r.deployments)d.reoccupied=d.installed;},r=>{delete r.providers["libdependentfin.so"]; }])
 	{const r=structuredClone(row);change(r);assert.throws(()=>checkLiveDeployment(r));}
 });

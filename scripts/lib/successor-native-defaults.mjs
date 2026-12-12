@@ -65,19 +65,40 @@ export async function inspectDefaultsRoute(root,kind,route)
  */
 export async function inspectDefaultsRecords(root,kind,route)
 {
+	return inspectSignatureRecords(root,kind,route,{
+		tree: defaultsTrees[kind][route],sources: defaultsSources
+		, name: kind==="wit"?"optionalparameters":"defaults"
+		, api: "defaults",module: "Defaults",review: optionalParameterReview()
+		, recordNames: optionalParameterNativeRecordNames
+		, check: kind==="wit"?checkOptionalParameterWitRecords:checkOptionalParameterNativeRecords
+		, ir: ir=>assertOptionalParameterIr(ir,[optionalParameterBinder(route)])
+		, extra: h=>h==="cpp"?["cpp/explicit-null-negative.cpp"]:[]
+		, finish: row=>checkDefaultsMove(row)
+	});
+}
+/**
+ * Authenticate a native/WIT signature test's compiled records, exact package bytes and installed observations.
+ *
+ * @param root - One independently authored release and both cold compiler records.
+ * @param kind - Native C/C++ or WIT.
+ * @param route - Mandatory author form.
+ * @param spec - Pinned fixture-specific identities, compiler checks, controls and observations.
+ */
+export async function inspectSignatureRecords(root,kind,route,spec)
+{
 	const wit=kind==="wit",read=p=>readFile(join(root,p)),args={route,producerCommit: defaultsProduct};
-	const summary=await (wit?checkOptionalParameterWitRecords:checkOptionalParameterNativeRecords)(read,args);
-	const bytes=await read("report.json"),report=JSON.parse(bytes),profiles=defaultsProfiles(kind),tree=defaultsTrees[kind][route];
+	const summary=await spec.check(read,args);
+	const bytes=await read("report.json"),report=JSON.parse(bytes),profiles=defaultsProfiles(kind),tree=spec.tree;
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(root,"handoff/package-set-receipt.json")});
 	assert.deepEqual(receipt,report.receipt);assert.equal(receipt.source.treeSha256,tree);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),profiles);
 	const inventory=["report.json","handoff/package-set-receipt.json","handoff/package-set-receipt.json.sha256"];
-	for(const i of [0,1])for(const n of [...optionalParameterNativeRecordNames,"configuration.json","Defaults.lean","package-set-receipt.json"])inventory.push("build-"+i+"/"+n);
+	for(const i of [0,1])for(const n of [...spec.recordNames,"configuration.json",spec.module+".lean","package-set-receipt.json"])inventory.push("build-"+i+"/"+n);
 	const modelBytes=await read("build-0/model.json"),model=JSON.parse(modelBytes);
-	assert.equal(model.sourceIdentity.sourceTreeSha256,tree);assert.equal(model.sourceIdentity.reviewedBindingIr?.source??null,route==="reviewed"?canonicalJson(optionalParameterReview()):null);
-	assertOptionalParameterIr(model.bindingIr,[optionalParameterBinder(route)]);const rows=[];
+	assert.equal(model.sourceIdentity.sourceTreeSha256,tree);assert.equal(model.sourceIdentity.reviewedBindingIr?.source??null,route==="reviewed"?canonicalJson(spec.review):null);
+	spec.ir(model.bindingIr);const rows=[];
 	for(const pkg of receipt.packages)
 	{
-		const h=pkg.target,name=wit?"optionalparameters":"defaults",stem=name+"-1.0.0-"+h,[archive]=pkg.artifacts;
+		const h=pkg.target,name=spec.name,stem=name+"-1.0.0-"+h,[archive]=pkg.artifacts;
 		assert.deepEqual([pkg.role,pkg.ecosystem,pkg.name,pkg.version,pkg.runtimeDelivery,pkg.requires,pkg.artifacts.length,archive.path],["component",h,name,"1.0.0","embedded",[],1,"archives/"+stem+".tar.gz"]);
 		const path="handoff/"+archive.path;inventory.push(path);
 		const files=readClosedPackageTarGz(await read(path),{root: stem}),raw=files.get("lean-bridge-package.json"),m=JSON.parse(raw);
@@ -87,19 +108,18 @@ export async function inspectDefaultsRecords(root,kind,route)
 		{const b=files.get(n);assert.deepEqual(id,{bytes: b.length,sha256: sha256(b)},n);}
 		assert.deepEqual(files.get("share/lean-bridge/component/model.json"),modelBytes);
 		assert.deepEqual(files.get("share/lean-bridge/component/binding-ir.json"),await read("build-0/binding-ir.json"));assert.equal(sha256(files.get("share/lean-bridge/runtime.json")),pkg.runtimeIdentity);
-		const o=wit?report.observation:report.observations.find(v=>v.profile===h),header="defaults"+(wit?"_wasmtime.h":h==="cpp"?".hpp":".h");
+		const o=wit?report.observation:report.observations.find(v=>v.profile===h),header=spec.api+(wit?"_wasmtime.h":h==="cpp"?".hpp":".h");
 		const closure=wit?o.closure:o;assert.equal(sha256(raw),closure.receiptSha256);assert.equal(hash([...files.keys()].sort()),closure.packageFileSetSha256);
-		assert.deepEqual(files.get("include/"+header),await read(h+"/"+header));assert.equal(o.consumerSha256,defaultsSources[h]);
-		inventory.push(h+"/consumer."+(h==="cpp"?"cpp":"c"),h+"/"+header);
-		if(h==="cpp")inventory.push("cpp/explicit-null-negative.cpp");
+		assert.deepEqual(files.get("include/"+header),await read(h+"/"+header));assert.equal(o.consumerSha256,spec.sources[h]);
+		inventory.push(h+"/consumer."+(h==="cpp"?"cpp":"c"),h+"/"+header,...spec.extra(h));
 		if(wit)
 		{
-			inventory.push(h+"/defaults.wit",h+"/component.wit");assert.equal(m.wasmtime,"42.0.1");
-			assert.deepEqual(files.get("wit/"+name+".wit"),await read(h+"/defaults.wit"));assert.equal(sha256(files.get("component/"+name+".wasm")),m.componentSha256);
+			const witFile=h+"/"+spec.api+".wit";inventory.push(witFile,h+"/component.wit");assert.equal(m.wasmtime,"42.0.1");
+			assert.deepEqual(files.get("wit/"+name+".wit"),await read(witFile));assert.equal(sha256(files.get("component/"+name+".wasm")),m.componentSha256);
 		}
 		const providers=Object.fromEntries(Object.keys(o.deployment.installed.providers).map(n=>[n,m.files["lib/"+n].sha256]));
 		const row={profile: h,stem,route,tree,archive,receipt: result.receiptSha256,model: sha256(modelBytes),binding: m.bindingIrSha256,runtime: m.runtimeIdentity,manifest: sha256(raw),caller: o.consumerSha256,header: o.headerSha256,binary: o.executableSha256,providers,deployment: o.deployment,report: sha256(bytes),summary};
-		checkDefaultsMove(row);rows.push(row);files.clear();
+		spec.finish(row,o,m,files);rows.push(row);files.clear();
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());return rows;
 }
