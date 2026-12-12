@@ -7,12 +7,13 @@ import { join,resolve } from "node:path";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { checkCorpusBuild,corpusCandidate,npmBatches } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidateDir,dest,lane="npm-corpus",...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length);
+const [candidateDir,dest,lane="npm-corpus",mode,...extra] = process.argv.slice(2);
+assert.ok(candidateDir && dest && !extra.length && (!mode||(mode==="--successor"&&lane==="npm-corpus")));
+const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 assert.ok(Object.hasOwn(npmBatches,lane)); const corpusPackages = npmBatches[lane];
 const cwd = await realpath(candidateDir), output = resolve(dest);
 const git = (...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
-assert.equal(git("rev-parse","HEAD"),corpusCandidate);
+assert.equal(git("rev-parse","HEAD"),product);
 assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,"chromium,firefox,webkit");
 await mkdir(output);
@@ -73,5 +74,6 @@ for(const fixture of Object.keys(corpusPackages))
 	}
 }
 assert.equal(git("status","--porcelain","--untracked-files=no"),"");
-await writeFile(join(output,"comparison.json"),canonicalJson({candidate: corpusCandidate,verifier: process.env.GITHUB_SHA,results,failures}),{flag: "wx"});
+assert.equal(git("rev-parse","HEAD"),product);
+await writeFile(join(output,"comparison.json"),canonicalJson({candidate: product,verifier: process.env.GITHUB_SHA,results,failures}),{flag: "wx"});
 if(failures.length) throw Error(failures.join("\n"));
