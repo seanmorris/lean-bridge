@@ -569,9 +569,24 @@ The repaired Maven producer runs the original offline-installed CLI and the orig
 
 The [JVM build receipt](jvm-worker-builds.json) authenticates [all four uploads](https://github.com/seanmorris/lean-bridge/actions/runs/49015229304/job/150763652839). Both passes reproduced the original ordinary, reviewed and peer JARs and POMs, public interfaces, native library identities and hosted consumer results. To repeat the independent application, use `node scripts/run-candidate-jvm-worker-delivery.mjs --repair "$PRODUCT" "$scratch/installs.json" "$scratch/jvm-worker-builds.json"`. The application resolves its published coordinates offline and copies the resolved graph before removing its Maven cache and source project. It runs the same compiled classes before and after moving the deployment.
 
-## C and C++ ownership
+## Managed ownership
 
 The separate managed ownership producer uses the original .NET, JVM and native PHP clients. Each ecosystem builds its full and result-only packages from both ordinary and reviewed projects, twice. The observer checks the original compiler arguments, turns caching off, and records the resulting source tree, binding, archive receipt and real output directory. Run `node scripts/run-candidate-managed-owned-checks.mjs --repair "$PRODUCT" --preflight` to verify all 12 author selections. These producer checks do not qualify a managed package until its own upload and installations are verified.
+
+Authenticate the [NuGet producer](https://github.com/seanmorris/lean-bridge/actions/runs/49016462448/job/150767670913) after it completes, then use its four packages as a downstream C# developer would. Choose a local x86-64 Linux image with glibc 2.38 or newer and ICU. The verifier supplies only the original application and .NET shared framework to the offline container.
+
+```sh
+export LEAN_BRIDGE_DOTNET=/absolute/path/to/dotnet
+export LEAN_BRIDGE_NATIVE_REPLAY_IMAGE="$(docker image inspect --format '{{.Id}}' "$IMAGE_NAME")"
+node scripts/replay-candidate-managed-owned-checks.mjs --repair dotnet \
+  49016462448 150767670913 "$scratch/owned-nuget.json"
+node scripts/reinstall-managed-owned-nuget.mjs --repair "$PRODUCT" \
+  "$scratch/owned-nuget.json" "$scratch/owned-nuget-installs.json"
+```
+
+The replay checks the two cache-off builds and their four archive uploads against the original CI transcript. The installer then restores each exact package from an otherwise empty feed, compiles the original C# caller, removes the build directory and cache, and runs the moved deployment. The result-only package has a different public package ID from the full package but ships an assembly with the same name. The installer checks both identities.
+
+## C and C++ ownership
 
 The [independent ownership controls](native-ownership-install-controls.json) compile the original C11 and C++20 clients on eight earlier SDKs: full and result-only APIs on the ordinary and reviewed author routes. Each client runs through pkg-config and CMake after installation, after moving its SDK, and with its former prefix occupied. The full C++ clients also run a cold sanitizer baseline and repeat the exercised call on the same binary. Run `node scripts/check-successor-ownership-upload.mjs --controls "$scratch/controls.json"` to reproduce those installations; substitute `--repair` to inspect and install the repaired upload. The two runs write different receipts.
 

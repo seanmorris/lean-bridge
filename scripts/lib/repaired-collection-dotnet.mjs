@@ -1,25 +1,15 @@
 /** @file Reinstall the NuGet collections archive by name and run its original application twice without source or SDK. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {mkdir,mkdtemp,open,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
+import {mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {dirname,join} from "node:path";
+import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {installFinContainerEdgeDotnet} from "../../tests/helpers/fin-container-edge-dotnet-closure.mjs";
 import {namedNugetResolution} from "./successor-managed-null-nuget.mjs";
+import {runIsolatedNugetDeployment} from "./isolated-nuget-deployment.mjs";
 
 const name="Lean.Collections",assembly="LeanBridge.Collections.dll";
-const runApplication=`tar -xf -
-test -z "$(./dotnet --list-sdks)"
-export DOTNET_ROOT="$PWD"
-export DOTNET_MULTILEVEL_LOOKUP=0
-export DOTNET_CLI_TELEMETRY_OPTOUT=1
-export DOTNET_NOLOGO=1
-./dotnet --list-runtimes
-(cd installed && sha256sum --check --status ../app.sha256 && ../dotnet Consumer.dll && sha256sum --check --status ../app.sha256)
-mv installed relocated
-(cd relocated && sha256sum --check --status ../app.sha256 && ../dotnet Consumer.dll && sha256sum --check --status ../app.sha256)`;
 /**
  * Restore from an empty cache, then transfer only the checked deployment and .NET shared framework to an offline host.
  *
@@ -44,19 +34,8 @@ export async function reinstallCollectionDotnet(row,file,caller)
 		assert.equal(receipt.runtimeIdentity,row.runtime);assert.deepEqual(context.outputs[assembly],api);
 		const native=Object.fromEntries(Object.entries(receipt.files).filter(([p])=>p.startsWith("runtimes/linux-x64/native/")));assert.equal(Object.keys(native).length,4);
 		for(const [p,v] of Object.entries(native))assert.deepEqual(context.outputs[p],v);
-		await rename(join(root,"out"),join(scratch,"installed"));await rm(root,{recursive: true});
-		await writeFile(join(scratch,"app.sha256"),Object.entries(context.outputs).map(([p,v])=>v.sha256+"  "+p+"\n").join(""),{flag: "wx"});
-		const version=calls.version;assert.equal(version,"8.0.30");
-		const tar=join(scratch,"deployment.tar");execFileSync("tar",["-cf",tar,"-C",scratch,"installed","app.sha256","-C",dirname(command),"dotnet","host/fxr/"+version,"shared/Microsoft.NETCore.App/"+version]);
-		const fd=await open(tar,"r");let output;
-		try
-		{
-			output=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64","--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec",runApplication],{encoding: "utf8",timeout: 240000,maxBuffer: 1<<20,stdio: [fd.fd,"pipe","pipe"]});
-		}
-		finally
-		{await fd.close();}
-		const expected=["collections-dotnet-ok",calls.checks,calls.calls,calls.rejected].join(":");
-		assert.equal(output,"Microsoft.NETCore.App "+version+" [/tmp/shared/Microsoft.NETCore.App]\n"+expected+"\n"+expected+"\n");
+		const version=calls.version,expected=["collections-dotnet-ok",calls.checks,calls.calls,calls.rejected].join(":");
+		await runIsolatedNugetDeployment({scratch,root,context,version,image,expected: expected+"\n"});
 		return {archive: row.archive.sha256,resolved,sdk,version,image,caller: calls.source,host: context.interpreter.sha256,inner: row.inner,api: api.sha256,native,deployed: sha256(canonicalJson(context.outputs)),installed: expected,relocated: expected};
 	}
 	finally

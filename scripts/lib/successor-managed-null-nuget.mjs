@@ -5,11 +5,14 @@ import {lstat,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises
 import {tmpdir} from "node:os";
 import {dirname,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {runIsolatedNugetDeployment} from "./isolated-nuget-deployment.mjs";
 
 const clients={
 	"host-null": ["HostNullDemo.Api","LeanBridge.HostNullDemo.dll","host-null-dotnet:22\n"]
 	, fin: ["LeanBridge.Reviewedcallbacks","LeanBridge.Reviewedcallbacks.dll","callback-fin-remaining-ok:19\n"]
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
+	, "owned-full": ["LeanBridge.OwnedCheckedRecords","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-dotnet:190\n"]
+	, "owned-result-only": ["LeanBridge.OwnedCheckedRecords.ResultOnly","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-result-only-dotnet:4\n"]
 };
 const client=kind=>{assert.ok(Object.hasOwn(clients,kind),"unknown NuGet caller");return clients[kind];};
 /**
@@ -72,11 +75,22 @@ export async function runNamedNullNuget({load,file,archive,caller,command},kind=
 	{
 		const bytes=await readFile(file);assert.equal(sha256(bytes),archive);const original=createHash("sha512").update(bytes).digest("base64");
 		await mkdir(root);await writeFile(join(root,"consumer.cs"),caller,{flag: "wx"});
-		const {context,run}=await installFinContainerEdgeDotnet({root,archive: file,archiveSha256: archive,command});
+		const owned=kind==="owned-full"||kind==="owned-result-only"
+			?{receiptKind: "lean-bridge-owned-nuget-package",receiptSchemaVersion: kind==="owned-full"?2:1}:{};
+		const {context,run}=await installFinContainerEdgeDotnet({root,archive: file,archiveSha256: archive,command,...owned});
 		const assets=JSON.parse(await readFile(join(root,"obj/project.assets.json")));
 		const resolved=nullNugetResolution(assets,root,original,kind),sdk=JSON.parse(await readFile(join(root,"global.json"))).sdk;
 		const receipt=JSON.parse(context.receiptBytes),api=receipt.files[lib];assert.deepEqual(context.outputs[assembly],api);
 		assert.deepEqual([receipt.name,receipt.version,receipt.assembly+".dll"],[name,"1.0.0",assembly]);
+		if(kind.startsWith("owned-"))
+		{
+			const image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,version="8.0.30";
+			assert.equal(sdk.version,"8.0.424");
+			const native=Object.fromEntries(Object.entries(receipt.files).filter(([p])=>p.startsWith("runtimes/linux-x64/native/")));
+			assert.ok(Object.keys(native).length>=4);for(const [p,identity] of Object.entries(native))assert.deepEqual(context.outputs[p],identity);
+			const calls=await runIsolatedNugetDeployment({scratch,root,context,version,image,expected});
+			return {resolved,archive,caller: sha256(caller),sdk,version,image,native,runtime: receipt.runtimeIdentity,host: context.interpreter.sha256,api: api.sha256,receipt: sha256(context.receiptBytes),files: context.packageFileSetSha256,deployed: sha256(canonicalJson(context.outputs)),...calls};
+		}
 		const check=result=>{assert.deepEqual([result.stdout,result.stderr],[expected,""]);return result.stdout;};
 		const first=check(await run());await rename(join(root,"out"),app);await rm(root,{recursive: true});
 		await assert.rejects(lstat(root),{code: "ENOENT"});

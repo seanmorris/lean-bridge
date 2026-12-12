@@ -46,15 +46,20 @@ test("HostNull requires a single fixed NuGet ID and the same public assembly for
 	]){const bad=structuredClone(assets);mutate(bad);assert.throws(()=>check(bad));}
 });
 
-test("NuGet callback suites cannot substitute the nullable package or each other's assembly",()=>{
+test("NuGet callback and ownership clients require their own package ID and public assembly",()=>{
 	const original=Buffer.alloc(64,19).toString("base64");
-	for(const [kind,name] of [["fin","LeanBridge.Reviewedcallbacks"],["subtype","LeanBridge.Callbacksubtypes"]])
+	const cases=[
+		["fin","LeanBridge.Reviewedcallbacks"]
+		, ["subtype","LeanBridge.Callbacksubtypes"]
+		, ["owned-full","LeanBridge.OwnedCheckedRecords"]
+		, ["owned-result-only","LeanBridge.OwnedCheckedRecords.ResultOnly","LeanBridge.OwnedCheckedRecords"]];
+	for(const [kind,name,assembly=name] of cases)
 	{
-		const id=name+"/1.0.0",lib="lib/net8.0/"+name+".dll";
+		const id=name+"/1.0.0",lib="lib/net8.0/"+assembly+".dll";
 		const assets={version: 3,packageFolders: {"/c/packages": {}},project: {restore: {sources: {"/c/feed": {}}},frameworks: {"net8.0": {dependencies: {[name]: {target: "Package",version: "[1.0.0]"}}}}},libraries: {[id]: {type: "package",path: id.toLowerCase(),sha512: original}},targets: {"net8.0": {[id]: {compile: {[lib]: {}},runtime: {[lib]: {}}}}}};
 		const check=k=>nullNugetResolution(assets,"/c",original,k);
 		assert.equal(check(kind).resolved,id);
-		for(const wrong of ["host-null",kind==="fin"?"subtype":"fin","other","constructor"])assert.throws(()=>check(wrong));
+		for(const wrong of ["host-null",...cases.map(v=>v[0]).filter(k=>k!==kind),"other","constructor"])assert.throws(()=>check(wrong));
 		assets.targets["net8.0"][id].runtime={"lib/net8.0/Consumer.dll": {}};assert.throws(()=>check(kind));
 	}
 });
