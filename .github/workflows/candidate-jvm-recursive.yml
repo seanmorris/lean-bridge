@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-recursive/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-recursive/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-recursive/{0}', github.sha)) }}
     name: Installed recursive callbacks in Java and Kotlin
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-recursive/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR_FLAG: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-recursive/') && '--repair' || '' }}
       LEAN_NUM_THREADS: "1"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       OMP_NUM_THREADS: "1"
@@ -26,9 +27,13 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
+            /scripts/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/candidate-jvm-packets/maven-dependencies.tsv
+            /docs/evidence/candidate-226b7fe8/jvm-recursive.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -58,7 +63,7 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          for route in ordinary reviewed; do node ../verifier/scripts/run-candidate-jvm-recursive.mjs "$PWD" "$route" --preflight; done
+          for route in ordinary reviewed; do node ../verifier/scripts/run-candidate-jvm-recursive.mjs ${REPAIR_FLAG:+"$REPAIR_FLAG"} "$PWD" "$route" --preflight; done
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
@@ -70,14 +75,24 @@ jobs:
             echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
             echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
             echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+            echo "LEAN_BRIDGE_PACKET_MAVEN_FEED=$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
           } >> "$GITHUB_ENV"
+      - name: Restore the third-party Maven feed
+        if: env.REPAIR_FLAG == '--repair'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+      - name: Verify the offline third-party Maven repository
+        if: env.REPAIR_FLAG == '--repair'
+        run: node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$LEAN_BRIDGE_PACKET_MAVEN_FEED"
       - name: Rebuild twice and exercise the installed ordinary JAR
         id: ordinary
         continue-on-error: true
         timeout-minutes: 42
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-jvm-recursive.mjs "$PWD" ordinary "$GITHUB_WORKSPACE/ordinary"
+          node ../verifier/scripts/run-candidate-jvm-recursive.mjs ${REPAIR_FLAG:+"$REPAIR_FLAG"} "$PWD" ordinary "$GITHUB_WORKSPACE/ordinary"
       - name: Retain ordinary original Maven package and caller observations
         if: steps.ordinary.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -93,7 +108,7 @@ jobs:
         timeout-minutes: 42
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-jvm-recursive.mjs "$PWD" reviewed "$GITHUB_WORKSPACE/reviewed"
+          node ../verifier/scripts/run-candidate-jvm-recursive.mjs ${REPAIR_FLAG:+"$REPAIR_FLAG"} "$PWD" reviewed "$GITHUB_WORKSPACE/reviewed"
       - name: Retain reviewed original Maven package and caller observations
         if: steps.reviewed.outcome == 'success'
         uses: actions/upload-artifact@v7

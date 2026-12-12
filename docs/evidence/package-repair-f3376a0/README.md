@@ -759,6 +759,16 @@ The [repaired Tariff field receipt](native-tariff-fields.json) qualifies 30 addi
 
 ## Java and Kotlin host workers
 
+The separate recursive Maven job builds the original ordinary and reviewed authors twice at distinct paths on the repaired product. Run its fixture checks from that product checkout:
+
+```sh
+for route in ordinary reviewed; do
+  node "$VERIFIER/scripts/run-candidate-jvm-recursive.mjs" --repair "$PWD" "$route" --preflight || exit 1
+done
+```
+
+The repaired job authenticates the third-party Maven feed before building. The downstream application names only the published component. The recursive and nested-alias positions need installed caller evidence; preflight and matching author builds do not count them.
+
 The repaired Maven producer runs the original offline-installed CLI and the original Java and Kotlin clients twice. Each pass builds three packages: the ordinary author project, a reviewed version of the same public API, and a second component with different behavior. It records the six CLI responses' cache policies, source and output directories, and the receipts found at those output paths. The comparison requires twelve distinct directories and the original reviewed API fingerprint. A rejected reviewed API must still fail without producing a package. To preflight the 22 pinned CLI, fixture and caller inputs, run `node scripts/run-candidate-jvm-workers.mjs --repair "$PRODUCT" --preflight`. Preflight does not qualify any worker position.
 
 The [JVM build receipt](jvm-worker-builds.json) authenticates [all four uploads](https://github.com/seanmorris/lean-bridge/actions/runs/49015229304/job/150763652839). Both passes reproduced the original ordinary, reviewed and peer JARs and POMs, public interfaces, native library identities and hosted consumer results. To repeat the independent application, use `node scripts/run-candidate-jvm-worker-delivery.mjs --repair "$PRODUCT" "$scratch/installs.json" "$scratch/jvm-worker-builds.json"`. The application resolves its published coordinates offline and copies the resolved graph before removing its Maven cache and source project. It runs the same compiled classes before and after moving the deployment.
