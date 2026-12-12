@@ -8,8 +8,16 @@ import {recordReceiptPins} from "../scripts/lib/successor-npm-record-inventory.m
 import {recordLane,repairedRecordProducer} from "../scripts/lib/successor-npm-record-origin.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {checkRecordHistoricalControl,compareRepairedRecords} from "../scripts/lib/repaired-npm-record-deliveries.mjs";
+import {repairedRecordInventory} from "../scripts/lib/repaired-npm-record-inventory.mjs";
 import {recordBuildFingerprints} from "../scripts/lib/repaired-npm-record-inputs.mjs";
 const evidence=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
+test("independent proof-erasure installs on both repaired routes contribute twenty distinct positions",()=>{
+	const old=evidence("successor-c601940/npm-direct-proof-hosted.json"),base="package-repair-f3376a0/npm-";
+	const c=evidence(base+"direct-proof-install-control.json"),corpus=evidence(base+"original-corpus.json"),r=evidence(base+"direct-proof.json");
+	const check=(receipt,seen=new Set())=>repairedRecordInventory("direct-proof",old,c,corpus,receipt,seen);
+	const {positions,deliveries}=check(r);assert.equal(positions.length,20);assert.deepEqual(deliveries.map(v=>v.changed),[[],[]]);
+	assert.throws(()=>check(c));assert.throws(()=>check(old));assert.throws(()=>check(r,new Set([positions[0]])));
+});
 test("the real direct-proof control matches both earlier receipts but does not qualify the repair",()=>{
 	const old=evidence("successor-c601940/npm-direct-proof-hosted.json"),raw=evidence("package-repair-f3376a0/npm-direct-proof-install-control.json"),r=JSON.parse(raw);
 	assert.equal(sha256(raw),"c8a99cf9757031e8d2d50338fa098775038f4a618e9eff2437927f398700f9c9");
