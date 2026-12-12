@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
-import {compareNamedGap,syncGapParents} from "../scripts/lib/repaired-npm-gap-deliveries.mjs";
+import {compareGapExecutions,compareNamedGap,syncGapParents} from "../scripts/lib/repaired-npm-gap-deliveries.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url)),raw=read("package-repair-f3376a0/npm-sync-gap-install-controls.json");
 test("name-only installs resolve the runtime transitively and reproduce Node, typed, page, React and worker observations",()=>{
 	const b=JSON.parse(raw);assert.equal(sha256(raw),"3b827739f4e3c48eea6d158a293e5c8ecc2261ed36d11c82a6e86403e7d37e99");
@@ -24,5 +24,17 @@ test("name-only installs resolve the runtime transitively and reproduce Node, ty
 			for(const change of changes)
 {const bad=structuredClone(rows);change(bad);assert.throws(()=>check(bad));}
 		}
+	}
+});
+test("an independent named execution must still match each real realm and every resolved package after a local browser upgrade",()=>{
+	const {Gauge: {node,browser}}=JSON.parse(raw).suites,original={groups: {node,browser}},local=structuredClone(original);
+	local.groups.browser[0].engines.webkit.version="99.2";compareGapExecutions(original,local);
+	for(const mutate of [
+		r=>{r.browser[0].engines.webkit.observations.worker=null;}
+		, r=>{delete r.browser[1].engines.firefox;}
+		, r=>{r.node[0].resolved.packages["@example/record-peer"].archive="0".repeat(64);}
+		, r=>{r.node.reverse();}
+	]){
+		const bad=structuredClone(local);mutate(bad.groups);assert.throws(()=>compareGapExecutions(original,bad));
 	}
 });

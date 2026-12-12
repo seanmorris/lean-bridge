@@ -474,6 +474,14 @@ done
 node scripts/assemble-npm-sync-gap-controls.mjs "$scratch" "$scratch/controls.json"
 ```
 
+After the repaired two-suite job has succeeded, use its first-attempt run and job IDs to replay either uploaded package:
+
+```sh
+node scripts/replay-repaired-npm-sync-gap.mjs Gauge "$RUN" "$JOB" "$PRODUCT" "$scratch/gauge.json"
+```
+
+The replay authenticates the original upload and build logs, checks both independent builds, and repeats the installed JavaScript, TypeScript, page, React and worker calls. It requires the original browser engines to have run in CI and those same three engines to run independently.
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.

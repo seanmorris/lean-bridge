@@ -4,6 +4,27 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {gapProjects} from "./candidate-npm-gap-archives.mjs";
 export const syncGapParents={Pulls: "543128345c0b0c0403c6807c317e57648d7577b4c6b792eeb25ac2b43ce3d854",Gauge: "f7a46558f18454901791212858dfc3564c35be4c6353a49d34cc6977aaefcc8c"};
 /**
+ * Compare both named installations, retaining differences in browser version as metadata only.
+ *
+ * @param hosted - Authenticated original Node and browser caller records.
+ * @param fresh - Independently reinstalled public applications.
+ */
+export function compareGapExecutions(hosted,fresh)
+{
+	const normalize=input=>{
+		const r=structuredClone(input);assert.deepEqual(Object.keys(r.groups).sort(),["browser","node"]);
+		for(const g of Object.values(r.groups))assert.deepEqual(g.map(b=>b.route),["ordinary","reviewed"]);
+		for(const b of r.groups.browser)
+		{
+			assert.deepEqual(Object.keys(b.engines).sort(),["chromium","firefox","webkit"]);
+			for(const e of Object.values(b.engines))
+			{assert.match(e.version,/^\d+(?:\.\d+)+$/u);delete e.version;}
+		}
+		return r;
+	};
+	assert.deepEqual(normalize(hosted),normalize(fresh));
+}
+/**
  * Check the resolver graph as well as the public calls. A successful explicit runtime install is not enough.
  *
  * @param module - Synchronous iterator or host-object field fixture.
