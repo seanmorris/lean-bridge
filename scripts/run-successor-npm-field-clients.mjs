@@ -8,6 +8,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {frozenFieldVerifier,inspectNpmFieldSuite,npmFieldInputs} from "./lib/successor-npm-fields.mjs";
+import {installedFieldRows} from "./lib/successor-npm-field-positions.mjs";
 
 const [checkout,pkg,dest,...extra]=process.argv.slice(2);assert.ok(checkout&&pkg&&dest&&!extra.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
@@ -21,7 +22,7 @@ if(dest==="--frozen-control")
 	const archive={id: 16144842395,size_in_bytes: 34185673,digest: "sha256:42e14ac89314abb07629def14f010f1fc440a5444eb7eac26daa4f7089364c50"};
 	await withBoundedCandidateArchive(archive,null,96,async folder=>{
 		const r=await inspectNpmFieldSuite({folder,pkg,load,lock,inputs,verifier: frozenFieldVerifier,frozen: true});clean();
-		console.log(pkg+" frozen control: "+r.positions.length+" positions, zero successor evidence");
+		console.log(pkg+" frozen control: "+installedFieldRows(pkg,r).length+" positions, zero successor evidence");
 	});
 }
 else

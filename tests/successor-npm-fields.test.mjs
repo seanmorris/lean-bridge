@@ -8,8 +8,24 @@ import {checkFieldBuilds,frozenFieldVerifier,npmFieldInputs} from "../scripts/li
 import {installedArtifactName} from "../scripts/lib/candidate-installed-origin.mjs";
 import {npmExchangeArtifact} from "../scripts/lib/successor-npm-exchange-origin.mjs";
 import {npmFieldLane} from "../scripts/lib/successor-npm-field-origin.mjs";
+import {checkFieldResolution,namedFieldPositions} from "../scripts/lib/successor-npm-field-positions.mjs";
 
 const blob=p=>readFileSync(new URL("../"+p,import.meta.url));
+test("field resolution requires the observed package, transitive runtime and exact React framework",()=>{
+	const pkg="compounds",rt="@lean-bridge/runtime",id="a".repeat(64),rtVersion="0.0.0-abi2."+id;
+	const item=(c,version,dependencies={})=>({files: id,archive: c.repeat(64),version,dependencies,integrity: "sha512-"+Buffer.alloc(64,c).toString("base64")});
+	const packages={[pkg]: item("b","1.0.0",{[rt]: rtVersion}),[rt]: item("c",rtVersion)};
+	const facts={component: packages[pkg].archive,runtime: packages[rt].archive,runtimeIdentity: id};
+	const plain={direct: {[pkg]: "1.0.0"},packages};checkFieldResolution(pkg,plain,facts,[]);
+	const extra={react: item("d","19.2.8"),"react-dom": item("e","19.2.8",{scheduler: "^0.27.0"}),scheduler: item("f","0.27.0")};
+	const fw=Object.entries(extra).map(([name,o])=>({name,version: o.version,sha256: o.archive,archive: "framework/"+name+"-"+o.version+".tgz"}));
+	const react={direct: {...plain.direct,react: "19.2.8","react-dom": "19.2.8"},packages: {...packages,...extra}};
+	checkFieldResolution(pkg,react,facts,fw);
+	for(const alter of [r=>{r.direct[rt]=rtVersion;},r=>{r.direct.scheduler="0.27.0";},r=>{delete r.packages[pkg].dependencies[rt];},r=>{r.packages[rt].archive=id;},r=>{delete r.packages["react-dom"].dependencies.scheduler;}])
+	{const bad=structuredClone(react);alter(bad);assert.throws(()=>checkFieldResolution(pkg,bad,facts,fw));}
+	assert.throws(()=>checkFieldResolution(pkg,react,facts,fw.toReversed()));
+	assert.throws(()=>namedFieldPositions({suite: pkg,product: corpusCandidate,hosted: {},checked: {}}));
+});
 test("each public field suite binds its own caller sources without expecting verifier fixtures in the product",async()=>{
 	const rows=new Set();
 	for(const pkg of Object.keys(fieldPackages))

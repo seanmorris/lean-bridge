@@ -9,6 +9,7 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {fieldPackages,successorNpmProduct as product} from "./lib/candidate-npm-corpus.mjs";
 import {npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
 import {npmFieldLane} from "./lib/successor-npm-field-origin.mjs";
+import {namedFieldPositions} from "./lib/successor-npm-field-positions.mjs";
 import {inspectNpmFieldSuite,npmFieldInputs} from "./lib/successor-npm-fields.mjs";
 
 const [pkg,runId,jobId,checkout,out,saved,...extra]=process.argv.slice(2);
@@ -28,6 +29,7 @@ await withBoundedCandidateArchive(a,saved,lane.maxMiB,async folder=>{
 	assert.equal(raw.toString(),canonicalJson(hosted));once(pkg+" named fields "+sha256(raw));
 	const checked=await inspectNpmFieldSuite({folder,pkg,load,lock,inputs,verifier: lane.verifier},hosted);
 	clean();const origin={run,job: id,attempt: 1,conclusion: job.conclusion,suiteConclusion: "success",upload: a.id,bytes: a.size_in_bytes,digest: a.digest};
-	const receipt=canonicalJson({scope: "replayed-successor-installed-npm-fields",suite: pkg,product,verifier: lane.verifier,hosted: origin,log: sha256(log),checked});
+	const record={scope: "replayed-successor-installed-npm-fields",suite: pkg,product,verifier: lane.verifier,hosted: origin,log: sha256(log),checked};
+	namedFieldPositions(record);const receipt=canonicalJson(record);
 	await writeFile(dest,receipt,{flag: "wx"});console.log(pkg+" verified successor field positions: "+checked.positions.length+"; receipt "+sha256(receipt));
 });
