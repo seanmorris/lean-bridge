@@ -32,6 +32,7 @@ jobs:
             scripts
             src
             tests/fixtures/candidate-npm-consumers
+            ${{ env.SUCCESSOR == 'true' && 'tests/fixtures/type-corpus' || '' }}
             ${{ env.SUCCESSOR == 'true' && 'tests/helpers' || '' }}
             ${{ env.SUCCESSOR == 'true' && 'schema' || '' }}
             ${{ env.SUCCESSOR == 'true' && 'site' || '' }}
