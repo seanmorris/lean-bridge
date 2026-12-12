@@ -19,6 +19,7 @@ import {checkZendPacketOrigin,zendPacketProducerFor,zendPacketUpload} from "./li
 import {zendPacketKeys} from "./lib/candidate-zend-packet-cells.mjs";
 import {installedSuiteUpload} from "./lib/candidate-suite-replay.mjs";
 import {successorPhpWasmOrigin,successorPhpWasmBuildEvents} from "./lib/successor-php-wasm-origin.mjs";
+import {originalPhpEmbeddedResults} from "./lib/successor-php-embedded-results.mjs";
 
 const args=process.argv.slice(2),unified=args[0]==="--successor",ids=unified?args.splice(0,3):null;
 const [checkout,id,out,saved,...extra]=args,suite="php-wasm-"+id;
@@ -88,5 +89,6 @@ await withBoundedCandidateArchive(a,zip,240,async root=>{
 	assert.notEqual(c.rows[0].receipt,c.rows[1].receipt);assert.notEqual(packages[routes[0]].archives.component,packages[routes[1]].archives.component);
 	assert.deepEqual(members[routes[0]],members[routes[1]]);clean();
 	const compact={...c,schemaVersion: 1,scope: unified?"successor-installed-php-wasm-packet-fields":"installed-php-wasm-packet-fields",source: sha256(source),originals,packages,comparison,log: sha256(log),hosted: {run: run.id,attempt: 1,job: job.id,conclusion: job.conclusion,upload: a.id,digest: a.digest,bytes: a.size_in_bytes}};
+	if(unified)compact.embedded=await originalPhpEmbeddedResults(suite,join(root,"first"),join(root,"second"));
 	zendPacketKeys(compact,id,unified?lane:undefined);await writeFile(output,canonicalJson(compact),{flag: "wx"});console.log(suite+" original archive: "+hash(compact));
 });

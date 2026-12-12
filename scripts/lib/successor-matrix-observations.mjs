@@ -15,6 +15,7 @@ import {systemCorpusClaims} from "./successor-system-corpus.mjs";
 import {scriptedCorpusClaims,scriptedCorpusLane} from "./successor-scripted-corpus.mjs";
 import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-field-witnesses.mjs";
 import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observations.mjs";
+import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -146,6 +147,9 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		const file=suite+"-hosted.json",r=await read(file,digest);assert.equal(r.candidate,ledger.product);
 		for(const id of perlCorpusObservations(suite,r))add(id,file);
 	}
+	const wasmFile="php-wasm-corpus-hosted.json",wasm=await read(wasmFile,"3dacadf88a3741c6fac713285d66ff9c36e4d5917cf65fe8f9627cae8607f3f2");
+	for(const suite of Object.values(wasm.suites))assert.equal(suite.install.product,ledger.product);
+	for(const id of phpWasmInventory(wasm))add(id,wasmFile);
 	const proofFile="proof-refusal-control-hosted.json",control=await read(proofFile,"cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a");
 	assert.deepEqual([control.scope,control.product,control.hosted.run,control.hosted.attempt],["successor-compiler-control-no-installed-calls",ledger.product,48923188734,1]);
 	assert.deepEqual(control.positions,inspectProofControl(control.routes));assert.deepEqual(control.positions,[...refused].sort());

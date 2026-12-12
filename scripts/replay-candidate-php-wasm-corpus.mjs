@@ -10,6 +10,7 @@ import { checkPhpWasmBuild } from "./lib/candidate-php-wasm-build.mjs";
 import { replayWasmPackages } from "./lib/candidate-php-wasm-installed.mjs";
 import { phpPositionFacts } from "./lib/candidate-php-positions.mjs";
 import {successorPhpWasmOrigin} from "./lib/successor-php-wasm-origin.mjs";
+import {originalPhpEmbeddedResults} from "./lib/successor-php-embedded-results.mjs";
 
 const args=process.argv.slice(2),unified=args[0]==="--successor",ids=unified?args.splice(0,3):null;
 assert.ok(["php-wasm-callables","php-wasm-compounds","php-wasm-structured-callables"].includes(args[1]));
@@ -69,5 +70,5 @@ await replayInstalledSuite(lane,args,checkPhpWasmBuild,async({cwd,git,suite,firs
 			if(folder===second) assert.deepEqual(evidence,routes[path]); else routes[path]=evidence;
 		}
 	}
-	return {positions,routes};
+	return {positions,routes,...unified?{embedded: await originalPhpEmbeddedResults(suite,first,second)}:{}};
 });

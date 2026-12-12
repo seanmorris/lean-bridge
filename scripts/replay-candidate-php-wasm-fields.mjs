@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { sha256 } from "../src/capsule/node.mjs";
 import { phpWasmFieldOrigin } from "./lib/candidate-installed-origin.mjs";
 import {successorPhpWasmOrigin} from "./lib/successor-php-wasm-origin.mjs";
+import {originalPhpEmbeddedResults} from "./lib/successor-php-embedded-results.mjs";
 import { replayInstalledSuite } from "./lib/candidate-suite-replay.mjs";
 import { checkPhpWasmBuild } from "./lib/candidate-php-wasm-build.mjs";
 
@@ -27,5 +28,6 @@ await replayInstalledSuite(lane,[checkout,lane.only,out,...saved],checkPhpWasmBu
 			assert.ok(events.some(l=>l.includes(f.browserVersion)));assert.ok(events.includes(rows[i].runtime+"  build/candidate-runtime/php-wasm-runtime/runtime.json"));
 		}
 	}
-	const sourceInputs=Object.fromEntries(lane.verifierInputs.map(p=>[p,sha256(git("show","HEAD:"+p))]));return {drivers,tools,sourceInputs};
+	const sourceInputs=Object.fromEntries(lane.verifierInputs.map(p=>[p,sha256(git("show","HEAD:"+p))]));
+	return {drivers,tools,sourceInputs,...unified?{embedded: await originalPhpEmbeddedResults(lane.only,first,second)}:{}};
 });
