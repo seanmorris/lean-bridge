@@ -654,6 +654,8 @@ node scripts/replay-portable-ticket-installs.mjs --repair "$PRODUCT" \
   "$scratch/portable-installs.json" "$scratch/portable-ticket.json"
 ```
 
+The [portable CI job](https://github.com/seanmorris/lean-bridge/actions/runs/49005766242/job/150732849838) produced six release archives. Both clean builds on each route agreed. The [eight verified uploads](portable-ticket-hosted.json) and [independent named installs](portable-ticket-installs.json) establish **72 distinct cases: 54 exchange cases and 18 additional record-field cases**. Both Python versions, Ruby and Rust reproduced the same public results before and after relocation. The wheel, gem, crate and dependency archive bytes also matched their counterparts from the earlier release.
+
 ## npm Ticket ownership and callable fields
 
 The [npm Ticket and Tariff producer](https://github.com/seanmorris/lean-bridge/commit/78c4b504c90faadbcc1af50bb1d4864c943c1b1a) checks three uses of a function: passing a Ticket and a callable across the language boundary, calling a function stored in a Lean record, and supplying an application function for Lean to call. Applications request only the component; npm resolves the runtime. The React app also requests React and React DOM.

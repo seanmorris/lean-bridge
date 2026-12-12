@@ -35,6 +35,7 @@ import {repairedNativeValueInventory} from "./lib/repaired-native-value-inventor
 import {repairedNativeOracleInventory,repairedOracleUploads} from "./lib/repaired-native-oracle-inventory.mjs";
 import {repairedDotnetCollectionPositions,repairedRustCollectionPositions,repairedScriptedCollectionPositions} from "./lib/repaired-collection-inventory.mjs";
 import {repairedManagedTicketPositions} from "./lib/repaired-managed-ticket-inventory.mjs";
+import {repairedPortableTicketPositions} from "./lib/repaired-portable-ticket-inventory.mjs";
 import {repairedWitInventory,witSdkParents} from "./lib/repaired-wit-deliveries.mjs";
 import {managedRefinementReceiptCases} from "./lib/repaired-managed-refinement-deliveries.mjs";
 import {compareDirectRepair,directCallSites,repairedDirectFile,repairedDirectParents} from "./lib/successor-direct-call-sites.mjs";
@@ -119,6 +120,9 @@ const nativeParents=Object.fromEntries(await Promise.all(["collections","compoun
 current.push(...repairedNativeValueInventory(nativeParents,JSON.parse(nativeRaw),new Set(current)));
 const ticketRaw=await bytes("managed-exchange.json");assert.equal(sha256(ticketRaw),"19bc549fc913eb0af6a35d43af7cdb56b980f2e344d6ef71e31204255751c29a");
 current.push(...repairedManagedTicketPositions(await bytes("../successor-c601940/managed-exchange-hosted.json"),await bytes("managed-ticket-install-controls.json"),JSON.parse(ticketRaw)));
+const portableNamed=await bytes("portable-ticket-installs.json");assert.equal(sha256(portableNamed),"7e7a53ac265b72b36da9f5f6d7d7d09c8d23c358e5e1eb6b3da4bcf9ef51ea45");
+const portableParents={base: await bytes("../successor-c601940/portable-exchange-base-hosted.json"),fields: await bytes("../successor-c601940/portable-fields-hosted.json"),control: await bytes("portable-ticket-install-controls.json")};
+current.push(...repairedPortableTicketPositions(portableParents,ticketRaw,await bytes("portable-ticket-hosted.json"),JSON.parse(portableNamed),new Set(current)));
 const oracleRaw=await bytes("native-oracles.json");assert.equal(sha256(oracleRaw),"4bb278ad37cc19a41f40fc592f70ae2c9047203d8e7dec74aa27fdda410533ec");
 const oracleParents=Object.fromEntries(await Promise.all(Object.keys(repairedOracleUploads).map(async pair=>{
 	const file=pair.replace("/","-")+"-hosted.json";return [pair,await Promise.all(["","scripted-oracle/"].map(dir=>bytes("../successor-c601940/"+dir+file)))];
