@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate,successorNpmProduct,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkPortableTicketAuthor} from "./lib/repaired-portable-ticket-inputs.mjs";
 const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,stage,dest,...other]=successor||args[0]==="--frozen"?args.slice(1):args,clients={
 	jvm: ["jvm-function-fields-installed","Java and Kotlin clients retain, repack and return functions from installed Maven packages","JVM"]
@@ -16,7 +17,6 @@ const [checkout,stage,dest,...other]=successor||args[0]==="--frozen"?args.slice(
 	, php: ["php-application-installed","ordinary and reviewed Composer consumers forward application functions and exchange Tickets","PHP"]
 };
 const portable=["portable-build","--portable-preflight"].includes(stage),preflight=["--preflight","--portable-preflight"].includes(stage);
-if(repair)assert.ok(!portable);
 assert.ok(checkout && !other.length && (preflight?!dest:dest && ["build","portable-build",...Object.keys(clients)].includes(stage)));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
@@ -48,6 +48,7 @@ if(stage==="build" || portable || preflight)
 				await prepareStagedQuoteProject(projectRoot,route,names,fixture);
 				const src=sha256(await readFile(join(projectRoot,"Owned.lean")));assert.equal(src,"a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb");
 				const tree=(await inspectLeanProject(projectRoot)).sourceTreeSha256;
+				if(repair&&portable)checkPortableTicketAuthor(route,tree,inputs);
 				if(route==="reviewed")
 				{const ir=await json(join(projectRoot,"api.binding-ir.json"));checkApplicationFunctionPositions(ir);checkTicketExchangePositions(ir);}
 				if(pre)

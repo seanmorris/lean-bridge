@@ -11,8 +11,10 @@ import {exchangeBindingHash,managedExchangeContract} from "./lib/candidate-excha
 import {portableFieldSites} from "./lib/candidate-portable-fields.mjs";
 
 import {portableResumeInput} from "./lib/successor-portable-resume.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkPortableTicketPrograms} from "./lib/repaired-portable-ticket-inputs.mjs";
 
-const args=process.argv.slice(2),resumed=args[0]==="--resumed",successor=resumed||args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),resumed=args[0]==="--resumed",repair=args[0]==="--repair",successor=repair||resumed||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,host,inbox,dest,...rest]=successor?args.slice(1):args;
 const descriptors={python: ["pypi","py"],ruby: ["rubygems","rb"],rust: ["cargo","rs"]};
 assert.ok(checkout && !rest.length && (host==="--preflight"?!inbox && !dest:inbox && dest && Object.hasOwn(descriptors,host)));
@@ -24,10 +26,12 @@ const ir=(await load("tests/helpers/owned-aggregate-fixture.mjs")).leasedClosure
 const base=new URL("./fixtures/candidate-portable-fields/",import.meta.url),sources={};
 for(const [h,[,ext]] of Object.entries(descriptors))
 {const text=await readFile(new URL("fields."+ext,base),"utf8");portableFieldSites(h,text);sources[h]=sha256(text);}
+if(repair)checkPortableTicketPrograms(sources,await readFile(new URL("./fixtures/candidate-ticket-exchange.rs",import.meta.url)));
 if(successor&&host==="--preflight")
 {managedExchangeContract(ir);console.log("Verified successor field contract, all three public programs and installed-consumer helpers");process.exit(0);}
 const donorRaw=await readFile(successor?join(inbox,"field-input.json"):new URL("../docs/evidence/candidate-226b7fe8/portable-exchange.json",import.meta.url)),donor=JSON.parse(donorRaw),original=sha256(donorRaw);
-if(resumed){
+if(resumed)
+{
 	const parent=JSON.parse(await readFile(new URL("../docs/evidence/successor-c601940/portable-exchange-base-hosted.json",import.meta.url)));
 	assert.deepEqual(donor,portableResumeInput(parent,process.env.GITHUB_SHA));
 }
@@ -63,7 +67,8 @@ for(const route of ["ordinary","reviewed"])
 	{
 		const root=await mkdtemp(join(tmpdir(),"portable-fields-")),deployment=join(root,"installed"),moved=join(root,"moved"),build=join(root,"build");
 		const version=exec(bin,[host==="ruby"?"-v":"--version"],root,env).trim(),tool=await digest(bin);
-		if(!successor){const prior=donor.callers[host].facts[route][host].floors[i];assert.deepEqual([version,tool],[prior.version,prior.tool]);}
+		if(!successor)
+		{const prior=donor.callers[host].facts[route][host].floors[i];assert.deepEqual([version,tool],[prior.version,prior.tool]);}
 		if(host==="python")assert.equal(version,"Python "+["3.11.18","3.12.16"][i]);
 		else if(host==="ruby")assert.match(version,/^ruby 3\.3\.12 /u);
 		else assert.equal(version,"rustc 1.90.0 (1159e78c4 2025-09-14)");

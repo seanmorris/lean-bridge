@@ -7,8 +7,9 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),repair=args[0]==="--repair",successor=repair||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,profile,dest,...rest]=successor||args[0]==="--frozen"?args.slice(1):args,targets={python: "pypi",ruby: "rubygems",rust: "cargo"};
 assert.ok(checkout && !rest.length && (profile==="--preflight"?!dest:dest && Object.hasOwn(targets,profile)));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});

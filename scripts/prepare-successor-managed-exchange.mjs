@@ -14,7 +14,7 @@ import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 const args=process.argv.slice(2),repair=args[0]==="--repair",product=repair?workshopPackageProduct:successorNpmProduct;
-const [checkout,exchange,mode,...extra]=repair?args.slice(1):args,portable=mode==="--portable";assert.ok(checkout&&exchange&&!extra.length&&(portable&&!repair||mode===undefined));
+const [checkout,exchange,mode,...extra]=repair?args.slice(1):args,portable=mode==="--portable";assert.ok(checkout&&exchange&&!extra.length&&(portable||mode===undefined));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
 assert.equal(git("rev-parse","HEAD"),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 if(exchange==="--preflight")
