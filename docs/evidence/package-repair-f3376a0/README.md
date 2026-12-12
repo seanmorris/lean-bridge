@@ -215,6 +215,8 @@ The [independently restored NuGet receipt](nuget-corpus-hosted.json) adds **218 
 
 ## Replaying the Rust corpus
 
+For the distinct collections caller, see [Installing collection fields](#installing-collection-fields).
+
 The [repaired Cargo job](https://github.com/seanmorris/lean-bridge/actions/runs/48968399790/job/150613361850) builds three crates through both authoring routes. Each consumer requests exactly one crate by name and version. Cargo resolves it offline, and the verifier checks the resolved crate and every registry dependency against the archived checksums.
 
 Set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to the absolute paths of Cargo and rustc 1.90.0. After the job succeeds, replay all six installs:
@@ -478,6 +480,20 @@ For the repaired packages, use `--repair` for both commands with the native and 
 A finished job's archive can be reinstalled while the other jobs are still queued. The assembler checks the first-attempt run, all four job results and all four uploads again before writing a combined receipt. A single Shop or Telemetry job cannot qualify a position on its own.
 
 All four jobs in the [repaired Shop and Telemetry run](https://github.com/seanmorris/lean-bridge/actions/runs/48998778839) passed. The [paired install receipt](native-oracles.json) records 328 cases witnessed by both applications across C, C++, Python and Ruby. Of those, 312 had already passed on the repaired release. The **16 new cases** are Boolean, integer, natural-number and string record fields in Python and Ruby, on both authoring routes.
+
+## Installing collection fields
+
+The [NuGet collections run](https://github.com/seanmorris/lean-bridge/actions/runs/49001773476/job/150719971800) built both authoring routes twice. The [independent receipt](dotnet-collections.json) records a fresh restore by package name for each route. The verifier compared NuGet's selected archive with the original, removed the restore tree, then ran the public C# client before and after moving the deployment. It supplied only the application and the .NET 8.0.30 shared framework to an offline container; no SDK or author sources were present. Each execution made 3,364 calls, including 57 expected rejections. Of the 42 field cases, two array fields were already verified, leaving **40 new cases**.
+
+Use a compatible, immutable Docker image with glibc 2.38 or later and ICU. Set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to its local SHA-256 image ID and `LEAN_BRIDGE_DOTNET` to the .NET 8.0.424 executable. From the verifier checkout:
+
+```sh
+node scripts/rehearse-collection-install.mjs dotnet "$scratch/dotnet-control.json"
+node scripts/replay-successor-collection-fields.mjs --repair dotnet 49001773476 150719971800 \
+  "$PRODUCT" "$scratch/dotnet-collections.json"
+```
+
+The first command verifies the [earlier packages as controls](dotnet-collections-control.json). Only the second can establish results for the repaired release.
 
 ## C and C++ collections and compounds
 

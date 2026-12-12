@@ -1,6 +1,7 @@
 /** @file Pin each record upload to its own completed job, archive, toolchain and immutable candidate. */
 import assert from "node:assert/strict";
 import { corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const original={prefix: "ci/vo1224-installed-fields/",verifier: "b33219c98881195c393125cf405a507b60bdbabe",run: 48075604906,jobs: {rust: 147509633678,dotnet: 147509634096,ruby: 147509635318}};
 const python={prefix: "ci/vo1224-installed-python-fields/",verifier: "79d9464746b02baab8f75393329996880d95c050",run: 48077780555,jobs: {python: 147517255986}};
@@ -22,16 +23,17 @@ export function installedFieldLane(host)
  * @param host - One of the four independently scheduled package formats.
  * @param run - Terminal first attempt.
  * @param job - Sole matrix job.
+ * @param [repair] - Select the repaired release's separately scheduled producer.
  */
-export function successorInstalledFieldLane(host,run,job)
+export function successorInstalledFieldLane(host,run,job,repair=false)
 {
 	assert.ok(Object.hasOwn(setup,host)&&[run,job].every(n=>Number.isSafeInteger(n)&&n>0));
 	const setupSteps=["Check out the verifier","Check out the immutable candidate","Install pinned Lean and native tooling",...setup[host]];
 	return {
-		artifactProduct: successorNpmProduct
-		, verifier: "785294c71335efdd82e2f406c0b0085995d6a287"
+		artifactProduct: repair?workshopPackageProduct:successorNpmProduct
+		, verifier: repair?"281b273167582c036d36a914f88c4e79396d4f71":"785294c71335efdd82e2f406c0b0085995d6a287"
 		, workflow: "candidate-installed-fields.yml"
-		, tag: "unified-collections-"+host
+		, tag: (repair?"repaired-collections-":"unified-collections-")+host
 		, host
 		, only: host+"-collections"
 		, run

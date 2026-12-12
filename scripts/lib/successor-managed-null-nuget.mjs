@@ -23,7 +23,20 @@ const client=kind=>{assert.ok(Object.hasOwn(clients,kind),"unknown NuGet caller"
  */
 export function nullNugetResolution(assets,root,original,kind="host-null")
 {
-	const [name,assembly]=client(kind),id=name+"/1.0.0",lib="lib/net8.0/"+assembly;
+	const [name,assembly]=client(kind);return namedNugetResolution(assets,root,original,name,assembly);
+}
+/**
+ * Read the actual NuGet dependency graph for one package with an embedded Lean runtime.
+ *
+ * @param assets - Generated project.assets.json.
+ * @param root - Isolated consumer directory.
+ * @param original - Base64 SHA-512 of the package in the prepared feed.
+ * @param name - Public NuGet package requested by the client.
+ * @param assembly - Expected .NET assembly filename.
+ */
+export function namedNugetResolution(assets,root,original,name,assembly)
+{
+	const id=name+"/1.0.0",lib="lib/net8.0/"+assembly;
 	assert.match(original,/^[A-Za-z0-9+/]{86}==$/u);
 	assert.equal(assets.version,3);assert.deepEqual(Object.keys(assets.packageFolders),[join(root,"packages")]);
 	assert.deepEqual(Object.keys(assets.project.restore.sources),[join(root,"feed")]);

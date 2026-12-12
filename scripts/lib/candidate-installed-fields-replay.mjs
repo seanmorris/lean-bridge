@@ -13,6 +13,7 @@ import { checkInstalledCollections,collectionHosts } from "./candidate-installed
 import { inspectCorpusWheel } from "./candidate-python-corpus.mjs";
 import { checkRustVendor } from "./candidate-rust-corpus.mjs";
 import { corpusCandidate,successorNpmProduct } from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const srcNames={python: "python.py",ruby: "ruby.rb",dotnet: "dotnet.cs",rust: "rust.rs"};
 const facade={python: "lean_collections/__init__.pyi",ruby: "lib/lean_bridge/collections.rb",dotnet: "lean-bridge/dotnet/src/LeanBridge.Collections/Api.cs",rust: "src/lib.rs"};
@@ -95,7 +96,7 @@ async function payload(host,archive,dir)
  */
 export async function replayInstalledFields(root,host,events,verifier,original,product=corpusCandidate)
 {
-	assert.ok([corpusCandidate,successorNpmProduct].includes(product));
+	assert.ok([corpusCandidate,successorNpmProduct,workshopPackageProduct].includes(product));
 	const suite=host+"-collections",file=(...p)=>readFile(join(root,...p)),first=join(root,"first"),second=join(root,"second");
 	const rows=await checkInstalledCollections(first,suite);assert.deepEqual(await checkInstalledCollections(second,suite,first),rows);
 	const test=sha256(original("tests/"+suite+".test.mjs")),caller=installedFieldWitness(host,original("tests/fixtures/collection-consumers/"+srcNames[host]));

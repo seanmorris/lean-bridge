@@ -30,6 +30,7 @@ import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
 import {repairedJvmFieldInventory} from "./lib/repaired-jvm-field-inventory.mjs";
 import {repairedNativeValueInventory} from "./lib/repaired-native-value-inventory.mjs";
 import {repairedNativeOracleInventory,repairedOracleUploads} from "./lib/repaired-native-oracle-inventory.mjs";
+import {repairedDotnetCollectionPositions} from "./lib/repaired-collection-inventory.mjs";
 import {repairedManagedTicketPositions} from "./lib/repaired-managed-ticket-inventory.mjs";
 import {repairedWitInventory,witSdkParents} from "./lib/repaired-wit-deliveries.mjs";
 import {managedRefinementReceiptCases} from "./lib/repaired-managed-refinement-deliveries.mjs";
@@ -118,6 +119,8 @@ const oracleParents=Object.fromEntries(await Promise.all(Object.keys(repairedOra
 	const file=pair.replace("/","-")+"-hosted.json";return [pair,await Promise.all(["","scripted-oracle/"].map(dir=>bytes("../successor-c601940/"+dir+file)))];
 })));
 current.push(...repairedNativeOracleInventory(oracleParents,JSON.parse(oracleRaw),new Set(current)));
+const dotnetFields=await bytes("dotnet-collections.json");assert.equal(sha256(dotnetFields),"960a0b9c70a5b9d2ac59bda690a6a1cee42b1f93f73d6869a1449e618a9535e3");
+current.push(...repairedDotnetCollectionPositions(await bytes("../successor-c601940/dotnet-collections-hosted.json"),await bytes("dotnet-collections-control.json"),JSON.parse(dotnetFields),new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
