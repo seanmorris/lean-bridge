@@ -20,6 +20,7 @@ import {nativeFunctionsLane,verifiedNativeFunctionPositions} from "./lib/success
 import {defaultsLane,proofSdkUploadSpec,verifiedDefaultsPositions} from "./lib/successor-native-defaults-upload.mjs";
 import {liveSdkLane,verifiedLiveSdkPositions} from "./lib/successor-dependent-sdk-replay.mjs";
 import {witSpecialLane,verifiedWitSpecialPositions} from "./lib/successor-wit-specializations-replay.mjs";
+import {pulseLane,verifiedPulsePositions} from "./lib/successor-pulse-upload.mjs";
 import {nestedSdkLane,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
 
 const [folder,output,mode,...extra]=process.argv.slice(2);assert.ok(output&&!extra.length&&(mode===undefined||mode==="--refresh"));
@@ -79,6 +80,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["native-dependent-hosted.json","c-cpp-wit-dependent-signatures","installed",liveSdkLane.run,verifiedLiveSdkPositions]
 	, ["native-proof-sdk-hosted.json","c-cpp-wit-proof-erasure","deployment",proofSdkUploadSpec.lane.run,r=>verifiedDefaultsPositions(r,proofSdkUploadSpec)]
 	, ["wit-specializations-hosted.json","wit-specialized-signatures","installed",witSpecialLane.run,verifiedWitSpecialPositions]
+	, ["native-pulse-hosted.json","c-cpp-task-cancel-stream","deployment",pulseLane.run,verifiedPulsePositions]
 	, ["native-nested-sdk-hosted.json","c-cpp-nested-records","deployment",nestedSdkLane.run,verifiedNestedSdkPositions]
 	, ...["subtype-scalar","subtype-field","specializations","aliases","lists","fixed-fin"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"deployment",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
 ]) {

@@ -2,9 +2,11 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {pulseBinding,pulseReview} from "../scripts/lib/successor-pulse-contract.mjs";
 import {pulseCallers,pulseClient,pulseCmake,pulseOutput,pulsePositions,pulseTrees} from "../scripts/lib/successor-pulse-sdk.mjs";
+import {pulseLane,pulseScope,verifiedPulsePositions} from "../scripts/lib/successor-pulse-upload.mjs";
+import {nestedProduct} from "../scripts/lib/successor-native-nested.mjs";
 
 const rows=()=>["ordinary","reviewed"].flatMap(route=>["c","cpp"].map(h=>{
 	const libraries=["liblbc_pulse.so","liblean_bridge_native.so","libleanshared.so"],id=sha256(h+route);
@@ -32,4 +34,13 @@ test("twelve delivery signatures require both link methods, both cold builds and
 	for(const mutate of [s=>{s.second.pop();},s=>{delete s.first[1].reoccupied.config;},s=>{s.second[2].relocated=s.second[2].installed;},s=>{s.second[0].unchangedExecutables=false;}])
 	{const bad=structuredClone(ts);mutate(bad);assert.throws(()=>pulsePositions(rr,bad));}
 	const fake=structuredClone(rr);fake[2].component="";assert.throws(()=>pulsePositions(fake,ts));
+});
+test("a receipt cannot borrow a different job or reuse a build root even if its comparison is rehashed",()=>{
+	const rr=rows(),hash=v=>sha256(canonicalJson(v)),parts=fn=>Object.fromEntries(["first","second"].map(pass=>[pass,rr.map((r,i)=>fn(pass,r,i))]));
+	const deployments=parts((p,r)=>trial(r,p)),trials=parts((p,r,i)=>hash(deployments[p][i])),roots=parts((p,r,i)=>hash(p+i));
+	const core={product: nestedProduct,verifier: pulseLane.verifier,roots,rows: rr,trials},hosted={run: pulseLane.run,job: pulseLane.job,attempt: 1,upload: 123,bytes: 456,log: sha256("log"),digest: "sha256:"+sha256("zip")};
+	const receipt={...core,scope: pulseScope,hosted,deployments,positions: pulsePositions(rr,deployments),comparison: hash(core)};
+	assert.equal(verifiedPulsePositions(receipt).length,12);assert.throws(()=>verifiedPulsePositions({...receipt,hosted: {...hosted,job: 1}}));
+	assert.throws(()=>verifiedPulsePositions({...receipt,positions: [...receipt.positions,"c/io/ordinary-source/signature"]}));
+	roots.second[0]=roots.first[0];assert.throws(()=>verifiedPulsePositions({...receipt,comparison: hash(core)}));
 });

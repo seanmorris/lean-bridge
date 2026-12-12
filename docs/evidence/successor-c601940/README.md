@@ -33,3 +33,5 @@ node scripts/check-successor-dependent-sdks-upload.mjs fin-replay.json
 ```
 
 The [Wasmtime specialization receipt](wit-specializations-hosted.json) covers closed generic, implicit and instance signatures. The original client calls the specialized exports, observes the selected Lean instance (its default is `37`), and checks that four unspecialized names are unavailable. Replay this receipt with `node scripts/check-successor-dependent-sdks-upload.mjs --specialized-wit wit-replay.json`.
+
+The [fixed Fin receipt](native-fixed-fin-hosted.json) covers C and C++ parameters and results whose bound is part of the declaration. It verifies both author routes, using the original client and boundary cases before and after moving the installed SDK. Its eight positions do not include Wasmtime or callback arguments. Replay it with `node scripts/check-successor-native-nested-upload.mjs --fixed-fin fixed-fin-replay.json`.
