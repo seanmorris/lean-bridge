@@ -594,6 +594,15 @@ The [historical NuGet control](owned-nuget-install-controls.json) passed all fou
 
 The [repaired builds](owned-nuget.json) and [independent C# clients](owned-nuget-installs.json) qualify 20 ownership positions. Every repaired nupkg matched its earlier package byte-for-byte. Both public package IDs resolved to their correct variants; the five native assets, public assembly and application output all matched before and after moving the deployment.
 
+For native PHP, the [stock Composer controls](owned-composer-install-controls.json) install each package by name. The application requires only the owned-record package; Composer resolves its dependency on `brick/math`. The test removes the package archives, runs the weak and strict PHP callers, moves the application, and runs both callers again. It verifies every file in the embedded package receipt at both locations. The two full clients ran 180 checks per invocation; the two result-only clients ran four. These are historical controls, not evidence for the repaired release.
+
+To repeat the controls, set `PRODUCT` to the clean `226b7fe8` checkout and `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE` to the immutable offline PHP 8.3.6/Composer image identified in the receipt. The output path must be new:
+
+```sh
+node scripts/reinstall-managed-owned-php.mjs --controls "$PRODUCT" \
+  docs/evidence/candidate-226b7fe8/owned-native-php.json "$scratch/php-controls.json"
+```
+
 ## C and C++ ownership
 
 The [independent ownership controls](native-ownership-install-controls.json) compile the original C11 and C++20 clients on eight earlier SDKs: full and result-only APIs on the ordinary and reviewed author routes. Each client runs through pkg-config and CMake after installation, after moving its SDK, and with its former prefix occupied. The full C++ clients also run a cold sanitizer baseline and repeat the exercised call on the same binary. Run `node scripts/check-successor-ownership-upload.mjs --controls "$scratch/controls.json"` to reproduce those installations; substitute `--repair` to inspect and install the repaired upload. The two runs write different receipts.

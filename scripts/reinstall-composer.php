@@ -49,12 +49,13 @@ foreach (['app/composer.lock', 'app/vendor/composer/installed.json'] as $file) {
     }
     ksort($seen); requireSame($seen, $resolved, 'incorrect resolution');
 }
-$callback = $input['callback'] ?? null;
-if ($callback !== null) {
-    $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks'];
-    requireSame($packages[$callback] ?? null, $name, 'incorrect callback component');
+$application = $input['application'] ?? null;
+if ($application !== null) {
+    $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks',
+        'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only'];
+    requireSame($packages[$application] ?? null, $name, 'incorrect application component');
 }
-foreach ($callback === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php'] as $f) rename($f, "app/$f");
+foreach ($application === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php'] as $f) rename($f, "app/$f");
 unlink('component.zip'); unlink('brick.zip');
 $observations = [];
 foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
@@ -66,7 +67,7 @@ foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
     }
     foreach (['weak', 'strict'] as $mode) {
         $out = runTool([PHP_BINARY, '-d', 'ffi.enable=1', "$mode.php"], "$base/$dir", ['PATH' => '/unavailable']);
-        if ($callback !== null) {
+        if ($application !== null) {
             $lib = readJson("$root/lean-bridge/component/native-component.json")['library'];
             requireSame(basename($lib), $lib, 'native component path');
             $observations[$phase][$mode] = ['stdout' => $out, 'api' => hash_file('sha256', "$root/src/Api.php"),

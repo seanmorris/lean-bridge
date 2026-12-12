@@ -6,9 +6,8 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
-import {fetchManagedOwnedOrigin,managedOwnedVerifier,repairedManagedOwnedVerifier,managedOwnedRoutes} from "./lib/candidate-managed-owned-origin.mjs";
+import {managedOwnedInstallParent} from "./lib/managed-owned-install-parent.mjs";
 import {installedOwnedCaller} from "./lib/candidate-owned-installed-shapes.mjs";
-import {managedOwnerRoots} from "./lib/repaired-managed-owner-builds.mjs";
 import {runNamedNullNuget} from "./lib/successor-managed-null-nuget.mjs";
 import {checkOwnedNugetInstalls} from "./lib/repaired-managed-owned-nuget-installs.mjs";
 
@@ -16,21 +15,7 @@ const [mode,where,parent,dest,...extra]=process.argv.slice(2),repair=mode==="--r
 assert.ok((repair||mode==="--controls")&&where&&parent&&dest&&!extra.length);
 const cwd=resolve(where),read=p=>execFileSync("git",["show","HEAD:"+p],{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
 const raw=await readFile(parent),r=JSON.parse(raw),hash=v=>sha256(canonicalJson(v));
-const candidate=repair?"f3376a057d6bef9e0a88ea157d7e21c4245dfcf9":"226b7fe8db2bfef130b0587bcfabd9b218e1f759";
-const ids=repair?{run: 49016462448,job: 150767670913}:{run: 48206874662,job: 147972868342};
-assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),candidate);
-assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd,encoding: "utf8"}),"");
-assert.equal(raw.toString(),canonicalJson(r));
-if(!repair)assert.equal(sha256(raw),"2c36a5d8b3663d0593bd8b08180c2cc19da10c5ac201f6243cbba174fb54a69a");
-assert.deepEqual([r.scope,r.group,r.candidate,r.verifier,r.hosted.run,r.hosted.job,r.hosted.attempt],
-	[repair?"repaired-managed-owned-checked-records":"managed-owned-checked-records","dotnet",candidate,repair?repairedManagedOwnedVerifier:managedOwnedVerifier,ids.run,ids.job,1]);
-const origin=fetchManagedOwnedOrigin("dotnet",ids,repair);
-assert.deepEqual([r.log,r.comparison,r.builds],[origin.log,origin.comparison,origin.builds]);
-assert.deepEqual(r.builds,[hash(r.routes),hash(r.routes)]);
-if(repair)
-{assert.deepEqual(r.captures.map(hash),origin.captures);managedOwnerRoots("dotnet",[r.routes,r.routes],r.captures);}
-assert.deepEqual(r.routes.map(v=>v.route),managedOwnedRoutes);
-assert.deepEqual(r.sites.rows.map(v=>v.route),managedOwnedRoutes);
+const {candidate,origin}=managedOwnedInstallParent("dotnet",cwd,raw,repair);
 const installs=[];
 for(const [i,row] of r.routes.entries())
 {
