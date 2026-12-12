@@ -2,11 +2,42 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {compareRecordClients,checkRecordClientTrace} from "../scripts/lib/repaired-npm-record-clients.mjs";
 import {recordReceiptPins} from "../scripts/lib/successor-npm-record-inventory.mjs";
 import {recordLane,repairedRecordProducer} from "../scripts/lib/successor-npm-record-origin.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
+import {checkRecordHistoricalControl,compareRepairedRecords} from "../scripts/lib/repaired-npm-record-deliveries.mjs";
+import {recordBuildFingerprints} from "../scripts/lib/repaired-npm-record-inputs.mjs";
+const evidence=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
+test("the real direct-proof control matches both earlier receipts but does not qualify the repair",()=>{
+	const old=evidence("successor-c601940/npm-direct-proof-hosted.json"),raw=evidence("package-repair-f3376a0/npm-direct-proof-install-control.json"),r=JSON.parse(raw);
+	assert.equal(sha256(raw),"c8a99cf9757031e8d2d50338fa098775038f4a618e9eff2437927f398700f9c9");
+	checkRecordHistoricalControl(old,r);const bad=structuredClone(r);bad.independent.ordinary=bad.independent.reviewed;assert.throws(()=>checkRecordHistoricalControl(old,bad));
+	assert.throws(()=>compareRepairedRecords(old,evidence("package-repair-f3376a0/npm-original-corpus.json"),r));
+});
+for(const suite of Object.keys(recordReceiptPins))test(suite+": compare all variants and their anchored repaired runtime before assigning sites",()=>{
+	const old=evidence("successor-c601940/npm-"+suite+"-hosted.json"),corpus=evidence("package-repair-f3376a0/npm-original-corpus.json"),fixture=JSON.parse(old);
+	// In-memory validator fixture; no upload or qualification is produced by this test.
+	Object.assign(fixture,{scope: "repaired-installed-npm-record-contract",candidate: workshopPackageProduct,verifier: repairedRecordProducer,fingerprint: recordBuildFingerprints[suite]});
+	Object.assign(fixture.hosted,{run: 49004822731,job: 150729815292,upload: 1});Object.assign(fixture.checked,{candidate: fixture.candidate,verifier: fixture.verifier});
+	fixture.independent={};for(const row of fixture.checked.rows)
+	{
+		row.accepted.producerCommit=fixture.candidate;if(Object.hasOwn(row.accepted,"consumerCommit"))row.accepted.consumerCommit=fixture.candidate;
+		if(suite==="nested-records")row.original=sha256(canonicalJson(row.accepted));
+		fixture.independent[row.route]=compareRecordClients(row.clients,row.clients);
+	}
+	const check=v=>compareRepairedRecords(old,corpus,v);assert.equal(check(fixture).positions.length,suite==="direct-proof"?20:50);
+	for(const change of [
+		v=>{v.checked.rows.reverse();}
+		, v=>{v.checked.rows[0].facts.sourceTree=v.checked.rows[1].facts.sourceTree;}
+		, v=>{delete v.independent[v.checked.rows[0].route];}
+		, v=>{v.checked.rows[0].facts.runtime=v.log;}
+		, v=>{v.hosted.job=JSON.parse(old).hosted.job;}
+	]){
+		const bad=structuredClone(fixture);change(bad);assert.throws(()=>check(bad));
+	}
+});
 for(const [suite,[pin]] of Object.entries(recordReceiptPins))test(suite+": match every source-free execution and dependency in every host",()=>{
 	const raw=readFileSync(new URL("../docs/evidence/successor-c601940/npm-"+suite+"-hosted.json",import.meta.url));assert.equal(sha256(raw),pin);
 	const origin=recordLane(suite,1,2,true);

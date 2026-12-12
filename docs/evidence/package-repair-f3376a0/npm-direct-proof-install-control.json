@@ -1,0 +1,41 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "fingerprint": "23a5865e2e156e44d3e9bac5f553e68494990011f8acfa253b49de3bbaa7fcd1",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 3437711,
+    "conclusion": "success",
+    "digest": "sha256:f4fbb61e82ba2a77ffc076cb70fb07f5464cace5126a9cb45241bbf2d56b95cc",
+    "job": 150562959123,
+    "run": 48952548856,
+    "suiteConclusion": "success",
+    "upload": 16608418332
+  },
+  "independent": {
+    "ordinary": {
+      "hosted": "8b03568cb1dd0b9e4a5bbce8ecc9918906fcb27910ab8c26eb3e26544b8df57e",
+      "local": "8b03568cb1dd0b9e4a5bbce8ecc9918906fcb27910ab8c26eb3e26544b8df57e",
+      "versions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "node": "v22.23.5",
+        "webkit": "26.5"
+      }
+    },
+    "reviewed": {
+      "hosted": "4ac01c0a6e70daf46cb56e5515433efe0b9531dc146e7e862ed1dab6f11b7f1c",
+      "local": "4ac01c0a6e70daf46cb56e5515433efe0b9531dc146e7e862ed1dab6f11b7f1c",
+      "versions": {
+        "chromium": "151.0.7922.34",
+        "firefox": "153.0",
+        "node": "v22.23.5",
+        "webkit": "26.5"
+      }
+    }
+  },
+  "log": "6b985a17487910ca1e987d847b2bc4556dd950108f7ca16de7f6c742a8383548",
+  "original": "6cf7e17dae69ccdf1f976aa449e81d5d51683e68c25348d1d4605733aa30a9ce",
+  "scope": "historical-npm-record-installs",
+  "suite": "direct-proof",
+  "verifier": "acd0cc1f5279d291effc7dec3dfe3f84a85c5df4"
+}

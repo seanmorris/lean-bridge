@@ -688,6 +688,8 @@ done
 
 Each replay installs the original packages by name for JavaScript, TypeScript, browser pages, workers and React. The verifier checks public results, resolved dependencies and relocation against the hosted executions. Node and browser versions are recorded on each run. To exercise the verifier on the earlier release without earning repaired coverage, use `--repair-controls`, run `48952548856`, and job `150562959123`.
 
+The [independent direct-proof control](npm-direct-proof-install-control.json) reproduced the complete earlier client transcripts on both author routes. Vite, TypeScript and Playwright must be available at the versions in the product lockfile; the browser builders check the tool installation as well as the isolated consumer dependencies.
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
