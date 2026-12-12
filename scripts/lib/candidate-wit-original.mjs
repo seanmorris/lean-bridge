@@ -1,11 +1,10 @@
 /** @file Independently replay an authenticated original WIT object distribution on a second host. */
 import assert from "node:assert/strict";
-import {execFile,execFileSync} from "node:child_process";
+import {execFileSync} from "node:child_process";
 import {mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
-import {promisify} from "node:util";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {singleAttemptJob} from "./candidate-actions-upload.mjs";
@@ -29,8 +28,11 @@ export async function replayWitOriginal(config,args)
 	const git=(cwd,...args)=>execFileSync("git",args,{cwd});
 	assert.equal(git(candidate,"rev-parse","HEAD").toString().trim(),corpusCandidate);
 	assert.equal(git(candidate,"status","--porcelain","--untracked-files=no").length,0);
-	for(const f of [...config.files,".github/workflows/"+lane.workflow,"scripts/build-candidate-"+lane.only+".mjs","scripts/run-candidate-"+lane.only+".mjs","docs/evidence/candidate-226b7fe8/"+lane.only+"-local.json"])
+	// The legacy upload ran the scripts at lane.verifier, not today's product selector.
+	// Replay the exact client blob below; keep its interface fixtures and helpers pinned.
+	for(const f of [...config.files,".github/workflows/"+lane.workflow,"docs/evidence/candidate-226b7fe8/"+lane.only+"-local.json"])
 		assert.deepEqual(await readFile(join(repo,f)),git(repo,"show",lane.verifier+":"+f));
+	const originalClient=git(repo,"show",lane.verifier+":scripts/run-candidate-"+lane.only+".mjs");
 	const api=path=>JSON.parse(corpusApi(path)),run=api("runs/"+lane.run),job=singleAttemptJob(api,run);
 	const list=api("runs/"+lane.run+"/artifacts?per_page=100");
 	assert.equal(list.total_count,1);
@@ -66,7 +68,8 @@ export async function replayWitOriginal(config,args)
 		try
 		{
 			const result=join(scratch,"observed.json");
-			await promisify(execFile)(process.execPath,[join(repo,"scripts/run-candidate-"+lane.only+".mjs"),candidate,first,result],{timeout: 300000});
+			// stdin ESM resolves ./lib and ../tests from scripts/, just like the original entry point.
+			execFileSync(process.execPath,["--input-type=module","-",candidate,first,result],{cwd: join(repo,"scripts"),input: originalClient,timeout: 300000});
 			assert.deepEqual(await readFile(result),await readFile(join(first,"client.json")));
 			return {
 				schemaVersion: 1

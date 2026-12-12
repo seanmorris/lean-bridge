@@ -9,14 +9,15 @@ import {promisify} from "node:util";
 import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopProduct} from "./lib/wit-object-product.mjs";
 import {exchangeGuests} from "./lib/candidate-wit-exchange-guests.mjs";
+import {workshopEffects} from "./lib/successor-workshop-effects.mjs";
 
-const [checkout,input,output,...extra]=process.argv.slice(2);
+const [checkout,input,output,mode,...extra]=process.argv.slice(2),product=workshopProduct(mode==="--frozen-effects-control"?undefined:mode);
 assert.ok(checkout && input && output && !extra.length);
 const candidate=await realpath(checkout),handoffs=await realpath(input),report=resolve(output),run=promisify(execFile);
 const git=async(...args)=>(await run("git",args,{cwd: candidate})).stdout;
-assert.equal((await git("rev-parse","HEAD")).trim(),corpusCandidate);
+assert.equal((await git("rev-parse","HEAD")).trim(),product);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
 process.chdir(candidate);
 const helper=file=>import(pathToFileURL(join(candidate,"tests/helpers",file)));
@@ -25,10 +26,10 @@ const fixture=name=>new URL("../tests/fixtures/candidate-wit-exchange/"+name,imp
 const template=await readFile(fixture("application.wat.in"),"utf8"),review=sha256(await readFile(fixture("workshop.binding-ir.json")));
 const providerDigest=sha256(await readFile(fixture("provider.wat.in")));
 const author=JSON.parse(await readFile(join(handoffs,"author.json"),"utf8")),profile="native-wit-object-task-v1";
-assert.deepEqual([author.candidate,author.profile,author.historical.review],[corpusCandidate,profile,review]);
+assert.deepEqual([author.candidate,author.profile,author.historical.review],[product,profile,review]);
 const runner="bin/workshop-run",stem="workshop-1.0.0-wit-wasi";
 const wasm=process.env.LEAN_BRIDGE_WASM_TOOLS??"wasm-tools";
-const packages={},cases={},guests={},positions=["parameter","result","callback-parameter","callback-result"];
+const packages={},cases={},guests={},effects={},positions=["parameter","result","callback-parameter","callback-result"];
 const root=await mkdtemp(join(tmpdir(),"wit-exchange-consumer-"));
 try
 {
@@ -91,9 +92,13 @@ try
 			}
 		}
 		cases[route]=observed;guests[route]=hashes;
+		// One moved package serves every public caller; no separate rebuild for effects or delivery.
+		if(mode)effects[route]=await workshopEffects({sdk: moved,runner: join(moved,runner),app,names},wasm);
 	}
 	assert.deepEqual(cases.ordinary,cases.reviewed);assert.deepEqual(guests.ordinary,guests.reviewed);
-	await writeFile(report,canonicalJson({candidate: corpusCandidate,profile,positions,packages,client: sha256(template),provider: providerDigest,guests: guests.ordinary,cases}),{flag: "wx"});
+	if(mode)assert.deepEqual(effects.ordinary,effects.reviewed);
+	assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
+	await writeFile(report,canonicalJson({candidate: product,profile,positions,packages,client: sha256(template),provider: providerDigest,guests: guests.ordinary,cases,...mode?{effects}:{}}),{flag: "wx"});
 	console.log("12 relocated executions recovered from typed callback refusal on the same registration and identified both equal-valued boxes.");
 }
 finally

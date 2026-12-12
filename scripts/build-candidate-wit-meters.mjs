@@ -7,14 +7,14 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {promisify} from "node:util";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopProduct} from "./lib/wit-object-product.mjs";
 
-const [checkout,output,...extra]=process.argv.slice(2);
+const [checkout,output,mode,...extra]=process.argv.slice(2),product=workshopProduct(mode);
 assert.ok(checkout && output && !extra.length);
 const candidate=await realpath(checkout),dest=resolve(output),run=promisify(execFile);
 process.chdir(candidate);
 const git=async(...args)=>(await run("git",args,{cwd: candidate})).stdout;
-assert.equal((await git("rev-parse","HEAD")).trim(),corpusCandidate);
+assert.equal((await git("rev-parse","HEAD")).trim(),product);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
 const load=path=>import(pathToFileURL(join(candidate,path)));
 const {prepareWitPeerProject}=await load("tests/helpers/wit-peer-project.mjs");
@@ -25,7 +25,7 @@ const {retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const review=new URL("../tests/fixtures/candidate-wit-meters/public.binding-ir.json",import.meta.url);
 const reviewedSha=sha256(await readFile(review));
 assert.equal(reviewedSha,"eda8afb87802fbd334660827ebadef9065e48cb9bc651b0663946abbe014cf0e");
-const historical=JSON.parse(await git("show",corpusCandidate+":docs/evidence/wit-host-record-20261126/reviewed.json"));
+const historical=JSON.parse(await git("show",product+":docs/evidence/wit-host-record-20261126/reviewed.json"));
 assert.equal(historical.archiveSha256,"04ed46cb02350693cea7c43a136b745d9222c5dc8dfece6ae9f892d6b6d2d508");
 const rows={};
 await mkdir(dest);
@@ -58,7 +58,7 @@ for(const route of ["peer","ordinary","reviewed"])
 		const {sourceTreeSha256}=await inspectLeanProject(project);
 		try
 		{
-			await run(process.execPath,[join(candidate,"scripts/lean-bridge.mjs"),"build","--project",project,"--target","wit-wasi","--output",out,"--json","--progress","none"],{timeout: 1200000});
+			await run(process.execPath,[join(candidate,"scripts/lean-bridge.mjs"),"build","--project",project,"--target","wit-wasi","--output",out,"--json","--progress","none",...mode?["--no-cache"]:[]],{timeout: 1200000});
 		}
 		catch(error)
 		{
@@ -82,4 +82,4 @@ for(const route of ["peer","ordinary","reviewed"])
 }
 assert.notEqual(rows.ordinary.tree,rows.reviewed.tree);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
-await writeFile(join(dest,"author.json"),canonicalJson({candidate: corpusCandidate,profile: "native-wit-object-io-v1",historicalReview: {archive: historical.archiveSha256,sha256: reviewedSha},rows}),{flag: "wx"});
+await writeFile(join(dest,"author.json"),canonicalJson({candidate: product,profile: "native-wit-object-io-v1",historicalReview: {archive: historical.archiveSha256,sha256: reviewedSha},rows}),{flag: "wx"});

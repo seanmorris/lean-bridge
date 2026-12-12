@@ -7,14 +7,14 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {promisify} from "node:util";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopProduct} from "./lib/wit-object-product.mjs";
 
-const [checkout,output,...extra]=process.argv.slice(2);
+const [checkout,output,mode,...extra]=process.argv.slice(2),product=workshopProduct(mode);
 assert.ok(checkout && output && !extra.length);
 const candidate=await realpath(checkout),dest=resolve(output),run=promisify(execFile);
 process.chdir(candidate);
 const git=async(...args)=>(await run("git",args,{cwd: candidate})).stdout;
-assert.equal((await git("rev-parse","HEAD")).trim(),corpusCandidate);
+assert.equal((await git("rev-parse","HEAD")).trim(),product);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
 const load=n=>import(pathToFileURL(join(candidate,n)));
 const {prepareStaticWorkerProject}=await load("tests/helpers/static-worker-project.mjs");
@@ -23,7 +23,7 @@ const {inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 const {retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 const fixture=new URL("../tests/fixtures/candidate-wit-exchange/workshop.binding-ir.json",import.meta.url);
-const historical=JSON.parse(await git("show",corpusCandidate+":docs/evidence/wit-host-object-positions-20261126/reviewed.json"));
+const historical=JSON.parse(await git("show",product+":docs/evidence/wit-host-object-positions-20261126/reviewed.json"));
 const review=sha256(await readFile(fixture));
 assert.deepEqual([historical.reviewed,historical.archive,historical.receipt],[review,"58178d4d494e428ba0153ff9c3dbbc156db9f5af1dddbe7ee2ed883b81e5cb06","8228988f28bb93467caa6717a73381b701471e07c4d12f7e0c5bb0361d058129"]);
 const trees={ordinary: "e969546855aecec1b1275559029917a15a2ad903439503cb8567260642f8836f",reviewed: "9100010811fdc349a573153ca84b32fec17b6404267fdceb33221aaf9256dfb1"},rows={};
@@ -38,7 +38,7 @@ for(const route of ["ordinary","reviewed"])
 		if(route==="reviewed")await copyFile(fixture,join(project,"workshop.binding-ir.json"));
 		const {sourceTreeSha256: tree}=await inspectLeanProject(project);
 		assert.equal(tree,trees[route],route+" author tree");
-		await run(process.execPath,[join(candidate,"scripts/lean-bridge.mjs"),"build","--project",project,"--target","wit-wasi","--output",out,"--json","--progress","none"],{timeout: 1200000,maxBuffer: 4<<20});
+		await run(process.execPath,[join(candidate,"scripts/lean-bridge.mjs"),"build","--project",project,"--target","wit-wasi","--output",out,"--json","--progress","none",...mode?["--no-cache"]:[]],{timeout: 1200000,maxBuffer: 4<<20});
 		await retainPackageSetEvidence(out,handoff);
 		const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 		const [pkg]=receipt.packages,[a]=pkg.artifacts;
@@ -53,4 +53,4 @@ for(const route of ["ordinary","reviewed"])
 }
 assert.notEqual(rows.ordinary.archive,rows.reviewed.archive);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
-await writeFile(join(dest,"author.json"),canonicalJson({candidate: corpusCandidate,profile: "native-wit-object-task-v1",historical: {archive: historical.archive,receipt: historical.receipt,review},rows}),{flag: "wx"});
+await writeFile(join(dest,"author.json"),canonicalJson({candidate: product,profile: "native-wit-object-task-v1",historical: {archive: historical.archive,receipt: historical.receipt,review},rows}),{flag: "wx"});

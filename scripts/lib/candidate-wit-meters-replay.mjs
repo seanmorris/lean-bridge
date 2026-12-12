@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {reprojectWitObject} from "./candidate-wit-object-archive.mjs";
 import {checkInstalledSuiteOrigin} from "./candidate-installed-origin.mjs";
 import {checkUploadEvent} from "./candidate-actions-upload.mjs";
-import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopProduct} from "./wit-object-product.mjs";
 
 export const meterLane={
 	only: "wit-meters"
@@ -50,12 +50,14 @@ export function meterOrigin(run,job,list,a,events)
  * @param reported - Installed calls from the first build.
  * @param repeat - Installed calls from the second build.
  * @param baseline - Verifier-pinned local source, API and caller identities.
+ * @param mode - Set to --successor only for a separate, product-pinned successor run.
  */
-export function meterReports(first,second,reported,repeat,baseline)
+export function meterReports(first,second,reported,repeat,baseline,mode)
 {
+	const product=workshopProduct(mode);
 	assert.deepEqual(first,second);assert.deepEqual(reported,repeat);
 	assert.deepEqual([first.candidate,reported.candidate,first.profile,reported.profile],
-		[corpusCandidate,corpusCandidate,"native-wit-object-io-v1","native-wit-object-io-v1"]);
+		[product,product,"native-wit-object-io-v1","native-wit-object-io-v1"]);
 	assert.deepEqual(first.historicalReview,baseline.author.historicalReview);
 	assert.deepEqual(Object.keys(first.rows).sort(),["ordinary","peer","reviewed"]);
 	assert.deepEqual(Object.keys(reported.packages).sort(),["ordinary","peer","reviewed"]);

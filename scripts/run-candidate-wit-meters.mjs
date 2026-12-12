@@ -8,16 +8,17 @@ import {promisify} from "node:util";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {witCoreInterface} from "../src/backends/wit/application-operations.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopProduct} from "./lib/wit-object-product.mjs";
 
-const [checkout,input,output,...extra]=process.argv.slice(2);
+const [checkout,input,output,mode,...extra]=process.argv.slice(2),product=workshopProduct(mode);
 assert.ok(checkout && input && output && !extra.length);
 const candidate=await realpath(checkout),handoffs=await realpath(input),report=resolve(output),run=promisify(execFile);
 const json=async f=>JSON.parse(await readFile(f,"utf8"));
 const fixture=n=>join(candidate,"tests/fixtures/static-host-workers",n);
 const author=await json(join(handoffs,"author.json"));
-assert.equal((await run("git",["rev-parse","HEAD"],{cwd: candidate})).stdout.trim(),corpusCandidate);
-assert.equal(author.candidate,corpusCandidate);
+assert.equal((await run("git",["rev-parse","HEAD"],{cwd: candidate})).stdout.trim(),product);
+assert.equal((await run("git",["status","--porcelain","--untracked-files=no"],{cwd: candidate})).stdout,"");
+assert.equal(author.candidate,product);
 assert.equal(author.profile,"native-wit-object-io-v1");
 const template=await readFile(new URL("../tests/fixtures/candidate-wit-meters/application.wat.in",import.meta.url),"utf8");
 const root=await mkdtemp(join(tmpdir(),"wit-meter-consumer-"));
@@ -118,7 +119,8 @@ try
 		for(const [key,paths] of [["workshopFirst",[dir,dirs.peer]],["peerFirst",[dirs.peer,dir]]])
 			cases[route][key]=await runGuest(join(paths[0],"bin/lean-bridge-wit-run"),[...paths,"--","objects.wasm","peers.wasm"],app);
 	}
-	await writeFile(report,canonicalJson({candidate: corpusCandidate,profile: author.profile,packages,guests,client: sha256(template),cases}),{flag: "wx"});
+	assert.equal((await run("git",["status","--porcelain","--untracked-files=no"],{cwd: candidate})).stdout,"");
+	await writeFile(report,canonicalJson({candidate: product,profile: author.profile,packages,guests,client: sha256(template),cases}),{flag: "wx"});
 	console.log("Two standalone and four composed executions from relocated packages returned 42.");
 }
 finally

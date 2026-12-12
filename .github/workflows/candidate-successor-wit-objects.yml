@@ -1,0 +1,100 @@
+name: Unified successor WIT object installations
+on: create
+permissions:
+  contents: read
+jobs:
+  object-install:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-wit-objects/{0}', github.sha) }}
+    name: Installed successor WIT object, field and effect callers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/fixtures/candidate-wit-exchange
+            tests/fixtures/candidate-wit-meters
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+            /docs/evidence/wit-host-object-positions-20261126/reviewed.json
+            /docs/evidence/wit-host-record-20261126/reviewed.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned publisher tools
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          sdk="$RUNNER_TEMP/wasmtime-v51"
+          mkdir "$sdk"
+          curl -fLsS --retry 3 --max-time 180 -o "$sdk/download.tar.xz" 'https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz'
+          printf '%s  %s\n' '515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3' "$sdk/download.tar.xz" | sha256sum -c -
+          tar -xJf "$sdk/download.tar.xz" --strip-components=1 -C "$sdk" --wildcards '*/include' '*/lib/libwasmtime.so' '*/LICENSE'
+      - name: Compare independent builds and relocated clean consumers
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_ASYNC_WASMTIME_C_API="$RUNNER_TEMP/wasmtime-v51"
+          export LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          dest="$GITHUB_WORKSPACE/wit-objects"
+          mkdir "$dest"
+          for suite in exchange meters; do
+            mkdir "$dest/$suite"
+            for round in first second; do
+              pass="$dest/$suite/$round"
+              node "../verifier/scripts/build-candidate-wit-$suite.mjs" "$PWD" "$pass" --successor
+              node "../verifier/scripts/run-candidate-wit-$suite.mjs" "$PWD" "$pass" "$pass/client.json" --successor
+            done
+            diff -qr "$dest/$suite/first" "$dest/$suite/second"
+          done
+          jq -n --arg candidate "$CANDIDATE" --arg verifier "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" \
+            --arg lean "$(lean --version)" --arg node "$(node --version)" --arg wasm "$("$LEAN_BRIDGE_WASM_TOOLS" --version)" \
+            --arg cc "$(cc -dumpfullversion)" --arg libc "$(getconf GNU_LIBC_VERSION)" --arg sdk "$(sha256sum "$LEAN_BRIDGE_ASYNC_WASMTIME_C_API/download.tar.xz" | cut -d' ' -f1)" \
+            '{candidate:$candidate,verifier:$verifier,run:$run,attempt:$attempt,lean:$lean,node:$node,wasmTools:$wasm,cc:$cc,libc:$libc,sdk:$sdk}' > "$dest/toolchain.json"
+      - name: Retain the five exact archives and both independent consumer reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-wit-objects-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            wit-objects/*/first/
+            wit-objects/*/second/author.json
+            wit-objects/*/second/client.json
+            wit-objects/toolchain.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
