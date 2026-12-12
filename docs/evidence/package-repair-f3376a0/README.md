@@ -302,3 +302,13 @@ node scripts/replay-candidate-portable-nested.mjs "$PRODUCT" 48977392880 1506419
 ```
 
 The result-only packages cannot earn input coverage.
+
+## PHP-Wasm in Node and Chromium
+
+PHP-Wasm is a separate distribution from native Composer. Before building its runtime, check that the repaired checkout produces the original weak and strict PHP programs on both author routes for all six suites:
+
+```sh
+node scripts/check-repaired-php-wasm-inputs.mjs "$PRODUCT"
+```
+
+This checks the test and caller sources, including the embedded requests where the fixture uses request files. It does not execute the packages. Qualification requires two clean wasm32 builds, real calls in Node and Chromium, and a separate relocated install that requests only the public component and resolves its runtime and interpreter automatically.
