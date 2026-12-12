@@ -6,14 +6,22 @@ import {checkProofPerlTrace} from "./candidate-perl-proof-install-check.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 import {checkPerlWorkerOutput} from "./candidate-perl-worker-contract.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkPerlWorkerBuilds} from "./repaired-perl-worker-builds.mjs";
 
 export const perlWorkerLane={tag:"perl-workers",run:48318305631,job:148353640931,verifier:"7d396075ce52cf688720bf727db94e5895bba008",
 	workflow:"candidate-perl-workers.yml",title:"Install CPAN worker packages on four Perl ABIs",setup:["Check out the verifier","Check out the immutable candidate","Check immutable inputs and install pinned Lean","Restore the four CPAN interpreters at their original absolute prefix","Verify or build four version and threading combinations"],
 	execution:"Run both clean builds and the installed Perl worker callers"};
 export const workerRoutes=["ordinary","peer","reviewed"],primaryRoutes=["ordinary","reviewed"];
+export function repairedPerlWorkerLane(run,job){
+	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
+	return {...perlWorkerLane,tag:"repaired-perl-workers",artifactStem:"perl-workers",artifactProduct:workshopPackageProduct,verifier:"c588d59e27321ce58b7935d70d58658fce4d87e9",run,job};
+}
 const hash=x=>sha256(canonicalJson(x)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),keys=(x,expected)=>assert.deepEqual(Object.keys(x).sort(),[...expected].sort());
-export function checkPerlWorkerReport(c,inputs,events){
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.inputs],[1,corpusCandidate,perlWorkerLane.verifier,inputs]);
+export function checkPerlWorkerReport(c,inputs,events,lane=perlWorkerLane){
+	const repair=lane.tag==="repaired-perl-workers";
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.inputs],[1,repair?workshopPackageProduct:corpusCandidate,lane.verifier,inputs]);
+	if(repair)checkPerlWorkerBuilds(c.captures,c.trials);
 	assert.equal(hash(c.dependencies),"3e04805a43db0ef7b7aa57ec85e1057e84face379a990b578d7068010a2a4ffa");
 	const mods={};for(const [name,paths] of [["Future-0.54",["Future.pm"]],["IO-Async-0.805",["IO/Async/Loop.pm","IO/Async/Loop/Poll.pm"]],["Struct-Dumb-0.14",["Struct/Dumb.pm"]]])for(const path of paths)mods[path]=c.dependencies[name].files[path];
 	keys(c.tools,perlProofConfigs);for(const tool of Object.values(c.tools)){hex(tool.binary);assert.deepEqual(tool.modules,mods);}assert.equal(new Set(Object.values(c.tools).map(v=>v.binary)).size,4);
@@ -41,6 +49,7 @@ export function checkPerlWorkerReport(c,inputs,events){
 			}
 		}
 	}
+	if(repair)assert.deepEqual(events.filter(l=>/^CPAN worker (first|second) compiler calls /u.test(l)),c.captures.map(p=>"CPAN worker "+p.pass+" compiler calls "+hash(p.builds)));
 	const comparison=hash(c);order.push("Verified all CPAN worker installations "+comparison);
 	assert.deepEqual(events.filter(l=>/^Starting (?:first|second) clean CPAN worker|^(?:first|second)\/(?:ordinary|peer|reviewed) verified CPAN worker release |^(?:first|second)\/(?:ordinary|reviewed)\/5\.(?:36|38)\.[23]-(?:threaded|unthreaded)\/(?:prebuilt-only|build-xs) CPAN worker callers passed |^Verified all CPAN worker installations /u.test(l)),order);
 	assert.equal(locations.length,32);return {locations,comparison};
