@@ -13,7 +13,18 @@ import {archiveDigest} from "./lib/candidate-oracle-handoff.mjs";
 import {scriptedReceiptPins} from "./lib/successor-scripted-oracle-claims.mjs";
 import {pythonOracleClaims} from "./lib/successor-python-oracle.mjs";
 
-const [interpreter,dest,...extra]=process.argv.slice(2);assert.ok(interpreter&&dest&&!extra.length);
+const [interpreter,dest,...extra]=process.argv.slice(2);
+if(interpreter==="--check-inputs"&&!dest)
+{
+	const caller=sha256(await readFile(new URL("../tests/fixtures/type-corpus/consumers/python.py",import.meta.url)));
+	for(const [key,pin] of Object.entries(scriptedReceiptPins))
+	{
+		const raw=await readFile(new URL("../docs/evidence/successor-c601940/scripted-oracle/"+key+"-hosted.json",import.meta.url));assert.equal(sha256(raw),pin);
+		const r=JSON.parse(raw);assert.equal(r.installs.python.caller,caller);assert.ok(corpusCases(corpusLibraries.find(l=>l.id===r.library)).length);
+	}
+	console.log("All four pinned wheel inputs and their caller are present.");process.exit(0);
+}
+assert.ok(interpreter&&dest&&!extra.length);
 const tool=await realpath(interpreter),out=resolve(dest),results={};
 const version=execFileSync(tool,["-I","-c","import platform; print(platform.python_implementation(),platform.python_version())"],{encoding: "utf8"}).trim();
 assert.equal(version,"CPython 3.12.16");
