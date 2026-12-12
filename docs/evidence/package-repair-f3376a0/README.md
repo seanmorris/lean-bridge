@@ -467,7 +467,9 @@ done
 node scripts/assemble-repaired-native-oracles.mjs --controls "$scratch" "$scratch/controls.json"
 ```
 
-For the repaired packages, use `--repair` for both commands and name each suite's output `$library-$route.json`. A C or C++ case counts only when both Shop and Telemetry pass on the same authoring route. The verifier preserves the hosted Python and Ruby observations separately.
+The [Python and Ruby install controls](scripted-oracle-install-controls.json) cover the same four uploads. Stock pip and RubyGems installed each component by name, from an offline feed. The applications ran before and after relocation on CPython 3.11.18, CPython 3.12.16, and MRI 3.3.12. Each ran 62 cases, including 20 expected input errors. To repeat them, set `LEAN_BRIDGE_COLLECTION_PYTHONS` to a JSON array of the two absolute Python paths, `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` to their absolute paths. Use a host compatible with the Linux packages (glibc 2.38 or newer for the wheels). A compatible offline environment can be selected with `LEAN_BRIDGE_SCRIPTING_RUNNER_JSON` (a JSON argument array). In the loop above, use `--rehearse-scripting` and name each new file `$library-$route.json`; assemble with `--script-controls`.
+
+For the repaired packages, use `--repair` for both commands with the native and scripting tools configured. Each producer upload contains all four languages. A position counts only when the installed applications for both Shop and Telemetry pass on the same authoring route. No historical rehearsal counts toward that total.
 
 ## Borrowed callbacks and returned closures
 

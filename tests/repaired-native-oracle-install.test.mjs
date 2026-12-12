@@ -3,9 +3,30 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
-import {compareNativeOracleDelivery} from "../scripts/lib/repaired-native-oracle-deliveries.mjs";
+import {checkOracleScriptedDelivery,compareNativeOracleDelivery} from "../scripts/lib/repaired-native-oracle-deliveries.mjs";
 import {nativeOracleInputPins} from "../scripts/lib/repaired-native-oracle-inputs.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
+test("both Python floors and the Ruby install reproduce all values and errors after the packages move",()=>{
+	const raw=read("package-repair-f3376a0/scripted-oracle-install-controls.json"),b=JSON.parse(raw);
+	assert.equal(sha256(raw),"2ddeeb934c10c22a764a58e251cf3bf558b2ff63e71c5ed9dbff232f5ad39ea9");
+	assert.equal(b.scope,"historical-scripted-oracle-controls");assert.deepEqual(Object.keys(b.suites).sort(),Object.keys(nativeOracleInputPins).sort());
+	for(const [key,r] of Object.entries(b.suites))
+	{
+		const old=read("successor-c601940/scripted-oracle/"+key.replace("/","-")+"-hosted.json"),check=x=>checkOracleScriptedDelivery(old,x,true);
+		assert.equal(check(r).length,82);assert.throws(()=>checkOracleScriptedDelivery(old,r,false));
+		for(const change of [
+			x=>{x.namedScripts.python.trials.pop();}
+			, x=>{x.namedScripts.python.trials[1].resolution.selected[0].requested=false;}
+			, x=>{x.namedScripts.ruby.trials[0].stages[1].observation=x.receipt;}
+			, x=>{x.namedScripts.ruby.trials[0].request=x.namedScripts.python.trials[0].request;}
+			, x=>{x.namedScripts.ruby.observation.results.pop();}
+			, x=>{x.hosted.upload++;}
+			, x=>{x.namedScripts.perl=x.namedScripts.ruby;}
+		]){
+			const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));
+		}
+	}
+});
 test("both stock linkers load the moved SDK for each C and C++ oracle; a historical control cannot qualify the repair",()=>{
 	const bytes=read("package-repair-f3376a0/native-oracle-controls.json"),{scope,suites}=JSON.parse(bytes);assert.equal(sha256(bytes),"6d9ea8709ea8b85d6da0d6adb71433068c013ce4d4eece837f13d5553e844739");
 	assert.equal(scope,"historical-native-oracle-controls");assert.deepEqual(Object.keys(suites).sort(),Object.keys(nativeOracleInputPins).sort());

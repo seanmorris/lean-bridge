@@ -5,6 +5,7 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {callbackSdkFailures} from "./candidate-callback-sdk-verdict.mjs";
 import {nativeOracleInputPins} from "./repaired-native-oracle-inputs.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkScriptedOracleInstalls} from "./repaired-oracle-scripted-installs.mjs";
 
 export const repairedNativeOracleProducer="cbdea843508f2b2e0b16fd864083b2319c91d4a7";
 const parents={
@@ -52,10 +53,11 @@ export function compareNativeOracleDelivery(previous,scriptBytes,r,historical)
 {
 	const pair=r.library+"/"+r.route;assert.deepEqual([sha256(previous),sha256(scriptBytes)],parents[pair]);
 	const old=JSON.parse(previous),sc=JSON.parse(scriptBytes);
-	const {scope,log,runs,scripted,reinstalls,...original}=r;
+	const {scope,log,runs,scripted,reinstalls,namedScripts,...original}=r;
 	assert.deepEqual([r.library,r.route,r.oracle,r.source,r.model,r.observedPositions],[old.library,old.route,old.oracle,old.source,old.model,old.observedPositions]);
 	if(historical)
 	{
+		assert.equal(namedScripts,undefined);
 		assert.equal(scope,"historical-native-oracle-install-control");assert.deepEqual(original,old);
 		assert.deepEqual([scripted,log,runs],[sc.installs,sc.log,sc.runs]);
 	}
@@ -65,8 +67,7 @@ export function compareNativeOracleDelivery(previous,scriptBytes,r,historical)
 		for(const k of ["run","job","upload","bytes"])assert.ok(Number.isSafeInteger(r.hosted[k])&&r.hosted[k]>0);
 		assert.notEqual(r.hosted.upload,old.hosted.upload);assert.match(r.hosted.digest,/^sha256:[0-9a-f]{64}$/u);
 		for(const h of [log,runs,r.receipt])assert.match(h,/^[0-9a-f]{64}$/u);
-		for(const host of ["python","ruby"])
-			for(const k of ["caller","observation","cases","errors","positives","module","version"])assert.deepEqual(scripted[host][k],sc.installs[host][k]);
+		checkOracleScriptedDelivery(scriptBytes,r,false);
 	}
 	assert.deepEqual(Object.keys(reinstalls).sort(),["c","cpp"]);const deliveries=[];
 	for(const p of ["c","cpp"])
@@ -85,4 +86,44 @@ export function compareNativeOracleDelivery(previous,scriptBytes,r,historical)
 		deliveries.push({profile: p,earlier: a.archive,repaired: n.archive,changed: a.archive!==n.archive});
 	}
 	return deliveries;
+}
+
+/**
+ * Match all three fresh installs to the exact earlier oracle cases, without inheriting earlier artifact identities.
+ *
+ * @param earlier - Original scripting receipt on the earlier product, same library and author route.
+ * @param r - New release receipt or an explicitly historical independent control.
+ * @param control - Keep an older installer rehearsal separate from qualification.
+ */
+export function checkOracleScriptedDelivery(earlier,r,control)
+{
+	const stem=r.library+"/"+r.route;assert.equal(sha256(earlier),parents[stem][1]);
+	const ref=JSON.parse(earlier),scripted=control?r.installs:r.scripted;assert.deepEqual(Object.keys(r.namedScripts).sort(),["python","ruby"]);
+	assert.equal(r.oracle,ref.oracle);
+	if(control)
+	{
+		assert.equal(r.scope,"historical-native-oracle-scripting-controls");
+		for(const k of ["product","verifier","hosted","receipt","runs","log"])assert.deepEqual(r[k],ref[k]);
+		assert.deepEqual(scripted,ref.installs);
+	}
+	else
+	{
+		assert.deepEqual([r.product,r.verifier,r.scope],[workshopPackageProduct,repairedNativeOracleProducer,"repaired-native-oracle-install"]);
+		assert.notEqual(r.hosted.upload,ref.hosted.upload);
+	}
+	const ids=[];
+	for(const host of ["python","ruby"])
+	{
+		const original=scripted[host],{observation,trials}=r.namedScripts[host];
+		for(const k of ["caller","observation","cases","errors","positives","module","version"])assert.deepEqual(original[k],ref.installs[host][k]);
+		assert.equal(original.cases,observation.results.length);checkScriptedOracleInstalls(r.library,host,original,observation,trials);
+		for(const trial of trials)assert.equal(trial.oracle,r.oracle);
+		for(const [id,witnesses] of Object.entries(original.positives))
+		{
+			assert.deepEqual([id.split("/")[0],id.split("/")[2]],[host,r.route]);assert.ok(witnesses.length);
+			for(const w of witnesses)assert.ok(observation.results.some(s=>s.id===w&&s.status==="matched")&&!original.errors.includes(w));
+			ids.push(id);
+		}
+	}
+	return ids.sort();
 }
