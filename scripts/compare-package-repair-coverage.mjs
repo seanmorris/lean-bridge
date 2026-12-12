@@ -24,6 +24,7 @@ import {repairedComposerInventory} from "./lib/repaired-composer-inventory.mjs";
 import {repairedCpanInventory} from "./lib/repaired-cpan-inventory.mjs";
 import {perlCorpusReceipts} from "./lib/successor-perl-observations.mjs";
 import {repairedSignatureInventory} from "./lib/repaired-npm-signature-deliveries.mjs";
+import {repairedNpmExchangePositions} from "./lib/repaired-npm-exchange-inventory.mjs";
 import {qualifiedSyncGapCases} from "./lib/repaired-npm-gap-inventory.mjs";
 import {pullsFailurePositions} from "./lib/repaired-pulls-failure-inventory.mjs";
 import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
@@ -123,8 +124,14 @@ const dotnetFields=await bytes("dotnet-collections.json");assert.equal(sha256(do
 current.push(...repairedDotnetCollectionPositions(await bytes("../successor-c601940/dotnet-collections-hosted.json"),await bytes("dotnet-collections-control.json"),JSON.parse(dotnetFields),new Set(current)));
 const rustFields=await bytes("rust-collections.json");assert.equal(sha256(rustFields),"2c1819a01f0596b4a433b37f4b5597662e86774eedeafbcec89e51cc5f1cc37d");
 current.push(...repairedRustCollectionPositions(await bytes("../successor-c601940/rust-collections-hosted.json"),await bytes("rust-collections-control.json"),JSON.parse(rustFields),new Set(current)));
-const rubyFields=await bytes("ruby-collections.json");assert.equal(sha256(rubyFields),"58f473df2cdf6eb4d5ac7856a87eb331d5288feb91ddeb1186f66f5b724b606a");
-current.push(...repairedScriptedCollectionPositions("ruby",await bytes("../successor-c601940/ruby-collections-hosted.json"),await bytes("ruby-collections-control.json"),JSON.parse(rubyFields),new Set(current)));
+for(const [host,pin] of [["ruby","58f473df2cdf6eb4d5ac7856a87eb331d5288feb91ddeb1186f66f5b724b606a"],["python","fc42e8cdaf72b16fb6a41c65f90dbb6fe8b68b028d2e734a62b1ee12e104f8f1"]])
+{
+	const name=host+"-collections",raw=await bytes(name+".json");assert.equal(sha256(raw),pin);
+	current.push(...repairedScriptedCollectionPositions(host,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-control.json"),JSON.parse(raw),new Set(current)));
+}
+const exchangeRaw=await bytes("npm-exchanges.json");assert.equal(sha256(exchangeRaw),"d55d737d4f77e129d5fa58469d08897ba315f64bf474dacb905fd851f9c51a60");
+const exchanges=JSON.parse(exchangeRaw),exchangeParents=Object.fromEntries(await Promise.all(["ticket","tariff","application-callbacks"].map(async s=>[s,await bytes("../successor-c601940/npm-"+s+"-exchange-hosted.json")])));
+current.push(...repairedNpmExchangePositions(exchangeParents,exchanges,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

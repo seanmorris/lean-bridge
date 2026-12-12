@@ -5,8 +5,8 @@ import test from "node:test";
 import {checkNamedCollectionCargo,checkNamedScriptedCollections,repairedDotnetCollectionPositions,repairedRustCollectionPositions,repairedScriptedCollectionPositions} from "../scripts/lib/repaired-collection-inventory.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
-test("the repaired RubyGems installs add 32 fields after excluding the ten positions already verified",()=>{
-	const host="ruby",base="package-repair-f3376a0/"+host+"-collections",old=read("successor-c601940/"+host+"-collections-hosted.json"),controls=read(base+"-control.json"),r=JSON.parse(read(base+".json"));
+for(const host of ["ruby","python"])test(host+" named installs add 32 fields without recounting the ten already verified",()=>{
+	const base="package-repair-f3376a0/"+host+"-collections",old=read("successor-c601940/"+host+"-collections-hosted.json"),controls=read(base+"-control.json"),r=JSON.parse(read(base+".json"));
 	const overlap=new Set(["bool","string","int","nat","array"].flatMap(t=>["ordinary-source","reviewed-ir"].map(p=>[host,t,p,"field"].join("/"))));
 	const check=x=>repairedScriptedCollectionPositions(host,old,controls,x,overlap);
 	assert.equal(check(r).length,32);assert.ok(check(r).every(id=>!overlap.has(id)));
@@ -19,7 +19,7 @@ test("the repaired RubyGems installs add 32 fields after excluding the ten posit
 	]){
 		const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));
 	}
-	overlap.delete("ruby/int/reviewed-ir/field");assert.throws(()=>check(r));
+	overlap.delete(host+"/int/reviewed-ir/field");assert.throws(()=>check(r));
 });
 test("the rebuilt Rust fields require a named, locked registry install on both routes",()=>{
 	const old=read("successor-c601940/rust-collections-hosted.json"),base="package-repair-f3376a0/rust-collections",control=read(base+"-control.json"),r=JSON.parse(read(base+".json"));

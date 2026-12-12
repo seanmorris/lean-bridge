@@ -8,10 +8,27 @@ import {compareExchangeInstall,exchangeParents} from "../scripts/lib/repaired-np
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {corpusCandidate,successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
 import {compareRepairedExchanges} from "../scripts/lib/repaired-npm-exchange-deliveries.mjs";
+import {repairedNpmExchangePositions} from "../scripts/lib/repaired-npm-exchange-inventory.mjs";
 import {repairedExchangeProducer,npmExchangeLane} from "../scripts/lib/successor-npm-exchange-origin.mjs";
 const receipt=s=>{
 	const raw=readFileSync(new URL("../docs/evidence/successor-c601940/npm-"+s+"-exchange-hosted.json",import.meta.url));assert.equal(sha256(raw),exchangeParents[s]);return JSON.parse(raw);
 };
+test("only the three original repaired exchange uploads qualify their 120 distinct cases",()=>{
+	const parents=Object.fromEntries(Object.keys(exchangeParents).map(s=>[s,canonicalJson(receipt(s))]));
+	const b=JSON.parse(readFileSync(new URL("../docs/evidence/package-repair-f3376a0/npm-exchanges.json",import.meta.url)));
+	const check=(v,seen=new Set())=>repairedNpmExchangePositions(parents,v,seen);
+	assert.equal(check(b).length,120);assert.throws(()=>check(b,new Set([b.positions[0]])));
+	for(const mutate of [
+		v=>{v.suites.ticket.hosted.run++;}
+		, v=>{v.suites.tariff.hosted.digest=v.suites.ticket.hosted.digest;}
+		, v=>{v.suites.ticket.log=v.suites.ticket.rows[0].component;}
+		, v=>{v.suites.ticket.rows[0].component=v.suites.ticket.rows[1].component;}
+		, v=>{delete v.suites["application-callbacks"];}
+		, v=>{v.positions[0]=v.positions[1];}
+	]){
+		const bad=structuredClone(b);mutate(bad);assert.throws(()=>check(bad));
+	}
+});
 test("all three named exchange suites pin both Lean authors and every real consumer source",()=>{
 	for(const [flag,p] of [["--repair",workshopPackageProduct],["--successor",successorNpmProduct],["",corpusCandidate]])
 		assert.deepEqual(exchangeTarget([flag,"product"].filter(Boolean)),{args: ["product"],candidate: p,repair: flag==="--repair"});

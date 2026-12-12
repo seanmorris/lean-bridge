@@ -132,6 +132,7 @@ export function checkNamedScriptedCollections(row,trials,before)
 
 const scriptedUploads={
 	ruby: {run: 49003388604,job: 150725174503,upload: 16628897964,bytes: 103110600,digest: "sha256:3610fd1fd5cb8044c54ae08caa0b9362eb3cca88a4b8ff8a4efb94dbce303733"}
+	, python: {run: 49003981595,job: 150727085929,upload: 16629424134,bytes: 105780978,digest: "sha256:0920eba351bc481cc1200365651324d81803081fc23d041b92715c2594dd6b68"}
 };
 /**
  * Remove only fields already witnessed by the paired scripting oracles or array callers.

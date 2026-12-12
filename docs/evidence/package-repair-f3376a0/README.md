@@ -509,6 +509,8 @@ The [repaired Cargo run](https://github.com/seanmorris/lean-bridge/actions/runs/
 
 The [repaired RubyGems run](https://github.com/seanmorris/lean-bridge/actions/runs/49003388604/job/150725174503) passed on its first attempt. The [independent gem installs](ruby-collections.json) reproduced 3,225 calls and 118 expected rejections for each route before and after relocation. They add **32 new Ruby field cases**; the Boolean, integer, natural-number, string and array fields already had evidence on both routes. Use host `ruby`, run `49003388604`, and job `150725174503` to repeat the check.
 
+The [repaired Python run](https://github.com/seanmorris/lean-bridge/actions/runs/49003981595/job/150727085929) also passed. The [independent pip installs](python-collections.json) reproduced 3,225 calls and 119 expected rejections before and after relocation for each author route. Both supported backport versions on Python 3.11 and the no-backport install on Python 3.12 produced the same results. That adds **32 Python field cases** after excluding the same ten previously verified fields.
+
 ## C and C++ collections and compounds
 
 The [eight native installer controls](native-value-install-controls.json) used the exact collections and compounds SDKs built for the earlier release. For each suite and author route, the C11 and C++20 applications compiled and linked with the unmodified pkg-config flags and CMake package configuration. Each executable ran after moving the SDK and again with the old prefix reoccupied. The loader still selected the libraries from the moved SDK. Collections also reported the paths from the running application. The verifier resolves those paths before comparing operation counts.
@@ -646,6 +648,8 @@ node scripts/assemble-npm-exchange-installs.mjs --repair "$scratch" "$scratch/np
 ```
 
 To start a suite's independent install while its siblings are building, pass `--after-upload` before `--repair` once that suite's upload step is green. Only the replay starts early. The verifier removes the expanded packages and waits for the terminal job, all three expected uploads, and the original log events before writing its receipt.
+
+The [repaired exchange job](https://github.com/seanmorris/lean-bridge/actions/runs/49000746039/job/150716655605) and the [independent installs](npm-exchanges.json) establish **120 distinct cases**: 50 for Ticket exchanges, 40 for Tariff, and 30 for application callbacks. Both author routes produced the same public results as the earlier release in all five npm hosts. These counts do not include the separate Ticket record-field check below.
 
 The Ticket exchange also exports a record whose `primary` field holds a nominal Ticket. Its [separate install control](npm-ticket-field-install-controls.json) round-trips zero and a 131-bit serial number, rejects a lookalike and a released lease, and checks recovery and final owner count. Direct Ticket arguments are not evidence for a Ticket stored in a record. The field check reuses both existing releases and needs no new compilation:
 
