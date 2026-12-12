@@ -15,3 +15,4 @@ export const witObjectLane={
 	, maxMiB: 330
 };
 export const witObjectUpload={id: 16596441484,bytes: 305303188,digest: "sha256:e2f1cba9393931c4631c52a113b126933b34fcc3479850dba7bed0982a308579"};
+export const repairedWitObjectLane={...witObjectLane,tag: "repaired-wit-objects",verifier: "cec8d1b6445b14ef4c79cf5f6711427f8b8063f0",artifactProduct: "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",run: 49022532526,job: 150787347364};
