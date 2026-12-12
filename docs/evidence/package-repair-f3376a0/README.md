@@ -658,7 +658,7 @@ node scripts/replay-installed-ticket-field.mjs --controls "$PRODUCT" "$scratch/o
 node scripts/replay-installed-ticket-field.mjs --repair "$PRODUCT" "$scratch/ticket-field.json" "$scratch/ticket.json"
 ```
 
-Only the second command can qualify the ten field cases on the repaired product. It requires the repaired Ticket receipt written by the exchange replay above.
+The [repaired field installations](npm-ticket-field.json) qualify ten previously unverified cases, separate from the 120 exchanges. Both author routes recovered the original 131-bit serial after rejecting a lookalike and a released Ticket, and ended with no outstanding owners. To reproduce the check, use the second command with the original repaired Ticket receipt.
 
 ## npm nested records and proof erasure
 
