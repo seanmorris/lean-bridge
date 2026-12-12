@@ -49,15 +49,19 @@ const install=async(dir,sdks,files)=>{
  * @param peer - Independent companion component.
  * @param caller - Original unmodified C or C++ caller.
  * @param order - Actual link order passed to both build systems.
+ * @param worker - Optional original worker caller output and its separate C support source.
  */
-export async function moveWorkshopPair(workshop,peer,caller,order)
+export async function moveWorkshopPair(workshop,peer,caller,order,worker=null)
 {
 	assert.deepEqual(order.toSorted(),["peer","workshop"]);const sdks=[workshop,peer],[m,p]=sdks.map(s=>s.manifest),host=m.ecosystem;
 	assert.deepEqual([m.name,p.name,p.ecosystem,m.hostDomain,m.runtimeIdentity],["workshop","peer",host,p.hostDomain,p.runtimeIdentity]);assert.notEqual(m.library,p.library);
 	assert.equal(sha256(caller),workshop.caller);const files=publicWorkshopFiles(sdks);
-	const libraries=[m.library,p.library,m.hostDomain,"liblean_bridge_native.so","libleanshared.so"].sort();
+	const output=worker?.output??workshopOutput[host];
+	if(worker)
+	{assert.match(m.workerLedger,/^liblb_task_resources_[a-f0-9]{64}\.so$/u);assert.equal(p.workerLedger,m.workerLedger);}
+	const libraries=[m.library,p.library,m.hostDomain,"liblean_bridge_native.so","libleanshared.so",...worker?[m.workerLedger]:[]].sort();
 	const selected=Object.fromEntries(libraries.map(lib=>[lib,files.get("lib/"+lib).id.sha256]));
-	const row={profile: host,caller: workshop.caller,binding: workshop.record.binding,archive: workshop.record.archive,receipt: workshop.record.receipt,manifest: workshop.manifestSha256,checks: 1,stdout: sha256(workshopOutput[host]),libraries};
+	const row={profile: host,caller: workshop.caller,binding: workshop.record.binding,archive: workshop.record.archive,receipt: workshop.record.receipt,manifest: workshop.manifestSha256,checks: 1,stdout: sha256(output),libraries};
 	const source=[
 		"cmake_minimum_required(VERSION 3.16)"
 		, "project(WorkshopConsumer LANGUAGES "+(host==="c"?"C":"CXX")+")"
@@ -69,7 +73,7 @@ export async function moveWorkshopPair(workshop,peer,caller,order)
 	].join("\n")+"\n";
 	const project={target: "client",source};
 	const root=await mkdtemp(join(tmpdir(),"workshop-move-")),app=join(root,"app"),sdk=join(root,"installed sdk"),moved=join(root,"moved sdk");
-	const options={traceInitializers: true,expectedNeeded: order.map(n=>n==="peer"?p.library:m.library),normalize: output=>{assert.equal(output,workshopOutput[host]);return output;}};
+	const options={traceInitializers: true,expectedNeeded: order.map(n=>n==="peer"?p.library:m.library),normalize: stdout=>{assert.equal(stdout,output);return stdout;}};
 	const merged={files: Object.fromEntries([...files].map(([path,v])=>[path,v.id]))};
 	const observe=(bin,dir)=>observeSdkClient(bin,dir,root,row,merged,options);
 	const stage=async dir=>({pkg: await observe(join(dir,"bin/pkg"),dir),config: await observe(join(dir,"bin/config"),dir)});
@@ -77,13 +81,14 @@ export async function moveWorkshopPair(workshop,peer,caller,order)
 	try
 	{
 		await install(sdk,sdks,files);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,"consumer."+host),caller);
+		if(worker&&host==="c")await writeFile(join(app,"sync-owners.c"),worker.support,{flag: "wx"});
 		await compileSdkClient(app,sdk,m,host,false,project,order);const buildTree=await observe(join(app,"build/config"),sdk);
 		await rm(app,{recursive: true});const binaries=await hashes(sdk),installed=await stage(sdk);
 		await rename(sdk,moved);await assert.rejects(access(sdk),{code: "ENOENT"});assert.deepEqual(await hashes(moved),binaries);
 		const relocated=await stage(moved);await install(sdk,sdks,files);const reoccupied=await stage(moved);assert.deepEqual(await hashes(moved),binaries);
 		const trial={binding: row.binding,receipt: row.receipt,archive: row.archive.sha256,caller: row.caller,manifest: row.manifest,unchangedExecutables: true,binaries,buildTree,installed,relocated,reoccupied};
 		checkValueTrial(trial,row,"workshop",selected);
-		return {order,project: sha256(project.source),peer: peer.record.receipt,peerManifest: peer.manifestSha256,row,selected,trial};
+		return {order,project: sha256(project.source),peer: peer.record.receipt,peerManifest: peer.manifestSha256,row,selected,trial,...worker?{support: worker.support?sha256(worker.support):null}:{}};
 	}
 	finally
 	{await rm(root,{recursive: true});}

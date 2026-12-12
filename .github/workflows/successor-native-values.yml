@@ -18,6 +18,8 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-fin-callback-reply/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-host-fields/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-host-worker-c/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-host-worker-cpp/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-pulse/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-journal/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-workshop/{0}', github.sha))
@@ -40,6 +42,8 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-unified-fin-callback-reply/') && '["fin-callback-reply"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-recursive-field/') && '["recursive-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-host-fields/') && '["host-fields"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-unified-host-worker-c/') && '["host-worker-c"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-unified-host-worker-cpp/') && '["host-worker-cpp"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-pulse/') && '["pulse"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-workshop/') && '["workshop"]' || '["collections","compounds"]') }}
@@ -100,6 +104,8 @@ jobs:
             node ../verifier/scripts/qualify-successor-workshop.mjs . --preflight
           elif [[ "$SUITE" == host-fields ]]; then
             node ../verifier/scripts/qualify-successor-native-host-fields.mjs . --preflight
+          elif [[ "$SUITE" == host-worker-* ]]; then
+            node ../verifier/scripts/qualify-successor-native-host-workers.mjs . --preflight "${SUITE#host-worker-}"
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
             node ../verifier/scripts/qualify-successor-native-effects.mjs . --preflight "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
@@ -125,6 +131,8 @@ jobs:
             node ../verifier/scripts/qualify-successor-workshop.mjs . "$GITHUB_WORKSPACE/results"
           elif [[ "$SUITE" == host-fields ]]; then
             node ../verifier/scripts/qualify-successor-native-host-fields.mjs . "$GITHUB_WORKSPACE/results"
+          elif [[ "$SUITE" == host-worker-* ]]; then
+            node ../verifier/scripts/qualify-successor-native-host-workers.mjs . "$GITHUB_WORKSPACE/results" "${SUITE#host-worker-}"
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
             node ../verifier/scripts/qualify-successor-native-effects.mjs . "$GITHUB_WORKSPACE/results" "$SUITE"
           elif [[ "$SUITE" != collections && "$SUITE" != compounds ]]; then
