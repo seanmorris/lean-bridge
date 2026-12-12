@@ -12,29 +12,56 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {checkFinVendor,openPortableRelease} from "./candidate-language-fin-archives.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 import {checkDirectFinDeclarations,directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
-import {directPortable,portableFinReview,portableFinSources,portableFinTrees,portableFinBoundCallers} from "./candidate-direct-fin-portable.mjs";
+import {directPortable,portableFinReview,portableFinSources,repairedPortableFinSources,portableFinTrees,portableFinBoundCallers} from "./candidate-direct-fin-portable.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkPortableFinApi,portableDirectFinTrial} from "./candidate-portable-direct-fin-trial.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),passes=["first","second"];
 export const portableDirectVerifier="90aec3e90884fb3663f16593e68c13837d5d1989";
+export const repairedPortableDirectVerifier="85ac70e1a61109479255dab44c0af7e5d727bf59";
 export const portableDirectSpec={
-	groups: directFinRoutes,verifier: portableDirectVerifier,workflow: "candidate-portable-direct-fin.yml",tag: "ci/vo1224-portable-direct-fin/",
-	title: "Install both direct Fin wheels, gems and crates and relocate their public callers",start: "clean portable build and installed Fin callers",finish: "Verified portable Fin routes: ",
-	steps: ["Check out the verifier","Check out the immutable candidate","Check the exact inputs and install pinned Lean and Rust","Select pinned downstream tools","Prepare the locked Python support wheel","Run both clean builds and all relocated portable callers",
-		...directFinRoutes.map(r=>"Retain "+r+" portable packages and both original installations")],
-	uploads: Object.fromEntries(directFinRoutes.map(r=>[r,["portable-direct-fin-"+r+"-"+corpusCandidate+"-",256]]))
+	groups: directFinRoutes
+	, verifier: portableDirectVerifier
+	, workflow: "candidate-portable-direct-fin.yml"
+	, tag: "ci/vo1224-portable-direct-fin/"
+	, title: "Install both direct Fin wheels, gems and crates and relocate their public callers"
+	, start: "clean portable build and installed Fin callers"
+	, finish: "Verified portable Fin routes: "
+	, steps: [
+		"Check out the verifier","Check out the immutable candidate"
+		, "Check the exact inputs and install pinned Lean and Rust"
+		, "Select pinned downstream tools","Prepare the locked Python support wheel"
+		, "Run both clean builds and all relocated portable callers"
+		, ...directFinRoutes.map(r=>"Retain "+r+" portable packages and both original installations")
+	]
+	, uploads: Object.fromEntries(directFinRoutes.map(r=>[r,["portable-direct-fin-"+r+"-"+corpusCandidate+"-",256]]))
+};
+export const repairedPortableDirectSpec={
+	...portableDirectSpec
+	, verifier: repairedPortableDirectVerifier
+	, tag: "ci/vo1224-repaired-portable-direct-fin/"
+	, uploads: Object.fromEntries(directFinRoutes.map(r=>[r,["portable-direct-fin-"+r+"-"+workshopPackageProduct+"-",360]]))
 };
 
 const paths={python: "lean_native_fin/__init__.pyi",ruby: "lib/lean_bridge/native_fin.rb",rust: "src/lib.rs"};
 const review=reviewedScalarHostIr(),targets=Object.values(directPortable).map(o=>o.target).sort();
 const cfg={schemaVersion: 1,modules: ["NativeFin"],targets: Object.fromEntries(targets.map(t=>[t,{name: "native-fin",version: "1.0.0"}]))};
-/** Read a single route at a time to keep disk bounded; first and second receipts must agree byte-for-byte. */
-export async function replayPortableDirectRoute(root,route,origin,blob)
+/**
+ * Read one route at a time; first and second releases must agree byte-for-byte.
+ *
+ * @param root - Bounded extracted first-attempt ZIP of the selected route.
+ * @param route - Original source or independently reviewed source.
+ * @param origin - Ordered hosted runs authenticated from the build log.
+ * @param blob - Read immutable files by Git commit and path.
+ * @param repair - Require the repaired release's separate physical handoff and source pins.
+ */
+export async function replayPortableDirectRoute(root,route,origin,blob,repair=false)
 {
 	assert.ok(directFinRoutes.includes(route));const reviewed=route==="reviewed-ir",handoff=join(root,"handoff");
-	const group=await readTrialJson(join(root,"group.json"));assert.deepEqual([group.candidate,group.verifier,group.route],[corpusCandidate,portableDirectVerifier,route]);
-	assert.equal(hash(group.sources),portableFinSources);for(const [p,d] of Object.entries(group.sources))assert.equal(sha256(blob(corpusCandidate,p)),d);
-	assert.deepEqual(group.bounds,portableFinBoundCallers);for(const [h,x] of Object.entries(directPortable))assert.equal(sha256(blob(portableDirectVerifier,"tests/fixtures/candidate-direct-fin/bounds."+x.ext)),group.bounds[h]);
+	const product=repair?workshopPackageProduct:corpusCandidate,verifier=repair?repairedPortableDirectVerifier:portableDirectVerifier;
+	const group=await readTrialJson(join(root,"group.json"));assert.deepEqual([group.candidate,group.verifier,group.route],[product,verifier,route]);
+	assert.equal(hash(group.sources),repair?repairedPortableFinSources:portableFinSources);for(const [p,d] of Object.entries(group.sources))assert.equal(sha256(blob(product,p)),d);
+	assert.deepEqual(group.bounds,portableFinBoundCallers);for(const [h,x] of Object.entries(directPortable))assert.equal(sha256(blob(verifier,"tests/fixtures/candidate-direct-fin/bounds."+x.ext)),group.bounds[h]);
 	assert.match(group.tools.ruby,/^ruby 3\.3\.12 /u);assert.match(group.tools.cargo,/^cargo 1\.90\.0 /u);assert.match(group.tools.rustc,/^rustc 1\.90\.0 /u);
 	const name="package-set-receipt.json",side=name+".sha256",{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,name)});
 	assert.equal(receipt.source.treeSha256,portableFinTrees[route]);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets);
@@ -48,6 +75,13 @@ export async function replayPortableDirectRoute(root,route,origin,blob)
 	const vendorDir=join(root,"vendor"),vendor=await readTrialJson(join(vendorDir,"dependencies.json"));await assertTrialNames(vendorDir,["dependencies.json","rust-dependencies.tar.gz"]);
 	const release={sourceTree: portableFinTrees[route],binding,model: sha256(modelBytes),receipt: result.receiptSha256,archives: {},vendor};
 	const packages={},rootFiles=["handoff","vendor","group.json",...passes],originals=[];
+	if(repair)
+	{
+		const second=join(root,"second-handoff");rootFiles.push("second-handoff");
+		await assertTrialNames(second,[name,side,"archives"]);await assertTrialNames(join(second,"archives"),named);
+		// Re-hash every archive in the independently built second handoff, not just its JSON receipt.
+		const checked=await readVerifiedPackageSetReceipt({receiptPath: join(second,name)});assert.deepEqual(checked,{receipt,result});
+	}
 	for(const [h,{target}] of Object.entries(directPortable))
 	{
 		const p=receipt.packages.find(p=>p.target===target),[a]=p.artifacts;release.archives[target]=a;
