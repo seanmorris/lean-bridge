@@ -4,8 +4,8 @@ import {checkUploadEvent,singleAttemptJob} from "./candidate-actions-upload.mjs"
 import {corpusApi} from "./candidate-corpus-upload.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
-export const repairedSyncGapProducer="023befbd824048394463e9f1abcf931682b9eb2b";
-export const repairedSyncGapJob={run: 48989918412,job: 150681854777};
+export const repairedSyncGapProducer="2656eaf93a38a30d7679aeef1153984e64489edb";
+export const repairedSyncGapJob={run: 48993220268,job: 150692326387};
 const shared={run: 48191923111,job: 147921725425,verifier: "697cab5287f7f327ecc9274177b119bfd60861d1",workflow: "candidate-npm-sync-gaps.yml",tag: "npm-sync-gaps",title: "Share one Wasm toolchain across the Pulls, Gauge and Inspector builds",setup: ["Verify the two independent author routes and install pinned compiler tools","Build the pinned ordinary Wasm runtime once"]};
 export const gapOrigins={
 	Pulls: {...shared,suite: "npm-pulls",compile: "Compile both Pulls author routes twice",upload: "Retain both pairs of exact Pulls archives"}

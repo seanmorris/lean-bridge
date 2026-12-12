@@ -518,11 +518,11 @@ done
 node scripts/assemble-npm-sync-gap-controls.mjs "$scratch" "$scratch/controls.json"
 ```
 
-After the [two-suite producer](https://github.com/seanmorris/lean-bridge/actions/runs/48989918412/job/150681854777) succeeds, replay its original uploads into an empty scratch directory:
+The [first attempt](https://github.com/seanmorris/lean-bridge/actions/runs/48989918412/job/150681854777) forced an unsupported isolated build backend and produced no packages. The [replacement producer](https://github.com/seanmorris/lean-bridge/actions/runs/48993220268/job/150692326387) uses the pinned author SDK with caching off. Once it succeeds, replay its original uploads into an empty scratch directory:
 
 ```sh
 for module in Pulls Gauge; do
-  node scripts/replay-repaired-npm-sync-gap.mjs "$module" 48989918412 150681854777 \
+  node scripts/replay-repaired-npm-sync-gap.mjs "$module" 48993220268 150692326387 \
     "$PRODUCT" "$scratch/${module,,}.json" || exit 1
 done
 node scripts/assemble-repaired-npm-sync-gaps.mjs "$scratch" "$scratch/npm-sync-gaps.json"
