@@ -67,8 +67,9 @@ export function checkWorkshopObjectsBrowser(observed)
  * @param checkout - Immutable candidate and locked TypeScript.
  * @param blob - Candidate Git blob reader.
  * @param compiler - TypeScript version and compiler digest.
+ * @param [installByName] - Resolve the component from the verified feed without declaring its runtime.
  */
-export async function replayWorkshopObjectClients(handoff,report,checkout,blob,compiler)
+export async function replayWorkshopObjectClients(handoff,report,checkout,blob,compiler,installByName)
 {
 	checkWorkshopObjectsBrowser(report.browser);
 	assert.deepEqual(report.node,report.browser.page);assert.deepEqual(report.typescript,report.node);assert.equal(report.typescriptVersion,compiler.typescript);
@@ -79,5 +80,5 @@ export async function replayWorkshopObjectClients(handoff,report,checkout,blob,c
 		assert.equal(report.sources[name],sha256(blob(fixture+name)));sourceHashes[dest]=report.sources[name];
 		files[dest]="javascript-threaded-host-callbacks/"+name;
 	}
-	return replayFiveConsumers(handoff,{...report,sourceHashes},checkout,compiler,files,true);
+	return replayFiveConsumers(handoff,{...report,sourceHashes},checkout,compiler,files,true,undefined,installByName);
 }

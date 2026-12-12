@@ -35,7 +35,7 @@ export async function independentExchangeReact(cwd,handoff,pkg,lock)
  */
 export function checkExchangeNpmClient(recorded,evidence)
 {
-	const {facts,node,react,pkg,report,engines,plainEntry}=evidence;
+	const {facts,node,react,pkg,report,engines,plainEntry,reactEntry="page.mjs"}=evidence;
 	assert.deepEqual(recorded.node,node);assert.equal(recorded.receipt,facts.receipt);
 	const rt="@lean-bridge/runtime",graph=node.resolved;assert.deepEqual(graph.direct,{[pkg]: "1.0.0"});
 	assert.deepEqual(Object.keys(graph.packages).sort(),[pkg,rt].sort());
@@ -51,7 +51,7 @@ export function checkExchangeNpmClient(recorded,evidence)
 	for(const [kind,row] of Object.entries(recorded.browsers))
 	{
 		const framework=kind==="react";assert.deepEqual(row.assets,assets);assert.deepEqual(row.resolved,framework?react.resolved:graph);
-		assert.deepEqual(row.framework,framework?react.framework:[]);assert.equal(row.entrySha256,framework?report.sourceHashes["page.mjs"]:plainEntry);
+		assert.deepEqual(row.framework,framework?react.framework:[]);assert.equal(row.entrySha256,framework?report.sourceHashes[reactEntry]:plainEntry);
 		assert.deepEqual(Object.keys(row.first).sort(),hosts);assert.deepEqual(row.relocated,row.first);
 		for(const engine of hosts)
 		{

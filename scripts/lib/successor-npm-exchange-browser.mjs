@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
 import {mkdir,mkdtemp,readFile,readdir,rename,rm,writeFile} from "node:fs/promises";
-import {join} from "node:path";
+import {join,sep} from "node:path";
 import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
 import {sha256} from "../../src/capsule/node.mjs";
@@ -19,8 +19,9 @@ import {installSuccessorNpmSetByName} from "./successor-npm-name-install.mjs";
  * @param options.pkg - Public component name.
  * @param options.report - Original installed caller source and Wasm hashes.
  * @param options.engines - Original observations to compare per engine and execution context.
+ * @param [options.workshop] - Run the thread-enabled host object fixture, with its dedicated worker and public entry point.
  */
-export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines})
+export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false})
 {
 	const req=createRequire(join(cwd,"package.json")),pw=req("playwright"),{build}=await import(pathToFileURL(req.resolve("vite")).href);
 	const load=p=>import(pathToFileURL(join(cwd,p)).href),{startSiteServer}=await load("site/serve.mjs");
@@ -38,18 +39,28 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 				const bytes=await readFile(join(cwd,"tests/fixtures",path));originals[name]=sha256(bytes);await writeFile(join(app,name),bytes,{flag: "wx"});
 			}
 			assert.deepEqual(originals,report.sourceHashes);
-			const entry=react?"page.mjs":"plain.mjs";
-			if(!react)await writeFile(join(app,entry),await readFile(new URL("../fixtures/npm-exchange-plain.mjs",import.meta.url)),{flag: "wx"});
+			const entry=react?(workshop?"object-react.mjs":"page.mjs"):"plain.mjs";
+			if(!react)await writeFile(join(app,entry),await readFile(new URL(workshop?"../fixtures/npm-workshop-plain.mjs":"../fixtures/npm-exchange-plain.mjs",import.meta.url)),{flag: "wx"});
 			const entrySha256=sha256(await readFile(join(app,entry)));
-			await writeFile(join(app,"index.html"),'<main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./'+entry+'"></script>',{flag: "wx"});
-			await build({root: app,configFile: false,envDir: false,publicDir: false,logLevel: "error",worker: {format: "es"},build: {target: "esnext",assetsInlineLimit: 0,minify: false}});
+			const script=workshop&&react?'<script type="module">import {exercisePage} from "./object-react.mjs";recordReady.resolve(exercisePage)</script>':'<script type="module" src="./'+entry+'"></script>';
+			const mount=workshop?'<main id="component"></main>':'<main></main>';
+			await writeFile(join(app,"index.html"),mount+'<script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script>'+script,{flag: "wx"});
+			const imported=new Set(),installed=join(app,"node_modules")+sep;
+			const checkImport=id=>{
+				if(!id.startsWith("\0")&&id.includes(sep+"node_modules"+sep))
+				{assert.ok(id.startsWith(installed),"Foreign installed import: "+id);imported.add(id.slice(installed.length));}
+				return null;
+			};
+			const guard=()=>({name: "require-workshop-install",load: checkImport});
+			await build({root: app,configFile: false,envDir: false,publicDir: false,logLevel: "error",plugins: workshop?[guard()]:[],worker: {format: "es",plugins: ()=>workshop?[guard()]:[]},build: {target: "esnext",assetsInlineLimit: 0,minify: false}});
+			if(workshop)for(const name of Object.keys(resolved.packages))assert.ok([...imported].some(id=>id.startsWith(name+"/")),"Unused dependency "+name);
 			const site=join(scratch,kind+"-site"),moved=join(scratch,kind+"-moved");await rename(join(app,"dist"),site);await rm(app,{recursive: true});
 			const assets=async dir=>{
 				const root=join(dir,"assets"),names=(await readdir(root)).filter(f=>f.endsWith(".wasm"));
 				return [...new Set(await Promise.all(names.map(async name=>sha256(await readFile(join(root,name))))))].sort();
 			};
 			const hashes=await assets(site);assert.deepEqual(hashes,report.installedBytes);
-			const run=dir=>runFiveBrowserEngines(dir,pw,startSiteServer,v=>assert.deepEqual(Object.keys(v).sort(),react?["page","react","worker"]:["page","worker"]));
+			const run=dir=>runFiveBrowserEngines(dir,pw,startSiteServer,v=>assert.deepEqual(Object.keys(v).sort(),react?(workshop?["page","react","text","worker"]:["page","react","worker"]):["page","worker"]),workshop);
 			const first=await run(site);await rename(site,moved);assert.deepEqual(await assets(moved),hashes);
 			const relocated=await run(moved);assert.deepEqual(relocated,first);
 			for(const [engine,row] of Object.entries(first))

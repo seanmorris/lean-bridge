@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   objects:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-workshop-objects/{0}', github.sha) }}
-    name: Installed application objects in five npm hosts
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-workshop-objects/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-workshop-objects/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'Installed successor Workshop objects by npm package name' || 'Installed application objects in five npm hosts' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 160
+    timeout-minutes: 205
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-') }}
       LEAN_WASM_RUNTIME_PROFILE: threaded-task
       LEAN_WASM_RUNTIME_FACET: core
       CMAKE_BUILD_PARALLEL_LEVEL: "2"
@@ -31,6 +32,9 @@ jobs:
             scripts
             src
             tests/fixtures/candidate-npm-consumers
+            ${{ env.SUCCESSOR == 'true' && 'tests/helpers' || '' }}
+            ${{ env.SUCCESSOR == 'true' && 'schema' || '' }}
+            ${{ env.SUCCESSOR == 'true' && 'site' || '' }}
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -58,7 +62,12 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-workshop-objects.mjs "$PWD" --preflight
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then
+            args+=(--successor)
+            node ../verifier/scripts/run-successor-workshop-object-clients.mjs "$PWD" --preflight
+          fi
+          node ../verifier/scripts/run-candidate-workshop-objects.mjs "${args[@]}" "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh
           bash scripts/install-playwright-browsers.sh chromium firefox webkit
       - name: Prepare the pthread runtime and its closed Init inputs
@@ -85,7 +94,13 @@ jobs:
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
           export LEAN_BRIDGE_TEST_TASK_INPUTS="$RUNNER_TEMP/verified-task-sdk"
-          node ../verifier/scripts/run-candidate-workshop-objects.mjs "$PWD" "$GITHUB_WORKSPACE/objects"
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-workshop-objects.mjs "${args[@]}" "$PWD" "$GITHUB_WORKSPACE/objects"
+      - name: Run component-only npm installations before and after relocation
+        if: env.SUCCESSOR == 'true'
+        timeout-minutes: 45
+        run: node ../verifier/scripts/run-successor-workshop-object-clients.mjs "$PWD" "$GITHUB_WORKSPACE/objects"
       - name: Retain authenticated npm handoffs and object identity observations
         uses: actions/upload-artifact@v7
         with:

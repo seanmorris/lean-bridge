@@ -8,13 +8,14 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {checkWorkshopObjectsBrowser,prepareWorkshopObjects,workshopFiles,workshopObjectContract,workshopReview} from "./lib/candidate-workshop-objects.mjs";
 
-const [candidate,dest,...extra]=process.argv.slice(2);assert.ok(candidate && dest && !extra.length);
+const args=process.argv.slice(2),successor=args[0]==="--successor",product=successor?successorNpmProduct:corpusCandidate;
+const [candidate,dest,...extra]=successor?args.slice(1):args;assert.ok(candidate && dest && !extra.length);
 const fixture="tests/fixtures/javascript-threaded-host-callbacks",cwd=await realpath(candidate),git=(...xs)=>execFileSync("git",xs,{cwd});
 assert.equal(await realpath(process.cwd()),cwd);const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
-const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),req=createRequire(join(cwd,"package.json"));
 const {installedTaskHarness}=await load("tests/helpers/javascript-wasm-task-cli-harness.mjs");
 const {prepareThreadedHostProject}=await load("tests/helpers/javascript-threaded-host-source.mjs");
@@ -24,7 +25,7 @@ const {withInstalledThreadedWorkshop,deployThreadedWorkshop}=await load("tests/h
 const {startSiteServer}=await load("site/serve.mjs"),pw=req("playwright");
 const sources={},trees={ordinary: "ca34b6232617025c0fdcdf33a71094d1948cfb7339394d7e1baaae52d74d518f",reviewed: "1121d33d05b0cc68d80a3bd867e672ba993813bd5b6c108ad55b2938cc366fdb"};
 for(const n of Object.values(workshopFiles))
-{const p=fixture+"/"+n,b=git("show",corpusCandidate+":"+p);assert.deepEqual(await readFile(p),b);sources[n]=sha256(b);}
+{const p=fixture+"/"+n,b=git("show",product+":"+p);assert.deepEqual(await readFile(p),b);sources[n]=sha256(b);}
 const tools={node: process.version,typescript: req("typescript/package.json").version,compiler: sha256(await readFile(req.resolve("typescript/lib/_tsc.js"))),playwright: req("playwright/package.json").version};
 const prepare=async(p,r)=>{await prepareWorkshopObjects(p,r,prepareThreadedHostProject);assert.equal((await inspectLeanProject(p)).sourceTreeSha256,trees[r]);};
 const routes=["ordinary","reviewed"];if(dest==="--preflight")
@@ -79,5 +80,5 @@ for(const route of routes)
 	assert.deepEqual(passes[0],passes[1]);rows[route]=passes[0];clean();
 }
 assert.notEqual(rows.ordinary.archive.receipt,rows.reviewed.archive.receipt);assert.equal(rows.ordinary.archive.runtime,rows.reviewed.archive.runtime);
-const comparison=canonicalJson({candidate: corpusCandidate,verifier,tools,rows});await writeFile(join(output,"comparison.json"),comparison,{flag: "wx"});
+const comparison=canonicalJson({candidate: product,verifier,tools,rows});await writeFile(join(output,"comparison.json"),comparison,{flag: "wx"});
 console.log("npm-workshop-objects checked: "+sha256(comparison));
