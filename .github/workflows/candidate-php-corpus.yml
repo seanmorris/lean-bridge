@@ -6,12 +6,15 @@ permissions:
 
 jobs:
   php-native:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-corpus/{0}', github.sha) }}
-    name: Installed native PHP callbacks and compound values
+    if: >-
+      github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-php-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha))
+    name: ${{ github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'Installed successor native PHP corpus' || 'Installed native PHP callbacks and compound values' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 155
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      UNIFIED: ${{ github.event.ref == format('ci/vo1224-unified-php-native-corpus/{0}', github.sha) && 'yes' || 'no' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -30,6 +33,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            schema
             tests/helpers
             tests/fixtures
       - name: Check out the immutable candidate
@@ -53,13 +57,16 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          test -s docs/php.md
           test ! -e docs/evidence
           sudo apt-get update
           sudo apt-get install -y build-essential cmake composer git jq libboost-dev libgmp-dev libuv1-dev php-cli php-common php-mbstring php-zip pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/bootstrap-toolchains.sh --lean-only
-      - name: Build and execute the three original PHP suites twice
+      - name: ${{ env.UNIFIED == 'yes' && 'Build and execute the six successor PHP suites twice' || 'Build and execute the three original PHP suites twice' }}
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -70,7 +77,14 @@ jobs:
           /usr/bin/composer --version
           sha256sum /usr/bin/php /usr/bin/composer
           df -h .
-          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-corpus" php-native
+          selection=()
+          if [[ "$UNIFIED" == yes ]]; then
+            export LEAN_BRIDGE_CACHE=off LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+            /usr/bin/php -r 'if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 3 || PHP_INT_SIZE !== 8) exit(1);'
+            getconf GNU_LIBC_VERSION
+            selection=(--successor-all)
+          fi
+          node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/php-corpus" php-native "${selection[@]}"
       - name: Retain php-callables originals
         if: always()
         uses: actions/upload-artifact@v7
@@ -95,6 +109,33 @@ jobs:
         with:
           name: candidate-php-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
           path: php-corpus/php-structured-callables/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain php-collections originals
+        if: ${{ !cancelled() && env.UNIFIED == 'yes' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-collections-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-corpus/php-collections/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain php-aliases originals
+        if: ${{ !cancelled() && env.UNIFIED == 'yes' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-aliases-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-corpus/php-aliases/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain php-variants originals
+        if: ${{ !cancelled() && env.UNIFIED == 'yes' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-php-variants-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: php-corpus/php-variants/
           if-no-files-found: error
           compression-level: 0
           retention-days: 30

@@ -13,38 +13,44 @@ import { phpProbeHeaderWitness,phpRecursiveNativeProbe } from "./lib/candidate-p
 
 const [candidate,dest,profile="c-family",only,...extra]=process.argv.slice(2); assert.ok(dest && !extra.length && ["c-family","native-recursive","php-recursive","wit-recursive","perl-recursive","zend-recursive","native-fields","native-container-fields","php-container-fields","installed-fields","php-native","php-wasm","wit-wasi"].includes(profile));
 const installed=profile==="installed-fields";
-const successor=profile==="php-wasm"&&only==="--successor-all",product=successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
+const successor=["php-native","php-wasm"].includes(profile)&&only==="--successor-all",product=successor?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 assert.ok(installed ? ["dotnet","rust","ruby","python"].includes(only) : only===undefined || successor || (profile==="wit-wasi" && ["wit-structured-callables","wit-collections"].includes(only)) || (profile==="php-native" && only==="php-collections") || (profile==="php-wasm" && ["php-wasm-collections","php-wasm-aliases","php-wasm-variants"].includes(only)),"Unsupported focused candidate suite");
 let suites=nativeCorpusSuites,checkBuild=checkCFamilyBuild;
 let testFilter=[];
-if(profile==="zend-recursive"){
+if(profile==="zend-recursive")
+{
 	const {zendRecursiveTitle,checkZendRecursiveBuild}=await import("./lib/candidate-zend-recursive-build.mjs");
-	suites={"php-wasm-recursive-callable-packages":["php-wasm","recursive-callables","RECURSIVE_PACKAGE"]};checkBuild=checkZendRecursiveBuild;
+	suites={"php-wasm-recursive-callable-packages": ["php-wasm","recursive-callables","RECURSIVE_PACKAGE"]};checkBuild=checkZendRecursiveBuild;
 	testFilter=["--test-name-pattern=^"+zendRecursiveTitle+"$"];
 }
-if(profile==="perl-recursive"){
+if(profile==="perl-recursive")
+{
 	const {perlRecursiveTitle,checkPerlRecursiveBuild}=await import("./lib/candidate-perl-recursive-build.mjs");
-	suites={"perl-recursive-callables":["perl","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkPerlRecursiveBuild;
+	suites={"perl-recursive-callables": ["perl","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkPerlRecursiveBuild;
 	testFilter=["--test-name-pattern=^"+perlRecursiveTitle+"$"];
 }
-if(profile==="wit-recursive"){
+if(profile==="wit-recursive")
+{
 	const {witRecursiveTitle,checkWitRecursiveBuild}=await import("./lib/candidate-wit-recursive-build.mjs");
-	suites={"wit-recursive-callable-package":["wit","recursive-callables","RECURSIVE_CALLABLE_INSTALLED"]};checkBuild=checkWitRecursiveBuild;
+	suites={"wit-recursive-callable-package": ["wit","recursive-callables","RECURSIVE_CALLABLE_INSTALLED"]};checkBuild=checkWitRecursiveBuild;
 	testFilter=["--test-name-pattern=^"+witRecursiveTitle+"$"];
 }
-if(profile==="php-recursive"){
+if(profile==="php-recursive")
+{
 	const {recursiveComposerTitle,checkRecursiveComposerBuild}=await import("./lib/candidate-recursive-composer.mjs");
-	suites={"php-recursive-callables":["php","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkRecursiveComposerBuild;
+	suites={"php-recursive-callables": ["php","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkRecursiveComposerBuild;
 	testFilter=["--test-name-pattern=^"+recursiveComposerTitle+"$"];
 }
-if(profile==="native-recursive"){
+if(profile==="native-recursive")
+{
 	const {nativeRecursiveSuite,nativeRecursiveTitle,checkNativeRecursiveBuild}=await import("./lib/candidate-native-recursive-build.mjs");
-	suites={[nativeRecursiveSuite]:["cpp","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkNativeRecursiveBuild;
+	suites={[nativeRecursiveSuite]: ["cpp","recursive-callables","RECURSIVE_CALLABLE"]};checkBuild=checkNativeRecursiveBuild;
 	testFilter=["--test-name-pattern=^"+nativeRecursiveTitle.replaceAll("+","\\+")+"$"];
 }
-if(profile==="native-container-fields")({nativeContainerFieldSuites:suites}=await import("./lib/candidate-native-container-fields.mjs"));
-if(profile==="php-container-fields"){
-	({phpContainerSuites:suites}=await import("./lib/candidate-php-container-fields.mjs"));({checkPhpBuild:checkBuild}=await import("./lib/candidate-php-corpus.mjs"));
+if(profile==="native-container-fields")({nativeContainerFieldSuites: suites}=await import("./lib/candidate-native-container-fields.mjs"));
+if(profile==="php-container-fields")
+{
+	({phpContainerSuites: suites}=await import("./lib/candidate-php-container-fields.mjs"));({checkPhpBuild: checkBuild}=await import("./lib/candidate-php-corpus.mjs"));
 }
 if(installed)
 {
@@ -63,7 +69,9 @@ if(profile==="php-native")
 {
 	const {phpSuites,checkPhpBuild}=await import("./lib/candidate-php-corpus.mjs");
 	const {componentRecordSuites}=await import("./lib/candidate-component-record-fields.mjs");
-	suites=only ? {[only]: componentRecordSuites[only]} : Object.fromEntries(Object.entries(phpSuites).map(([suite,[flag]])=>[suite,["php",suite.slice(4),flag]]));
+	const normal=Object.fromEntries(Object.entries(phpSuites).map(([suite,[flag]])=>[suite,["php",suite.slice(4),flag]]));
+	const {phpContainerSuites}=await import("./lib/candidate-php-container-fields.mjs");
+	suites=successor?{...normal,"php-collections": componentRecordSuites["php-collections"],...phpContainerSuites}:only?{[only]: componentRecordSuites[only]}:normal;
 	checkBuild=checkPhpBuild;
 }
 if(profile==="wit-wasi")
@@ -93,7 +101,8 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 		{
 			const staged=profile==="zend-recursive"?await (await import("./lib/candidate-zend-recursive-stage.mjs")).stageZendRecursiveTest(cwd,scratch,folder):await stageObservedPackageTest(cwd,suite+".test.mjs",scratch,folder,false,profile==="php-wasm" ? profile : "native");
 			assert.deepEqual(await readFile(staged),input);
-			if(profile==="php-recursive"){
+			if(profile==="php-recursive")
+			{
 				const observed=sha256(await readFile(join(scratch,"tests/helpers",phpRecursiveNativeProbe)));
 				assert.equal(observed,phpProbeHeaderWitness.staged);
 				console.log(suite,pass,"isolated Linux probe:",observed);
@@ -112,7 +121,8 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{ await tap.close(); }
 			await rename(original,join(folder,"report.json"));
 			const rows=await checkBuild(folder,suite);
-			if(profile==="php-wasm"&&["aliases","variants"].includes(fixture)){
+			if((profile==="php-wasm"||(successor&&profile==="php-native"))&&["aliases","variants"].includes(fixture))
+			{
 				const {checkContainerAuthor}=await import("./lib/candidate-native-container-author.mjs");
 				const helper=n=>import(pathToFileURL(join(cwd,"tests/helpers",n+".mjs")).href);
 				for(const r of rows)assert.equal(await checkContainerAuthor(fixture,r.path,join(folder,r.path),git,helper,profile,product),r.sourceTree);
@@ -129,7 +139,8 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 				}
 				clean(); const comparison=canonicalJson({
 					candidate: product,verifier: process.env.GITHUB_SHA,suite
-					, test: sha256(input),rows,...profile==="php-recursive"?{probeHeader:phpProbeHeaderWitness}:{}
+					, test: sha256(input)
+					, rows,...profile==="php-recursive"?{probeHeader: phpProbeHeaderWitness}:{}
 				});
 				await writeFile(join(dir,"comparison.json"),comparison,{flag: "wx"});
 				console.log(suite+" checked: "+sha256(comparison));
