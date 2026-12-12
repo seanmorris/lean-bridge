@@ -1,7 +1,34 @@
 /** @file A file installation or separately requested runtime is not evidence of resolving the component by name. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
 import test from "node:test";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkNamedNullInstall,namedNullWheelReport} from "../scripts/lib/successor-scripting-null-install.mjs";
+import {successorScriptingNullPositions} from "../scripts/lib/successor-scripting-null-positions.mjs";
+
+test("reopened HostNull uploads establish thirty positions, without substituting sibling installers",()=>{
+	const path="docs/evidence/successor-c601940/scripting-host-null-hosted.json";let bytes;
+	try
+	{bytes=readFileSync(new URL("../"+path,import.meta.url));}
+	catch(e)
+	{if(e.code!=="ENOENT")throw e;bytes=execFileSync("git",["show","HEAD:"+path]);}
+	assert.equal(sha256(bytes),"1240934f7863deb905896dc0122e15720db7180f71d1cb73a2dbde991a7b9476");
+	const r=JSON.parse(bytes),keys=successorScriptingNullPositions(r);
+	for(const host of ["python","ruby","perl"])assert.equal(keys.filter(k=>k.startsWith(host+"/host-null/")).length,10);
+	for(const alter of [
+		row=>{row.runs.python[1].resolution=row.runs.python[0].resolution;}
+		, row=>{row.runs.ruby.resolution=r.rows[0].runs.ruby.resolution;}
+		, row=>{row.runs.perl[0].resolution=r.rows[0].runs.perl[0].resolution;}
+		, row=>{row.resolver.packages.find(p=>p.role==="component").requires=[];}
+		, row=>{row.resolver.tools.pop();}
+	]) {
+		const bad=structuredClone(r),row=bad.rows[1];alter(row);
+		const {route,inputs,reviewSha,builds,runs,tools}=row;
+		row.comparison=sha256(canonicalJson({schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,route,inputs,reviewSha,builds,runs,tools}));
+		assert.throws(()=>successorScriptingNullPositions(bad));
+	}
+});
 
 test("pip selects one exact non-yanked wheel by requirement from the closed feed",()=>{
 	const file="host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",path="/feed/"+file,digest="a".repeat(64);
