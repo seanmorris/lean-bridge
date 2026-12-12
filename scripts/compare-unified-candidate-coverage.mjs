@@ -91,7 +91,7 @@ for(const [file,suite,category,run,positions] of [
 		const {lane,suite}=witValueUploads["--fields-wit-"+name];
 		return ["wit-"+name+"-fields-hosted.json","wit-"+name+"-fields","installed",lane.run,r=>verifiedWitSpecialPositions(r,lane,suite)];
 	})
-	, ...["subtype","fin-field","subtype-callback","fin-callback"].map(name=>{
+	, ...["subtype","fin-field","subtype-callback","fin-callback","fin-reply","recursive-field"].map(name=>{
 		const {lane,suite}=witValueUploads["--values-wit-"+name];
 		return ["wit-"+name+"-hosted.json","wit-"+name,"installed",lane.run,r=>verifiedWitSpecialPositions(r,lane,suite)];
 	})

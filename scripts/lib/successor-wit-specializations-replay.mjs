@@ -13,6 +13,8 @@ import {witContainerFields} from "./successor-wit-container-fields.mjs";
 import {directSubtypeWitSuite} from "./successor-wit-direct-subtype.mjs";
 import {finFieldWitSuite} from "./successor-wit-fin-field.mjs";
 import {witCheckedCallbackSuite} from "./successor-wit-checked-callbacks.mjs";
+import {witFinRepliesSuite} from "./successor-wit-fin-replies.mjs";
+import {witRecursiveFieldSuite} from "./successor-wit-recursive-field.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),scope="successor-installed-wit-specializations";
 export const witSpecialLane={...defaultsLane,verifier: "89c5ce377deb6bc34b2ce055d6042c8640ab776b",run: 48908016519,job: 150415874943,tag: "unified-specialized-wit",only: "specialized-wit",title: "Closed specializations in Wasmtime",execution: "Build both author routes twice and exercise the installed consumers after relocation",maxMiB: 180};
@@ -88,4 +90,10 @@ for(const [kind,title,run,job] of [
 ]) {
 	const only="values-wit-"+kind+"-callback",verifier="bfce2f623ae5b8b26f46eb6185db70fde3e27008";
 	witValueUploads["--"+only]={suite: witCheckedCallbackSuite(kind),lane: {...witSpecialLane,only,title,run,job,verifier,tag: "unified-"+only}};
+}
+for(const [only,suite,title,verifier,run,job] of [
+	["values-wit-fin-reply",witFinRepliesSuite,"Installed Wasmtime optional Fin callback replies","62771f5426d3333c56b91efed1bd561676ef2367",48920138233,150457003890]
+	, ["values-wit-recursive-field",witRecursiveFieldSuite,"Installed Wasmtime recursive record fields","73be2c60c24cc12e14279404f5ead165c2039006",48920311263,150457591825]
+]) {
+	witValueUploads["--"+only]={suite,lane: {...witSpecialLane,only,title,run,job,verifier,tag: "unified-"+only}};
 }

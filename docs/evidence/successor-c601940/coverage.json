@@ -10,11 +10,11 @@
     },
     "installed": {
       "baseline": 176,
-      "verifiedOnSuccessor": 156,
-      "withoutSuccessorMatch": 20
+      "verifiedOnSuccessor": 160,
+      "withoutSuccessorMatch": 16
     }
   },
-  "distinctPreviouslyOpen": 1110,
+  "distinctPreviouslyOpen": 1114,
   "pendingInstalledSuites": [],
   "pendingSdkSuites": [],
   "product": "c601940973e36c37c08b118f29538180f435b2ae",
@@ -265,6 +265,13 @@
       "run": 48916402824,
       "sha256": "41f9ade53a7650033a078b1a5731402765f6512a4893b88278c194c7bd3e110b"
     },
+    "wit-fin-reply-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48920138233,
+      "sha256": "6868000e7c0d645d99df0a4971c7ea840081b6a04eae22ab4955a2e8163d9ee0"
+    },
     "wit-fixed-fin-hosted.json": {
       "additional": 4,
       "category": "deployment",
@@ -285,6 +292,13 @@
       "positions": 24,
       "run": 48893306868,
       "sha256": "543e0415612a16d82b87703277885ca29198b99cd8393b98be1ef90625cc59f0"
+    },
+    "wit-recursive-field-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48920311263,
+      "sha256": "67847b78a95b10128b9946b989c74ccf9336647eaf4f9de104295ae87a513b1d"
     },
     "wit-recursive-sdk-hosted.json": {
       "additional": 12,
