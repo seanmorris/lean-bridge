@@ -424,6 +424,10 @@ This checks the test and caller sources, including the embedded requests where t
 
 For recursive callbacks, run `node scripts/replay-candidate-zend-recursive.mjs --repair "$PRODUCT" --preflight`. It reconstructs the two source trees from the repaired checkout and checks their reviewed interface, public callers and documentation against the [original recursive run](https://github.com/seanmorris/lean-bridge/actions/runs/48249962889/job/148117630959). Preflight is not an installed result. The repaired producer records four separate compiler calls; downstream qualification also requires independent npm and Composer installations and the unchanged Node and Chromium callers after relocation.
 
+The [repaired job](https://github.com/seanmorris/lean-bridge/actions/runs/49039832605/job/150843319986) and [independent Node and Chromium installations](zend-recursive-installs.json) qualify **12 cases**: recursive parameters, results and both callback directions, plus nested-alias callback inputs and returns, on both author routes. Every client ran 1,130 checks, including 388 rejections. npm supplied the runtime transitively; Composer supplied the PHP dependency. The same applications ran after the original installation path was removed.
+
+The [archive comparison](zend-recursive-package-delta.json) explains why the ZIP and tarball identities changed despite identical public behavior. On each route the PHP-header digest changed in the component manifest. Five other files carry the resulting component identity or manifest hash. All 22 runtime members, 62 other npm component members and 18 other Composer members are byte-identical, including the compiled extension. Reproduce the comparison with `node scripts/compare-recursive-zend-packages.mjs "$scratch/zend-delta.json"`.
+
 To exercise the downstream installer with an earlier package, point it to the upstream `php-wasm@0.1.0` tarball and an empty output path. It verifies the interpreter tarball's integrity, compares the actual relocated PHP results with the original job, and labels the output as historical:
 
 ```sh
@@ -556,6 +560,8 @@ The [variant-field job](https://github.com/seanmorris/lean-bridge/actions/runs/4
 The [Subtype job](https://github.com/seanmorris/lean-bridge/actions/runs/49039745289/job/150843038770) and [independent Wasmtime installs](wit-sites-subtype.json) verify direct Subtype arguments and results on both author routes. Each client ran 9,262 checks, including 1,042 rejections and 12 snapshot controls, at the installed path, after relocation, and with a different SDK at the original path. Callback and record-field positions are separate.
 
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
+
+The [bounded record-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49041338255/job/150848225559) and [fresh Wasmtime installs](wit-sites-fin-field.json) verify two field positions. Both author routes produced `fin-record-ok:2056` in all three installation stages, including after replacing the old SDK path.
 
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.
 
@@ -757,7 +763,7 @@ node scripts/reinstall-native-tariff-fields.mjs --repair "$scratch/native-functi
 
 The [repaired Tariff field receipt](native-tariff-fields.json) qualifies 30 additional positions. For both independent builds, a separate consumer installed each of the six SDKs and linked the field caller with CMake and pkg-config. The same binaries still found the intended libraries and produced the expected output after moving the SDK and after putting a different SDK at its old path. Repeating a build, linker or move does not add positions.
 
-## Java and Kotlin host workers
+## Recursive Java and Kotlin callbacks
 
 The separate recursive Maven job builds the original ordinary and reviewed authors twice at distinct paths on the repaired product. Run its fixture checks from that product checkout:
 
@@ -768,6 +774,14 @@ done
 ```
 
 The repaired job authenticates the third-party Maven feed before building. The downstream application names only the published component. The recursive and nested-alias positions need installed caller evidence; preflight and matching author builds do not count them.
+
+The independent installer resolves the component in an empty Maven project, compiles the original Java and Kotlin clients against that classpath, and checks the source locations of rejected recursive calls. Only the class files, resolved JARs and a `java.base` runtime enter the offline execution container. It runs the guide, the recursive caller and the structured-value program, moves the application, and runs all three again. To rehearse the installer against the historical archives, use the pinned JDK, Kotlin compiler and Maven feed described above:
+
+```sh
+node scripts/replay-candidate-jvm-recursive.mjs --install-control "$EARLIER_PRODUCT" "$scratch/jvm-control.json"
+```
+
+## Java and Kotlin host workers
 
 The repaired Maven producer runs the original offline-installed CLI and the original Java and Kotlin clients twice. Each pass builds three packages: the ordinary author project, a reviewed version of the same public API, and a second component with different behavior. It records the six CLI responses' cache policies, source and output directories, and the receipts found at those output paths. The comparison requires twelve distinct directories and the original reviewed API fingerprint. A rejected reviewed API must still fail without producing a package. To preflight the 22 pinned CLI, fixture and caller inputs, run `node scripts/run-candidate-jvm-workers.mjs --repair "$PRODUCT" --preflight`. Preflight does not qualify any worker position.
 

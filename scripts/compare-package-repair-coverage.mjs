@@ -53,6 +53,7 @@ import {installedRustWorkerInventory} from "./lib/repaired-rust-worker-installs.
 import {installedRubyWorkerInventory} from "./lib/repaired-ruby-worker-installs.mjs";
 import {installedPhpWorkerInventory} from "./lib/repaired-php-worker-inventory.mjs";
 import {installedZendWorkerInventory} from "./lib/repaired-zend-worker-installs.mjs";
+import {installedRecursiveZendInventory} from "./lib/repaired-zend-recursive-inventory.mjs";
 import {installedCpanWorkerInventory} from "./lib/repaired-cpan-worker-receipts.mjs";
 import {structuralNpmPositions} from "./lib/repaired-structural-npm-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
@@ -217,6 +218,7 @@ current.push(...await installedRustWorkerInventory(await bytes("rust-workers.jso
 current.push(...await installedRubyWorkerInventory(await bytes("ruby-workers.json"),new Set(current)));
 current.push(...await installedPhpWorkerInventory(await bytes("php-workers.json"),new Set(current)));
 current.push(...await installedZendWorkerInventory(await bytes("zend-workers.json"),new Set(current)));
+current.push(...await installedRecursiveZendInventory(await bytes("zend-recursive-installs.json"),new Set(current)));
 current.push(...await installedCpanWorkerInventory(await bytes("perl-worker-installs.json"),new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
