@@ -7,6 +7,9 @@ import {pairedOraclePositions} from "./successor-oracle-intersection.mjs";
 import {inspectProofControl} from "./successor-proof-control.mjs";
 import {jvmCorpusClaims} from "./successor-jvm-corpus.mjs";
 import {scriptedOracleClaims,scriptedReceiptPins} from "./successor-scripted-oracle-claims.mjs";
+import {witObjectLane,witObjectUpload} from "./successor-wit-object-lane.mjs";
+import {witObjectReportPositions} from "./successor-wit-object-reports.mjs";
+import {pythonOracleClaims} from "./successor-python-oracle.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -61,7 +64,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		if(summary.paired)assert.deepEqual(pairs.sort(),summary.paired);else assert.equal(pairs.length,summary.observedPositions);
 		for(const id of pairs)add(id,file);
 	}
-	const originalNative=await anchor("native-oracle-coverage.json"),scriptedOracle={ruby: 0,python311: 0,missing: ["CPython 3.12.16"]};
+	const originalNative=await anchor("native-oracle-coverage.json"),scriptedOracle={ruby: 0,python311: 0,python312: 0,missing: []};
+	const pyFile="python312-oracle-hosted.json",py=await read(pyFile,"7f36f8759ba82a44b0001c2fd863d9bdf0702c31a34a5da35290b7ef9672115b");
+	assert.deepEqual([py.scope,py.hosted.run,py.hosted.job,py.hosted.attempt,py.report.product,py.report.verifier],["authenticated-secondary-python-oracle",48927832406,150482540829,1,ledger.product,"2b70aca6bb592ddce5162755d3701372f7cf3727"]);
+	assert.equal(sha256(canonicalJson(py.report)),py.original);
+	const pyIds=await pythonOracleClaims(py.report);assert.deepEqual(pyIds,py.report.positions);
 	for(const route of ["ordinary-source","reviewed-ir"])
 	{
 		const active=[],original=[],files=[];
@@ -73,8 +80,23 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		}
 		const claims=scriptedOracleClaims(active,original,route);
 		for(const id of claims.ruby)for(const file of files)add(id,file);
+		const selected=pyIds.filter(id=>id.split("/")[2]===route);assert.deepEqual(selected,claims.python311);
+		for(const id of selected)for(const file of [...files,pyFile])add(id,file);
+		scriptedOracle.python312+=selected.length;
 		scriptedOracle.ruby+=claims.ruby.length;scriptedOracle.python311+=claims.python311.length;
 	}
+	const witFile="wit-objects-hosted.json",wit=await read(witFile,"53161fca7896c0ad59c09942189a1d108ca58ae1cff23e685d635654e6e8262a");
+	assert.deepEqual([wit.scope,wit.product,wit.verifier,wit.hosted.run,wit.hosted.job,wit.hosted.attempt],["exact-successor-installed-wit-objects",ledger.product,witObjectLane.verifier,witObjectLane.run,witObjectLane.job,1]);
+	for(const [key,value] of Object.entries(witObjectUpload))assert.equal(wit.hosted[key],value);
+	const witIds=[];
+	for(const suite of ["exchange","meters"])
+	{
+		const s=wit.suites[suite];assert.equal(sha256(canonicalJson(s.client)),s.independent);
+		assert.deepEqual(Object.keys(s.archives).sort(),Object.keys(s.author.rows).sort());
+		for(const [route,a] of Object.entries(s.archives))assert.deepEqual([a.archive,a.receipt],[s.client.packages[route].archive,s.author.rows[route].receipt]);
+		assert.deepEqual(s.positions,await witObjectReportPositions(suite,s.author,s.author,s.client,s.client,"--successor"));witIds.push(...s.positions);
+	}
+	assert.deepEqual(wit.positions,witIds.sort());for(const id of witIds)add(id,witFile);
 	const jvmFile="jvm-corpus-hosted.json",jvm=await read(jvmFile,"5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df");
 	assert.equal(jvm.product,ledger.product);
 	assert.deepEqual([jvm.hosted.upload,jvm.hosted.bytes,jvm.hosted.digest],[16595554250,633201073,"sha256:efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"]);

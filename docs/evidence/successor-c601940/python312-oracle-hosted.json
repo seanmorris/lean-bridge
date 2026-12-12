@@ -1,0 +1,2281 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 5039,
+    "digest": "sha256:229a3059432491aa52bddc841e3348f8d50f6eedae137fbb3d54c47da83e889c",
+    "id": 16596915135,
+    "job": 150482540829,
+    "log": "ba05a496066dd201272a605c060e23af854fa27fcf5ef172bcb9378fb54701a1",
+    "run": 48927832406
+  },
+  "original": "6cfd46c58a062b4b69c6891a564448949b6e08cb7e309703ef225317aad5fa4e",
+  "report": {
+    "positions": [
+      "python/array/ordinary-source/field",
+      "python/array/ordinary-source/parameter",
+      "python/array/ordinary-source/result",
+      "python/array/reviewed-ir/field",
+      "python/array/reviewed-ir/parameter",
+      "python/array/reviewed-ir/result",
+      "python/bool/ordinary-source/field",
+      "python/bool/ordinary-source/parameter",
+      "python/bool/ordinary-source/result",
+      "python/bool/reviewed-ir/field",
+      "python/bool/reviewed-ir/parameter",
+      "python/bool/reviewed-ir/result",
+      "python/bytes/ordinary-source/parameter",
+      "python/bytes/ordinary-source/result",
+      "python/bytes/reviewed-ir/parameter",
+      "python/bytes/reviewed-ir/result",
+      "python/float32/ordinary-source/parameter",
+      "python/float32/ordinary-source/result",
+      "python/float32/reviewed-ir/parameter",
+      "python/float32/reviewed-ir/result",
+      "python/float64/ordinary-source/parameter",
+      "python/float64/ordinary-source/result",
+      "python/float64/reviewed-ir/parameter",
+      "python/float64/reviewed-ir/result",
+      "python/int/ordinary-source/field",
+      "python/int/ordinary-source/parameter",
+      "python/int/ordinary-source/result",
+      "python/int/reviewed-ir/field",
+      "python/int/reviewed-ir/parameter",
+      "python/int/reviewed-ir/result",
+      "python/int16/ordinary-source/parameter",
+      "python/int16/ordinary-source/result",
+      "python/int16/reviewed-ir/parameter",
+      "python/int16/reviewed-ir/result",
+      "python/int32/ordinary-source/parameter",
+      "python/int32/ordinary-source/result",
+      "python/int32/reviewed-ir/parameter",
+      "python/int32/reviewed-ir/result",
+      "python/int64/ordinary-source/parameter",
+      "python/int64/ordinary-source/result",
+      "python/int64/reviewed-ir/parameter",
+      "python/int64/reviewed-ir/result",
+      "python/int8/ordinary-source/parameter",
+      "python/int8/ordinary-source/result",
+      "python/int8/reviewed-ir/parameter",
+      "python/int8/reviewed-ir/result",
+      "python/nat/ordinary-source/field",
+      "python/nat/ordinary-source/parameter",
+      "python/nat/ordinary-source/result",
+      "python/nat/reviewed-ir/field",
+      "python/nat/reviewed-ir/parameter",
+      "python/nat/reviewed-ir/result",
+      "python/record/ordinary-source/parameter",
+      "python/record/ordinary-source/result",
+      "python/record/reviewed-ir/parameter",
+      "python/record/reviewed-ir/result",
+      "python/string/ordinary-source/field",
+      "python/string/ordinary-source/parameter",
+      "python/string/ordinary-source/result",
+      "python/string/reviewed-ir/field",
+      "python/string/reviewed-ir/parameter",
+      "python/string/reviewed-ir/result",
+      "python/uint16/ordinary-source/parameter",
+      "python/uint16/ordinary-source/result",
+      "python/uint16/reviewed-ir/parameter",
+      "python/uint16/reviewed-ir/result",
+      "python/uint32/ordinary-source/parameter",
+      "python/uint32/ordinary-source/result",
+      "python/uint32/reviewed-ir/parameter",
+      "python/uint32/reviewed-ir/result",
+      "python/uint64/ordinary-source/parameter",
+      "python/uint64/ordinary-source/result",
+      "python/uint64/reviewed-ir/parameter",
+      "python/uint64/reviewed-ir/result",
+      "python/uint8/ordinary-source/parameter",
+      "python/uint8/ordinary-source/result",
+      "python/uint8/reviewed-ir/parameter",
+      "python/uint8/reviewed-ir/result",
+      "python/unit/ordinary-source/parameter",
+      "python/unit/ordinary-source/result",
+      "python/unit/reviewed-ir/parameter",
+      "python/unit/reviewed-ir/result"
+    ],
+    "product": "c601940973e36c37c08b118f29538180f435b2ae",
+    "results": {
+      "shop-ordinary-source": {
+        "archive": "78ed058cc0f147366e3f020762ffe20af7fe0a0a7cd268837dd72f8f18d3309b",
+        "caller": "0f01743b89670a19a37ad7c4c12de3e1498c7a80d2eaed3c0cede8f8eb020f5a",
+        "installed": {
+          "module": "lib/python3.12/site-packages/lean_shop/__init__.py",
+          "observation": "04e6afa4174c00c7530377b57fd0f8ee07273b9a12c8ff5a0dfff98ab1cfe240"
+        },
+        "observed": {
+          "hostVersion": "3.12.16",
+          "module": "lean_shop",
+          "profile": "python",
+          "results": [
+            {
+              "id": "shop/dependency",
+              "independentCopy": false,
+              "observed": {
+                "integer": "20"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/exact-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "3133166644239457520075258132149873147739892747142151341152700449851861723914672370546480435804992675022670320143317788513962720314557380821789708263554095833837870929631129995021084770403151154943284210035567838679128956518193138237017004053033759852490423726117411112213852146220355827343403933350794087020060816930645363357840716890570782821798738360298470407909080089329177075047917199603142646625081506679655874458954713743303490202263435617918489425300567124047025251185025281005001551653098916264808652309950849108235799045641390477511564275500970253663955478539104376650677994901237034354587787023476583851071419517739736832477195506140262825866308502810593094606939507053034020025586455239764909258110856125374352044721477406379948371540198834655382813320493402271752818652839374664549348862970603551195669807184184717963079006368890187063348636845321848022238837024759469151714927131464448964141893137708748410780125028569322191343699915705344397290419671550801759179699387988272398407605323874453155349602366977750534987211419358299496652422704665539715239119890654738458560952371007322779850732622445155235235789413568945572016932944309378257709003907240401569180019649474533394808762345214100308270731414125021209462571011"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/signed-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190343"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/text",
+              "independentCopy": false,
+              "observed": {
+                "string": "a\u0000λ🌿/end"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/empty-text",
+              "independentCopy": false,
+              "observed": {
+                "string": "/"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "integer": "1"
+                  },
+                  {
+                    "integer": "0"
+                  },
+                  {
+                    "integer": "42"
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/empty-array",
+              "independentCopy": false,
+              "observed": {
+                "array": []
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/nested-array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "array": [
+                      {
+                        "integer": "3"
+                      }
+                    ]
+                  },
+                  {
+                    "array": []
+                  },
+                  {
+                    "array": [
+                      {
+                        "integer": "1"
+                      },
+                      {
+                        "integer": "2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/record",
+              "independentCopy": true,
+              "observed": {
+                "fields": {
+                  "active": {
+                    "bool": false
+                  },
+                  "batches": {
+                    "array": [
+                      {
+                        "array": []
+                      },
+                      {
+                        "array": [
+                          {
+                            "integer": "1"
+                          },
+                          {
+                            "integer": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "credit": {
+                    "integer": "-8"
+                  },
+                  "label": {
+                    "string": "basket\u0000λ"
+                  },
+                  "units": {
+                    "integer": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190337"
+                  }
+                },
+                "record": "Basket"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/u64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/i64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "9223372036854775807"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/bool",
+              "independentCopy": false,
+              "observed": {
+                "bool": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/unit",
+              "independentCopy": false,
+              "observed": {
+                "unit": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": [
+                  65,
+                  128,
+                  255,
+                  0
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/empty-bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": []
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/negative-nat",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/overflow-u32",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/bool-as-number",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/bad-nested",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/bad-record",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/wrong-bytes",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/wrong-boolean",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/overflow-u64",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/uint8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/uint8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/uint16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/uint16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/int8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "127"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/int8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/int16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "32767"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/int16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/int32-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "2147483647"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/int32-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int32-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int32-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/float32-finite",
+              "independentCopy": false,
+              "observed": {
+                "float32": "3217031168"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2147483648"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2147483649"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-largest",
+              "independentCopy": false,
+              "observed": {
+                "float32": "4286578687"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "4286578688"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2139095040"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-nan",
+              "independentCopy": false,
+              "observed": {
+                "float32": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/float32-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/float64-finite",
+              "independentCopy": false,
+              "observed": {
+                "float64": "13832806255468478464"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9223372036854775808"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9223372036854775809"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-largest",
+              "independentCopy": false,
+              "observed": {
+                "float64": "18442240474082181119"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "18442240474082181120"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9218868437227405312"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-nan",
+              "independentCopy": false,
+              "observed": {
+                "float64": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/float64-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            }
+          ],
+          "schemaVersion": 1
+        },
+        "oracle": "33312a158f315152c2d11b10d114224f79ead443b83830b9e22c630d56d7e38e",
+        "primary": "07d6395fc43861d7b702697f1ca0e37100c518b55e5bb06296a95619a6fad549",
+        "relocated": "04e6afa4174c00c7530377b57fd0f8ee07273b9a12c8ff5a0dfff98ab1cfe240",
+        "request": "4e0278b56112a9bccbf147d7238c57bfd90ea6829ccd762a7ae8704ff1f6a2b9",
+        "upload": 16565998626
+      },
+      "shop-reviewed-ir": {
+        "archive": "d6b83e8d10289a4f0b23699d30cd4a0a18c61eab7acab5880a08cb875b0c6c5f",
+        "caller": "0f01743b89670a19a37ad7c4c12de3e1498c7a80d2eaed3c0cede8f8eb020f5a",
+        "installed": {
+          "module": "lib/python3.12/site-packages/lean_shop/__init__.py",
+          "observation": "04e6afa4174c00c7530377b57fd0f8ee07273b9a12c8ff5a0dfff98ab1cfe240"
+        },
+        "observed": {
+          "hostVersion": "3.12.16",
+          "module": "lean_shop",
+          "profile": "python",
+          "results": [
+            {
+              "id": "shop/dependency",
+              "independentCopy": false,
+              "observed": {
+                "integer": "20"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/exact-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "3133166644239457520075258132149873147739892747142151341152700449851861723914672370546480435804992675022670320143317788513962720314557380821789708263554095833837870929631129995021084770403151154943284210035567838679128956518193138237017004053033759852490423726117411112213852146220355827343403933350794087020060816930645363357840716890570782821798738360298470407909080089329177075047917199603142646625081506679655874458954713743303490202263435617918489425300567124047025251185025281005001551653098916264808652309950849108235799045641390477511564275500970253663955478539104376650677994901237034354587787023476583851071419517739736832477195506140262825866308502810593094606939507053034020025586455239764909258110856125374352044721477406379948371540198834655382813320493402271752818652839374664549348862970603551195669807184184717963079006368890187063348636845321848022238837024759469151714927131464448964141893137708748410780125028569322191343699915705344397290419671550801759179699387988272398407605323874453155349602366977750534987211419358299496652422704665539715239119890654738458560952371007322779850732622445155235235789413568945572016932944309378257709003907240401569180019649474533394808762345214100308270731414125021209462571011"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/signed-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190343"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/text",
+              "independentCopy": false,
+              "observed": {
+                "string": "a\u0000λ🌿/end"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/empty-text",
+              "independentCopy": false,
+              "observed": {
+                "string": "/"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "integer": "1"
+                  },
+                  {
+                    "integer": "0"
+                  },
+                  {
+                    "integer": "42"
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/empty-array",
+              "independentCopy": false,
+              "observed": {
+                "array": []
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/nested-array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "array": [
+                      {
+                        "integer": "3"
+                      }
+                    ]
+                  },
+                  {
+                    "array": []
+                  },
+                  {
+                    "array": [
+                      {
+                        "integer": "1"
+                      },
+                      {
+                        "integer": "2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/record",
+              "independentCopy": true,
+              "observed": {
+                "fields": {
+                  "active": {
+                    "bool": false
+                  },
+                  "batches": {
+                    "array": [
+                      {
+                        "array": []
+                      },
+                      {
+                        "array": [
+                          {
+                            "integer": "1"
+                          },
+                          {
+                            "integer": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "credit": {
+                    "integer": "-8"
+                  },
+                  "label": {
+                    "string": "basket\u0000λ"
+                  },
+                  "units": {
+                    "integer": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190337"
+                  }
+                },
+                "record": "Basket"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/u64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/i64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "9223372036854775807"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/bool",
+              "independentCopy": false,
+              "observed": {
+                "bool": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/unit",
+              "independentCopy": false,
+              "observed": {
+                "unit": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": [
+                  65,
+                  128,
+                  255,
+                  0
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/empty-bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": []
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/negative-nat",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/overflow-u32",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/bool-as-number",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/bad-nested",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/bad-record",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/wrong-bytes",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/wrong-boolean",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/overflow-u64",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/uint8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/uint8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/uint16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/uint16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/uint16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/int8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "127"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/int8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/int16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "32767"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/int16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/int32-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "2147483647"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/int32-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int32-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "shop/int32-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/float32-finite",
+              "independentCopy": false,
+              "observed": {
+                "float32": "3217031168"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2147483648"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2147483649"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-largest",
+              "independentCopy": false,
+              "observed": {
+                "float32": "4286578687"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "4286578688"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2139095040"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float32-nan",
+              "independentCopy": false,
+              "observed": {
+                "float32": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/float32-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "shop/float64-finite",
+              "independentCopy": false,
+              "observed": {
+                "float64": "13832806255468478464"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9223372036854775808"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9223372036854775809"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-largest",
+              "independentCopy": false,
+              "observed": {
+                "float64": "18442240474082181119"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "18442240474082181120"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9218868437227405312"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "shop/float64-nan",
+              "independentCopy": false,
+              "observed": {
+                "float64": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "shop/float64-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            }
+          ],
+          "schemaVersion": 1
+        },
+        "oracle": "33312a158f315152c2d11b10d114224f79ead443b83830b9e22c630d56d7e38e",
+        "primary": "3666a5e3f5121a18ff36edec506cdaf78cb49f7c2174ef38f2882918fe1f8726",
+        "relocated": "04e6afa4174c00c7530377b57fd0f8ee07273b9a12c8ff5a0dfff98ab1cfe240",
+        "request": "4e0278b56112a9bccbf147d7238c57bfd90ea6829ccd762a7ae8704ff1f6a2b9",
+        "upload": 16567512916
+      },
+      "telemetry-ordinary-source": {
+        "archive": "fcf2b9c39ccbe6283e85da62b7b63ada105099dc4f29cfa4ab69d24e6a03b5dd",
+        "caller": "0f01743b89670a19a37ad7c4c12de3e1498c7a80d2eaed3c0cede8f8eb020f5a",
+        "installed": {
+          "module": "lib/python3.12/site-packages/lean_telemetry/__init__.py",
+          "observation": "028f54338fe19c03f19b203a50a26c16c73ebbfb89a27642d922cf01acc90e05"
+        },
+        "observed": {
+          "hostVersion": "3.12.16",
+          "module": "lean_telemetry",
+          "profile": "python",
+          "results": [
+            {
+              "id": "telemetry/dependency",
+              "independentCopy": false,
+              "observed": {
+                "integer": "27"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/exact-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190340"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/signed-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190329"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/text",
+              "independentCopy": false,
+              "observed": {
+                "string": "end:a\u0000λ🌿"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/empty-text",
+              "independentCopy": false,
+              "observed": {
+                "string": ":"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "integer": "1"
+                  },
+                  {
+                    "integer": "0"
+                  },
+                  {
+                    "integer": "42"
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/empty-array",
+              "independentCopy": false,
+              "observed": {
+                "array": []
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/nested-array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "array": [
+                      {
+                        "integer": "2"
+                      },
+                      {
+                        "integer": "1"
+                      }
+                    ]
+                  },
+                  {
+                    "array": []
+                  },
+                  {
+                    "array": [
+                      {
+                        "integer": "3"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/record",
+              "independentCopy": true,
+              "observed": {
+                "fields": {
+                  "bias": {
+                    "integer": "-6"
+                  },
+                  "counter": {
+                    "integer": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190338"
+                  },
+                  "samples": {
+                    "array": [
+                      {
+                        "array": [
+                          {
+                            "integer": "2"
+                          },
+                          {
+                            "integer": "1"
+                          }
+                        ]
+                      },
+                      {
+                        "array": []
+                      }
+                    ]
+                  },
+                  "title": {
+                    "string": "frame\u0000λ"
+                  },
+                  "valid": {
+                    "bool": false
+                  }
+                },
+                "record": "Frame"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/u64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/i64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-9223372036854775808"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/bool",
+              "independentCopy": false,
+              "observed": {
+                "bool": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/unit",
+              "independentCopy": false,
+              "observed": {
+                "unit": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": [
+                  65,
+                  128,
+                  255,
+                  0
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/empty-bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": []
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/negative-nat",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/overflow-u32",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/bool-as-number",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/bad-nested",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/bad-record",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/wrong-bytes",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/wrong-boolean",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/overflow-u64",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/uint8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/uint8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "2"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/uint16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/uint16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "2"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/int8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-128"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/int8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/int16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-32768"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/int16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/int32-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-2147483648"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/int32-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int32-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int32-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/float32-finite",
+              "independentCopy": false,
+              "observed": {
+                "float32": "1061158912"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2147483648"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float32": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-largest",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2130706431"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2139095040"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "4286578688"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-nan",
+              "independentCopy": false,
+              "observed": {
+                "float32": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/float32-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/float64-finite",
+              "independentCopy": false,
+              "observed": {
+                "float64": "4604930618986332160"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9223372036854775808"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float64": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-largest",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9214364837600034815"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9218868437227405312"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "18442240474082181120"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-nan",
+              "independentCopy": false,
+              "observed": {
+                "float64": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/float64-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            }
+          ],
+          "schemaVersion": 1
+        },
+        "oracle": "57d693058655afd6a8f11f0b29e444fefd567ea7904a138caa05e7a7c3cf4d9f",
+        "primary": "dc67639b0081c63839cb527db72463b3d66d784a0c4da5e7a315929f3299554b",
+        "relocated": "028f54338fe19c03f19b203a50a26c16c73ebbfb89a27642d922cf01acc90e05",
+        "request": "ac47dac682a2025c4c9a64f23bd798f05383d81608dfb1cece0c776b86db5de9",
+        "upload": 16568440118
+      },
+      "telemetry-reviewed-ir": {
+        "archive": "f14d45865a2e4d09cb00b884af6c2f0649bd90059b8c2b23a61211de033edf5d",
+        "caller": "0f01743b89670a19a37ad7c4c12de3e1498c7a80d2eaed3c0cede8f8eb020f5a",
+        "installed": {
+          "module": "lib/python3.12/site-packages/lean_telemetry/__init__.py",
+          "observation": "028f54338fe19c03f19b203a50a26c16c73ebbfb89a27642d922cf01acc90e05"
+        },
+        "observed": {
+          "hostVersion": "3.12.16",
+          "module": "lean_telemetry",
+          "profile": "python",
+          "results": [
+            {
+              "id": "telemetry/dependency",
+              "independentCopy": false,
+              "observed": {
+                "integer": "27"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/exact-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190340"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/signed-large",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190329"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/text",
+              "independentCopy": false,
+              "observed": {
+                "string": "end:a\u0000λ🌿"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/empty-text",
+              "independentCopy": false,
+              "observed": {
+                "string": ":"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "integer": "1"
+                  },
+                  {
+                    "integer": "0"
+                  },
+                  {
+                    "integer": "42"
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/empty-array",
+              "independentCopy": false,
+              "observed": {
+                "array": []
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/nested-array",
+              "independentCopy": false,
+              "observed": {
+                "array": [
+                  {
+                    "array": [
+                      {
+                        "integer": "2"
+                      },
+                      {
+                        "integer": "1"
+                      }
+                    ]
+                  },
+                  {
+                    "array": []
+                  },
+                  {
+                    "array": [
+                      {
+                        "integer": "3"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/record",
+              "independentCopy": true,
+              "observed": {
+                "fields": {
+                  "bias": {
+                    "integer": "-6"
+                  },
+                  "counter": {
+                    "integer": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190338"
+                  },
+                  "samples": {
+                    "array": [
+                      {
+                        "array": [
+                          {
+                            "integer": "2"
+                          },
+                          {
+                            "integer": "1"
+                          }
+                        ]
+                      },
+                      {
+                        "array": []
+                      }
+                    ]
+                  },
+                  "title": {
+                    "string": "frame\u0000λ"
+                  },
+                  "valid": {
+                    "bool": false
+                  }
+                },
+                "record": "Frame"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/u64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/i64-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-9223372036854775808"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/bool",
+              "independentCopy": false,
+              "observed": {
+                "bool": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/unit",
+              "independentCopy": false,
+              "observed": {
+                "unit": true
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": [
+                  65,
+                  128,
+                  255,
+                  0
+                ]
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/empty-bytes",
+              "independentCopy": false,
+              "observed": {
+                "bytes": []
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/negative-nat",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/overflow-u32",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/bool-as-number",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/bad-nested",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/bad-record",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/wrong-bytes",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/wrong-boolean",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/overflow-u64",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/uint8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/uint8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "2"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/uint16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/uint16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "2"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/uint16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/int8-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-128"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/int8-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int8-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int8-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/int16-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-32768"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/int16-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int16-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int16-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/int32-wrap",
+              "independentCopy": false,
+              "observed": {
+                "integer": "-2147483648"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/int32-zero",
+              "independentCopy": false,
+              "observed": {
+                "integer": "1"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int32-below",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "exception": "ValueError",
+              "id": "telemetry/int32-above",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/float32-finite",
+              "independentCopy": false,
+              "observed": {
+                "float32": "1061158912"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2147483648"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float32": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-largest",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2130706431"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "2139095040"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float32": "4286578688"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float32-nan",
+              "independentCopy": false,
+              "observed": {
+                "float32": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/float32-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            },
+            {
+              "id": "telemetry/float64-finite",
+              "independentCopy": false,
+              "observed": {
+                "float64": "4604930618986332160"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-negative-zero",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9223372036854775808"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-subnormal",
+              "independentCopy": false,
+              "observed": {
+                "float64": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-largest",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9214364837600034815"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-positive-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "9218868437227405312"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-negative-infinity",
+              "independentCopy": false,
+              "observed": {
+                "float64": "18442240474082181120"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "telemetry/float64-nan",
+              "independentCopy": false,
+              "observed": {
+                "float64": "nan"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "TypeError",
+              "id": "telemetry/float64-wrong-type",
+              "recovered": true,
+              "status": "rejected-as-expected"
+            }
+          ],
+          "schemaVersion": 1
+        },
+        "oracle": "57d693058655afd6a8f11f0b29e444fefd567ea7904a138caa05e7a7c3cf4d9f",
+        "primary": "e8448d95b6139deb26ff958860f1fc65414cf33ef5ee65192568c0e354ab857c",
+        "relocated": "028f54338fe19c03f19b203a50a26c16c73ebbfb89a27642d922cf01acc90e05",
+        "request": "ac47dac682a2025c4c9a64f23bd798f05383d81608dfb1cece0c776b86db5de9",
+        "upload": 16566129636
+      }
+    },
+    "scope": "installed-successor-python312-oracle",
+    "verifier": "2b70aca6bb592ddce5162755d3701372f7cf3727",
+    "version": "CPython 3.12.16"
+  },
+  "scope": "authenticated-secondary-python-oracle"
+}
