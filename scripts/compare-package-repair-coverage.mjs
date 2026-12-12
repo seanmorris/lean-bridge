@@ -6,6 +6,7 @@ import {fileURLToPath} from "node:url";
 import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlementCases} from "./lib/workshop-package-repair-observations.mjs";
+import {workshopIoCases} from "./lib/repaired-workshop-io.mjs";
 import {repairedPortableReceipts,verifiedPortableRepairCases} from "./lib/repaired-portable-receipts.mjs";
 import {repairedProofControlPositions} from "./lib/repaired-proof-control.mjs";
 import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
@@ -36,6 +37,8 @@ const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.ur
 const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
+const io=await readFile(new URL("workshop-immediate-io.json",evidence));assert.equal(sha256(io),"ab94929a6e8f0bdf38bb768c6af81c13287320413cd2cc56d1e04bc331bc97d6");
+const immediate=JSON.parse(io),ioIds=workshopIoCases(raw,immediate);assert.deepEqual(immediate.positions,ioIds);current.push(...ioIds);
 const directRaw=await bytes("direct-callable-sites.json"),direct=JSON.parse(directRaw),directIds=[],priorDirect=await bytes("../successor-c601940/direct-callable-sites.json");
 assert.equal(sha256(directRaw),"d19c6ea859e9c4026a98387fb6bd52c326bbc4b39662fde2fcb6fcd4255ba4d5");
 assert.equal(direct.scope,"installed-repaired-direct-callable-sites");assert.deepEqual(Object.keys(direct.cases).sort(),Object.keys(repairedDirectParents).sort());

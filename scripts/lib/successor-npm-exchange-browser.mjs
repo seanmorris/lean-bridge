@@ -21,8 +21,9 @@ import {installSuccessorNpmSetByName} from "./successor-npm-name-install.mjs";
  * @param options.engines - Original observations to compare per engine and execution context.
  * @param [options.workshop] - Run the thread-enabled host object fixture, with its dedicated worker and public entry point.
  * @param [options.delivery] - Explicit delivery caller directory and expected observations for a consumer-only Workshop run.
+ * @param [options.resolveSource] - Resolve verifier-owned public programs to their files, before their digests are checked.
  */
-export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false,delivery})
+export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,engines,workshop=false,delivery,resolveSource})
 {
 	if(delivery)assert.equal(workshop,true);
 	const req=createRequire(join(cwd,"package.json")),pw=req("playwright"),{build}=await import(pathToFileURL(req.resolve("vite")).href);
@@ -38,7 +39,8 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 			const originals={};
 			for(const [name,path] of Object.entries(files))
 			{
-				const bytes=await readFile(delivery?join(delivery.directory,path):join(cwd,"tests/fixtures",path));originals[name]=sha256(bytes);await writeFile(join(app,name),bytes,{flag: "wx"});
+				const src=resolveSource?resolveSource(path):delivery?join(delivery.directory,path):join(cwd,"tests/fixtures",path);
+				const bytes=await readFile(src);originals[name]=sha256(bytes);await writeFile(join(app,name),bytes,{flag: "wx"});
 			}
 			assert.deepEqual(originals,report.sourceHashes);
 			const entry=react?(workshop?"object-react.mjs":"page.mjs"):"plain.mjs";

@@ -13,6 +13,14 @@ node scripts/replay-candidate-workshop-objects.mjs --successor "$PRODUCT" \
 
 Keep results for this product separate from the [c601940 inventory](../successor-c601940/README.md). The source repair alone does not certify any previously counted downstream package on the new revision.
 
+The [immediate IO receipt](workshop-immediate-io.json) reuses the exact Workshop uploads to qualify ten previously unobserved signatures. `Workshop.identity : Box → IO Box` synchronously calls an application-owned object. Node, strict TypeScript, browser JavaScript, a mounted React component and a dedicated worker each checked effect order, the original thrown exception, refusal of a foreign object, and recovery on the same binding. The browser clients ran in Chromium, Firefox, and WebKit. Every application moved after installation and ran again, on both builds of both author routes. This is not evidence for a typed `EIO` payload or a new task operation.
+
+To repeat the check, use the Node, TypeScript, Playwright and browser toolchain from the original Workshop receipt. No Lean compilation or new hosted producer is needed:
+
+```sh
+node scripts/replay-repaired-workshop-io.mjs "$PRODUCT" "$scratch/workshop-io.json"
+```
+
 The [successful repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/48958990920/job/150583544539) and [independent receipt](npm-workshop-objects-hosted.json) establish **40 installed host-object cases**: parameter, result, callback parameter and callback result on both routes across all five npm hosts. Both authoring routes shipped the same runtime, but distinct components. Run `node scripts/compare-package-repair-coverage.mjs` to separate cases verified only on the earlier product, only on the repair, on both, or on neither. The earlier compiler-only controls are also reported separately.
 
 The [downstream task job](https://github.com/seanmorris/lean-bridge/actions/runs/48960206913/job/150587413050) used those four original handoffs without rebuilding Lean. It exercised pending tasks, cancellation, late replies, recovery, and React unmount. The [independent receipt](workshop-settlements-hosted.json) adds **20 task and cancellation cases**, for 60 installed cases on the repaired product. It verifies the hosted browser observations and independently repeats the relocated Node and TypeScript calls and React dependency installation. To reproduce it, choose a fresh output path:

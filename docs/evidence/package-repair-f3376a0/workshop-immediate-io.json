@@ -1,0 +1,3291 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 3310840,
+    "conclusion": "success",
+    "digest": "sha256:f79ac9836b5eb273a4f71f54d6280865f94f4c25d8ae1bad0227bfcd25293dbc",
+    "job": 150583544539,
+    "run": 48958990920,
+    "upload": 16610168510
+  },
+  "parent": "ecb3b1ba6a4828d435f6b7c9579bad6a2ea043abdb096c29d9b6bdfa26224c1d",
+  "positions": [
+    "browser-javascript/io/ordinary-source/signature",
+    "browser-javascript/io/reviewed-ir/signature",
+    "browser-react/io/ordinary-source/signature",
+    "browser-react/io/reviewed-ir/signature",
+    "browser-worker/io/ordinary-source/signature",
+    "browser-worker/io/reviewed-ir/signature",
+    "node-javascript/io/ordinary-source/signature",
+    "node-javascript/io/reviewed-ir/signature",
+    "node-typescript/io/ordinary-source/signature",
+    "node-typescript/io/reviewed-ir/signature"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "rows": [
+    {
+      "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+      "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+      "named": {
+        "browsers": {
+          "plain": {
+            "assets": [
+              "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+            ],
+            "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                  "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "react": {
+            "assets": [
+              "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+            ],
+            "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [
+              {
+                "archive": "framework/react-19.2.8.tgz",
+                "name": "react",
+                "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/react-dom-19.2.8.tgz",
+                "name": "react-dom",
+                "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/scheduler-0.27.0.tgz",
+                "name": "scheduler",
+                "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "version": "0.27.0"
+              }
+            ],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0",
+                "react": "19.2.8",
+                "react-dom": "19.2.8"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                  "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                  "version": "1.0.0"
+                },
+                "react": {
+                  "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "dependencies": {},
+                  "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                  "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                  "version": "19.2.8"
+                },
+                "react-dom": {
+                  "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "dependencies": {
+                    "scheduler": "^0.27.0"
+                  },
+                  "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                  "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                  "version": "19.2.8"
+                },
+                "scheduler": {
+                  "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "dependencies": {},
+                  "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                  "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                  "version": "0.27.0"
+                }
+              }
+            }
+          }
+        },
+        "node": {
+          "emitted": "3db4951738eb7cff491db844ff2dbecd94b4a06d84b524a84d899f59b6489549",
+          "node": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          },
+          "relocated": true,
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "typed": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          }
+        },
+        "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797"
+      },
+      "pass": "first",
+      "publicIr": "6d39499182b4e34d831009767fb401500a9f0156f45c03ac4481e30788d59803",
+      "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+      "restoredReact": {
+        "framework": [
+          {
+            "archive": "framework/react-19.2.8.tgz",
+            "name": "react",
+            "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/react-dom-19.2.8.tgz",
+            "name": "react-dom",
+            "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/scheduler-0.27.0.tgz",
+            "name": "scheduler",
+            "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+            "version": "0.27.0"
+          }
+        ],
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0",
+            "react": "19.2.8",
+            "react-dom": "19.2.8"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+              "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+              "version": "1.0.0"
+            },
+            "react": {
+              "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+              "dependencies": {},
+              "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+              "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+              "version": "19.2.8"
+            },
+            "react-dom": {
+              "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+              "dependencies": {
+                "scheduler": "^0.27.0"
+              },
+              "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+              "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+              "version": "19.2.8"
+            },
+            "scheduler": {
+              "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+              "dependencies": {},
+              "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+              "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+              "version": "0.27.0"
+            }
+          }
+        }
+      },
+      "route": "ordinary",
+      "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+      "site": {
+        "effect": "IO",
+        "members": [
+          "LeanBridge.Host.Javascript.Box.identity"
+        ],
+        "name": "identity",
+        "resultMode": "value",
+        "source": "Workshop.identity"
+      }
+    },
+    {
+      "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+      "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+      "named": {
+        "browsers": {
+          "plain": {
+            "assets": [
+              "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+            ],
+            "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                  "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "react": {
+            "assets": [
+              "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+            ],
+            "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [
+              {
+                "archive": "framework/react-19.2.8.tgz",
+                "name": "react",
+                "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/react-dom-19.2.8.tgz",
+                "name": "react-dom",
+                "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/scheduler-0.27.0.tgz",
+                "name": "scheduler",
+                "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "version": "0.27.0"
+              }
+            ],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0",
+                "react": "19.2.8",
+                "react-dom": "19.2.8"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                  "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                  "version": "1.0.0"
+                },
+                "react": {
+                  "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "dependencies": {},
+                  "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                  "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                  "version": "19.2.8"
+                },
+                "react-dom": {
+                  "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "dependencies": {
+                    "scheduler": "^0.27.0"
+                  },
+                  "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                  "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                  "version": "19.2.8"
+                },
+                "scheduler": {
+                  "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "dependencies": {},
+                  "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                  "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                  "version": "0.27.0"
+                }
+              }
+            }
+          }
+        },
+        "node": {
+          "emitted": "3db4951738eb7cff491db844ff2dbecd94b4a06d84b524a84d899f59b6489549",
+          "node": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          },
+          "relocated": true,
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "typed": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          }
+        },
+        "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797"
+      },
+      "pass": "second",
+      "publicIr": "6d39499182b4e34d831009767fb401500a9f0156f45c03ac4481e30788d59803",
+      "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+      "restoredReact": {
+        "framework": [
+          {
+            "archive": "framework/react-19.2.8.tgz",
+            "name": "react",
+            "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/react-dom-19.2.8.tgz",
+            "name": "react-dom",
+            "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/scheduler-0.27.0.tgz",
+            "name": "scheduler",
+            "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+            "version": "0.27.0"
+          }
+        ],
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0",
+            "react": "19.2.8",
+            "react-dom": "19.2.8"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+              "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+              "version": "1.0.0"
+            },
+            "react": {
+              "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+              "dependencies": {},
+              "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+              "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+              "version": "19.2.8"
+            },
+            "react-dom": {
+              "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+              "dependencies": {
+                "scheduler": "^0.27.0"
+              },
+              "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+              "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+              "version": "19.2.8"
+            },
+            "scheduler": {
+              "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+              "dependencies": {},
+              "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+              "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+              "version": "0.27.0"
+            }
+          }
+        }
+      },
+      "route": "ordinary",
+      "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+      "site": {
+        "effect": "IO",
+        "members": [
+          "LeanBridge.Host.Javascript.Box.identity"
+        ],
+        "name": "identity",
+        "resultMode": "value",
+        "source": "Workshop.identity"
+      }
+    },
+    {
+      "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+      "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+      "named": {
+        "browsers": {
+          "plain": {
+            "assets": [
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+              "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+            ],
+            "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                  "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "react": {
+            "assets": [
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+              "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+            ],
+            "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [
+              {
+                "archive": "framework/react-19.2.8.tgz",
+                "name": "react",
+                "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/react-dom-19.2.8.tgz",
+                "name": "react-dom",
+                "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/scheduler-0.27.0.tgz",
+                "name": "scheduler",
+                "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "version": "0.27.0"
+              }
+            ],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0",
+                "react": "19.2.8",
+                "react-dom": "19.2.8"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                  "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                  "version": "1.0.0"
+                },
+                "react": {
+                  "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "dependencies": {},
+                  "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                  "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                  "version": "19.2.8"
+                },
+                "react-dom": {
+                  "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "dependencies": {
+                    "scheduler": "^0.27.0"
+                  },
+                  "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                  "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                  "version": "19.2.8"
+                },
+                "scheduler": {
+                  "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "dependencies": {},
+                  "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                  "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                  "version": "0.27.0"
+                }
+              }
+            }
+          }
+        },
+        "node": {
+          "emitted": "3db4951738eb7cff491db844ff2dbecd94b4a06d84b524a84d899f59b6489549",
+          "node": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          },
+          "relocated": true,
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "typed": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          }
+        },
+        "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd"
+      },
+      "pass": "first",
+      "publicIr": "3f775f766ab4973f8b24320ca2ea8b1583d0bff3d8c873fe877a746fa425ce2e",
+      "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+      "restoredReact": {
+        "framework": [
+          {
+            "archive": "framework/react-19.2.8.tgz",
+            "name": "react",
+            "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/react-dom-19.2.8.tgz",
+            "name": "react-dom",
+            "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/scheduler-0.27.0.tgz",
+            "name": "scheduler",
+            "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+            "version": "0.27.0"
+          }
+        ],
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0",
+            "react": "19.2.8",
+            "react-dom": "19.2.8"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+              "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+              "version": "1.0.0"
+            },
+            "react": {
+              "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+              "dependencies": {},
+              "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+              "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+              "version": "19.2.8"
+            },
+            "react-dom": {
+              "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+              "dependencies": {
+                "scheduler": "^0.27.0"
+              },
+              "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+              "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+              "version": "19.2.8"
+            },
+            "scheduler": {
+              "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+              "dependencies": {},
+              "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+              "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+              "version": "0.27.0"
+            }
+          }
+        }
+      },
+      "route": "reviewed",
+      "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+      "site": {
+        "effect": "IO",
+        "members": [
+          "LeanBridge.Host.Javascript.Box.identity"
+        ],
+        "name": "identity",
+        "resultMode": "value",
+        "source": "Workshop.identity"
+      }
+    },
+    {
+      "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+      "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+      "named": {
+        "browsers": {
+          "plain": {
+            "assets": [
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+              "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+            ],
+            "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                  "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "react": {
+            "assets": [
+              "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+              "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+            ],
+            "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+            "first": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "framework": [
+              {
+                "archive": "framework/react-19.2.8.tgz",
+                "name": "react",
+                "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/react-dom-19.2.8.tgz",
+                "name": "react-dom",
+                "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                "version": "19.2.8"
+              },
+              {
+                "archive": "framework/scheduler-0.27.0.tgz",
+                "name": "scheduler",
+                "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                "version": "0.27.0"
+              }
+            ],
+            "relocated": {
+              "chromium": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "151.0.7922.34"
+              },
+              "firefox": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "153.0"
+              },
+              "webkit": {
+                "observations": {
+                  "page": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "react": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  },
+                  "text": "0:4294967295",
+                  "worker": {
+                    "calls": [
+                      3,
+                      1
+                    ],
+                    "levels": [
+                      0,
+                      4294967295
+                    ],
+                    "order": [
+                      "return",
+                      "throw",
+                      "refused",
+                      "recover"
+                    ]
+                  }
+                },
+                "version": "26.5"
+              }
+            },
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0",
+                "react": "19.2.8",
+                "react-dom": "19.2.8"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                  "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                  "version": "1.0.0"
+                },
+                "react": {
+                  "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "dependencies": {},
+                  "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                  "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                  "version": "19.2.8"
+                },
+                "react-dom": {
+                  "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "dependencies": {
+                    "scheduler": "^0.27.0"
+                  },
+                  "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                  "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                  "version": "19.2.8"
+                },
+                "scheduler": {
+                  "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "dependencies": {},
+                  "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                  "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                  "version": "0.27.0"
+                }
+              }
+            }
+          }
+        },
+        "node": {
+          "emitted": "3db4951738eb7cff491db844ff2dbecd94b4a06d84b524a84d899f59b6489549",
+          "node": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          },
+          "relocated": true,
+          "resolved": {
+            "direct": {
+              "@lean-bridge/workshop-host-example": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                "dependencies": {},
+                "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "@lean-bridge/workshop-host-example": {
+                "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "typed": {
+            "calls": [
+              3,
+              1
+            ],
+            "levels": [
+              0,
+              4294967295
+            ],
+            "order": [
+              "return",
+              "throw",
+              "refused",
+              "recover"
+            ]
+          }
+        },
+        "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd"
+      },
+      "pass": "second",
+      "publicIr": "3f775f766ab4973f8b24320ca2ea8b1583d0bff3d8c873fe877a746fa425ce2e",
+      "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+      "restoredReact": {
+        "framework": [
+          {
+            "archive": "framework/react-19.2.8.tgz",
+            "name": "react",
+            "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/react-dom-19.2.8.tgz",
+            "name": "react-dom",
+            "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/scheduler-0.27.0.tgz",
+            "name": "scheduler",
+            "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+            "version": "0.27.0"
+          }
+        ],
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0",
+            "react": "19.2.8",
+            "react-dom": "19.2.8"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+              "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+              "version": "1.0.0"
+            },
+            "react": {
+              "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+              "dependencies": {},
+              "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+              "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+              "version": "19.2.8"
+            },
+            "react-dom": {
+              "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+              "dependencies": {
+                "scheduler": "^0.27.0"
+              },
+              "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+              "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+              "version": "19.2.8"
+            },
+            "scheduler": {
+              "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+              "dependencies": {},
+              "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+              "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+              "version": "0.27.0"
+            }
+          }
+        }
+      },
+      "route": "reviewed",
+      "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+      "site": {
+        "effect": "IO",
+        "members": [
+          "LeanBridge.Host.Javascript.Box.identity"
+        ],
+        "name": "identity",
+        "resultMode": "value",
+        "source": "Workshop.identity"
+      }
+    }
+  ],
+  "scope": "reinstalled-immediate-workshop-io",
+  "sources": {
+    "object-app.mjs": "ecdf5b464aa62a7f697c332e6f71e212b8eedef49c4ee52ae0be65142a8b973d",
+    "object-node.mjs": "b47419a31199085115de0de20dcd192d27a18bbef7030c50221fc69ce74ea617",
+    "object-react.mjs": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+    "object-worker.mjs": "33ebf79a9dd61176bd6c8eeab73856b4feb1aa5ef217fb15f0f52065ad68cbd1",
+    "observe.d.mts": "7e2e5cfc7b5db7ff2da7bc37fab8451c75d7bcf36ba71646e45528ae58a8bfd3",
+    "observe.mjs": "97b2d5af113aa66bcb929ab00cede0c3c8bf223c54e82acb6c7942086a6e68f6",
+    "typed.mts": "269f868be88fb0dd522638fdce1f87f663e6ea3743c3ee094c38ec354dc78052"
+  },
+  "toolchain": {
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}
