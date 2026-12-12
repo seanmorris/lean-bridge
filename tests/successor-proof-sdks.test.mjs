@@ -1,9 +1,10 @@
 /** @file Protect proof erasure's runtime arity, negative control and available downstream link methods. */
 import assert from "node:assert/strict";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {defaultsProduct,defaultsProfiles} from "../scripts/lib/successor-native-defaults.mjs";
 import {proofPositions,proofSources,proofTrees} from "../scripts/lib/successor-proof-sdks.mjs";
+import {proofSdkUploadSpec,verifiedDefaultsPositions} from "../scripts/lib/successor-native-defaults-upload.mjs";
 
 const samples=()=>Object.entries(proofTrees).flatMap(([kind,trees])=>Object.entries(trees).flatMap(([route,tree])=>defaultsProfiles(kind).map(profile=>{
 	const wit=kind==="wit",stem="directprooferasure-1.0.0-"+profile,binary=sha256("binary"),id=sha256(kind+route),stdout=sha256("direct-proof-"+profile+":1005\n");
@@ -21,4 +22,14 @@ test("all three SDKs erase the proof on both author routes, without crediting pr
 test("missing CMake callers, relocated loader overrides, extra runtime proof slots and absent negative controls do not qualify",()=>{
 	for(const change of [r=>{delete r[0].stock.binaries["proof-config"];},r=>{r[1].stock.stages.reoccupied=r[1].stock.stages.installed;},r=>{r[4].deployment.moved.binary=sha256("relinked");},r=>{r[5].rejection.rejected=false;},r=>{r[0].proofSlots=1;},r=>{r[1].runtimeParameters=3;},r=>{r[5]=r[4];}])
 	{const rows=samples();change(rows);assert.throws(()=>proofPositions(rows));}
+});
+test("proof receipts are bound to their own job, pinned tests, four TAPs and exact deployment IDs",()=>{
+	const {lane,harness,scope,testsPin}=proofSdkUploadSpec,rows=samples(),positions=proofPositions(rows);
+	const taps=Object.fromEntries(["native","wit"].flatMap(k=>["ordinary","reviewed"].map(r=>[k+"/"+r,sha256(k+r)])));
+	const data={product: defaultsProduct,harness,verifier: lane.verifier,tests: testsPin,taps,rows};
+	const hosted={run: lane.run,job: lane.job,attempt: 1,upload: 1,bytes: 42,log: sha256("log"),digest: "sha256:"+sha256("zip")};
+	const receipt={...data,scope,hosted,positions,comparison: sha256(canonicalJson(data))};
+	assert.deepEqual(verifiedDefaultsPositions(receipt,proofSdkUploadSpec),positions);assert.throws(()=>verifiedDefaultsPositions(receipt));
+	for(const mutate of [r=>{r.hosted.job++;},r=>{r.hosted.attempt=2;},r=>{r.scope="successor-installed-native-defaults";},r=>{r.tests.native=r.tests.wit;},r=>{delete r.taps["wit/reviewed"];},r=>{r.comparison=sha256("different");},r=>{r.positions.push("c/proof/ordinary-source/result");}])
+	{const r=structuredClone(receipt);mutate(r);assert.throws(()=>verifiedDefaultsPositions(r,proofSdkUploadSpec));}
 });
