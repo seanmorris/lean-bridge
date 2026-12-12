@@ -55,6 +55,10 @@ The [Ruby gem receipt](rubygems-corpus-hosted.json) covers 220 positions exercis
 
 The `Collections` qualification jobs for NuGet, Cargo, PyPI and RubyGems use one host per tag. They build the same ordinary and reviewed package twice; the second build must match the first before its redundant archive is omitted. After a hosted job succeeds, run `node scripts/replay-successor-collection-fields.mjs HOST RUN_ID JOB_ID "$CLEAN_PRODUCT_CHECKOUT" new-collections.json` with `dotnet`, `rust`, `python` or `ruby`. The checker requires the sole job and upload for that host and verifies both sets of reports, the public caller, the installed files and the package itself. Scheduling a job does not change the installed matrix.
 
+The [NuGet collection receipt](dotnet-collections-hosted.json) verifies 21 public record fields, including an array and a nested record, on each authoring route. The application requested only `Lean.Collections`. Its C# caller made 3,364 calls on each route, including 57 rejected inputs. The [original job](https://github.com/seanmorris/lean-bridge/actions/runs/48940425462/job/150523784349) supplies both build reports and the packages for replay. Of the 42 field positions, six already had installed evidence; this adds **36**.
+
+The separate managed exchange job exercises Java, Kotlin, C# and PHP against the same native component packaged for Maven, NuGet and Composer. To verify a completed job, run `node scripts/replay-candidate-managed-exchange.mjs --successor RUN_ID JOB_ID "$CLEAN_PRODUCT_CHECKOUT" new-exchange.json`. The replay compares all four field callers before and after moving each installation. A source check alone does not count as an installed call.
+
 The [native Composer receipt](native-php-corpus-hosted.json) covers 270 distinct positions. The [native PHP job](https://github.com/seanmorris/lean-bridge/actions/runs/48936612221) built six packages twice from both authoring routes. Each application requested only the component. Composer installed Brick Math as a dependency, and PHP loaded the embedded Lean runtime after relocation. Both strict and weak callers ran against those installed bytes. To reproduce:
 
 ```sh

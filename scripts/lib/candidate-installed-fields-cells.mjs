@@ -11,6 +11,36 @@ const tests={python: "633c40af72834da8072f6dc41770f63dfc53f305ffcfbe0940a76f5daf
 const names={python: "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",ruby: "collections-api-1.0.0-x86_64-linux.gem",dotnet: "Lean.Collections.1.0.0.nupkg",rust: "collections-api-1.0.0.crate"};
 const hash=s=>assert.match(s,/^[0-9a-f]{64}$/u),positive=n=>Number.isSafeInteger(n) && n>0;
 /**
+ * Check both builds, both author routes and each installed language floor.
+ * Field IDs come only from fields compared by the public program bound to this archive.
+ *
+ * @param r - Replayed original package and consumer report.
+ * @param host - Selected host, independent of the uploaded record.
+ */
+export function installedFieldPositions(r,host)
+{
+	assert.ok(Object.hasOwn(collectionHosts,host));assert.deepEqual([r.test,r.caller],[tests[host],collectionHosts[host][3]]);
+	hash(r.comparison);hash(r.log);assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);
+	for(const pass of Object.values(r.originals)){hash(pass.report);hash(pass.tap);}
+	assert.deepEqual(r.routes.map(v=>v.path),paths);assert.notEqual(r.routes[0].receipt,r.routes[1].receipt);
+	assert.notEqual(r.routes[0].archive.sha256,r.routes[1].archive.sha256);
+	const ids=[];
+	for(const v of r.routes)
+	{
+		assert.equal(v.host,host);assert.deepEqual(v.fields,fields);assert.equal(v.archive.path,"archives/"+names[host]);hash(v.archive.sha256);assert.ok(positive(v.archive.bytes));
+		for(const k of ["receipt","binding","runtime","model","sourceTree","inner","facade","fileSet"]) hash(v[k]);
+		assert.equal(v.calls.length,host==="python" ? 3 : 1);
+		for(const [i,c] of v.calls.entries())
+		{
+			assert.equal(c.source,r.caller);assert.equal(c.installedReceipt,v.inner);assert.ok(c.checks>100000 && c.calls>3000 && c.rejected>=12);
+			if(host==="python") assert.equal(c.version,i===2 ? "3.12.16" : "3.11.18");
+			else assert.match(c.version,host==="dotnet" ? /^8\.0\.\d+$/u : host==="ruby" ? /^ruby 3\.3\.12 /u : /^rustc 1\.90\.0 /u);
+		}
+		for(const shape of fields)ids.push([host,shape,v.path,"field"].join("/"));
+	}
+	return ids;
+}
+/**
  * Refuse substituted uploads, unknown overlaps, a missing floor and partial source routes.
  *
  * @param exact - Already-qualified matrix coordinates.
@@ -27,33 +57,17 @@ export function addInstalledFieldCells(exact,ledger,read)
 		assert.deepEqual([r.schemaVersion,r.scope,r.candidate,ledger.candidate,r.verifier,r.host,r.test,r.caller],[1,"installed-downstream-record-fields",corpusCandidate,corpusCandidate,lane.verifier,host,tests[host],collectionHosts[host][3]]);
 		assert.deepEqual([h.run,h.job,h.attempt,h.conclusion,h.upload,h.digest],[lane.run,lane.jobs[host],1,"success",pin.upload,pin.digest]);
 		assert.ok(positive(h.upload) && !seen.has(h.upload) && positive(h.bytes) && h.bytes<=256*1024**2);seen.add(h.upload);assert.match(h.digest,/^sha256:[a-f0-9]{64}$/u);
-		hash(r.comparison);hash(r.log);assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);
-		for(const pass of Object.values(r.originals))
-		{hash(pass.report);hash(pass.tap);}
-		assert.deepEqual(r.routes.map(v=>v.path),paths);assert.notEqual(r.routes[0].receipt,r.routes[1].receipt);
-		for(const v of r.routes)
+		for(const id of installedFieldPositions(r,host))
 		{
-			assert.equal(v.host,host);assert.deepEqual(v.fields,fields);assert.equal(v.archive.path,"archives/"+names[host]);hash(v.archive.sha256);assert.ok(positive(v.archive.bytes));
-			for(const k of ["receipt","binding","runtime","model","sourceTree","inner","facade","fileSet"]) hash(v[k]);
-			assert.equal(v.calls.length,host==="python" ? 3 : 1);
-			for(const [i,c] of v.calls.entries())
+			const shape=id.split("/")[1],prior=exact.get(id);
+			if(prior)
 			{
-				assert.equal(c.source,r.caller);assert.equal(c.installedReceipt,v.inner);assert.ok(c.checks>100000 && c.calls>3000 && c.rejected>=12);
-				if(host==="python") assert.equal(c.version,i===2 ? "3.12.16" : "3.11.18");
-				else assert.match(c.version,host==="dotnet" ? /^8\.0\.\d+$/u : host==="ruby" ? /^ruby 3\.3\.12 /u : /^rustc 1\.90\.0 /u);
+				if(host==="ruby" || host==="python") assert.ok(prior.evidence==="native-oracle-corpus" && ["bool","int","nat","string","array"].includes(shape),id);
+				else if(shape==="array") assert.equal(prior.evidence,host==="rust" ? "cargo-compounds" : "nuget-compounds",id);
+				else assert.ok(prior.evidence==="structured-payload-fields" && ["nat","string"].includes(shape),id);
+				continue;
 			}
-			for(const shape of fields)
-			{
-				const id=[host,shape,v.path,"field"].join("/"),prior=exact.get(id);
-				if(prior)
-				{
-					if(host==="ruby" || host==="python") assert.ok(prior.evidence==="native-oracle-corpus" && ["bool","int","nat","string","array"].includes(shape),id);
-					else if(shape==="array") assert.equal(prior.evidence,host==="rust" ? "cargo-compounds" : "nuget-compounds",id);
-					else assert.ok(prior.evidence==="structured-payload-fields" && ["nat","string"].includes(shape),id);
-					continue;
-				}
-				assert.ok(!pending.has(id));pending.set(id,{evidence: suite,voComment: pin.voComment});
-			}
+			assert.ok(!pending.has(id));pending.set(id,{evidence: suite,voComment: pin.voComment});
 		}
 	}
 	for(const [k,v] of pending) exact.set(k,v);return pending.size;

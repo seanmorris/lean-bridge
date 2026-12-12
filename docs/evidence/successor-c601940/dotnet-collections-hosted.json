@@ -1,0 +1,131 @@
+{
+  "caller": "eff9e13ec16524c0b265cf405850876d00124aa1f68ee898a81d02411b462250",
+  "comparison": "4879ade869b98aa27e3212d23ef6935cb536852565c923b58597009a157e69de",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 105750989,
+    "conclusion": "success",
+    "digest": "sha256:d71c2207bc150b9a9706b1b52bfe8ec7050a29a613d97813d3e9f48eb70447e3",
+    "job": 150523784349,
+    "run": 48940425462,
+    "upload": 16601844875
+  },
+  "log": "fe84663b70a15383a3a9c11d7ac5980736b8d6dc9c2bd8ae94d7998d592f5700",
+  "originals": {
+    "first": {
+      "report": "7d5154cad73ee3916d2815bf1405d3614b5138e09a853db8ccd6f7c8939145ef",
+      "tap": "99f83c8c208364220d7ebf6de30439c67f2017b9f10cab3d283c4e37bce1f9f4"
+    },
+    "second": {
+      "report": "37c2abfd0306b0c33a59732d38bb40a0ea0b62bc2e33bbd7042ca3243b834bc2",
+      "tap": "a13e19ca4c68e705ff345315ff29b09a10ffc64c52f7a85297e734ad7d406d8f"
+    }
+  },
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": [
+    {
+      "archive": {
+        "bytes": 51516736,
+        "path": "archives/Lean.Collections.1.0.0.nupkg",
+        "sha256": "e13d7add8a7da19538fd2ba9c80e3f839cb9f673ad2dbe7ca3b8425219541879"
+      },
+      "binding": "152861bc3ebaf3a5bd289152767503219e06c596698b320792a566c93eaa0031",
+      "calls": [
+        {
+          "calls": 3364,
+          "checks": 660970,
+          "installedReceipt": "04b798686002b3eba9c96f666a627d0137e88a589026dd10c493f330d8525061",
+          "rejected": 57,
+          "source": "eff9e13ec16524c0b265cf405850876d00124aa1f68ee898a81d02411b462250",
+          "version": "8.0.30"
+        }
+      ],
+      "facade": "138806c21d22e666c206252311dbd8fd482f56e5e41a1b09e493c17042cfdba2",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "c99f6306c5e7c5e8998f868659c9e0b14b2c63ade3768d2fce4974f3337ff0a4",
+      "host": "dotnet",
+      "inner": "04b798686002b3eba9c96f666a627d0137e88a589026dd10c493f330d8525061",
+      "model": "aa9d53c690c95f5cde7312a35564ab5adcc1ca4f98ec5babffb44bf61f8cd836",
+      "path": "ordinary-source",
+      "receipt": "5959d1f5857124890f5aade89f3152c254514122f681b30f75cdd64f31279db5",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "0b6fd67421c473f6ee877b2d1fe50797981f9da9e43db1f48877ae485653c0bf"
+    },
+    {
+      "archive": {
+        "bytes": 51526936,
+        "path": "archives/Lean.Collections.1.0.0.nupkg",
+        "sha256": "85176848d0b02bff0df75e61c38c81380168a45294a630841e177dc53f2dae8f"
+      },
+      "binding": "9cdfcb8ff0b831cb60db863d95c78e8054d2936af3f2a99fef868ec220025a45",
+      "calls": [
+        {
+          "calls": 3364,
+          "checks": 660970,
+          "installedReceipt": "9b1140ab6f19a6477591292bf14aed32eb4bd2bcfc6f4bea415cbd68ddc51df2",
+          "rejected": 57,
+          "source": "eff9e13ec16524c0b265cf405850876d00124aa1f68ee898a81d02411b462250",
+          "version": "8.0.30"
+        }
+      ],
+      "facade": "99faa9faa0b2de185b113141f3853c2008d64c38962825cc66e21b6e6fc9fe26",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "23244c11969a11c513cca65bae63e34ff56b3b9955b5adcc8c576958d21ff17a",
+      "host": "dotnet",
+      "inner": "9b1140ab6f19a6477591292bf14aed32eb4bd2bcfc6f4bea415cbd68ddc51df2",
+      "model": "fa205615bee737d2163588c297123ad8b608f03253e5eb8a35d2d18eadc0192a",
+      "path": "reviewed-ir",
+      "receipt": "c8a166f455325601cebb7acbfe432bfc8ae4c864476e1a55e043d63990fd896a",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "18ab47d7d9a8a11695fda98acf37c979766cac292c6944e42aa39551becca2b6"
+    }
+  ],
+  "scope": "successor-installed-collection-fields",
+  "suite": "dotnet-collections",
+  "test": "f711c7e930148059b5f36a263b5edf65a0e7137c80b4cb489b4965df265c9f58",
+  "verifier": "785294c71335efdd82e2f406c0b0085995d6a287"
+}
