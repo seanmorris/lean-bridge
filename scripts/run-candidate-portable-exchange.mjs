@@ -6,9 +6,10 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 
-const [checkout,profile,dest,...rest]=process.argv.slice(2),targets={python: "pypi",ruby: "rubygems",rust: "cargo"};
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [checkout,profile,dest,...rest]=successor||args[0]==="--frozen"?args.slice(1):args,targets={python: "pypi",ruby: "rubygems",rust: "cargo"};
 assert.ok(checkout && !rest.length && (profile==="--preflight"?!dest:dest && Object.hasOwn(targets,profile)));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();

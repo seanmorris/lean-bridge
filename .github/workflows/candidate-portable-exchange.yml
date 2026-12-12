@@ -4,12 +4,14 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-exchange/{0}', github.sha) }}
-    name: Installed Ticket exchanges in Python, Ruby and Rust
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-portable-exchange/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-portable-exchange/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-portable-exchange/') && 'Installed successor Ticket and function fields in Python, Ruby and Rust' || 'Installed Ticket exchanges in Python, Ruby and Rust' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-portable-exchange/') && 205 || 150 }}
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-portable-exchange/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      EXCHANGE_MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-portable-exchange/') && '--successor' || '--frozen' }}
+      LEAN_BRIDGE_CACHE: "off"
       LEAN_NUM_THREADS: "1"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       OMP_NUM_THREADS: "1"
@@ -68,8 +70,11 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" --portable-preflight
-          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$PWD" --preflight
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$EXCHANGE_MODE" "$PWD" --portable-preflight
+          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$EXCHANGE_MODE" "$PWD" --preflight
+          if [[ "$EXCHANGE_MODE" == --successor ]]; then
+            node ../verifier/scripts/run-candidate-portable-fields.mjs --successor "$PWD" --preflight
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-rust-ci.sh
           for v in 4.6.0 4.16.0; do
@@ -87,10 +92,11 @@ jobs:
             echo "RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc"
           } >> "$GITHUB_ENV"
       - name: Build both exact portable author routes twice
+        id: build
         timeout-minutes: 60
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$PWD" portable-build "$GITHUB_WORKSPACE/exchange"
+          node ../verifier/scripts/run-candidate-managed-exchange.mjs "$EXCHANGE_MODE" "$PWD" portable-build "$GITHUB_WORKSPACE/exchange"
       - name: Retain original ordinary wheel gem and crate
         uses: actions/upload-artifact@v7
         with:
@@ -128,7 +134,7 @@ jobs:
         timeout-minutes: 20
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$PWD" python "$GITHUB_WORKSPACE/exchange"
+          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$EXCHANGE_MODE" "$PWD" python "$GITHUB_WORKSPACE/exchange"
       - name: Retain python exchange observations
         if: steps.python.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -143,7 +149,7 @@ jobs:
         timeout-minutes: 20
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$PWD" ruby "$GITHUB_WORKSPACE/exchange"
+          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$EXCHANGE_MODE" "$PWD" ruby "$GITHUB_WORKSPACE/exchange"
       - name: Retain ruby exchange observations
         if: steps.ruby.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -158,7 +164,7 @@ jobs:
         timeout-minutes: 20
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$PWD" rust "$GITHUB_WORKSPACE/exchange"
+          node ../verifier/scripts/run-candidate-portable-exchange.mjs "$EXCHANGE_MODE" "$PWD" rust "$GITHUB_WORKSPACE/exchange"
       - name: Retain rust exchange observations
         if: steps.rust.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -173,3 +179,30 @@ jobs:
           test "${{ steps.python.outcome }}" = success
           test "${{ steps.ruby.outcome }}" = success
           test "${{ steps.rust.outcome }}" = success
+      - name: Verify the fresh portable handoffs for the field callers
+        id: field_inputs
+        if: ${{ !cancelled() && env.EXCHANGE_MODE == '--successor' && steps.build.outcome == 'success' }}
+        run: node ../verifier/scripts/prepare-successor-managed-exchange.mjs "$PWD" "$GITHUB_WORKSPACE/exchange" --portable
+      - name: Install and relocate the three downstream field callers
+        id: fields
+        if: ${{ !cancelled() && steps.field_inputs.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          set -eu
+          mkdir "$GITHUB_WORKSPACE/exchange/fields"
+          failed=0
+          for host in python ruby rust; do
+            node ../verifier/scripts/run-candidate-portable-fields.mjs --successor "$PWD" "$host" \
+              "$GITHUB_WORKSPACE/exchange" "$GITHUB_WORKSPACE/exchange/fields/$host" || failed=1
+          done
+          exit "$failed"
+      - name: Retain successor portable field reports
+        if: ${{ !cancelled() && steps.fields.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-portable-exchange-fields-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            exchange/field-input.json
+            exchange/fields/
+          retention-days: 30
+          if-no-files-found: error
