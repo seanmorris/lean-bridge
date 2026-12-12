@@ -2,10 +2,53 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkJvmWorkerBuilds,checkJvmWorkerInputs} from "./repaired-jvm-worker-builds.mjs";
-import {checkJvmWorkerCalls,checkJvmWorkerPeer} from "./candidate-jvm-worker-evidence.mjs";
+import {checkJvmWorkerCalls,checkJvmWorkerPeer,workerPositions} from "./candidate-jvm-worker-evidence.mjs";
+import {jvmDeliveryKeys} from "./candidate-jvm-worker-delivery-cells.mjs";
 import {workerSeed} from "./candidate-jvm-worker-replay.mjs";
 import {checkWorkerDeliveryTrial,workerDonor} from "./candidate-jvm-worker-delivery.mjs";
 const hash=v=>sha256(canonicalJson(v));
+/**
+ * Qualify only sites observed by four independently installed public callers on both releases.
+ * Cursor attribution also requires reopening the declarations and IR in each candidate JAR.
+ *
+ * @param receipts - Authenticated build receipts, independent installations and cursor witnesses.
+ * @param existing - Current ledger before adding this family.
+ */
+export function repairedJvmWorkerPositions(receipts,existing)
+{
+	const {old,builds,delivery,control,fresh,cursors,oldCursors}=receipts;
+	const parent=repairedJvmWorkerBuildReceipt(old,builds),previous=JSON.parse(old);
+	assert.equal(sha256(control),"a2e8730d454d9db4a95f1dcb356b052e9c5e3863711f3c9f30a84bddb4fca79e");
+	checkJvmWorkerInstalls(delivery,previous,JSON.parse(control),false);
+	const r=JSON.parse(fresh);checkJvmWorkerInstalls(delivery,parent,r,true);
+	const keys=jvmDeliveryKeys(JSON.parse(delivery),previous);
+	assert.equal(sha256(cursors),"e64dfb5918f965c5003c2e47f295eccec1c23b54211bdcdceba5c8d63d1fd111");
+	assert.equal(sha256(oldCursors),"a5d5c713b0348ce27c15ea71c9c9eef60b5b43f2477a4e1b7e8029e9d187eb3c");
+	const c=JSON.parse(cursors),before=JSON.parse(oldCursors);
+	assert.deepEqual([c.scope,c.candidate,c.builds,c.inputs],["repaired-jvm-worker-cursor-interfaces",parent.candidate,sha256(builds),before.inputs]);
+	for(const route of ["ordinary","reviewed"])
+	{
+		const p=parent.packs[route],v=c.routes[route],b=before.routes[route],author=route==="ordinary"?"ordinary-source":"reviewed-ir";
+		assert.deepEqual([v.upload,v.jar,v.pom,v.receipt,v.facades,v.sites],[parent.hosted.uploads[route].id,p.artifacts[0].sha256,p.artifacts[1].sha256,p.receipt,b.facades,b.sites]);
+		assert.equal(parent.authors[route].lean,c.inputs["Jobs.lean"]);
+		assert.deepEqual(p.contract.positions,workerPositions);
+		for(const [host,main,source] of [["java","Installed","Installed.java"],["kotlin","InstalledKtClientKt","InstalledKtClient.kt"]])
+		{
+			assert.equal(r.inputs[source],c.inputs[source]);
+			for(const [i,t] of r.groups[route].entries())
+			{
+				const outputs=t.semantic.outputs.filter(v=>v.main===main),w=b.trials[i].clients[host];
+				assert.equal(outputs.length,4);
+				assert.deepEqual([r.inputs[source],t.semantic.compiled[main+".class"],hash(outputs)],[w.source,w.entryClass,w.outputs]);
+			}
+			for(const pos of workerPositions)keys.push([host,"host-object",author,pos].join("/"));
+			keys.push([host,"async-iterator",author,"signature"].join("/"));
+		}
+	}
+	assert.equal(keys.length,40);assert.equal(new Set(keys).size,40);
+	for(const key of keys)assert.ok(!existing.has(key),key);
+	return keys;
+}
 /**
  * Reconstruct the complete logged build comparison. This step alone earns no installed positions.
  *
