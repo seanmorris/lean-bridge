@@ -239,3 +239,9 @@ node scripts/check-successor-callback-upload.mjs cpp-callables "$scratch/cpp-con
 ```
 
 The suite names are `c-callables`, `cpp-callables`, `c-structured-callables`, and `cpp-structured-callables`. Historical rehearsals do not add repaired-release coverage.
+
+The [repaired SDK run](https://github.com/seanmorris/lean-bridge/actions/runs/48973497496) builds one suite at a time. Once its specific job has successfully uploaded both builds, replay the same installed applications against that repaired SDK:
+
+```sh
+node scripts/check-successor-callback-upload.mjs cpp-callables "$scratch/cpp-repaired.json" --repair
+```

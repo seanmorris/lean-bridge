@@ -14,7 +14,7 @@ import {cFamilyPositionFacts} from "./lib/candidate-c-family-positions.mjs";
 import {cRoutes,nativeCorpusSuites} from "./lib/candidate-c-family-corpus.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
-import {callbackRun} from "./lib/successor-callback-runs.mjs";
+import {callbackRun,repairedCallbackJobs} from "./lib/successor-callback-runs.mjs";
 import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.mjs";
 import {checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
 import {compareNativeSdkDeliveries} from "./lib/repaired-callback-sdk-observations.mjs";
@@ -30,6 +30,7 @@ assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,
 const jobs=json("runs/"+runId+"/attempts/1/jobs?per_page=100").jobs;
 const only=xs=>{assert.equal(xs.length,1);return xs[0];};
 const job=only(jobs.filter(j=>j.name===suite+" – compare two builds and run both installed routes"));
+if(mode==="--repair")assert.equal(job.id,repairedCallbackJobs[suite]);
 assert.deepEqual([job.run_id,job.head_sha,job.status,job.conclusion],[runId,verifier,"completed","success"]);
 for(const step of ["Execute original tests and check each unchanged relocated caller","Retain exact packages, both original TAP logs, and deployment observations"])
 	assert.equal(only(job.steps.filter(s=>s.name===step)).conclusion,"success");

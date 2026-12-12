@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {compareNativeSdkDeliveries} from "../scripts/lib/repaired-callback-sdk-observations.mjs";
+import {callbackRun,repairedCallbackJobs} from "../scripts/lib/successor-callback-runs.mjs";
+test("the repaired SDK run cannot be confused with the earlier four-job matrix",()=>{
+	const now=callbackRun("--repair"),old=callbackRun("--unified");
+	assert.notEqual(now.product,old.product);assert.notEqual(now.runId,old.runId);assert.notEqual(now.verifier,old.verifier);
+	assert.equal(new Set(Object.values(repairedCallbackJobs)).size,4);assert.throws(()=>callbackRun("--latest"));
+});
 for(const suite of ["c-callables","cpp-callables","c-structured-callables","cpp-structured-callables"])
 	test(suite+" requires the selected runtime from both interfaces after moving",()=>{
 		const raw=readFileSync(new URL("../docs/evidence/successor-c601940/native-callbacks/"+suite+"-hosted.json",import.meta.url)),r=JSON.parse(raw);
