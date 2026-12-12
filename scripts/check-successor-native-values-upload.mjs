@@ -11,6 +11,7 @@ import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.m
 import {nativeValueDeliveries,repairedValueProducer,valueParents} from "./lib/repaired-native-value-deliveries.mjs";
 import {repairedValueInputs} from "./lib/repaired-native-value-inputs.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkNativeValueRun} from "./lib/repaired-native-value-run.mjs";
 
 const [suite,out,...args]=process.argv.slice(2),control=args[0]==="--rehearse-repair",repair=args[0]==="--repair",reinstall=control||repair;if(reinstall)args.shift();
 const [saved,...more]=args;assert.ok(out&&!more.length&&!saved?.startsWith("--"));
@@ -24,7 +25,8 @@ assert.deepEqual([job.run_id,job.head_sha,job.status,job.conclusion],[runId,veri
 for(const step of ["Prepare compilers and preflight the verifier checkout","Exercise the unchanged public callers before and after relocation","Retain both original runs and the distinct release archives"])
 	assert.equal(only(job.steps.filter(s=>s.name===step)).conclusion,"success");
 const name="native-values-"+suite+"-"+product,page=api("runs/"+runId+"/artifacts?per_page=100");
-if(reinstall)assert.deepEqual(page.artifacts.map(a=>a.name).sort(),Object.keys(valueParents).map(s=>"native-values-"+s+"-"+product).sort());
+if(repair)checkNativeValueRun(run,page,suite);
+else if(control)assert.deepEqual(page.artifacts.map(a=>a.name).sort(),Object.keys(valueParents).map(s=>"native-values-"+s+"-"+product).sort());
 const a=api("artifacts/"+only(page.artifacts.filter(a=>a.name===name)).id);
 assert.deepEqual([a.expired,a.workflow_run.id,a.workflow_run.head_sha,a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],
 	[false,runId,verifier,tag,run.repository.id,run.repository.id]);
@@ -33,7 +35,7 @@ const fresh=[],log=reinstall?corpusApi("jobs/"+job.id+"/logs"):null;
 if(reinstall)
 {
 	assert.equal(sha256(earlier),valueParents[suite]);const h=JSON.parse(earlier).hosted;
-	assert.deepEqual([run.status,run.conclusion,job.runner_group_name],["completed","success","GitHub Actions"]);
+	assert.equal(job.runner_group_name,"GitHub Actions");if(control)assert.deepEqual([run.status,run.conclusion],["completed","success"]);
 	if(control)assert.deepEqual([a.id,a.size_in_bytes,a.digest,job.id],[h.upload,h.bytes,h.digest,h.job]);
 	const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));checkUploadEvent(events,a);
 	if(repair)assert.equal(events.filter(s=>s===suite+" repaired native value inputs "+repairedValueInputs[suite]).length,2);
