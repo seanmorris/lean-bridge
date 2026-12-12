@@ -8,11 +8,12 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
-import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {checkExchangeInputs,exchangeTarget} from "./lib/repaired-npm-exchange-inputs.mjs";
+import {ticketSourceTree} from "./lib/candidate-ticket-replay.mjs";
 import {checkTicketBrowser,checkTicketReport,ticketContract,ticketFiles,ticketSuites} from "./lib/candidate-ticket.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
-const [checkout,dest,...extra]=successor?args.slice(1):args;assert.ok(checkout && dest && !extra.length);
+const {args,candidate,repair}=exchangeTarget(process.argv.slice(2));
+const [checkout,dest,...extra]=args;assert.ok(checkout && dest && !extra.length);
 const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
 const git=(...xs)=>execFileSync("git",xs,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),req=createRequire(join(cwd,"package.json")),pw=req("playwright");
@@ -35,7 +36,22 @@ const expected=ticketContract(ownedDotnetCallbacksReviewedIr());
 const toolchain={node: process.version,typescript: req("typescript/package.json").version,compiler: sha256(await readFile(req.resolve("typescript/lib/_tsc.js"))),playwright: req("playwright/package.json").version};
 assert.match(toolchain.node,/^v22\.\d+\.\d+$/u);
 if(dest==="--preflight")
-{console.log("Candidate inputs, both installed clients, tool imports and reviewed Ticket/closure types verified");process.exit(0);}
+{
+	if(repair)
+	{
+		const trees=[];
+		for(const route of ["ordinary","reviewed"])
+		{
+			const dir=await mkdtemp(join(tmpdir(),"ticket-source-"));
+			try
+			{trees.push(await ticketSourceTree(dir,route,p=>git("show",candidate+":"+p)));}
+			finally
+			{await rm(dir,{recursive: true});}
+		}
+		checkExchangeInputs("ticket",{trees,sources,inputs});
+	}
+	console.log("Candidate inputs, both installed clients, tool imports and reviewed Ticket/closure types verified");process.exit(0);
+}
 for(const name of ["LEAN_BRIDGE_LEAN_PREFIX","LEAN_BRIDGE_RUNTIME_ROOT","LEAN_BRIDGE_JS_EMSDK","LEAN_BRIDGE_JS_TARGET_RUNTIME"]) assert.ok((await stat(process.env[name])).isDirectory(),name);
 const out=resolve(dest);await mkdir(out);const rows={};
 for(const route of ["ordinary","reviewed"])

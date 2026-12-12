@@ -7,13 +7,14 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {checkExchangeInputs,exchangeTarget} from "./lib/repaired-npm-exchange-inputs.mjs";
+import {inspectLeanProject} from "../src/analyze/lean-project.mjs";
 import {checkTariffBrowser,checkTariffReport,tariffContract,tariffFiles} from "./lib/candidate-tariff.mjs";
 import {runFiveBrowserEngines} from "./lib/candidate-five-browser.mjs";
 import {applicationContract,applicationFiles,checkApplicationBrowser,checkApplicationReport} from "./lib/candidate-application-callback.mjs";
 
-const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
-const [checkout,dest,mode,...extra]=successor?args.slice(1):args;assert.ok(checkout && dest && !extra.length && (mode===undefined || mode==="application-callbacks"));
+const {args,candidate,repair}=exchangeTarget(process.argv.slice(2));
+const [checkout,dest,mode,...extra]=args;assert.ok(checkout && dest && !extra.length && (mode===undefined || mode==="application-callbacks"));
 const app=mode==="application-callbacks",options={hostFunctions: app},suite=app?"npm-application-callbacks":"npm-tariff";
 const manifest=app?applicationFiles:tariffFiles,inspect=app?applicationContract:tariffContract;
 const check=app?checkApplicationReport:checkTariffReport,browser=app?checkApplicationBrowser:checkTariffBrowser;
@@ -45,6 +46,11 @@ if(dest==="--preflight")
 	{
 		for(const route of ["ordinary","reviewed"]) await prepareStagedQuoteProject(join(root,route),route,"npm",options);
 		inspect(JSON.parse(await readFile(join(root,"reviewed","api.binding-ir.json"))));
+		if(repair)
+		{
+			const trees=[];for(const route of ["ordinary","reviewed"])trees.push((await inspectLeanProject(join(root,route))).sourceTreeSha256);
+			checkExchangeInputs(app?"application-callbacks":"tariff",{trees,sources,inputs: null});
+		}
 	}
 	finally
 	{await rm(root,{recursive: true});}

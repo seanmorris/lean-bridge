@@ -10,9 +10,16 @@ case "$suite" in
   *) exit 2 ;;
 esac
 verifier="$GITHUB_WORKSPACE/verifier/scripts"
+mode=${EXCHANGE_MODE:---successor}
+named_mode=()
+case "$mode" in
+  --repair) named_mode+=(--repair) ;;
+  --successor) ;;
+  *) exit 2 ;;
+esac
 if [[ $# == 2 && $2 == --preflight ]]; then
-  node "$verifier/$entry" --successor "$PWD" --preflight "${arguments[@]}"
-  exec node "$verifier/run-successor-npm-exchange-named.mjs" "$PWD" "$suite" --preflight
+  node "$verifier/$entry" "$mode" "$PWD" --preflight "${arguments[@]}"
+  exec node "$verifier/run-successor-npm-exchange-named.mjs" "${named_mode[@]}" "$PWD" "$suite" --preflight
 fi
 [[ $# == 1 ]]
 node_bin=$(dirname "$(command -v node)")
@@ -26,5 +33,5 @@ export LEAN_BRIDGE_JS_TARGET_RUNTIME="$PWD/build/lean-runtime/$LEAN_WASM_RUNTIME
 export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
 mkdir -p "$GITHUB_WORKSPACE/npm-exchange"
 dest="$GITHUB_WORKSPACE/npm-exchange/$suite"
-node "$verifier/$entry" --successor "$PWD" "$dest" "${arguments[@]}"
-node "$verifier/run-successor-npm-exchange-named.mjs" "$PWD" "$suite" "$dest"
+node "$verifier/$entry" "$mode" "$PWD" "$dest" "${arguments[@]}"
+node "$verifier/run-successor-npm-exchange-named.mjs" "${named_mode[@]}" "$PWD" "$suite" "$dest"

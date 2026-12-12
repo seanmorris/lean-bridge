@@ -4,12 +4,16 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-npm-exchange/{0}', github.sha)
-    name: Installed successor Ticket and callable fields in five npm hosts
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-unified-npm-exchange/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-npm-exchange/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'Installed repaired Ticket and callable fields in five npm hosts' || 'Installed successor Ticket and callable fields in five npm hosts' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      EXCHANGE_MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '--repair' || '--successor' }}
       LEAN_NUM_THREADS: "1"
       EMCC_CORES: "2"
       LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit

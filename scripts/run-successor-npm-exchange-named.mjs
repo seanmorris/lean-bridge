@@ -5,7 +5,8 @@ import {readFile,realpath,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
-import {successorNpmProduct as product} from "./lib/candidate-npm-corpus.mjs";
+import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {applicationFiles,checkApplicationReport} from "./lib/candidate-application-callback.mjs";
 import {tariffFiles,checkTariffReport} from "./lib/candidate-tariff.mjs";
 import {ticketFiles,ticketSuites,checkTicketReport} from "./lib/candidate-ticket.mjs";
@@ -13,7 +14,8 @@ import {replayFiveConsumers} from "./lib/candidate-five-replay.mjs";
 import {runNamedExchangeBrowsers} from "./lib/successor-npm-exchange-browser.mjs";
 import {installSuccessorNpmSetByName} from "./lib/successor-npm-name-install.mjs";
 
-const [checkout,suite,folder,...extra]=process.argv.slice(2);assert.ok(checkout&&folder&&!extra.length);
+const args=process.argv.slice(2),repair=args[0]==="--repair",product=repair?workshopPackageProduct:successorNpmProduct;
+const [checkout,suite,folder,...extra]=repair?args.slice(1):args;assert.ok(checkout&&folder&&!extra.length);
 assert.ok(["ticket","tariff","application-callbacks"].includes(suite));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),verifier=process.env.GITHUB_SHA;
 assert.match(verifier,/^[0-9a-f]{40}$/u);const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
@@ -45,5 +47,5 @@ for(const route of ["ordinary","reviewed"])
 		rows[route][name]={receipt: result.receiptSha256,node,browsers};console.log(route+"/"+name+" closed-feed calls "+sha256(canonicalJson(rows[route][name])));
 	}
 }
-clean();const raw=canonicalJson({scope: "successor-by-name-npm-exchange",product,verifier,suite,comparison: sha256(canonicalJson(original)),rows});
+clean();const raw=canonicalJson({scope: repair?"repaired-by-name-npm-exchange":"successor-by-name-npm-exchange",product,verifier,suite,comparison: sha256(canonicalJson(original)),rows});
 await writeFile(join(root,"by-name.json"),raw,{flag: "wx"});console.log(suite+" public-name replay "+sha256(raw));
