@@ -19,7 +19,7 @@ import {recursiveWitOrigin,verifiedRecursiveWitPositions} from "./lib/successor-
 import {nativeFunctionsLane,verifiedNativeFunctionPositions} from "./lib/successor-native-functions-upload.mjs";
 import {defaultsLane,proofSdkUploadSpec,verifiedDefaultsPositions} from "./lib/successor-native-defaults-upload.mjs";
 import {liveSdkLane,verifiedLiveSdkPositions} from "./lib/successor-dependent-sdk-replay.mjs";
-import {witSpecialLane,verifiedWitSpecialPositions} from "./lib/successor-wit-specializations-replay.mjs";
+import {witSpecialLane,witValueUploads,verifiedWitSpecialPositions} from "./lib/successor-wit-specializations-replay.mjs";
 import {effectUploads,verifiedEffectPositions} from "./lib/successor-effect-upload.mjs";
 import {nestedSdkLane,stockSdkReplaySpec,verifiedNestedSdkPositions} from "./lib/successor-native-nested-upload.mjs";
 
@@ -66,6 +66,7 @@ for(const [dir,ref,suites] of sdkRuns)for(const suite of suites)
 	}]);
 }
 const pendingInstalledSuites=[];
+const fixedWit=witValueUploads["--fixed-fin-wit"];
 for(const [file,suite,category,run,positions] of [
 	["native-callback-subtypes.json","c-cpp-callback-subtypes","installed",subtypeOrigin.run,stockSubtypePositions]
 	, ["php-wasm-iterator-hosted.json","php-wasm-iterators","installed",pullsOrigin.run,verifiedPullsSignatures]
@@ -80,6 +81,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["native-dependent-hosted.json","c-cpp-wit-dependent-signatures","installed",liveSdkLane.run,verifiedLiveSdkPositions]
 	, ["native-proof-sdk-hosted.json","c-cpp-wit-proof-erasure","deployment",proofSdkUploadSpec.lane.run,r=>verifiedDefaultsPositions(r,proofSdkUploadSpec)]
 	, ["wit-specializations-hosted.json","wit-specialized-signatures","installed",witSpecialLane.run,verifiedWitSpecialPositions]
+	, ["wit-fixed-fin-hosted.json","wit-fixed-fin","deployment",fixedWit.lane.run,r=>verifiedWitSpecialPositions(r,fixedWit.lane,fixedWit.suite)]
 	, ...[["pulse","c-cpp-task-cancel-stream"],["journal","c-cpp-sync-io-errors"]].map(([s,name])=>["native-"+s+"-hosted.json",name,"deployment",effectUploads[s].lane.run,r=>verifiedEffectPositions(effectUploads[s],r)])
 	, ["native-nested-sdk-hosted.json","c-cpp-nested-records","deployment",nestedSdkLane.run,verifiedNestedSdkPositions]
 	, ...["subtype-scalar","subtype-field","specializations","aliases","lists","fixed-fin"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"deployment",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])

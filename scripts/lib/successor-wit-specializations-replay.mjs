@@ -7,27 +7,33 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {liveProduct,liveHarness} from "./successor-dependent-sdks.mjs";
 import {defaultsLane} from "./successor-native-defaults-upload.mjs";
 import {inspectWitSpecialPackage,checkWitSpecialTrial,witSpecialPositions,witSpecialTrees} from "./successor-wit-specializations.mjs";
+import {inspectWitFin,checkFinWitTrial,finWitPositions} from "./successor-wit-fin.mjs";
+import {witFinTrees} from "./candidate-wit-direct-fin.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),scope="successor-installed-wit-specializations";
 export const witSpecialLane={...defaultsLane,verifier: "89c5ce377deb6bc34b2ce055d6042c8640ab776b",run: 48908016519,job: 150415874943,tag: "unified-specialized-wit",only: "specialized-wit",title: "Closed specializations in Wasmtime",execution: "Build both author routes twice and exercise the installed consumers after relocation",maxMiB: 180};
+export const witFinLane={...witSpecialLane,verifier: "a560487630823378f8a77bf8dfcd19fade1bad28",run: 48911175162,job: 150426638598,tag: "unified-fixed-fin-wit",only: "fixed-fin-wit",title: "Fixed Fin bounds in Wasmtime"};
+const finSuite={scope: "successor-stock-wit-fixed-fin",label: "Fixed Fin WIT",trees: witFinTrees,inspect: inspectWitFin,check: checkFinWitTrial,positions: finWitPositions};
+const specialSuite={scope,label: "Specialized WIT",trees: witSpecialTrees,inspect: inspectWitSpecialPackage,check: checkWitSpecialTrial,positions: witSpecialPositions};
 /**
  * Restore all original per-build facts, keeping the independently compiled host executables distinct.
  *
  * @param root - Verified original Actions ZIP contents.
  * @param events - Original ordered hosted job messages.
  * @param lane - Original producer identity.
+ * @param suite - Independent contract selected by the checker.
  */
-export async function replayWitSpecialUpload(root,events,lane)
+export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite)
 {
 	const rows=[],order=[],inventory=["comparison.json"];
-	for(const route of Object.keys(witSpecialTrees))
+	for(const route of Object.keys(suite.trees))
 	{
 		let first;const trials=[];
 		for(const pass of ["first","second"])
 		{
-			const dir=join(route,pass),folder=join(root,dir),row=await inspectWitSpecialPackage(folder,route,join(root,route,"first/handoff"));
+			const dir=join(route,pass),folder=join(root,dir),row=await suite.inspect(folder,route,join(root,route,"first/handoff"));
 			const raw=await readFile(join(folder,"trial.json")),trial=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(trial));
-			checkWitSpecialTrial(trial,row.providers);trials.push(trial);const prefix="Specialized WIT "+route+" "+pass+" ";
+			suite.check(trial,row.providers);trials.push(trial);const prefix=suite.label+" "+route+" "+pass+" ";
 			order.push(prefix+"started "+trial.author,prefix+"verified "+hash({row,trial}));
 			for(const f of ["trial.json","model.json","handoff/package-set-receipt.json","handoff/package-set-receipt.json.sha256"])inventory.push(join(dir,f));
 			if(pass==="first")
@@ -37,20 +43,22 @@ export async function replayWitSpecialUpload(root,events,lane)
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	const c={product: liveProduct,harness: liveHarness,verifier: lane.verifier,rows},raw=await readFile(join(root,"comparison.json"));assert.equal(raw.toString(),canonicalJson(c));
-	const comparison=sha256(raw);order.push("Specialized WIT paired "+comparison);assert.deepEqual(events.filter(l=>/^Specialized WIT (?:ordinary-source |reviewed-ir |paired )/u.test(l)),order);
-	return {scope,...c,comparison,positions: witSpecialPositions(rows)};
+	const comparison=sha256(raw);order.push(suite.label+" paired "+comparison);assert.deepEqual(events.filter(l=>[...Object.keys(suite.trees),"paired"].some(k=>l.startsWith(suite.label+" "+k+" "))),order);
+	return {scope: suite.scope,...c,comparison,positions: suite.positions(rows)};
 }
 /**
  * Reject another job, attempt or product, modified observations, and positions without a real public call.
  *
  * @param r - Verified durable hosted receipt.
  * @param lane - Trusted run and job independent of the uploaded data.
+ * @param suite - Expected application and routes, not selected by the upload.
  */
-export function verifiedWitSpecialPositions(r,lane=witSpecialLane)
+export function verifiedWitSpecialPositions(r,lane=witSpecialLane,suite=specialSuite)
 {
 	const {hosted,product,harness,verifier,rows}=r;
-	assert.deepEqual([r.scope,product,harness,verifier,hosted.run,hosted.job,hosted.attempt],[scope,liveProduct,liveHarness,lane.verifier,lane.run,lane.job,1]);
+	assert.deepEqual([r.scope,product,harness,verifier,hosted.run,hosted.job,hosted.attempt],[suite.scope,liveProduct,liveHarness,lane.verifier,lane.run,lane.job,1]);
 	assert.match(hosted.digest,/^sha256:[a-f0-9]{64}$/u);assert.match(hosted.log,/^[a-f0-9]{64}$/u);
 	assert.ok(Number.isSafeInteger(hosted.upload)&&hosted.upload>0&&Number.isSafeInteger(hosted.bytes)&&hosted.bytes>0&&hosted.bytes<=lane.maxMiB*1024**2);
-	assert.equal(r.comparison,hash({product,harness,verifier,rows}));const ids=witSpecialPositions(rows);assert.deepEqual(r.positions,ids);return ids;
+	assert.equal(r.comparison,hash({product,harness,verifier,rows}));const ids=suite.positions(rows);assert.deepEqual(r.positions,ids);return ids;
 }
+export const witValueUploads={"--specialized-wit": {lane: witSpecialLane,suite: specialSuite},"--fixed-fin-wit": {lane: witFinLane,suite: finSuite}};
