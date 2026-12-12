@@ -17,6 +17,7 @@ import {variantOrigin,verifiedVariantPositions} from "./lib/successor-variant-sd
 import {ownedWitOrigin,verifiedOwnedWitPositions} from "./lib/successor-owned-wit-upload.mjs";
 import {recursiveWitOrigin,verifiedRecursiveWitPositions} from "./lib/successor-recursive-wit-upload.mjs";
 import {nativeFunctionsLane,verifiedNativeFunctionPositions} from "./lib/successor-native-functions-upload.mjs";
+import {tariffLane,verifiedTariffPositions} from "./lib/successor-tariff-upload.mjs";
 import {defaultsLane,proofSdkUploadSpec,verifiedDefaultsPositions} from "./lib/successor-native-defaults-upload.mjs";
 import {liveSdkLane,verifiedLiveSdkPositions} from "./lib/successor-dependent-sdk-replay.mjs";
 import {witSpecialLane,witValueUploads,verifiedWitSpecialPositions} from "./lib/successor-wit-specializations-replay.mjs";
@@ -79,6 +80,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["wit-ownership-hosted.json","wit-ownership","deployment",ownedWitOrigin.run,verifiedOwnedWitPositions]
 	, ["wit-recursive-sdk-hosted.json","wit-recursive-sdk","deployment",recursiveWitOrigin.run,verifiedRecursiveWitPositions]
 	, ["native-functions-hosted.json","c-cpp-wit-application-functions","installed",nativeFunctionsLane.run,verifiedNativeFunctionPositions]
+	, ["native-tariff-fields-hosted.json","c-cpp-wit-tariff-fields","installed",tariffLane.run,verifiedTariffPositions]
 	, ["native-defaults-hosted.json","c-cpp-wit-optional-parameters","installed",defaultsLane.run,verifiedDefaultsPositions]
 	, ["native-dependent-hosted.json","c-cpp-wit-dependent-signatures","installed",liveSdkLane.run,verifiedLiveSdkPositions]
 	, ["native-proof-sdk-hosted.json","c-cpp-wit-proof-erasure","deployment",proofSdkUploadSpec.lane.run,r=>verifiedDefaultsPositions(r,proofSdkUploadSpec)]
