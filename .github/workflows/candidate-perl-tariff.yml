@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   candidate:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-perl-tariff/{0}', github.sha) }}
-    name: Run installed Tariff functions and Ticket exchanges on four Perl ABIs
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-perl-tariff/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-perl-tariff/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') && 'Stock CPAN Tariff functions and Ticket exchanges on four successor Perl ABIs' || 'Run installed Tariff functions and Ticket exchanges on four Perl ABIs' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      SUCCESSOR: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-perl-tariff/') }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -28,6 +29,7 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            schema
             tests/helpers
             tests/fixtures
       - name: Check out the immutable candidate
@@ -55,10 +57,13 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e docs/evidence
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          sudo apt-get install -y build-essential cmake cpanminus git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          sha256sum /usr/bin/cpanm /usr/share/perl5/App/cpanminus/script.pm
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-perl-tariff.mjs "$PWD" --preflight
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-perl-tariff.mjs "$PWD" --preflight "${args[@]}"
           node --test ../verifier/tests/helpers/candidate-perl-tariff-checks.mjs
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Restore the four CPAN interpreters at their original absolute prefix
@@ -74,6 +79,9 @@ jobs:
           for version in 5.36.3 5.38.2; do
             for mode in threaded unthreaded; do
               node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+              perlbin="$GITHUB_WORKSPACE/.toolchains/perl/$version-$mode/bin/perl"
+              "$perlbin" -I/usr/share/perl5 /usr/bin/cpanm --version
+              printf 'perl-interpreter %s %s\n' "$version-$mode" "$(sha256sum "$perlbin" | cut -d' ' -f1)"
             done
           done
       - name: Build twice and run the four original Perl applications before and after relocation
@@ -85,7 +93,9 @@ jobs:
           export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38 LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR=2.38
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-perl-tariff.mjs "$PWD" "$GITHUB_WORKSPACE/perl-tariff"
+          args=()
+          if [[ "$SUCCESSOR" == true ]]; then args+=(--successor); fi
+          node ../verifier/scripts/run-candidate-perl-tariff.mjs "$PWD" "$GITHUB_WORKSPACE/perl-tariff" "${args[@]}"
       - name: Retain diagnostic control if the CPAN acceptance fails
         if: ${{ failure() && steps.exercise.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
@@ -119,6 +129,7 @@ jobs:
           retention-days: 30
           compression-level: 0
       - name: Retain second ordinary CPAN Tariff release
+        if: ${{ success() && env.SUCCESSOR != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-tariff-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -127,6 +138,7 @@ jobs:
           retention-days: 30
           compression-level: 0
       - name: Retain second reviewed CPAN Tariff release
+        if: ${{ success() && env.SUCCESSOR != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-tariff-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}

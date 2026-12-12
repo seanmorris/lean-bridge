@@ -6,15 +6,17 @@ import {join,resolve} from "node:path";
 import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 import {perlProofConfigs,perlProofModes,runVerifiedPerlInstall} from "./lib/candidate-perl-proof.mjs";
 import {verifiedPerlDistribution} from "./lib/candidate-perl-proof-install-check.mjs";
 import {perlTariffClients,perlTariffModule,perlTariffSites,checkTariffRuntime,tariffOptions,tariffHash} from "./lib/candidate-perl-tariff.mjs";
 
-const [checkout,destination,...extra]=process.argv.slice(2);assert.ok(checkout&&destination&&!extra.length);
+const [checkout,destination,option,...extra]=process.argv.slice(2);assert.ok(checkout&&destination&&!extra.length&&[undefined,"--successor"].includes(option));
+const successor=option==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
 const out=resolve(destination),cwd=await realpath(checkout);process.chdir(cwd);
-const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",corpusCandidate+":"+p);
-const guard=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};guard();
+const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",candidate+":"+p);
+const guard=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};guard();
 const clients=perlTariffClients(get),client=clients["tariff-fields.pl"],load=f=>import(pathToFileURL(join(cwd,f)).href);
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{buildCanonicalProject}=await load("src/build/canonical-build.mjs");
 const {prepareStagedQuoteProject,checkStagedQuoteIdentities}=await load("tests/helpers/staged-quote-project.mjs");
@@ -71,7 +73,7 @@ for(const pass of ["first","second"]){
 		for(const configuration of perlProofConfigs)for(const mode of perlProofModes){
 			const command=commands[configuration],records=join(control,pass,route,configuration,mode);
 			console.log(pass+"/"+route+" "+configuration+" "+mode);
-			const row=await runVerifiedPerlInstall({load,configuration,command,mode,handoff:pack,packages:receipt.packages,caller:client,output:records},perlTariffModule,async({root,env:environment,runCopied,copiedCleanEnvironment,interpreter})=>{
+			const row=await runVerifiedPerlInstall({load,configuration,command,mode,handoff:pack,packages:receipt.packages,caller:client,output:records,resolveComponent:successor?resolveCpanComponent:null},perlTariffModule,async({root,env:environment,runCopied,copiedCleanEnvironment,interpreter})=>{
 				await writeFile(join(root,"host.pl"),clients["tariff-host-fields.pl"],{flag:"wx"});
 				for(const [name,file] of [["incoming","tariff-incoming.pl"],["application","tariff-application.pl"]]){
 					await mkdir(join(root,name));await writeFile(join(root,name,"tariff-incoming.pl"),clients[file],{flag:"wx"});
@@ -93,5 +95,5 @@ for(const pass of ["first","second"]){
 	}
 }
 assert.deepEqual(facts.first,facts.second);assert.notEqual(facts.first.ordinary.identity.tree,facts.first.reviewed.identity.tree);
-guard();const c={candidate:corpusCandidate,verifier,clients:Object.fromEntries(Object.entries(clients).map(([n,b])=>[n,sha256(b)])),facts,installs};
+guard();const c={candidate,verifier,clients:Object.fromEntries(Object.entries(clients).map(([n,b])=>[n,sha256(b)])),facts,installs};
 await save(join(control,"comparison.json"),c);console.log("Verified two CPAN Tariff releases and all 32 installed applications: "+tariffHash(c));
