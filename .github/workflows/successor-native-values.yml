@@ -14,6 +14,8 @@ jobs:
        github.event.ref == format('ci/vo1224-unified-aliases/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-lists/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-fixed-fin/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fin-callback-input/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fin-callback-reply/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-pulse/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-journal/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-workshop/{0}', github.sha))
@@ -32,6 +34,8 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-unified-aliases/') && '["aliases"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-lists/') && '["lists"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin/') && '["fixed-fin"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-unified-fin-callback-input/') && '["fin-callback-input"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-unified-fin-callback-reply/') && '["fin-callback-reply"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-pulse/') && '["pulse"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-workshop/') && '["workshop"]' || '["collections","compounds"]') }}
@@ -97,8 +101,12 @@ jobs:
           else
             node --input-type=module -e 'const {nativeValueReference}=await import("../verifier/scripts/lib/successor-native-values.mjs");await nativeValueReference(process.env.SUITE)'
           fi
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          # All dependencies below are from Ubuntu. Unrelated third-party feeds
+          # have returned 403 even while the distribution mirrors were healthy.
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: ${{ matrix.suite == 'workshop' && 'Reproduce the stock releases and run the selected qualification' || 'Exercise the unchanged public callers before and after relocation' }}
         working-directory: candidate
