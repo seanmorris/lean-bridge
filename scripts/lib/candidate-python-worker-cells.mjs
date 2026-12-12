@@ -33,14 +33,23 @@ export function addPythonWorkerCells(exact,ledger,read)
 	assert.ok(Number.isSafeInteger(p.bytes)&&p.bytes>0&&p.bytes<=144*2**20);digest(p.zip);assert.equal(r.log,p.log);digest(r.log);
 	assert.equal(r.comparison,p.comparison);digest(r.comparison);
 	assert.equal(sha256(Object.keys(r.inputs).sort().map(k=>k+"\0"+r.inputs[k]+"\n").join("")),"f478fd61bb0c28f0a561daa48ec42d26bf8068070f86674fb9d7aa4896f29c44");
-	const floors={},wheels={};
 	assert.deepEqual(Object.keys(p.taps).sort(),["311","312"]);
+	const {floors,wheels}=reconcilePythonWorkerTrials(r,p.taps);
+	const c={schemaVersion: 1,scope: "installed-python-worker-wheels",candidate: corpusCandidate,verifier: pythonWorkerVerifier,inputs: r.inputs,floors,interpreters: r.interpreters,clientSha256: client,wheels};
+	assert.equal(hash(c),r.comparison);
+	const keys=pythonWorkerPositions();for(const k of keys)assert.ok(!exact.has(k),k);
+	for(const k of keys)exact.set(k,{evidence: name,voComment: p.voComment});return keys.length;
+}
+/** Rebuild both ABI comparisons and the content-addressed wheel inventory from actual installed observations. */
+export function reconcilePythonWorkerTrials(r,taps=null)
+{
+	const floors={},wheels={};
 	for(const o of [r.evidence,r.interpreters])assert.deepEqual(Object.keys(o).sort(),["311","312"]);
 	for(const f of ["311","312"])
 	{
 		const {trial,passes,independent,interpreter}=r.evidence[f];digest(interpreter);digest(r.interpreters[f].binary);
 		assert.equal(r.interpreters[f].version,pythonWorkerVersions[f].join("."));assert.equal(passes.length,2);
-		assert.deepEqual(passes.map(v=>v.tap),p.taps[f]);
+		if(taps)assert.deepEqual(passes.map(v=>v.tap),taps[f]);
 		floors[f]=passes.map(v=>{digest(v.tap);assert.equal(v.trial,hash(trial));return v.trial;});
 		checkPythonWorkerTrials(f,[trial,trial]);
 		assert.deepEqual(Object.keys(independent).sort(),["ordinary","reviewed"]);
@@ -56,8 +65,5 @@ export function addPythonWorkerCells(exact,ledger,read)
 			const k=a.sha256+".whl",meta={name: a.path.slice(9),bytes: a.bytes};if(wheels[k])assert.deepEqual(wheels[k],meta);wheels[k]=meta;
 		}
 	}
-	const c={schemaVersion: 1,scope: "installed-python-worker-wheels",candidate: corpusCandidate,verifier: pythonWorkerVerifier,inputs: r.inputs,floors,interpreters: r.interpreters,clientSha256: client,wheels};
-	assert.equal(hash(c),r.comparison);
-	const keys=pythonWorkerPositions();for(const k of keys)assert.ok(!exact.has(k),k);
-	for(const k of keys)exact.set(k,{evidence: name,voComment: p.voComment});return keys.length;
+	return {floors,wheels};
 }

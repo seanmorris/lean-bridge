@@ -8,7 +8,8 @@ import {assertTrialNames as names,readTrialJson as json,restoreTrialHandoff} fro
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {pythonWorkerInputs,pythonWorkerRoutes,readPythonWorkerPackage} from "./candidate-python-worker-packages.mjs";
 import {checkPythonWorkerTrials,pythonWorkerInstalled,pythonWorkerTap,pythonWorkerVersions} from "./candidate-python-worker-trials.mjs";
-import {runPythonWorkerClient} from "./candidate-python-worker-client.mjs";
+import {runPythonWorkerClient,checkNamedPythonWorkers} from "./candidate-python-worker-client.mjs";
+import {checkPythonWorkerBuilds} from "./repaired-python-worker-builds.mjs";
 
 export const pythonWorkerVerifier="4b35c13dbaaf5896f4cc4f3096d195db639347bf";
 const fixture="d1b27b96ba5fcfbac76969f999a9373320308603d9095c445c9ca4aa3dcd2adb";
@@ -50,17 +51,20 @@ export async function restorePythonWorkerHandoff(contents,base,route,work,invent
  * @param origin - Checked job log and artifact identities.
  * @param read - Candidate and verifier source reader taking revision and path.
  * @param interpreters - Absolute paths to the local 3.11 and 3.12 interpreters.
+ * @param options - Pin the new product and verifier or rehearse the fuller downstream checks using the historical archives.
  */
-export async function replayPythonWorkerArchive(root,origin,read,interpreters)
+export async function replayPythonWorkerArchive(root,origin,read,interpreters,options={})
 {
+	const {product=corpusCandidate,verifier=pythonWorkerVerifier,rehearse=false}=options,repair=product!==corpusCandidate,full=repair||rehearse;
 	await names(root,["311","312","comparison.json","wheels"]);const c=await json(join(root,"comparison.json"));
-	const inputs=await pythonWorkerInputs(p=>read(corpusCandidate,p));
+	const inputs=await pythonWorkerInputs(p=>read(product,p));
 	assert.deepEqual([c.scope,c.schemaVersion,c.verifier,c.candidate,c.inputs,c.clientSha256,hash(c)],
-		["installed-python-worker-wheels",1,pythonWorkerVerifier,corpusCandidate,inputs,fixture,origin.comparison]);
-	const code=await read(pythonWorkerVerifier,"tests/fixtures/candidate-python-workers/public.py");
+		[repair?"repaired-installed-python-worker-wheels":"installed-python-worker-wheels",1,verifier,product,inputs,fixture,origin.comparison]);
+	const programs=full?Object.fromEntries(await Promise.all(["consumer.py","peers.py"].map(async name=>[name,await read(product,"tests/fixtures/python-host-tasks/"+name)]))):null;
+	const code=await read(verifier,"tests/fixtures/candidate-python-workers/public.py");
 	assert.equal(sha256(code),fixture);assert.deepEqual(await readFile(new URL("../../tests/fixtures/candidate-python-workers/public.py",import.meta.url)),code);
 	for(const o of [c.floors,c.interpreters,interpreters])assert.deepEqual(Object.keys(o).sort(),["311","312"]);
-	const work=await mkdtemp(join(tmpdir(),"python-worker-handoffs-")),inventory={},evidence={};
+	const work=await mkdtemp(join(tmpdir(),"python-worker-handoffs-")),inventory={},evidence={},builds=[];
 	try
 	{
 		for(const floor of ["311","312"])
@@ -80,11 +84,18 @@ export async function replayPythonWorkerArchive(root,origin,read,interpreters)
 					releases[route]=await readPythonWorkerPackage(dest,floor,route,inputs);
 				}
 				assert.deepEqual(releases,trial.releases);const tap=await readFile(join(dir,"run.tap"));pythonWorkerTap(tap,releases);
+				if(repair)
+				{
+					const cbuild=c.captures[builds.length];assert.deepEqual([cbuild.floor,cbuild.pass],[floor,pass]);
+					assert.equal(hash(cbuild.builds),origin.captures[floor][pass]);builds.push({...cbuild,releases});
+					for(const r of ["ordinary","reviewed"])checkNamedPythonWorkers(trial.clients[r].applications);
+				}
 				passes.push({trial: hash(trial),tap: sha256(tap)});pair.push(trial);
 				if(pass==="second")for(const route of ["ordinary","reviewed"])
 				{
-					const installed=pythonWorkerInstalled(releases,route),client=await runPythonWorkerClient(py,floor,[handoffs[route],handoffs.peer],installed);
+					const installed=pythonWorkerInstalled(releases,route),client=await runPythonWorkerClient(py,floor,[handoffs[route],handoffs.peer],installed,programs);
 					assert.deepEqual(client.report.observed,trial.clients[route].report.observed);
+					if(repair)assert.deepEqual(client.applications,trial.clients[route].applications);
 					independent[route]=client;
 				}
 			}
@@ -92,7 +103,8 @@ export async function replayPythonWorkerArchive(root,origin,read,interpreters)
 			evidence[floor]={trial: pair[0],passes,independent,interpreter: sha256(await readFile(py))};
 		}
 		assert.deepEqual(inventory,c.wheels);await names(join(root,"wheels"),Object.keys(inventory));
-		return {scope: "replayed-installed-python-workers",schemaVersion: 1,candidate: corpusCandidate,verifier: pythonWorkerVerifier,client: fixture,inputs,comparison: origin.comparison,interpreters: c.interpreters,evidence};
+		if(repair){assert.equal(c.captures.length,4);checkPythonWorkerBuilds(builds);}
+		return {scope:repair?"reinstalled-repaired-python-workers":rehearse?"historical-python-worker-installer-control":"replayed-installed-python-workers",schemaVersion:1,candidate:product,verifier,client:fixture,inputs,comparison:origin.comparison,interpreters:c.interpreters,evidence,...repair?{captures:c.captures}:{}};
 	}
 	finally
 	{await rm(work,{recursive: true,force: true});}
