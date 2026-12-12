@@ -21,18 +21,17 @@ jobs:
             /scripts/
             /schema/
             /config/
-            /.github/actions/bounded-apt/
             /tests/helpers/
             /tests/fixtures/
             /docs/evidence/successor-c601940/native-functions-hosted.json
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
-      - uses: ./.github/actions/bounded-apt
-      - name: Install downstream tools only
+      - name: Check downstream tools and install verifier dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential cmake pkg-config python3
+          for tool in cc c++ cmake make pkg-config python3 tar readelf unzip gh; do
+            command -v "$tool" || { echo "::error::Missing downstream tool: $tool"; exit 1; }
+          done
           npm ci --ignore-scripts --no-audit --no-fund
       - name: Exercise each original SDK through both installed interfaces
         env:
