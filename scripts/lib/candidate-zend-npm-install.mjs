@@ -92,6 +92,8 @@ export async function installEnvelopeNpmByName(app,archives,engine){
 	return installByName(app,pkgs,{[copiedApp]:"1.0.0"});
 }
 
+// The feed and installed-file checks also apply to non-PHP component packages.
+export {installByName as installVerifiedNpmByName};
 async function installByName(app,packages,direct){
 	const names=packages.map(p=>p.name).sort();
 	assert.deepEqual(await readdir(app),[],"require an empty downstream project");

@@ -27,6 +27,19 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
 }
 
 /**
+ * Run the strict caller after npm resolved the component's dependency by name.
+ *
+ * @param handoff - Authenticated successor component and runtime archives.
+ * @param pkg - One of the original corpus packages.
+ * @param install - Offline installer which validates every installed file.
+ */
+export function runStrictResolvedNpmCaller(handoff,pkg,install)
+{
+	assert.ok(["callables","structured","records"].includes(pkg)&&typeof install==="function");
+	return runInstalledTsCaller(handoff,pkg,false,null,install);
+}
+
+/**
  * Execute strict TS for a full or result-only nested checked-record package.
  *
  * @param handoff - Original offline package pair.
@@ -66,8 +79,9 @@ export function runStrictCallbackProofCaller(handoff)
  * @param pkg - Package name.
  * @param identity - Select the direct callable identity program.
  * @param nestedMode - Nested record program, if selected.
+ * @param install - Optional verified component-only installation.
  */
-async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
+async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null)
 {
 	const dir = await realpath(handoff), receiptPath = join(dir,"component-package-receipt.json");
 	const checked = await verifyComponentPackageReceipt({receiptPath});
@@ -87,13 +101,15 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 	const root = await mkdtemp(join(tmpdir(),"lb-installed-ts-records-"));
 	try
 	{
+		const resolved=install?await install(root,dir,pkg):null;
 		const bin = join(root,"bin"); await mkdir(bin); await symlink(process.execPath,join(bin,"node"));
 		const env = {PATH: bin,HOME: root,LC_ALL: "C",npm_config_userconfig: "/dev/null",npm_config_update_notifier: "false",npm_config_offline: "true"};
 		const run = (args,cwd=root)=>execFileSync(process.execPath,args,{cwd,env,encoding: "utf8",timeout: 90000}).trim();
-		await writeFile(join(root,"package.json"),canonicalJson({private: true,type: "module"}));
+		const manifest=install?JSON.parse(await readFile(join(root,"package.json"))):{private: true};
+		await writeFile(join(root,"package.json"),canonicalJson({...manifest,type: "module"}));
 		await writeFile(join(root,"caller.ts"),caller);
 		if(helper) await writeFile(join(root,helperName+".ts"),helper);
-		run([npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(root,"cache"),join(dir,receipt.runtime.archive),join(dir,receipt.package.archive)]);
+		if(!install)run([npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(root,"cache"),join(dir,receipt.runtime.archive),join(dir,receipt.package.archive)]);
 		// Do not let the choice of scratch filesystem pull ambient @types from ancestor workspaces.
 		// Imported package declarations and the complete standard library are still type-checked.
 		await writeFile(join(root,"tsconfig.json"),canonicalJson({compilerOptions: {
@@ -141,6 +157,15 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 		}
 		const declaration = await readFile(join(root,"node_modules",pkg,"index.d.ts"));
 		const emitted=sha256(await readFile(join(root,"caller.js")));
+		const emittedHelper=helper?sha256(await readFile(join(root,helperName+".js"))):null;
+		if(install)
+		{
+			const moved=join(root,"moved");await mkdir(moved);
+			for(const f of ["node_modules","package.json","caller.js",...helper?[helperName+".js"]:[]])await rename(join(root,f),join(moved,f));
+			assert.equal(sha256(await readFile(join(moved,"caller.js"))),emitted);
+			if(helper)assert.equal(sha256(await readFile(join(moved,helperName+".js"))),emittedHelper);
+			await unlink(join(root,"caller.ts"));assert.deepEqual(JSON.parse(run(["caller.js"],moved)),result);
+		}
 		if(pkg===finPackage)
 		{
 			const moved=join(root,"relocated");await mkdir(moved);
@@ -155,7 +180,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode)
 			, sourceSha256: sha256(caller),declarationsSha256: sha256(declaration)
 			, emittedSha256: emitted
 			, ...pkg===finPackage ? {relocated: true} : {}
-			, ...helper ? {helper: sha256(helper),emittedHelper: sha256(await readFile(join(root,helperName+".js")))} : {}
+			, ...install ? {relocated: true,resolved} : {}
+			, ...helper ? {helper: sha256(helper),emittedHelper} : {}
 			, compilerSha256: sha256(await readFile(join(dirname(tsc),"_tsc.js")))
 			, node: process.version,tsc: run([tsc,"--version"]),result
 		};
