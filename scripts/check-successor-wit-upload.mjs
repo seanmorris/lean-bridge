@@ -9,7 +9,7 @@ import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {witQualification,witReference,witRoutes} from "./lib/successor-wit-fixtures.mjs";
 import {installWitSdk} from "./lib/successor-wit-install.mjs";
 import {reinstallWitSdk} from "./lib/repaired-wit-sdk-consumer.mjs";
-import {compareWitReinstall,repairedWitProducer,witSdkParents} from "./lib/repaired-wit-deliveries.mjs";
+import {compareWitReinstall,repairedWitProducer,repairedWitRun,repairedWitJobs,witSdkParents} from "./lib/repaired-wit-deliveries.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
 
@@ -19,13 +19,14 @@ const mode=["--unified","--repair"].includes(args.at(-1))?args.pop():undefined,[
 if(control)assert.equal(mode,"--unified","Rehearse only on the earlier complete release");
 assert.ok(dest && args.length<=1 && !saved?.startsWith("--"),"Expected suite, new receipt path, optional original ZIP, [--unified | --repair] and optional --rehearse");
 const ref=await witReference(suite),repo="seanmorris/lean-bridge",json=p=>JSON.parse(corpusApi(p)),only=xs=>{assert.equal(xs.length,1);return xs[0];};
-const selection=repair?{product:workshopPackageProduct,verifier:repairedWitProducer,prefix:"ci/vo1224-repaired-wit-sdk/"}:witQualification(mode);
-const {product:witProduct,verifier,prefix}=selection,tag=prefix+verifier;
-const runId=repair?only(json("workflows/successor-wit-sdk.yml/runs?head_sha="+verifier+"&event=create&per_page=100").workflow_runs.filter(r=>r.head_branch===tag)).id:selection.runId;
+const selection=repair?{product: workshopPackageProduct,verifier: repairedWitProducer,prefix: "ci/vo1224-repaired-wit-sdk/"}:witQualification(mode);
+const {product: witProduct,verifier,prefix}=selection,tag=prefix+verifier;
+const runId=repair?repairedWitRun:selection.runId;
 const run=json("runs/"+runId);
 assert.deepEqual([run.id,run.run_attempt,run.event,run.head_branch,run.head_sha,run.path],[runId,1,"create",tag,verifier,".github/workflows/successor-wit-sdk.yml"]);
 assert.deepEqual([run.repository.full_name,run.head_repository.full_name],[repo,repo]);
 const job=only(json("runs/"+runId+"/attempts/1/jobs?per_page=100").jobs.filter(j=>j.name===suite+" – two builds, two authoring routes, three deployment states"));
+if(repair)assert.equal(job.id,repairedWitJobs[suite]);
 assert.deepEqual([job.run_id,job.head_sha,job.status,job.conclusion],[runId,verifier,"completed","success"]);
 for(const step of ["Build authentic SDKs twice and exercise stock consumers after a physical move","Retain original handoffs, TAP, and library selections"])
 	assert.equal(only(job.steps.filter(s=>s.name===step)).conclusion,"success");
@@ -78,11 +79,11 @@ const output=await withBoundedCandidateArchive(archive,saved,300,async root=>{
 	return {comparison: sha256(comparison),deployment: sha256(deployment),taps,routes,observedPositions: [...positions].sort(),...fresh?{fresh}:{}};
 });
 const hosted={run: runId,attempt: 1,job: job.id,upload: archive.id,bytes: archive.size_in_bytes,digest: archive.digest};
-const result={product:witProduct,verifier,suite,hosted,...output,...extra,...control?{scope:"historical-wit-install-control"}:repair?{scope:"reinstalled-wit-sdk"}:{}};
+const result={product: witProduct,verifier,suite,hosted,...output,...extra,...control?{scope: "historical-wit-install-control"}:repair?{scope: "reinstalled-wit-sdk"}:{}};
 if(repair||control)
 {
 	const previous=await readFile(new URL("../docs/evidence/successor-c601940/wit-sdk/"+suite+"-hosted.json",import.meta.url));
 	const deliveries=compareWitReinstall(suite,previous,result,control);if(repair)result.deliveries=deliveries;
 }
-await writeFile(resolve(dest),canonicalJson(result),{flag:"wx"});
+await writeFile(resolve(dest),canonicalJson(result),{flag: "wx"});
 console.log(suite+": authenticated both authoring routes, 12 deployment runs and "+output.observedPositions.length+" observed positions");

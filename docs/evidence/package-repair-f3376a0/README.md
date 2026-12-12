@@ -401,7 +401,7 @@ The [independent historical controls](wit-sdk-install-controls.json) cover all f
 node scripts/check-successor-wit-upload.mjs wit-callables "$scratch/wit-callables-control.json" --unified --rehearse
 ```
 
-After all four repaired hosted suites pass, run the independent check for each suite and combine the receipts:
+After all four suites in the [repaired WIT run](https://github.com/seanmorris/lean-bridge/actions/runs/48984723247) pass, run the independent check for each suite and combine the receipts. The verifier accepts only the first-attempt job assigned to that suite.
 
 ```sh
 for suite in wit-callables wit-structured-callables wit-compounds wit-collections; do

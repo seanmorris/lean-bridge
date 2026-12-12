@@ -4,6 +4,8 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {witRoutes} from "./successor-wit-fixtures.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const repairedWitProducer="996426c606102fde976c7c60c580e777c9ce58d0";
+export const repairedWitRun=48984723247;
+export const repairedWitJobs={"wit-callables": 150665454063,"wit-compounds": 150665454330,"wit-structured-callables": 150665454345,"wit-collections": 150665454370};
 export const witSdkParents={
 	"wit-callables": ["7597167edfddddb86c32203e52aeb4475df373f66b803de85f8c158a74dc14cd","666f8df796a7f307e83618c0cb5551723a8446ac16593bfff84ad9b7c1e03ce3"]
 	, "wit-collections": ["da033d3625f1b8d3df3e36fa06ddcf880c28c75106230ac267a666383a13b4ad","6f62d43e5dcea57cc9fc1a8cbe32cf9e1e10f4b7e9498848febf744a0ebd5fb7"]
@@ -29,6 +31,7 @@ export function compareWitReinstall(suite,raw,r,historical=false)
 	else
 	{
 		assert.deepEqual([scope,r.product,r.verifier,r.inputs,r.hosted.attempt],["reinstalled-wit-sdk",workshopPackageProduct,repairedWitProducer,witSdkParents[suite][1],1]);
+		assert.deepEqual([r.hosted.run,r.hosted.job],[repairedWitRun,repairedWitJobs[suite]]);
 		for(const key of ["run","job","upload","bytes"])assert.ok(Number.isSafeInteger(r.hosted[key])&&r.hosted[key]>0);
 		assert.notEqual(r.hosted.upload,old.hosted.upload);assert.match(r.hosted.digest,/^sha256:[a-f0-9]{64}$/u);hex(r.log);
 		for(const h of [r.comparison,r.deployment,r.taps.first,r.taps.second])hex(h);
