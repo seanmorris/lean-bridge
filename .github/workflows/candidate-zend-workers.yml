@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   zend-workers:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-workers/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-workers/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-zend-workers/{0}', github.sha)) }}
     name: Run the Zend worker pair in Node and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 220
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '1' || '0' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: threaded-task
       LEAN_WASM_RUNTIME_FACET: core
       CMAKE_BUILD_PARALLEL_LEVEL: "2"
@@ -27,12 +28,16 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            config
-            tests/helpers
+            /package*.json
+            /scripts/
+            /src/
+            /schema/
+            /config/
+            /tests/helpers/
+            /docs/evidence/candidate-226b7fe8/zend-workers.json
+            /docs/evidence/package-repair-f3376a0/zend-worker-review.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -43,6 +48,14 @@ jobs:
           sparse-checkout: |
             /*
             !/docs/evidence/
+      - name: Check out pinned Lean sources without fetching their history
+        if: env.REPAIR == '1'
+        uses: actions/checkout@v6
+        with:
+          repository: leanprover/lean4
+          ref: f3b06c705e6c85f5314019d5d3baab0fec5b580c
+          path: candidate/.toolchains/lean4-src
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -62,7 +75,12 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
           node --test ../verifier/tests/helpers/candidate-zend-npm-install-checks.mjs
-          node ../verifier/scripts/run-candidate-zend-workers.mjs "$PWD" --preflight
+          mode=()
+          if [[ "$REPAIR" == 1 ]]; then
+            mode=(--repair)
+            node --test ../verifier/tests/helpers/repaired-zend-worker-checks.mjs
+          fi
+          node ../verifier/scripts/run-candidate-zend-workers.mjs "${mode[@]}" "$PWD" --preflight
           mkdir "$RUNNER_TEMP/zend-host"
           npm install --prefix "$RUNNER_TEMP/zend-host" --ignore-scripts --no-fund --no-audit --save-exact php-wasm@0.1.0
           jq -e '.packages["node_modules/php-wasm"].integrity == "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw=="' "$RUNNER_TEMP/zend-host/package-lock.json"
@@ -93,7 +111,9 @@ jobs:
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
           export LEAN_BRIDGE_TEST_TASK_INPUTS="$RUNNER_TEMP/zend-task-sdk"
           export LEAN_BRIDGE_PHP_WASM_HOST="$RUNNER_TEMP/zend-host/node_modules/php-wasm"
-          node ../verifier/scripts/run-candidate-zend-workers.mjs "$PWD" "$GITHUB_WORKSPACE/zend-workers"
+          mode=()
+          if [[ "$REPAIR" == 1 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-zend-workers.mjs "${mode[@]}" "$PWD" "$GITHUB_WORKSPACE/zend-workers"
       - name: Retain first Zend worker release handoffs
         uses: actions/upload-artifact@v7
         with:

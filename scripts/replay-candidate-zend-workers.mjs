@@ -15,7 +15,8 @@ import {checkCorpusTap,corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {inspectZendWorkerArchive,zendWorkerCallerPins} from "./lib/candidate-zend-worker-archive.mjs";
 import {zendWorkerOutputs,zendWorkerDeployInputs} from "./lib/candidate-zend-worker-deploy.mjs";
 import {zendNpmPackages} from "./lib/candidate-zend-npm-install.mjs";
-const [checkout,out,...extra]=process.argv.slice(2);assert.ok(checkout && out && !extra.length);
+const args=process.argv.slice(2),freeze=args[0]==="--freeze-review";if(freeze)args.shift();
+const [checkout,out,...extra]=args;assert.ok(checkout && out && !extra.length);
 const output=resolve(out),cwd=await realpath(checkout);process.chdir(cwd);
 const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",corpusCandidate+":"+p);
 assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
@@ -45,7 +46,7 @@ const {comparison,rows,taps}=await withBoundedCandidateArchive(uploads.control,n
 		[...passes.map(p=>p+": both Zend author routes and the independent peer passed before and after relocation"),"Zend worker clean builds, original clients and by-name offline deployments agree: "+c.evidence]);
 	return {comparison:hash(c),rows,taps};
 });
-let first;
+let first,frozen;
 for(const pass of passes){
 	const facts=await withBoundedCandidateArchive(uploads[pass],null,32,async d=>{
 		const results={},paths=[];
@@ -62,6 +63,7 @@ for(const pass of passes){
 				if(route==="reviewed"){
 					delete cfg.exports;await writeFile(configPath,canonicalJson(cfg));
 					const review=application.files.get("metadata/review.binding-ir.json");assert.equal(sha256(review),results.ordinary.ir);
+					if(frozen)assert.deepEqual(review,frozen);else frozen=Buffer.from(review);
 					await writeFile(join(project,"workshop.binding-ir.json"),review);
 				}
 				assert.deepEqual([(await inspectLeanProject(project)).sourceTreeSha256,sha256(await readFile(configPath)),sha256(await readFile(join(project,cfg.hostImports)))],[p.tree,p.config,p.hosts]);
@@ -89,4 +91,8 @@ assert.equal(new Set(Object.values(first).map(x=>x.runtime)).size,1);
 assert.notEqual(first.ordinary.identity,first.peer.identity);
 const receipt=canonicalJson({schemaVersion:1,scope:"installed-zend-worker-pair",candidate:corpusCandidate,verifier:lane.verifier,sources,engine,comparison,taps,
 	archives:first,applications:Object.fromEntries(routes.map(r=>[r,rows[r].consumer])),hosted:{run:lane.run,job:lane.job,attempt:1,uploads:pins},log:sha256(log)});
-await writeFile(output,receipt,{flag:"wx"});console.log("Verified Zend worker originals: "+sha256(receipt));
+if(freeze){
+	assert.equal(sha256(receipt),"e3c9b8ac504aaabb75957859a63838693cb14b109683506cd91ea50a59519043");
+	assert.equal(sha256(frozen),first.reviewed.review);await writeFile(output,frozen,{flag:"wx"});
+}else await writeFile(output,receipt,{flag:"wx"});
+console.log("Verified Zend worker originals: "+sha256(receipt));

@@ -392,6 +392,14 @@ The 16 independent installs cover CPython 3.11 and 3.12, MRI Ruby and Cargo. The
 
 ## PHP-Wasm in Node and Chromium
 
+For the threaded Zend worker pair, the ordinary and reviewed workshop each run beside a separately compiled sidekick. The [reviewed interface](zend-worker-review.json) comes from the two [earlier reviewed releases](https://github.com/seanmorris/lean-bridge/actions/runs/48324889526/job/148377163382), not from a new ordinary build. The preflight reconstructs all three source trees before compiling the SDK. Run it from the repaired checkout using the verifier's script:
+
+```sh
+(cd "$PRODUCT" && node "$VERIFIER/scripts/run-candidate-zend-workers.mjs" --repair . --preflight)
+```
+
+The producer installs the author CLI and its task SDK, builds the three packages twice with caching off, and checks which CLI, author tree, SDK and package set each invocation used. Those checks alone do not establish what a downstream caller can do.
+
 PHP-Wasm is a separate distribution from native Composer. Before building its runtime, check that the repaired checkout produces the original weak and strict PHP programs on both author routes for all six suites:
 
 ```sh
