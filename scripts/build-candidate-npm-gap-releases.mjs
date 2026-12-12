@@ -11,7 +11,7 @@ import {readNpmGapReview,prepareNpmGapProject} from "./lib/candidate-npm-gap-pro
 import {gapProjects,inspectGapArchive} from "./lib/candidate-npm-gap-archives.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 const [checkout,module,dest,...rest]=process.argv.slice(2),repair=rest.length===1&&rest[0]==="--repair";
-assert.ok(["Pulls","Gauge","Workshop"].includes(module)&&checkout&&dest&&(!rest.length||repair&&module!=="Workshop"));
+assert.ok(["Pulls","Gauge","Workshop"].includes(module)&&checkout&&dest&&(!rest.length||repair));
 const product=repair?workshopPackageProduct:corpusCandidate;
 const cwd=await realpath(checkout),out=resolve(dest),verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);assert.equal(process.cwd(),cwd);
 const clean=()=>{assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),product);assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"],{cwd}).length,0);};clean();

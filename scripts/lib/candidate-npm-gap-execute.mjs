@@ -9,7 +9,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {readClosedPackageTarGz} from "../../tests/helpers/closed-package-tar.mjs";
 import {gapProjects} from "./candidate-npm-gap-archives.mjs";
-import {gapClientFiles,gapResult,gapTyped} from "./candidate-npm-gap-clients.mjs";
+import {gapClientFiles,gapResult,gapTyped,cursorPressureFiles,cursorPressureResult} from "./candidate-npm-gap-clients.mjs";
 import {runFiveBrowserEngines} from "./candidate-five-browser.mjs";
 import {installSuccessorNpmSetByName,installSuccessorNpmPeersByName} from "./successor-npm-name-install.mjs";
 
@@ -26,10 +26,13 @@ import {installSuccessorNpmSetByName,installSuccessorNpmPeersByName} from "./suc
  * @param options.peer - Gauge only: verified Inspector hashes.
  * @param options.nodeOnly - Skip browser builds and execution for the independent local replay.
  * @param options.named - Resolve public component names and let npm supply the common runtime.
+ * @param [options.cursorPressure] - Exercise genuine pending-pull cancellation and simultaneous requests on the installed async iterator.
  */
-export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,peer,nodeOnly=false,named=false})
+export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,peer,nodeOnly=false,named=false,cursorPressure=false})
 {
 	const threaded=module==="Workshop",req=createRequire(join(cwd,"package.json")),load=p=>import(pathToFileURL(join(cwd,p)).href);
+	if(cursorPressure)assert.ok(threaded&&named);
+	const result=alt=>cursorPressure?cursorPressureResult(alt):gapResult(module,alt);
 	assert.equal(Boolean(peer && peerSet),module==="Gauge");if(peer) assert.deepEqual([peer.runtime,peer.broker],[facts.runtime,facts.broker]);
 	const root=fileURLToPath(new URL("../../",import.meta.url)),app=join(work,"install"),moved=join(work,"moved"),site=join(work,"site");
 	const npm=await realpath(join(dirname(process.execPath),"npm")),tsc=req.resolve("typescript/lib/tsc"),tree={},archives=[];
@@ -59,7 +62,7 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 		run(app,[npm,"install","--offline","--ignore-scripts","--no-audit","--no-fund","--cache",join(work,"empty-cache"),...archives,...frameworks],clean);
 	}
 	await verify(app);const sources={};
-	for(const [name,p] of Object.entries(gapClientFiles(module)))
+	for(const [name,p] of Object.entries(cursorPressure?cursorPressureFiles:gapClientFiles(module)))
 	{
 		const newClient=p.startsWith("tests/fixtures/candidate-npm-gap-clients/"),bytes=await readFile(join(newClient?root:cwd,p));
 		if(!newClient) assert.deepEqual(execFileSync("git",["show","HEAD:"+p],{cwd}),bytes);
@@ -71,7 +74,7 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 	run(app,[tsc,"-p","tsconfig.json"],noTools);const emitted=sha256(await readFile(join(app,"typed.mjs")));
 	const execute=dir=>{
 		const js=JSON.parse(run(dir,["client.mjs"],noTools)),typed=JSON.parse(run(dir,["typed.mjs"],noTools));
-		assert.deepEqual(js,gapResult(module,false));assert.deepEqual(typed,gapTyped(module));
+		assert.deepEqual(js,result(false));assert.deepEqual(typed,cursorPressure?result(false):gapTyped(module));
 		if(peer) assert.equal(run(dir,["original-typed.mjs"],noTools),"typed record reached independent peer");return {js,typed};
 	};
 	const before=execute(app);await rename(app,moved);await verify(moved);const after=execute(moved);assert.deepEqual(after,before);
@@ -84,7 +87,11 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 	await rename(join(moved,"dist"),site);await rm(moved,{recursive: true});
 	const list=await readdir(join(site,"assets")),hashes=await Promise.all(list.filter(n=>n.endsWith(".wasm")).map(async n=>sha256(await readFile(join(site,"assets",n)))));
 	const wasm=[...new Set(hashes)].sort();assert.deepEqual(wasm,[...new Set([facts.side,facts.main,...peer?[peer.side,peer.broker]:[]])].sort());
-	const check=o=>assert.deepEqual(o,{page: gapResult(module,false),react: gapResult(module,true),worker: gapResult(module,true)});
+	const check=o=>assert.deepEqual(o,{page: result(false),react: result(true),worker: result(true)});
 	const {startSiteServer}=await load("site/serve.mjs");
-	const engines=await runFiveBrowserEngines(site,req("playwright"),startSiteServer,check,threaded);return {...installed,wasm,engines};
+	const visit=dir=>runFiveBrowserEngines(dir,req("playwright"),startSiteServer,check,threaded);
+	const engines=await visit(site);
+	if(!cursorPressure)return {...installed,wasm,engines};
+	const relocatedSite=join(work,"relocated-site");await rename(site,relocatedSite);const relocated=await visit(relocatedSite);
+	assert.deepEqual(relocated,engines);return {...installed,wasm,engines,relocated};
 }

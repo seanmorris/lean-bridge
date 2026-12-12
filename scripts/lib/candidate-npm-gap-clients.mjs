@@ -1,6 +1,13 @@
 /** @file Separate downstream caller source identities and the expected observable behavior of each public contract. */
 import assert from "node:assert/strict";
 const old="tests/fixtures/",local=old+"candidate-npm-gap-clients/",browser=old+"javascript-host-record/",thread=old+"javascript-threaded-host/";
+export const cursorPressureFiles={"calls.mjs": local+"cursor-pressure.mjs","calls.d.mts": local+"cursor-pressure.d.mts","typed.mts": local+"cursor-pressure-typed.mts","page.mjs": local+"workshop-page.mjs","worker.mjs": local+"workshop-worker.mjs"};
+/**
+ * Expected observable state after canceling one iterator and draining another.
+ *
+ * @param alternate - React and worker use a different starting value.
+ */
+export const cursorPressureResult=alternate=>({level: alternate?17:13,busy: true,reason: "operation-cancelled",returned: "stopped",delivered: 1,writes: [1,1]});
 /**
  * Locate each downstream source, keeping the candidate's original client separate from the verifier.
  *

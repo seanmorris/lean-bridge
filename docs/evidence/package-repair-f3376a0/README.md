@@ -555,6 +555,16 @@ A [second set of installed callers](pulls-failures.json) verifies 20 separate ca
 node scripts/replay-repaired-pulls-failures.mjs --repair "$PRODUCT" "$scratch/pulls-failures.json"
 ```
 
+### Asynchronous iterator demand
+
+The threaded Workshop fixture exports `open_cursor`. The callback fixture uses the same npm package name but does not export that method. The cursor tests request two values in one turn: the first request stays pending and the second is refused, not queued. Returning the cursor cancels that pending request and waits for cleanup. A separate live cursor must still deliver its original host object, and each finalizer must run exactly once.
+
+The [historical controls](async-cursor-install-controls.json) install all four original handoffs by package name and run JavaScript, strict TypeScript, a page, a mounted React component, and a module worker. They repeat the consumer calls after moving the application; the browser site runs at two locations in Chromium, Firefox, and WebKit. They do not qualify the repaired release. Reproduce them with the pinned consumer tools in `$PRODUCT` and a new output path:
+
+```sh
+node scripts/run-installed-cursor-pressure.mjs --historical "$PRODUCT" "$scratch/cursor-controls.json"
+```
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.

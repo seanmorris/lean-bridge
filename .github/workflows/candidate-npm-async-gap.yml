@@ -4,12 +4,16 @@ permissions:
   contents: read
 jobs:
   releases:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-async-gap/{0}', github.sha) }}
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-npm-async-gap/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-npm-async-gap/{0}', github.sha))
     name: Build both original asynchronous Workshop cursor releases twice
     runs-on: ubuntu-24.04
     timeout-minutes: 155
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') }}
       LEAN_WASM_RUNTIME_PROFILE: threaded-task
       LEAN_WASM_RUNTIME_FACET: core
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
@@ -30,9 +34,12 @@ jobs:
           sparse-checkout: |
             /scripts/
             /src/
+            /schema/
             /package.json
             /tests/helpers/
             /tests/fixtures/candidate-npm-gap-reviews/
+            /tests/fixtures/candidate-npm-gap-clients/
+            /docs/evidence/candidate-226b7fe8/npm-workshop-cursor.json
       - uses: actions/checkout@v6
         with:
           path: candidate
@@ -56,8 +63,14 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Workshop --preflight
+          args=()
+          if [[ "$REPAIR" == true ]]; then
+            args+=(--repair)
+            node ../verifier/scripts/run-installed-cursor-pressure.mjs --preflight "$PWD"
+          fi
+          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Workshop --preflight "${args[@]}"
           bash scripts/bootstrap-toolchains.sh
+          if [[ "$REPAIR" == true ]]; then bash scripts/install-playwright-browsers.sh chromium firefox webkit; fi
       - name: Prepare the locked pthread compiler and shared runtime once
         timeout-minutes: 75
         run: |
@@ -73,6 +86,7 @@ jobs:
           export LEAN_BRIDGE_JS_THREAD_INIT="$RUNNER_TEMP/verified-init/libTaskInit.a"
           node scripts/prepare-javascript-task-sdk.mjs "$RUNNER_TEMP/verified-task-sdk"
       - name: Compile both cursor author routes twice
+        id: builds
         run: |
           set -euo pipefail
           node_bin=$(dirname "$(command -v node)")
@@ -81,8 +95,16 @@ jobs:
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
           export LEAN_BRIDGE_JS_TASK_INPUTS="$RUNNER_TEMP/verified-task-sdk"
-          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Workshop "$GITHUB_WORKSPACE/workshop"
+          args=()
+          if [[ "$REPAIR" == true ]]; then args+=(--repair); fi
+          node ../verifier/scripts/build-candidate-npm-gap-releases.mjs "$PWD" Workshop "$GITHUB_WORKSPACE/workshop" "${args[@]}"
+      - name: Verify pending cursor cancellation and backpressure in five installed hosts
+        if: env.REPAIR == 'true'
+        timeout-minutes: 30
+        run: |
+          node ../verifier/scripts/run-installed-cursor-pressure.mjs --hosted "$PWD" "$GITHUB_WORKSPACE/workshop/pressure.json" "$GITHUB_WORKSPACE/workshop"
       - name: Retain both pairs of exact Workshop cursor archives
+        if: ${{ !cancelled() && steps.builds.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: candidate-npm-workshop-cursor-${{ env.CANDIDATE }}-${{ github.sha }}
