@@ -381,6 +381,8 @@ node scripts/assemble-repaired-cpan-corpus.mjs --repair "$scratch" "$scratch/cpa
 
 Each replay compares the two original builds, independently installs the first build's archives for all 16 route/ABI/mode combinations, then compares the public results with the prior release. The combined receipt counts each public type position once, even when more than one suite exercises it.
 
+The primitive callable client also passes a borrowed callback and invokes, closes and retries a returned closure. The verifier inspects those distinct exports in both built models and requires the same results from all relocated Perl installations. Those four positions are separate from the 256 payload positions.
+
 ## WIT/WASI SDK installations
 
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.

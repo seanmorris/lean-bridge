@@ -25,6 +25,8 @@ import {successorPerlCorpusLane,perlSuiteEvents,checkCpanResolution} from "./lib
 import {repairedCpanInputs} from "./lib/repaired-cpan-inputs.mjs";
 import {runCpanConsumer} from "./lib/repaired-perl-corpus-worker.mjs";
 import {compareRepairedCpanDeliveries} from "./lib/repaired-cpan-deliveries.mjs";
+import {directIdentityContract,directIdentitySource} from "./lib/candidate-callable-identity.mjs";
+import {repairedCpanOwnershipCases} from "./lib/repaired-cpan-ownership.mjs";
 
 // Record mode: --records RUN JOB CHECKOUT OUTPUT [ZIP]. The original callback invocation is unchanged.
 const args=process.argv.slice(2),repair=args[0]==="--repair",unified=repair||args[0]==="--successor",picked=unified?args.splice(0,4):null;
@@ -53,7 +55,7 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	const read=(d,f)=>readFile(join(d,f)),json=async(d,f)=>JSON.parse(await read(d,f)),routes=["ordinary-source","reviewed-ir"];
 	const comparison=await read(root,"comparison.json"),originals={},evidence={},tools=new Map();let rows;
 	const span=unified?perlSuiteEvents(events,suite,sha256(comparison)):events,resolutions={};
-	const projections=[];
+	const projections=[],contracts={};
 	assert.deepEqual(events.filter(e=>e.startsWith(suite+" checked: ")),[suite+" checked: "+sha256(comparison)]);
 	for(const pass of ["first","second"])
 	{
@@ -70,6 +72,11 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 			assert.deepEqual([r.profile,r.sourceRemovedBeforeInstallation,multi ? r.compilerFreeExecution : r.compilerFreePath,r.offlineInstall],["perl",true,true,true]);
 			if(structured) assert.deepEqual(r.consumerSourceHashes,checkedSources.sources);else assert.equal(r.consumerSha256,caller);
 			const bytes=await read(path,"model.json"),model=JSON.parse(bytes),ir=model.bindingIr,positions=(structured?perlStructuredPositions:record ? perlRecordFields : perlPrimitivePositions)(ir,source);
+			if(repair&&!multi)
+			{
+				const witness={binding:hashBindingIr(ir),caller:directIdentitySource("perl",source),contract:directIdentityContract(ir)};
+				if(pass==="first")contracts[route]=witness;else assert.deepEqual(witness,contracts[route]);
+			}
 			for(const ref of refs) for(const k of ["profile","packages",structured?"consumerSourceHashes":"consumerSha256","bindingIrSha256","receiptSha256","modelSha256","sourceTreeSha256"]) assert.deepEqual(ref[k],r[k],k);
 			assert.deepEqual([r.bindingIrSha256,r.modelSha256,r.sourceTreeSha256],[hashBindingIr(ir),sha256(bytes),receipt.source.treeSha256]);
 			assert.equal(model.sourceIdentity.sourceTreeSha256,r.sourceTreeSha256);
@@ -156,14 +163,16 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 				console.log(suite+" "+route+" "+c+" "+m+": independently reinstalled");
 			}
 		}
-		extraFacts.inputs=identity;extraFacts.fresh=fresh;
+		extraFacts.inputs=identity;extraFacts.fresh=fresh;if(!multi)extraFacts.ownership=contracts;
 	}
 	const compact=canonicalJson({schemaVersion: 1,scope: lane.scope??"installed-four-abi-perl-primitive-callables",candidate,verifier,test,caller,originals,rows,evidence,hosted,log: sha256(log),comparison: sha256(comparison),...unified?{suite,resolutions,projections}:{},...extraFacts});
 	let result=compact;
 	if(repair)
 	{
 		const previous=await readFile(new URL("../docs/evidence/successor-c601940/"+suite+"-hosted.json",import.meta.url)),r=JSON.parse(compact);
-		result=canonicalJson({...r,...compareRepairedCpanDeliveries(suite,previous,r)});
+		const facts=compareRepairedCpanDeliveries(suite,previous,r);
+		if(!multi)facts.directPositions=repairedCpanOwnershipCases(await readFile(new URL("../docs/evidence/successor-c601940/direct-callable-sites.json",import.meta.url)),r);
+		result=canonicalJson({...r,...facts});
 	}
 	if(projectExports)
 	{

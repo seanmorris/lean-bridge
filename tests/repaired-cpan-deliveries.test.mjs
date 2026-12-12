@@ -5,8 +5,18 @@ import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {checkFreshCpanInstall,compareRepairedCpanDeliveries} from "../scripts/lib/repaired-cpan-deliveries.mjs";
 import {perlCorpusReceipts} from "../scripts/lib/successor-perl-observations.mjs";
+import {perlCorpusObservations} from "../scripts/lib/successor-perl-observations.mjs";
+import {repairedCpanOwnershipCases} from "../scripts/lib/repaired-cpan-ownership.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
 const raw=read("package-repair-f3376a0/cpan-install-controls.json"),{controls}=JSON.parse(raw);
+test("the four Perl closure ownership positions are distinct from the 256 payload positions",()=>{
+	const direct=read("successor-c601940/direct-callable-sites.json"),old=JSON.parse(direct).cases["perl-callables"],ids=new Set();
+	for(const suite of Object.keys(perlCorpusReceipts))
+	{const r=JSON.parse(read("successor-c601940/"+suite+"-hosted.json"));for(const id of perlCorpusObservations(suite,r))ids.add(id);}
+	assert.equal(ids.size,256);for(const p of old.positions)
+{assert.ok(!ids.has(p));ids.add(p);}assert.equal(ids.size,260);
+	assert.throws(()=>repairedCpanOwnershipCases(direct,JSON.parse(read("successor-c601940/perl-callables-hosted.json"))));
+});
 test("four locally installed CPAN controls resolve the component alone and reproduce the original public result",()=>{
 	assert.equal(sha256(raw),"d9593cbe0540134de44fc04a8f7f1c6e277617da902a286b9a2fda22fdcf2146");
 	assert.equal(new Set(controls.map(c=>c.local.configuration)).size,4);
