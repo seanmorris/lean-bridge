@@ -6,10 +6,13 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {inspectOwnedSites} from "./candidate-owned-native-perl-sites.mjs";
 import {nativePerlNewPositions} from "./candidate-native-perl-pair-cells.mjs";
+import {repairedOwnerInputs,checkOwnerBuildRoots} from "./repaired-owner-builds.mjs";
 import {ownedCheckedRecordHostedRoutes as routes} from "../../tests/helpers/owned-checked-record-hosted-contracts.mjs";
 
 export const ownerProduct="c601940973e36c37c08b118f29538180f435b2ae",ownerHarness="d7f160b6cda6eba676657681d5064084b48ba4e0";
 export const ownerOrigin={run: 48887029649,job: 150343437017,verifier: "392529eba8c998c97c73739300a0d82df5152be0"};
+export const repairedOwnerOrigin={run: 49013456387,job: 150757961239,verifier: "4d2d548db12bf25227ace65482b6d0d56f1cc07e"};
+const repairProduct="f3376a057d6bef9e0a88ea157d7e21c4245dfcf9";
 const hash=o=>sha256(canonicalJson(o));
 
 /**
@@ -89,11 +92,17 @@ export async function inspectOwnerBuild(root,read,blobs=root,product=ownerProduc
  * Accept the 28 assigned positions only after both builds verified both profiles on all four route variants.
  *
  * @param r - Independently replayed hosted receipt.
+ * @param [repair] - Require the repaired product and eight actual uncached builds.
  */
-export function verifiedOwnershipPositions(r)
+export function verifiedOwnershipPositions(r,repair=false)
 {
 	const h=r.hosted;
-	assert.deepEqual([r.scope,r.product,r.harness,r.verifier,h.run,h.job,h.attempt],["successor-stock-native-ownership",ownerProduct,ownerHarness,ownerOrigin.verifier,ownerOrigin.run,ownerOrigin.job,1]);
+	const o=repair?repairedOwnerOrigin:ownerOrigin;
+	assert.deepEqual([r.scope,r.product,r.harness,r.verifier,h.run,h.job,h.attempt],[repair?"repaired-stock-native-ownership":"successor-stock-native-ownership",repair?repairProduct:ownerProduct,repair?repairProduct:ownerHarness,o.verifier,o.run,o.job,1]);
+	if(repair)
+	{
+		assert.deepEqual(r.inputs,repairedOwnerInputs);checkOwnerBuildRoots(r.builds,r.results);
+	}
 	assert.match(h.digest,/^sha256:[0-9a-f]{64}$/u);assert.match(h.log,/^[a-f0-9]{64}$/u);assert.notEqual(r.roots.first,r.roots.second);
 	assert.deepEqual(r.results.first.sets,r.results.second.sets);assert.deepEqual(r.results.first.sites,r.results.second.sites);
 	for(const pass of ["first","second"])

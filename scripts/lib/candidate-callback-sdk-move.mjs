@@ -33,8 +33,9 @@ const ok=(bin,args,cwd,env=build)=>{
  * @param project - Optional pinned original CMake project and its executable target.
  * @param pair - Second package and link order for the two-package Workshop application.
  * @param [units] - Extra unchanged translation units and host defines for a multi-file client.
+ * @param [ownerSanitizer] - Also build the full public C++ ownership caller with address and UB sanitizers.
  */
-export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair,units)
+export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair,units,ownerSanitizer=false)
 {
 	const cpp=profile==="cpp",file=sourceName(profile),standard=cpp?20:11,lang=cpp?"CXX":"C";
 	if(pair)assert.deepEqual(pair.toSorted(),["peer","workshop"]);
@@ -48,6 +49,11 @@ export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair,
 	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",...(pair??[m.pkgConfig])],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
 	const args=JSON.parse(ok("/usr/bin/python3",["-c","import json,shlex,sys;print(json.dumps(shlex.split(sys.argv[1])))",flags],app));
 	await mkdir(join(sdk,"bin"),{recursive: true});
+	if(ownerSanitizer)
+	{
+		assert.ok(cpp&&!pair&&!project&&!units&&!callbacks);
+		ok("/usr/bin/c++",["-std=c++20","-UNDEBUG","-Wall","-Wextra","-Werror","-O1","-g","-fsanitize=address,undefined","-fno-omit-frame-pointer","-no-pie",file,...args,"-o",join(sdk,"bin/ownership-asan")],app);
+	}
 	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",...pair&&cpp?["-DCHECK_COPIED_MEMBERS=1"]:[],...defines.map(n=>"-D"+n),...files,...args,...(callbacks?["-pthread","-ldl"]:[]),"-o",join(sdk,"bin/pkg")],app);
 	for(const v of [m.cmakePackage,m.cmakeTarget])assert.match(v,/^[A-Za-z0-9_:]+$/u);
 	const cmake=[
@@ -111,7 +117,7 @@ export async function observeSdkClient(bin,sdk,root,row,manifest,stock)
 		if(stock)providers[name]=relative(root,file);
 		selected[name]=await deploymentFileHash(file);assert.equal(selected[name],manifest.files["lib/"+name].sha256);
 	}
-	const call=cmd(bin,stock?.observeBroker?[join(sdk,"lib/liblean_bridge_native.so")]:[],cwd,stock?.units?{...off,LEAN_NUM_THREADS: "1",RAYON_NUM_THREADS: "1"}:off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
+	const call=stock?.runClient?stock.runClient(bin,cwd):cmd(bin,stock?.observeBroker?[join(sdk,"lib/liblean_bridge_native.so")]:[],cwd,stock?.units?{...off,LEAN_NUM_THREADS: "1",RAYON_NUM_THREADS: "1"}:off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
 	const stdout=callbackBytes(stock?.normalize?await stock.normalize(call.stdout,sdk):call.stdout);assert.equal(stdout,row.stdout);
 	const effects=stock?.checkEffects?{effects: await stock.checkEffects(cwd)}:{};
 	const live={};
@@ -156,20 +162,45 @@ export async function callbackSdkMove(row,archive,caller,stock)
 		};
 		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,sourceName(row.profile)),caller);
 		if(stock?.prepareClient)await stock.prepareClient(app);
-		await compileSdkClient(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project,undefined,stock?.units);const buildTree=await observeSdkClient(join(app,"build/config"),sdk,root,row,manifest,stock);
+		await compileSdkClient(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project,undefined,stock?.units,stock?.ownerSanitizer);const buildTree=await observeSdkClient(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
-		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observeSdkClient(join(dir,"bin",n),dir,root,row,manifest,stock)])));
+		const sanitized={};
+		const binaries=["pkg","config"],stage=async (dir,phase)=>{
+			if(stock?.ownerSanitizer)
+			{
+				const bin=join(dir,"bin/ownership-asan"),binary=await deploymentFileHash(bin);let baseline;
+				const runClient=(exe,cwd)=>{
+					const env={...off,ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1",UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1",LSAN_OPTIONS: "exitcode=0"};
+					const cold=cmd(exe,[],cwd,{...env,LEAN_BRIDGE_OWNED_COLD_ONLY: "1"}),hot=cmd(exe,[],cwd,env);
+					for(const t of [cold,hot])
+					{
+						assert.ifError(t.error);assert.deepEqual([t.status,t.signal],[0,null]);
+						assert.doesNotMatch(t.stderr,/ERROR: AddressSanitizer|runtime error:|LeakSanitizer has encountered a fatal error/u);
+					}
+					assert.equal(cold.stdout,"cold\n");const normalize=s=>s.replace(/==\d+==/gu,"==PID==").replace(/0x[0-9a-f]+/gu,"ADDRESS").replaceAll(root,"<consumer>");
+					const observed=normalize(hot.stderr);baseline=normalize(cold.stderr);assert.equal(observed,baseline);
+					return {...hot,stderr: ""};
+				};
+				const call=await observeSdkClient(bin,dir,root,row,manifest,{...stock,runClient});
+				assert.equal(call.status,"passed");assert.equal(typeof baseline,"string");sanitized[phase]={binary,cold: "cold\n",baseline,call};
+			}
+			return Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observeSdkClient(join(dir,"bin",n),dir,root,row,manifest,stock)])));
+		};
 		const hashes=async dir=>Promise.all(binaries.map(n=>deploymentFileHash(join(dir,"bin",n))));
-		const original=await hashes(sdk),installed=await stage(sdk);await rename(sdk,moved);await assert.rejects(access(sdk),{code: "ENOENT"});
-		assert.deepEqual(await hashes(moved),original);await verify(moved);const relocated=await stage(moved);
+		const original=await hashes(sdk),installed=await stage(sdk,"installed");await rename(sdk,moved);await assert.rejects(access(sdk),{code: "ENOENT"});
+		assert.deepEqual(await hashes(moved),original);await verify(moved);const relocated=await stage(moved,"relocated");
 		const trial={binding: row.binding,receipt: row.receipt,archive: row.archive.sha256,caller: row.caller,manifest: row.manifest,unchangedExecutables: true,buildTree,installed,relocated};
 		if(stock?.checkInstalledHeader)trial.controls=await stock.checkInstalledHeader(join(moved,"include"));
 		if(stock)
 		{
 			await writeFile(tar,archive,{flag: "wx"});ok("/usr/bin/tar",["--no-same-owner","--no-same-permissions","-xzf",tar],root);
 			await rename(join(root,stem),sdk);await verify(sdk);await rm(tar);
-			trial.reoccupied=await stage(moved);assert.deepEqual(await hashes(moved),original);
+			trial.reoccupied=await stage(moved,"reoccupied");assert.deepEqual(await hashes(moved),original);
 			trial.binaries=Object.fromEntries(binaries.map((n,i)=>[n,original[i]]));
+			if(stock.ownerSanitizer)
+			{
+				assert.equal(new Set(Object.values(sanitized).map(v=>v.binary)).size,1);trial.sanitized=sanitized;
+			}
 		}
 		return trial;
 	}
