@@ -1,0 +1,816 @@
+{
+  "caller": "1231452ddc6e770c9a2425999d19d005e614e72aab82ca015434ad25a9d51baf",
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "comparison": "cf0c257f8c58d55788e15a7f806904b080a11df25ac365a9cfb8af2b1a69c732",
+  "evidence": {
+    "first": {
+      "ordinary-source": [
+        "90d11a55a305fa9ff56d3fdd7a494e0f9478fd4ecdff936cfee0e848d9b85a92",
+        "3e7b01138c5d78880855092969eff4565f69d5b905fe70551aa2e8697ae25b2b",
+        "73eafdfc84a469480449c261985e1fc3580be803ee2ace4fb9c1c90b565dda6a",
+        "b0bd55f9473607864ba316b123a2697430a08064dac399d6ea49d11178936902",
+        "b518d4ba3cf6661e3f3e9ab6108cd8367df0b27831a954054fd722aef5bfd38c",
+        "b49a4bf62c4949216fb195e61bcad0ab0389ac5d5f8c550d1e5c283e36808a18",
+        "8e58b9ba29dbfd99991be14a9919f8b1107f545d64d1dce3a0b5f164464d7afc",
+        "6d73f711000635f96080d11493cde425ccadaceb9c59ba4d5d7b62d810971d06"
+      ],
+      "reviewed-ir": [
+        "eb5e1e9937d2f611d12779f18fbdfbc2987e336d8e6ec2f40956ee62ca72f211",
+        "b81687c80ab0783c306cab7c731889e52648228a2295b8efd4bf5d1f31499c47",
+        "a8e9624cd6610606aba684f256dec6f42f5bc8b9ce30e89a4129f46d3fc1e74c",
+        "bffd516b407254ef87ee39e372abb63081a051a31a58c805fdac9ddc02fce1ef",
+        "5a41f17daf3d849e7be5afc03224a01da7f477e8ae985bedbccd64ec1c3916ee",
+        "6533acf6e519b40d0c46c762c714be4ae315df4f9519d920f69b746e465ab776",
+        "c29ca6a91eb4b4813f43afefdf3d87c10c1bb1a973bdb0165bee36fcbcc72805",
+        "1a5f8ba14a57957fdaff6d7a149d40ef93095711f66a8ea5f38909e8b4b34ac8"
+      ]
+    },
+    "second": {
+      "ordinary-source": [
+        "2561aa0cba153f0123bb1d6b4cab7ce8c2ebed6d06822851df70365b9363576b",
+        "f4d73f891d9dbb454d3f8528a9d42333bf64682f1aeb1d92846a7d63e6cca898",
+        "c5f021a660d0515fb34e61ae42274b6373b2ad72f3d9e53e9136745bd1aafab3",
+        "1e14bca92f230c94a9a2b3bf6f8d8ebb63bdb2e9697d848228f0910ac55f07c4",
+        "b0116f4f72d79b834416d4d77ec8b58b98e4e9572a43bb5dc771d18d93a0252a",
+        "d3bbc865afb7d40c5afa384ddbc0fcb8d50ba3d496432baf5014c7968bd7e600",
+        "efbab580bdb5bbe80eebc0522ce7ea5f47fefcbff56461389a6814d19c0ced76",
+        "91e903c798439171e6ad2dbdd8d2ca161f0686b79047ae3db53584bd7619e07d"
+      ],
+      "reviewed-ir": [
+        "7b6c02b9e8733ac1acb66c7a2bbf370a8a8ac5d8caaef20b855acee1dee79000",
+        "9c0d9ee334311fa3a66b14792f739cf607870bc54570162727ffe4dc7890f78f",
+        "ec4e3713ffdcfdfdf221a5001eccad5098a0352dbf67ed3f7db5f9e0c002d223",
+        "c421a9187515facda0564583359247cfd5430842f42b8bf34e4cdefe0b6f46e6",
+        "402746696ab4a50cfbea32f436d40ed644819aabf1c61af09ec634c2b78fd4bd",
+        "4698b762b3001a3499655d0a4a9bfa5e09b0dc1d0076df18e4e64775988e1183",
+        "94a6de58079df62bdb35727b82dc6ece4b32361600cfb17cae50970106be498b",
+        "8cf11080eec0feed0caaac9d8ddcb62dd642631cf776cb3a755cc83572a21723"
+      ]
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 209992133,
+    "digest": "sha256:c8b589757f0bb6177369dfe7c11fc619504ce33138ecc19118063190daf83739",
+    "job": 150494614176,
+    "run": 48931496963,
+    "upload": 16600422282
+  },
+  "log": "4e2ad5c52165fec71ba8b8ba8e93419436588b6cf69c34d0fffb1e7ec0fd9c42",
+  "originals": {
+    "first": {
+      "report": "6626949c8b27e8fcd859f74f2f0f51c06d2d4e7909dd5814af6d144cdad107c4",
+      "tap": "f661ee863f3b66a5a81ed3b34a0968f42514a9f9bda1d400fa52520d981fc23b"
+    },
+    "second": {
+      "report": "6626949c8b27e8fcd859f74f2f0f51c06d2d4e7909dd5814af6d144cdad107c4",
+      "tap": "31049d39a5529cf24e5c5e5ef9820f3550edd82368bcd161a6809421166f4641"
+    }
+  },
+  "projections": [],
+  "resolutions": {
+    "first/ordinary-source/5.36.3-threaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.36.3-threaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.36.3-unthreaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.36.3-unthreaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.38.2-threaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.38.2-threaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.38.2-unthreaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/ordinary-source/5.38.2-unthreaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "first/reviewed-ir/5.36.3-threaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.36.3-threaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.36.3-unthreaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.36.3-unthreaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.38.2-threaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.38.2-threaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.38.2-unthreaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "first/reviewed-ir/5.38.2-unthreaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/ordinary-source/5.36.3-threaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.36.3-threaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.36.3-unthreaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.36.3-unthreaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.38.2-threaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.38.2-threaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.38.2-unthreaded/build-xs": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/ordinary-source/5.38.2-unthreaded/prebuilt-only": "9a5ccf33b1e30ecdd31d01090ed988ca63563b2a1c5a24bb127dab9e5dd6f466",
+    "second/reviewed-ir/5.36.3-threaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.36.3-threaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.36.3-unthreaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.36.3-unthreaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.38.2-threaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.38.2-threaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.38.2-unthreaded/build-xs": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d",
+    "second/reviewed-ir/5.38.2-unthreaded/prebuilt-only": "c155b51a6647e93867ba7eb61b32383b3e0bc6c2896a80346edc084336c18b9d"
+  },
+  "rows": [
+    {
+      "binding": "9d7e9bd69065092f6cb72198e73894fa8dc660515225cd0c56e04c764be361dd",
+      "installs": [
+        {
+          "abi": "fe1ed1f898a2336c1788377ee7d5a8e1689d19a54d14d0a7988325879a758a77",
+          "configuration": "5.36.3-threaded",
+          "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483"
+        },
+        {
+          "abi": "fe1ed1f898a2336c1788377ee7d5a8e1689d19a54d14d0a7988325879a758a77",
+          "configuration": "5.36.3-threaded",
+          "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483"
+        },
+        {
+          "abi": "8f3d6c67901e92e0245686ae64e3608d95ba676577af516db8ff421960336c8d",
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225"
+        },
+        {
+          "abi": "8f3d6c67901e92e0245686ae64e3608d95ba676577af516db8ff421960336c8d",
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225"
+        },
+        {
+          "abi": "4b52a460a64ff751914be31d06f9e7ef8c77e79819c34233bd0ad6a687b9661c",
+          "configuration": "5.38.2-threaded",
+          "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9"
+        },
+        {
+          "abi": "4b52a460a64ff751914be31d06f9e7ef8c77e79819c34233bd0ad6a687b9661c",
+          "configuration": "5.38.2-threaded",
+          "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9"
+        },
+        {
+          "abi": "6d98df607855ba1e697a50c32f459fe3e55e26ebb29471e63cb7020f02ddbc8e",
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f"
+        },
+        {
+          "abi": "6d98df607855ba1e697a50c32f459fe3e55e26ebb29471e63cb7020f02ddbc8e",
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f"
+        }
+      ],
+      "model": "3cdc55121c6b1fab6b2947d298f48ab6517f07ec6ca7974f859dc39b11461886",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 351373,
+              "path": "archives/LeanBridge-Callables-1.000.tar.gz",
+              "sha256": "249f43a37902173d75be6bf1857028adb873526b4a56d2fafca408b79008ccba"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Callables",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "1.000"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "path": "ordinary-source",
+      "positions": [
+        {
+          "callback": "bridge:Callback931987aafb5308e9a820",
+          "export": "lean:Callables.callUnit",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "unit"
+        },
+        {
+          "callback": "bridge:Callback5272f47d734dd6084c84",
+          "export": "lean:Callables.callBool",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "bool"
+        },
+        {
+          "callback": "bridge:Callback0e0d243321303c4e3467",
+          "export": "lean:Callables.callUInt8",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint8"
+        },
+        {
+          "callback": "bridge:Callback12d0a4d2faf5830bea02",
+          "export": "lean:Callables.callUInt16",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint16"
+        },
+        {
+          "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+          "export": "lean:Callables.callUInt32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint32"
+        },
+        {
+          "callback": "bridge:Callback272eeb7fcf3a55a24156",
+          "export": "lean:Callables.callUInt64",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint64"
+        },
+        {
+          "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+          "export": "lean:Callables.callInt8",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int8"
+        },
+        {
+          "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+          "export": "lean:Callables.callInt16",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int16"
+        },
+        {
+          "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+          "export": "lean:Callables.callInt32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int32"
+        },
+        {
+          "callback": "bridge:Callback3bc1e3b299615aa0a532",
+          "export": "lean:Callables.callInt64",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int64"
+        },
+        {
+          "callback": "bridge:Callbackf2af9db3bda87ab235db",
+          "export": "lean:Callables.callNat",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "nat"
+        },
+        {
+          "callback": "bridge:Callback9e0e17189d3014ffbe68",
+          "export": "lean:Callables.callInt",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int"
+        },
+        {
+          "callback": "bridge:Callback7c279d57771a0e012074",
+          "export": "lean:Callables.callFloat32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "float32"
+        },
+        {
+          "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+          "export": "lean:Callables.callFloat",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "float64"
+        },
+        {
+          "callback": "bridge:Callback383fd4bfd18b565afb5b",
+          "export": "lean:Callables.callString",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "string"
+        },
+        {
+          "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+          "export": "lean:Callables.callBytes",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "bytes"
+        },
+        {
+          "callback": "bridge:Callback53a7f8917cce30ed3920",
+          "export": "lean:Callables.callChar",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "char"
+        },
+        {
+          "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+          "export": "lean:Callables.callUSize",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "usize"
+        },
+        {
+          "callback": "bridge:Callback4b25d1908a51a79d16bb",
+          "export": "lean:Callables.callISize",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "isize"
+        }
+      ],
+      "receipt": "4557afc45cf171119f2b605de08be4fd46bfc671674928d285cc7fbf870d40a7",
+      "sourceTree": "d2edf3249c8da2085be68fd28557f74073e0e30511c006f425b7ded4a4eeb63c"
+    },
+    {
+      "binding": "16660526931bbdc8b9efc57117a0c8d0188974fcee12db868e2002638d6628a4",
+      "installs": [
+        {
+          "abi": "fe1ed1f898a2336c1788377ee7d5a8e1689d19a54d14d0a7988325879a758a77",
+          "configuration": "5.36.3-threaded",
+          "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483"
+        },
+        {
+          "abi": "fe1ed1f898a2336c1788377ee7d5a8e1689d19a54d14d0a7988325879a758a77",
+          "configuration": "5.36.3-threaded",
+          "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "2819e515252c3cec5b639871d77938d816038fdd496037f7cb634f4585d78483"
+        },
+        {
+          "abi": "8f3d6c67901e92e0245686ae64e3608d95ba676577af516db8ff421960336c8d",
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225"
+        },
+        {
+          "abi": "8f3d6c67901e92e0245686ae64e3608d95ba676577af516db8ff421960336c8d",
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "6ce92f4e74e8d5bafa82ca0bd40095e5575f03ac0a3b732c81615c21e2aa8225"
+        },
+        {
+          "abi": "4b52a460a64ff751914be31d06f9e7ef8c77e79819c34233bd0ad6a687b9661c",
+          "configuration": "5.38.2-threaded",
+          "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9"
+        },
+        {
+          "abi": "4b52a460a64ff751914be31d06f9e7ef8c77e79819c34233bd0ad6a687b9661c",
+          "configuration": "5.38.2-threaded",
+          "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "16e73b9191868ea9deaa7854141e8d8e81149bd2536b5e3b617a4f2aec9324f9"
+        },
+        {
+          "abi": "6d98df607855ba1e697a50c32f459fe3e55e26ebb29471e63cb7020f02ddbc8e",
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "stdout": "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f"
+        },
+        {
+          "abi": "6d98df607855ba1e697a50c32f459fe3e55e26ebb29471e63cb7020f02ddbc8e",
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "stdout": "4912f29f0f0e7e9e2cf43a6b8fe7cb9550fc6eb4fa1be3354fa9517016bbce1f"
+        }
+      ],
+      "model": "058a3ba6a7b52886c9f59f64ec02b00869961e16dafe2b30ba63abd005c618ba",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 361526,
+              "path": "archives/LeanBridge-Callables-1.000.tar.gz",
+              "sha256": "5cf695e6eb80664d481d98dd2475a001321bf31a3c629d17b51a62d8b22127e9"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Callables",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "1.000"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "path": "reviewed-ir",
+      "positions": [
+        {
+          "callback": "bridge:Callback931987aafb5308e9a820",
+          "export": "lean:Callables.callUnit",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "unit"
+        },
+        {
+          "callback": "bridge:Callback5272f47d734dd6084c84",
+          "export": "lean:Callables.callBool",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "bool"
+        },
+        {
+          "callback": "bridge:Callback0e0d243321303c4e3467",
+          "export": "lean:Callables.callUInt8",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint8"
+        },
+        {
+          "callback": "bridge:Callback12d0a4d2faf5830bea02",
+          "export": "lean:Callables.callUInt16",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint16"
+        },
+        {
+          "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+          "export": "lean:Callables.callUInt32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint32"
+        },
+        {
+          "callback": "bridge:Callback272eeb7fcf3a55a24156",
+          "export": "lean:Callables.callUInt64",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint64"
+        },
+        {
+          "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+          "export": "lean:Callables.callInt8",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int8"
+        },
+        {
+          "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+          "export": "lean:Callables.callInt16",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int16"
+        },
+        {
+          "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+          "export": "lean:Callables.callInt32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int32"
+        },
+        {
+          "callback": "bridge:Callback3bc1e3b299615aa0a532",
+          "export": "lean:Callables.callInt64",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int64"
+        },
+        {
+          "callback": "bridge:Callbackf2af9db3bda87ab235db",
+          "export": "lean:Callables.callNat",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "nat"
+        },
+        {
+          "callback": "bridge:Callback9e0e17189d3014ffbe68",
+          "export": "lean:Callables.callInt",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int"
+        },
+        {
+          "callback": "bridge:Callback7c279d57771a0e012074",
+          "export": "lean:Callables.callFloat32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "float32"
+        },
+        {
+          "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+          "export": "lean:Callables.callFloat",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "float64"
+        },
+        {
+          "callback": "bridge:Callback383fd4bfd18b565afb5b",
+          "export": "lean:Callables.callString",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "string"
+        },
+        {
+          "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+          "export": "lean:Callables.callBytes",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "bytes"
+        },
+        {
+          "callback": "bridge:Callback53a7f8917cce30ed3920",
+          "export": "lean:Callables.callChar",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "char"
+        },
+        {
+          "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+          "export": "lean:Callables.callUSize",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "usize"
+        },
+        {
+          "callback": "bridge:Callback4b25d1908a51a79d16bb",
+          "export": "lean:Callables.callISize",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "isize"
+        }
+      ],
+      "receipt": "cfb1fdf3bf99c9ee11ab954e1a150784a7c5f92777ca63095f8db1a1174c8c47",
+      "sourceTree": "e777a4036950a9f3394f0b1743e0d27b8d84aded6937566e39a8fc90168bc0a6"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-installed-cpan-corpus",
+  "suite": "perl-callables",
+  "test": "7143652fd0ff674d36e4245d481532be7dea551a4955f1e69edb80f842f0ecbe",
+  "verifier": "47f527e9c4b86893df25ed06256463df8480bb53"
+}

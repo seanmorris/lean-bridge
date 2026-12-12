@@ -54,6 +54,13 @@ node scripts/check-successor-php-wasm-install.mjs --successor aliases \
 
 The checker requires the original six uploads and the upstream interpreter tarball pinned by the candidate. For each of two independent builds and both authoring routes, it shuts down the private feed, installs offline with lifecycle scripts disabled, moves the app and repeats the original embedded PHP calls in Node with no compiler on its path. The runtime and interpreter must resolve from the component's dependency and peer dependency. This check does not claim a second Chromium or Composer installation.
 
+The [Perl corpus job](https://github.com/seanmorris/lean-bridge/actions/runs/48931496963) verified 256 distinct positions across [primitive callbacks](perl-callables-hosted.json), [collections](perl-collections-hosted.json) and [structured callbacks](perl-structured-callables-hosted.json). Each of the 96 installs asked stock `cpanm` for **only the component module**. It resolved the runtime from an isolated two-archive mirror. The original caller ran before and after relocation on threaded and unthreaded Perl 5.36.3 and 5.38.2, with prebuilt XS and with the XS-only build. Eight direct array/record positions passed in two suites; they count once. Replay a suite without rebuilding Lean:
+
+```sh
+node scripts/replay-candidate-perl-callables.mjs --successor perl-collections \
+  48931496963 150494614176 "$CLEAN_PRODUCT_CHECKOUT" new-perl-collections.json
+```
+
 The [Perl Fin callback receipt](perl-fin-replies-hosted.json) records valid replies, bound failures and recovery on four Perl configurations. Its installer explicitly installed the runtime first. A separate downstream job asks stock `cpanm` for only `LeanBridge::FinReplies` from those same archives. It checks both installation modes before and after moving the consumer. To verify the original handoffs without rebuilding Lean, run `node scripts/run-successor-perl-fin-install.mjs --verify-original`. To verify a completed downstream job, run `node scripts/check-successor-perl-fin-install.mjs RUN_ID JOB_ID new-install-receipt.json`. These installs test dependency resolution; they do not add two more callback positions to the matrix.
 
 To inspect the **entire** inventory, use `--full-summary` instead of `--remaining`. Use `--full-worklist` for the individual matched positions, their successor receipts, and the old suite names for unmatched positions. These commands verify the dimensions of both inventories and count each observed call once. The Shop and Telemetry comparison counts only positions observed independently in both libraries.

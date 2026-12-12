@@ -14,6 +14,7 @@ import {npmCorpusClaims,successorNpmLane} from "./successor-npm-corpus.mjs";
 import {systemCorpusClaims} from "./successor-system-corpus.mjs";
 import {scriptedCorpusClaims,scriptedCorpusLane} from "./successor-scripted-corpus.mjs";
 import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-field-witnesses.mjs";
+import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observations.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -139,6 +140,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		assert.deepEqual([r.product,r.hosted.id,r.hosted.bytes,r.hosted.digest],[ledger.product,id,bytes,zip]);
 		assert.deepEqual(r.positions,scriptedCorpusClaims(profile,scriptedCorpusLane(profile,run,job),r));
 		for(const position of r.positions)add(position,file);
+	}
+	for(const [suite,[digest]] of Object.entries(perlCorpusReceipts))
+	{
+		const file=suite+"-hosted.json",r=await read(file,digest);assert.equal(r.candidate,ledger.product);
+		for(const id of perlCorpusObservations(suite,r))add(id,file);
 	}
 	const proofFile="proof-refusal-control-hosted.json",control=await read(proofFile,"cf5b154a06734dcd9d1b300de9a7bdba9543b1e514917f2c4ff556c53be9114a");
 	assert.deepEqual([control.scope,control.product,control.hosted.run,control.hosted.attempt],["successor-compiler-control-no-installed-calls",ledger.product,48923188734,1]);
