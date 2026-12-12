@@ -6,6 +6,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const npmSignatureProducer="b94678f8045d5e99aad1cf7cbd5143dbf757d74f";
 export const repairedSignatureProducer="277daab3b746ac00809db8d36fd4ec015536eb17";
+export const repairedSignatureJob=[48986969136,150672569161];
 export const npmSignatureSuites=["host-null","optional-parameter","direct-dependent","fin-callbacks","specializations"];
 
 /**
@@ -20,9 +21,14 @@ export function signatureLane(suite,runId,jobId,repair=false)
 {
 	assert.ok(npmSignatureSuites.includes(suite));
 	assert.ok([runId,jobId].every(n=>Number.isSafeInteger(n)&&n>0));
+	if(repair)assert.deepEqual([runId,jobId],repairedSignatureJob,"Wrong original repaired npm signatures job");
 	return {
-		only: suite,artifactProduct: repair?workshopPackageProduct:successorNpmProduct,independentSuite: true,requireSuccess:repair
-		, verifier: repair?repairedSignatureProducer:npmSignatureProducer,tag: (repair?"repaired":"unified")+"-npm-signatures"
+		only: suite
+		, artifactProduct: repair?workshopPackageProduct:successorNpmProduct
+		, independentSuite: true
+		, requireSuccess: repair
+		, verifier: repair?repairedSignatureProducer:npmSignatureProducer
+		, tag: (repair?"repaired":"unified")+"-npm-signatures"
 		, title: repair?"Five repaired npm signature and value suites":"Five independent npm signature and value suites"
 		, setup: ["Check out the verifier without retained evidence","Check out the exact product","Install the pinned tools and check all five source fixtures","Build the locked engine and shared Wasm runtime once"]
 		, workflow: "candidate-successor-npm-signatures.yml",maxMiB: 100

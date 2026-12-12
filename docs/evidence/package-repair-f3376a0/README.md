@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**4,016 of 6,698 installed cases** are verified on the repaired release. Of the 2,682 still needed, 1,872 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**4,280 of 6,698 installed cases** are verified on the repaired release. Of the 2,418 still needed, 1,608 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -403,7 +403,9 @@ The [independent historical controls](wit-sdk-install-controls.json) cover all f
 node scripts/check-successor-wit-upload.mjs wit-callables "$scratch/wit-callables-control.json" --unified --rehearse
 ```
 
-After all four suites in the [repaired WIT run](https://github.com/seanmorris/lean-bridge/actions/runs/48984723247) pass, run the independent check for each suite and combine the receipts. The verifier accepts only the first-attempt job assigned to that suite.
+All four suites in the [repaired WIT run](https://github.com/seanmorris/lean-bridge/actions/runs/48984723247) passed. The [independent receipt](wit-sdk.json) verifies **264 distinct installed cases**. All eight SDK archives matched their earlier counterparts. Independent C clients produced the same results at all three locations, including when the old path held the other author's SDK.
+
+To replay the four original uploads, run the check for each suite and combine the receipts. The verifier requires its first-attempt job, original job log, archive ID, size and digest.
 
 ```sh
 for suite in wit-callables wit-structured-callables wit-compounds wit-collections; do
@@ -484,7 +486,7 @@ The [ten historical install controls](npm-signature-install-controls.json) passe
 node scripts/rehearse-repaired-npm-signatures.mjs "$PRODUCT" host-null "$scratch/host-null.json"
 ```
 
-After the repaired run succeeds, supply its first-attempt run and job numbers. Each command writes a new file and checks both author routes.
+After the [repaired npm signatures job](https://github.com/seanmorris/lean-bridge/actions/runs/48986969136/job/150672569161) succeeds, use its first-attempt IDs: `RUN=48986969136` and `JOB=150672569161`. Each command writes a new file and checks both author routes.
 
 ```sh
 for suite in host-null optional-parameter direct-dependent fin-callbacks specializations; do
