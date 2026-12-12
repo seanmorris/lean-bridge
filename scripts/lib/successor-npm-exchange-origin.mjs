@@ -1,0 +1,58 @@
+/** @file Bind a successful public-name npm suite to its two exact qualification and upload steps. */
+import assert from "node:assert/strict";
+import {corpusApi} from "./candidate-corpus-upload.mjs";
+import {checkUploadEvent,singleAttemptJob} from "./candidate-actions-upload.mjs";
+import {checkInstalledSuiteOrigin,installedArtifactName} from "./candidate-installed-origin.mjs";
+import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+
+export const exchangeNpmProducer="79216ba65f1fdeb16904e1f5ef1f320e17bceba8";
+export const exchangeNpmSuites=["ticket","tariff","application-callbacks"];
+/**
+ * Check suite-local success even if a different suite in this job failed.
+ *
+ * @param suite - Short, independently selected suite identifier.
+ * @param run - Run ID requested by the operator.
+ * @param job - Job ID requested by the operator.
+ */
+export function npmExchangeLane(suite,run,job)
+{
+	assert.ok(exchangeNpmSuites.includes(suite));assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
+	return {run,job,tag: "unified-npm-exchange",only: "npm-"+suite,verifier: exchangeNpmProducer,artifactProduct: successorNpmProduct,independentSuite: true,workflow: "candidate-successor-npm-exchange.yml",title: "Installed successor Ticket and callable fields in five npm hosts",setup: ["Check out the verifier without retained evidence","Check out the exact product","Install the pinned tools and check the public exchange callers","Build the locked engine and shared Wasm runtime once"],execution: "Qualify "+suite+" from installed npm packages",uploadStep: "Retain "+suite+" builds and public-name calls",maxMiB: 80};
+}
+/**
+ * Accept exactly the artifacts for successful suites. A skipped upload cannot be replaced by a sibling.
+ *
+ * @param lane - Selected identity.
+ * @param run - GitHub run metadata.
+ * @param job - Sole, terminal first-attempt job.
+ * @param page - Complete artifact list from the run.
+ */
+export function npmExchangeArtifact(lane,run,job,page)
+{
+	assert.equal(job.runner_group_name,"GitHub Actions");assert.equal(page.total_count,page.artifacts.length);
+	const names=[],step=name=>{const hits=job.steps.filter(s=>s.name===name);assert.equal(hits.length,1);return hits[0];};
+	for(const suite of exchangeNpmSuites)
+	{
+		const l=npmExchangeLane(suite,lane.run,lane.job),check=step(l.execution),upload=step(l.uploadStep);
+		assert.ok(check.number<upload.number);if(upload.conclusion==="success")
+		{assert.equal(check.conclusion,"success");names.push(installedArtifactName(l,l.only));}
+	}
+	assert.deepEqual(page.artifacts.map(a=>a.name).sort(),names.sort());
+	const a=page.artifacts.find(v=>v.name===installedArtifactName(lane,lane.only));assert.ok(a);
+	checkInstalledSuiteOrigin(lane,lane.only,run,job,a);
+	const ordered=[...lane.setup,lane.execution,lane.uploadStep].map(name=>step(name).number);assert.deepEqual(ordered,[...ordered].sort((x,y)=>x-y));
+	assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);return a;
+}
+/**
+ * Authenticate the selected ZIP and terminal upload from GitHub before downloading it.
+ *
+ * @param lane - Immutable workflow and selected original job.
+ */
+export function npmExchangeOriginal(lane)
+{
+	const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=singleAttemptJob(api,run);
+	const found=npmExchangeArtifact(lane,run,job,api("runs/"+lane.run+"/artifacts?per_page=100")),a=api("artifacts/"+found.id);
+	for(const k of ["id","name","size_in_bytes","digest","expired","workflow_run"])assert.deepEqual(a[k],found[k]);
+	const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
+	checkUploadEvent(events,a);return {a,job,log,events};
+}

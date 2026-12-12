@@ -47,13 +47,25 @@ const suites=new Map([
  */
 export function addFiveIdentityCells(exact,ledger,read,name)
 {
-	assert.ok(suites.has(name));const [property,positions,checkRow,sources]=suites.get(name),pin=ledger[property],ticket=name==="npm-ticket";
+	assert.ok(suites.has(name));const [property]=suites.get(name),pin=ledger[property];
 	if(!pin) return 0;
 	const raw=read(name),r=JSON.parse(raw),h=r.hosted,v=fiveProducers[name];
 	assert.equal(raw.toString(),canonicalJson(r));assert.equal(sha256(raw),pin.sha256);assert.ok(Number.isSafeInteger(pin.voComment) && pin.voComment>0);
 	assert.deepEqual([ledger.candidate,r.candidate,r.schemaVersion,r.scope,r.verifier],[corpusCandidate,corpusCandidate,1,"installed-"+name,v.verifier]);
 	assert.deepEqual([h.run,h.job,h.attempt,h.conclusion,h.upload,h.digest],[v.run,v.job,1,"success",pin.upload,pin.digest]);
 	assert.ok(Number.isSafeInteger(h.upload) && h.upload>0 && Number.isSafeInteger(h.bytes) && h.bytes>0 && h.bytes<=64*1024**2);assert.match(h.digest,/^sha256:[a-f0-9]{64}$/u);
+	const keys=fiveIdentityPositions(r,name);assert.ok(keys.every(k=>!exact.has(k)));
+	for(const key of keys)exact.set(key,{evidence: name,voComment: pin.voComment});return keys.length;
+}
+/**
+ * Derive positions only from both verified releases and the authentic public programs on five hosts.
+ *
+ * @param r - Receipt whose originating job has been independently authenticated.
+ * @param name - Selected suite, not a list of positions from the report.
+ */
+export function fiveIdentityPositions(r,name)
+{
+	assert.ok(suites.has(name));const [,positions,checkRow,sources]=suites.get(name),ticket=name==="npm-ticket",h=r.hosted;
 	hash(r.log);hash(r.comparison);hash(r.toolchain.compiler);assert.match(r.toolchain.node,/^v22\.\d+\.\d+$/u);
 	for(const v of [r.toolchain.typescript,r.toolchain.playwright]) assert.match(v,/^\d+\.\d+\.\d+$/u);
 	assert.equal(sha256(canonicalJson(r.sources)),sources);
@@ -76,6 +88,5 @@ export function addFiveIdentityCells(exact,ledger,read,name)
 		assert.equal(pair.runtimeArchive.path,"lean-bridge-runtime-0.0.0-abi2."+a.runtimeIdentity+".tgz");
 		assert.ok(Number.isSafeInteger(pair.runtimeArchive.bytes) && pair.runtimeArchive.bytes>0 && pair.runtimeArchive.bytes<=h.bytes);
 	}
-	assert.equal(new Set(keys).size,positions.length*2*npmContractProfiles.length);assert.ok(keys.every(k=>!exact.has(k)));
-	for(const key of keys) exact.set(key,{evidence: name,voComment: pin.voComment});return keys.length;
+	assert.equal(new Set(keys).size,positions.length*2*npmContractProfiles.length);return keys.sort();
 }
