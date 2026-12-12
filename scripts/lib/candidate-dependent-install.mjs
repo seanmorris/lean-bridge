@@ -10,6 +10,7 @@ import {runStrictNpmCaller,runStrictResolvedNpmCaller} from "./candidate-ts-reco
 import {installSuccessorNpmByName} from "./successor-npm-name-install.mjs";
 import {checkSpecializedBrowserResult,specializedNode,specializedPackage} from "./candidate-specialization.mjs";
 import {checkFinBrowserResult,finOutcome,finPackage} from "./candidate-npm-fin-callbacks.mjs";
+import {checkFieldOutcome,fieldPackages} from "./candidate-npm-corpus.mjs";
 
 const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-dependent.mjs",import.meta.url);
 /**
@@ -27,15 +28,21 @@ const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-depend
  * @param options.lock - If supplied, resolve the component by name and verify React against this candidate npm lock.
  * @param options.contractSuite - Optional original nullable or optional-argument contract.
  * @param options.contractCaller - Unmodified public caller read from the exact product commit.
+ * @param options.fieldOutcome - For a collection field suite, exact original JS result from both builds.
  */
-export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false,specialized=false,fin=false,lock,contractSuite,contractCaller})
+export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false,specialized=false,fin=false,lock,contractSuite,contractCaller,fieldOutcome})
 {
 	assert.ok(!(fin && specialized));
 	const contracts={
 		"host-null": ["host-null-demo","checkHostNull",{checks: 39,rejections: 17,positions: 5,nestedOptionDistinct: true}]
 		, "optional-parameter": ["optional-parameters","checkOptionalParameters",{checks: 27,rejections: 7}]
 	};
-	const contract=contractSuite&&contracts[contractSuite];
+	if(fieldOutcome)
+	{
+		assert.ok(Object.hasOwn(fieldPackages,contractSuite));checkFieldOutcome(contractSuite,fieldOutcome);
+		contracts[contractSuite]=[contractSuite,"check"+contractSuite[0].toUpperCase()+contractSuite.slice(1),fieldOutcome];
+	}
+	const contract=contractSuite&&Object.hasOwn(contracts,contractSuite)&&contracts[contractSuite];
 	if(contractSuite)assert.ok(contract&&lock&&!fin&&!specialized&&typeof contractCaller==="string");
 	const pkg=contract?contract[0]:fin?finPackage:specialized?specializedPackage:dependentPackage,publicRoute=specialized?(route==="ordinary-source"?"ordinary":"reviewed"):route;
 	const outcome=contract?contract[2]:fin?finOutcome:specialized?specializedNode:dependentOutcome;

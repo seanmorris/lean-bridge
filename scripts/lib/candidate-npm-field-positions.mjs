@@ -9,6 +9,7 @@ const fieldCases = {
 	, recursive: ["Recursive","envelope","Envelope","Envelope",[["recursive","tree"]]]
 };
 const only = rows=>{ assert.equal(rows.length,1); return rows[0]; };
+export const npmFieldCallers={lists: "list",compounds: "compound",aliases: "alias",variants: "variant",recursive: "recursive"};
 
 const comparisons = {
 	lists: ["sequences: [[1, 2], [], [3, 4, 5]]","sequences: [[5, 4, 3], [], [2, 1]]","equal(api.transform(input), expected)"]

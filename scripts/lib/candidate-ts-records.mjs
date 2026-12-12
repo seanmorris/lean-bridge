@@ -36,7 +36,7 @@ export async function runStrictNpmCaller(handoff,pkg = "records",identity = fals
  */
 export function runStrictResolvedNpmCaller(handoff,pkg,install,identity=false)
 {
-	assert.ok(["callables","structured","records","host-null-demo","optional-parameters",dependentPackage,specializedPackage,finPackage].includes(pkg)&&typeof install==="function");
+	assert.ok((Object.hasOwn(fieldPackages,pkg)||["callables","structured","records","host-null-demo","optional-parameters",dependentPackage,specializedPackage,finPackage].includes(pkg))&&typeof install==="function");
 	assert.ok(!identity||pkg==="callables");
 	return runInstalledTsCaller(handoff,pkg,identity,null,install);
 }

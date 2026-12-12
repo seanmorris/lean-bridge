@@ -7,8 +7,9 @@ import { join,resolve } from "node:path";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { checkCorpusBuild,corpusCandidate,npmBatches } from "./lib/candidate-npm-corpus.mjs";
 
-const [candidateDir,dest,lane="npm-corpus",mode,...extra] = process.argv.slice(2);
-assert.ok(candidateDir && dest && !extra.length && (!mode||(mode==="--successor"&&lane==="npm-corpus")));
+const [candidateDir,dest,lane="npm-corpus",mode,field,...extra] = process.argv.slice(2);
+assert.ok(candidateDir && dest && !extra.length && (!mode||(mode==="--successor"&&(lane==="npm-corpus"||lane==="npm-fields"))));
+if(field)assert.ok(mode==="--successor"&&lane==="npm-fields"&&Object.hasOwn(npmBatches[lane],field));
 const product=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 assert.ok(Object.hasOwn(npmBatches,lane)); const corpusPackages = npmBatches[lane];
 const cwd = await realpath(candidateDir), output = resolve(dest);
@@ -18,7 +19,7 @@ assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 assert.equal(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS,"chromium,firefox,webkit");
 await mkdir(output);
 const results = {}, failures = [];
-for(const fixture of Object.keys(corpusPackages))
+for(const fixture of field?[field]:Object.keys(corpusPackages))
 {
 	const builds = [];
 	for(const pass of ["first","second"])

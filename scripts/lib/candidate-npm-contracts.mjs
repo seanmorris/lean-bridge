@@ -10,6 +10,7 @@ import { assertOptionalParameterIr,optionalParameterBinder } from "../../tests/h
 import { dependentPackage,directDependentContract } from "./candidate-dependent-contract.mjs";
 import {specializedPackage,specializedContract} from "./candidate-specialization.mjs";
 import {finPackage,finContract} from "./candidate-npm-fin-callbacks.mjs";
+import {checkJsFieldComparisons,inspectFieldPositions,npmFieldCallers} from "./candidate-npm-field-positions.mjs";
 
 export const npmContractProfiles=["node-javascript","node-typescript","browser-javascript","browser-react","browser-worker"];
 export const npmContractSuites={
@@ -70,7 +71,8 @@ export function checkInstalledNullPositions(ir,source)
  */
 export async function npmContractArchive(dir,suite,caller,route)
 {
-	const name=suite==="fin-callbacks"?finPackage:suite==="direct-dependent" ? dependentPackage : suite==="specializations"?specializedPackage:npmContractSuites[suite].name,path=join(dir,"component-package-receipt.json"),checked=await verifyComponentPackageReceipt({receiptPath: path});
+	const field=Object.hasOwn(npmFieldCallers,suite);
+	const name=field?suite:suite==="fin-callbacks"?finPackage:suite==="direct-dependent" ? dependentPackage : suite==="specializations"?specializedPackage:npmContractSuites[suite].name,path=join(dir,"component-package-receipt.json"),checked=await verifyComponentPackageReceipt({receiptPath: path});
 	const receipt=JSON.parse(await readFile(path));assert.equal(checked.package,name+"@1.0.0");
 	const read=async p=>readClosedPackageTarGz(await readFile(join(dir,receipt[p].archive)),{root: "package",maxInput: 16<<20,maxBytes: 64<<20});
 	const app=await read("package"),rt=await read("runtime");
@@ -88,7 +90,8 @@ export async function npmContractArchive(dir,suite,caller,route)
 	for(const b of [rt.get("internal/main.wasm"),app.get(parts[0])]) assert.deepEqual(b.subarray(0,4),Buffer.from([0,97,115,109]));
 	assert.ok(runtime.version.endsWith(runtime.leanBridge.runtimeIdentity));assert.match(runtime.leanBridge.runtimeIdentity,/^[a-f0-9]{64}$/u);
 	assert.ok(["ordinary-source","reviewed-ir"].includes(route));
-	const positions=suite==="fin-callbacks" ? finContract(ir,app.get("index.d.ts").toString()).positions : suite==="host-null" ? checkInstalledNullPositions(ir,caller) : ["signature"];
+	if(field)checkJsFieldComparisons(suite,caller);
+	const positions=field?inspectFieldPositions(suite,ir):suite==="fin-callbacks" ? finContract(ir,app.get("index.d.ts").toString()).positions : suite==="host-null" ? checkInstalledNullPositions(ir,caller) : ["signature"];
 	if(suite==="direct-dependent") directDependentContract(ir,app.get("index.mjs").toString(),app.get("index.d.ts").toString());
 	if(suite==="specializations") specializedContract(ir,app.get("index.d.ts").toString());
 	if(suite==="optional-parameter")
