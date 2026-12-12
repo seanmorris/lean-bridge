@@ -25,6 +25,8 @@ node scripts/replay-successor-workshop-settlement.mjs \
 
 ### Reusing earlier results
 
+Run `node scripts/compare-package-repair-coverage.mjs --worklist` for the remaining case IDs, grouped by host and type. In `worklist.earlierOnly`, each case lists the receipts that passed on the earlier release. In `worklist.unverifiedOnBoth`, the source names are leads for writing a consumer test, not passing evidence. Neither group includes compiler-only controls.
+
 Reconcile by release, not by case count. For each distinct earlier handoff, compare the component, every runtime or provider, the public declarations and the dependency closure with the two clean builds from the repaired product. If the deliverables are byte-identical, the original installed runs tested those same bytes. Retain links to both producer records, the original calls and their toolchain; check that the caller, negative probes and acceptance rules have not changed. Where they have changed, rerun the affected calls. Where a package or runtime differs, install and exercise the new bytes. Keep an earlier observation in the earlier column until its comparison has actually been made.
 
 The [direct npm corpus rebuild](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) covers the primitive callback, structured callback and record packages on both authoring routes. After a successful build, run `node scripts/check-successor-npm-corpus.mjs "$OUTPUT" --repair`. It checks both original builds, reruns their strict TypeScript clients, and reports differences from each earlier delivery individually, including changes to caller code, declarations, package resolution, tool versions and outputs.
@@ -76,6 +78,20 @@ node scripts/replay-candidate-portable-nested.mjs "$PRODUCT" \
   48965725934 150604949141 "$scratch/recursive.json" --repair-recursive
 ```
 
+### Subtype results and fields
+
+The portable callback-subtype packages also export `callHost : (Positive → Positive) → Positive`. The [direct-result receipt](portable-subtype-export-result.json) records six installed results: Python (on both interpreter floors), Ruby, and Rust on each author route. The boundary clients inspect the value returned by the public function, reject zero, and recover on the next valid call. These are six direct results, distinct from the previously counted callback results. To reproduce from the original release uploads and authenticated review:
+
+```sh
+node scripts/replay-repaired-portable-result.mjs "$SCRATCH/callback-subtype.json" "$SCRATCH/direct-result.json"
+```
+
+The [weighted-field receipt](portable-weighted-subtype-field.json) checks a different package. The public callers reject both `Weighted(0, 5)` (weight is not positive) and `Weighted(6, 5)` (weight exceeds the limit), then successfully use `Weighted(5, 5)`. The packaged model assigns the positivity check specifically to `weight`. This verifies six Subtype fields and does not establish a direct Subtype parameter. To replay:
+
+```sh
+node scripts/replay-repaired-portable-result.mjs "$SCRATCH/callback-checked-record.json" "$SCRATCH/weighted.json" --weighted-field
+```
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
@@ -120,7 +136,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-With the JVM, Workshop, portable and NuGet receipts, **2,100 of 6,698 installed cases** are verified on the repaired release. Of the 4,598 still needed, 3,674 passed on the earlier release only and 924 have no verified result on either. All 34 compiler-only controls passed separately.
+With the JVM, Workshop, portable and NuGet receipts, **2,112 of 6,698 installed cases** are verified on the repaired release. Of the 4,586 still needed, 3,674 passed on the earlier release only and 912 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 

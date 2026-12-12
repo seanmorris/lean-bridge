@@ -12,9 +12,12 @@ import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
 import {repairedRecursiveReceiptPositions} from "./lib/repaired-portable-recursive-receipt.mjs";
 import {repairedNamedReceiptPositions} from "./lib/repaired-npm-client-observations.mjs";
 import {verifiedRepairedNugetCases} from "./lib/repaired-system-receipts.mjs";
+import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
+import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 
-assert.equal(process.argv.length,2);const cwd=fileURLToPath(new URL("../",import.meta.url));
+const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
+const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
 assert.equal(shape(workshopPackageProduct),shape(successorNpmProduct));
 const previous=JSON.parse(execFileSync(process.execPath,["scripts/compare-unified-candidate-coverage.mjs","docs/evidence/successor-c601940","--full-worklist"],{cwd,maxBuffer: 64<<20}));
@@ -30,10 +33,17 @@ current.push(...repairedNamedReceiptPositions(await readFile(new URL("npm-origin
 current.push(...verifiedRepairedNugetCases(await readFile(new URL("nuget-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/nuget-corpus-hosted.json",evidence))));
 for(const suite of Object.keys(repairedPortableReceipts))
 	current.push(...verifiedPortableRepairCases(suite,await readFile(new URL("portable-"+suite+".json",evidence))));
+for(const [file,parent,pin,field] of [
+	["subtype-export-result","callback-subtype","627aa5b323b58ae6a2236b7c357ae898e26152ff8dbd3cff477dab7e23c29139",false]
+	, ["weighted-subtype-field","callback-checked-record","4f184bc61c79222c0512b9be8dbd761d30d7b5c56bd7e937f377c306ea903ade",true]
+]){
+	const raw=await readFile(new URL("portable-"+file+".json",evidence));assert.equal(sha256(raw),pin);
+	const witness=JSON.parse(raw),ids=repairedPortableResultCases(await readFile(new URL("portable-"+parent+".json",evidence)),witness,field);assert.deepEqual(ids,witness.positions);current.push(...ids);
+}
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
 const controls=repairedProofControlPositions(JSON.parse(proof),await readFile(new URL("../successor-c601940/proof-refusal-control-hosted.json",evidence)));
 const installs=new Set([...Object.keys(previous.matched),...previous.remaining.map(r=>r.id),...current]);
 assert.ok(controls.every(k=>!installs.has(k)));assert.equal(controls.length,previous.compilerOnly);
-console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length},null,2));
+console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length,...worklist?{worklist: repairEvidenceWorklist(previous.matched,previous.remaining,current)}:{}},null,2));
