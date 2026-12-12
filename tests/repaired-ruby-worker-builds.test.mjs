@@ -5,7 +5,7 @@ import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {checkRubyWorkerBuilds} from "../scripts/lib/repaired-ruby-worker-builds.mjs";
 import {rubyWorkerRoutes} from "../scripts/lib/candidate-ruby-worker-evidence.mjs";
-import {checkNamedRubyWorkerPair,repairedRubyWorkerPositions} from "../scripts/lib/repaired-ruby-worker-installs.mjs";
+import {checkNamedRubyWorkerPair,installedRubyWorkerInventory,repairedRubyWorkerPositions} from "../scripts/lib/repaired-ruby-worker-installs.mjs";
 import {repairedRubyWorkerSpec} from "../scripts/lib/repaired-ruby-worker-origin.mjs";
 const old=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/ruby-workers.json",import.meta.url)));
 test("two uncached Ruby primary, reviewed and peer build invocations require disjoint pass directories",()=>{
@@ -33,4 +33,13 @@ test("Ruby capture markers belong to their original hosted build pass",()=>{
 	const log=["first","second"].flatMap(p=>[group+"/"+p+": "+start,"Ruby worker CLI builds "+p+" "+sha256(p),group+"/"+p+" verified "+sha256("trial")]);log.push(finish+sha256("comparison"));
 	assert.deepEqual(checkOrder(log).captures,{first:sha256("first"),second:sha256("second")});
 	assert.throws(()=>checkOrder(log.toSpliced(1,1)));const misplaced=[...log];[misplaced[1],misplaced[4]]=[misplaced[4],misplaced[1]];assert.throws(()=>checkOrder(misplaced));
+});
+test("the repaired Ruby cases require both original terminals, installed peer identities and moved applications",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/ruby-workers.json",import.meta.url)),r=JSON.parse(raw);
+	const ids=await installedRubyWorkerInventory(raw,new Set());assert.equal(ids.length,20);
+	await assert.rejects(installedRubyWorkerInventory(raw,new Set([ids[0]])));
+	const wrong=structuredClone(r);wrong.hosted.uploads=old.hosted.uploads;await assert.rejects(installedRubyWorkerInventory(JSON.stringify(wrong),new Set()));
+	for(const mutate of [v=>{v.evidence.captures[1].builds[1].receipt=v.evidence.captures[0].builds[0].receipt;},
+		v=>{delete v.named.reviewed;},v=>{delete v.named.ordinary.relocated["consumer.rb"];},v=>{v.evidence.passes[0].positionTerminal=v.evidence.passes[1].positionTerminal;}])
+	{const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedRubyWorkerPositions(copy));}
 });

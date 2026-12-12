@@ -9,6 +9,13 @@ import {checkRubyWorkerBuilds} from "./repaired-ruby-worker-builds.mjs";
 import {repairedRubyWorkerProducer} from "./repaired-ruby-worker-origin.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v)),roles=["ordinary","reviewed"];
+/** Pin the original four Actions uploads separately from the installed semantics they support. */
+export async function installedRubyWorkerInventory(raw,occupied)
+{
+	assert.equal(sha256(raw),"6a221174cbce455ab7d7555204e91a5fb4e5db9d2aded27c9b964b17c7b5f7d1");const r=JSON.parse(raw);
+	assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.attempt,hash(r.hosted.uploads),r.log],[49029738608,150810617460,1,"69d152a1cfe02493a20945cf21fcfd6bc17154ddc658e6e47f14478caa15180d","9c1af2b5d6d11b8c69feeb50dd8665313534715cc65d7f0db36dc070bd0c90fd"]);
+	const ids=await repairedRubyWorkerPositions(r);for(const id of ids)assert.ok(!occupied.has(id),id);return ids;
+}
 export function checkNamedRubyWorkerPair(named,route,r)
 {
 	const p=r.publicCalls[route],{inputs,observations}=r.evidence,v=named[route];

@@ -253,6 +253,8 @@ Set `LEAN_BRIDGE_RUBY` to the absolute path of MRI 3.3.12. After the hosted run 
 node scripts/replay-candidate-ruby-workers.mjs --repair 49029738608 150810617460 "$scratch/ruby-uploads" "$scratch/ruby-workers.json"
 ```
 
+The [independent MRI installs](ruby-workers.json) passed all 32 named-application invocations across the ordinary and reviewed gems before and after relocation. They verified the original object crossings, typed and IO failures, owner-thread dispatch, cancellation and retirement with no live roots. The three repaired gems match the historical release bytes. These fresh installations qualify **20 Ruby positions**.
+
 The [historical installer control](ruby-worker-install-control.json) reproduced 32 executions: two author routes, eight application invocations, before and after moving. It does not qualify the repaired release. Use `--rehearse-repair` in place of the repair flag and IDs to repeat it.
 
 The Ruby app asks RubyGems for a component by name and version. Its offline feed contains just the original gem. The verifier checks the installed gemspec, native libraries, and files against the archive, removes the feed, and runs the original callers before and after moving the app. The compound and structured suites also run their fault programs; the structured suite runs the documented Ruby example.
