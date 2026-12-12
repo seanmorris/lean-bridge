@@ -11,12 +11,14 @@ import {checkRecordHistoricalControl,compareRepairedRecords} from "../scripts/li
 import {repairedRecordInventory} from "../scripts/lib/repaired-npm-record-inventory.mjs";
 import {recordBuildFingerprints} from "../scripts/lib/repaired-npm-record-inputs.mjs";
 const evidence=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
-test("independent proof-erasure installs on both repaired routes contribute twenty distinct positions",()=>{
-	const old=evidence("successor-c601940/npm-direct-proof-hosted.json"),base="package-repair-f3376a0/npm-";
-	const c=evidence(base+"direct-proof-install-control.json"),corpus=evidence(base+"original-corpus.json"),r=evidence(base+"direct-proof.json");
-	const check=(receipt,seen=new Set())=>repairedRecordInventory("direct-proof",old,c,corpus,receipt,seen);
-	const {positions,deliveries}=check(r);assert.equal(positions.length,20);assert.deepEqual(deliveries.map(v=>v.changed),[[],[]]);
+for(const [suite,expected,routes] of [["direct-proof",20,2],["nested-records",50,4]])test(suite+": independent repaired installs on five hosts contribute only unique, exercised positions",()=>{
+	const old=evidence("successor-c601940/npm-"+suite+"-hosted.json"),base="package-repair-f3376a0/npm-";
+	const c=evidence(base+suite+"-install-control.json"),corpus=evidence(base+"original-corpus.json"),r=evidence(base+suite+".json");
+	const check=(receipt,seen=new Set())=>repairedRecordInventory(suite,old,c,corpus,receipt,seen);
+	const {positions,deliveries}=check(r);assert.equal(new Set(positions).size,expected);assert.equal(deliveries.length,routes);
+	for(const v of deliveries)assert.deepEqual(v.changed,[]);
 	assert.throws(()=>check(c));assert.throws(()=>check(old));assert.throws(()=>check(r,new Set([positions[0]])));
+	const d=JSON.parse(r);d.independent={};assert.throws(()=>compareRepairedRecords(old,corpus,d));
 });
 for(const [suite,pin] of [["direct-proof","c8a99cf9757031e8d2d50338fa098775038f4a618e9eff2437927f398700f9c9"],["nested-records","226acfeb09b8dd655e4608bca0b861885a3dcfe85fb0ac6dadf7d1d08b51f743"]])test(suite+": the real control matches each earlier route but does not qualify the repair",()=>{
 	const old=evidence("successor-c601940/npm-"+suite+"-hosted.json"),raw=evidence("package-repair-f3376a0/npm-"+suite+"-install-control.json"),r=JSON.parse(raw);

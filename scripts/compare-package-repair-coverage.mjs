@@ -151,7 +151,10 @@ current.push(...repairedJvmWorkerPositions({
 	, fresh:jvmInstalled},new Set(current)));
 const installedNuget=await bytes("owned-nuget-installs.json");assert.equal(sha256(installedNuget),"27c7a7f6308856f7e99bd6e4ca3263172a1eb3447032f5a7825f210395b253d0");
 current.push(...repairedManagedNugetPositions(await bytes("../candidate-226b7fe8/owned-nuget.json"),await bytes("owned-nuget-install-controls.json"),await bytes("owned-nuget.json"),installedNuget,new Set(current)));
-current.push(...repairedRecordInventory("direct-proof",await bytes("../successor-c601940/npm-direct-proof-hosted.json"),await bytes("npm-direct-proof-install-control.json"),await bytes("npm-original-corpus.json"),await bytes("npm-direct-proof.json"),new Set(current)).positions);
+for(const suite of ["direct-proof","nested-records"]){
+	const name="npm-"+suite;
+	current.push(...repairedRecordInventory(suite,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set(current)).positions);
+}
 const functionRaw=await bytes("native-functions.json");assert.equal(sha256(functionRaw),"1c89b52026a78db978f81afa1fcb71d65d51863ecd0d2bbf62cf3e904e3d93f4");
 current.push(...repairedNativeFunctionPositions(await bytes("../successor-c601940/native-functions-hosted.json"),await bytes("native-functions-install-controls.json"),JSON.parse(functionRaw),new Set(current)));
 const fieldRaw=await bytes("native-tariff-fields.json");assert.equal(sha256(fieldRaw),"948a643af546eda11f25088147cbef7498798e232aba6bafe0a5497dfacf3e4e");
