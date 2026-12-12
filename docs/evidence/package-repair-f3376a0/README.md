@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,282 of 6,698 installed cases** are verified on the repaired release. Of the 3,416 still needed, 2,516 passed on the earlier release only and 900 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**3,362 of 6,698 installed cases** are verified on the repaired release. Of the 3,336 still needed, 2,456 passed on the earlier release only and 880 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -153,7 +153,7 @@ node scripts/replay-successor-npm-fields.mjs SUITE 48967258329 150609761689 \
 
 The five verified receipts add **70 distinct installed field cases**: [compounds](npm-compounds-fields.json) contributes 30, and [lists](npm-lists-fields.json), [aliases](npm-aliases-fields.json), [variants](npm-variants-fields.json) and [recursive values](npm-recursive-fields.json) contribute 10 each. The checker compares the component and caller with the earlier release and verifies that the chosen runtime matches the repaired core corpus. A field is counted only when a consumer reads or writes it through the installed package.
 
-The checked-callback batch is separate from those collection fields. It builds both author routes twice for `callback-checked-record` and `callback-subtype`. To verify the original sources and rehearse an offline install on a Linux checkout, substitute either suite name below. The rehearsal uses a historical archive and does not qualify the repair.
+The [checked-record callback receipt](npm-callback-checked-record.json) adds 50 cases and the [scalar callback receipt](npm-callback-subtype.json) adds 30. Across the five npm hosts and two author routes, 60 cover callback arguments and returns. The remaining 20 establish previously unverified sites: the enclosing scalar return and the weighted record field. To rehearse an offline install, substitute either suite name below. The rehearsal uses a historical archive and does not qualify the repair.
 
 ```sh
 node scripts/run-successor-npm-checked-clients.mjs "$PRODUCT" callback-subtype --preflight --repair

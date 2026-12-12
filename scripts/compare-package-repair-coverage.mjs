@@ -14,6 +14,7 @@ import {repairedNamedReceiptPositions} from "./lib/repaired-npm-client-observati
 import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repaired-system-receipts.mjs";
 import {verifiedRepairedScriptedCases} from "./lib/repaired-scripted-receipts.mjs";
 import {repairedFieldUploads,repairedSdkUploads,verifiedRepairedFieldCases,verifiedRepairedSdkCases} from "./lib/repaired-field-sdk-receipts.mjs";
+import {repairedCheckedUploads,repairedNpmCheckedCases} from "./lib/repaired-npm-checked-receipts.mjs";
 import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
@@ -30,6 +31,8 @@ const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 const corpus=await bytes("npm-original-corpus.json");
+for(const suite of Object.keys(repairedCheckedUploads))
+	current.push(...repairedNpmCheckedCases(suite,await bytes("npm-"+suite+".json"),await bytes("../successor-c601940/npm-"+suite+"-hosted.json"),corpus));
 for(const suite of Object.keys(repairedFieldUploads))
 	current.push(...verifiedRepairedFieldCases(suite,await bytes("npm-"+suite+"-fields.json"),await bytes("../successor-c601940/npm-"+suite+"-fields-hosted.json"),corpus));
 for(const suite of Object.keys(repairedSdkUploads))
