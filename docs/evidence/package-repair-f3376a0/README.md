@@ -167,6 +167,12 @@ node scripts/replay-successor-npm-checked.mjs callback-subtype 48974004370 15063
   "$PRODUCT" "$scratch/npm-callback-subtype.json" --repair
 ```
 
+The replay distinguishes two additional sites from the callback itself. For a scalar it checks the result of the public `callHost` export. For a weighted record it checks the `weight` field: zero differs from a positive value above the record's limit, and the caller succeeds again at the limit. The original JavaScript caller exercises this field in Node and the three browser hosts. A separate strict TypeScript program exercises it before and after moving the installation. To test the verifier with an earlier release, without counting it as the repair:
+
+```sh
+node scripts/rehearse-npm-refinement-sites.mjs callback-checked-record "$scratch/npm-weight-control.json"
+```
+
 ## Replaying the C# corpus
 
 The C# app declares exactly one package by its NuGet name and version. It restores from a local feed with no fallback, then builds and runs the original callers. Both authoring routes must agree across two clean builds. The repaired verifier restores each of the six original packages again with SDK 8.0.424, in a fresh consumer. It checks NuGet's resolved dependency graph and package hash, and reads the actual installed managed assembly, native libraries and component receipt.

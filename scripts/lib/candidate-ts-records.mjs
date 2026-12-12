@@ -81,6 +81,17 @@ export function runStrictCallbackProofCaller(handoff,install)
 }
 
 /**
+ * Compile the checked weight field caller and execute it again after moving the named installation.
+ *
+ * @param handoff - Original checked-record release.
+ * @param install - Offline component-by-name installer.
+ */
+export function runStrictWeightCaller(handoff,install)
+{
+	assert.equal(typeof install,"function");return runInstalledTsCaller(handoff,"callbackcheckedrecords",false,"callback-weight",install);
+}
+
+/**
  * Compile the selected downstream program and check its observed result before recording the package identity.
  *
  * @param handoff - Offline npm handoff directory.
@@ -101,7 +112,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 	const receipt = JSON.parse(await readFile(receiptPath));
 	const files = new URL("../../tests/fixtures/candidate-npm-consumers/",import.meta.url);
 	if(identity) assert.equal(pkg,"callables");
-	const fixture=nestedMode==="callback-proof" ? nestedMode : nestedMode ? "nested-"+nestedMode : identity ? "callable-identity" : pkg;
+	const fixture=["callback-proof","callback-weight"].includes(nestedMode) ? nestedMode : nestedMode ? "nested-"+nestedMode : identity ? "callable-identity" : pkg;
 	const caller = await readFile(new URL(fixture+".ts",files));
 	const helperName = isField ? "field-check" : "callback-check";
 	const helper = pkg==="records" || isProof || contract || identity || nestedMode ? null : await readFile(new URL(helperName+".ts",files));
@@ -132,6 +143,8 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 		else if(pkg===specializedPackage) assert.deepEqual(result,specializedNode);
 		else if(nestedMode==="callback-proof")
 			assert.deepEqual(result,{argument: ["hi","lo"],result: ["hi","lo"],entries: 1,replyWidth: "7",rejected: true,recovery: "0"});
+		else if(nestedMode==="callback-weight")
+			assert.deepEqual(result,{valid: "3",zeroWeight: true,aboveLimit: true,recovered: "0",disposed: true});
 		else if(pkg==="callbacksubtypes" || pkg==="callbackcheckedrecords")
 		{
 			const subtype=pkg==="callbacksubtypes";
