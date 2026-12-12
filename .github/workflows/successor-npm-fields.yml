@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-repaired-npm-records/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-records/{0}', github.sha))
-    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-records/') && 'Install repaired nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-repaired-npm-checked/') && 'Install repaired checked callbacks across five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-repaired-npm-fields/') && 'Install repaired collection fields across five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'Installed successor nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'Installed successor checked callbacks in five npm hosts' || 'Installed successor collection fields in five npm hosts' }}
+    if: github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-repaired-npm-structural/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-npm-records/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-checked/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-npm-records/{0}', github.sha))
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-structural/') && 'Verify direct structural Subtype arguments across npm hosts' || startsWith(github.event.ref, 'ci/vo1224-repaired-npm-records/') && 'Install repaired nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-repaired-npm-checked/') && 'Install repaired checked callbacks across five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-repaired-npm-fields/') && 'Install repaired collection fields across five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-records/') && 'Installed successor nested records and direct proofs in five npm hosts' || startsWith(github.event.ref, 'ci/vo1224-unified-npm-checked/') && 'Installed successor checked callbacks in five npm hosts' || 'Installed successor collection fields in five npm hosts' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
-      NPM_GATE: ${{ contains(github.event.ref, '-npm-records/') && 'records' || contains(github.event.ref, '-npm-checked/') && 'checked' || 'fields' }}
+      NPM_GATE: ${{ contains(github.event.ref, '-npm-structural/') && 'structural' || contains(github.event.ref, '-npm-records/') && 'records' || contains(github.event.ref, '-npm-checked/') && 'checked' || 'fields' }}
       CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
       FIELD_MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-npm-') && '--repair' || '--successor' }}
       LEAN_NUM_THREADS: "1"
@@ -34,6 +34,7 @@ jobs:
             /scripts/
             /src/
             /schema/
+            /config/
             /tests/helpers/
             /tests/fixtures/
             /site/
@@ -53,7 +54,7 @@ jobs:
           package-manager-cache: false
       - uses: cachix/install-nix-action@v31
       - uses: ./candidate/.github/actions/bounded-apt
-      - name: ${{ env.NPM_GATE == 'records' && 'Install the pinned tools and check the public record callers' || env.NPM_GATE == 'checked' && 'Install the pinned tools and check the public callback callers' || 'Install the pinned tools and check the public field callers' }}
+      - name: ${{ env.NPM_GATE == 'structural' && 'Install pinned tools and verify the structural Subtype author inputs' || env.NPM_GATE == 'records' && 'Install the pinned tools and check the public record callers' || env.NPM_GATE == 'checked' && 'Install the pinned tools and check the public callback callers' || 'Install the pinned tools and check the public field callers' }}
         timeout-minutes: 45
         run: |
           set -euo pipefail
@@ -65,7 +66,10 @@ jobs:
           sudo apt-get "${sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          if [[ "$NPM_GATE" == checked ]]; then
+          if [[ "$NPM_GATE" == structural ]]; then
+            node ../verifier/scripts/qualify-repaired-structural-npm.mjs . --preflight
+            node --test ../verifier/tests/helpers/repaired-structural-npm-checks.mjs
+          elif [[ "$NPM_GATE" == checked ]]; then
             node ../verifier/scripts/preflight-candidate-checked-registration.mjs "$FIELD_MODE" --prepare "$PWD"
             for suite in callback-checked-record callback-subtype; do
               node ../verifier/scripts/run-successor-npm-checked-clients.mjs "$PWD" "$suite" --preflight "$FIELD_MODE"
@@ -91,6 +95,25 @@ jobs:
           test -x "$LEAN_BRIDGE_LAKE_ENGINE"
           bash scripts/build-lean-link-spike.sh
           test -s build/lean-link-spike/lazy/main.wasm
+      - name: Build both structural npm author routes twice and execute the installed applications
+        id: structural
+        if: ${{ !cancelled() && env.NPM_GATE == 'structural' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 100
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          export LEAN_BRIDGE_LAKE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
+          node ../verifier/scripts/qualify-repaired-structural-npm.mjs "$PWD" "$GITHUB_WORKSPACE/structural-npm"
+      - name: Retain the four structural npm builds and their original installed consumers
+        if: ${{ !cancelled() && steps.structural.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: structural-npm-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: structural-npm/
+          if-no-files-found: error
+          retention-days: 14
       - name: Qualify compounds from installed npm packages
         id: compounds
         if: ${{ !cancelled() && env.NPM_GATE == 'fields' && steps.engine.outcome == 'success' }}

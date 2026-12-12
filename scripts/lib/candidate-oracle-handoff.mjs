@@ -127,7 +127,7 @@ export async function retainOracleBuild(built,project,output,library,route,targe
  */
 export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="type-corpus-native.mjs")
 {
-	const owner=["owned-checked-record-native-packaging.test.mjs","owned-checked-record-managed-packaging.test.mjs"].includes(fixture);
+	const owner=["owned-checked-record-native-packaging.test.mjs","owned-checked-record-managed-packaging.test.mjs","structural-subtype-npm-installed.test.mjs"].includes(fixture);
 	assert.ok(owner||["type-corpus-native.mjs","host-null-systems-installed.mjs"].includes(fixture));
 	const helper = pathToFileURL(resolve(candidate,owner?"tests":"tests/helpers",fixture)).href;
 	const original = pathToFileURL(resolve(candidate,"src/build/canonical-build.mjs")).href;
