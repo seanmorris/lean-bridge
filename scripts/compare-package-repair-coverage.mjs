@@ -15,6 +15,7 @@ import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repai
 import {verifiedRepairedScriptedCases} from "./lib/repaired-scripted-receipts.mjs";
 import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
+import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {sha256} from "../src/capsule/node.mjs";
 
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
@@ -29,6 +30,8 @@ const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(
 current.push(...verifiedRepairedJvmCases(await readFile(new URL("../successor-c601940/jvm-corpus-hosted.json",evidence)),await readFile(new URL("jvm-corpus-hosted.json",evidence))));
 const recursive=await readFile(new URL("portable-recursive.json",evidence));assert.equal(sha256(recursive),"2b7a4195565515438801bf9a1e28f10f8482159bec8c99e843df13a3a1b9dac0");
 current.push(...repairedRecursiveReceiptPositions(JSON.parse(recursive)));
+const aliases=await readFile(new URL("portable-alias-callbacks.json",evidence));assert.equal(sha256(aliases),"703d7acdeabf7e32c13e4bc981b25cc940271af78f368f84dd0bd7d42fb9ad14");
+const aliasWitness=JSON.parse(aliases),aliasSites=repairedPortableAliasCases(recursive,aliasWitness);assert.deepEqual(aliasSites,aliasWitness.positions);current.push(...aliasSites);
 const npm=await readFile(new URL("npm-named-corpus.json",evidence));assert.equal(sha256(npm),"319b77ca120be3c7c3478aa476d94dc3277eb3a1a51fc366965aa6e64b845e17");
 current.push(...repairedNamedReceiptPositions(await readFile(new URL("npm-original-corpus.json",evidence)),JSON.parse(npm)));
 current.push(...verifiedRepairedNugetCases(await readFile(new URL("nuget-corpus-hosted.json",evidence)),await readFile(new URL("../successor-c601940/nuget-corpus-hosted.json",evidence))));

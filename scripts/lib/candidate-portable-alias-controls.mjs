@@ -28,8 +28,9 @@ export function rustAliasProbe(site)
  * @param root - Original consumer project with its verified installed crate and vendored registry.
  * @param tools - Exact Rust tools.
  * @param clean - Compiler-free environment before adding only the offline downstream compiler.
+ * @param buildEnv - For a named install, reuse its restricted linker, vendor, build target and Cargo home.
  */
-export async function checkRustAliasRefusals(root,tools,clean)
+export async function checkRustAliasRefusals(root,tools,clean,buildEnv)
 {
 	const result={};for(const stage of ["control","argument","result","recovery"])
 	{
@@ -37,7 +38,7 @@ export async function checkRustAliasRefusals(root,tools,clean)
 		await writeFile(join(root,"src/bin/alias_probe.rs"),src);
 		const p=spawnSync(tools.LEAN_BRIDGE_CARGO,["check","--offline","--locked","--bin","alias_probe","--message-format=json"],{
 			cwd: root,encoding: "utf8",timeout: 120000,maxBuffer: 4<<20
-			, env: {...clean,PATH: "/usr/bin:/bin",RUSTC: tools.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(root,"cargo-home"),CARGO_NET_OFFLINE: "true",CARGO_BUILD_JOBS: "1"}
+			, env: buildEnv??{...clean,PATH: "/usr/bin:/bin",RUSTC: tools.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(root,"cargo-home"),CARGO_NET_OFFLINE: "true",CARGO_BUILD_JOBS: "1"}
 		});
 		if(p.error)throw p.error;assert.equal(p.signal,null);assert.equal(p.status,positive?0:101,p.stdout+"\n"+p.stderr);
 		const errors=p.stdout.trimEnd().split("\n").map(l=>JSON.parse(l)).filter(m=>m.reason==="compiler-message" && m.message.level==="error").map(m=>m.message);
@@ -82,3 +83,8 @@ export function checkAliasTrace(host,t,original,boundary)
 	}
 	else assert.match(t.interpreter,/^[a-f0-9]{64}$/u);
 }
+export const aliasControlHashes={
+	python: "f2e26e41c13947ee9f67a36ea2828b0e11447c50c547f6e435bb909f243ea02e"
+	, ruby: "05fed4ccb4ea95776ec1001f9b20002ed4db6f05405fe536b93b5304785a41bf"
+	, rust: "bccfcc6122eaabd9ce08fc63eee3fa06402fae274f8d0c7c457daeb4fa078fcb"
+};

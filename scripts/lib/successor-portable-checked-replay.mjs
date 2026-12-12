@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {checkNamedPortableTrace,checkPortableResolver} from "./successor-portable-checked-resolution.mjs";
 import {checkRecursiveTrace} from "./candidate-portable-recursive-replay.mjs";
 import {finLanguages} from "./candidate-language-fin.mjs";
+import {aliasControlHashes,checkAliasTrace} from "./candidate-portable-alias-controls.mjs";
 
 /**
  * Compare every portable observation except independently built interpreter and binary identities,
@@ -46,7 +47,7 @@ export function comparePortableInstalls(profile,hosted,local)
  */
 export async function reinstallPortableCheckedRoute(options)
 {
-	const {cwd,root,suite,reviewFile,row}=options,recursive=suite==="recursive";
+	const {cwd,root,suite,reviewFile,row}=options,alias=suite==="recursive-alias",recursive=alias||suite==="recursive";
 	const {packages}=JSON.parse(await readFile(join(root,"handoff/package-set-receipt.json")));
 	const vendor=JSON.parse(await readFile(join(root,"vendor/dependencies.json"))),local={};
 	const env=Object.fromEntries(["PATH","TMPDIR","LEAN_BRIDGE_COLLECTION_PYTHONS","LEAN_BRIDGE_RUBY","LEAN_BRIDGE_GEM","LEAN_BRIDGE_RUSTC","LEAN_BRIDGE_CARGO"].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
@@ -61,11 +62,14 @@ export async function reinstallPortableCheckedRoute(options)
 		for(const [i,trace] of each.entries())
 		{
 			const peer=original[i],facts=recursive?row.rows[profile]:row.packages[profile];if(profile!=="ruby")assert.equal(trace.inner,facts.inner);
-			const inputs={suite,profile,trace,pkg,client: facts.source??peer.source,bounds: facts.bounds??peer.bounds,vendor,version: peer.version,requires: recursive?peer.requires:facts.requires};
+			const inputs={suite,profile,trace,pkg,client: facts.source??peer.source,bounds: alias?aliasControlHashes[profile]:facts.bounds??peer.bounds,vendor,version: peer.version,requires: recursive?peer.requires:facts.requires};
 			if(recursive)
-			{checkRecursiveTrace(profile,trace,facts);checkPortableResolver("structured-api",inputs);}
+			{
+				if(alias)checkAliasTrace(profile,trace,facts,inputs.bounds);else checkRecursiveTrace(profile,trace,facts);
+				checkPortableResolver("structured-api",inputs);
+			}
 			else checkNamedPortableTrace(inputs);
-			comparePortableInstalls(profile,peer,trace);
+			if(!alias)comparePortableInstalls(profile,peer,trace);
 		}
 		local[profile]=result;
 	}

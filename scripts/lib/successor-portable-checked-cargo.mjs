@@ -68,6 +68,7 @@ export async function namedCheckedCargo(options)
 	const resolution=checkedCargoResolution(JSON.parse(await cargo("metadata","--offline","--locked","--format-version","1")),appLock,pkg,deps.record);
 	await cargo("build","--offline","--locked","--bins");assert.equal(await readFile(join(app,"Cargo.lock"),"utf8"),appLock);
 	const rejected=options.checkRejected?await options.checkRejected(app,ce):undefined;
+	const probes=options.checkInstalledRust?await options.checkInstalledRust(app,env,copiedCleanEnvironment,ce):undefined;
 	assert.equal(await readFile(join(app,"Cargo.lock"),"utf8"),appLock);
 	const bin=join(root,"bin"),moved=join(root,"relocated"),executables={},observations=[];await mkdir(bin);
 	for(const n of ["consumer","bounds"])
@@ -78,5 +79,5 @@ export async function namedCheckedCargo(options)
 		if(relocated)await rename(bin,moved);const cwd=relocated?moved:bin,run=n=>runCopied(join(cwd,n),[],cwd,copiedCleanEnvironment);
 		observations.push({relocated,outputs: check(await run("consumer"),await run("bounds"))});
 	}
-	return {archive: file.sha256,source: sha256(source),bounds: sha256(bounds),registry: deps.record.sha256,inner,resolution,manifest: sha256(manifest),lock: sha256(appLock),executables,sourceRemoved: true,observations,...rejected?{rejected}:{}};
+	return {archive: file.sha256,source: sha256(source),bounds: sha256(bounds),registry: deps.record.sha256,inner,resolution,manifest: sha256(manifest),lock: sha256(appLock),executables,sourceRemoved: true,observations,...rejected?{rejected}:{},...probes?{probes}:{}};
 }

@@ -13,14 +13,15 @@ import {portableChecked,portableCheckedClient,readPortableCheckedReview} from ".
 import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {pythonTypingWheels} from "../tests/helpers/python-wheel-install.mjs";
 import {checkPortableRecursiveResult,recursiveBoundary} from "./lib/candidate-portable-recursive.mjs";
+import {aliasControlOutput,checkRustAliasRefusals} from "./lib/candidate-portable-alias-controls.mjs";
 
 const [cwd,root,suite,profile,reviewFile,...extra]=process.argv.slice(2);
-const recursive=suite==="recursive";assert.ok(!extra.length && (recursive||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
+const alias=suite==="recursive-alias",recursive=alias||suite==="recursive";assert.ok(!extra.length && (recursive||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
 const consumers="tests/fixtures/structured-callable-consumers/";
 const load=p=>import(pathToFileURL(join(cwd,p))),lane=recursive?{
 		packageName: "structured-api"
 		, source: (host,ext)=>consumers+host+"-recursive."+ext
-		, bounds: ext=>"scripts/fixtures/candidate-portable-recursive/bounds."+ext
+		, bounds: ext=>alias?"scripts/fixtures/candidate-portable-alias/controls."+ext:"scripts/fixtures/candidate-portable-recursive/bounds."+ext
 }:checkedReplayLane(suite,await readPortableCheckedReview(suite,reviewFile)),{ext,target}=finLanguages[profile];
 const source=await readFile(join(cwd,lane.source(profile,ext))),bounds=await readFile(new URL("../"+lane.bounds(ext),import.meta.url));
 const handoff=join(root,"handoff"),{receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
@@ -52,7 +53,8 @@ try
 		, resolvePython: true
 		, parseResult: out=>checkPortableRecursiveResult(profile,out)
 		, support: profile==="rust"?{}:{[supportFile]: await readFile(join(cwd,consumers,supportFile))}
-		, boundary: recursiveBoundary
+		, boundary: alias?aliasControlOutput(profile):recursiveBoundary
+		, ...alias?{checkInstalledRust: checkRustAliasRefusals}:{}
 		, success: "recursive-rust-ok"
 		, checks: 2349
 	}:portableCheckedClient(suite,profile);

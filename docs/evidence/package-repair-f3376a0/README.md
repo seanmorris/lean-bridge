@@ -64,6 +64,12 @@ The independent [checked-record receipt](portable-callback-checked-record.json) 
 
 The [recursive-value receipt](portable-recursive.json) adds **24** previously unverified cases. Each named wheel, gem and crate passed its original caller and boundary checks before and after relocation. The public function and its borrowed callback both take and return a recursive tree. Those four positions count on each authoring route in each of the three languages. The array inside the tree does not, by itself, prove a separate field crossing.
 
+The same prebuilt packages expose separate callbacks for a named alias and its plain target. The [alias receipt](portable-alias-callbacks.json) adds **12** first-time cases: callback arguments and returns on both routes in Python, Ruby and Rust. The independent clients exercised both callbacks after a named install and after relocation. The Rust checks also compiled a valid program, rejected incorrect argument and return types separately, and compiled the corrected program. Reproduce the receipt with the same toolchain settings as the recursive replay:
+
+```sh
+node scripts/replay-repaired-portable-alias.mjs "$PRODUCT" "$scratch/alias-callbacks.json"
+```
+
 ```sh
 node scripts/replay-candidate-portable-checked.mjs --successor "$PRODUCT" \
   "$LEAN_BRIDGE_FIN_SUITE" "$LEAN_BRIDGE_CALLBACK_REVIEW" "$OUTPUT"
@@ -136,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**2,552 of 6,698 installed cases** are verified on the repaired release. Of the 4,146 still needed, 3,234 passed on the earlier release only and 912 have no verified result on either. All 34 compiler-only controls passed separately.
+**2,564 of 6,698 installed cases** are verified on the repaired release. Of the 4,134 still needed, 3,234 passed on the earlier release only and 900 have no verified result on either. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 

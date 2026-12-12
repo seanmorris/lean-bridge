@@ -29,7 +29,7 @@ export async function runLanguageFinClient(options)
 			if(named)
 			{
 				const {namedCheckedCargo}=await import("./successor-portable-checked-cargo.mjs");
-				return await namedCheckedCargo({root,handoff,pkg,source,bounds,env,deps,check});
+				return await namedCheckedCargo({root,handoff,pkg,source,bounds,env,deps,check,checkInstalledRust: policy.checkInstalledRust});
 			}
 			const {installCopiedConsumer,runCopied,copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
 			await mkdir(join(original,"dependencies"),{recursive: true});
