@@ -1,7 +1,7 @@
 /** @file Build and relocate ordinary Wasmtime value SDKs from both public author routes. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {access,copyFile,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
+import {access,copyFile,cp,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -10,12 +10,14 @@ import {specializationFixture,specializationSelection} from "./lib/candidate-spe
 import {configureDirectFin} from "./lib/candidate-direct-fin.mjs";
 import {prepareWitFinAuthor,witFinSettings,witFinTrees} from "./lib/candidate-wit-direct-fin.mjs";
 import {finPrograms,finReview,finWitPositions,inspectWitFin} from "./lib/successor-wit-fin.mjs";
-import {stockFinWitTrial} from "./lib/successor-wit-fin-trial.mjs";
+import {stockFinWitTrial,stockWitClientTrial} from "./lib/successor-wit-fin-trial.mjs";
+import {witContainerFields} from "./lib/successor-wit-container-fields.mjs";
 import {liveProduct as product,liveHarness as harness} from "./lib/successor-dependent-sdks.mjs";
 import {checkWitSpecialTrial,inspectWitSpecialPackage,witSpecialCaller,witSpecialConfig,witSpecialLean,witSpecialOutput,witSpecialPositions,witSpecialStem,witSpecialTrees} from "./lib/successor-wit-specializations.mjs";
 
-const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit"].includes(suite));
-const fin=suite==="fixed-fin-wit",label=fin?"Fixed Fin WIT":"Specialized WIT",trees=fin?witFinTrees:witSpecialTrees;
+const [checkout,kit,destination,suite="specialized-wit",...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length&&["specialized-wit","fixed-fin-wit","fields-wit-aliases","fields-wit-lists"].includes(suite));
+const fields=suite.startsWith("fields-wit-")?witContainerFields(suite.slice("fields-wit-".length)):null,fin=suite==="fixed-fin-wit";
+const label=fields?.label??(fin?"Fixed Fin WIT":"Specialized WIT"),trees=fields?.trees??(fin?witFinTrees:witSpecialTrees);
 const p=await realpath(checkout),h=await realpath(kit),preflight=destination==="--preflight",out=resolve(destination);process.chdir(p);
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=dir=>git(dir,"rev-parse","HEAD").toString().trim();
 const verifier=head(fileURLToPath(new URL("..",import.meta.url))),load=(dir,f)=>import(pathToFileURL(join(dir,f))),profile="wit-wasi";
@@ -25,8 +27,8 @@ clean();for(const f of ["src","schema","config","package.json","package-lock.jso
 const {buildCanonicalProject}=await load(p,"src/build/canonical-build.mjs"),{inspectLeanProject}=await load(p,"src/analyze/lean-project.mjs");
 const {retainPackageSetEvidence}=await load(p,"tests/helpers/package-set.mjs"),{installSpecializationConsumer,nativeSpecializationEnvironment}=await load(h,"tests/helpers/native-specialization-install.mjs"),{moveCopiedClient}=await load(h,"tests/helpers/copied-native-loader.mjs");
 const caller="tests/fixtures/specialization-consumers/wit-wasi.c",read=p0=>git(p,"show","HEAD:"+p0);
-const programs=fin?await finPrograms(read):null;
-if(!fin)
+const programs=fields?await fields.programs():fin?await finPrograms(read):null;
+if(!fin&&!fields)
 {assert.equal(sha256(read(caller)),witSpecialCaller);assert.deepEqual(await readFile(caller),read(caller));assert.equal(sha256(read(specializationFixture+"/Specialized.lean")),witSpecialLean);}
 const {pkgConfigArguments: pkgFlags}=await load(h,"tests/helpers/pkg-config-arguments.mjs"),{runCopied: run}=await load(h,"tests/helpers/copied-fixture-install.mjs");
 const env=nativeSpecializationEnvironment([profile]),rows=[],save=(f,value)=>writeFile(f,canonicalJson(value),{flag: "wx"});
@@ -40,7 +42,13 @@ for(const route of Object.keys(trees))
 		let pkg;
 		try
 		{
-			if(fin)
+			if(fields)
+			{
+				await cp(join(p,"tests/fixtures/onboarding",fields.folder),project,{recursive: true});
+				await save(join(project,"lean-bridge.exports.json"),fields.config(route));
+				if(route==="reviewed-ir")await save(join(project,"reviewed.binding-ir.json"),fields.review());
+			}
+			else if(fin)
 			{await configureDirectFin(p,project,route,finReview(),witFinSettings);await prepareWitFinAuthor(project);}
 			else
 			{
@@ -57,13 +65,17 @@ for(const route of Object.keys(trees))
 		finally
 		{await rm(author,{recursive: true});}
 		await assert.rejects(access(author),{code: "ENOENT"});
-		const row=await (fin?inspectWitFin:inspectWitSpecialPackage)(dir,route);
+		const row=await (fields?.inspect??(fin?inspectWitFin:inspectWitSpecialPackage))(dir,route);
 		if(pass==="first")first=row;else assert.deepEqual(row,first,"Independent SDK archives, compiler records or release receipts differed");
 		const consumer=await mkdtemp(join(tmpdir(),"wit-special-client-"));
 		try
 		{
 			let trial;
-			if(fin)trial=await stockFinWitTrial({root: consumer,archive: join(handoff,row.archive.path),row,programs,run,pkgFlags,wasm: env.LEAN_BRIDGE_WASM_TOOLS,author: sha256(author)});
+			if(programs)
+			{
+				const options={root: consumer,archive: join(handoff,row.archive.path),row,programs,run,pkgFlags,wasm: env.LEAN_BRIDGE_WASM_TOOLS,author: sha256(author)};
+				trial=fields?await stockWitClientTrial(options,fields):await stockFinWitTrial(options);
+			}
 			else
 			{
 				const root=join(consumer,profile),o=await installSpecializationConsumer({profile,consumer,handoff,packages: [pkg],environment: env});
@@ -82,5 +94,5 @@ for(const route of Object.keys(trees))
 if(preflight)console.log(label,"both author identities and original caller sources verified");
 else
 {
-	(fin?finWitPositions:witSpecialPositions)(rows);const comparison={product,harness,verifier,rows};await save(join(out,"comparison.json"),comparison);console.log(label+" paired",sha256(canonicalJson(comparison)));
+	(fields?.positions??(fin?finWitPositions:witSpecialPositions))(rows);const comparison={product,harness,verifier,rows};await save(join(out,"comparison.json"),comparison);console.log(label+" paired",sha256(canonicalJson(comparison)));
 }

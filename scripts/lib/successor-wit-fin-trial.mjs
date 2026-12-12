@@ -1,4 +1,4 @@
-/** @file Link both original Fin programs with the unmodified pkg-config flags, then move their complete installed SDK. */
+/** @file Link pinned Wasmtime clients with the unmodified pkg-config flags, then move their complete installed SDK. */
 import assert from "node:assert/strict";
 import {access,link,mkdir,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {basename,join,relative} from "node:path";
@@ -31,16 +31,17 @@ export async function finMappedProviders(report,prefix,root,expected)
  * Use only a finished archive, a downstream C compiler, the advertised pkg-config module and the original clients.
  *
  * @param options - Isolated trial, authenticated SDK, public apps, and pinned tool runners.
+ * @param spec - Package coordinate, signature oracle and observation checker.
  */
-export async function stockFinWitTrial(options)
+export async function stockWitClientTrial(options,spec)
 {
 	const {root,archive,row,programs,run,pkgFlags,wasm,author}=options;
 	const clean=(bin,args,cwd,env=runtime)=>run(bin,args,cwd,env).then(r=>{assert.equal(r.stderr,"");return r.stdout;});
 	await clean("/usr/bin/tar",["--no-same-owner","--no-same-permissions","--use-compress-program=/usr/bin/gzip","-xf",archive],root);
-	const installed=join(root,"installed"),moved=join(root,"moved");await rename(join(root,finStem),installed);
-	const file=join(installed,"component/nativefin.wasm");await clean(wasm,["validate","--features","component-model",file],root);
-	for(const input of [file,join(installed,"wit/nativefin.wit")])checkWitFinExports(JSON.parse(await clean(wasm,["component","wit",input,"--json"],root)));
-	const compile={...runtime,PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(installed,"lib/pkgconfig")},flags=await pkgFlags(run,"nativefin-wit",root,compile),clients={};
+	const {name,stem}=spec,installed=join(root,"installed"),moved=join(root,"moved");await rename(join(root,stem),installed);
+	const file=join(installed,"component",name+".wasm");await clean(wasm,["validate","--features","component-model",file],root);
+	for(const input of [file,join(installed,"wit",name+".wit")])spec.signatures(JSON.parse(await clean(wasm,["component","wit",input,"--json"],root)));
+	const compile={...runtime,PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(installed,"lib/pkgconfig")},flags=await pkgFlags(run,name+"-wit",root,compile),clients={};
 	await mkdir(join(installed,"bin"));const cwd=join(root,"application");await mkdir(cwd);
 	for(const [id,b] of Object.entries(programs))
 	{
@@ -60,5 +61,11 @@ export async function stockFinWitTrial(options)
 	await observe(installed,"installed");await rename(installed,moved);await assert.rejects(access(installed),{code: "ENOENT"});await observe(moved,"moved");
 	await mkdir(join(installed,"lib"),{recursive: true});
 	for(const name of Object.keys(row.providers))await link(join(moved,"lib",name),join(installed,"lib",name));
-	await observe(moved,"reoccupied");const trial={author,consumer: sha256(root),clients};checkFinWitTrial(trial,row.providers);return trial;
+	await observe(moved,"reoccupied");const trial={author,consumer: sha256(root),clients};spec.check(trial,row.providers);return trial;
 }
+/**
+ * Exercise both fixed-bound Fin clients with their original contract.
+ *
+ * @param options - Trial roots, public programs and tool runners.
+ */
+export const stockFinWitTrial=options=>stockWitClientTrial(options,{name: "nativefin",stem: finStem,signatures: checkWitFinExports,check: checkFinWitTrial});

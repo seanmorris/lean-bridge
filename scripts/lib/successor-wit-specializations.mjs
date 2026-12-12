@@ -73,6 +73,7 @@ export async function inspectWitValuePackage(folder,route,blobs,spec)
 	for(const [p,id] of Object.entries(m.files))
 	{const b=files.get(p);assert.deepEqual(id,{bytes: b.length,sha256: sha256(b)},p);}
 	assert.deepEqual(files.get("share/lean-bridge/component/model.json"),modelBytes);assert.deepEqual(JSON.parse(files.get("share/lean-bridge/component/binding-ir.json")),ir);
+	spec.checkPackage?.(files,ir);
 	assert.equal(sha256(files.get("share/lean-bridge/runtime.json")),pkg.runtimeIdentity);assert.equal(sha256(files.get("component/"+name+".wasm")),m.componentSha256);
 	const document=f=>JSON.parse(files.get(f));
 	const required=[document("share/lean-bridge/component/native-component.json").library,document("share/lean-bridge/native-c-adapter.json").library,document("native-wit-adapter.json").library,"libwasmtime.so","liblean_bridge_native.so","libleanshared.so"];
