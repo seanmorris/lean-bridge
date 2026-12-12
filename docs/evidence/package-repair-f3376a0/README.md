@@ -410,6 +410,21 @@ done
 node scripts/assemble-repaired-wit-sdk.mjs --repair "$scratch" "$scratch/wit-sdk.json"
 ```
 
+
+## Shop and Telemetry: executable Lean oracles
+
+Shop calculates prices; Telemetry processes readings. Each library has a Lean program that computes the expected answers independently of its downstream clients. The native qualification builds its C, C++, Python and Ruby packages together twice, then runs the public clients without a Lean compiler. C and C++ use both pkg-config and CMake. The two libraries exercise the same contracts on different inputs.
+
+To check the inputs before reserving a runner, run the following for each library and authoring route. This reconstructs the author project and checks its source tree, public callers, Lean oracle inputs and case list. It does not count as an installed test:
+
+```sh
+for library in shop telemetry; do
+  for route in ordinary-source reviewed-ir; do
+    node scripts/check-repaired-native-oracle-inputs.mjs "$PRODUCT" "$library" "$route" || exit 1
+  done
+done
+```
+
 ## Borrowed callbacks and returned closures
 
 The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.

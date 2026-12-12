@@ -4,18 +4,21 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-native-oracle/{0}', github.sha) }}
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-successor-native-oracle/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-native-oracle/{0}', github.sha))
     name: ${{ matrix.library }} / ${{ matrix.route }} – original Lean oracle and stock native consumers
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-oracle/') && 1 || 2 }}
       matrix:
         library: [shop, telemetry]
         route: [ordinary-source, reviewed-ir]
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-oracle/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
       LIBRARY: ${{ matrix.library }}
       ROUTE: ${{ matrix.route }}
       LEAN_NUM_THREADS: "1"
@@ -36,6 +39,9 @@ jobs:
             /scripts/
             /docs/evidence/candidate-226b7fe8/native-oracle-corpus.json
             /docs/evidence/candidate-226b7fe8/native-oracle-deployment.json
+            /docs/evidence/successor-c601940/native-oracle-coverage.json
+            /docs/evidence/successor-c601940/shop-*-hosted.json
+            /docs/evidence/successor-c601940/telemetry-*-hosted.json
       - uses: actions/checkout@v6
         with:
           path: candidate
@@ -67,6 +73,9 @@ jobs:
           sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          if [[ "$GITHUB_REF_NAME" == ci/vo1224-repaired-native-oracle/* ]]; then
+            node ../verifier/scripts/check-repaired-native-oracle-inputs.mjs . "$LIBRARY" "$ROUTE"
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Compare two fresh builds and execute installed clients against the independent Lean oracle
         working-directory: candidate
@@ -79,7 +88,9 @@ jobs:
           LEAN_BRIDGE_RUBY=$(command -v ruby)
           LEAN_BRIDGE_GEM=$(command -v gem)
           export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
-          node ../verifier/scripts/qualify-successor-native-oracle.mjs . "$LIBRARY" "$ROUTE" "$GITHUB_WORKSPACE/results"
+          args=()
+          if [[ "$GITHUB_REF_NAME" == ci/vo1224-repaired-native-oracle/* ]]; then args+=(--repair); fi
+          node ../verifier/scripts/qualify-successor-native-oracle.mjs . "$LIBRARY" "$ROUTE" "$GITHUB_WORKSPACE/results" "${args[@]}"
       - name: Retain content-addressed original packages and consumer observations
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

@@ -6,12 +6,13 @@ import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {observeOracleBuilds,oracleLibraries,oracleProfiles,oracleRoutes,retainOracleBuild} from "./lib/candidate-oracle-handoff.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,library,route,dest,...extra]=process.argv.slice(2);
-assert.ok(oracleLibraries.includes(library)&&oracleRoutes.includes(route)&&dest&&!extra.length);
+const [checkout,library,route,dest,...extra]=process.argv.slice(2),repair=extra.length===1&&extra[0]==="--repair";
+assert.ok(oracleLibraries.includes(library)&&oracleRoutes.includes(route)&&dest&&(!extra.length||repair));
 const cwd=await realpath(checkout),verifierRoot=fileURLToPath(new URL("..",import.meta.url)),out=resolve(dest);
 assert.equal(cwd,process.cwd());
-const product="c601940973e36c37c08b118f29538180f435b2ae",git=(root,...args)=>execFileSync("git",["-C",root,...args],{encoding: "utf8"}).trim();
+const product=repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae",git=(root,...args)=>execFileSync("git",["-C",root,...args],{encoding: "utf8"}).trim();
 const clean=()=>{assert.equal(git(cwd,"rev-parse","HEAD"),product);assert.equal(git(cwd,"status","--porcelain","--untracked-files=no"),"");};
 clean();const verifier=git(verifierRoot,"rev-parse","HEAD");
 const previous=async(id,pin)=>{
