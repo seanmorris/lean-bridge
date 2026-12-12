@@ -127,7 +127,7 @@ export async function retainOracleBuild(built,project,output,library,route,targe
  */
 export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="type-corpus-native.mjs")
 {
-	const owner=fixture==="owned-checked-record-native-packaging.test.mjs";
+	const owner=["owned-checked-record-native-packaging.test.mjs","owned-checked-record-managed-packaging.test.mjs"].includes(fixture);
 	assert.ok(owner||["type-corpus-native.mjs","host-null-systems-installed.mjs"].includes(fixture));
 	const helper = pathToFileURL(resolve(candidate,owner?"tests":"tests/helpers",fixture)).href;
 	const original = pathToFileURL(resolve(candidate,"src/build/canonical-build.mjs")).href;
@@ -136,8 +136,9 @@ export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="ty
 	const proxy = "data:text/javascript,"+encodeURIComponent([
 		"import { buildCanonicalProject as build } from "+JSON.stringify(original)+";"
 		, "export async function buildCanonicalProject(options) {"
-		, cacheOff ? '  const built = await build({...options,cache:{policy:"off",directory:null}});' : "  const built = await build(options);"
-		, "  await globalThis[Symbol.for('lean-bridge-vo1224-positive-build-observer')](built,options);"
+		, cacheOff ? '  const actual = {...options,cache:{policy:"off",directory:null}};' : "  const actual = options;"
+		, "  const built = await build(actual);"
+		, "  await globalThis[Symbol.for('lean-bridge-vo1224-positive-build-observer')](built,options,actual);"
 		, "  return built;"
 		, "}"
 	].join("\n"));

@@ -4,7 +4,14 @@ permissions:
   contents: read
 jobs:
   checked:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-checked-dotnet/{0}', github.sha) || github.event.ref == format('ci/vo1224-checked-jvm/{0}', github.sha) || github.event.ref == format('ci/vo1224-checked-php/{0}', github.sha)) }}
+    if: >-
+      github.event.ref_type == 'tag' &&
+      (github.event.ref == format('ci/vo1224-checked-dotnet/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-checked-jvm/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-checked-php/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-checked-dotnet/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-checked-jvm/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-checked-php/{0}', github.sha))
     name: Two clean installs of the selected managed checked-record package
     runs-on: ubuntu-24.04
     timeout-minutes: 225
@@ -13,8 +20,9 @@ jobs:
         working-directory: candidate
         shell: bash
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
-      GROUP: ${{ github.event.ref == format('ci/vo1224-checked-dotnet/{0}', github.sha) && 'dotnet' || github.event.ref == format('ci/vo1224-checked-jvm/{0}', github.sha) && 'jvm' || 'php' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') }}
+      GROUP: ${{ contains(github.event.ref, '-dotnet/') && 'dotnet' || contains(github.event.ref, '-jvm/') && 'jvm' || 'php' }}
       LEAN_NUM_THREADS: "1"
       DOTNET_PROCESSOR_COUNT: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
@@ -30,7 +38,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts
+            schema
             src
+            site
             tests/helpers
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
@@ -65,7 +75,10 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          node ../verifier/scripts/run-candidate-managed-owned-checks.mjs "$PWD" --preflight
+          args=()
+          if [[ "$REPAIR" == "true" ]]; then args=(--repair); fi
+          node ../verifier/scripts/run-candidate-managed-owned-checks.mjs "${args[@]}" "$PWD" --preflight
+          if [[ "$REPAIR" == "true" ]]; then node --test ../verifier/tests/helpers/repaired-managed-owner-checks.mjs; fi
           packages=(build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd)
           if [[ "$GROUP" = php ]]; then packages+=(composer php-cli php-common php-dev php-mbstring php-zip); fi
           if [[ "$GROUP" = jvm ]]; then packages+=(maven); fi
@@ -93,7 +106,9 @@ jobs:
         timeout-minutes: 185
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-managed-owned-checks.mjs "$PWD" "$GROUP" "$GITHUB_WORKSPACE/evidence"
+          args=()
+          if [[ "$REPAIR" == "true" ]]; then args=(--repair); fi
+          node ../verifier/scripts/run-candidate-managed-owned-checks.mjs "${args[@]}" "$PWD" "$GROUP" "$GITHUB_WORKSPACE/evidence"
       - name: Retain ordinary full archives
         uses: actions/upload-artifact@v7
         with:

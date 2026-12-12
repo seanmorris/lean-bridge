@@ -28,8 +28,7 @@ test("original ownership clients require all eight SDKs, both linkers, unchanged
 		, v=>{v[1].trial.sanitized.relocated.binary=v[1].trial.binaries.pkg;}
 		, v=>{v[1].trial.sanitized.reoccupied.call.stdout=v[3].trial.installed.pkg.stdout;}
 		, v=>{v[0].deployment=v[2].deployment;}
-	])
-	{
+	]) {
 		const bad=structuredClone(entries);edit(bad);assert.throws(()=>checkOwnerInstalls(old,bad));
 	}
 });
