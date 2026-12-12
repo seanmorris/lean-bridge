@@ -1,7 +1,7 @@
 /** @file Qualify only the actual four object crossings witnessed in each installed Workshop application. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {workshopTrees} from "./candidate-workshop-handoff.mjs";
 import {checkWorkshopObjectsBrowser,workshopFiles,workshopPlacements,workshopReview} from "./candidate-workshop-objects.mjs";
@@ -18,8 +18,9 @@ const digest=x=>assert.match(x,/^[a-f0-9]{64}$/u),pkg="@lean-bridge/workshop-hos
 export function workshopInstalledPositions(r)
 {
 	const {named,rows,hosted,toolchain}=r,keys=[],routes=["ordinary","reviewed"];
-	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,named.schemaVersion,named.product,named.verifier,named.comparison],[1,"successor-installed-by-name-npm-workshop-objects",successorNpmProduct,1,successorNpmProduct,r.verifier,r.comparison]);
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,named.schemaVersion,named.product,named.verifier,named.comparison],[1,"successor-installed-by-name-npm-workshop-objects",workshopPackageProduct,1,workshopPackageProduct,r.verifier,r.comparison]);
 	assert.equal(r.verifier,workshopNamedVerifier);digest(r.log);digest(r.comparison);digest(toolchain.compiler);
+	assert.equal(r.packedAuthorCli,"42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4");
 	assert.ok([hosted.run,hosted.job,hosted.upload,hosted.bytes].every(n=>Number.isSafeInteger(n)&&n>0));assert.ok(hosted.bytes<=64*2**20);
 	assert.deepEqual([hosted.attempt,hosted.conclusion],[1,"success"]);assert.match(hosted.digest,/^sha256:[a-f0-9]{64}$/u);
 	assert.equal(sha256(canonicalJson(r.sources)),"8334fbc9344629c168ca14c78ca1e965a24b8c9d49aa59aa59d39a3d2bc706b8");

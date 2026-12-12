@@ -8,7 +8,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
-import {workshopPackageProduct as successorNpmProduct} from "./lib/workshop-package-repair.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {inspectWorkshopHandoff,workshopTrees} from "./lib/candidate-workshop-handoff.mjs";
 import {checkWorkshopObjectsBrowser,prepareWorkshopObjects,replayWorkshopObjectClients,workshopFiles} from "./lib/candidate-workshop-objects.mjs";
 import {checkTariffEngines} from "./lib/candidate-tariff-replay.mjs";
@@ -17,8 +17,8 @@ import {runNamedExchangeBrowsers} from "./lib/successor-npm-exchange-browser.mjs
 import {checkExchangeNpmClient,independentExchangeReact} from "./lib/successor-npm-exchange-clients.mjs";
 
 const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
-const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",successorNpmProduct+":"+p);
-const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",workshopPackageProduct+":"+p);
+const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),workshopPackageProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const fixture="javascript-threaded-host-callbacks/",pkg="@lean-bridge/workshop-host-example",files={},sourceHashes={},lock=JSON.parse(blob("package-lock.json"));
 for(const [name,original] of Object.entries(workshopFiles))
 {
@@ -42,7 +42,7 @@ finally
 {await rm(work,{recursive: true});}
 if(dest==="--preflight")
 {console.log("Verified original Workshop JS, TypeScript, React, worker and host declarations");process.exit(0);}
-const historical=dest==="--frozen-control",product=historical?corpusCandidate:successorNpmProduct,verifier=historical?"4b3315331df47f1d045805d1b807b3bc80279035":process.env.GITHUB_SHA;
+const historical=dest==="--frozen-control",product=historical?corpusCandidate:workshopPackageProduct,verifier=historical?"4b3315331df47f1d045805d1b807b3bc80279035":process.env.GITHUB_SHA;
 assert.match(verifier,/^[a-f0-9]{40}$/u);
 const inspect=async root=>{
 	const bytes=await readFile(join(root,"comparison.json")),original=JSON.parse(bytes);

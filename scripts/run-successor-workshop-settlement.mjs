@@ -6,7 +6,7 @@ import {join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {fiveOriginal} from "./lib/candidate-five-origin.mjs";
-import {successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {inspectWorkshopHandoff} from "./lib/candidate-workshop-handoff.mjs";
 import {deliverySources,workshopParent} from "./lib/candidate-workshop-delivery-receipt.mjs";
 import {workshopOriginal} from "./lib/successor-workshop-origin.mjs";
@@ -15,10 +15,10 @@ import {checkSettlementSources,runWorkshopSettlement,plainSettlementEntry,worksh
 
 const [checkout,input,output,...extra]=process.argv.slice(2),historical=input==="--frozen-control",preflight=input==="--preflight";
 assert.ok(checkout&&input&&!extra.length);assert.equal(Boolean(output),!historical&&!preflight);
-const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),successorNpmProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};
+const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),workshopPackageProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};
 clean();await checkSettlementSources();if(preflight)
 {console.log("Workshop cancellation callers and closed-feed inputs verified");process.exit(0);}
-const lock=JSON.parse(git("show",successorNpmProduct+":package-lock.json")),dest=output?resolve(output):null;
+const lock=JSON.parse(git("show",workshopPackageProduct+":package-lock.json")),dest=output?resolve(output):null;
 const bytes=historical?execFileSync("git",["show","HEAD:docs/evidence/candidate-226b7fe8/npm-workshop-objects.json"],{cwd: new URL("../",import.meta.url)}):await readFile(resolve(input));
 const parent=JSON.parse(bytes),parentDigest=sha256(bytes);assert.equal(bytes.toString(),canonicalJson(parent));
 if(historical)assert.equal(parentDigest,workshopParent);else assert.equal(workshopInstalledPositions(parent).length,40);
@@ -48,6 +48,6 @@ clean();
 if(historical)console.log("Historical task and cancellation controls passed in all five hosts, twice per route; zero successor evidence");
 else
 {
-	const report=canonicalJson({schemaVersion: 1,scope: "successor-stock-workshop-settlements",product: successorNpmProduct,verifier: v,parent: parentDigest,parentHosted: parent.hosted,toolchain: parent.toolchain,sources: deliverySources,plainEntry: plainSettlementEntry,rows});
+	const report=canonicalJson({schemaVersion: 1,scope: "successor-stock-workshop-settlements",product: workshopPackageProduct,verifier: v,parent: parentDigest,parentHosted: parent.hosted,toolchain: parent.toolchain,sources: deliverySources,plainEntry: plainSettlementEntry,rows});
 	await writeFile(dest,report,{flag: "wx"});console.log("Installed Workshop settlements "+sha256(report));
 }

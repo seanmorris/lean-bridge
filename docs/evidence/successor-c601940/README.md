@@ -36,7 +36,7 @@ The Workshop object control uses two different meters with the same initial read
 
 Run `node scripts/run-successor-workshop-object-clients.mjs "$CLEAN_PRODUCT_CHECKOUT" --frozen-control` with the locked Node dependencies and three Playwright browsers installed. This diagnostic verifies both original author routes and both builds of each. It does not add successor coverage.
 
-To check a completed fixed-product Workshop run independently:
+The [original Workshop job](https://github.com/seanmorris/lean-bridge/actions/runs/48957314597/job/150578223907) failed before emitting a component. For Workshop only, use the [repaired product checkout and separate receipt directory](../package-repair-f3376a0/README.md) for the commands below. These are not observations of c601940. To check the repaired run independently:
 
 ```sh
 node scripts/replay-candidate-workshop-objects.mjs --successor "$CLEAN_PRODUCT_CHECKOUT" \

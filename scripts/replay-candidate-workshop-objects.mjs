@@ -7,14 +7,15 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {inspectLeanProject} from "../src/analyze/lean-project.mjs";
-import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {fiveOriginal} from "./lib/candidate-five-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {inspectWorkshopHandoff,workshopTrees} from "./lib/candidate-workshop-handoff.mjs";
 import {checkWorkshopObjectsBrowser,prepareWorkshopObjects,replayWorkshopObjectClients,workshopFiles} from "./lib/candidate-workshop-objects.mjs";
 import {checkTariffEngines} from "./lib/candidate-tariff-replay.mjs";
 
-const suite="npm-workshop-objects",args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const suite="npm-workshop-objects",args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?workshopPackageProduct:corpusCandidate;
 const [checkout,id,dest,zip,...extra]=successor?[args[1],args[2],...args.slice(4)]:args;
 assert.ok(checkout && id && dest && !extra.length);const output=resolve(dest),saved=zip?resolve(zip):undefined;
 const cwd=await realpath(checkout);process.chdir(cwd);const git=(...args)=>execFileSync("git",args,{cwd});
@@ -25,6 +26,8 @@ const verifier=lane.verifier,blob=p=>git("show",candidate+":"+p),sources={};
 for(const n of Object.values(workshopFiles))
 {const p="tests/fixtures/javascript-threaded-host-callbacks/"+n,b=blob(p);assert.deepEqual(await readFile(p),b);sources[n]=sha256(b);}
 const exact=s=>assert.equal(events.filter(x=>x===s).length,1,s);
+const packedAuthorCli="42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4";
+if(successor)exact("Verified repaired offline author CLI "+packedAuthorCli+" from "+candidate);
 await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);
 	assert.equal(raw.toString(),canonicalJson(c));exact(suite+" checked: "+sha256(raw));
@@ -78,7 +81,7 @@ await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 	const result={schemaVersion: 1,scope: (successor?"successor-installed-by-name-":"installed-")+suite,candidate,verifier,hosted,toolchain: c.tools,sources,rows,log: sha256(log),comparison: sha256(raw)};
 	if(successor)
 	{
-		result.named=named;const {workshopInstalledPositions}=await import("./lib/successor-workshop-object-positions.mjs");result.positions=workshopInstalledPositions(result);
+		result.packedAuthorCli=packedAuthorCli;result.named=named;const {workshopInstalledPositions}=await import("./lib/successor-workshop-object-positions.mjs");result.positions=workshopInstalledPositions(result);
 	}
 	const compact=canonicalJson(result);
 	await writeFile(output,compact,{flag: "wx"});console.log(suite+" replay: "+sha256(compact));

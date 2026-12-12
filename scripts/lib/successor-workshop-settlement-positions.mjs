@@ -1,7 +1,7 @@
 /** @file Tie task/cancellation observations in two releases to the original identity-preserving Workshop packages. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {npmContractProfiles} from "./candidate-npm-contracts.mjs";
 import {deliverySources} from "./candidate-workshop-delivery-receipt.mjs";
 import {workshopInstalledPositions} from "./successor-workshop-object-positions.mjs";
@@ -18,7 +18,7 @@ import {checkWorkshopSettlement,plainSettlementEntry} from "./successor-workshop
 export function workshopSettlementPositions(parent,report,local)
 {
 	assert.equal(workshopInstalledPositions(parent).length,40);assert.match(report.verifier,/^[a-f0-9]{40}$/u);
-	assert.deepEqual([report.schemaVersion,report.scope,report.product,report.parent,report.parentHosted,report.toolchain],[1,"successor-stock-workshop-settlements",successorNpmProduct,sha256(canonicalJson(parent)),parent.hosted,parent.toolchain]);
+	assert.deepEqual([report.schemaVersion,report.scope,report.product,report.parent,report.parentHosted,report.toolchain],[1,"successor-stock-workshop-settlements",workshopPackageProduct,sha256(canonicalJson(parent)),parent.hosted,parent.toolchain]);
 	assert.deepEqual(report.sources,deliverySources);assert.equal(report.plainEntry,plainSettlementEntry);
 	const order=["ordinary","reviewed"].flatMap(route=>["first","second"].map(pass=>[route,pass]));
 	assert.deepEqual(report.rows.map(v=>[v.route,v.pass]),order);assert.deepEqual(local.map(v=>[v.route,v.pass]),order);

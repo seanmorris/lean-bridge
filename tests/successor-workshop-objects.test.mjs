@@ -4,7 +4,7 @@ import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
-import {successorNpmProduct} from "../scripts/lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {workshopFiles} from "../scripts/lib/candidate-workshop-objects.mjs";
 import {workshopInstalledPositions} from "../scripts/lib/successor-workshop-object-positions.mjs";
 import {workshopNamedVerifier} from "../scripts/lib/successor-workshop-origin.mjs";
@@ -18,7 +18,8 @@ test("Workshop host objects need both named installs, real worker and mounted Re
 	assert.equal(sha256(bytes),"53931fff5a67aa4f3ed64e259a2fdf96add833e14976444fa05bc03bc6da8fe8");
 	const r=JSON.parse(bytes),pkg="@lean-bridge/workshop-host-example",rt="@lean-bridge/runtime";
 	assert.throws(()=>workshopInstalledPositions(r));
-	r.scope="successor-installed-by-name-npm-workshop-objects";r.candidate=successorNpmProduct;r.verifier=workshopNamedVerifier;
+	r.scope="successor-installed-by-name-npm-workshop-objects";r.candidate=workshopPackageProduct;r.verifier=workshopNamedVerifier;
+	r.packedAuthorCli="42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4";
 	const sourceHashes=Object.fromEntries(Object.entries(workshopFiles).map(([name,source])=>[name,r.sources[source]]));
 	const plainEntry=sha256(readFileSync(new URL("../scripts/fixtures/npm-workshop-plain.mjs",import.meta.url)));
 	r.named={schemaVersion: 1,product: r.candidate,verifier: r.verifier,comparison: r.comparison,plainEntry,sourceHashes,rows: []};
@@ -48,4 +49,6 @@ test("Workshop host objects need both named installs, real worker and mounted Re
 	]){
 		const bad=structuredClone(r);for(const b of bad.named.rows.slice(2))change(b.named);assert.throws(()=>workshopInstalledPositions(bad));
 	}
+	for(const bad of [{...r,packedAuthorCli: r.comparison},{...r,candidate: "c601940973e36c37c08b118f29538180f435b2ae"},{...r,verifier: "af1610bc1d416788bf0617d0f2d91ef4f1d3ed11"}])
+		assert.throws(()=>workshopInstalledPositions(bad));
 });
