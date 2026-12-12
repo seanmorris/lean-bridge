@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {lstat,readFile,readdir,realpath} from "node:fs/promises";
 import {join} from "node:path";
-import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
 
-const [mode,checkout,...rest]=process.argv.slice(2);
+const args=process.argv.slice(2),successor=args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const [mode,checkout,...rest]=successor?args.slice(1):args;
 assert.ok(["--prepare","--verify"].includes(mode) && checkout && !rest.length);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
-assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);
 const dir="docs/evidence",files=[
 	"bounded-recurring-acceptance-sweep-source-history-20261027.json"
 	, "ci-contract-repair-source-history-20261017.json"
@@ -38,13 +39,13 @@ if(mode==="--prepare")
 {
 	// A live CI checkout must start without any of the retained evidence. Do not replace local files.
 	await assert.rejects(lstat(join(cwd,dir)),{code: "ENOENT"});
-	git("restore","--source="+corpusCandidate,"--worktree","--ignore-skip-worktree-bits","--",...paths);
+	git("restore","--source="+candidate,"--worktree","--ignore-skip-worktree-bits","--",...paths);
 }
 assert.deepEqual((await readdir(join(cwd,dir))).sort(),files);
 let bytes=0;
 for(const p of paths)
 {
-	const b=await readFile(join(cwd,p));bytes+=b.length;assert.deepEqual(b,git("show",corpusCandidate+":"+p),p);
+	const b=await readFile(join(cwd,p));bytes+=b.length;assert.deepEqual(b,git("show",candidate+":"+p),p);
 }
 assert.ok(bytes>0 && bytes<3*1024**2);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const names=["callback Subtypes install from reproducible ordinary and reviewed npm builds","callback checked records install from reproducible ordinary and reviewed npm builds"];
