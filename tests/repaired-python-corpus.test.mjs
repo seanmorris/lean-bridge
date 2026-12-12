@@ -4,7 +4,17 @@ import {basename} from "node:path";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {comparePythonInstalls} from "../scripts/lib/repaired-python-observations.mjs";
+import {compareScriptedDeliveries,repairedScriptedLane,scriptedCorpusClaims,scriptedCorpusLane} from "../scripts/lib/successor-scripted-corpus.mjs";
 const p=JSON.parse(readFileSync(new URL("../docs/evidence/successor-c601940/pypi-corpus-hosted.json",import.meta.url)));
+test("an earlier Python receipt or another run cannot stand in for a repaired Python install",()=>{
+	const old=scriptedCorpusLane("python",p.hosted.run,p.hosted.job),lane=repairedScriptedLane("python",48971693713,150623752374);
+	assert.deepEqual(scriptedCorpusClaims("python",old,p),p.positions);
+	assert.throws(()=>repairedScriptedLane("python",old.run,old.job));
+	assert.throws(()=>repairedScriptedLane("python",lane.run,lane.job+1));
+	assert.throws(()=>scriptedCorpusClaims("python",lane,p));
+	const raw=readFileSync(new URL("../docs/evidence/successor-c601940/pypi-corpus-hosted.json",import.meta.url));
+	assert.throws(()=>compareScriptedDeliveries("ruby",raw,p));assert.throws(()=>compareScriptedDeliveries("python",raw,p));
+});
 for(const [suite,rows] of Object.entries(p.results))test(suite+" requires both named installs and their exact observations",()=>{
 	const row=rows[0],structured=suite==="structured-callables",name=basename(row.archive.path).split("-")[0].replaceAll("_","-"),e=row.facts.floors[0];
 	const sources=structured?{...e.sources,"documentation.py": e.documentation.sourceSha256}:{"python.py": row.facts.caller};

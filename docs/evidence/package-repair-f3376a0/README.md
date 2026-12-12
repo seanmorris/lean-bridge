@@ -207,3 +207,10 @@ node scripts/rehearse-scripted-corpus.mjs --python "$EARLIER_PRODUCT" "$scratch/
 ```
 
 A saved original ZIP can be supplied after the output path. As with the Ruby control, this does not verify the repaired product.
+
+To independently reinstall the wheels from the [repaired Python job](https://github.com/seanmorris/lean-bridge/actions/runs/48971693713/job/150623752374) after a successful upload, use the same two interpreters and checker:
+
+```sh
+node scripts/check-successor-scripted-corpus.mjs python 48971693713 150623752374 \
+  "$scratch/pypi.json" --repair "$PRODUCT"
+```
