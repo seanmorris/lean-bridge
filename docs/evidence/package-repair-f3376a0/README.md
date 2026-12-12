@@ -139,6 +139,12 @@ done
 node scripts/assemble-jvm-field-controls.mjs "$scratch" "$scratch/jvm-field-controls.json"
 ```
 
+For the repaired field run, use the same toolchain and feed. The verifier checks the first attempt of the [pinned producer](https://github.com/seanmorris/lean-bridge/commit/7db5aece00edf877135acb06e11078a14529723e), restores the second build's identical archives by digest, and checks the original Java and Kotlin calls and compiler rejections for both builds. Run it after all three suites have succeeded:
+
+```sh
+node scripts/check-repaired-jvm-fields.mjs "$PRODUCT" "$RUN_ID" "$JOB_ID" "$scratch/repaired-jvm-fields.json"
+```
+
 For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. Its [independent build receipt](npm-original-corpus.json) shows that all six component/runtime pairs, dependency trees, declarations and caller observations match the preceding release. Each strict TypeScript app resolved the runtime transitively. The downstream job installs each component **by name**; the runtime must arrive as a dependency there too. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
 
 ```sh
