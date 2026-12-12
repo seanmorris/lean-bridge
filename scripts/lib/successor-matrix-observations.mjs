@@ -10,6 +10,7 @@ import {scriptedOracleClaims,scriptedReceiptPins} from "./successor-scripted-ora
 import {witObjectLane,witObjectUpload} from "./successor-wit-object-lane.mjs";
 import {witObjectReportPositions} from "./successor-wit-object-reports.mjs";
 import {pythonOracleClaims} from "./successor-python-oracle.mjs";
+import {npmCorpusClaims,successorNpmLane} from "./successor-npm-corpus.mjs";
 
 /**
  * Only observed calls contribute, not adjacent type names, frozen passes, or new package builds alone.
@@ -97,6 +98,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		assert.deepEqual(s.positions,await witObjectReportPositions(suite,s.author,s.author,s.client,s.client,"--successor"));witIds.push(...s.positions);
 	}
 	assert.deepEqual(wit.positions,witIds.sort());for(const id of witIds)add(id,witFile);
+	const npmFile="npm-corpus-hosted.json",npm=await read(npmFile,"8282b47c2eff1d3bf537c7742fee95eaf0eef74ce347ad6004428a23646cd2cc");
+	assert.deepEqual([npm.scope,npm.product,npm.verifier],["successor-npm-installed-corpus",ledger.product,successorNpmLane.verifier]);
+	assert.deepEqual(npm.hosted,npm.documents["npm-direct-corpus"].hosted);
+	assert.deepEqual([npm.hosted.artifact.id,npm.hosted.artifact.bytes,npm.hosted.artifact.apiDigest],[16597085438,20607905,"sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218"]);
+	assert.deepEqual(npm.positions,npmCorpusClaims(npm));for(const id of npm.positions)add(id,npmFile);
 	const jvmFile="jvm-corpus-hosted.json",jvm=await read(jvmFile,"5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df");
 	assert.equal(jvm.product,ledger.product);
 	assert.deepEqual([jvm.hosted.upload,jvm.hosted.bytes,jvm.hosted.digest],[16595554250,633201073,"sha256:efe39647c256200f35948eb090d2c3379228e2b9a6cf2fb9b790395399d8623e"]);
