@@ -21,7 +21,10 @@ const git=(cwd,...args)=>execFileSync("git",args,{cwd,encoding:"utf8"}).trim(),a
 assert.equal(git(checkout,"rev-parse","HEAD"),fresh?product:candidate);assert.equal(git(checkout,"status","--porcelain","--untracked-files=no"),"");
 const donorBytes=await readFile(repair?repairReceipt:join(verifier,"docs/evidence/candidate-226b7fe8/jvm-workers.json"));if(!repair)assert.equal(sha256(donorBytes),workerDonor);
 const donor=JSON.parse(donorBytes);assert.equal(donor.candidate,candidate);
-if(repair)assert.deepEqual([donor.scope,donor.verifier,donor.hosted.run,donor.hosted.job],["repaired-java-kotlin-worker-builds","d9f4c1b1eb38ca596e9c71f14b56d2ab4497c7b6",49015229304,150763652839]);
+if(repair){
+	const {repairedJvmWorkerBuildReceipt}=await import("./lib/repaired-jvm-worker-inventory.mjs");
+	repairedJvmWorkerBuildReceipt(await readFile(join(verifier,"docs/evidence/candidate-226b7fe8/jvm-workers.json")),donorBytes);
+}
 const inputs=await workerDeliverySources(checkout,verifier,donor);assert.equal(donor.packs.reviewed.ir,workerReview);
 if(fresh){
 	const earlier=await readFile(join(verifier,"docs/evidence/candidate-226b7fe8/jvm-worker-delivery.json"));assert.equal(sha256(earlier),"535e822b312448b9c26bd53089a380be2cac3989fac08dac449395a96b8b8e66");
@@ -85,5 +88,9 @@ try{
 		const semantic={closure,poms,compiled,outputs},row={pass,semantic};console.log(route+"/"+pass+" verified relocated JVM delivery "+checkWorkerDeliveryTrial(row,pass,packs,route));groups[route].push(row);await rm(stage,{recursive:true});
 	}assert.deepEqual(groups[route][0].semantic,groups[route][1].semantic);}
 	const data={schemaVersion:1,candidate,verifier:rev,donor:sha256(donorBytes),inputs,tools,sites,groups,...fresh?{scope:repair?"repaired-stock-jvm-worker-applications":"historical-stock-jvm-worker-applications"}:{}};
+	if(fresh){
+		const {checkJvmWorkerInstalls}=await import("./lib/repaired-jvm-worker-inventory.mjs");
+		checkJvmWorkerInstalls(await readFile(join(verifier,"docs/evidence/candidate-226b7fe8/jvm-worker-delivery.json")),donor,data,repair);
+	}
 	await writeFile(resolve(destination),canonicalJson(data),{flag:"wx"});console.log("Verified installed JVM worker delivery "+hash(data));
 }catch(e){if(e.stderr)console.error(e.stderr.toString());if(e.stdout)console.error(e.stdout.toString());throw e;}finally{await rm(dir,{recursive:true});}
