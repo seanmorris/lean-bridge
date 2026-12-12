@@ -174,3 +174,15 @@ node scripts/check-successor-system-corpus.mjs rust "$PRODUCT" "$scratch/cargo.j
 ```
 
 The verifier compiles the original callers and checks that the compiler rejects each original invalid program at the expected source with the expected diagnostic. It deletes the consumer sources and registry, then runs both binaries before and after moving them. Use `--cargo-restore-control` with the earlier checkout instead of the repair flag and IDs to rehearse that process; a historical rehearsal does not count as repaired coverage.
+
+## Rehearsing the RubyGems install
+
+The Ruby app asks RubyGems for a component by name and version. Its offline feed contains just the original gem. The verifier checks the installed gemspec, native libraries, and files against the archive, removes the feed, and runs the original callers before and after moving the app. The compound and structured suites also run their fault programs; the structured suite runs the documented Ruby example.
+
+Set `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` to the executables from MRI 3.3.12. Use a Linux userspace compatible with the packaged native library. To check the installer against the earlier release without building Lean:
+
+```sh
+node scripts/rehearse-ruby-corpus.mjs "$EARLIER_PRODUCT" "$scratch/ruby-control.json"
+```
+
+`EARLIER_PRODUCT` is a clean checkout of `c601940973e36c37c08b118f29538180f435b2ae`. An optional third argument supplies a saved original GitHub ZIP; the verifier checks the archive digest either way. This command does not qualify any repaired Ruby case.

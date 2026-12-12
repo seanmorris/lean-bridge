@@ -8,6 +8,7 @@ jobs:
       github.event.ref_type == 'tag' && (
       github.event.ref == format('ci/vo1224-repaired-dotnet-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-repaired-rust-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-ruby-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-dotnet-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-rust-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-python-corpus/{0}', github.sha) ||
@@ -15,6 +16,7 @@ jobs:
     name: >-
       ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') && 'Install repaired C# corpus by NuGet package name' ||
       startsWith(github.event.ref, 'ci/vo1224-repaired-rust-') && 'Install repaired Rust corpus by registry name' ||
+      startsWith(github.event.ref, 'ci/vo1224-repaired-ruby-') && 'Install repaired Ruby corpus by gem name' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-dotnet-') && 'Installed successor NuGet corpus' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-rust-') && 'Installed successor Cargo corpus' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-python-') && 'Installed successor Python corpus' ||
@@ -108,12 +110,14 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          if [[ "$MODE" == --repair ]]; then
+          if [[ "$MODE" == --repair && "$TARGET" != ruby ]]; then
             node ../verifier/scripts/check-successor-system-corpus.mjs "$TARGET" . --check-repaired-inputs
           fi
           if [[ "$TARGET" == python || "$TARGET" == ruby ]]; then
             test -s "docs/consume/$TARGET.md"
-            node ../verifier/scripts/preflight-successor-scripted-corpus.mjs "$TARGET" .
+            args=()
+            if [[ "$MODE" == --repair ]]; then args=(--repair); fi
+            node ../verifier/scripts/preflight-successor-scripted-corpus.mjs "$TARGET" . "${args[@]}"
           fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           if [[ "$TARGET" == rust ]]; then bash scripts/bootstrap-rust-ci.sh; fi

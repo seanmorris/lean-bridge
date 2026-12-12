@@ -7,9 +7,11 @@ import {basename,join} from "node:path";
 import {sha256} from "../src/capsule/node.mjs";
 import {stageObservedPackageTest} from "./lib/candidate-handoff-observer.mjs";
 import {scriptedCorpusInputs} from "./lib/successor-scripted-corpus-inputs.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [profile,checkout,...rest]=process.argv.slice(2);assert.ok(checkout&&!rest.length);
-const cwd=await realpath(checkout),product="c601940973e36c37c08b118f29538180f435b2ae",git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"});
+const [profile,checkout,...rest]=process.argv.slice(2);assert.ok(checkout);const repair=rest[0]==="--repair";
+assert.deepEqual(rest,repair?["--repair"]:[]);if(repair)assert.equal(profile,"ruby");
+const cwd=await realpath(checkout),product=repair?workshopPackageProduct:"c601940973e36c37c08b118f29538180f435b2ae",git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"});
 assert.equal(git("rev-parse","HEAD").trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 const {paths,inputs}=scriptedCorpusInputs(profile,p=>git("show",product+":"+p));
 for(const [f,path] of Object.entries(paths))
