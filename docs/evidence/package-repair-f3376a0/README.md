@@ -643,6 +643,8 @@ done
 node scripts/assemble-npm-exchange-installs.mjs --repair "$scratch" "$scratch/npm-exchanges.json"
 ```
 
+To start a suite's independent install while its siblings are building, pass `--after-upload` before `--repair` once that suite's upload step is green. Only the replay starts early. The verifier removes the expanded packages and waits for the terminal job, all three expected uploads, and the original log events before writing its receipt.
+
 The Ticket exchange also exports a record whose `primary` field holds a nominal Ticket. Its [separate install control](npm-ticket-field-install-controls.json) round-trips zero and a 131-bit serial number, rejects a lookalike and a released lease, and checks recovery and final owner count. Direct Ticket arguments are not evidence for a Ticket stored in a record. The field check reuses both existing releases and needs no new compilation:
 
 ```sh

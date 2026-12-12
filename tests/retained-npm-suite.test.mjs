@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {retainedSuiteUpload,sameRetainedUpload} from "../scripts/lib/retained-npm-suite.mjs";
 import {recordLane} from "../scripts/lib/successor-npm-record-origin.mjs";
+import {npmExchangeLane} from "../scripts/lib/successor-npm-exchange-origin.mjs";
 import {installedArtifactName} from "../scripts/lib/candidate-installed-origin.mjs";
 
-test("only the named original from an already successful suite can start replay early",()=>{
-	const lane=recordLane("direct-proof",1,2),branch="ci/vo1224-"+lane.tag+"/"+lane.verifier,repo={full_name: "seanmorris/lean-bridge",id: 7};
+for(const lane of [recordLane("direct-proof",1,2),npmExchangeLane("ticket",1,2,true)])test(lane.only+": only its own completed upload can start replay early",()=>{
+	const branch="ci/vo1224-"+lane.tag+"/"+lane.verifier,repo={full_name: "seanmorris/lean-bridge",id: 7};
 	const run={id: 1,run_attempt: 1,event: "create",head_sha: lane.verifier,head_branch: branch,path: ".github/workflows/"+lane.workflow,repository: repo,head_repository: {...repo},status: "in_progress"};
 	const steps=[...lane.setup,lane.execution,lane.uploadStep].map((name,i)=>({number: i+1,name,status: "completed",conclusion: "success"}));
 	const job={id: 2,run_id: 1,run_attempt: 1,head_sha: lane.verifier,name: lane.title,runner_group_name: "GitHub Actions",labels: ["ubuntu-24.04"],status: "in_progress",started_at: "2026-12-12T01:00:00Z",steps};

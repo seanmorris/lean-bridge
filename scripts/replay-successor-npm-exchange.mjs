@@ -15,13 +15,14 @@ import {tariffFiles} from "./lib/candidate-tariff.mjs";
 import {applicationFiles} from "./lib/candidate-application-callback.mjs";
 import {inspectTariffPass} from "./lib/candidate-tariff-replay.mjs";
 import {checkExchangeNpmClient,independentExchangeReact} from "./lib/successor-npm-exchange-clients.mjs";
-import {exchangeSuiteEvents,npmExchangeLane,npmExchangeOriginal} from "./lib/successor-npm-exchange-origin.mjs";
+import {exchangeNpmSuites,exchangeSuiteEvents,npmExchangeLane} from "./lib/successor-npm-exchange-origin.mjs";
+import {openRetainedNpmSuite} from "./lib/retained-npm-suite.mjs";
 import {compareExchangeInstall} from "./lib/repaired-npm-exchange-controls.mjs";
 import {runNamedExchangeBrowsers} from "./lib/successor-npm-exchange-browser.mjs";
 import {compareRepairedExchanges} from "./lib/repaired-npm-exchange-deliveries.mjs";
 import {installSuccessorNpmSetByName} from "./lib/successor-npm-name-install.mjs";
 
-const args=process.argv.slice(2),repair=args[0]==="--repair";
+const args=process.argv.slice(2),early=args[0]==="--after-upload";if(early)args.shift();const repair=args[0]==="--repair";
 const [suite,run,jobId,checkout,dest,zip,...extra]=repair?args.slice(1):args;assert.ok(dest&&!extra.length);
 const lane=npmExchangeLane(suite,Number(run),Number(jobId),repair),{artifactProduct: candidate,verifier}=lane,cwd=await realpath(checkout),out=resolve(dest);
 const git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p),hash=x=>sha256(canonicalJson(x));
@@ -39,9 +40,9 @@ if(ticket)for(const p of ["tests/helpers/npm-incoming-package.mjs","tests/helper
 const plainEntry=sha256(execFileSync("git",["show",verifier+":scripts/fixtures/npm-exchange-plain.mjs"],{cwd: new URL("../",import.meta.url)}));
 if(dest==="--preflight")
 {console.log("Verified "+suite+" public program inputs and pinned plain browser entry");process.exit(0);}
-const {a,job,log,events}=npmExchangeOriginal(lane);
-const ownEvents=exchangeSuiteEvents(events,suite),once=e=>assert.equal(ownEvents.filter(v=>v===e).length,1,e);
-await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
+const {a,finish}=openRetainedNpmSuite(lane,exchangeNpmSuites.map(s=>npmExchangeLane(s,lane.run,lane.job,repair)),early);
+const expectedEvents=[],once=e=>expectedEvents.push(e);
+const parts=await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 	const o=await json(join(root,"comparison.json")),b=await json(join(root,"by-name.json"));
 	assert.deepEqual([o.candidate,o.verifier,o.sources],[candidate,verifier,ticket?sources:sources[suite]]);
 	if(ticket)assert.deepEqual(o.inputs,inputs);
@@ -85,9 +86,12 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 		rows.push(first);
 	}
 	if(ticket)for(const n of names)assert.deepEqual(compareIncomingPackages(o.rows.ordinary[n].report,o.rows.reviewed[n].report),o.pair);
-	const hosted={run: lane.run,job: job.id,attempt: 1,conclusion: job.conclusion,suiteConclusion: "success",upload: a.id,bytes: a.size_in_bytes,digest: a.digest};
-	const r={schemaVersion: 1,scope: (repair?"repaired":"successor")+"-installed-by-name-npm-"+suite,candidate,verifier,suite,hosted,log: sha256(log),comparison: hash(o),toolchain: o.toolchain,sources: o.sources,rows,named: b,...ticket?{inputs,pair: o.pair}:{},...repair?{local}:{}};
-	r.positions=fiveIdentityPositions(r,"npm-"+suite);
-	if(repair)r.deliveries=compareRepairedExchanges(await readFile(new URL("../docs/evidence/successor-c601940/npm-"+suite+"-exchange-hosted.json",import.meta.url)),r);
-	const raw=canonicalJson(r);clean();await writeFile(out,raw,{flag: "wx"});console.log(suite+" installed by name: "+sha256(raw));
+	return {comparison: hash(o),toolchain: o.toolchain,sources: o.sources,rows,named: b,...ticket?{inputs,pair: o.pair}:{},...repair?{local}:{}};
 });
+const {job,log,events}=await finish(),ownEvents=exchangeSuiteEvents(events,suite);
+for(const e of expectedEvents)assert.equal(ownEvents.filter(v=>v===e).length,1,e);
+const hosted={run: lane.run,job: job.id,attempt: 1,conclusion: job.conclusion,suiteConclusion: "success",upload: a.id,bytes: a.size_in_bytes,digest: a.digest};
+const r={schemaVersion: 1,scope: (repair?"repaired":"successor")+"-installed-by-name-npm-"+suite,candidate,verifier,suite,hosted,log: sha256(log),...parts};
+r.positions=fiveIdentityPositions(r,"npm-"+suite);
+if(repair)r.deliveries=compareRepairedExchanges(await readFile(new URL("../docs/evidence/successor-c601940/npm-"+suite+"-exchange-hosted.json",import.meta.url)),r);
+const raw=canonicalJson(r);clean();await writeFile(out,raw,{flag: "wx"});console.log(suite+" installed by name: "+sha256(raw));
