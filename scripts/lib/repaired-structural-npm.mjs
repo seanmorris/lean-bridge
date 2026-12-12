@@ -39,7 +39,7 @@ export function checkStructuralNpmRoots(routes)
 			for(const path of [author,output])
 			{assert.match(path,/^[a-f0-9]{64}$/u);assert.ok(!roots.has(path));roots.add(path);}
 			assert.deepEqual([v.cache,v.targets,v.config],[{policy: "off",directory: null},["npm"],configs[route]]);
-			for(const k of ["binding","ir","receipt","component","runtime"])assert.match(v[k],/^[a-f0-9]{64}$/u);
+			for(const k of ["binding","bundleSha","plan","ir","receipt","component","runtime"])assert.match(v[k],/^[a-f0-9]{64}$/u);
 			if(pass==="author-0")first=v;else assert.deepEqual(v,first);
 		}
 	}

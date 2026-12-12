@@ -14,8 +14,11 @@ observeOracleBuilds(process.cwd(),async(built,original,actual)=>{
 	assert.deepEqual(targets,["npm"]);const owner=dirname(await realpath(projectRoot)),pass=basename(owner);
 	assert.match(pass,/^author-[01]$/u);assert.equal(await realpath(outputRoot),join(owner,"release"));
 	const bundle=await realpath(join(outputRoot,"bundle")),bytes=await readFile(join(bundle,"binding/binding-ir.json"));
-	assert.equal(hashBindingIr(JSON.parse(bytes)),built.bindingIrSha256);assert.ok(!captures.has(bundle));
-	captures.set(bundle,{pass,author: sha256(await realpath(projectRoot)),output: sha256(await realpath(outputRoot)),binding: built.bindingIrSha256,ir: sha256(bytes),config: sha256(await readFile(join(projectRoot,"lean-bridge.exports.json"))),cache,targets});
+	const manifest=JSON.parse(await readFile(join(bundle,"component-release-bundle.json"))),plan=await readFile(join(bundle,"locks/component-build-plan.json"));
+	const binding=hashBindingIr(JSON.parse(bytes)),bundleSha=sha256(canonicalJson(manifest));
+	assert.deepEqual([built.output,built.bundle.path,built.bundle.manifestSha256,built.componentPlanSha256,built.cache,built.targets],[outputRoot,"bundle",bundleSha,sha256(plan),cache,targets]);
+	assert.deepEqual([manifest.bindingIrSemanticSha256,JSON.parse(plan).bindingIr.semanticSha256],[binding,binding]);assert.ok(!captures.has(bundle));
+	captures.set(bundle,{pass,author: sha256(await realpath(projectRoot)),output: sha256(await realpath(outputRoot)),binding,bundleSha,plan: built.componentPlanSha256,ir: sha256(bytes),config: sha256(await readFile(join(projectRoot,"lean-bridge.exports.json"))),cache,targets});
 },true,fixture);
 const token="lean-bridge.vo1224.structural-npm-release",original=pathToFileURL(resolve("src/release/component-npm-package.mjs")).href;
 globalThis[Symbol.for(token)]=async(options,release)=>{
@@ -23,6 +26,7 @@ globalThis[Symbol.for(token)]=async(options,release)=>{
 	assert.equal(await realpath(release.output),join(dirname(dirname(key)),"npm"));
 	const hand=join(dest,state.pass);await mkdir(hand);
 	const {report}=release;const receipts=["component-package-receipt.json","verify-component-package-receipt.mjs"];
+	assert.deepEqual([report.bindingIrSha256,report.componentBundleSha256],[state.binding,state.bundleSha]);
 	for(const {archive,sha256: sum} of [report.package,report.runtime])
 	{
 		assert.match(archive,/^[\w.-]+\.tgz$/u);assert.equal(sha256(await readFile(join(release.output,archive))),sum);receipts.push(archive);
