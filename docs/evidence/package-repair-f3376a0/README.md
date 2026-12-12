@@ -342,6 +342,12 @@ To repeat the worker control, point `LEAN_BRIDGE_PHP_SCHEDULER_CACHE` at the dir
 node scripts/replay-candidate-php-workers.mjs --install-control "$EARLIER_PRODUCT" "$scratch/php-worker-control.json"
 ```
 
+The [repaired worker build](https://github.com/seanmorris/lean-bridge/actions/runs/49034084315/job/150824668849) and [independent installation receipt](php-workers.json) verify **20 native PHP cases**. Each author route exercised object identity in arguments, results and both sides of a callback, plus IO, EIO, declared errors, tasks, cancellation and async iteration. The two uncached builds produced the same Composer ZIP per route. After installation and relocation the original PHP client reproduced all 43 checks and loaded the same five native libraries as the control.
+
+```sh
+node scripts/replay-candidate-php-workers.mjs --repair 49034084315 150824668849 "$PRODUCT" "$scratch/php-workers.json"
+```
+
 The application asks Composer for the component by name and version. A local repository supplies the component ZIP and Brick Math; no Composer plugins or lifecycle scripts run. The verifier runs the original weak and strict PHP programs, moves the application, then runs both again. The observed values and loaded library hashes must match the original job on both authoring routes.
 
 The verifier needs PHP 8.3.6 with FFI and ZIP, and Composer 2.7.1. To use a compiler-free Linux container, build the supplied Dockerfile and select the resulting immutable local image. Only the two ZIPs, caller inputs and verifier enter the network-disabled container.

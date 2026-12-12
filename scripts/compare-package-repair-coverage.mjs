@@ -51,6 +51,7 @@ import {installedWitSitePins,installedWitSitePositions} from "./lib/repaired-wit
 import {repairedPythonWorkerPositions} from "./lib/repaired-python-worker-installs.mjs";
 import {installedRustWorkerInventory} from "./lib/repaired-rust-worker-installs.mjs";
 import {installedRubyWorkerInventory} from "./lib/repaired-ruby-worker-installs.mjs";
+import {installedPhpWorkerInventory} from "./lib/repaired-php-worker-inventory.mjs";
 import {structuralNpmPositions} from "./lib/repaired-structural-npm-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
@@ -212,6 +213,7 @@ const workerWheels=await bytes("python-workers.json");assert.equal(sha256(worker
 const workerIds=await repairedPythonWorkerPositions(JSON.parse(workerWheels));for(const k of workerIds)assert.ok(!current.includes(k),k);current.push(...workerIds);
 current.push(...await installedRustWorkerInventory(await bytes("rust-workers.json"),new Set(current)));
 current.push(...await installedRubyWorkerInventory(await bytes("ruby-workers.json"),new Set(current)));
+current.push(...await installedPhpWorkerInventory(await bytes("php-workers.json"),new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
