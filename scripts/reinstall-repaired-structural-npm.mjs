@@ -12,6 +12,7 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {runDependentConsumers} from "./lib/candidate-dependent-install.mjs";
 import {npmContractArchive,npmContractProfiles} from "./lib/candidate-npm-contracts.mjs";
 import {checkStructuralNpmRoots,structuralNpmArgument,structuralNpmInputs} from "./lib/repaired-structural-npm.mjs";
+import {structuralNpmPositions} from "./lib/repaired-structural-npm-inventory.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 const [checkout,out,saved,...extra]=process.argv.slice(2);assert.ok(out&&!extra.length);
@@ -83,4 +84,6 @@ const result=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 	assert.notEqual(rows[0].facts.sourceTree,rows[1].facts.sourceTree);assert.equal(rows[0].facts.runtime,rows[1].facts.runtime);
 	return {scope: "repaired-stock-structural-npm",hosted: {run: lane.run,job: lane.job,verifier: lane.verifier,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)},comparison: sha256(bytes),...c,rows};
 });
+const corpus=await readFile(new URL("../docs/evidence/package-repair-f3376a0/npm-original-corpus.json",import.meta.url));
+assert.equal(structuralNpmPositions(result,corpus,new Set()).length,10);
 await writeFile(out,canonicalJson(result),{flag: "wx"});console.log("Verified direct Subtype arguments in both author packages across five npm hosts: "+hash(result));
