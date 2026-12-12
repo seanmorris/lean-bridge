@@ -4,17 +4,17 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-successor-callback-sdk/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-callback-sdk/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-successor-callback-sdk/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-callback-sdk/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-callback-sdk/{0}', github.sha)) }}
     name: ${{ matrix.suite }} – compare two builds and run both installed routes
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     strategy:
       fail-fast: false
-      max-parallel: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-callback-sdk/') && 1 || 2 }}
+      max-parallel: ${{ startsWith(github.event.ref, 'ci/vo1224-successor-callback-sdk/') && 2 || 1 }}
       matrix:
         suite: [cpp-callables, c-callables, cpp-structured-callables, c-structured-callables]
     env:
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-callback-sdk/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '626b0b4db7f6669e33599e392d447527f08a2cb6' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-callback-sdk/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-callback-sdk/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '626b0b4db7f6669e33599e392d447527f08a2cb6' }}
       SUITE: ${{ matrix.suite }}
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -61,6 +61,9 @@ jobs:
           sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            node ../verifier/scripts/run-successor-callback-qualification.mjs . "$SUITE" --check-inputs "$CANDIDATE"
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Execute original tests and check each unchanged relocated caller
         working-directory: candidate

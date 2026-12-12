@@ -9,10 +9,11 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {cRoutes,nativeCorpusSuites} from "./lib/candidate-c-family-corpus.mjs";
 import {callbackMovePins} from "./lib/candidate-callback-sdk-verdict.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [checkout,suite,destination,productRevision,...extra]=process.argv.slice(2);
 const candidate=productRevision??"626b0b4db7f6669e33599e392d447527f08a2cb6";
-assert.ok(destination && !extra.length && Object.hasOwn(callbackMovePins,suite) && ["626b0b4db7f6669e33599e392d447527f08a2cb6","c601940973e36c37c08b118f29538180f435b2ae"].includes(candidate),"Expected candidate checkout, callback suite, fresh output directory and optional pinned successor revision");
+assert.ok(destination && !extra.length && Object.hasOwn(callbackMovePins,suite) && ["626b0b4db7f6669e33599e392d447527f08a2cb6","c601940973e36c37c08b118f29538180f435b2ae",workshopPackageProduct].includes(candidate),"Expected candidate checkout, callback suite, fresh output directory and optional pinned successor revision");
 const cwd=await realpath(checkout),out=resolve(destination);
 const git=(...args)=>execFileSync("git",["-C",cwd,...args],{encoding: "utf8"}).trim();
 const clean=()=>{assert.equal(git("rev-parse","HEAD"),candidate);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};
@@ -23,6 +24,15 @@ const reference=await readFile(new URL("../docs/evidence/candidate-226b7fe8/c-fa
 assert.equal(sha256(reference),callbackMovePins[suite]);
 const expected=JSON.parse(reference);
 assert.equal(sha256(testBytes),expected.test,"The installed test must match the original hosted test");
+if(candidate===workshopPackageProduct)
+{
+	const fixture=suite.endsWith("structured-callables")?"structured-callable":"callable";
+	const caller=target==="cpp"?await readFile(join(cwd,"tests/fixtures",fixture+"-consumers/cpp.cpp"))
+		:Buffer.from((await import(pathToFileURL(join(cwd,"tests/helpers",fixture+"-c-consumer.mjs"))))[fixture==="callable"?"callableCConsumer":"structuredCallableCConsumer"]());
+	for(const row of expected.rows)assert.equal(sha256(caller),row.caller);
+	console.log(suite+" repaired test "+expected.test+" caller "+sha256(caller));
+}
+if(destination==="--check-inputs")process.exit(0);
 const url=p=>JSON.stringify(pathToFileURL(join(cwd,p)).href);
 const rows=[],verifier=fileURLToPath(new URL("./check-candidate-callback-sdk-handoff.mjs",import.meta.url));
 await mkdir(out);

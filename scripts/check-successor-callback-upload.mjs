@@ -15,8 +15,12 @@ import {cRoutes,nativeCorpusSuites} from "./lib/candidate-c-family-corpus.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {callbackRun} from "./lib/successor-callback-runs.mjs";
+import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.mjs";
+import {checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
+import {compareNativeSdkDeliveries} from "./lib/repaired-callback-sdk-observations.mjs";
 
-const [suite,dest,mode,...extra]=process.argv.slice(2);
+const args=process.argv.slice(2),control=args.at(-1)==="--rehearse";if(control)args.pop();
+const [suite,dest,mode,...extra]=args;if(control)assert.equal(mode,"--unified","Only the earlier release is a control");
 assert.ok(dest && !extra.length && Object.hasOwn(callbackMovePins,suite),"Expected native callback suite and new receipt path");
 const {runId,verifier,product,prefix}=callbackRun(mode);
 const repo="seanmorris/lean-bridge",tag=prefix+verifier;
@@ -34,6 +38,13 @@ const a=json("artifacts/"+only(uploads.filter(a=>a.name==="successor-"+suite+"-"
 assert.deepEqual([a.expired,a.workflow_run.id,a.workflow_run.head_sha,a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[false,runId,verifier,tag,run.repository.id,run.repository.id]);
 const original=await readFile(new URL("../docs/evidence/candidate-226b7fe8/c-family-"+suite+".json",import.meta.url));
 assert.equal(sha256(original),callbackMovePins[suite]);const previous=JSON.parse(original),caller=await checkoutCallbackCaller(suite);
+const restore=control||mode==="--repair",installs={};let log;
+if(restore)
+{
+	assert.equal(job.runner_group_name,"GitHub Actions");const raw=corpusApi("jobs/"+job.id+"/logs");log=sha256(raw);
+	const events=raw.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
+	checkUploadEvent(events,a);if(!control)assert.ok(events.includes(suite+" repaired test "+previous.test+" caller "+sha256(caller)));
+}
 const result=await withBoundedCandidateArchive(a,null,230,async root=>{
 	const get=path=>readFile(join(root,path)),comparison=await get("comparison.json"),c=JSON.parse(comparison);
 	assert.deepEqual([c.candidate,c.verifier,c.suite,c.testSha256,c.passes,c.rows.map(r=>r.route)],[product,verifier,suite,previous.test,["first","second"],cRoutes]);
@@ -79,6 +90,7 @@ const result=await withBoundedCandidateArchive(a,null,230,async root=>{
 				const name=fixture==="structured-callables"?"structured":"callables";
 				assert.equal(sha256(members.get("include/"+name+(profile==="cpp"?".hpp":".h"))),old.header);
 				evidence=routes[route]={...r,header: old.header,manifest: sha256(raw),selected,deployments: {}};
+				if(restore)installs[route]=await replayNativeCallbackInstall(suite,{...old,archive: artifact,receipt: r.receipt,runtime: r.runtime,manifest: evidence.manifest},join(shared,artifact.path),caller,selected);
 			}
 			const deployment=await get(prefix+"deployment.json"),obs=JSON.parse(deployment);
 			assert.deepEqual([obs.status,obs.route,obs.suite,obs.packageSet,obs.failed],["passed",route,suite,r.receipt,[]]);
@@ -91,5 +103,13 @@ const result=await withBoundedCandidateArchive(a,null,230,async root=>{
 	return {comparison: sha256(comparison),taps,routes,observedPositions: [...positions].sort()};
 });
 const hosted={run: runId,attempt: 1,job: job.id,upload: a.id,bytes: a.size_in_bytes,digest: a.digest};
-await writeFile(resolve(dest),canonicalJson({product,verifier,suite,hosted,...result}),{flag: "wx"});
+const base={product,verifier,suite,hosted,...result},record={...base,...restore?{scope: control?"historical-native-sdk-control":"repaired-installed-native-sdk",log,installs}:{}};
+if(restore)
+{
+	const parent=await readFile(new URL("../docs/evidence/successor-c601940/native-callbacks/"+suite+"-hosted.json",import.meta.url));
+	if(control)
+	{assert.equal(parent.toString(),canonicalJson(base));record.controlParent=sha256(parent);}
+	record.deliveries=compareNativeSdkDeliveries(suite,parent,record,control);
+}
+await writeFile(resolve(dest),canonicalJson(record),{flag: "wx"});
 console.log(suite+": validated both builds, both routes; "+result.observedPositions.length+" distinct witnessed positions");

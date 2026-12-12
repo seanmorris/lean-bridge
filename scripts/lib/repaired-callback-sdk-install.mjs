@@ -1,0 +1,53 @@
+/** @file Repeat the two advertised native install interfaces in a fresh compiler-only consumer. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {copyFile,mkdir,mkdtemp,open,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {callbackSdkFailures} from "./candidate-callback-sdk-verdict.mjs";
+import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
+
+/**
+ * Install independently of the producer. On an older Linux system, a locally available
+ * immutable Docker image can supply the consumer toolchain without mounting the author's checkout.
+ *
+ * @param suite - One authenticated C or C++ SDK.
+ * @param row - Archive coordinates, original expected caller and results.
+ * @param archive - Path to the exact prebuilt SDK tarball.
+ * @param caller - Original public caller bytes.
+ * @param selected - Library digests taken from the original package manifest.
+ */
+export async function replayNativeCallbackInstall(suite,row,archive,caller,selected)
+{
+	assert.equal(await deploymentFileHash(archive),row.archive.sha256);
+	const dir=await mkdtemp(join(tmpdir(),"lb-stock-callback-")),image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;
+	const worker=new URL("../reinstall-callback-sdk.mjs",import.meta.url);
+	const run=(cmd,args)=>execFileSync(cmd,args,{cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 2<<20});
+	try
+	{
+		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
+		await writeFile(join(dir,"row.json"),JSON.stringify(row),{flag: "wx"});let output;
+		if(image)
+		{
+			assert.match(image,/^sha256:[a-f0-9]{64}$/u);await mkdir(join(dir,"lib"));await copyFile(worker,join(dir,"worker.mjs"));
+			for(const file of ["candidate-callback-sdk-move.mjs","candidate-deployment-digest.mjs"])await copyFile(new URL(file,import.meta.url),join(dir,"lib",file));
+			run("tar",["-cf","payload.tar","sdk.tar.gz","caller","row.json","worker.mjs","lib"]);
+			const payload=await open(join(dir,"payload.tar"));
+			try
+			{
+				output=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64","--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 node worker.mjs"],{cwd: dir,encoding: "utf8",timeout: 300000,stdio: [payload.fd,"pipe","pipe"],maxBuffer: 2<<20});
+			}
+			finally
+			{await payload.close();}
+		}
+		else output=run(process.execPath,[fileURLToPath(worker)]);
+		const trial=JSON.parse(output);assert.deepEqual(callbackSdkFailures(trial,row,suite),[]);
+		for(const stage of [trial.buildTree,...Object.values(trial.installed),...Object.values(trial.relocated)])assert.deepEqual(stage.selected,selected);
+		return trial;
+	}
+	finally
+	{
+		await rm(dir,{recursive: true});
+	}
+}

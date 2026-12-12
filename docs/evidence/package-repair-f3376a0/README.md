@@ -214,3 +214,15 @@ To independently reinstall the wheels from the [repaired Python job](https://git
 node scripts/check-successor-scripted-corpus.mjs python 48971693713 150623752374 \
   "$scratch/pypi.json" --repair "$PRODUCT"
 ```
+
+## Replaying the C and C++ callback SDKs
+
+The original C11 and C++20 applications use two public SDK interfaces: a named pkg-config module and an exact-version CMake package. Each links the unchanged application without a Lean compiler or a manually supplied runtime path. The verifier checks which shared libraries the executable loaded, moves the installed application and SDK together, then runs the same binaries again. It verifies both the ordinary Lean and reviewed-IR packages.
+
+To rehearse against the earlier release, use a Linux consumer with the SDK's glibc floor, Node 22 or later, the C/C++ compilers, CMake, pkg-config, and Python 3. Alternatively, set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the full local Docker image ID (`sha256:…`) of such a toolchain. The verifier will not pull an image: it sends only the verified archive, caller, and checker into a fresh, network-disabled container with a read-only root and one CPU.
+
+```sh
+node scripts/check-successor-callback-upload.mjs cpp-callables "$scratch/cpp-control.json" --unified --rehearse
+```
+
+The suite names are `c-callables`, `cpp-callables`, `c-structured-callables`, and `cpp-structured-callables`. Historical rehearsals do not add repaired-release coverage.
