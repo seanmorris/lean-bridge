@@ -45,6 +45,7 @@ import {repairedManagedNugetPositions,repairedManagedOwnedPositions} from "./lib
 import {repairedOwnedWitPositions} from "./lib/repaired-owned-wit-installs.mjs";
 import {repairedWitObjectPositions} from "./lib/repaired-wit-object-installs.mjs";
 import {repairedRecursiveInstalls} from "./lib/repaired-recursive-sdk.mjs";
+import {installedNativeSiteInventory,repairedNativeSitePins} from "./lib/repaired-native-site-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
 import {repairedTariffFieldPositions} from "./lib/repaired-tariff-field-inventory.mjs";
@@ -195,6 +196,8 @@ const ticketField=JSON.parse(ticketFieldRaw),ticketFieldIds=installedTicketField
 assert.deepEqual(ticketFieldIds,ticketField.positions);current.push(...ticketFieldIds);
 const cpanTariff=await bytes("perl-tariff.json");assert.equal(sha256(cpanTariff),"e6ddd600d6a44ad8c11b2b1f4daf7aef969a5066ef4bde6eefdcfc0264df9478");
 const tariffCells=await repairedTariffPositions(JSON.parse(cpanTariff));for(const cell of tariffCells)assert.ok(!current.includes(cell),cell);current.push(...tariffCells);
+for(const suite of Object.keys(repairedNativeSitePins))
+	current.push(...await installedNativeSiteInventory(suite,await bytes("native-sites-"+suite+".json"),new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

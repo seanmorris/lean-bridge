@@ -549,6 +549,14 @@ The [repaired producer](https://github.com/seanmorris/lean-bridge/commit/62c094a
 
 The [collections](https://github.com/seanmorris/lean-bridge/actions/runs/48995072508/job/150698209271) and [compounds](https://github.com/seanmorris/lean-bridge/actions/runs/48995072508/job/150698209482) jobs passed. The [independent replay](native-values.json) installed eight SDKs and linked each caller with both pkg-config and CMake. Collections covered 84 positions and compounds covered 40. Four array fields occur in both suites, leaving 120 distinct positions. Earlier repaired-release installs had already covered 24 option, result and tuple parameters and returns. This replay therefore adds **96 cases** to the matrix.
 
+## C and C++ nested records
+
+The [C/C++ nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/49026836366/job/150801243375) produced four SDKs from two uncached builds on each author route. A [separate stock installation](native-sites-nested-records.json) linked each original caller with pkg-config and CMake, moved the SDK, and reoccupied the old prefix. Both executables still loaded the moved libraries. On each route the C caller passed 3,369 checks and the C++ caller passed 3,884. This qualifies **20 installed positions**: checked-record parameters, returns and fields, fixed-bound fields and proof-erased fields in C and C++. To repeat, use the independent Linux image described below and a new output file:
+
+```sh
+node scripts/check-repaired-native-site-upload.mjs nested-records 49026836366 150801243375 "$scratch/nested-records.json"
+```
+
 ## Borrowed callbacks and returned closures
 
 The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.
