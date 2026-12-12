@@ -21,4 +21,22 @@ if(r.valueSuite)
 	assert.ok(!r.oracle && ["collections","compounds"].includes(r.valueSuite));
 	stock=r.valueSuite==="collections"?{normalize: (out,sdk)=>collectionOutput(out,sdk,r.libraries,r.summary)}:{};
 }
+if(r.functionSources)
+{
+	assert.ok(!stock);const cpp=r.profile==="cpp",extra=cpp?["tariff-cpp-probe.cpp"]:["tariff-ticket-exchange.c","tariff-application-observer.c"];
+	const primary=cpp?"tariff-application.cpp":"tariff-application-function.c";
+	assert.deepEqual(Object.keys(r.functionSources).sort(),[primary,...extra].sort());assert.equal(callbackBytes(caller),r.functionSources[primary]);
+	const prepareClient=async app=>{
+		for(const name of extra)
+		{
+			const b=await readFile(join("units",name));assert.equal(callbackBytes(b),r.functionSources[name]);await writeFile(join(app,name),b,{flag: "wx"});
+		}
+	};
+	stock={linkSystemApis: true,observeBroker: !cpp,units: {files: extra,defines: cpp?[]:[r.profile==="wit-wasi"?"TARIFF_WIT":"TARIFF_NATIVE_C"]},prepareClient};
+}
+if(r.tariffFields)
+{
+	assert.ok(!stock);assert.deepEqual(r.checks,["source-released","closed-rejected","uint32-wrap","host-field","visitor","staged-reply","failed-then-recovered"]);
+	stock={normalize: out=>{assert.equal(out,"tariff:39,42,43,44\ntariff:89,42,93,94\ncallbacks:4,4,4\n");return out;}};
+}
 process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));

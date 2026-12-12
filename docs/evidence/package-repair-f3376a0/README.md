@@ -552,6 +552,23 @@ node scripts/qualify-successor-native-functions.mjs --repair "$PRODUCT" --prefli
 
 The hosted test builds each of the six SDKs twice with caching disabled. The stock applications forward functions, recover from a failed call, exchange two distinct Tickets and release their ownership. Both CMake and pkg-config binaries must produce the same output after moving the SDK and after placing another SDK at its former location.
 
+Two sets of downstream callers reuse the same SDKs. The [application controls](native-functions-install-controls.json) build the original public applications with both stock discovery methods. The [field controls](native-tariff-field-controls.json) compile a different caller that uses functions stored in Tariff fields. Across the earlier SDKs its 12 trials reproduced the hosted output, library selection, loader search paths and error recovery. The executable digests may differ between the hosted and independent compilers; each executable must remain unchanged through its own relocation. These historical controls do not qualify a repaired package.
+
+To check the repaired releases when the native job finishes, run both verifiers under a compatible offline native consumer image:
+
+```sh
+node scripts/check-successor-native-functions-upload.mjs --repair "$RUN" "$JOB" "$scratch/native-functions.json"
+node scripts/reinstall-native-tariff-fields.mjs --repair "$scratch/native-functions.json" "$scratch/native-tariff-fields.json"
+```
+
+## Nullable values in Python, Ruby and Perl
+
+The repaired scripting producer checks the two original author trees and all 13 source inputs before building. Each route uses two distinct project and output directories with caching disabled. Consumers request the public package by name: pip on Python 3.11 and 3.12, RubyGems on Ruby 3.3, and CPAN on threaded and unthreaded Perl 5.36 and 5.38. Perl also checks both the prebuilt extension and XS-only fallback. The interpreter and install-mode repetitions exercise the same five nullable positions per route, not additional positions.
+
+```sh
+node scripts/run-candidate-scripting-host-null.mjs --repair "$PRODUCT" --preflight
+```
+
 ## Nullable values in C, C++, Rust and WIT/WASI
 
 The systems HostNull check uses one Lean fixture and four downstream applications on each author route. The original callers distinguish a missing optional value from an explicit null, including inside a record and across callbacks. C, C++ and WIT applications use the published package's discovery files. The Rust application requests only `host-null-demo = "=1.0.0"` and resolves its dependency graph through an offline Cargo registry.

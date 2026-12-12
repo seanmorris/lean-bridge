@@ -6,7 +6,8 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {leasedClosureFieldReviewedIr} from "../../tests/helpers/owned-aggregate-fixture.mjs";
 import {managedExchangeContract} from "./candidate-exchange-placements.mjs";
-import {checkFunctionsDeployment,functionsHarness,functionsHosts,functionsProduct,functionsRoutes,functionsTest,functionsTrees,inspectNativeFunctions} from "./successor-native-functions.mjs";
+import {checkFunctionsDeployment,functionsHarness,functionsHosts,functionsProduct,functionsRoutes,functionsTest,functionsTrees,inspectNativeFunctions,nativeFunctionProductInputs} from "./successor-native-functions.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const nativeFunctionsLane={
 	verifier: "87afce88b7c29edeebcb4ef82f1b08a93a4706d8"
@@ -25,6 +26,17 @@ export const nativeFunctionsLane={
 	, maxMiB: 448
 };
 const passes=["first","second"],hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),hash=v=>sha256(canonicalJson(v));
+/**
+ * Select the repaired verifier tag and its single product checkout; an original run is not interchangeable.
+ *
+ * @param run - Hosted workflow run.
+ * @param job - Sole first-attempt job.
+ */
+export function repairedNativeFunctionsLane(run,job)
+{
+	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
+	return {...nativeFunctionsLane,run,job,verifier: "8d09231fd980a17fdbf0fec5ece3f8b052ec7c55",artifactProduct: workshopPackageProduct,tag: "repaired-native-functions",setup: nativeFunctionsLane.setup.filter(s=>s!=="Check out the installed function application harness")};
+}
 /**
  * Consume the actual callback signature, not the incidental generated wrappers in the same package.
  *
@@ -60,15 +72,18 @@ export function nativeFunctionPositions(rows)
  * @param root - Digest-verified original Actions ZIP extraction.
  * @param events - Log of the original successful job, in order.
  * @param read - Read pinned original Git inputs.
+ * @param [lane] - Original or repaired producer job whose uploads and runner log were authenticated.
  */
-export async function replayNativeFunctions(root,events,read)
+export async function replayNativeFunctions(root,events,read,lane=nativeFunctionsLane)
 {
-	const bytes=await readFile(join(root,"comparison.json")),c=JSON.parse(bytes),lane=nativeFunctionsLane;
-	assert.equal(bytes.toString(),canonicalJson(c));assert.deepEqual([c.product,c.harness,c.verifier,c.test],[functionsProduct,functionsHarness,lane.verifier,sha256(read(functionsHarness,functionsTest))]);
+	const bytes=await readFile(join(root,"comparison.json")),c=JSON.parse(bytes),repair=lane.tag==="repaired-native-functions",product=lane.artifactProduct,harness=repair?workshopPackageProduct:functionsHarness;
+	if(repair)assert.deepEqual(lane,repairedNativeFunctionsLane(lane.run,lane.job));else assert.deepEqual(lane,nativeFunctionsLane);
+	assert.equal(bytes.toString(),canonicalJson(c));assert.deepEqual([c.product,c.harness,c.verifier,c.test],[product,harness,lane.verifier,sha256(read(harness,functionsTest))]);
+	assert.deepEqual(c.inputs,repair?nativeFunctionProductInputs:undefined);
 	const inventory=["comparison.json"],order=[],taps={},observations={};
 	for(const pass of passes)
 	{
-		const dir=join(root,pass),rows=await inspectNativeFunctions(dir,p=>read(functionsProduct,p),join(root,"first"));
+		const dir=join(root,pass),rows=await inspectNativeFunctions(dir,p=>read(product,p),join(root,"first"));
 		assert.deepEqual(rows,c.rows.map((r,i)=>({...r,report: c.reports[pass][i]})));
 		observations[pass]=await Promise.all(rows.map(r=>readFile(join(dir,"reports",r.route+"."+r.host+".json"),"utf8").then(JSON.parse)));
 		assert.deepEqual(observations[pass].map(hash),c.reports[pass]);
@@ -97,14 +112,16 @@ export async function replayNativeFunctions(root,events,read)
  * Recheck the exact original run identity, sealed comparison and only the five measured sites for each SDK.
  *
  * @param r - Saved result of original archive replay.
+ * @param [repair] - Check the repaired release separately.
  */
-export function verifiedNativeFunctionPositions(r)
+export function verifiedNativeFunctionPositions(r,repair=false)
 {
-	const {product,harness,verifier,test,roots,rows,reports,hosted}=r,lane=nativeFunctionsLane;
-	assert.deepEqual([r.scope,product,harness,verifier,hosted.run,hosted.job,hosted.attempt],["successor-installed-native-functions",functionsProduct,functionsHarness,lane.verifier,lane.run,lane.job,1]);
+	const {product,harness,verifier,test,roots,rows,reports,hosted}=r,lane=repair?repairedNativeFunctionsLane(hosted.run,hosted.job):nativeFunctionsLane;
+	assert.deepEqual([r.scope,product,harness,verifier,hosted.run,hosted.job,hosted.attempt],[(repair?"repaired":"successor")+"-installed-native-functions",lane.artifactProduct,repair?workshopPackageProduct:functionsHarness,lane.verifier,lane.run,lane.job,1]);
+	assert.deepEqual(r.inputs,repair?nativeFunctionProductInputs:undefined);
 	assert.match(hosted.digest,/^sha256:[0-9a-f]{64}$/u);hex(hosted.log);hex(test);
 	assert.ok(Number.isSafeInteger(hosted.upload)&&hosted.upload>0&&Number.isSafeInteger(hosted.bytes)&&hosted.bytes>0&&hosted.bytes<=lane.maxMiB*1024**2);
-	assert.equal(hash({product,harness,verifier,test,roots,rows,reports}),r.comparison);
+	assert.equal(hash({product,harness,verifier,test,roots,rows,reports,...repair?{inputs: r.inputs}:{}}),r.comparison);
 	for(const obj of [r.taps,roots,reports,r.observations])assert.deepEqual(Object.keys(obj).sort(),passes);
 	for(const pass of passes)
 	{

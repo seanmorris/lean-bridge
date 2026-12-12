@@ -7,8 +7,24 @@ import {leasedClosureFieldReviewedIr} from "./helpers/owned-aggregate-fixture.mj
 import {managedExchangeContract} from "../scripts/lib/candidate-exchange-placements.mjs";
 import {checkFunctionsDeployment,functionsHosts,functionsRoutes,functionsTrees} from "../scripts/lib/successor-native-functions.mjs";
 import {nativeFunctionPositions} from "../scripts/lib/successor-native-functions-upload.mjs";
+import {checkNativeFunctionInstalls} from "../scripts/lib/repaired-native-function-installs.mjs";
+import {nativeFunctionControls,repairedNativeFunctionPositions} from "../scripts/lib/repaired-native-function-inventory.mjs";
 
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
+test("independent historical native SDK installs do not qualify a repair or a substituted observer",()=>{
+	const raw=read("docs/evidence/successor-c601940/native-functions-hosted.json"),control=read("docs/evidence/package-repair-f3376a0/native-functions-install-controls.json");
+	const old=nativeFunctionControls(raw,control),{rows}=JSON.parse(control);
+	assert.throws(()=>repairedNativeFunctionPositions(raw,control,old,new Set()));
+	for(const mutate of [
+		v=>{v.pop();}
+		, v=>{v[0].sources["tariff-ticket-exchange.c"]=old.test;}
+		, v=>{v[4].trial.relocated.config.stdout=old.test;}
+		, v=>{v[5].trial.reoccupied.pkg.providers["libwasmtime.so"]="installed sdk/lib/libwasmtime.so";}
+		, v=>{v[0].trial.archive=v[3].trial.archive;}
+	]){
+		const copy=structuredClone(rows);mutate(copy);assert.throws(()=>checkNativeFunctionInstalls(old,copy));
+	}
+});
 test("only forwarded function and Ticket callback sites count on both installed author routes",()=>{
 	const contract=managedExchangeContract(leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true}));
 	const rows=functionsRoutes.flatMap(route=>functionsHosts.map(host=>({route,host,tree: functionsTrees[route],model: sha256(route+"model"),binding: sha256(route+"binding"),receipt: sha256(route),runtime: sha256(host),manifest: sha256(route+host+"manifest"),archive: {path: "archives/tariff-quotes-1.0.0-"+host+".tar.gz",bytes: 50,sha256: sha256(route+host)},contract})));

@@ -3,10 +3,22 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {leasedClosureFieldReviewedIr} from "./helpers/owned-aggregate-fixture.mjs";
-import {tariffFieldSites,tariffHash,tariffOrigin,tariffTrialInputs} from "../scripts/lib/successor-tariff-fields.mjs";
+import {tariffFieldSites,tariffFieldPositions,tariffHash,tariffOrigin,tariffTrialInputs} from "../scripts/lib/successor-tariff-fields.mjs";
 import {verifiedTariffPositions} from "../scripts/lib/successor-tariff-upload.mjs";
+import {tariffControls} from "../scripts/lib/repaired-tariff-field-inventory.mjs";
 
 const ir=()=>leasedClosureFieldReviewedIr({staged: true,hostFunctions: true,ticketExchange: true});
+test("third-party field clients match both historical linkers and test sites distinct from the parent applications",async()=>{
+	const raw=name=>readFile(new URL("../docs/evidence/"+name+".json",import.meta.url));
+	const c=await tariffControls(await raw("successor-c601940/native-tariff-fields-hosted"),await raw("package-repair-f3376a0/native-tariff-field-controls"));
+	const p=await tariffOrigin();assert.equal(c.positions.length,30);assert.ok(c.positions.every(k=>!p.positions.includes(k)));
+	for(const mutate of [
+		d=>{d.trials.pop();}
+		, d=>{d.trials[1].sites[0]="closure/result";}
+		, d=>{d.trials[0].trial.relocated.config.providers={};}
+	]) {const data=structuredClone(c.data);mutate(data);await assert.rejects(tariffFieldPositions(data,p));}
+	await assert.rejects(tariffFieldPositions(c.data,{...p,product: "different-product"}));
+});
 test("Tariff proof of placement requires an actual function field, borrowed visitor argument and leased callback result",()=>{
 	assert.deepEqual(tariffFieldSites(ir()),["callback/field","closure/field","closure/parameter","closure/callback-parameter","closure/callback-result"]);
 	for(const corrupt of [

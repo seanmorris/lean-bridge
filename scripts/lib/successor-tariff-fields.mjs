@@ -66,10 +66,11 @@ export async function tariffTrialInputs(parent,i,pass)
  *
  * @param data - New downstream run observations.
  * @param parent - Sealed predecessor, independently replayed.
+ * @param [parentDigest] - Independently authenticated receipt for this product's native SDKs.
  */
-export async function tariffFieldPositions(data,parent)
+export async function tariffFieldPositions(data,parent,parentDigest=tariffParent)
 {
-	assert.deepEqual([data.product,data.parent,data.origin],[parent.product,tariffParent,parent.hosted]);
+	assert.equal(sha256(canonicalJson(parent)),parentDigest);assert.deepEqual([data.product,data.parent,data.origin],[parent.product,parentDigest,parent.hosted]);
 	assert.equal(data.trials.length,12);const ids=[];
 	for(const [j,pass] of tariffPasses.entries())for(const [i,original] of parent.rows.entries())
 	{

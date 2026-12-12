@@ -32,22 +32,31 @@ const ok=(bin,args,cwd,env=build)=>{
  * @param callbacks - Link the system thread and loader APIs used by the callback caller.
  * @param project - Optional pinned original CMake project and its executable target.
  * @param pair - Second package and link order for the two-package Workshop application.
+ * @param [units] - Extra unchanged translation units and host defines for a multi-file client.
  */
-export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair)
+export async function compileSdkClient(app,sdk,m,profile,callbacks,project,pair,units)
 {
 	const cpp=profile==="cpp",file=sourceName(profile),standard=cpp?20:11,lang=cpp?"CXX":"C";
 	if(pair)assert.deepEqual(pair.toSorted(),["peer","workshop"]);
+	const files=[file,...units?.files??[]],defines=units?.defines??[];
+	if(units)
+	{
+		assert.ok(!pair&&!project);assert.equal(files.length,new Set(files).size);
+		for(const name of files)assert.match(name,cpp?/^[a-z][a-z0-9-]*\.cpp$/u:/^[a-z][a-z0-9-]*\.c$/u);
+		assert.deepEqual(defines,cpp?[]:[profile==="wit-wasi"?"TARIFF_WIT":"TARIFF_NATIVE_C"]);
+	}
 	const flags=ok("/usr/bin/pkg-config",["--cflags","--libs",...(pair??[m.pkgConfig])],app,{...build,PKG_CONFIG_LIBDIR: join(sdk,"lib/pkgconfig")});
 	const args=JSON.parse(ok("/usr/bin/python3",["-c","import json,shlex,sys;print(json.dumps(shlex.split(sys.argv[1])))",flags],app));
 	await mkdir(join(sdk,"bin"),{recursive: true});
-	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",...pair&&cpp?["-DCHECK_COPIED_MEMBERS=1"]:[],file,...args,...(callbacks?["-pthread","-ldl"]:[]),"-o",join(sdk,"bin/pkg")],app);
+	ok(cpp?"/usr/bin/c++":"/usr/bin/cc",["-std="+(cpp?"c++":"c")+standard,"-UNDEBUG","-Wall","-Wextra","-Werror",...pair&&cpp?["-DCHECK_COPIED_MEMBERS=1"]:[],...defines.map(n=>"-D"+n),...files,...args,...(callbacks?["-pthread","-ldl"]:[]),"-o",join(sdk,"bin/pkg")],app);
 	for(const v of [m.cmakePackage,m.cmakeTarget])assert.match(v,/^[A-Za-z0-9_:]+$/u);
 	const cmake=[
 		"cmake_minimum_required(VERSION 3.20)"
 		, "project(VerifiedConsumer LANGUAGES "+lang+")"
 		, "find_package("+m.cmakePackage+" "+m.version+" EXACT CONFIG REQUIRED)"
 		, ...(callbacks?["find_package(Threads REQUIRED)"]:[])
-		, "add_executable(config "+file+")"
+		, "add_executable(config "+files.join(" ")+")"
+		, ...defines.length?["target_compile_definitions(config PRIVATE "+defines.join(" ")+")"]:[]
 		, "target_compile_options(config PRIVATE -Wall -Wextra -Werror -UNDEBUG)"
 		, "target_compile_features(config PRIVATE "+(cpp?"cxx_std_":"c_std_")+standard+")"
 		, "target_link_libraries(config PRIVATE "+m.cmakeTarget+(callbacks?" Threads::Threads ${CMAKE_DL_LIBS}":"")+")"
@@ -102,7 +111,7 @@ export async function observeSdkClient(bin,sdk,root,row,manifest,stock)
 		if(stock)providers[name]=relative(root,file);
 		selected[name]=await deploymentFileHash(file);assert.equal(selected[name],manifest.files["lib/"+name].sha256);
 	}
-	const call=cmd(bin,[],cwd,off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
+	const call=cmd(bin,stock?.observeBroker?[join(sdk,"lib/liblean_bridge_native.so")]:[],cwd,stock?.units?{...off,LEAN_NUM_THREADS: "1",RAYON_NUM_THREADS: "1"}:off);assert.ifError(call.error);assert.deepEqual([call.status,call.signal,call.stderr],[0,null,""]);
 	const stdout=callbackBytes(stock?.normalize?await stock.normalize(call.stdout,sdk):call.stdout);assert.equal(stdout,row.stdout);
 	const effects=stock?.checkEffects?{effects: await stock.checkEffects(cwd)}:{};
 	const live={};
@@ -147,7 +156,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 		};
 		await verify(sdk);await mkdir(app);await mkdir(join(root,"unrelated"));await writeFile(join(app,sourceName(row.profile)),caller);
 		if(stock?.prepareClient)await stock.prepareClient(app);
-		await compileSdkClient(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project);const buildTree=await observeSdkClient(join(app,"build/config"),sdk,root,row,manifest,stock);
+		await compileSdkClient(app,sdk,manifest,row.profile,!stock||stock.linkSystemApis===true,stock?.project,undefined,stock?.units);const buildTree=await observeSdkClient(join(app,"build/config"),sdk,root,row,manifest,stock);
 		assert.equal(buildTree.status,"passed");await rm(app,{recursive: true});
 		const binaries=["pkg","config"],stage=async dir=>Object.fromEntries(await Promise.all(binaries.map(async n=>[n,await observeSdkClient(join(dir,"bin",n),dir,root,row,manifest,stock)])));
 		const hashes=async dir=>Promise.all(binaries.map(n=>deploymentFileHash(join(dir,"bin",n))));

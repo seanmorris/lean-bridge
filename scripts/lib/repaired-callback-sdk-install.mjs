@@ -19,8 +19,9 @@ import {requireOracleMoves} from "./repaired-native-oracle-deliveries.mjs";
  * @param caller - Original public caller bytes.
  * @param selected - Library digests taken from the original package manifest.
  * @param oracleHeader - Original public client header for the Shop and Telemetry applications.
+ * @param [units] - Named secondary source files for a multi-file stock application.
  */
-export async function replayNativeCallbackInstall(suite,row,archive,caller,selected,oracleHeader=null)
+export async function replayNativeCallbackInstall(suite,row,archive,caller,selected,oracleHeader=null,units)
 {
 	assert.equal(await deploymentFileHash(archive),row.archive.sha256);
 	assert.equal(Boolean(row.oracle),Boolean(oracleHeader));
@@ -30,17 +31,24 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 	try
 	{
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
+		if(units)
+		{
+			assert.ok(row.functionSources&&!oracleHeader);await mkdir(join(dir,"units"));
+			for(const [name,b] of Object.entries(units))
+			{assert.match(name,/^tariff-[a-z-]+\.(?:c|cpp)$/u);await writeFile(join(dir,"units",name),b,{flag: "wx"});}
+		}
 		if(oracleHeader)await writeFile(join(dir,"c-family.h"),oracleHeader,{flag: "wx"});
 		await writeFile(join(dir,"row.json"),JSON.stringify(row),{flag: "wx"});let output;
 		if(image)
 		{
 			assert.match(image,/^sha256:[a-f0-9]{64}$/u);await mkdir(join(dir,"lib"));await copyFile(worker,join(dir,"worker.mjs"));
 			for(const file of ["candidate-callback-sdk-move.mjs","candidate-deployment-digest.mjs","native-value-loader-output.mjs"])await copyFile(new URL(file,import.meta.url),join(dir,"lib",file));
-			run("tar",["-cf","payload.tar","sdk.tar.gz","caller","row.json","worker.mjs","lib",...oracleHeader?["c-family.h"]:[]]);
+			run("tar",["-cf","payload.tar","sdk.tar.gz","caller","row.json","worker.mjs","lib",...oracleHeader?["c-family.h"]:[],...units?["units"]:[]]);
 			const payload=await open(join(dir,"payload.tar"));
 			try
 			{
-				output=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64","--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 node worker.mjs"],{cwd: dir,encoding: "utf8",timeout: 300000,stdio: [payload.fd,"pipe","pipe"],maxBuffer: 2<<20});
+				const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;if(cpu!==undefined)assert.match(cpu,/^(?:0|[1-9]\d*)$/u);
+				output=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec nice -n 15 timeout 240 node worker.mjs"],{cwd: dir,encoding: "utf8",timeout: 300000,stdio: [payload.fd,"pipe","pipe"],maxBuffer: 2<<20});
 			}
 			finally
 			{await payload.close();}
