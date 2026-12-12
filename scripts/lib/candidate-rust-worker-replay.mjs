@@ -9,6 +9,7 @@ import {assertTrialNames,readTrialJson,restoreTrialHandoff} from "./candidate-tr
 import {rustWorkerHandoffs} from "./candidate-rust-worker-handoffs.mjs";
 import {rustWorkerClientHash,rustWorkerInputs,rustWorkerRoutes,rustWorkerTrial} from "./candidate-rust-worker-trials.mjs";
 import {runRustWorkerClient} from "./candidate-rust-worker-client.mjs";
+import {checkRustWorkerBuilds} from "./repaired-rust-worker-builds.mjs";
 
 export const rustWorkerVerifier="1aa38930582bf601e729ee607f8c188132b010fa";
 export const rustWorkerSpec={
@@ -31,16 +32,18 @@ const hash=v=>sha256(canonicalJson(v));
  * @param read - Git blob reader for the immutable candidate and verifier revisions.
  * @param env - Optional local Cargo 1.90 environment with a prepared offline third-party cache.
  */
-export async function replayRustWorkerArchive(root,origin,read,env)
+export async function replayRustWorkerArchive(root,origin,read,env,options={})
 {
 	await assertTrialNames(root,["first","second","comparison.json","crates"]);const c=await readTrialJson(join(root,"comparison.json"));
-	const inputs=await rustWorkerInputs(p=>read(corpusCandidate,p));
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.scope,c.inputs,c.client,c.builds,hash(c)],[1,corpusCandidate,rustWorkerVerifier,"installed-rust-worker-crates",inputs,rustWorkerClientHash,origin.builds,origin.comparison]);
+	const repair=Boolean(options.product),product=options.product??corpusCandidate,verifier=options.verifier??rustWorkerVerifier;
+	if(repair)assert.ok(env,"Fresh Cargo compilation is required for the repaired product");
+	const inputs=await rustWorkerInputs(p=>read(product,p),repair);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.scope,c.inputs,c.client,c.builds,hash(c)],[1,product,verifier,repair?"repaired-installed-rust-worker-crates":"installed-rust-worker-crates",inputs,rustWorkerClientHash,origin.builds,origin.comparison]);
 	assert.deepEqual(Object.keys(c.tools).sort(),["cargo","rustc"]);
 	for(const [k,v] of Object.entries(c.tools))
 	{assert.ok(v.version.startsWith(k+" 1.90.0 "));assert.match(v.sha256,/^[a-f0-9]{64}$/u);}
-	const main=await read(rustWorkerVerifier,"tests/fixtures/candidate-rust-workers/main.rs");assert.equal(sha256(main),rustWorkerClientHash);
-	const source={main,domain: await read(corpusCandidate,"tests/fixtures/rust-host-members/archives.rs")};
+	const main=await read(verifier,"tests/fixtures/candidate-rust-workers/main.rs");assert.equal(sha256(main),rustWorkerClientHash);
+	const source={main,domain: await read(product,"tests/fixtures/rust-host-members/archives.rs")};
 	const tmp=await mkdtemp(join(tmpdir(),"replay-rust-worker-")),inventory={},passes=[];
 	let semantic;const local={};
 	try
@@ -65,7 +68,12 @@ export async function replayRustWorkerArchive(root,origin,read,env)
 		}
 		assert.equal(Object.keys(inventory).length,4);assert.deepEqual(inventory,c.crates);
 		await assertTrialNames(join(root,"crates"),Object.keys(inventory));
-		return {schemaVersion: 1,scope: "replayed-installed-rust-workers",candidate: corpusCandidate,verifier: rustWorkerVerifier,client: sha256(main),inputs,tools: c.tools,semantic,passes,crates: inventory,comparison: hash(c),...env?{extraConsumers: local}:{}};
+		if(repair)
+		{
+			checkRustWorkerBuilds(c.captures,semantic.releases);
+			assert.deepEqual(Object.fromEntries(c.captures.map(c=>[c.pass,hash(c.builds)])),origin.captures);
+		}
+		return {schemaVersion: 1,scope: repair?"reinstalled-repaired-rust-workers":"replayed-installed-rust-workers",candidate: product,verifier,client: sha256(main),inputs,tools: c.tools,semantic,passes,crates: inventory,comparison: hash(c),...env?{extraConsumers: local}:{},...repair?{captures:c.captures}:{}};
 	}finally
 	{await rm(tmp,{recursive: true,force: true});}
 }

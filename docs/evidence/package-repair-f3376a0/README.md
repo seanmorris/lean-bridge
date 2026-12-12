@@ -217,6 +217,15 @@ The [independently restored NuGet receipt](nuget-corpus-hosted.json) adds **218 
 
 For the distinct collections caller, see [Installing collection fields](#installing-collection-fields).
 
+The [Rust worker job](https://github.com/seanmorris/lean-bridge/actions/runs/49028810635/job/150807628255) uses the packaged CLI to build the primary crate from source, the reviewed primary crate, and an independent peer. It repeats the builds in new directories with caching off. The public Cargo program requests `workshop`, `peer`, and the ordinary `async-io` dependency. Cargo must select one shared provider for both components without a direct request for the runtime.
+
+To independently compile those clients, set `CARGO_HOME` to a disposable directory and set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to Cargo and rustc 1.90.0. The first command fetches only the locked third-party archives. After the hosted job succeeds, the second command reconstructs both handoffs, compiles offline, removes the registry and build tree, and runs the original binary before and after moving it:
+
+```sh
+node scripts/warm-rust-task-deps.mjs
+node scripts/replay-candidate-rust-workers.mjs --repair 49028810635 150807628255 "$scratch/rust-workers.json"
+```
+
 The [repaired Cargo job](https://github.com/seanmorris/lean-bridge/actions/runs/48968399790/job/150613361850) builds three crates through both authoring routes. Each consumer requests exactly one crate by name and version. Cargo resolves it offline, and the verifier checks the resolved crate and every registry dependency against the archived checksums.
 
 Set `LEAN_BRIDGE_CARGO` and `LEAN_BRIDGE_RUSTC` to the absolute paths of Cargo and rustc 1.90.0. After the job succeeds, replay all six installs:

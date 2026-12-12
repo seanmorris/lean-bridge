@@ -23,6 +23,16 @@ export function addRustWorkerCells(exact,ledger,read)
 	assert.deepEqual([r.scope,r.schemaVersion,r.candidate,r.verifier,r.client],["replayed-installed-rust-workers",1,corpusCandidate,rustWorkerVerifier,rustWorkerClientHash]);
 	assert.deepEqual(r.hosted,{run: p.run,job: p.job,attempt: 1,artifact: p.upload,bytes: p.bytes,zip: "sha256:"+p.zip});
 	assert.equal(sha256(Object.keys(r.inputs).sort().map(k=>k+"\0"+r.inputs[k]+"\n").join("")),"df176ff3f777cd343b6a6d1db2d3570c8175cdc6d6ae443b65e266f6db2e2f5a");
+	assert.deepEqual(r.passes.map(({trial,tap})=>({trial,tap})),p.builds);
+	const crates=reconcileRustWorkerTrials(r);
+	const c={schemaVersion: 1,scope: "installed-rust-worker-crates",candidate: corpusCandidate,verifier: rustWorkerVerifier,inputs: r.inputs,tools: r.tools,client: rustWorkerClientHash,builds: r.passes.map(s=>s.semantic),crates};
+	assert.equal(hash(c),r.comparison);
+	const keys=objectWorkerPositions("rust");for(const k of keys)assert.ok(!exact.has(k),k);
+	for(const k of keys)exact.set(k,{evidence: name,voComment: p.voComment});return keys.length;
+}
+/** Recompute both original installed-client trials, package identities and compiler observations. */
+export function reconcileRustWorkerTrials(r)
+{
 	assert.deepEqual(Object.keys(r.tools).sort(),["cargo","rustc"]);for(const [k,v] of Object.entries(r.tools))
 	{assert.ok(v.version.startsWith(k+" 1.90.0 "));digest(v.sha256);}
 	const s=r.semantic,crates={};
@@ -44,7 +54,6 @@ export function addRustWorkerCells(exact,ledger,read)
 	assert.equal(reviewed.binding,ordinary.binding);assert.notEqual(peer.binding,ordinary.binding);
 	assert.equal(new Set(rustWorkerRoutes.map(k=>s.releases[k].source)).size,3);
 	assert.equal(Object.keys(crates).length,4);assert.deepEqual(crates,r.crates);assert.equal(r.passes.length,2);
-	assert.deepEqual(r.passes.map(({trial,tap})=>({trial,tap})),p.builds);
 	for(const pass of r.passes)
 	{
 		const tap=Buffer.from(pass.terminal);assert.ok(tap.length>0&&tap.length<128*1024);assert.equal(sha256(tap),pass.tap);
@@ -54,8 +63,5 @@ export function addRustWorkerCells(exact,ledger,read)
 		assert.equal(hash(trial),pass.trial);assert.equal(hash(s),pass.semantic);
 		assert.deepEqual(rustWorkerTrial(trial,tap,r.inputs),s);
 	}
-	const c={schemaVersion: 1,scope: "installed-rust-worker-crates",candidate: corpusCandidate,verifier: rustWorkerVerifier,inputs: r.inputs,tools: r.tools,client: rustWorkerClientHash,builds: r.passes.map(s=>s.semantic),crates};
-	assert.equal(hash(c),r.comparison);
-	const keys=objectWorkerPositions("rust");for(const k of keys)assert.ok(!exact.has(k),k);
-	for(const k of keys)exact.set(k,{evidence: name,voComment: p.voComment});return keys.length;
+	return crates;
 }
