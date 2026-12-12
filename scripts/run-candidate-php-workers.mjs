@@ -4,20 +4,28 @@ import {execFileSync} from "node:child_process";
 import {copyFile,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {phpWorkerArchive} from "./lib/candidate-php-worker-archive.mjs";
 import {phpWorkerCaller,phpWorkerObservation,phpWorkerSources,phpWorkerTest,phpWorkerTitle} from "./lib/candidate-php-worker-contract.mjs";
-const [checkout,target,...extra]=process.argv.slice(2);assert.ok(checkout&&target&&!extra.length);
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkPhpWorkerBuilds,repairedPhpWorkerFixture} from "./lib/repaired-php-worker-builds.mjs";
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const [checkout,target,...extra]=args;assert.ok(checkout&&target&&!extra.length);const candidate=repair?workshopPackageProduct:corpusCandidate;
 const cwd=await realpath(checkout),out=resolve(target),git=(...args)=>execFileSync("git",args,{cwd});
-const guard=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};guard();
-const pins=phpWorkerSources(f=>git("show",corpusCandidate+":"+f));
+const guard=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};guard();
+const pins=phpWorkerSources(f=>git("show",candidate+":"+f));
 for(const [path,pin] of Object.entries(pins))assert.equal(sha256(await readFile(join(cwd,path))),pin,path);
 const load=p=>import(pathToFileURL(join(cwd,p))),save=(p,x)=>writeFile(p,canonicalJson(x),{flag:"wx"}),json=async p=>JSON.parse(await readFile(p));
 const {copyPackageSetHandoff}=await load("tests/helpers/package-set.mjs");
 const {installPhpIOComponents}=await load("tests/helpers/php-io-install.mjs");
 const {schedulerRepositories}=await load("tests/helpers/php-task-feed.mjs");
+const fixture=repair?repairedPhpWorkerFixture(await readFile(join(cwd,phpWorkerTest)),cwd):null;
+if(repair){
+	execFileSync(process.execPath,[fileURLToPath(new URL("./check-repaired-php-worker-inputs.mjs",import.meta.url)),cwd],{stdio:"inherit"});
+	execFileSync(process.execPath,["--input-type=module","--check"],{input:fixture});
+}
 if(target==="--preflight"){console.log("Verified frozen native PHP worker source, public caller and original install helpers.");}
 else{
 	const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -26,12 +34,14 @@ else{
 	const tools={php:phpVersion,binary:sha256(await readFile(php)),composer:execFileSync(process.env.LEAN_BRIDGE_COMPOSER,["--no-ansi","--version"],{encoding:"utf8"}).trim().split("\n")[0]};
 	const scheduler=await schedulerRepositories(process.env.LEAN_BRIDGE_PHP_SCHEDULER_CACHE);
 	const control=join(out,"control");await mkdir(out);await mkdir(control);
-	const trials=[];
+	const trials=[],captures=[];
 	for(const pass of ["first","second"]){
 		console.log("Starting "+pass+" native PHP worker build and exact-archive installation");
 		const scratch=await mkdtemp(join(tmpdir(),"lb-php-worker-")),trial=join(out,pass);await mkdir(trial);
+		const probe=repair?await mkdtemp(join(tmpdir(),"lb-php-worker-probe-")):null;
 		try{
-			let tap;try{tap=execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",phpWorkerTest],{cwd,env:{...process.env,LEAN_BRIDGE_PHP_HOST_TASK_OUTPUT:scratch,LEAN_BRIDGE_PHP_HOST_TASK_REPLAY:""},encoding:"utf8",maxBuffer:4<<20,timeout:22*60_000});}
+			const file=repair?join(probe,"original.test.mjs"):phpWorkerTest;if(repair)await writeFile(file,fixture,{flag:"wx"});
+			let tap;try{tap=execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",file],{cwd,env:{...process.env,LEAN_BRIDGE_PHP_HOST_TASK_OUTPUT:scratch,LEAN_BRIDGE_PHP_HOST_TASK_REPLAY:"",...repair?{LEAN_BRIDGE_CACHE:"off",LEAN_BRIDGE_PHP_WORKER_CAPTURES:probe,LEAN_BRIDGE_PHP_WORKER_REVIEW:fileURLToPath(new URL("../docs/evidence/package-repair-f3376a0/php-worker-review.json",import.meta.url))}:{}},encoding:"utf8",maxBuffer:4<<20,timeout:22*60_000});}
 			catch(e){process.stderr.write(e.stdout||"");throw e;}
 			checkCorpusTap(tap,phpWorkerTitle);await writeFile(join(control,pass+".tap"),tap,{flag:"wx"});
 			const roots=await readdir(scratch);assert.equal(roots.length,1);assert.match(roots[0],/^php-amp-host-/u);
@@ -63,9 +73,15 @@ else{
 			}
 			assert.notEqual(packs.ordinary.tree,packs.reviewed.tree);assert.notEqual(packs.ordinary.receipt,packs.reviewed.receipt);assert.equal(packs.ordinary.review,packs.reviewed.review);
 			trials.push({pass,packs,runs,tap:sha256(tap)});guard();
-		}finally{await rm(scratch,{recursive:true,force:true});}
+			if(repair){
+				assert.deepEqual((await readdir(probe)).sort(),["ordinary.json","original.test.mjs","reviewed.json"]);
+				const builds=await Promise.all(["ordinary","reviewed"].map(k=>json(join(probe,k+".json"))));
+				captures.push({pass,builds});console.log("Native PHP worker "+pass+" build calls "+sha256(canonicalJson(builds)));
+			}
+		}finally{await rm(scratch,{recursive:true,force:true});if(probe)await rm(probe,{recursive:true});}
 	}
 	assert.deepEqual(trials[0].packs,trials[1].packs);assert.deepEqual(trials[0].runs,trials[1].runs);
-	const comparison={schemaVersion:1,candidate:corpusCandidate,verifier,pins,tools,trials};await save(join(control,"comparison.json"),comparison);
+	if(repair)checkPhpWorkerBuilds(captures,trials);
+	const comparison={schemaVersion:1,candidate,verifier,pins,tools,trials,...repair?{captures}:{}};await save(join(control,"comparison.json"),comparison);
 	console.log("Verified native PHP worker releases "+sha256(canonicalJson(comparison)));
 }

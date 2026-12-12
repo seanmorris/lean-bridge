@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   native-php-workers:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-php-workers/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-php-workers/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-php-workers/{0}', github.sha)) }}
     name: Installed PHP workers in offline Composer applications
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '1' || '0' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       MAKEFLAGS: -j1
@@ -29,12 +30,17 @@ jobs:
           ref: ${{ github.sha }}
           path: verifier
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            tests/helpers
-            tests/fixtures
+            /package*.json
+            /scripts/
+            /src/
+            /schema/
+            /config/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/php-workers.json
+            /docs/evidence/package-repair-f3376a0/php-worker-review.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -62,8 +68,14 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           php8.3 -l tests/fixtures/php-host-tasks/installed.php
-          node ../verifier/scripts/run-candidate-php-workers.mjs "$PWD" --preflight
-          node --test ../verifier/tests/helpers/candidate-php-worker-checks.mjs
+          mode=()
+          if [[ "$REPAIR" == 1 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-php-workers.mjs "${mode[@]}" "$PWD" --preflight
+          if [[ "$REPAIR" == 1 ]]; then
+            node --test ../verifier/tests/helpers/repaired-php-worker-checks.mjs
+          else
+            node --test ../verifier/tests/helpers/candidate-php-worker-checks.mjs
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Verify the two offline scheduler distributions
         run: |
@@ -83,7 +95,9 @@ jobs:
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-php-workers.mjs "$PWD" "$GITHUB_WORKSPACE/php-workers"
+          mode=()
+          if [[ "$REPAIR" == 1 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-php-workers.mjs "${mode[@]}" "$PWD" "$GITHUB_WORKSPACE/php-workers"
       - name: Retain original test reports and installation comparisons
         uses: actions/upload-artifact@v7
         with:

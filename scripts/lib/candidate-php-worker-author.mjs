@@ -5,6 +5,11 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 export async function checkPhpWorkerAuthor(route,review,e,get,inspect){
+	const ids=await phpWorkerAuthorIdentities(route,review,get,inspect);
+	for(const [key,value] of Object.entries(ids))assert.deepEqual(e[key],value,key);
+	return ids.sourceTreeSha256;
+}
+export async function phpWorkerAuthorIdentities(route,review,get,inspect){
 	assert.ok(["ordinary","reviewed"].includes(route));const root=await mkdtemp(join(tmpdir(),"lb-php-worker-author-"));
 	try{
 		const base="tests/fixtures/ruby-host-meter/",src="tests/fixtures/php-host-tasks/";
@@ -16,8 +21,6 @@ export async function checkPhpWorkerAuthor(route,review,e,get,inspect){
 			await writeFile(join(root,name),b,{flag:"wx"});
 		}
 		const {sourceTreeSha256:tree}=await inspect(root);
-		assert.deepEqual([e.sourceTreeSha256,e.configurationSha256,e.hostImportsSourceSha256,e.reviewedSourceSha256],
-			[tree,sha256(canonicalJson(cfg)),sha256(canonicalJson(hosts)),route==="ordinary"?null:sha256(review)]);
-		return tree;
+		return {sourceTreeSha256:tree,configurationSha256:sha256(canonicalJson(cfg)),hostImportsSourceSha256:sha256(canonicalJson(hosts)),reviewedSourceSha256:route==="ordinary"?null:sha256(review)};
 	}finally{await rm(root,{recursive:true});}
 }
