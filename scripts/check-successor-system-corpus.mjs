@@ -15,14 +15,15 @@ import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {compareNugetDeliveries,repairedNugetLane,systemCorpusClaims,systemLanes} from "./lib/successor-system-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {reinstallNugetRelease} from "./lib/repaired-nuget-resolution.mjs";
+import {cargoCorpusInputs,cargoNegativeSources,reinstallCargoRelease} from "./lib/repaired-cargo-corpus.mjs";
 
-const args=process.argv.slice(2),control=args.at(-1)==="--nuget-restore-control";if(control)args.pop();
+const args=process.argv.slice(2),control=["--nuget-restore-control","--cargo-restore-control"].includes(args.at(-1))?args.pop():null;
 const repair=args.at(-3)==="--repair",ids=repair?args.splice(-3).slice(1):[];
 for(const id of ids)assert.match(id,/^[1-9]\d*$/u);
-const [profile,checkout,output,saved,...rest]=args;if(control||repair)assert.equal(profile,"dotnet");assert.ok(!(control&&repair));
+const [profile,checkout,output,saved,...rest]=args;if(control)assert.equal(profile,control==="--nuget-restore-control"?"dotnet":"rust");if(repair)assert.equal(profile,"dotnet");assert.ok(!(control&&repair));
 assert.ok(Object.hasOwn(systemLanes,profile)&&output&&!rest.length);
 const preflightRepair=output==="--check-repaired-inputs";
-if(preflightRepair)assert.equal(profile,"dotnet");if(control||repair)assert.ok(!output.startsWith("--"));
+if(control||repair)assert.ok(!output.startsWith("--"));
 const cwd=await realpath(checkout),lane=repair?repairedNugetLane(...ids.map(Number)):systemLanes[profile],product=preflightRepair?workshopPackageProduct:lane.artifactProduct,clr=profile==="dotnet";
 const git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no"),"");};clean();
@@ -41,6 +42,12 @@ for(const f of Object.keys(fixtures))
 	else sources[f]=file(dir+(clr?"dotnet.cs":"rust.rs"));
 	const s=inputs[f]={caller: sha256(sources[f]),test: sha256(file("tests/"+profile+"-"+f+".test.mjs"))};
 	if(!clr)s.fault=sha256(file(dir+"rust-faults.rs"));
+	if(!clr&&preflightRepair)
+	{
+		const {source}=cargoCorpusInputs(f,file);assert.equal(source,sources[f]);
+		const helper=file("tests/helpers/rust-"+dir.split("/").at(-2).replace(/-consumers$/u,"")+"-install.mjs");
+		s.negativeSources=cargoNegativeSources(f,helper).map(p=>p.sourceSha256);
+	}
 	if(f==="structured-callables")
 	{
 		s.example=sha256(examples[0][1]);if(clr)s.values=sha256(file(dir+"dotnet-values.cs"));
@@ -66,7 +73,7 @@ else
 		const inspect=async(f,row,dir)=>{
 			if(!control&&!repair)return;
 			// The archive checker proves equality before resolving shared second-pass bytes.
-			if(dir===join(root,f,"first",row.path))(installs[f]??={})[row.path]=await reinstallNugetRelease(f,row,dir);
+			if(dir===join(root,f,"first",row.path))(installs[f]??={})[row.path]=clr?await reinstallNugetRelease(f,row,dir):await reinstallCargoRelease({suite: f,row,dir,...cargoCorpusInputs(f,file)});
 		};
 		const batch=await replayPackageSuites({root,fixtures,profile,file,sources,checkBuild: clr?checkNugetBuild:checkRustBuild,positionFacts: clr?dotnetPositionFacts:rustPositionFacts,inspect});
 		const raw=await readFile(join(root,"comparison.json"),"utf8");
@@ -80,7 +87,7 @@ else
 	if(control)
 	{
 		for(const f of Object.keys(fixtures))assert.deepEqual(Object.keys(installs[f]).sort(),["ordinary-source","reviewed-ir"]);
-		await writeFile(resolve(output),canonicalJson({scope: "prior-nuget-restore-control-no-repair-credit",product,hosted,installs}),{flag: "wx"});console.log("Six original NuGet restores verified: historical control only.");
+		const ecosystem=clr?"NuGet":"Cargo";await writeFile(resolve(output),canonicalJson({scope: "prior-"+ecosystem.toLowerCase()+"-restore-control-no-repair-credit",product,hosted,installs}),{flag: "wx"});console.log("Six original "+ecosystem+" restores verified: historical control only.");
 	}
 	else
 	{await writeFile(resolve(output),canonicalJson(receipt),{flag: "wx"});console.log(receipt.positions.length,"installed "+profile+" positions");}

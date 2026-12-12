@@ -7,12 +7,14 @@ jobs:
     if: >-
       github.event.ref_type == 'tag' && (
       github.event.ref == format('ci/vo1224-repaired-dotnet-corpus/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-rust-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-dotnet-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-rust-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-python-corpus/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-unified-ruby-corpus/{0}', github.sha))
     name: >-
       ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') && 'Install repaired C# corpus by NuGet package name' ||
+      startsWith(github.event.ref, 'ci/vo1224-repaired-rust-') && 'Install repaired Rust corpus by registry name' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-dotnet-') && 'Installed successor NuGet corpus' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-rust-') && 'Installed successor Cargo corpus' ||
       startsWith(github.event.ref, 'ci/vo1224-unified-python-') && 'Installed successor Python corpus' ||
@@ -24,11 +26,11 @@ jobs:
         shell: bash
         working-directory: candidate
     env:
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
-      MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') && '--repair' || '--successor' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      MODE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '--repair' || '--successor' }}
       TARGET: >-
         ${{ (startsWith(github.event.ref, 'ci/vo1224-repaired-dotnet-') || startsWith(github.event.ref, 'ci/vo1224-unified-dotnet-')) && 'dotnet' ||
-        startsWith(github.event.ref, 'ci/vo1224-unified-rust-') && 'rust' ||
+        (startsWith(github.event.ref, 'ci/vo1224-repaired-rust-') || startsWith(github.event.ref, 'ci/vo1224-unified-rust-')) && 'rust' ||
         startsWith(github.event.ref, 'ci/vo1224-unified-python-') && 'python' || 'ruby' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
@@ -107,7 +109,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
           if [[ "$MODE" == --repair ]]; then
-            node ../verifier/scripts/check-successor-system-corpus.mjs dotnet . --check-repaired-inputs
+            node ../verifier/scripts/check-successor-system-corpus.mjs "$TARGET" . --check-repaired-inputs
           fi
           if [[ "$TARGET" == python || "$TARGET" == ruby ]]; then
             test -s "docs/consume/$TARGET.md"
