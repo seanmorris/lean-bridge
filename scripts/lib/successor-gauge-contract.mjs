@@ -27,6 +27,15 @@ export const gaugeNative={
 	}
 };
 /**
+ * Reuse the published CMake usage; the release receipt pins the exact archive.
+ *
+ * @param h - Native host.
+ */
+export const gaugeCmake=h=>{
+	assert.ok(Object.hasOwn(gaugeNative,h));
+	return {target: "cmake-client",source: "cmake_minimum_required(VERSION 3.18)\nproject(record_client "+(h==="cpp"?"CXX":"C")+")\nfind_package(LeanBridgeWorkshop CONFIG REQUIRED)\nadd_executable(cmake-client consumer."+h+")\ntarget_link_libraries(cmake-client PRIVATE LeanBridge::workshop)\n"};
+};
+/**
  * Pair's record contract is shared with Perl, but its native Box, closure owner, member imports and host error are not.
  *
  * @param h - C or C++ owner.

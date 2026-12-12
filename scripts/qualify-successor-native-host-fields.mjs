@@ -7,7 +7,7 @@ import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackSdkMove} from "./lib/candidate-callback-sdk-move.mjs";
-import {gaugeNative,gaugePublicApi} from "./lib/successor-gauge-contract.mjs";
+import {gaugeCmake,gaugeNative,gaugePublicApi} from "./lib/successor-gauge-contract.mjs";
 import {inspectGauge,checkGaugeTrial,gaugePositions} from "./lib/successor-native-host-fields.mjs";
 import {nestedProduct as product} from "./lib/successor-native-nested.mjs";
 
@@ -48,7 +48,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		{await rm(work,{recursive: true});}
 		await assert.rejects(access(work),{code: "ENOENT"});
 		const {row,archivePath,selected}=await inspectGauge(folder,h,route);
-		const trial=await callbackSdkMove(row,await readFile(archivePath),caller,{traceInitializers: true,expectedNeeded: [row.library],normalize: stdout=>{assert.equal(stdout,expected.output);return stdout;}});
+		const trial=await callbackSdkMove(row,await readFile(archivePath),caller,{project: gaugeCmake(h),traceInitializers: true,expectedNeeded: [row.library],normalize: stdout=>{assert.equal(stdout,expected.output);return stdout;}});
 		checkGaugeTrial(trial,row,selected);const entry={root,row,selected,trial};await save(join(folder,"trial.json"),{root,trial});passes[pass].push(entry);
 		if(pass==="second")
 		{assert.deepEqual(row,passes.first[passes.second.length-1].row);await rm(archivePath);}
