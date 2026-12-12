@@ -5,6 +5,7 @@ import {successorInstalledFieldLane} from "./candidate-installed-fields-origin.m
 
 export const collectionReceiptPins={
 	dotnet: ["812b2de8ef97a105b00778b4f4f6bf06f8af72ee5fe6e6f12a5f932dc40d3157",48940425462,150523784349,16601844875,105750989,"sha256:d71c2207bc150b9a9706b1b52bfe8ec7050a29a613d97813d3e9f48eb70447e3"]
+	, rust: ["a4a38510ba28550fd59950757e813cc6adb28d2e4d922187fcc936665db1fd13",48941228622,150526426807,16603235997,110920129,"sha256:ff68d4fa64fbf285d9b2b30453223148ff02301119ab4574ed8afadd31829025"]
 };
 /**
  * Select a host independently of its receipt and recover the installed field IDs.

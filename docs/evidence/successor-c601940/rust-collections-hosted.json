@@ -1,0 +1,131 @@
+{
+  "caller": "7b7469b40b5fdfde9b32d1abbaa71f37fa051de01b2fbfa2c396f7edfb68f763",
+  "comparison": "b61bc8780957401d626707fa668d40705bbcfed61e74d32dbea9120ae7404dab",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 110920129,
+    "conclusion": "success",
+    "digest": "sha256:ff68d4fa64fbf285d9b2b30453223148ff02301119ab4574ed8afadd31829025",
+    "job": 150526426807,
+    "run": 48941228622,
+    "upload": 16603235997
+  },
+  "log": "38d42455473b01f8889614ffd96d4f891a5eeaf63b1466ae7328cca3d2573b8c",
+  "originals": {
+    "first": {
+      "report": "5db1c88cacfbe2fdebe137050ac71a2d1739e67d3727cacaba9c1aa1e8e0fb34",
+      "tap": "d898433ab759e3d9e1809dde0c7fdc8c8ded024d8404d5cfd5ba4b970bebdb32"
+    },
+    "second": {
+      "report": "7d6f9ec55230807e2aec6703ceaa9f31f85ec4fbb325e3c97789c54fc45dc452",
+      "tap": "4bf0122094ebd5e13a73bf2fd840f75e129cbfa63cf7494847ec8355a3b6cc12"
+    }
+  },
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": [
+    {
+      "archive": {
+        "bytes": 51479190,
+        "path": "archives/collections-api-1.0.0.crate",
+        "sha256": "07c2b2d1aec72d4f761b06b6373aa6b0704bd1cb50be411f918e6ddb1080da55"
+      },
+      "binding": "bff9d4c252abbe993800f403f452bee59859ecaecc92ca105bac41d9397a7c1c",
+      "calls": [
+        {
+          "calls": 3274,
+          "checks": 321191,
+          "installedReceipt": "d3584fb3da5a5263c64e058fab6fb945cfb7e93c7f0ec86264f76a0041e46aa7",
+          "rejected": 12,
+          "source": "7b7469b40b5fdfde9b32d1abbaa71f37fa051de01b2fbfa2c396f7edfb68f763",
+          "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+        }
+      ],
+      "facade": "70117e8149a9c2dd1bda2ba4515139abb57d785835de6883a3b2974054938e04",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "b1b78a6e92dcbbb6db38cc4beaf3447120033a58b1cfe2ff7ef39b2645ca1caa",
+      "host": "rust",
+      "inner": "d3584fb3da5a5263c64e058fab6fb945cfb7e93c7f0ec86264f76a0041e46aa7",
+      "model": "24b32fbd309c522804c1d603357d52a1de6eb7400a9f20f96cd17d36b08465a0",
+      "path": "ordinary-source",
+      "receipt": "2ab1a2cd74af2e1a698791c1612f855a3e31fac5699fa57bb80ed1de71d4aaf1",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "e6b6eb60dedf3b4de0fa80e90c66bd17303e3b89f5f33a2d733f872b14f41b87"
+    },
+    {
+      "archive": {
+        "bytes": 51490684,
+        "path": "archives/collections-api-1.0.0.crate",
+        "sha256": "1854b6065aa1764fb49fd486fea37e2ad3c50bc3ce5516a64cc2ca369f557ea7"
+      },
+      "binding": "b4a2591707282fc16dd11dd8c419a596441f6944f9b3c3bb1c784b3081d3fc63",
+      "calls": [
+        {
+          "calls": 3274,
+          "checks": 321191,
+          "installedReceipt": "3a4e91f0897ed6f74b8c9efe80f3c37082b950032f8a139c286705f78cf6a079",
+          "rejected": 12,
+          "source": "7b7469b40b5fdfde9b32d1abbaa71f37fa051de01b2fbfa2c396f7edfb68f763",
+          "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+        }
+      ],
+      "facade": "d5cfe949fcdc84fdfd7866e1e70c8019abffa137fc49a3f30532fe8682e9050c",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "d5479673d393e20fb26818eb6b916e0a9f5ebcb7df745711b2f0f12edf1c1f11",
+      "host": "rust",
+      "inner": "3a4e91f0897ed6f74b8c9efe80f3c37082b950032f8a139c286705f78cf6a079",
+      "model": "9f731c49300080209493529ed3901eac841e0e16e9fcb391f4bd9be1786a5a12",
+      "path": "reviewed-ir",
+      "receipt": "ced4212a2613234e8c6b30d5d7bb393de05d6522ef07ae77d68a703f05ccebfb",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "53ea6235d3e6aeb85ab9d5e9ac504142e53469f9bb64972d342364eb055b3e8d"
+    }
+  ],
+  "scope": "successor-installed-collection-fields",
+  "suite": "rust-collections",
+  "test": "63e9da6b047d87e2bf2e592c64a0dc6ced71bf0e9ca360a0bec13c4e8861bef7",
+  "verifier": "785294c71335efdd82e2f406c0b0085995d6a287"
+}
