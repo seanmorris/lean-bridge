@@ -16,6 +16,11 @@ const receipts={subtype: {
 	sha: "d6cebd94ace180720d9f50bc4b05047054b1b3f242ea8c96857f535cfb80f3e6"
 	, log: "f2031ccce04cf4871bd433f6d71f5b275c332618823a03f2b9453c20cfc6e320"
 	, uploads: {control: 16618919258,"first-ordinary": 16618689470,"first-reviewed": 16619895133,"second-ordinary": 16618854161,"second-reviewed": 16618484844}
+}
+, fin: {
+	sha: "ee72f3f632b306309c4b36ccfac7a1ff889679d3f5ed4a010d3c087f53741aec"
+	, log: "c69810ad0ed53a49c7f30be7c3b63937d9453ce94858af0a81ca3b25238c3975"
+	, uploads: {control: 16620645511,"first-ordinary": 16619816899,"first-reviewed": 16620675445,"second-ordinary": 16620525762,"second-reviewed": 16619429288}
 }};
 const hash=o=>sha256(canonicalJson(o)),hex=s=>assert.match(s,/^[a-f0-9]{64}$/u);
 /**

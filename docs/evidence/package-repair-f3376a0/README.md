@@ -142,7 +142,7 @@ Use the [first-attempt downstream run and job](https://github.com/seanmorris/lea
 
 The [named-client receipt](npm-named-corpus.json) adds **1,330 installed cases**: 266 each in Node JavaScript, strict TypeScript, browser JavaScript, a dedicated worker, and React. The independent verifier reopened the original package archives and reran the Node and TypeScript calls for all six releases. It checked each browser's original and relocated observations against the authenticated downstream job.
 
-**3,686 of 6,698 installed cases** are verified on the repaired release. Of the 3,012 still needed, 2,186 passed on the earlier release only and 826 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
+**3,702 of 6,698 installed cases** are verified on the repaired release. Of the 2,996 still needed, 2,186 passed on the earlier release only and 810 have no accepted result in either release's ledger. All 34 compiler-only controls passed separately.
 
 The [collection-field job](https://github.com/seanmorris/lean-bridge/actions/runs/48967258329/job/150609761689) covers five additional packages: `compounds`, `lists`, `aliases`, `variants` and `recursive`. Each has its own original upload. Replay a completed suite with the following command, substituting its name for `SUITE`:
 
@@ -361,7 +361,7 @@ node scripts/replay-candidate-managed-callback-fin.mjs "$PRODUCT" 48980126726 15
 
 The verifier compares both independent builds, reinstalls the three named packages for each route, and checks the public results on all four hosts. It rejects a prior release's uploads even when that release's tests passed.
 
-For [Fin callbacks](https://github.com/seanmorris/lean-bridge/actions/runs/48981304640/job/150654582845), use run `48981304640`, job `150654582845`, and `fin --repair` after that job succeeds. This suite checks bounded callback arguments and record fields. Its Lean-produced closure return is not an example of a host supplying a bounded reply.
+The [Fin callback run](https://github.com/seanmorris/lean-bridge/actions/runs/48981304640/job/150654582845) also passed. Its [independent receipt](managed-callback-fin.json) verifies 16 cases: bounded callback arguments and record fields on both routes across four hosts. Its Lean-produced closure return is not an example of a host supplying a bounded reply. To replay, use the same command with run `48981304640`, job `150654582845`, a new output path, and `fin --repair`.
 
 ## Installing the CPAN packages
 

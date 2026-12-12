@@ -34,7 +34,7 @@ const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 current.push(...verifiedRepairedNestedCases(await bytes("../candidate-226b7fe8/portable-nested-records.json"),await bytes("portable-nested.json")));
-current.push(...managedRefinementReceiptCases("subtype",await bytes("../candidate-226b7fe8/managed-callback-subtype.json"),await bytes("managed-callback-subtype.json")));
+for(const kind of ["fin","subtype"])current.push(...managedRefinementReceiptCases(kind,await bytes("../candidate-226b7fe8/managed-callback-"+kind+".json"),await bytes("managed-callback-"+kind+".json")));
 const composer=await bytes("native-php-corpus-hosted.json");assert.equal(sha256(composer),"d9128279dac27b0a83825fa3448385adf9a1bd4964c3f404074497e8ec7cfc18");
 const php=JSON.parse(composer);assert.equal(php.scope,"repaired-installed-native-composer-corpus");
 const phpSites=repairedComposerInventory(await bytes("../successor-c601940/native-php-corpus-hosted.json"),php.suites);assert.deepEqual(php.positions,phpSites);current.push(...phpSites);

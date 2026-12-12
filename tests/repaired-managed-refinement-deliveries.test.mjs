@@ -6,6 +6,14 @@ import {sha256} from "../src/capsule/node.mjs";
 import {managedCallbackParents,checkManagedRefinementInstalls,compareManagedRefinementDeliveries,managedRefinementReceiptCases} from "../scripts/lib/repaired-managed-refinement-deliveries.mjs";
 import {managedCheckedKeys} from "../scripts/lib/candidate-managed-checked-cells.mjs";
 const read=f=>readFileSync(new URL("../docs/evidence/"+f,import.meta.url));
+test("actual bounded callback inputs and fields do not imply a host-supplied bounded reply",()=>{
+	const previous=read("candidate-226b7fe8/managed-callback-fin.json"),raw=read("package-repair-f3376a0/managed-callback-fin.json"),r=JSON.parse(raw);
+	const ids=managedRefinementReceiptCases("fin",previous,raw);assert.equal(ids.length,16);
+	for(const id of ids)assert.match(id,/^(dotnet|java|kotlin|php-native)\/fin\/(ordinary-source|reviewed-ir)\/(callback-parameter|field)$/u);
+	assert.equal(r.deliveries.length,6);assert.ok(r.deliveries.every(d=>!d.changed.length));
+	const altered=structuredClone(r);altered.local.reviewed.nuget.first="wrong\n";assert.throws(()=>compareManagedRefinementDeliveries("fin",previous,altered));
+	assert.throws(()=>managedRefinementReceiptCases("subtype",previous,raw));
+});
 test("actual downstream Subtype results establish three directions per author and host",()=>{
 	const earlier=read("candidate-226b7fe8/managed-callback-subtype.json"),raw=read("package-repair-f3376a0/managed-callback-subtype.json"),r=JSON.parse(raw);
 	const ids=managedRefinementReceiptCases("subtype",earlier,raw);assert.equal(ids.length,24);
