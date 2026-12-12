@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
-	access, lstat, mkdir, mkdtemp, readFile, rename, rm
+	access, lstat, mkdir, mkdtemp, readFile, rm
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -18,6 +18,8 @@ import {
 	copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment
 	, runCopied
 } from "./helpers/copied-fixture-install.mjs";
+import { moveCopiedClient } from "./helpers/copied-native-loader.mjs";
+import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 import { verifyFinContainerEdgeArchiveClosure } from "./helpers/fin-container-edge-closure.mjs";
 import {
 	assertDirectProofErasureNativeComponent, prepareDirectProofErasureProject
@@ -96,6 +98,7 @@ for(const route of routes) test(
 			const outputRoot = join(prepared.directory, "release");
 			const built = await buildCanonicalProject({
 				projectRoot: prepared.projectRoot, outputRoot
+				, cache: {policy: "off", directory: null}
 				, targets: ["wit-wasi"], environment
 			}).catch(error => {
 				error.message += `: ${JSON.stringify(error.details)}`;
@@ -159,8 +162,7 @@ for(const route of routes) test(
 		const root = join(consumerRoot, "wit-wasi");
 		const executableSha256 = sha256(await readFile(join(root, "consumer")));
 		const relocated = join(consumerRoot, "wit-wasi-relocated");
-		await rename(root, relocated);
-		await assert.rejects(access(root), { code: "ENOENT" });
+		const deployment = await moveCopiedClient(root, relocated, `${pkg.name}-${pkg.version}-wit-wasi`, "direct-proof-wit-wasi:1005\n");
 		const installedRoot = join(relocated
 			, `${pkg.name}-${pkg.version}-wit-wasi`);
 		const archive = join(handoff, pkg.artifacts[0].path);
@@ -169,10 +171,6 @@ for(const route of routes) test(
 			, receiptPath: "lean-bridge-package.json"
 			, archive, archiveSha256: pkg.artifacts[0].sha256
 		});
-		const rerun = await runCopied(join(relocated, "consumer"), [], relocated
-			, copiedCleanEnvironment);
-		assert.equal(rerun.stderr, "");
-		assert.equal(rerun.stdout, "direct-proof-wit-wasi:1005\n");
 		assert.equal(sha256(await readFile(join(relocated, "consumer")))
 			, executableSha256);
 		assert.equal(await readFile(join(relocated, "consumer.c"), "utf8"), source);
@@ -199,15 +197,13 @@ for(const route of routes) test(
 			, PKG_CONFIG_LIBDIR: join(installedRoot, "lib/pkgconfig")
 			, PKG_CONFIG_PATH: ""
 		};
-		const flags = (await runCopied("/usr/bin/pkg-config", [
-			"--cflags", "--libs", `${pkg.name}-wit`
-		], relocated, compile)).stdout.trim().split(/\s+/u);
+		const flags = await pkgConfigArguments(runCopied, `${pkg.name}-wit`, relocated, compile);
 		await runCopied("/usr/bin/cc", [
 			"-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG"
 			, "proof-argument-negative.c", ...flags
-			, "-o", "proof-argument-negative"
+			, "-o", "bin/proof-argument-negative"
 		], relocated, compile);
-		const negative = await runCopied(join(relocated, "proof-argument-negative")
+		const negative = await runCopied(join(relocated, "bin/proof-argument-negative")
 			, [], relocated, copiedCleanEnvironment);
 		assert.equal(negative.stderr, "");
 		assert.match(negative.stdout
@@ -232,7 +228,7 @@ for(const route of routes) test(
 				, compilerFreePath: installed.compilerFreePath
 				, consumerSha256: sha256(source), headerSha256: sha256(header)
 				, witSha256: sha256(wit), componentWitSha256: sha256(componentWit)
-				, executableSha256, closure
+				, executableSha256, closure, deployment
 				, executions: [
 					{ checks: 1005, relocated: false }
 					, { checks: 1005, relocated: true }

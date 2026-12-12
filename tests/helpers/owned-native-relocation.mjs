@@ -41,9 +41,10 @@ export async function ownedProviderPaths(output,sdk,root,files,required)
  * @param options.pkg - Package-set entry.
  * @param options.source - Original consumer source.
  * @param options.success - Output prefix printed only after all assertions.
+ * @param options.prefix - Name of the installed test executable family.
  * @param options.sanitize - Also compare the moved C++ caller with the cold sanitizer baseline.
  */
-export async function relocateOwnedCaller({root,profile,pkg,source,success,sanitize=false})
+export async function relocateOwnedCaller({root,profile,pkg,source,success,prefix="ownership",sanitize=false})
 {
 	assert.ok(["c","cpp"].includes(profile));
 	const installed=join(root,pkg.name+"-"+pkg.version+"-"+profile),moved=join(root,"moved sdk");
@@ -53,8 +54,8 @@ export async function relocateOwnedCaller({root,profile,pkg,source,success,sanit
 	const component=(await json(join(share,"component/native-component.json"))).library;
 	const wanted=[adapter,component,"liblean_bridge_native.so","libleanshared.so"];
 	for(const name of wanted)assert.ok(manifest.files["lib/"+name],name);
-	await compileStockCallers(root,installed,{manifest,pkg,source,profile,prefix: "ownership",sanitize});
-	const names=["ownership-pkg","ownership-config",...(sanitize?["ownership-asan"]:[])],binaries={},stages={};
+	await compileStockCallers(root,installed,{manifest,pkg,source,profile,prefix,sanitize});
+	const names=[prefix+"-pkg",prefix+"-config",...(sanitize?[prefix+"-asan"]:[])],binaries={},stages={};
 	const providers=async (file,sdk)=>{
 		const elf=(await runCopied("/usr/bin/readelf",["-dW",file],root)).stdout;
 		assert.deepEqual([...elf.matchAll(/\((?:RUNPATH|RPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(m=>m[1]),["$ORIGIN/../lib"]);
@@ -74,7 +75,7 @@ export async function relocateOwnedCaller({root,profile,pkg,source,success,sanit
 				assert.equal(id,binaries[name]);
 				assert.deepEqual(Object.keys(hosts[name]).sort(),Object.keys(stages.installed[name]).sort());
 			}
-			if(name==="ownership-asan")continue;
+			if(name===prefix+"-asan")continue;
 			const r=await runCopied(exe,[],root);assert.equal(r.stderr,"");
 			assert.match(r.stdout,new RegExp("^"+success+":[1-9][0-9]*\\n$","u"));
 			if(stdout===undefined)stdout=r.stdout;else assert.equal(r.stdout,stdout);
@@ -93,7 +94,7 @@ export async function relocateOwnedCaller({root,profile,pkg,source,success,sanit
 	let sanitizer=null;
 	if(sanitize)
 	{
-		const exe=join(moved,"bin/ownership-asan"),runtime={...copiedCleanEnvironment,ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1",UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1",LSAN_OPTIONS: "exitcode=0"};
+		const exe=join(moved,"bin",prefix+"-asan"),runtime={...copiedCleanEnvironment,ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1",UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1",LSAN_OPTIONS: "exitcode=0"};
 		const cold=await runCopied(exe,[],root,{...runtime,LEAN_BRIDGE_OWNED_COLD_ONLY: "1"}),exercised=await runCopied(exe,[],root,runtime);
 		assert.equal(cold.stdout,"cold\n");assert.equal(exercised.stdout,stdout);assert.doesNotMatch(exercised.stderr,/ERROR: AddressSanitizer|runtime error:/u);
 		const normalize=s=>s.replace(/==\d+==/gu,"==PID==").replace(/0x[0-9a-f]+/gu,"ADDRESS").replaceAll(root,"<consumer>");

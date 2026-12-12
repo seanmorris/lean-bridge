@@ -23,7 +23,7 @@ import {pkgConfigArguments} from "./pkg-config-arguments.mjs";
  */
 export async function compileStockCallers(root,installed,{manifest,pkg,source,units,defines=[],loader=false,profile,prefix,sanitize=false})
 {
-	assert.ok(["c","cpp"].includes(profile));assert.ok(["ownership","variant","tariff"].includes(prefix));
+	assert.ok(["c","cpp"].includes(profile));assert.ok(["ownership","variant","tariff","proof"].includes(prefix));
 	const cpp=profile==="cpp",app=join(root,prefix+"-client"),build=join(app,"build"),bin=join(installed,"bin");
 	assert.notEqual(source===undefined,units===undefined,"Supply either the original source or named translation units");
 	const sources=units??{["consumer."+profile]: source},names=Object.keys(sources);assert.ok(names.length);
