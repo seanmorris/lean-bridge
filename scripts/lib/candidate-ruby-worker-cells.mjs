@@ -29,6 +29,14 @@ export function addRubyWorkerCells(exact,ledger,read)
 	assert.deepEqual(r.builds,[hash(trial),hash(trial)]);assert.deepEqual(passes.map(p=>p.trial),r.builds);
 	assert.equal(hash(passes),"42766bfa76bb5c4e8f46f9657e4028f98a441efa8c19e2abebed492e1403e2e3");
 	assert.equal(hash({schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,inputs,trials: [trial,trial]}),r.comparison);
+	const keys=rubyWorkerClientPositions(r);
+	for(const key of keys)assert.ok(!exact.has(key),key);
+	for(const key of keys)exact.set(key,{evidence: name,voComment: pin.voComment});return keys.length;
+}
+/** Derive positions from the original worker tests, not merely a successfully installed gem. */
+export function rubyWorkerClientPositions(r)
+{
+	const {inputs,observations}=r.evidence;
 	assert.deepEqual(r.witness.ordinary,r.witness.reviewed);
 	assert.equal(hash(r.witness.ordinary),"74b1d2535cf41a7a158b4def2e75bcd5fd9011a18e30a7dac396e317f22602ca");
 	const keys=[],result={mapped: [0,4294967295],error: ["Workshop.mapped","host read failed"],peer: 17,scalar: [1,0],cancel: [true,false],callback_calls: 1};
@@ -44,6 +52,5 @@ export function addRubyWorkerCells(exact,ledger,read)
 		for(const pos of obs.positions.positions) keys.push(["ruby","host-object",path,pos].join("/"));
 		for(const shape of ["io","eio","declared-error","task","async-iterator","cancellation"]) keys.push(["ruby",shape,path,"signature"].join("/"));
 	}
-	assert.equal(keys.length,20);assert.equal(new Set(keys).size,20);for(const key of keys)assert.ok(!exact.has(key),key);
-	for(const key of keys)exact.set(key,{evidence: name,voComment: pin.voComment});return keys.length;
+	assert.equal(keys.length,20);assert.equal(new Set(keys).size,20);return keys;
 }

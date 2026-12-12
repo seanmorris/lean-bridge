@@ -4,6 +4,7 @@ import {readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {checkRubyWorkerBuilds} from "./repaired-ruby-worker-builds.mjs";
 import {checkRubyWorkerObservations,checkRubyWorkerSources,checkRubyWorkerTap,rubyWorkerRoutes} from "./candidate-ruby-worker-evidence.mjs";
 
 export const rubyWorkerIds={run: 48210061491,job: 147983697436};
@@ -35,12 +36,12 @@ const hash=o=>sha256(canonicalJson(o));
  * @param releases - Receipt data computed from the three original gems.
  * @param read - Read candidate input bytes by repository path.
  */
-export async function replayRubyWorkerTrials(dir,origin,releases,read)
+export async function replayRubyWorkerTrials(dir,origin,releases,read,opts={})
 {
 	const entries=async(path,list)=>assert.deepEqual((await readdir(path)).sort(),list.sort());
 	await entries(dir,["comparison.json","first","second"]);
 	const c=await json(join(dir,"comparison.json")),inputs=await checkRubyWorkerSources(read);
-	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.inputs],[1,corpusCandidate,rubyWorkerSpec.verifier,inputs]);
+	assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.inputs],[1,opts.product??corpusCandidate,opts.verifier??rubyWorkerSpec.verifier,inputs]);
 	assert.equal(hash(c),origin.comparison);assert.deepEqual(c.trials.map(hash),origin.builds);
 	assert.equal(c.trials.length,2);assert.deepEqual(c.trials[0],c.trials[1]);
 	const passes=[];
@@ -65,8 +66,9 @@ export async function replayRubyWorkerTrials(dir,origin,releases,read)
 			observations[route]={positions,errors};
 		}
 		assert.deepEqual(trial,{releases,observations});
-		passes.push({buildTap: sha256(buildTap),positionsTap: sha256(posTap),trial: hash(trial)});
+		passes.push({buildTap: sha256(buildTap),positionsTap: sha256(posTap),trial: hash(trial),...opts.product?{buildTerminal:buildTap.toString(),positionTerminal:posTap.toString()}:{}});
 	}
 	assert.notEqual(passes[0].buildTap,passes[1].buildTap);assert.notEqual(passes[0].positionsTap,passes[1].positionsTap);
-	return {inputs,observations: c.trials[0].observations,passes};
+	if(opts.product){checkRubyWorkerBuilds(c.captures,releases);assert.deepEqual(origin.captures,Object.fromEntries(c.captures.map(p=>[p.pass,hash(p.builds)])));}
+	return {inputs,observations: c.trials[0].observations,passes,...opts.product?{captures:c.captures}:{}};
 }

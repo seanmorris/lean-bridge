@@ -59,7 +59,8 @@ export async function installNamedReleaseGem(component,input)
 	const args=["install","--norc","--local","--no-document","--install-dir",gems,"--version",version,component];
 	const {stdout,stderr}=await runGem(args,feed);assert.equal(stderr,"");const full=file.slice(0,-4);
 	assert.deepEqual(stdout.trim().split(/\r?\n/u),["Successfully installed "+full,"1 gem installed"]);
-	const specs=await readdir(join(gems,"specifications"));assert.deepEqual(specs,[full+".gemspec"]);
+	const specs=(await readdir(join(gems,"specifications"))).sort();
+	assert.deepEqual(specs,[...(input.priorSpecs??[]),full+".gemspec"].sort());
 	const v=await runGem(["--version"],feed);assert.match(v.stdout.trim(),/^\d+\.\d+\.\d+$/u);assert.equal(v.stderr,"");
 	return {requested: [component+"="+version],selected: component,version,file,archive: archiveSha256,manager: "gem",toolVersion: v.stdout.trim(),stdout,specs};
 }

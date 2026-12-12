@@ -245,6 +245,16 @@ The [independently restored Cargo receipt](cargo-corpus-hosted.json) adds **220 
 
 ## Replaying the RubyGems install
 
+The [Ruby worker job](https://github.com/seanmorris/lean-bridge/actions/runs/49029738608/job/150810617460) builds ordinary, reviewed and peer gems twice with caching disabled. The public gems embed the runtime; RubyGems installs `workshop` and `workshop-peer` from the closed local feed by name and version. The independent installer checks the cached gem bytes before removing them, then runs five applications before and after moving the gems. The cases include object identity, callback return types, owner-thread errors, task cancellation and cleanup after the peer retires.
+
+Set `LEAN_BRIDGE_RUBY` to the absolute path of MRI 3.3.12. After the hosted run passes:
+
+```sh
+node scripts/replay-candidate-ruby-workers.mjs --repair 49029738608 150810617460 "$scratch/ruby-uploads" "$scratch/ruby-workers.json"
+```
+
+The [historical installer control](ruby-worker-install-control.json) reproduced 32 executions: two author routes, eight application invocations, before and after moving. It does not qualify the repaired release. Use `--rehearse-repair` in place of the repair flag and IDs to repeat it.
+
 The Ruby app asks RubyGems for a component by name and version. Its offline feed contains just the original gem. The verifier checks the installed gemspec, native libraries, and files against the archive, removes the feed, and runs the original callers before and after moving the app. The compound and structured suites also run their fault programs; the structured suite runs the documented Ruby example.
 
 Set `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` to the executables from MRI 3.3.12. Use a Linux userspace compatible with the packaged native library. To check the installer against the earlier release without building Lean:
