@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-values/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-subtype-scalar/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-subtype-field/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-specializations/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-aliases/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-lists/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-values/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-subtype-scalar/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-subtype-field/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-specializations/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-aliases/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-lists/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-fixed-fin/{0}', github.sha)) }}
     runs-on: ubuntu-24.04
     name: ${{ matrix.suite }} – stock pkg-config and CMake
     timeout-minutes: 60
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        suite: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-unified-native-nested/') && '["nested-records"]' || startsWith(github.event.ref, 'ci/vo1224-unified-subtype-scalar/') && '["subtype-scalar"]' || startsWith(github.event.ref, 'ci/vo1224-unified-subtype-field/') && '["subtype-field"]' || startsWith(github.event.ref, 'ci/vo1224-unified-specializations/') && '["specializations"]' || startsWith(github.event.ref, 'ci/vo1224-unified-aliases/') && '["aliases"]' || startsWith(github.event.ref, 'ci/vo1224-unified-lists/') && '["lists"]' || '["collections","compounds"]') }}
+        suite: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-unified-native-nested/') && '["nested-records"]' || startsWith(github.event.ref, 'ci/vo1224-unified-subtype-scalar/') && '["subtype-scalar"]' || startsWith(github.event.ref, 'ci/vo1224-unified-subtype-field/') && '["subtype-field"]' || startsWith(github.event.ref, 'ci/vo1224-unified-specializations/') && '["specializations"]' || startsWith(github.event.ref, 'ci/vo1224-unified-aliases/') && '["aliases"]' || startsWith(github.event.ref, 'ci/vo1224-unified-lists/') && '["lists"]' || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin/') && '["fixed-fin"]' || '["collections","compounds"]') }}
     env:
       CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
       SUITE: ${{ matrix.suite }}
