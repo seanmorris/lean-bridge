@@ -1,0 +1,100 @@
+name: Verify source-free signature consumers
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-defaults/{0}', github.sha) }}
+    name: Optional arguments in C, C++ and Wasmtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      HARNESS: 4693134eff4216096c854a40baed22df93003307
+      LEAN_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            tests/helpers
+            tests/fixtures
+            schema
+            config
+      - name: Check out maintained consumer harness
+        uses: actions/checkout@v6
+        with:
+          path: harness
+          ref: ${{ env.HARNESS }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check out immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check pinned authors and install toolchains
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          ln -s "$PWD/node_modules" ../harness/node_modules
+          node ../verifier/scripts/qualify-successor-native-defaults.mjs . ../harness --preflight
+          sudo apt-get update
+          sudo apt-get install -y build-essential libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXXXX")
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/dist.tar.xz"
+          mkdir "$stage/sdk"
+          tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/sdk"
+          test -s "$stage/sdk/lib/libwasmtime.so"
+          echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
+      - name: Build twice and exercise all four installations after relocation
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          node ../verifier/scripts/qualify-successor-native-defaults.mjs . ../harness "$GITHUB_WORKSPACE/results"
+      - name: Retain original SDKs and compiler and consumer records
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-defaults-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
