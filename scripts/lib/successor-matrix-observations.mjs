@@ -25,6 +25,7 @@ import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
 import {namedExchangePositions,npmExchangePins} from "./successor-npm-exchange-positions.mjs";
 import {fieldReceiptPins,inventoryFieldPositions} from "./successor-npm-field-inventory.mjs";
 import {checkedReceiptPins,inventoryCheckedPositions} from "./successor-npm-checked-inventory.mjs";
+import {recordReceiptPins,inventoryRecordPositions} from "./successor-npm-record-inventory.mjs";
 import {directCallParents,directCallSites} from "./successor-direct-call-sites.mjs";
 import {parentFinReceipt,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 import {collectionReceiptPins,successorCollectionPositions} from "./successor-collection-receipts.mjs";
@@ -131,6 +132,11 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 	{
 		const file="npm-"+suite+"-hosted.json";
 		for(const id of inventoryCheckedPositions(suite,await read(file,pin),npm))add(id,file);
+	}
+	for(const [suite,[pin]] of Object.entries(recordReceiptPins))
+	{
+		const file="npm-"+suite+"-hosted.json";
+		for(const id of inventoryRecordPositions(suite,await read(file,pin),npm))add(id,file);
 	}
 	const jvmFile="jvm-corpus-hosted.json",jvm=await read(jvmFile,"5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df");
 	assert.equal(jvm.product,ledger.product);

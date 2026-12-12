@@ -1,7 +1,10 @@
 /** @file Even when their public npm names match, input-bearing and result-only packages are not interchangeable. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
 import test from "node:test";
+import {sha256} from "../src/capsule/node.mjs";
+import {inventoryRecordPositions,recordReceiptPins} from "../scripts/lib/successor-npm-record-inventory.mjs";
 import {nestedCheckedRecordReview} from "./helpers/nested-checked-record-fixture.mjs";
 import {nestedNamedSelection,nestedNamedSites} from "../scripts/lib/successor-npm-nested-contract.mjs";
 import {namedNestedInputs} from "../scripts/lib/successor-npm-nested-clients.mjs";
@@ -9,6 +12,30 @@ import {namedDirectProofInputs} from "../scripts/lib/successor-npm-direct-proof-
 import {recordLane,recordProducer,recordSuites} from "../scripts/lib/successor-npm-record-origin.mjs";
 import {installedArtifactName} from "../scripts/lib/candidate-installed-origin.mjs";
 import {npmExchangeArtifact} from "../scripts/lib/successor-npm-exchange-origin.mjs";
+
+test("original npm receipts bind the terminal upload, relocated consumers, exact shared runtime and author variants",()=>{
+	const artifact=(file,digest)=>{
+		const path="docs/evidence/successor-c601940/"+file;let raw;
+		try
+		{raw=readFileSync(new URL("../"+path,import.meta.url));}
+		catch(e)
+		{if(e.code!=="ENOENT")throw e;raw=execFileSync("git",["show","HEAD:"+path],{maxBuffer: 4<<20});}
+		assert.equal(sha256(raw),digest);return JSON.parse(raw);
+	};
+	const corpus=artifact("npm-corpus-hosted.json","8282b47c2eff1d3bf537c7742fee95eaf0eef74ce347ad6004428a23646cd2cc");
+	for(const [suite,[digest]] of Object.entries(recordReceiptPins))
+	{
+		const r=artifact("npm-"+suite+"-hosted.json",digest),ids=inventoryRecordPositions(suite,r,corpus),nested=suite==="nested-records";
+		assert.equal(new Set(ids).size,nested?50:20);
+		for(const edit of [
+			v=>{v.hosted.digest=v.log;}
+			, v=>{v.checked.rows[0].clients.profiles["node-typescript"].relocated=false;}
+			, v=>{v.checked.rows[1].facts.runtime=v.checked.rows[1].facts.component;}
+			, v=>{v.checked.rows.reverse();}
+			, v=>{if(nested)v.checked.rows[0].fin.contract.bound="11";else v.checked.rows[0].accepted.rejections=0;}
+		]){const bad=structuredClone(r);edit(bad);assert.throws(()=>inventoryRecordPositions(suite,bad,corpus));}
+	}
+});
 
 test("an output-only npm record archive cannot qualify an input or a Fin-field rejection",()=>{
 	for(const path of ["ordinary-source","reviewed-ir"])
