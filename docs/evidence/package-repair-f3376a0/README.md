@@ -153,6 +153,8 @@ For the repaired field run, use the same toolchain and feed. The [first producer
 node scripts/check-repaired-jvm-fields.mjs "$PRODUCT" "$RUN_ID" "$JOB_ID" "$scratch/repaired-jvm-fields.json"
 ```
 
+The [corrected Maven run](https://github.com/seanmorris/lean-bridge/actions/runs/48995070970/job/150698203633) passed. The [replay receipt](jvm-fields.json) qualifies **96 field cases** across Java and Kotlin. Six offline installs resolved the component and its dependencies by Maven coordinate. The six JARs match the earlier release byte for byte; the qualification comes from checking this run's builds, installs and consumer results.
+
 For npm there are **two jobs**. The [original build](https://github.com/seanmorris/lean-bridge/actions/runs/48961281323/job/150590830066) provides the packages and original caller results. Its [independent build receipt](npm-original-corpus.json) shows that all six component/runtime pairs, dependency trees, declarations and caller observations match the preceding release. Each strict TypeScript app resolved the runtime transitively. The downstream job installs each component **by name**; the runtime must arrive as a dependency there too. It runs Node, strict TypeScript and three browsers, including a dedicated worker and mounted React component, before and after relocation.
 
 ```sh
@@ -487,6 +489,8 @@ node scripts/assemble-repaired-native-values.mjs --controls "$scratch" "$scratch
 ```
 
 The [repaired producer](https://github.com/seanmorris/lean-bridge/commit/62c094a27838126e24627b35b3dd2b269e7f3fae) preflights the two authored source trees and original public callers, then builds each release twice with caching off. After the two hosted suites pass, use fresh output paths and `--repair` in place of `--rehearse-repair` and `--controls`. Only installed positions with the original values, error cases, and loader behavior qualify.
+
+The [collections](https://github.com/seanmorris/lean-bridge/actions/runs/48995072508/job/150698209271) and [compounds](https://github.com/seanmorris/lean-bridge/actions/runs/48995072508/job/150698209482) jobs passed. The [independent replay](native-values.json) installed eight SDKs and linked each caller with both pkg-config and CMake. Collections covered 84 positions and compounds covered 40. Four array fields occur in both suites, leaving 120 distinct positions. Earlier repaired-release installs had already covered 24 option, result and tuple parameters and returns. This replay therefore adds **96 cases** to the matrix.
 
 ## Borrowed callbacks and returned closures
 
