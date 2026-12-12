@@ -1,0 +1,69 @@
+/** @file Build and relocate a Wasmtime client for closed generics, implicits and instances from both public author routes. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {access,copyFile,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {specializationFixture,specializationSelection} from "./lib/candidate-specialization.mjs";
+import {liveProduct as product,liveHarness as harness} from "./lib/successor-dependent-sdks.mjs";
+import {checkWitSpecialTrial,inspectWitSpecialPackage,witSpecialCaller,witSpecialConfig,witSpecialLean,witSpecialOutput,witSpecialPositions,witSpecialStem,witSpecialTrees} from "./lib/successor-wit-specializations.mjs";
+
+const [checkout,kit,destination,...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length);
+const p=await realpath(checkout),h=await realpath(kit),preflight=destination==="--preflight",out=resolve(destination);process.chdir(p);
+const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=dir=>git(dir,"rev-parse","HEAD").toString().trim();
+const verifier=head(fileURLToPath(new URL("..",import.meta.url))),load=(dir,f)=>import(pathToFileURL(join(dir,f))),profile="wit-wasi";
+const clean=()=>{for(const [dir,id] of [[p,product],[h,harness]])
+{assert.equal(head(dir),id);assert.equal(git(dir,"status","--porcelain","--untracked-files=no").length,0);}};
+clean();for(const f of ["src","schema","config","package.json","package-lock.json","tests/fixtures","tests/helpers/native-specialization-install.mjs","tests/helpers/reviewed-native-specialization-fixture.mjs","tests/helpers/package-set.mjs"])assert.deepEqual(git(p,"rev-parse","HEAD:"+f),git(h,"rev-parse","HEAD:"+f));
+const {buildCanonicalProject}=await load(p,"src/build/canonical-build.mjs"),{inspectLeanProject}=await load(p,"src/analyze/lean-project.mjs");
+const {retainPackageSetEvidence}=await load(p,"tests/helpers/package-set.mjs"),{installSpecializationConsumer,nativeSpecializationEnvironment}=await load(h,"tests/helpers/native-specialization-install.mjs"),{moveCopiedClient}=await load(h,"tests/helpers/copied-native-loader.mjs");
+const caller="tests/fixtures/specialization-consumers/wit-wasi.c",read=p0=>git(p,"show","HEAD:"+p0);
+assert.equal(sha256(read(caller)),witSpecialCaller);assert.deepEqual(await readFile(caller),read(caller));assert.equal(sha256(read(specializationFixture+"/Specialized.lean")),witSpecialLean);
+const env=nativeSpecializationEnvironment([profile]),rows=[],save=(f,value)=>writeFile(f,canonicalJson(value),{flag: "wx"});
+if(!preflight)await mkdir(out);
+for(const route of Object.keys(witSpecialTrees))
+{
+	const trials=[],selection=specializationSelection(route);let first;
+	for(const pass of preflight?["preflight"]:["first","second"])
+	{
+		const author=await mkdtemp(join(tmpdir(),"wit-special-author-")),project=join(author,"project"),release=join(author,"release"),dir=join(out,route,pass),handoff=join(dir,"handoff");
+		let pkg;
+		try
+		{
+			await mkdir(project);
+			for(const f of ["Specialized.lean","lakefile.toml","lean-toolchain","package.json"])await writeFile(join(project,f),read(specializationFixture+"/"+f),{flag: "wx"});
+			await save(join(project,"lean-bridge.exports.json"),witSpecialConfig(route));if(selection.reviewed)await save(join(project,"api.binding-ir.json"),selection.expected);
+			assert.equal((await inspectLeanProject(project)).sourceTreeSha256,witSpecialTrees[route]);if(preflight)continue;
+			console.log("Specialized WIT",route,pass,"started",sha256(author));
+			await buildCanonicalProject({projectRoot: project,outputRoot: release,targets: [profile],environment: env,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			await mkdir(dir,{recursive: true});const retained=await retainPackageSetEvidence(release,handoff);[pkg]=retained.receipt.packages;
+			await copyFile(join(release,"native/component/model.json"),join(dir,"model.json"));
+		}
+		finally
+		{await rm(author,{recursive: true});}
+		await assert.rejects(access(author),{code: "ENOENT"});
+		const row=await inspectWitSpecialPackage(dir,route);
+		if(pass==="first")first=row;else assert.deepEqual(row,first,"Independent SDK archives, compiler records or release receipts differed");
+		const consumer=await mkdtemp(join(tmpdir(),"wit-special-client-"));
+		try
+		{
+			const root=join(consumer,profile),o=await installSpecializationConsumer({profile,consumer,handoff,packages: [pkg],environment: env});
+			assert.deepEqual([o.checks,o.consumerSha256,o.command,o.offlineInstall,o.compilerFreePath],[2021,witSpecialCaller,join(root,"bin/consumer"),true,true]);
+			const binary=sha256(await readFile(o.command)),stages=await moveCopiedClient(root,root+"-relocated",witSpecialStem,witSpecialOutput);
+			const trial={author: sha256(author),consumer: sha256(consumer),caller: o.consumerSha256,checks: o.checks,binary,stages};
+			checkWitSpecialTrial(trial,row.providers);await save(join(dir,"trial.json"),trial);trials.push(trial);
+			console.log("Specialized WIT",route,pass,"verified",sha256(canonicalJson({row,trial})));
+		}
+		finally
+		{await rm(consumer,{recursive: true});}
+		if(pass==="second")await rm(join(handoff,row.archive.path));clean();
+	}
+	if(!preflight)rows.push({...first,trials});
+}
+if(preflight)console.log("Verified both author identities and the original 2,021-check Wasmtime client");
+else
+{
+	witSpecialPositions(rows);const comparison={product,harness,verifier,rows};await save(join(out,"comparison.json"),comparison);console.log("Specialized WIT paired",sha256(canonicalJson(comparison)));
+}
