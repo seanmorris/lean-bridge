@@ -10,7 +10,7 @@ import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {inspectWorkshopHandoff} from "./lib/candidate-workshop-handoff.mjs";
 import {deliverySources,workshopParent} from "./lib/candidate-workshop-delivery-receipt.mjs";
 import {workshopOriginal} from "./lib/successor-workshop-origin.mjs";
-import {workshopInstalledPositions} from "./lib/successor-workshop-object-positions.mjs";
+import {repairedWorkshopCases} from "./lib/workshop-package-repair-observations.mjs";
 import {checkSettlementSources,runWorkshopSettlement,plainSettlementEntry,workshopTaskInterface} from "./lib/successor-workshop-settlement.mjs";
 
 const [checkout,input,output,...extra]=process.argv.slice(2),historical=input==="--frozen-control",preflight=input==="--preflight";
@@ -21,7 +21,7 @@ clean();await checkSettlementSources();if(preflight)
 const lock=JSON.parse(git("show",workshopPackageProduct+":package-lock.json")),dest=output?resolve(output):null;
 const bytes=historical?execFileSync("git",["show","HEAD:docs/evidence/candidate-226b7fe8/npm-workshop-objects.json"],{cwd: new URL("../",import.meta.url)}):await readFile(resolve(input));
 const parent=JSON.parse(bytes),parentDigest=sha256(bytes);assert.equal(bytes.toString(),canonicalJson(parent));
-if(historical)assert.equal(parentDigest,workshopParent);else assert.equal(workshopInstalledPositions(parent).length,40);
+if(historical)assert.equal(parentDigest,workshopParent);else assert.equal(repairedWorkshopCases(bytes).length,40);
 const {a,lane}=historical?fiveOriginal("npm-workshop-objects",48122003415):workshopOriginal(parent.hosted.run,parent.hosted.job);
 assert.deepEqual([a.id,a.size_in_bytes,a.digest],[parent.hosted.upload,parent.hosted.bytes,parent.hosted.digest]);
 const v=process.env.GITHUB_SHA;if(!historical)assert.match(v,/^[a-f0-9]{40}$/u);

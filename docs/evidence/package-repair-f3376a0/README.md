@@ -13,6 +13,8 @@ node scripts/replay-candidate-workshop-objects.mjs --successor "$PRODUCT" \
 
 Keep results for this product separate from the [c601940 inventory](../successor-c601940/README.md). The source repair alone does not certify any previously counted downstream package on the new revision.
 
+The [successful repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/48958990920/job/150583544539) and [independent receipt](npm-workshop-objects-hosted.json) establish **40 installed host-object cases**: parameter, result, callback parameter and callback result on both routes across all five npm hosts. Both authoring routes shipped the same runtime, but distinct components. Run `node scripts/compare-package-repair-coverage.mjs` to separate cases verified only on the earlier product, only on the repair, on both, or on neither. The earlier compiler-only controls are also reported separately.
+
 ## Portable checked callbacks
 
 The portable producer builds the ordinary and reviewed projects twice for each of two suites: a callback that accepts and returns a checked record, and a callback with a checked scalar subtype. The checked-record boundary probe also inspects the runtime payload: the interval contains only its two data fields, with no proof field. Python, Ruby and Rust run the public caller and a separate boundary probe, then run both again after moving the application.

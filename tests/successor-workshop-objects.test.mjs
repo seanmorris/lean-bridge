@@ -8,6 +8,19 @@ import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs
 import {workshopFiles} from "../scripts/lib/candidate-workshop-objects.mjs";
 import {workshopInstalledPositions} from "../scripts/lib/successor-workshop-object-positions.mjs";
 import {workshopNamedVerifier} from "../scripts/lib/successor-workshop-origin.mjs";
+import {partitionRepairProgress,repairedWorkshopCases} from "../scripts/lib/workshop-package-repair-observations.mjs";
+
+test("the repaired Workshop receipt adds forty installed calls, without inheriting a predecessor's coverage",()=>{
+	const path="docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json";let bytes;
+	try
+	{bytes=readFileSync(new URL("../"+path,import.meta.url));}
+	catch(error)
+	{if(error.code!=="ENOENT")throw error;bytes=execFileSync("git",["show","HEAD:"+path]);}
+	const ids=repairedWorkshopCases(bytes);assert.equal(ids.length,40);
+	assert.throws(()=>repairedWorkshopCases(Buffer.concat([bytes,Buffer.from(" ")])));
+	assert.deepEqual(partitionRepairProgress(["old","shared"],["new","missing"],["shared","new"]),{installable: 4,verifiedOnRepair: 2,verifiedOnBoth: 1,earlierOnly: 1,repairOnly: 1,unverifiedOnBoth: 1,needsRepairedEvidence: 2});
+	assert.throws(()=>partitionRepairProgress(["old"],["new"],["unknown"]));assert.throws(()=>partitionRepairProgress(["old"],["new"],["new","new"]));
+});
 
 test("Workshop host objects need both named installs, real worker and mounted React results on each route",()=>{
 	const path="docs/evidence/candidate-226b7fe8/npm-workshop-objects.json";let bytes;

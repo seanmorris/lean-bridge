@@ -9,7 +9,7 @@ import {readFiveOriginal} from "./lib/candidate-five-origin.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {inspectWorkshopHandoff} from "./lib/candidate-workshop-handoff.mjs";
 import {workshopOriginal} from "./lib/successor-workshop-origin.mjs";
-import {workshopInstalledPositions} from "./lib/successor-workshop-object-positions.mjs";
+import {repairedWorkshopCases} from "./lib/workshop-package-repair-observations.mjs";
 import {checkSettlementSources,runWorkshopSettlement,workshopTaskInterface} from "./lib/successor-workshop-settlement.mjs";
 import {workshopSettlementPositions} from "./lib/successor-workshop-settlement-positions.mjs";
 
@@ -17,7 +17,7 @@ const [verifier,runId,jobId,checkout,parentPath,out,...extra]=process.argv.slice
 assert.match(verifier,/^[a-f0-9]{40}$/u);assert.ok([runId,jobId].every(s=>/^[1-9]\d*$/u.test(s)&&Number.isSafeInteger(Number(s))));
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),workshopPackageProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();await checkSettlementSources();
-const raw=await readFile(resolve(parentPath)),parent=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(parent));assert.equal(workshopInstalledPositions(parent).length,40);
+const raw=await readFile(resolve(parentPath)),parent=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(parent));assert.equal(repairedWorkshopCases(raw).length,40);
 assert.deepEqual(raw,execFileSync("git",["show",verifier+":docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json"],{cwd: new URL("../",import.meta.url),maxBuffer: 2<<20}));
 const run=Number(runId),job=Number(jobId),suite="workshop-delivery";
 const lane={run,job,verifier,workflow: "candidate-workshop-delivery.yml",tag: "unified-workshop-settlement",artifactProduct: workshopPackageProduct,only: suite,title: "Settle tasks through named Workshop installations in five hosts",setup: ["Check out the downstream verifier and callers","Check out the pinned consumer installation helpers","Install the pinned clients and browser engines"],execution: "Verify the original archives and execute the relocated clients",uploadStep: "Retain the client observations and original archive identities",requireSuccess: true,maxMiB: 4};
