@@ -586,6 +586,10 @@ node scripts/check-repaired-native-site-upload.mjs nested-records 49026836366 15
 
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49028087530/job/150805299381) built C and C++ SDKs for three kinds of closed signatures: generic, implicit-argument and instance-argument. In the [independent install](native-sites-specializations.json), the C program ran 2,016 checks and C++ ran 2,011 per author route. Each compiler also refused four unsupported names and compiled a valid caller afterward. The public results and the libraries selected after relocation match both hosted builds. This adds **12 installed positions**.
 
+## C and C++ scalar Subtypes
+
+The [scalar Subtype run](https://github.com/seanmorris/lean-bridge/actions/runs/49029205600/job/150808893170) qualifies direct parameters and returns on both author routes in C and C++. The [four independent SDK installs](native-sites-subtype-scalar.json) passed 4,049 checks in each C application and 4,047 in each C++ application, with the moved SDK selected even after reoccupying its old prefix. These **eight positions** do not cover a Subtype inside a record.
+
 ## Borrowed callbacks and returned closures
 
 The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.

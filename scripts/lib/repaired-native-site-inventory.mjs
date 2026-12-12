@@ -8,7 +8,9 @@ export const repairedNativeSitePins={
 	"nested-records":{receipt:"cf2747f4efabd8cf3fc0bfd8a07818d13bd6a1cb9b404d9ed7f2fd9da6cb6217",hosted:{
 		run:49026836366,job:150801243375,attempt:1,upload:16639612742,bytes:212236064,digest:"sha256:e5b81b926fe717a6fda0445377bb254d4c4787b683eefaa908bb7b0b4421be96",log:"a8973029c7cd681317a5bda0d78e3ef3c112b03ff53be93d29f685d3dca270ed"}},
 	specializations:{receipt:"2ed38e5e56e67d41cb629c679e8866a52693cbb418f9cd84fcd611405c4c15ca",hosted:{
-		run:49028087530,job:150805299381,attempt:1,upload:16639169359,bytes:211537912,digest:"sha256:8a8019d21618017fe8b1da439a7319230b58633468b3581acac940ed21acd9b2",log:"e54b314dd550fa9d1338b479f62ee2de88dd33bd40dde9a3c30f0a733505fd10"}}
+		run:49028087530,job:150805299381,attempt:1,upload:16639169359,bytes:211537912,digest:"sha256:8a8019d21618017fe8b1da439a7319230b58633468b3581acac940ed21acd9b2",log:"e54b314dd550fa9d1338b479f62ee2de88dd33bd40dde9a3c30f0a733505fd10"}},
+	"subtype-scalar":{receipt:"434433170e8ed4e57a86667c9bb825edfc846ea84b9fcce083a84c8e0a00eaf9",hosted:{
+		run:49029205600,job:150808893170,attempt:1,upload:16640084733,bytes:212083032,digest:"sha256:b0e979d1654de5fdb9b6d5fe338b1f371997fecf71257b8425df3f8680c3fe97",log:"06c6f5ea0bcecd94d52912e03515e2eca8b0ff7f26606fa116bc392b88db52a8"}}
 };
 export async function installedNativeSiteInventory(suite,raw,occupied)
 {
