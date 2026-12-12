@@ -542,6 +542,19 @@ node scripts/assemble-successor-direct-call-sites.mjs --repair "$scratch" "$scra
 ```
 
 
+## Nullable values in C, C++, Rust and WIT/WASI
+
+The systems HostNull check uses one Lean fixture and four downstream applications on each author route. The original callers distinguish a missing optional value from an explicit null, including inside a record and across callbacks. C, C++ and WIT applications use the published package's discovery files. The Rust application requests only `host-null-demo = "=1.0.0"` and resolves its dependency graph through an offline Cargo registry.
+
+The [historical Cargo controls](systems-null-cargo-controls.json) reproduce both earlier crates. They run the original Rust caller and distinguish absent, null, zero and `u32::MAX` before and after relocation, with the registry and sources removed. They do not qualify the repaired release.
+
+```sh
+node scripts/rehearse-systems-null-cargo.mjs "$scratch/host-null-cargo-controls.json"
+node scripts/run-candidate-systems-host-null.mjs "$PRODUCT" --preflight --repair
+```
+
+The repair workflow rebuilds both routes twice with caching disabled. Each installed application runs from two locations; the verifier also rebuilds stock CMake consumers and checks which shared libraries the relocated executables select. The additional Cargo check runs the same named installs and nested-null boundaries on the repaired crates.
+
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
 `NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.

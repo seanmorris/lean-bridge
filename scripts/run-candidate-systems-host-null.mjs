@@ -9,9 +9,11 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {installedNullPositions} from "./lib/candidate-npm-contracts.mjs";
 import {checkCorpusTap,corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkSystemsNullInputs} from "./lib/repaired-systems-null.mjs";
 
-const [checkout,destination,mode,...rest]=process.argv.slice(2);assert.ok(checkout && destination && !rest.length && (!mode || mode==="--successor"));
-const candidate=mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
+const [checkout,destination,mode,...rest]=process.argv.slice(2);assert.ok(checkout && destination && !rest.length && (!mode || mode==="--successor" || mode==="--repair"));
+const candidate=mode==="--repair"?workshopPackageProduct:mode?"c601940973e36c37c08b118f29538180f435b2ae":corpusCandidate;
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
@@ -27,6 +29,7 @@ for(const p of [file,runner,"scripts/check-host-null-systems-ci.mjs","tests/help
 	const b=git("show",candidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));inputs[p]=sha256(b);
 }
 assert.ok(git("show",candidate+":"+file).includes(Buffer.from('test("'+title+'"')));
+if(mode==="--repair")checkSystemsNullInputs(inputs);
 if(destination==="--preflight")
 {console.log("Authenticated the systems author, four original clients, exact test and package checker");process.exit(0);}
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);

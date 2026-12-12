@@ -1,0 +1,113 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "parent": "3684a6cc86bfc6f2ceeea4cf51a71bb5df77a32e3e79140a5414305b80049672",
+  "rows": {
+    "ordinary": {
+      "archive": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+      "bounds": "180ec27c868498440893443236293aab822495c02424ab50eae581664659e89c",
+      "executables": {
+        "bounds": "da2b8ea375c10db7f482cffdd828612b05a81bf330c24092fba05af5fb1e614b",
+        "consumer": "5f7bab2a6ec15b4f301ed4e509fe150c4183db99376db05f402383a24051d968"
+      },
+      "inner": "72a5830850ef50cd77b9458a9a6e6f8c8d813b97a24dad646329acbd7a19f63c",
+      "lock": "e2f5ffc3f0684dc10dda2b8cdf275e7ca0b76725360eff8e9833647bd4d90f46",
+      "manifest": "8984667f718d822d65e419d29f9e01481da1106a8981a01383980507078273bb",
+      "observations": [
+        {
+          "outputs": [
+            "host-null-rust:17\n",
+            "distinct:absent,null,0,4294967295\n"
+          ],
+          "relocated": false
+        },
+        {
+          "outputs": [
+            "host-null-rust:17\n",
+            "distinct:absent,null,0,4294967295\n"
+          ],
+          "relocated": true
+        }
+      ],
+      "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+      "resolution": {
+        "requested": [
+          "host-null-demo=1.0.0"
+        ],
+        "selected": {
+          "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+          "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "host-null-demo-1.0.0": "4243674f3400a621b16cc17e62d5ac85e723a8a48c9e6dbd6d5625c12f68a67f",
+          "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+          "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+          "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+        },
+        "source": "registry+https://github.com/rust-lang/crates.io-index"
+      },
+      "source": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+      "sourceRemoved": true
+    },
+    "reviewed": {
+      "archive": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+      "bounds": "180ec27c868498440893443236293aab822495c02424ab50eae581664659e89c",
+      "executables": {
+        "bounds": "2289ffe83c043644019890633b8a0d610c5f74dab92ad6b0e5b62769d9925a9e",
+        "consumer": "3a8ef62e59464136c77a167ea4429a62dc3a9d60fb2c89a4fa16a52de2dd4165"
+      },
+      "inner": "ba2dd2c937d9d48171e4a2709cdd2010616f3ae01bfbb7062d8db79c92d29242",
+      "lock": "2ad98a093a9f25767eec0bc5adcdf2050584930880838757aee37090e2402823",
+      "manifest": "8984667f718d822d65e419d29f9e01481da1106a8981a01383980507078273bb",
+      "observations": [
+        {
+          "outputs": [
+            "host-null-rust:17\n",
+            "distinct:absent,null,0,4294967295\n"
+          ],
+          "relocated": false
+        },
+        {
+          "outputs": [
+            "host-null-rust:17\n",
+            "distinct:absent,null,0,4294967295\n"
+          ],
+          "relocated": true
+        }
+      ],
+      "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+      "resolution": {
+        "requested": [
+          "host-null-demo=1.0.0"
+        ],
+        "selected": {
+          "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+          "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "host-null-demo-1.0.0": "0905bbd4d1f9d603f95abc9b0cc0a5af21f31f435d20fd657adc77f21f22e09b",
+          "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+          "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+          "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+        },
+        "source": "registry+https://github.com/rust-lang/crates.io-index"
+      },
+      "source": "bd35219a00bfd977bbf1dc7fef84aac73ed2a79f810064768979c4dd86f85419",
+      "sourceRemoved": true
+    }
+  },
+  "scope": "historical-host-null-named-cargo"
+}

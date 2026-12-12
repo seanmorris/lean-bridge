@@ -6,6 +6,8 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkCorpusTap,corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkSystemsNullInputs} from "./repaired-systems-null.mjs";
 import {checkFinVendor} from "./candidate-language-fin-archives.mjs";
 import {checkSystemsNullCalls,readSystemsNullPackage,systemsHostNull,systemsPositions} from "./candidate-systems-null-packages.mjs";
 
@@ -30,7 +32,7 @@ export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,exec
 	const candidate=release?.candidate??corpusCandidate,verifier=release?.verifier??systemsNullJob.verifier;
 	if(release)
 	{
-		assert.equal(candidate,"c601940973e36c37c08b118f29538180f435b2ae");assert.match(verifier,/^[a-f0-9]{40}$/u);
+		assert.ok(["c601940973e36c37c08b118f29538180f435b2ae",workshopPackageProduct].includes(candidate));assert.match(verifier,/^[a-f0-9]{40}$/u);
 	}
 	const load=p=>import(pathToFileURL(join(cwd,p)).href);
 	const {hostNullReviewedIr,hostNullArities,hostNullProjection}=await load("tests/helpers/host-null-fixture.mjs");
@@ -43,6 +45,7 @@ export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,exec
 	const authorNames=["HostNullDemo.lean","lakefile.toml","lean-toolchain","package.json"];
 	const sources=["tests/systems-host-null.test.mjs","scripts/run-host-null-systems-ci.sh","scripts/check-host-null-systems-ci.mjs","tests/helpers/host-null-fixture.mjs","tests/helpers/host-null-systems-installed.mjs","tests/helpers/type-corpus-rust.mjs","tests/helpers/copied-fixture-install.mjs","tests/helpers/fin-container-edge-closure.mjs",...Object.values(callers),...authorNames.map(n=>fixture+n)];
 	assert.deepEqual(c.inputs,Object.fromEntries(sources.map(p=>[p,sha256(blob(p))])));
+	if(candidate===workshopPackageProduct)checkSystemsNullInputs(c.inputs);
 	const config={schemaVersion: 1,modules: ["HostNullDemo"],hostProjections: [hostNullProjection],targets};
 	if(route==="ordinary") Object.assign(config,{arities: hostNullArities,exports: review.declarations.map(d=>d.source.declaration)});
 	const temp=await mkdtemp(join(tmpdir(),"lb-systems-null-author-"));let tree;
@@ -113,6 +116,7 @@ export async function checkSystemsNullRoute({root,route,cwd,blob,comparison,exec
 		{
 			const p=o.profile,n=p+"/consumer."+systemsHostNull[p].ext;files.push(n);assert.deepEqual(await readFile(join(dir,n)),blob(callers[p]));
 			checkSystemsNullCalls(o,p,c.inputs[callers[p]],receipt.packages.find(pkg=>pkg.target===systemsHostNull[p].target),data[p]);
+			if(candidate===workshopPackageProduct)assert.match(o.executableSha256,/^[0-9a-f]{64}$/u);
 		}
 		inventory.push(...files.map(n=>b.pass+"/"+n));observations.push(r.observations.map(o=>{const copy={...o};delete copy.packages;return copy;}));
 	}

@@ -8,6 +8,33 @@ import {pathToFileURL} from "node:url";
 import {observeOracleBuilds} from "../scripts/lib/candidate-oracle-handoff.mjs";
 import {systemsHostNull,systemsPositions} from "../scripts/lib/candidate-systems-null-packages.mjs";
 import {nullableStockPositions} from "../scripts/lib/successor-host-null.mjs";
+import {readFileSync} from "node:fs";
+import {checkNamedSystemsNullRust,checkSystemsNullInputs} from "../scripts/lib/repaired-systems-null.mjs";
+import {sha256} from "../src/capsule/node.mjs";
+
+test("stock Cargo selects the historical crate and distinguishes null from an absent optional value",()=>{
+	const raw=name=>readFileSync(new URL("../docs/evidence/"+name+".json",import.meta.url));
+	const previous=raw("successor-c601940/systems-host-null"),control=raw("package-repair-f3376a0/systems-null-cargo-controls");
+	assert.equal(sha256(control),"e829859e440e142cd6920c804bd20c42189b1fddfaa4d767bb551fe6b6ba38e0");
+	const old=JSON.parse(previous),r=JSON.parse(control);assert.deepEqual([r.scope,r.parent,r.candidate],["historical-host-null-named-cargo",sha256(previous),old.candidate]);
+	assert.deepEqual(Object.keys(r.rows).sort(),["ordinary","reviewed"]);
+	for(const [route,row] of Object.entries(r.rows))
+	{
+		const v=old.records[route],facts={...v.packages.rust,caller: v.local.direct.rust.caller,registry: v.facts.artifacts["dependency-handoff/rust-dependencies.tar.gz"]};
+		const check=item=>checkNamedSystemsNullRust(item,facts);check(row);
+		for(const change of [v=>{v.observations[1].outputs.pop();},v=>{v.resolution.requested=[];},v=>{v.archive=r.rows[route==="ordinary"?"reviewed":"ordinary"].archive;}])
+		{const bad=structuredClone(row);change(bad);assert.throws(()=>check(bad));}
+	}
+});
+
+test("the repaired null fixture changes two installer helpers, not its Lean author or four public callers",()=>{
+	const base=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/systems-host-null.json",import.meta.url))).report.rows[0].sources;
+	const installer="tests/helpers/copied-fixture-install.mjs",gate="tests/helpers/host-null-systems-installed.mjs";
+	const earlier={...base,[installer]: "625e746164ec27fab4cf42b95e82967a9fafabdc9623a3be30b28e540fcca83c"};
+	const repair={...earlier,[installer]: "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",[gate]: "7eb5e33d6f27cd39c63a3494658f97b4c766bacb72d34086105d13241b536a8b"};
+	checkSystemsNullInputs(earlier,true);checkSystemsNullInputs(repair);assert.throws(()=>checkSystemsNullInputs(earlier));
+	for(const path of Object.keys(repair))assert.throws(()=>checkSystemsNullInputs({...repair,[path]: "0".repeat(64)}));
+});
 
 test("cache bypass reaches only builds from the selected original nullable helper",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"nullable-observer-"));t.after(()=>rm(root,{recursive: true,force: true}));
