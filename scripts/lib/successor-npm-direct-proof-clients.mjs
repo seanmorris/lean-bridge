@@ -49,7 +49,7 @@ export async function inspectNamedDirectProof(opts)
 		try
 		{
 			const options={handoff,scratch,route: path,facts,load,lock,contractSuite: "direct-proof",contractCaller: inputs.caller};
-			const old=hosted?.rows.find(v=>v.route===route),clients=independent?await reinstallRecordClients(options,old,independent):hosted?await replayNamedSignatureConsumers(options,old.clients):await runDependentConsumers({...options,nodeOnly});
+			const old=hosted?.rows.find(v=>v.route===route),clients=independent?await reinstallRecordClients(options,old,independent,cwd):hosted?await replayNamedSignatureConsumers(options,old.clients):await runDependentConsumers({...options,nodeOnly});
 			const ts=clients.profiles["node-typescript"],js=clients.profiles["node-javascript"];
 			assert.deepEqual([clients.original,ts.sourceSha256,ts.resolved,js.observation],[inputs.sources.caller,inputs.sources.typed,js.resolved,report.node[0].result]);
 			if(!nodeOnly)for(const prior of report.browser.reports)for(const v of clients.profiles[prior.profile].browser.executions)

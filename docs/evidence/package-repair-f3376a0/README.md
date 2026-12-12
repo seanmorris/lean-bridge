@@ -727,6 +727,8 @@ Each replay installs the original packages by name for JavaScript, TypeScript, b
 
 The [independent direct-proof control](npm-direct-proof-install-control.json) reproduced the complete earlier client transcripts on both author routes. Vite, TypeScript and Playwright must be available at the versions in the product lockfile; the browser builders check the tool installation as well as the isolated consumer dependencies.
 
+The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.

@@ -1,5 +1,6 @@
 /** @file Match new five-host record installs with the same packages, public results and recovery phases from CI. */
 import assert from "node:assert/strict";
+import {isAbsolute} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {dependentBrowsers} from "./candidate-dependent-contract.mjs";
 import {runDependentConsumers} from "./candidate-dependent-install.mjs";
@@ -50,9 +51,13 @@ export function checkRecordClientTrace(hosted,trace)
  * @param options - Same stock install and original application arguments as the hosted consumer.
  * @param row - Authenticated record for this route in the uploaded package.
  * @param output - Separate collection of local evidence, never the original observation.
+ * @param productRoot - Clean checkout supplying the original application files and build tool.
  */
-export async function reinstallRecordClients(options,row,output)
+export async function reinstallRecordClients(options,row,output,productRoot)
 {
-	assert.ok(!Object.hasOwn(output,row.route));const local=await runDependentConsumers(options);
+	assert.ok(isAbsolute(productRoot)&&!Object.hasOwn(output,row.route));
+	const {installedBrowserCorpus}=await import("../../tests/helpers/type-corpus-browser.mjs");
+	const browserRun=opts=>installedBrowserCorpus({...opts,fixtureRepository: productRoot});
+	const local=await runDependentConsumers({...options,browserRun});
 	output[row.route]=compareRecordClients(row.clients,local);return row.clients;
 }

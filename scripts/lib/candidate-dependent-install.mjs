@@ -31,8 +31,9 @@ const caller=new URL("../../tests/fixtures/candidate-npm-consumers/direct-depend
  * @param options.contractSuite - Optional original nullable or optional-argument contract.
  * @param options.contractCaller - Unmodified public caller read from the exact product commit.
  * @param options.fieldOutcome - For a collection field suite, exact original JS result from both builds.
+ * @param [options.browserRun] - Independent browser driver; package manager and framework inputs still come from the candidate.
  */
-export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false,specialized=false,fin=false,lock,contractSuite,contractCaller,fieldOutcome})
+export async function runDependentConsumers({handoff,scratch,load,route,facts,nodeOnly = false,specialized=false,fin=false,lock,contractSuite,contractCaller,fieldOutcome,browserRun})
 {
 	assert.ok(!(fin && specialized));
 	const contracts={
@@ -109,7 +110,7 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 			validateObservation: (observation,phase)=>{check(observation,profile);phases.push({...phase,observation});}
 			, beforeInstallRemoval: ()=>verifyTree(root)
 		};
-		const {browser}=await browsers.installedBrowserCorpus({library: {npmModule: pkg},profile,root,framework,environment: clean(root),consumer});
+		const {browser}=await (browserRun??browsers.installedBrowserCorpus)({library: {npmModule: pkg},profile,root,framework,environment: clean(root),consumer});
 		profiles[profile]={browser,phases,...lock?{resolved}:{}};
 		checkDependentBrowserRun(profile,profiles[profile],facts,check);
 	}

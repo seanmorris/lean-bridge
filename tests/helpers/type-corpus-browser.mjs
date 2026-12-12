@@ -15,7 +15,6 @@ import { corpusBrowserSelection, validateCorpusObservation } from "./type-corpus
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
-const fixtures = join(repository, "tests/fixtures/type-corpus/consumers/browser");
 const base = "/corpus/nested/";
 const browserReadyTimeoutMs = 60_000;
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -118,7 +117,12 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 		{
 			const before = await page.locator("#result").textContent();
 			await page.locator("#rerun").click();
-			await page.waitForFunction(previous => document.querySelector("#result").textContent !== previous, before);
+			try
+			{
+				await page.waitForFunction(previous => document.querySelector("#result").textContent !== previous, before, { timeout: browserReadyTimeoutMs });
+			}
+			catch(cause)
+			{ throw new Error(`${engine}/${profile}/${variant}: rerun did not produce a new result`, { cause }); }
 			await ready(page);
 			assert.deepEqual(await observation(page, browser, validate, at("rerun")), first);
 			lifecycle = { rerun: true };
@@ -211,10 +215,12 @@ const checkPendingUnmount = async (browser, url, variant, validate, identity) =>
  * @param options.oracle - Fresh Lean results.
  * @param options.framework - Exact framework archives, when React is selected.
  * @param options.environment - Compiler-free consumer environment.
+ * @param [options.fixtureRepository] - Checkout supplying the original browser applications and locked build tool.
  * @param options.consumer - Optional package loader, an independent observation validator, which also receives each
  * observation's engine, variant and phase, and a hook run on the installation after bundling, before its removal.
  */
-export const installedBrowserCorpus = async ({ library, profile, root, oracle, framework, environment, consumer }) => {
+export const installedBrowserCorpus = async ({ library, profile, root, oracle, framework, environment, consumer, fixtureRepository = repository }) => {
+	const fixtures = join(fixtureRepository, "tests/fixtures/type-corpus/consumers/browser");
 	const validate = consumer?.validateObservation ?? (result => validateCorpusObservation(library, corpusCases(library), oracle, result));
 	const packageSource = consumer?.packageSource ?? `import request from "./request.json";\nexport { request };\nexport const loadApi = () => import(${JSON.stringify(library.npmModule)});\n`;
 	const requestedEngines = corpusBrowserSelection(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS);
@@ -240,7 +246,7 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 	for(const variant of variants)
 	{
 		const output = await processBuildRunner.capture({ command: process.execPath
-			, args: [join(repository, "tests/helpers/type-corpus-browser-build.mjs"), root, variant]
+			, args: [join(fixtureRepository, "tests/helpers/type-corpus-browser-build.mjs"), root, variant]
 			, cwd: root, env: environment, timeoutMs: 120_000 });
 		const deployment = JSON.parse(output.stdout);
 		assert.deepEqual(deployment.files.filter(file => file.path.endsWith(".wasm")).map(file => file.sha256).sort(), installedAssets.map(file => file.sha256).sort());

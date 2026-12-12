@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {readFile,readdir,realpath,writeFile} from "node:fs/promises";
+import {createRequire} from "node:module";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
@@ -25,8 +26,20 @@ const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),control?
 const inputs=await (nested?namedNestedInputs:namedDirectProofInputs)(blob),lock=JSON.parse(blob("package-lock.json")),load=p=>import(pathToFileURL(join(cwd,p)).href);
 const fingerprint=repair||control?checkRecordBuildInputs(suite,p=>git("rev-parse",candidate+":"+p).toString().trim()):null,independent=repair||control?{}:undefined;
 if(control)assert.equal(checkRecordBuildInputs(suite,p=>git("rev-parse",workshopPackageProduct+":"+p).toString().trim()),fingerprint);
+if(independent)
+{
+	const dir="tests/fixtures/type-corpus/consumers/browser/",apps=["plain.mjs","react.mjs","worker-main.mjs","worker.mjs"];
+	assert.deepEqual((await readdir(join(cwd,dir))).sort(),apps);
+	for(const name of ["tests/helpers/type-corpus-browser-build.mjs",...apps.map(n=>dir+n)])
+		assert.deepEqual(await readFile(join(cwd,name)),blob(name),name);
+}
 if(out==="--preflight")
 {console.log("Verified "+suite+" product and caller sources for "+verifier);process.exit(0);}
+if(independent)
+{
+	const require=createRequire(new URL("../tests/helpers/type-corpus-browser.mjs",import.meta.url));
+	for(const name of ["playwright","playwright-core"])assert.equal(require(name+"/package.json").version,lock.packages["node_modules/"+name].version);
+}
 const {a,finish}=openRetainedNpmSuite(lane,recordSuites.map(s=>recordLane(s,run,id,repair)),early);
 const {checked,keys,publicHash}=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async folder=>{
 	assert.deepEqual((await readdir(folder)).sort(),(nested?["by-name.json","records",...nestedCheckedRecordNpmRoutes]:["by-name.json","ordinary","reviewed"]).sort());

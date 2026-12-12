@@ -57,7 +57,7 @@ export async function inspectNamedNestedClients(opts)
 		try
 		{
 			const opts={handoff,scratch,route: path,facts,load,lock,contractSuite: suite,contractCaller: inputs.caller};
-			const old=hosted?.rows.find(v=>v.route===route),clients=independent?await reinstallRecordClients(opts,old,independent):hosted?await replayNamedSignatureConsumers(opts,old.clients):await runDependentConsumers({...opts,nodeOnly});
+			const old=hosted?.rows.find(v=>v.route===route),clients=independent?await reinstallRecordClients(opts,old,independent,cwd):hosted?await replayNamedSignatureConsumers(opts,old.clients):await runDependentConsumers({...opts,nodeOnly});
 			const t=clients.profiles["node-typescript"],js=clients.profiles["node-javascript"];
 			assert.deepEqual([clients.original,t.sourceSha256,t.resolved],[inputs.sources.caller,full?inputs.sources.full:inputs.sources.resultOnly,js.resolved]);
 			const row={route,accepted,build,typescript: t,positions: facts.positions,callers: report.callers,original: sha256(raw)};
