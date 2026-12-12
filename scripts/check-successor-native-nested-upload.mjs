@@ -20,4 +20,4 @@ const {a,events,log}=singleSuccessorUpload(lane),repo=fileURLToPath(new URL(".."
 const checked=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>unit?replayUnitUpload(root,events):effect?replayEffectUpload(effect,root,events,read):replayNestedSdk(root,events,read,suite));
 const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
 const result={scope,hosted,...checked},ids=unit?await verifiedUnitPositions(result):effect?verifiedEffectPositions(effect,result):await verifiedNestedSdkPositions(result,suite);
-await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log("Verified",ids.length,suite,"C and C++",suite.startsWith("fin-callback-")?"installed positions":"deployment positions");
+await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log("Verified",ids.length,suite,"C and C++",scope.startsWith("successor-installed-")?"installed positions":"deployment positions");

@@ -81,7 +81,7 @@ for(const [file,suite,category,run,positions] of [
 	, ["wit-recursive-sdk-hosted.json","wit-recursive-sdk","deployment",recursiveWitOrigin.run,verifiedRecursiveWitPositions]
 	, ["native-functions-hosted.json","c-cpp-wit-application-functions","installed",nativeFunctionsLane.run,verifiedNativeFunctionPositions]
 	, ["native-tariff-fields-hosted.json","c-cpp-wit-tariff-fields","installed",tariffLane.run,verifiedTariffPositions]
-	, ...["fin-callback-input","fin-callback-reply"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"installed",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
+	, ...["fin-callback-input","fin-callback-reply","recursive-field"].map(s=>["native-"+s+"-hosted.json","c-cpp-"+s,"installed",stockSdkReplaySpec(s).lane.run,r=>verifiedNestedSdkPositions(r,s)])
 	, ["native-defaults-hosted.json","c-cpp-wit-optional-parameters","installed",defaultsLane.run,verifiedDefaultsPositions]
 	, ["native-dependent-hosted.json","c-cpp-wit-dependent-signatures","installed",liveSdkLane.run,verifiedLiveSdkPositions]
 	, ["native-proof-sdk-hosted.json","c-cpp-wit-proof-erasure","deployment",proofSdkUploadSpec.lane.run,r=>verifiedDefaultsPositions(r,proofSdkUploadSpec)]

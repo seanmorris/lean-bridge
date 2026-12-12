@@ -11,6 +11,7 @@ import {checkSpecializationControls,inspectSpecializations,specializationSdkPosi
 import {containerSpec} from "./successor-native-container-sites.mjs";
 import {fixedFinSpec} from "./successor-fixed-fin-sdk.mjs";
 import {nativeFinCallbackSpec} from "./successor-native-fin-callbacks.mjs";
+import {nativeRecursiveFieldSpec} from "./successor-native-recursive-field.mjs";
 
 export const nestedSdkLane={
 	verifier: "cfe57d689e76d6f1c527d414bc8de7f912581922"
@@ -40,6 +41,12 @@ const finCallbacks={"fin-callback-input": [48919101660,150453480927],"fin-callba
 export function stockSdkReplaySpec(suite)
 {
 	if(suite==="nested-records")return {lane: nestedSdkLane,scope: "successor-stock-nested-records",trees: nestedTrees,label: "Nested SDK",inspect: inspectNestedSdk,positions: nestedDeploymentPositions};
+	if(suite==="recursive-field")
+	{
+		const {pins,inspect,positions}=nativeRecursiveFieldSpec;
+		const lane={...nestedSdkLane,verifier: "d54f6473eda2ac45d490cd7085bc807856534090",run: 48920800551,job: 150459229173,only: "native-recursive-field",tag: "unified-recursive-field",title: suite+" – stock pkg-config and CMake"};
+		return {lane,scope: "successor-installed-"+suite,trees: pins,label: suite+" SDK",inspect,positions};
+	}
 	if(Object.hasOwn(finCallbacks,suite))
 	{
 		const [run,job]=finCallbacks[suite],{pins,inspect,positions}=nativeFinCallbackSpec(suite);
