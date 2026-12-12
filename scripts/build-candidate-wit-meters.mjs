@@ -8,6 +8,7 @@ import {pathToFileURL} from "node:url";
 import {promisify} from "node:util";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {workshopProduct} from "./lib/wit-object-product.mjs";
+import {captureWitObjectBuild,objectTrees} from "./lib/repaired-wit-object-builds.mjs";
 
 const [checkout,output,mode,...extra]=process.argv.slice(2),product=workshopProduct(mode);
 assert.ok(checkout && output && !extra.length);
@@ -28,7 +29,7 @@ assert.equal(reviewedSha,"eda8afb87802fbd334660827ebadef9065e48cb9bc651b0663946a
 const historical=JSON.parse(await git("show",product+":docs/evidence/wit-host-record-20261126/reviewed.json"));
 assert.equal(historical.archiveSha256,"04ed46cb02350693cea7c43a136b745d9222c5dc8dfece6ae9f892d6b6d2d508");
 const rows={};
-await mkdir(dest);
+const preflight=output==="--preflight",captures={};if(!preflight)await mkdir(dest);else assert.equal(mode,"--repair");
 for(const route of ["peer","ordinary","reviewed"])
 {
 	const root=await mkdtemp(join(tmpdir(),"wit-meter-author-"));
@@ -56,9 +57,13 @@ for(const route of ["peer","ordinary","reviewed"])
 			await writeFile(cfgPath,canonicalJson(cfg));
 		}
 		const {sourceTreeSha256}=await inspectLeanProject(project);
+		if(mode==="--repair")assert.equal(sourceTreeSha256,objectTrees.meters[route]);
+		if(preflight)
+		{console.log(route+" verified original meter author: "+sourceTreeSha256);continue;}
+		let cli;
 		try
 		{
-			await run(process.execPath,[join(candidate,"scripts/lean-bridge.mjs"),"build","--project",project,"--target","wit-wasi","--output",out,"--json","--progress","none",...mode?["--no-cache"]:[]],{timeout: 1200000});
+			cli=await run(process.execPath,[join(candidate,"scripts/lean-bridge.mjs"),"build","--project",project,"--target","wit-wasi","--output",out,"--json","--progress","none",...mode?["--no-cache"]:[]],{timeout: 1200000,maxBuffer: 4<<20});
 		}
 		catch(error)
 		{
@@ -73,6 +78,7 @@ for(const route of ["peer","ordinary","reviewed"])
 		assert.equal(pkg.name,name);
 		assert.equal(receipt.source.treeSha256,sourceTreeSha256);
 		rows[route]={tree: sourceTreeSha256,configuration: sha256(await readFile(cfgPath)),receipt: result.receiptSha256,archive: pkg.artifacts[0].sha256};
+		if(mode==="--repair")captures[route]=await captureWitObjectBuild({suite: "meters",route,stdout: cli.stdout,project,out,row: rows[route]});
 		console.log(route,rows[route].archive);
 	}
 	finally
@@ -80,6 +86,8 @@ for(const route of ["peer","ordinary","reviewed"])
 		await rm(root,{recursive: true,force: true});
 	}
 }
+if(preflight)process.exit(0);
+if(mode==="--repair")await writeFile(join(dest,"build-captures.json"),canonicalJson(captures),{flag: "wx"});
 assert.notEqual(rows.ordinary.tree,rows.reviewed.tree);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
 await writeFile(join(dest,"author.json"),canonicalJson({candidate: product,profile: "native-wit-object-io-v1",historicalReview: {archive: historical.archiveSha256,sha256: reviewedSha},rows}),{flag: "wx"});
