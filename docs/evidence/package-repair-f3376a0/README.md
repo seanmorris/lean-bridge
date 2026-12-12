@@ -58,6 +58,8 @@ The optional `LEAN_BRIDGE_CHECKED_CONTROL_HOST` limits this historical rehearsal
 
 The independent verifier for the [repaired callback job](https://github.com/seanmorris/lean-bridge/actions/runs/48959911141/job/150586474639) requires all four successful uploads on the first attempt. For each suite it reopens the wheel, gem, crate and Cargo registry from both routes, checks the actual archive metadata, then installs each release again by name and runs its original and boundary callers before and after relocation. It compares the selected distributions, checksums and observed results, not the paths or binary hashes of the local interpreter installation. It does not compile Lean.
 
+The independent [checked-record receipt](portable-callback-checked-record.json) establishes 24 cases: checked records and their erased proof fields at callback inputs and returns, on both routes in Python, Ruby and Rust. The [scalar subtype receipt](portable-callback-subtype.json) establishes 12 more at those two callback positions. Both Python versions are required for every Python case; the second interpreter does not double the case count. Together with Workshop, the repair has 96 verified installed cases.
+
 ```sh
 node scripts/replay-candidate-portable-checked.mjs --successor "$PRODUCT" \
   "$LEAN_BRIDGE_FIN_SUITE" "$LEAN_BRIDGE_CALLBACK_REVIEW" "$OUTPUT"
