@@ -247,6 +247,7 @@ const checkInstalledDependentFin = async (t, selected, reviewed = false) => {
 		{
 			const dir = join(records, "build-" + attempt);
 			await mkdir(dir);
+			await saveLakeFile(dir, "roots.json", canonicalJson({author: sha256(directory), consumer: sha256(consumer)}));
 			for(const file of ["model.json", "binding-ir.json"])
 				await copyFile(join(outputRoot, "native/component", file), join(dir, file));
 			for(const file of ["DependentFin.lean", "lean-bridge.exports.json", ...(reviewed ? ["api.binding-ir.json"] : [])])
