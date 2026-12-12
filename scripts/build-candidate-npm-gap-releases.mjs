@@ -32,7 +32,14 @@ for(const project of module==="Gauge"?["Inspector","Gauge"]:[module])
 				if(preflight) continue;
 				console.log("Compiling "+project+" "+route+" "+pass);
 				try
-				{execFileSync(process.execPath,[join(cwd,"scripts/lean-bridge.mjs"),"build","--project",src,"--target","npm","--output",release,"--json","--progress","none",...repair?["--no-cache"]:[]],{cwd,timeout: 600000,env: {...process.env,LEAN_BRIDGE_BUILD_BACKEND: repair?"nix":"auto"}});}
+				{
+					const bytes=execFileSync(process.execPath,[join(cwd,"scripts/lean-bridge.mjs"),"build","--project",src,"--target","npm","--output",release,"--json","--progress","none",...repair?["--no-cache"]:[]],{cwd,timeout: 600000,env: {...process.env,LEAN_BRIDGE_BUILD_BACKEND: "auto"}});
+					if(repair)
+					{
+						const build=JSON.parse(bytes);assert.equal(build.cache.policy,"off");
+						assert.equal(build.result.backend,"pinned-author-sdk");
+					}
+				}
 				catch(error)
 				{console.error(String(error.stdout??"").slice(-4000));throw error;}
 				const set=join(dir,pass);await retainPackageSetEvidence(join(release,"packages/npm"),set);builds.push(await inspectGapArchive(set,project,route));
