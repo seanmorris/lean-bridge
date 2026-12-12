@@ -15,6 +15,7 @@ import {systemCorpusClaims} from "./successor-system-corpus.mjs";
 import {scriptedCorpusClaims,scriptedCorpusLane} from "./successor-scripted-corpus.mjs";
 import {managedPayloadPositions,managedUnitPositions} from "./successor-managed-field-witnesses.mjs";
 import {perlCorpusObservations,perlCorpusReceipts} from "./successor-perl-observations.mjs";
+import {successorPerlTariffPositions} from "./successor-perl-tariff.mjs";
 import {phpWasmInventory} from "./successor-php-wasm-observations.mjs";
 import {nativePhpInventory} from "./successor-native-php-inventory.mjs";
 import {npmSignatureInventory} from "./successor-npm-signature-inventory.mjs";
@@ -187,6 +188,9 @@ export async function successorMatrixObservations({folder,ledger,rows,gate,cover
 		for(const id of successorCollectionPositions(host,r))add(id,file);
 	}
 	const finFile="perl-fin-by-name-hosted.json",resolvedFin=await read(finFile,"056312e4799cbd762aab635cc42bdb3743942e83bb9a7e32a5f27bac3cf0e922");
+	const tariffFile="perl-tariff-hosted.json",tariff=await read(tariffFile,"036e6155c2f59ba58259f91349dec6a0762473401c984edfa7f1943d38a3f752");
+	assert.deepEqual([tariff.hosted.run,tariff.hosted.job],[48946665337,150543995443]);
+	for(const id of successorPerlTariffPositions(tariff))add(id,tariffFile);
 	for(const id of resolvedFinPositions(resolvedFin,await read("perl-fin-replies-hosted.json",parentFinReceipt)))
 	{assert.ok(refs.has(id));add(id,finFile);}
 	const directFile="direct-callable-sites.json",direct=await read(directFile,"7aa077c3956268007445f72d724a81aff27ce1f8a70e95ac39bc907554b061b0");

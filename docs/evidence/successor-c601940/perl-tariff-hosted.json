@@ -1,0 +1,1105 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "clients": {
+    "tariff-application.pl": "ccd34a6dc536c0fdf893af6e93d4627fcb9d7350aa46d7d39dffcf156eed9ca4",
+    "tariff-fields.pl": "590c3d40923a79ebc9e64a89c8084ed8826f7c2f679f43a3e89312f2aaebcbad",
+    "tariff-host-fields.pl": "cd19b3b06a412a0d79d3044a320a3a09682635c32ac197cceb5a916f9e50b7fc",
+    "tariff-incoming-observer.pl": "c401c9bab981353379f87d7ba8ff93d5f83ea274d68961a4f42c4a0e44c674b3",
+    "tariff-incoming.pl": "aa95ebef1d5332a68f6f7cb3b96c4c65c2821fa368e03a28290be229b4ffed0f"
+  },
+  "comparison": "9db3b814e75f7107336d3f5146db05c5b905cce1c8ac4fb3fb4f2518762b08d9",
+  "directTickets": {
+    "ordinary": {
+      "make": "lean:Owned.newTicket",
+      "resource": "lean:Owned.Ticket",
+      "serial": "lean:Owned.ticketSerial"
+    },
+    "reviewed": {
+      "make": "lean:Owned.newTicket",
+      "resource": "lean:Owned.Ticket",
+      "serial": "lean:Owned.ticketSerial"
+    }
+  },
+  "facts": {
+    "ordinary": {
+      "detail": {
+        "ir": "c1af584186a6f1377dfad779280bff0cd2fd39af61122299f690234c82deee66",
+        "loader": "46208cc6f7c82145c5789a55e9f7620e08bfcbbade5bc355107f146e13449044",
+        "model": "a0d39c7b94ebc6c3aa94e48b4899e4c4b4dd89c04860a9d7d634a64c80cc7583",
+        "sites": {
+          "application": {
+            "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+            "function": "bridge:Callbackc76efe1884eeff08ff2b",
+            "pass": "lean:Owned.passApplicationQuote",
+            "placements": [
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "visit": "lean:Owned.visitApplicationQuote",
+            "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+          },
+          "incoming": {
+            "closure": "bridge:Callbackc76efe1884eeff08ff2b",
+            "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+          },
+          "ticket": "lean:Owned.Ticket"
+        }
+      },
+      "identity": {
+        "config": "55084263970a895a7a894602e4ae4a6dadfe6dd4ac1421ab29a9d38788e5a612",
+        "lean": "3a003118d53fc5f9b71eaa3546ba77ac862299e2a6ee59e985cffc3dbd9ff8cc",
+        "review": null,
+        "tree": "17ac978ba3fc42921da838be3bf12921833a55d4acd040f9ddbb9df9b358b13b"
+      },
+      "packages": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "manifest": "08a5a21bbc77f8d3e84dc58744ce146f90259730784481cb62971056fd48254a"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad"
+        }
+      },
+      "receipt": "1d947b40013b4b7e84a2b13667d7b727a533c8c22b3b75d23160113f67d93b5d"
+    },
+    "reviewed": {
+      "detail": {
+        "ir": "21e30824b53d25c38d59375bcc32e088d394e77ec54c704f5a62b3f3351f7079",
+        "loader": "e66a36face8c07cefda5c8b4b271e7d8daf4deca559d47338159713b0c0ac0f6",
+        "model": "b1cd5275718f082aaf1615721b092aa57df907f9f054e37ca8695d71c11b5096",
+        "sites": {
+          "application": {
+            "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+            "function": "bridge:Callbackc76efe1884eeff08ff2b",
+            "pass": "lean:Owned.passApplicationQuote",
+            "placements": [
+              "callback/result",
+              "callback/callback-parameter",
+              "callback/callback-result"
+            ],
+            "visit": "lean:Owned.visitApplicationQuote",
+            "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+          },
+          "incoming": {
+            "closure": "bridge:Callbackc76efe1884eeff08ff2b",
+            "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+          },
+          "ticket": "lean:Owned.Ticket"
+        }
+      },
+      "identity": {
+        "config": "9fe63971f78ebc77c1a6b8d4607fb4b2476670b54d726ec8c55259dbb9093a1a",
+        "lean": "3a003118d53fc5f9b71eaa3546ba77ac862299e2a6ee59e985cffc3dbd9ff8cc",
+        "review": "853fe63fb1e602f6f82acfb6cdf6787beecc4a564664f2ee7eb3191f9d9b7485",
+        "tree": "c411bcc1be122abc6635358e36bed5f33aaa27193d9d4f3cc2f19e201aa4af71"
+      },
+      "packages": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "manifest": "150d89c5cf53b0a5e97e26225798447aa7865c5e83a6c700f12894e92f97179a"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad"
+        }
+      },
+      "receipt": "b2edcb62fd631c5f5707c8f23306d3f24a19346b99daf09564c8e13743a88de6"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 150543995443,
+    "run": 48946665337,
+    "uploads": {
+      "control": {
+        "bytes": 257142,
+        "digest": "sha256:d82829398b40d3c6db2f17329333a2fa05aca7ddf0be7a1f28bcc7bfa9e5260f",
+        "upload": 16605698722
+      },
+      "first-ordinary": {
+        "bytes": 54633086,
+        "digest": "sha256:470256ddd274ef46850b222527ddff98294e93ec8670c3a93174bbe3374a1e04",
+        "upload": 16605214420
+      },
+      "first-reviewed": {
+        "bytes": 54635926,
+        "digest": "sha256:c17101091fdfff022d91dcdec1f23226f82bb447a0ad260ea49186c311af3d35",
+        "upload": 16605174638
+      }
+    }
+  },
+  "log": "a490f7d2e47958d5f2a8f3cd4684d62f322d7cd0b44819cf61f21b331f041450",
+  "observations": [
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "1f66521a63dc833bf58b439c73a96e3a2cca6e9c854a00ffe0ae8f08cf59c7d8",
+      "files": "ffe29aac3b2da479369cab1ba04a770070f1b17116fb41f068f006c73915da22",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "694b95a7598ca8c5a059ff64fa89c1a49ea7b0a87877f2b3fc9065c54c4082d0",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "256609b7f75050629eb9fccbe520493f54b7f17222cd7a12ca1548aec98b9e1c",
+          "trace": "5f4e6b90a04f0250847171a75b47bbe6142d5cc8882c7e340214edb38d47edaa"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+          "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "2437b77d4568f0ac1d195e70cc7bd522f9e632abd4d0178c480ce19266cebfd0",
+      "files": "1a449e8fca2ef0b6f77681b1ff26e255e1e9423870637b19e3dbff3bcb144a70",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "e84dce0b0760ab87aebe2178c49e2824eaca62d3168230c3a259bcdb36a8ea98",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "383023c8b44a89543118bf6608a1be6820a2cccea21bdfc40e6b3e6423fd69b1",
+          "trace": "b31b7af2ff100a391b313a0a83c788bec0034125e4c76e1ff0108e3acbbc4bbc"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+          "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "04a74a0f54f0bc0f53d9641bb1d7bb38fa8e8d2640872d807cb91ee6b428035f",
+      "files": "161628d7e59d97bf4e2c690dd42a453c4e45ecdc28b9209ce36b9d9cbb46f8f0",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "29f0f9cefa336f2360c225f41290b756b50d2bd6742842d2d3ffd30a8046930b",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "8d28efc1c269ab308d6ea989fcd73abf02d7e064141e35697a2be0d5c68f0170",
+          "trace": "0cb820aaf8def06d4af5ed83d6bb9403d9ed4ca4b70851f5ae3242231afb1e0c"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+          "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "4fbb50fa502572f846b280ce9b514076a276acd6cb6d5e5a92921412a0b1f175",
+      "files": "c2de67fec79c69b0e0fc58c3e4f0e27fe617f0b97a0e72960fc653a69bbbb0bf",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "ad5d9657b1c2accdfb69ecba3ba59c9b6ff46d44633f7c722053903b0a5433f4",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "bd326b9e63051538c62236f7a13435979e459082c369d29042915c2a255259aa",
+          "trace": "87d27fc8606854be07f70be9da3eb9fc9b64fd9429eb11307a7e9b7b01bae4d0"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+          "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "e726d51e216595fbb834d3fa2019e83ca824ec0f322b0bc8d84e663126d3bf42",
+      "files": "baced6b18927174ceb215f64a54d7d6e72f92882a50a740f97be7d340a93c569",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "b616af0fb0563a674dcf71f266d6f178e857d4832bb6320cd9abfc46c9d33ffc",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "6d0d2e8c1cb0f398138d382ebf219a0b4ac3b9326bd3d6beddfc39bf3c2fb2fd",
+          "trace": "83a3482437b3043313e45d2fea7ef2b3e10d83f0606cf430a9aeca23d9f790dc"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+          "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "9837fa872f39728e5b511f06cd99210ef3ae7046561ded23be2d9620e729e592",
+      "files": "2ff3b928eef23bca67ce97c560e5ce94ea5673f38fb5c31c5360d8803aceef82",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "025ac2127030978a237920fd056209539e84be369cce2f9bd951d3197fbf4a83",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "f250bfb505b7a4817c5f1ecb7bb32298eb0d9892fed3057697de97c69ff79aee",
+          "trace": "53f9ffaa113bdee0c6d8c233811b4ee16d1059bbf3fc26f3718c962d968b7d17"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+          "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "bad2b3644b2df678cd7e6c2cba78d2372ff1da1d2baeeae1f29358e43a257ece",
+      "files": "6fa882bfaefaa1996e5dff9f7e38e35f32fdb75f62bc771bbacc08650c8271d9",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "026ee331cbf31b7a5908944c2fed7f0aa900e86a7fc4cfa6662074f55e1d6d8c",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "23022332f32d8f81124c21b16f589651c13220ff9d5e1648b0c67f4f3717311a",
+          "trace": "2331c98524c63fa43453203185ee54c180e38215191783b4377ec029af73be94"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+          "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "6494bf9342478dc79bb8d68404213a03da0af4183152113a4327bb32e78a634b",
+      "files": "d39b7c0b6cb4bac96b76c94f73da748301940e0a23e69180739cd98f3db51a72",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "ef3ae4220deb01fa838bcc6380f2b1bc293899f5d8184758a9642ecfed18f795",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "808cfb1cc4e463733422116f0c88ab0912bf9c32209edc67786697a6c0a86971",
+          "trace": "d87cc1b915e3341d230ea206e5c23d13ce3adf5b57098ff0a30aa4ca8dc176f2"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+          "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "930126ebbe9035b26ed7c8189e1017bfab1f3c1390770af3a0a645c5ba3dbd2d",
+      "files": "a7cd4438a480e8b6d825e8f341b950d0a2d879d88d3e360ab184d9914caca2ed",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "61fc153a328585d3ffca5d05958b51cc99fe1d17f1e5fb37b130af3e2649421f",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "164e9e85370199914e88f8f9f871af40de2c600f2c6d83d76a989ee630095fc4",
+          "trace": "768f12f65365e0e0532e3b705c349b8c4bc4a4e984e4bdc6598b685b754839bc"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+          "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "c700df144f1c6e61c7cef60ec90d5aa436a2d634b25b6d033881ecac7fd869ae",
+      "files": "7ec14af2db075f9f3d126d95abcea38126f7ba024f0979f6507aa616c729bb1c",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "2cd543315c7b5267f2a461647bc44cd7835755f51e340de15c9aaa03d7e5de04",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "5cf0bfe2940801c13e2329c3cafa36773cfbfd6422b16e2f0172521328968ad4",
+          "trace": "7018a297fe4610d22c894b27588d200c385f23aa8c7f40851155f2207748a71f"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+          "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "a7e411d832d0c067f9fc5359d888855dbffd2344b5c053af53652a04bc8190ce",
+      "files": "baff86fe50806dcc9261df989cd967888676209eb358a3c7426e4fc9cad5627f",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "4ce9c4e7c7a6eb10f658af9b45662a48c48aa4ae1281a2a186e9f38632bd749b",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "fb5d8c9a4f4b02fced0d9f0c92d1cf1960ee46d7cc8e63d1252c259c337add86",
+          "trace": "ef2aa5d36d761f26d2f7dd1538153dea5c9136db317169d0db1df33343742c06"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+          "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "5561e248d39f9015220b3d1cec892e0a82a512e9f975045ae89fec1485d6789d",
+      "files": "f4eba3b7529439af16dfabe0dd0fed78966f96c510073dcf456e0b169c078b0c",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "9013577a96cb7f1cb0ac654930083e8c6dab2470a74fa96b02dbf4ba9df46f44",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "bb6558c5aec127ea29b6c78b65f8a2d569c8b4e28ab3fa51cfd8c3df7faf76f7",
+          "trace": "00d02765f4218680c4cd2948420b77c3d0890cbc36af7c1f0a981fc3162718b0"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+          "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "7fd0f119879adce77f6c5b820b17c10b6fe36376a4cd54d31fe4ca52cc2ea90b",
+      "files": "2050f909c13649d2bd8568de5e6120a556db24598045b578f88161cf3e68c460",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "0abb35169e63a10f9b9935de9c202e280d265e295d8be70a39c2feab020f048c",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "bfcd9452bf7a6c0652e4652efa7288894a88a3c385a1803d5ea2762c3e64faee",
+          "trace": "2060ef29a40f48e6dd348a9e05696ac7db0b4f992d1bf0a50c68354b6865b6bf"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+          "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "8b337d69d25c444f0bb4eff711dde6c487834bb39afc33058dac4d07d3edf006",
+      "files": "482ca911cdf4b62f8c206990e9980bb3bdf8110d9d9c37a67ab5287b676af02f",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "36aa57d62f32ea658231961ec2cb959998333dcdd45fe4230453a94e3a19599c",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "3df153d9d8902e5212b328169f2ad99e24aa83316191ae9bbe28012ab664cd9b",
+          "trace": "d141a0be11a68d24157f1270753531e194cc4d47c406e9fa883af522513634eb"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+          "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "858157c32964a41c9fd2f5869964ddaf0d5e0bde7b8c0d734ca26fce629b3fe6",
+      "files": "8f462a7106b8ba0cccc44ed7cab3b4324f3530dea46fbeeb7c05e1dc85a1ab65",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "prebuilt-only",
+      "pass": "first",
+      "report": "d5f9a32287c5ab33bb7b07eeba0b320440fe7bd32adf1fd0ebf47cb607fe500a",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "a932eccdab06c44f88feadc8220330bc9f3c57ce341742714a65fa54af4f8741",
+          "trace": "a7823b23f034b9d54c84fe94ea3a8957b5862ef3bb4b348af1b73db6f783d748"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+          "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "d4564f852ef7612ce9ed797d2f1e17cdd72329b6240d6d8ac3170c7071630cd0",
+      "files": "5da2fa1a718e74f6365e1f81fd792cfb37a84ae2302f833cfa2c4cb19edb04a1",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "build-xs",
+      "pass": "first",
+      "report": "f1a1480d8048f47f4bf5633b70bde7d835d90338e77a03298272e0d4537904da",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "92989f9913b6f7d65a5373e092f0568e728d11bc01f060a79e746dc996808a94",
+          "trace": "0d83992aefdc384a04e78b378312989c8c175ccad9599ee027cc3806af80d640"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+          "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "1f66521a63dc833bf58b439c73a96e3a2cca6e9c854a00ffe0ae8f08cf59c7d8",
+      "files": "d9d48474a469942b69cd46f6dbb6472925bf3c83bfa30ded1df596fe7f91c21b",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "28e259e55408c63a6e31216aa531e8f695cf2efbebeda5beaabffd17d8387ab2",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "256609b7f75050629eb9fccbe520493f54b7f17222cd7a12ca1548aec98b9e1c",
+          "trace": "5f4e6b90a04f0250847171a75b47bbe6142d5cc8882c7e340214edb38d47edaa"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+          "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "2437b77d4568f0ac1d195e70cc7bd522f9e632abd4d0178c480ce19266cebfd0",
+      "files": "da898adfc5e5dad3df40ff1d8b12dc8825b40af9863f9e96d117aef809bea974",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "01d7cfbe76f088838801bd945ac7fa1c0aaf8fe0868c5c9419415efd6d0d9fec",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "383023c8b44a89543118bf6608a1be6820a2cccea21bdfc40e6b3e6423fd69b1",
+          "trace": "b31b7af2ff100a391b313a0a83c788bec0034125e4c76e1ff0108e3acbbc4bbc"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+          "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "04a74a0f54f0bc0f53d9641bb1d7bb38fa8e8d2640872d807cb91ee6b428035f",
+      "files": "2c6b1c0fda34afae84b9f682876728327f50b7d0fe185c6c244e7cff0097ccf5",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "b374720419f7d0dbc1a482abdf45634d851199a491c894d0c731220b8cbfe7c9",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "8d28efc1c269ab308d6ea989fcd73abf02d7e064141e35697a2be0d5c68f0170",
+          "trace": "0cb820aaf8def06d4af5ed83d6bb9403d9ed4ca4b70851f5ae3242231afb1e0c"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+          "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "4fbb50fa502572f846b280ce9b514076a276acd6cb6d5e5a92921412a0b1f175",
+      "files": "5a8a5779bc526bac0686ba354c24471e8c66e0ab6727c8157e8cfac4240355d3",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "a6e2941a8d2e7a335af5e4fcfb080b6de788b13cc866eb79af4d36adc3c82c54",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "bd326b9e63051538c62236f7a13435979e459082c369d29042915c2a255259aa",
+          "trace": "87d27fc8606854be07f70be9da3eb9fc9b64fd9429eb11307a7e9b7b01bae4d0"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+          "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "e726d51e216595fbb834d3fa2019e83ca824ec0f322b0bc8d84e663126d3bf42",
+      "files": "3dfc866ca310a48d124ca3cebf1630ce2ab75ec4b4009bc948aa14de9db38867",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "bdc8fcb57a921ee2f66255bb618c65c138e2500ae7ffbe74055c6adc24a3941c",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "6d0d2e8c1cb0f398138d382ebf219a0b4ac3b9326bd3d6beddfc39bf3c2fb2fd",
+          "trace": "83a3482437b3043313e45d2fea7ef2b3e10d83f0606cf430a9aeca23d9f790dc"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+          "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "9837fa872f39728e5b511f06cd99210ef3ae7046561ded23be2d9620e729e592",
+      "files": "2a003c02b4c781b2b9be0ab7d5393c52d5179721c4c8abc8a4623390a3852053",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "3bf1df064af251a836e96cf2f07a12d4869f44aea60e5aeb8ab47b364e43e567",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "f250bfb505b7a4817c5f1ecb7bb32298eb0d9892fed3057697de97c69ff79aee",
+          "trace": "53f9ffaa113bdee0c6d8c233811b4ee16d1059bbf3fc26f3718c962d968b7d17"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+          "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "bad2b3644b2df678cd7e6c2cba78d2372ff1da1d2baeeae1f29358e43a257ece",
+      "files": "fec3ab20e9e4e57e221cc3ac7a71975bc6b6a99b7357de3e1d77e869f49b2e75",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "ca2dd07f59df79f715d41543e1f02746fa239d766491fd00c1e53f97eaa4f22d",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "prebuilt-xs",
+          "receipt": "23022332f32d8f81124c21b16f589651c13220ff9d5e1648b0c67f4f3717311a",
+          "trace": "2331c98524c63fa43453203185ee54c180e38215191783b4377ec029af73be94"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+          "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "6494bf9342478dc79bb8d68404213a03da0af4183152113a4327bb32e78a634b",
+      "files": "db3cb32419bde8e83999448f2dd65b724d78dad5330488da021ceef5b8cab5b1",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "d721867a4806b151dfa19c0c7634561765b04bf22de38651643cde66e210112f",
+      "resolution": "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2",
+      "route": "ordinary",
+      "traces": {
+        "component": {
+          "archive": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+          "operation": "generated-xs-only",
+          "receipt": "808cfb1cc4e463733422116f0c88ab0912bf9c32209edc67786697a6c0a86971",
+          "trace": "d87cc1b915e3341d230ea206e5c23d13ce3adf5b57098ff0a30aa4ca8dc176f2"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+          "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "930126ebbe9035b26ed7c8189e1017bfab1f3c1390770af3a0a645c5ba3dbd2d",
+      "files": "964e62342e41c252ebde93b90c10bd95fbd167d79cbb6ad22d688c9ff6da4767",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "b2ebc86e8a2e4a94b37afeea2a2181c831cdfc0180cb480a9e9174eb6bc2e156",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "164e9e85370199914e88f8f9f871af40de2c600f2c6d83d76a989ee630095fc4",
+          "trace": "768f12f65365e0e0532e3b705c349b8c4bc4a4e984e4bdc6598b685b754839bc"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+          "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-threaded",
+      "execution": "c700df144f1c6e61c7cef60ec90d5aa436a2d634b25b6d033881ecac7fd869ae",
+      "files": "a1b13ac6d49d0163f119dcede3b06805627ee8267451519b69a4ee8ba57e3a27",
+      "interpreter": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "c6d80f24487cda9b0337ec45bfa388c5f36b554d1f4253c0452365b039e85310",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "5cf0bfe2940801c13e2329c3cafa36773cfbfd6422b16e2f0172521328968ad4",
+          "trace": "7018a297fe4610d22c894b27588d200c385f23aa8c7f40851155f2207748a71f"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+          "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "a7e411d832d0c067f9fc5359d888855dbffd2344b5c053af53652a04bc8190ce",
+      "files": "ca7d613af522f28072121d32b36ca004e925de38454b17059e0f8eb74728e714",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "efe96471e2f0b7f6c31e9e436e38815d795366db7986f2e9138da2d7c596bfd9",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "fb5d8c9a4f4b02fced0d9f0c92d1cf1960ee46d7cc8e63d1252c259c337add86",
+          "trace": "ef2aa5d36d761f26d2f7dd1538153dea5c9136db317169d0db1df33343742c06"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+          "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+        }
+      }
+    },
+    {
+      "configuration": "5.36.3-unthreaded",
+      "execution": "5561e248d39f9015220b3d1cec892e0a82a512e9f975045ae89fec1485d6789d",
+      "files": "1b0acb12d3e4287deb68696a9cb16ce62e9a61ab59a7145e886bf5b2b29fd1a6",
+      "interpreter": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "6f54f278ab3ed00ecd873b7e99a2bcd2fd2d495979ef50160ad22dbc1e5993d5",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "bb6558c5aec127ea29b6c78b65f8a2d569c8b4e28ab3fa51cfd8c3df7faf76f7",
+          "trace": "00d02765f4218680c4cd2948420b77c3d0890cbc36af7c1f0a981fc3162718b0"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+          "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "7fd0f119879adce77f6c5b820b17c10b6fe36376a4cd54d31fe4ca52cc2ea90b",
+      "files": "209d3d3ff0679618356ef6c468dd148a96f819f1b193a0008a569077f10d74ce",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "100fe7f750788044ef72584826906bfcb2ef5fe928f521f51c5ecefd7f6bc150",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "bfcd9452bf7a6c0652e4652efa7288894a88a3c385a1803d5ea2762c3e64faee",
+          "trace": "2060ef29a40f48e6dd348a9e05696ac7db0b4f992d1bf0a50c68354b6865b6bf"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+          "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-threaded",
+      "execution": "8b337d69d25c444f0bb4eff711dde6c487834bb39afc33058dac4d07d3edf006",
+      "files": "ae2789cdeded37eacdf9e20b7a97e9cf8a99c3579efec727070ec7f5d1085453",
+      "interpreter": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "e93159717ddaf167d550edae85dfde21396393b5a878f41cd69b402de762e72a",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "3df153d9d8902e5212b328169f2ad99e24aa83316191ae9bbe28012ab664cd9b",
+          "trace": "d141a0be11a68d24157f1270753531e194cc4d47c406e9fa883af522513634eb"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+          "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "858157c32964a41c9fd2f5869964ddaf0d5e0bde7b8c0d734ca26fce629b3fe6",
+      "files": "9f195732b14da1f1a9bb21ef8a56fed47e0469df1006b91fd085fc729f697ff6",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "prebuilt-only",
+      "pass": "second",
+      "report": "f6baab4996e5253bf00769a7295f2c47c4baadfd6b89b7519ec9229446bdfb12",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "prebuilt-xs",
+          "receipt": "a932eccdab06c44f88feadc8220330bc9f3c57ce341742714a65fa54af4f8741",
+          "trace": "a7823b23f034b9d54c84fe94ea3a8957b5862ef3bb4b348af1b73db6f783d748"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+          "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+        }
+      }
+    },
+    {
+      "configuration": "5.38.2-unthreaded",
+      "execution": "d4564f852ef7612ce9ed797d2f1e17cdd72329b6240d6d8ac3170c7071630cd0",
+      "files": "522f0313a4949c455bc9e3c90cef4219f56911e11d0300498576ad47e42c007a",
+      "interpreter": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+      "mode": "build-xs",
+      "pass": "second",
+      "report": "5fb5e205cdd961a6e2c37f0103309a3657c96c96df651d15372de5a4fcc177e8",
+      "resolution": "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf",
+      "route": "reviewed",
+      "traces": {
+        "component": {
+          "archive": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+          "operation": "generated-xs-only",
+          "receipt": "92989f9913b6f7d65a5373e092f0568e728d11bc01f060a79e746dc996808a94",
+          "trace": "0d83992aefdc384a04e78b378312989c8c175ccad9599ee027cc3806af80d640"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+          "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+        }
+      }
+    }
+  ],
+  "resolver": {
+    "packages": {
+      "ordinary": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 3206947,
+              "path": "archives/LeanBridge-TariffQuotes-0.001.tar.gz",
+              "sha256": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-TariffQuotes",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.001"
+        }
+      ],
+      "reviewed": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 3209787,
+              "path": "archives/LeanBridge-TariffQuotes-0.001.tar.gz",
+              "sha256": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-TariffQuotes",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.001"
+        }
+      ]
+    },
+    "reports": {
+      "7bc47a3071e92064e9276e8638444e5e9c8e16161998a17779f5e5aedd2e37f2": {
+        "entries": [
+          {
+            "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "module": "LeanBridge::Runtime",
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "role": "runtime",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+          },
+          {
+            "dist": "LeanBridge-TariffQuotes-0.001",
+            "file": "L/LB/LBRIDGE/LeanBridge-TariffQuotes-0.001.tar.gz",
+            "module": "LeanBridge::TariffQuotes",
+            "path": "archives/LeanBridge-TariffQuotes-0.001.tar.gz",
+            "role": "component",
+            "sha256": "e67799af2af016c13e1126786fe8c929d9e414b6f844665f42e6bd214d41036e",
+            "version": "0.001"
+          }
+        ],
+        "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+        "index": "39f9ba6b5f5aba36e19d40a6cb8c10773fed561f22a654d87405896327f8957b",
+        "installed": [
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-TariffQuotes-0.001"
+        ],
+        "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "output": "--> Working on LeanBridge::TariffQuotes\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-TariffQuotes-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-TariffQuotes-0.001 ... OK\nBuilding and testing LeanBridge-TariffQuotes-0.001 ... OK\nSuccessfully installed LeanBridge-TariffQuotes-0.001\n2 distributions installed\n",
+        "requested": [
+          "LeanBridge::TariffQuotes"
+        ],
+        "source": "e69b6032be2dfe7e02835d689291b288fb9232dc232e281a6ab99bcd41be5f65"
+      },
+      "d530cbdd756f4629ac63e567aa44767f09779f6d04d6ecbe1cce57a8e2bf8ecf": {
+        "entries": [
+          {
+            "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "module": "LeanBridge::Runtime",
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "role": "runtime",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+          },
+          {
+            "dist": "LeanBridge-TariffQuotes-0.001",
+            "file": "L/LB/LBRIDGE/LeanBridge-TariffQuotes-0.001.tar.gz",
+            "module": "LeanBridge::TariffQuotes",
+            "path": "archives/LeanBridge-TariffQuotes-0.001.tar.gz",
+            "role": "component",
+            "sha256": "cc4d0c6b804fa5bcf13e5a0f48f6e7d55dee1b1730496e46d96b6e972bd7991b",
+            "version": "0.001"
+          }
+        ],
+        "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+        "index": "39f9ba6b5f5aba36e19d40a6cb8c10773fed561f22a654d87405896327f8957b",
+        "installed": [
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-TariffQuotes-0.001"
+        ],
+        "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "output": "--> Working on LeanBridge::TariffQuotes\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-TariffQuotes-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-TariffQuotes-0.001 ... OK\nBuilding and testing LeanBridge-TariffQuotes-0.001 ... OK\nSuccessfully installed LeanBridge-TariffQuotes-0.001\n2 distributions installed\n",
+        "requested": [
+          "LeanBridge::TariffQuotes"
+        ],
+        "source": "afb11654eaf70ff956dc008c8cd8c1c47488e3690162e16253c2380169bee5f6"
+      }
+    },
+    "tools": [
+      "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+      "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "successor-stock-cpan-tariff",
+  "verifier": "55e646acd4c08a48c1c469721824b6120b8260ce"
+}
