@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {promisify} from "node:util";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
-import {installZendNpmByName} from "./candidate-zend-npm-install.mjs";
+import {installZendApplicationNpm,installZendNpmByName} from "./candidate-zend-npm-install.mjs";
 
 const run=promisify(execFile),names=["@example/php-workshop","@example/php-sidekick"];
 const digest=(bytes,alg="sha256")=>createHash(alg).update(bytes).digest("hex");
@@ -42,8 +42,10 @@ export async function zendWorkerDeployInputs(primary,peer,profile="php-wasm-thre
 }
 
 /** Install the genuine npm and Composer releases and verify the files the two PHP loading modes use. */
-export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile="php-wasm-threaded-task-v1"}){
-	const inputs=await zendWorkerDeployInputs(primary,peer,profile),npm=await installZendNpmByName(app,inputs.npm,profile);
+export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile="php-wasm-threaded-task-v1",engine=null}){
+	const inputs=await zendWorkerDeployInputs(primary,peer,profile);
+	if(engine)assert.equal(profile,"php-wasm-threaded-task-v1");
+	const npm=engine?await installZendApplicationNpm(app,inputs.npm,engine):await installZendNpmByName(app,inputs.npm,profile);
 	const composer=await installZendComposerByName({app,feed,home,archives:inputs.composer,brickMathRepository,composerFileUrl});
 	for(const p of inputs.composer) for(const [path,data] of readClosedPackageZip(p.bytes))
 		if(path.startsWith("src/")) assert.ok(data.equals(await readFile(join(app,"node_modules","@"+p.name,"php",path))),path);
@@ -83,14 +85,15 @@ export async function installZendComposerByName({app,feed,home,archives,brickMat
 }
 
 /** Execute original public clients on one installed app. No producer tree or feed is available to the callers. */
-export async function exerciseZendWorkerPair({primary,peer,load,candidate,host}){
+export async function exerciseZendWorkerPair({primary,peer,load,candidate,host,engine=null}){
 	const root=await mkdtemp(join(tmpdir(),"zend-named-consumer-")),app=join(root,"app"),moved=join(root,"moved");
 	const feed=join(root,"feed"),home=join(root,"composer-home"),fixture=join(candidate,"tests/fixtures/php-wasm-task-owner");
 	try{
 		await mkdir(app);
 		const {brickMathRepository,composerFileUrl}=await load("tests/helpers/brick-math.mjs");
-		const installed=await installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl});
-		await symlink(await realpath(host),join(app,"node_modules/php-wasm"),"dir");
+		const installed=await installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,engine});
+		if(engine)assert.ok((await lstat(join(app,"node_modules/php-wasm"))).isDirectory());
+		else await symlink(await realpath(host),join(app,"node_modules/php-wasm"),"dir");
 		await rm(feed,{recursive:true});await rm(home,{recursive:true});
 		for(const [src,dst] of [["installed.mjs","installed.mjs"],["installed-realms.mjs","installed-realms.mjs"],["zend-trap.php","trap.php"],["trap.mjs","trap.mjs"]])
 			await copyFile(join(fixture,src),join(app,dst));

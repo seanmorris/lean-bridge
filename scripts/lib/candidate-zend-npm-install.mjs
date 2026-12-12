@@ -61,6 +61,15 @@ export async function installZendNpmByName(app,archives,profile="php-wasm-thread
 	return installByName(app,packages,Object.fromEntries(apps.map(name=>[name,"1.0.0"])));
 }
 
+/** A Zend application chooses its own PHP interpreter; its Lean runtime is a transitive dependency. */
+export async function installZendApplicationNpm(app,archives,engine){
+	const packages=zendNpmPackages(archives);
+	assert.equal("sha512-"+createHash("sha512").update(engine.bytes).digest("base64"),copiedEngineIntegrity);
+	assert.deepEqual([engine.name,engine.version,engine.sha256,engine.integrity],["php-wasm","0.1.0",digest(engine.bytes),copiedEngineIntegrity]);
+	assert.equal(engine.manifest.name,engine.name);assert.equal(engine.manifest.version,engine.version);assert.ok(engine.files.has("package.json"));
+	return installByName(app,[...packages,engine],Object.fromEntries([...apps.map(n=>[n,"1.0.0"]),["php-wasm","0.1.0"]]),true);
+}
+
 export const copiedEngineIntegrity="sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==";
 const copiedApp="@lean-bridge-test/recursive-php-wasm",copiedRuntime="@lean-bridge/php-wasm-copied-runtime";
 /** Require the original copied-profile tarballs, exact transitive runtime and a real PHP interpreter peer. */
@@ -94,8 +103,9 @@ export async function installEnvelopeNpmByName(app,archives,engine){
 
 // The feed and installed-file checks also apply to non-PHP component packages.
 export {installByName as installVerifiedNpmByName};
-async function installByName(app,packages,direct){
+async function installByName(app,packages,direct,zendApplication=false){
 	const names=packages.map(p=>p.name).sort();
+	if(zendApplication){assert.deepEqual(direct,{[apps[0]]:"1.0.0",[apps[1]]:"1.0.0","php-wasm":"0.1.0"});assert.deepEqual(names,[...apps,runtime,"php-wasm"].sort());}
 	assert.deepEqual(await readdir(app),[],"require an empty downstream project");
 	const cli=await realpath(join(dirname(process.execPath),"npm"));
 	const scratch=await mkdtemp(join(tmpdir(),"zend-npm-feed-"));
@@ -142,7 +152,10 @@ async function installByName(app,packages,direct){
 			const role=lock.packages["node_modules/"+p.name];
 			assert.deepEqual([role.version,role.integrity,role.resolved,role.dependencies??{}],[p.version,p.integrity,registry+tarPath(p),p.manifest.dependencies??{}]);
 			assert.deepEqual(role.peerDependencies??{},p.manifest.peerDependencies??{});
-			if(p.name==="php-wasm") assert.equal(role.peer,true,"the host must be resolved as a peer, not manually installed");
+			if(p.name==="php-wasm"){
+				if(zendApplication){assert.equal(direct[p.name],"0.1.0");assert.equal(role.peer,undefined);}
+				else assert.equal(role.peer,true,"the host must be resolved as a peer, not manually installed");
+			}
 			evidence[p.name]={version:p.version,archive:p.sha256,integrity:p.integrity,dependencies:role.dependencies??{},
 				files:await checkFiles(join(app,"node_modules",p.name),p.files)};
 		}

@@ -400,6 +400,13 @@ For the threaded Zend worker pair, the ordinary and reviewed workshop each run b
 
 The producer installs the author CLI and its task SDK, builds the three packages twice with caching off, and checks which CLI, author tree, SDK and package set each invocation used. Those checks alone do not establish what a downstream caller can do.
 
+The [independent worker control](zend-worker-install-control.json) starts the downstream application with three npm dependencies: the two Lean components it calls and its chosen PHP interpreter. npm resolves their one shared Lean runtime. Composer resolves the two PHP APIs and their Brick Math dependency. The control exercises embedded PHP, Composer loading, Chromium and a callback failure on the installed application, moves it, and repeats all four checks. It uses the earlier release and does not count toward repaired coverage.
+
+```sh
+LEAN_BRIDGE_CHROMIUM=/usr/bin/chromium node scripts/replay-candidate-zend-workers.mjs \
+  --install-control "$PHP_WASM_0_1_0_TARBALL" "$EARLIER_PRODUCT" "$scratch/zend-control.json"
+```
+
 PHP-Wasm is a separate distribution from native Composer. Before building its runtime, check that the repaired checkout produces the original weak and strict PHP programs on both author routes for all six suites:
 
 ```sh
