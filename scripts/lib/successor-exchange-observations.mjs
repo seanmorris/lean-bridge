@@ -8,7 +8,8 @@ import {exchangePrograms} from "./candidate-exchange-placements.mjs";
 import {portableFieldFiles} from "./candidate-portable-fields.mjs";
 import {portableExchangeHosts,portableExchangePositions,portableRustSource} from "./candidate-portable-exchange.mjs";
 import {successorNpmProduct} from "./candidate-npm-corpus.mjs";
-import {managedExchangeProducer,successorManagedFields} from "./successor-managed-exchange.mjs";
+import {managedExchangeProducer,repairedManagedExchangeProducer,successorManagedFields} from "./successor-managed-exchange.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {portableExchangeProducer,portableFieldRepair,restoredPortableFields,successorPortableFields} from "./successor-portable-exchange.mjs";
 import {portableResumeInput} from "./successor-portable-resume.mjs";
 
@@ -81,13 +82,15 @@ function checkLease(host,facts)
  *
  * @param family - Independently selected producer family.
  * @param r - Receipt reconstructed from the original hosted uploads.
+ * @param [repair] - Authenticate the repaired managed product and its stock package resolution.
  */
-export function successorExchangeObservation(family,r)
+export function successorExchangeObservation(family,r,repair=false)
 {
 	assert.ok(["managed","portable"].includes(family));const portable=family==="portable";
-	const verifier=portable?portableExchangeProducer:managedExchangeProducer,files=portable?portableFieldFiles:fieldFiles;
+	if(repair)assert.ok(!portable);
+	const verifier=repair?repairedManagedExchangeProducer:portable?portableExchangeProducer:managedExchangeProducer,files=portable?portableFieldFiles:fieldFiles;
 	const scope=family+"-exchange";
-	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.attempt,r.conclusion,r.unavailable],[1,"successor-installed-"+scope,successorNpmProduct,verifier,1,"success",[]]);
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.attempt,r.conclusion,r.unavailable],[1,(repair?"repaired-installed-":"successor-installed-")+scope,repair?workshopPackageProduct:successorNpmProduct,verifier,1,"success",[]]);
 	assert.ok([r.run,r.job].every(n=>Number.isSafeInteger(n)&&n>0));digest(r.log);
 	const uploadKeys=["author",...routes,"fields",...portable?["python","ruby","rust","vendor"]:["dotnet","jvm","php"]];
 	assert.deepEqual(Object.keys(r.pins).sort(),uploadKeys.sort());
@@ -107,7 +110,7 @@ export function successorExchangeObservation(family,r)
 		const ext=portableExchangeHosts[h][1],src=name=>product("structured-types/tariff-"+name+"."+ext);
 		tickets[h]={application: src("application-function"),observer: src("incoming-observer"),tickets: h==="rust"?text("scripts/fixtures/candidate-ticket-exchange.rs",verifier,portableRustSource):src("ticket-application")};
 	}
-	const rebuilt=(portable?successorPortableFields:successorManagedFields)(input,r.callers,r.fields.reports,programs,tickets);
+	const rebuilt=portable?successorPortableFields(input,r.callers,r.fields.reports,programs,tickets):successorManagedFields(input,r.callers,r.fields.reports,programs,tickets,repair);
 	assert.deepEqual(r.fields,{parent: hash(input),reports: r.fields.reports,...rebuilt});
 	for(const route of routes)
 	{
@@ -167,7 +170,8 @@ export function portableBaseObservation(r)
 			const p=r.packed[route],f=reports[host].facts[route][host];assert.equal(p.source,authorSource);
 			assert.deepEqual([f.route,f.host,f.tree,f.receipt,f.archive],[route,host,p.tree,p.receipt,p.packages[target].archive]);
 			assert.deepEqual([f.program,f.observer,f.ticket,f.positions],[sha256(app),sha256(observer),sha256(ticket),positions]);checkLease(host,f);
-			for(const id of positions){const [shape,site]=id.split("/");keys.push([host,shape,route==="ordinary"?"ordinary-source":"reviewed-ir",site].join("/"));}
+			for(const id of positions)
+			{const [shape,site]=id.split("/");keys.push([host,shape,route==="ordinary"?"ordinary-source":"reviewed-ir",site].join("/"));}
 		}
 	}
 	assert.equal(new Set(keys).size,54);return keys.sort();

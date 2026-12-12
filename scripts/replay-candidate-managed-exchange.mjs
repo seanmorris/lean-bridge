@@ -16,13 +16,15 @@ import {exchangeHosts,exchangePrograms,exchangePlacements,managedExchangeContrac
 import {portableExchangeHosts,portableRustSource,portableExchangePositions,replayPortableExchangePackages,portableExchangeCaller} from "./lib/candidate-portable-exchange.mjs";
 import {checkFinVendor} from "./lib/candidate-language-fin-archives.mjs";
 import {fieldFiles} from "./lib/candidate-managed-fields.mjs";
-import {managedExchangeProducer,successorManagedFields} from "./lib/successor-managed-exchange.mjs";
+import {managedExchangeProducer,repairedManagedExchangeProducer,successorManagedFields} from "./lib/successor-managed-exchange.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {portableFieldFiles} from "./lib/candidate-portable-fields.mjs";
 import {portableExchangeProducer,successorPortableFields} from "./lib/successor-portable-exchange.mjs";
 import {portableBaseJob,portableBaseObservation,portableBaseRun,portableBaseSteps,successorExchangeObservation} from "./lib/successor-exchange-observations.mjs";
 
-const args=process.argv.slice(2),baseOnly=args[0]==="--successor-exchange-only",successor=baseOnly||args[0]==="--successor",candidate=successor?successorNpmProduct:corpusCandidate;
+const args=process.argv.slice(2),repair=args[0]==="--repair",baseOnly=args[0]==="--successor-exchange-only",successor=repair||baseOnly||args[0]==="--successor",candidate=repair?workshopPackageProduct:successor?successorNpmProduct:corpusCandidate;
 const [checkout,dest,mode,...extra]=successor?args.slice(3):args,portable=mode==="--portable";assert.ok(checkout && dest && !extra.length && (portable || mode===undefined));
+if(repair)assert.ok(!portable);
 const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p)).href),{prepareStagedQuoteProject}=await load("tests/helpers/staged-quote-project.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
@@ -32,7 +34,7 @@ const groups={dotnet: ["dotnet"],php: ["php-native"],jvm: ["java","kotlin"]},tit
 	, php: "ordinary and reviewed Composer consumers forward application functions and exchange Tickets"
 	, dotnet: "both NuGet author routes forward application delegates and exchange distinct Tickets"
 };
-const uri=successor?{verifier: portable?portableExchangeProducer:managedExchangeProducer,run: Number(args[1]),job: Number(args[2])}:portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
+const uri=successor?{verifier: repair?repairedManagedExchangeProducer:portable?portableExchangeProducer:managedExchangeProducer,run: Number(args[1]),job: Number(args[2])}:portable?{verifier: "8bbfc6432f91689d55340f338f57b0b7dbd4ae76",run: 48163093146,job: 147820575542}:{verifier: "422ac32add263467ba76fd40fdb853c7ad0f8961",run: 48160815516,job: 147812504134};
 if(successor)assert.ok([uri.run,uri.job].every(n=>Number.isSafeInteger(n)&&n>0));
 if(baseOnly)assert.deepEqual([portable,uri.run,uri.job],[true,portableBaseRun,portableBaseJob]);
 const hash=o=>sha256(canonicalJson(o)),parse=b=>{const o=JSON.parse(b);assert.equal(b.toString(),canonicalJson(o));return o;};
@@ -75,7 +77,8 @@ else for(const h of exchangeHosts) exchangePlacements(h,program(exchangePrograms
 if(dest==="--preflight")
 {console.log("Independent ordinary/reviewed authors and "+(portable?"three portable":"four managed")+" public Ticket exchange callers verified");process.exit(0);}
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+uri.run),job=singleAttemptJob(api,run),list=api("runs/"+uri.run+"/artifacts?per_page=100");
-if(successor){
+if(successor)
+{
 	const count=portable&&!baseOnly?8:7;
 	assert.deepEqual([run.conclusion,job.id,job.runner_group_name,list.total_count,list.artifacts.length],[baseOnly?"failure":"success",uri.job,"GitHub Actions",count,count]);
 	if(baseOnly)portableBaseSteps(job);
@@ -84,11 +87,11 @@ const log=corpusApi("jobs/"+uri.job+"/logs"),events=log.toString().split(/\r?\n/
 const once=msg=>assert.equal(events.filter(l=>l===msg).length,1,msg),buildStep=portable?"Build both exact portable author routes twice":"Build both exact author routes twice",execution=portable?"Require all portable exchange clients":"Require all four installed language clients";
 const setup=["Check out the verifier","Check out the immutable candidate",portable?"Install the producer and pin both Python, Ruby and Rust consumer toolchains":"Install producer and offline consumer prerequisites",buildStep];
 const tag=portable?"portable-exchange":"managed-exchange",languages=portable?"Python, Ruby and Rust":"Java, Kotlin, C# and PHP";
-const title=(successor?"Installed successor Ticket and function fields in ":"Installed Ticket exchanges in ")+languages;
+const title=(repair?"Installed repaired Ticket and function fields in ":successor?"Installed successor Ticket and function fields in ":"Installed Ticket exchanges in ")+languages;
 if(successor&&!portable)once("Verified third-party Maven feed: 66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e (460 files, no project packages)");
 const open=async(key,uploadStep,more,maxMiB,inspect)=>{
 	const suite=tag+"-"+key;
-	const lane={...uri,host: portable?"portable":"managed",tag: successor?"unified-"+tag:tag,artifactProduct: candidate,only: suite,workflow: "candidate-"+tag+".yml",title,setup: [...setup,...more],execution,uploadStep,maxMiB,independentSuite: baseOnly};
+	const lane={...uri,host: portable?"portable":"managed",tag: repair?"repaired-"+tag:successor?"unified-"+tag:tag,artifactProduct: candidate,only: suite,workflow: "candidate-"+tag+".yml",title,setup: [...setup,...more],execution,uploadStep,maxMiB,independentSuite: baseOnly};
 	const found=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+uri.verifier);assert.equal(found.length,1,key);
 	const a=api("artifacts/"+found[0].id);assert.equal(a.id,found[0].id);checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);
 	if(successor)assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
@@ -188,12 +191,12 @@ if(successor&&!baseOnly)
 			once(group+" fields report "+hash(r));
 		}
 		assert.deepEqual(await nativeArtifactPaths(root),entries.sort());
-		const classify=portable?successorPortableFields:successorManagedFields;
+		const classify=portable?successorPortableFields:(...args)=>successorManagedFields(...args,repair);
 		return {parent: hash(declared),reports,...classify(declared,callers,reports,source,ticketSources)};
 	});
 	assert.equal(new Set(Object.values(pins).map(a=>a.upload)).size,list.total_count);
 }
-clean();const receipt={schemaVersion: 1,candidate,scope: baseOnly?"successor-portable-exchange-without-fields":(successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable};
-if(baseOnly)portableBaseObservation(receipt);else if(successor)successorExchangeObservation(portable?"portable":"managed",receipt);
+clean();const receipt={schemaVersion: 1,candidate,scope: baseOnly?"successor-portable-exchange-without-fields":(repair?"repaired-installed-":successor?"successor-installed-":"installed-")+tag,...uri,attempt: 1,conclusion: job.conclusion,log: sha256(log),inputs,pins,comparisons,packed,...portable?{vendor}:{},...fields?{fields}:{},callers,unavailable};
+if(baseOnly)portableBaseObservation(receipt);else if(successor)successorExchangeObservation(portable?"portable":"managed",receipt,repair);
 const raw=canonicalJson(receipt);
 await writeFile(resolve(dest),raw,{flag: "wx"});console.log("Verified original exchange consumers "+Object.keys(callers).join(",")+" "+sha256(raw));

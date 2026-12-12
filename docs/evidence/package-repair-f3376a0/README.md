@@ -583,6 +583,12 @@ node scripts/rehearse-managed-ticket-installs.mjs "$PRODUCT" "$scratch/managed-t
 
 These installs use the earlier archives. The repaired producer builds the same two Lean source trees twice, retains their fresh packages, and runs the original exchange programs as well as the field callers. Only verified output from those repaired archives can advance the 96 corresponding matrix cases.
 
+Use producer `94ddcb535b0a78f91572040fb821bfa4eea50d0a`. After CI succeeds, replay its seven original uploads. The verifier checks the original job log, pairs both authors with their published archives and consumer reports, and validates the package graphs, ownership results and relocated output:
+
+```sh
+node scripts/replay-candidate-managed-exchange.mjs --repair "$RUN_ID" "$JOB_ID" "$PRODUCT" "$scratch/managed-ticket.json"
+```
+
 ## npm signatures and nullable values
 
 The five signature suites distinguish a host null from a nested optional value, an omitted parameter from an explicit argument, a bound determined by another argument from a fixed bound, and a closed generic specialization from a generic API. A separate callback suite checks bounded arguments and replies.
