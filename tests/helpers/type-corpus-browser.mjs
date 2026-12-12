@@ -80,7 +80,9 @@ const openPage = async (browser, url, intercept = undefined) => {
 			}).catch(error => errors.push(error.message)));
 	});
 	const page = await context.newPage();
-	page.setDefaultTimeout(20_000);
+	// A click that remounts React can itself wait for synchronous WASM work.
+	// Give each action the same finite budget as its resulting observation.
+	page.setDefaultTimeout(browserReadyTimeoutMs);
 	page.on("pageerror", error => errors.push(error.message));
 	await instrumentWorkers(page);
 	return { context, page, errors, foreignRequests, assets, pendingAssets };
@@ -274,6 +276,8 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 					if(profile === "browser-react") execution.pendingUnmount = await checkPendingUnmount(browser, server.url, variant, validate, { engine, variant });
 					executions.push(execution);
 				}
+				catch(cause)
+				{ throw new Error(`${engine}/${profile}/${variant}: installed browser execution failed`, { cause }); }
 				finally
 				{ await server.close(); }
 			}
