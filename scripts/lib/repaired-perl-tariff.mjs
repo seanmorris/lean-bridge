@@ -73,8 +73,14 @@ export async function repairedTariffPositions(r)
 {
 	const positions=successorPerlTariffPositions(r,true),prior=await perlTariffControl();
 	assert.deepEqual([r.hosted.run,r.hosted.job],[49024854729,150794872435]);
+	assert.equal(r.log,"dce48ffa714503018f93d869f30f306e29e7c869aa590346801d5c954f53dc93");
+	assert.deepEqual(r.hosted.uploads,{
+		control:{upload:16638269135,bytes:257678,digest:"sha256:fe22888947032430b792c9c634d140ef61b498e48947eb4e61ae687b916ea5c9"},
+		"first-ordinary":{upload:16639300720,bytes:54633086,digest:"sha256:1d0975efb2fc43058e91132fe6a1c3ee842d240f92e56a0131b60b1b2a079bd8"},
+		"first-reviewed":{upload:16639375641,bytes:54635926,digest:"sha256:d7625a7c6fb3c449d334c290ed346b0a1daf9da7634b21cae867a7a88a860e65"}
+	});
 	assert.deepEqual(positions,successorPerlTariffPositions(prior));
-	for(const route of ["ordinary","reviewed"])assert.deepEqual(r.facts[route].identity,prior.facts[route].identity);
+	assert.deepEqual(r.facts,prior.facts,"author trees, ownership model, archive and package-set identities");
 	const facts={first:r.facts,second:r.facts},installs={first:{ordinary:[],reviewed:[]},second:{ordinary:[],reviewed:[]}},seen=new Set(),interpreters=new Map();
 	checkPerlTariffBuilds(r.captures,facts);
 	for(const x of r.observations)

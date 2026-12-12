@@ -403,6 +403,18 @@ The [Fin callback run](https://github.com/seanmorris/lean-bridge/actions/runs/48
 
 ## Installing the CPAN packages
 
+For Tariff, each installation requests only `LeanBridge::TariffQuotes` from an offline CPAN mirror. Its package metadata selects the runtime. The installer runs the original field, host, incoming-callback and Ticket applications before and after moving the install. It tests threaded and unthreaded Perl 5.36.3 and 5.38.2, once with prebuilt XS and once compiling only the XS shim.
+
+The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49024854729/job/150794872435) reproduced both releases and completed 32 installs. A separate consumer installed all 16 combinations and matched both hosted builds on every application result. The [verified receipt](perl-tariff.json) covers **24 Perl cases**: callbacks, closures and resources. It does not claim a separate case for each ABI or install mode.
+
+```sh
+export LEAN_BRIDGE_CPAN_TOOLCHAINS=/absolute/path/to/four-perl-prefixes
+# Optional: a compatible, locally available Linux image for the independent consumer.
+export LEAN_BRIDGE_TARIFF_REPLAY_IMAGE="$image"
+node scripts/replay-candidate-perl-tariff.mjs --repair 49024854729 150794872435 \
+  "$PRODUCT" "$scratch/perl-tariff.json"
+```
+
 The Perl application requests one module from an offline CPAN mirror. Stock `cpanm` must find its runtime dependency without the application naming it. Test both delivery modes: use the prebuilt XS module, or rebuild only the generated XS glue. Neither mode may rebuild the Lean payload.
 
 The [four historical install controls](cpan-install-controls.json) exercise threaded and unthreaded Perl 5.36.3 and 5.38.2. They check the earlier packages against the same caller after moving its installed prefix. They do not qualify the repaired release.

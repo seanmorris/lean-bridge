@@ -22,6 +22,7 @@ import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {verifiedRepairedNestedCases} from "./lib/repaired-portable-nested-observations.mjs";
 import {repairedComposerInventory} from "./lib/repaired-composer-inventory.mjs";
 import {repairedCpanInventory} from "./lib/repaired-cpan-inventory.mjs";
+import {repairedTariffPositions} from "./lib/repaired-perl-tariff.mjs";
 import {perlCorpusReceipts} from "./lib/successor-perl-observations.mjs";
 import {repairedSignatureInventory} from "./lib/repaired-npm-signature-deliveries.mjs";
 import {repairedNpmExchangePositions} from "./lib/repaired-npm-exchange-inventory.mjs";
@@ -192,6 +193,8 @@ current.push(...repairedNpmExchangePositions(exchangeParents,exchanges,new Set(c
 const ticketFieldRaw=await bytes("npm-ticket-field.json");assert.equal(sha256(ticketFieldRaw),"7ba11f77d12898f20bb057cc92eb5f5d562d93e2e0a62ddb2bbb831f81c61fbc");
 const ticketField=JSON.parse(ticketFieldRaw),ticketFieldIds=installedTicketFieldPositions(exchangeParents.ticket,canonicalJson(exchanges.suites.ticket),await bytes("../candidate-226b7fe8/npm-ticket-field.json"),ticketField,false);
 assert.deepEqual(ticketFieldIds,ticketField.positions);current.push(...ticketFieldIds);
+const cpanTariff=await bytes("perl-tariff.json");assert.equal(sha256(cpanTariff),"e6ddd600d6a44ad8c11b2b1f4daf7aef969a5066ef4bde6eefdcfc0264df9478");
+const tariffCells=await repairedTariffPositions(JSON.parse(cpanTariff));for(const cell of tariffCells)assert.ok(!current.includes(cell),cell);current.push(...tariffCells);
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
