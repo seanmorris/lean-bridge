@@ -1,5 +1,6 @@
 /** Observe the canonical CPAN compiler in the existing recursive acceptance fixture. */
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {readFile,realpath,writeFile} from "node:fs/promises";
 import {basename,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
@@ -8,6 +9,11 @@ import {nativeRecursiveCallableExports as exports,nativeRecursiveCallableArities
 import {recursivePortableReview} from "./candidate-portable-recursive.mjs";
 const routes=["ordinary-source","reviewed-ir"],trees=["5fa1bebe58e297868ab716c7e4798a1e16b2f610325fd96aff9c69c94af1082e","f8b193234ec29c41cf17f68310226708b5d43aaf8425a5e5f2818248ada6f1b0"];
 const config=i=>({schemaVersion:1,modules:["Structured"],targets:{cpan:{module:"LeanBridge::Recursive",version:"1.000"}},...i?{}:{exports,arities}});
+// The package set identifies the native runtime; the CPAN archive also identifies its Perl binding sources.
+const sources=Object.fromEntries(["Runtime.xs","runtime.h","host-domain.h","host-domain.inc","Runtime.pm","Platform.pm","OwnedAssets.pm"]
+	.map(n=>[n,sha256(readFileSync(new URL("../../src/backends/perl/"+n,import.meta.url)))]));
+assert.equal(sha256(canonicalJson(sources)),"db329755972e41d1339e7ce21b183cfc8c4535064d1a3c27ce3b94bb0dc45ce4");
+export const recursivePerlBindingIdentity=nativeRuntimeIdentity=>sha256(canonicalJson({schemaVersion:1,nativeRuntimeIdentity,sources}));
 export async function stageRecursivePerlCompiler(scratch){
 	const file=join(scratch,"tests/helpers/perl-recursive-callable-acceptance.mjs"),raw=await readFile(file);
 	assert.equal(sha256(raw),"c390ed5a46deec0190b9989d94bd7fa20652d0741901912d8ae6880b3f443746");
@@ -31,11 +37,12 @@ export async function observeRecursivePerlCompiler(build,options,route){
 	const packs={};for(const p of r.packages){
 		const [a]=p.artifacts;assert.equal(p.artifacts.length,1);const found=b.packages.filter(x=>x.archive===basename(a.path));assert.equal(found.length,1);
 		const [k]=found;assert.deepEqual([p.ecosystem,p.target,k.ecosystem,k.backend,k.archive,k.sha256,k.runtimeIdentity,k.compilerAccess],
-			["cpan","cpan","cpan","perl",p.name+"-"+p.version+".tar.gz",a.sha256,p.runtimeIdentity,false]);
-		assert.equal(k.runtimeIdentity,b.runtimeIdentity);assert.equal(k.abiVariants.length,4);assert.equal(new Set(k.abiVariants).size,4);
+			["cpan","cpan","cpan","perl",p.name+"-"+p.version+".tar.gz",a.sha256,recursivePerlBindingIdentity(p.runtimeIdentity),false]);
+		assert.equal(k.runtimeIdentity,b.runtimeIdentity);assert.equal(p.runtimeIdentity,b.nativeRuntimeIdentity);
+		assert.equal(k.abiVariants.length,4);assert.equal(new Set(k.abiVariants).size,4);
 		packs[p.role]={name:p.name,version:p.version,archive:a,abis:[...k.abiVariants].sort()};
 	}
-	assert.deepEqual(packs.component.abis,packs.runtime.abis);
+	assert.deepEqual(packs.component.abis,packs.runtime.abis);assert.equal(b.runtimeIdentity,recursivePerlBindingIdentity(b.nativeRuntimeIdentity));
 	const c={route,author:sha256(author),output:sha256(output),cache,targets:b.targets,tree:trees[i],config:sha256(raw),review,model:sha256(m),binding:b.bindingIrSha256,
 		native:b.nativeRuntimeIdentity,cpan:b.runtimeIdentity,receipt:result.receiptSha256,packs};
 	await writeFile(join(process.env.LEAN_BRIDGE_PERL_RECURSIVE_CAPTURES,route+".json"),canonicalJson(c),{flag:"wx"});return b;
@@ -48,7 +55,7 @@ export function checkRecursivePerlCaptures(captures,rows){
 			const c=p.builds[i],abis=[...new Set(r.installs.map(s=>s.abi))].sort();assert.equal(abis.length,4);
 			const packs=Object.fromEntries(["component","runtime"].map(role=>{const {name,version,archive,runtime}=r.packages[role];assert.equal(runtime,r.packages.component.runtime);return [role,{name,version,archive,abis}];}));
 			assert.match(c.native,/^[a-f0-9]{64}$/u);assert.deepEqual(c,{route:r.path,author:c.author,output:c.output,cache:{policy:"off",directory:null},targets:["cpan"],tree:trees[i],config:sha256(canonicalJson(config(i))),review:i?recursivePortableReview:null,
-				model:r.model,binding:r.binding,native:c.native,cpan:r.packages.component.runtime,receipt:r.receipt,packs});
+				model:r.model,binding:r.binding,native:r.packages.component.runtime,cpan:recursivePerlBindingIdentity(r.packages.component.runtime),receipt:r.receipt,packs});
 			assert.equal(r.tree,c.tree);for(const k of [c.author,c.output]){assert.match(k,/^[a-f0-9]{64}$/u);assert.ok(!roots.has(k));roots.add(k);}
 		}
 	}
