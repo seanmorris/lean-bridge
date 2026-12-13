@@ -167,6 +167,8 @@ current.push(...repairedJvmWorkerPositions({
 	, fresh:jvmInstalled},new Set(current)));
 const installedNuget=await bytes("owned-nuget-installs.json");assert.equal(sha256(installedNuget),"27c7a7f6308856f7e99bd6e4ca3263172a1eb3447032f5a7825f210395b253d0");
 current.push(...repairedManagedNugetPositions(await bytes("../candidate-226b7fe8/owned-nuget.json"),await bytes("owned-nuget-install-controls.json"),await bytes("owned-nuget.json"),installedNuget,new Set(current)));
+const ownedJvm=await bytes("owned-maven-installs.json");assert.equal(sha256(ownedJvm),"aedb8815aadc62b5bc2fd2e530c518ff3a67ba454ced7b53193d9935208daa29");
+current.push(...repairedManagedOwnedPositions("jvm",await bytes("../candidate-226b7fe8/owned-maven.json"),await bytes("owned-maven-install-controls.json"),await bytes("owned-maven.json"),ownedJvm,new Set(current)));
 const ownedPhp=await bytes("owned-composer-installs.json");assert.equal(sha256(ownedPhp),"00739a8bf4e9e84bc14a2df9a79d73a28cf1286a8bee7dfdd675602579bf8f8f");
 current.push(...repairedManagedOwnedPositions("php",await bytes("../candidate-226b7fe8/owned-native-php.json"),await bytes("owned-composer-install-controls.json"),await bytes("owned-composer.json"),ownedPhp,new Set(current)));
 const ownedWit=await bytes("owned-wit.json");assert.equal(sha256(ownedWit),"9c2446091d0e8713df4b797e2407a492a36756a223140823bb5d0e31a93509da");

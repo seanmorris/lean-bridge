@@ -853,6 +853,8 @@ node scripts/reinstall-managed-owned-maven.mjs --repair "$PRODUCT" \
 
 The [historical Maven control](owned-maven-install-controls.json) passed all eight independent installations. On both routes the full Java caller passed 181 checks and the Kotlin caller 177; the result-only clients passed four each. All outputs repeated after relocation. This control does not count as a repaired release.
 
+The [repaired Maven build](https://github.com/seanmorris/lean-bridge/actions/runs/49042264206/job/150851243255) reproduced the four [JAR/POM pairs](owned-maven.json). Eight [fresh Maven applications](owned-maven-installs.json) resolved the corresponding component by name and passed those same checks from both deployment paths. This verifies **20 Java and Kotlin ownership cases** across the two author routes.
+
 Authenticate the [NuGet producer](https://github.com/seanmorris/lean-bridge/actions/runs/49016462448/job/150767670913) after it completes, then use its four packages as a downstream C# developer would. Choose a local x86-64 Linux image with glibc 2.38 or newer and ICU. The verifier supplies only the original application and .NET shared framework to the offline container.
 
 ```sh

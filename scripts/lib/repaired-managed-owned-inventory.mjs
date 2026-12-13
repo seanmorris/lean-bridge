@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {managedOwnedShapeKeys} from "./candidate-owned-installed-cells.mjs";
+import {ownedMavenPositions} from "./candidate-owned-maven-positions.mjs";
+import {checkOwnedMavenInstalls} from "./repaired-owned-maven-installs.mjs";
 import {repairedManagedOwnedVerifier} from "./candidate-managed-owned-origin.mjs";
 import {managedOwnerRoots} from "./repaired-managed-owner-builds.mjs";
 import {checkOwnedNugetInstalls} from "./repaired-managed-owned-nuget-installs.mjs";
@@ -9,6 +11,7 @@ import {checkOwnedComposerInstalls} from "./repaired-managed-owned-composer-inst
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v));
 const lanes={
+	jvm: {check:checkOwnedMavenInstalls,build:"2fc82da59c0b256808660c10edf7250571e457683d85f8d5678972b817f8b9a9",control:"e5f2177037f00447ea6e6dbbd307cc5342e815a5868756d7841ce9ab0c3dbe85",run:49042264206,job:150851243255,log:"4d18ae90ddda140e0590c912dce88b4a2136cdc5308ca6b783ba29273998c0b7"},
 	dotnet: {check: checkOwnedNugetInstalls,build: "9b9024b270fe3003778e2e3fff9b06e3a9715f435300c480653ff77fb44bde40",control: "51ae1b8de923f2103dc2ede71252e52a938c8b70e938289df04afca894852d52",run: 49016462448,job: 150767670913,log: "cd1b4e437f1b414187d33c0a4616299e605e6b4aaff93d6d158f735c34ebf4dd"}
 	, php: {check: checkOwnedComposerInstalls,build: "b7aacc6478f8b0362121e1e77d5bde7d9179d933b9b84606977a5bf6ebb4ebe7",control: "a28aa43d8eaed5cf34f51b3aa68ad26df839dbb825c17229788e37a5a2024774",run: 49019043863,job: 150775996978,log: "fab79c90f81392d177e37251998c3f33e9d44245afb6409f3f3882b9b11baa1f"}
 };
@@ -32,11 +35,12 @@ export function repairedManagedOwnedPositions(group,earlier,control,builds,fresh
 	const passes=[r.routes,r.routes];assert.deepEqual(r.builds,passes.map(hash));managedOwnerRoots(group,passes,r.captures);
 	assert.equal(hash({schemaVersion: 1,candidate: r.candidate,verifier: r.verifier,group: r.group,builds: passes,captures: r.captures}),r.comparison);
 	assert.deepEqual(r.routes,old.routes);assert.deepEqual(r.sites.rows,old.sites.rows);
-	const positions=managedOwnedShapeKeys(group,r,r.candidate);
-	assert.deepEqual(positions,managedOwnedShapeKeys(group,old,old.candidate));
+	const select=row=>group==="jvm"?ownedMavenPositions(row,row.candidate):managedOwnedShapeKeys(group,row,row.candidate);
+	const positions=select(r);assert.deepEqual(positions,select(old));
 	for(const [i,v] of actual.installs.entries())
 	{
 		assert.notEqual(v.upload,c.installs[i].upload);
+		if(group==="jvm"){assert.deepEqual(v.clients,c.installs[i].clients);continue;}
 		if(group==="php")
 		{assert.deepEqual(v.trace,c.installs[i].trace);continue;}
 		// Compiling the C# application in a fresh project can change the debug paths; each deployment was
