@@ -330,6 +330,29 @@ node "$VERIFIER/scripts/run-candidate-portable-direct-fin.mjs" "$PWD" --prefligh
 
 Each cold build must reproduce the earlier wheel, gem and crate on its author route. The installed public callers must also reproduce their original outputs and boundary cases. Preflight checks source inputs and reviews, not installed signatures.
 
+For an independent install, set `WORK` to an empty directory, and `EARLIER_PRODUCT` to the `226b7fe8` checkout. The following stages both earlier optional-parameter releases. It checks the control upload and all four package uploads before releasing either author route for use:
+
+```sh
+node scripts/replay-candidate-portable-dependent.mjs "$EARLIER_PRODUCT" \
+  "$WORK/control-defaults.json" --defaults --stage "$WORK/control-defaults"
+```
+
+Set `LEAN_BRIDGE_COLLECTION_PYTHONS` to a JSON array of the absolute Python 3.11.18 and 3.12.16 executable paths, in that order. Set `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` to the MRI 3.3.12 tools, and `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO` to the Rust 1.90.0 tools. Each offline consumer receives only its stock toolchain, publication, caller inputs and required dependencies. It resolves the component by name and runs the same callers after moving the installation.
+
+```sh
+for route in ordinary-source reviewed-ir; do
+  for host in python ruby rust; do
+    node scripts/reinstall-portable-packet.mjs "$WORK/control-defaults/$route" "$host" \
+      "$WORK/control-defaults-$route-$host.json" || exit 1
+  done
+done
+node scripts/collect-stock-portable-signatures.mjs "$WORK" control defaults "$WORK/defaults-control-installs.json"
+```
+
+For dependent bounds, use `dependent` in the paths and collector argument, and omit `--defaults`. For either repaired suite, pass the `f3376a0` checkout, add `--repair "$RUN_ID" "$JOB_ID"` before `--stage`, and replace `control` with `repaired` in paths and collector arguments. Neither staging nor a historical install counts as repaired-product coverage.
+
+The [original optional-argument installs](portable-defaults-install-control.json) establish the comparison for both author routes. Python and Ruby each ran 23 original checks, and Rust ran 21. The boundary caller exercised the default values after relocation; Rust also rejected both invalid call sites with `E0308`.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
