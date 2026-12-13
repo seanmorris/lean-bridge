@@ -4,14 +4,18 @@ import {execFileSync,spawnSync} from "node:child_process";
 import {copyFile,mkdir,mkdtemp,readFile,readdir,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {applicationContract} from "./lib/candidate-application-callback.mjs";
 import {exchangeBindingHash} from "./lib/candidate-exchange-placements.mjs";
-import {checkCorpusTap,corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {checkCorpusTap,corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkZendPriceBuilds,zendPriceControl} from "./lib/repaired-zend-price-builds.mjs";
 import {checkZendPrices} from "./lib/candidate-zend-fields.mjs";
 
-const [checkout,stage,dest,kept,...rest]=process.argv.slice(2);assert.ok(checkout && !rest.length && (stage==="--preflight"?!dest&&!kept:["original","fields"].includes(stage)&&dest&&kept));
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const candidate=repair?workshopPackageProduct:corpusCandidate;
+const [checkout,stage,dest,kept,...rest]=args;assert.ok(checkout && !rest.length && (stage==="--preflight"?!dest&&!kept:["original","fields"].includes(stage)&&dest&&kept));
 const cwd=await realpath(checkout),git=(...a)=>execFileSync("git",a,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const test="tests/helpers/php-wasm-tariff-installed.mjs",title="both installed PHP-Wasm packages round-trip callable fields and directly return a leased callable";
@@ -28,19 +32,26 @@ const {bindPhpWasmReceiptArchives,installPhpWasmGraphPackages}=await load("tests
 const {buildOwnedPhpWasmObserver}=await load("tests/helpers/owned-php-wasm-observer.mjs"),{exerciseInstalledIOBrowser}=await load("tests/helpers/php-wasm-io-installed-browser.mjs"),{runNativeTool}=await load("tests/helpers/native-effect-consumers.mjs");
 const routes=["ordinary","reviewed"],env=process.env,hash=o=>sha256(canonicalJson(o)),json=async p=>JSON.parse(await readFile(p)),digest=async p=>sha256(await readFile(p));
 const lean="a5b7145185c50be1f7984d06b262556e5ef1ec94d67b8c9bab9dbb301b074415",options={hostFunctions: true};
-const scratch=await mkdtemp(join(tmpdir(),"zend-prices-"));
+const reference=repair?await zendPriceControl():null;
+if(repair){assert.deepEqual(sources,reference.groups.original.sources);assert.equal(programHash,reference.groups.fields.programHash);}
+const scratch=await mkdtemp(join(tmpdir(),"zend-prices-")),authorConfigs={};
 try
 {
 	for(const route of routes)
 	{
 		const project=join(scratch,route+"-source");await prepareStagedQuoteProject(project,route,"php-wasm",options);assert.equal(await digest(join(project,"Owned.lean")),lean);
+		if(repair){
+			const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),row=reference.groups.original.records.first.rows[route];
+			assert.equal((await inspectLeanProject(project)).sourceTreeSha256,row.tree);assert.equal(route==="reviewed"?await digest(join(project,"api.binding-ir.json")):null,row.identity.reviewedSourceSha256);
+			authorConfigs[route]=await digest(join(project,"lean-bridge.exports.json"));
+		}
 		if(route==="reviewed")applicationContract(await json(join(project,"api.binding-ir.json")));await rm(project,{recursive: true});
 	}
 	if(stage==="--preflight") console.log("Verified both PHP-Wasm author routes and pinned public programs");
 	else
 	{
 		const verifier=env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);const keep=resolve(kept),out=resolve(dest);
-		await mkdir(out,{recursive: true});const records={};
+		await mkdir(out,{recursive: true});const records={},captures=[];
 		const tools={node: await digest(process.execPath),chromium: await digest(env.CHROMIUM_PATH),composer: await digest(env.LEAN_BRIDGE_COMPOSER),host: await digest(join(env.LEAN_BRIDGE_PHP_WASM_HOST,"package.json")),hostLock: await digest(join(env.LEAN_BRIDGE_PHP_WASM_HOST,"../../package-lock.json"))};
 		const hashReport=async(name,row)=>{const bytes=canonicalJson(row);await writeFile(join(out,name),bytes,{flag: "wx"});return sha256(bytes);};
 		if(stage==="original")
@@ -50,7 +61,8 @@ try
 			{
 				const here=join(keep,pass),output=join(out,pass),instances=join(scratch,pass);await mkdir(here);await mkdir(output);await mkdir(instances);
 				const e={...env,TMPDIR: instances,LEAN_BRIDGE_ZEND_TARIFF_APPLICATION: "1",LEAN_BRIDGE_ZEND_TARIFF_KEEP: here,LEAN_BRIDGE_ZEND_TARIFF_OUTPUT: output};
-				const proc=spawnSync(process.execPath,["--test","--test-concurrency=1",test],{cwd,env: e,encoding: "utf8",maxBuffer: 8<<20,timeout: 3000000});
+				const pre=[];if(repair){e.LEAN_BRIDGE_PRICE_COMPILATIONS=join(output,"captures");await mkdir(e.LEAN_BRIDGE_PRICE_COMPILATIONS);pre.push("--import",fileURLToPath(new URL("./observe-zend-price-build.mjs",import.meta.url)));}
+				const proc=spawnSync(process.execPath,[...pre,"--test","--test-concurrency=1",test],{cwd,env: e,encoding: "utf8",maxBuffer: 8<<20,timeout: 3000000});
 				process.stdout.write(proc.stdout??"");process.stderr.write(proc.stderr??"");assert.ifError(proc.error);assert.equal(proc.signal,null);assert.equal(proc.status,0);checkCorpusTap(proc.stdout,title);
 				await writeFile(join(output,"run.tap"),proc.stdout,{flag: "wx"});const roots=await readdir(here);assert.equal(roots.length,1);const rows={};
 				for(const route of routes)
@@ -69,6 +81,7 @@ try
 				assert.notEqual(rows.ordinary.receipt,rows.reviewed.receipt);assert.notEqual(rows.ordinary.tree,rows.reviewed.tree);
 				if(pass==="second")assert.deepEqual(rows,records.first.rows);
 				records[pass]={rows,tap: sha256(proc.stdout)};clean();
+				if(repair){const builds=await Promise.all(routes.map(r=>json(join(e.LEAN_BRIDGE_PRICE_COMPILATIONS,r+".json"))));assert.deepEqual(builds.map(b=>b.config),routes.map(r=>authorConfigs[r]));captures.push({pass,builds});console.log(pass+" observed Zend price compiler calls "+hash(builds));}
 			}
 		}
 		else
@@ -96,7 +109,8 @@ try
 				records[route]={receipt: p.receipt,installed: p.installed,archives: p.archives,observer: observer.identity,dependencies,observations};console.log(route+" installed Zend fields "+hash(records[route]));await rm(root,{recursive: true});
 			}
 		}
-		clean();console.log(stage+" verified Zend comparison "+await hashReport("comparison.json",{schemaVersion: 1,stage,candidate,verifier,tools,sources,programHash,records}));
+		if(repair&&stage==="original")checkZendPriceBuilds(captures,records,reference);
+		clean();console.log(stage+" verified Zend comparison "+await hashReport("comparison.json",{schemaVersion: 1,stage,candidate,verifier,tools,sources,programHash,records,...repair&&stage==="original"?{captures}:{}}));
 	}
 }
 finally
