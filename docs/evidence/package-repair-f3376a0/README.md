@@ -295,6 +295,18 @@ The independent delivery job starts as a downstream application. It resolves `Ac
 
 The [independent C# application run](https://github.com/seanmorris/lean-bridge/actions/runs/49070639601/job/150943156096) passed. Its [receipt](clr-worker-delivery.json) matches the earlier application's assemblies, native libraries and installed outputs across both load orders. It qualifies 20 positions: eight host-object boundaries, ten signatures for IO, typed errors, declared errors, tasks and cancellation, and two async-iterator signatures. The async-iterator checks are tied to the primary package's `Workers.series` stream.
 
+## Unit callback arguments in C#, Java and Kotlin
+
+The [NuGet reinstall](nuget-unit-restore.json) and [Maven reinstall](jvm-unit-restore.json) cover six callback-parameter cases. On each author route the applications received Unit five times, checked that a callback exception kept its identity, and called the API successfully afterward. The same programs passed after relocation. C# also rejected a null callback argument. These runs cover arguments *to callbacks*; they do not add evidence for callback results.
+
+No new Lean builds were needed. The applications installed from the existing [repaired NuGet upload](https://github.com/seanmorris/lean-bridge/actions/runs/48966660540/job/150607863939) and [repaired Maven upload](https://github.com/seanmorris/lean-bridge/actions/runs/48962778811/job/150595584305). To reproduce the checks, use the original workflow artifact ZIPs, the .NET 8.0.424 SDK, JDK 22.0.2, Kotlin 2.2.0 and Maven 3.8.7. Preload the Ubuntu image recorded in the receipts; the applications run without network access. Maven's verifier seeds its plugins and third-party libraries by digest before the offline restore.
+
+```sh
+node scripts/replay-candidate-dotnet-unit.mjs --repair "$NUGET_ZIP" "$DOTNET_SDK_DIR" "$NEW_DOTNET_RECEIPT"
+export LEAN_BRIDGE_MAVEN=/path/to/apache-maven-3.8.7/bin/mvn
+node scripts/replay-candidate-jvm-unit.mjs --repair "$MAVEN_ZIP" "$JDK_DIR" "$KOTLIN_HOME" "$NEW_JVM_RECEIPT"
+```
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.

@@ -5,10 +5,11 @@ import {checkJvmUnitLog,unitImage,unitRoutes} from "./candidate-jvm-unit.mjs";
 import {checkDotnetUnitLog,dotnetUnitOutcome} from "./candidate-dotnet-unit.mjs";
 import {payloadFields,payloadHosts} from "./candidate-structured-payload-fields.mjs";
 import {jvmCorpusLane} from "./successor-jvm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const hash=x=>assert.match(x,/^[0-9a-f]{64}$/u);
-const published=(r,parent)=>{
-	assert.equal(r.candidate,jvmCorpusLane.artifactProduct);assert.equal(parent.product,r.candidate);
+const published=(r,parent,product=jvmCorpusLane.artifactProduct)=>{
+	assert.equal(r.candidate,product);assert.equal(parent.product,r.candidate);
 	assert.deepEqual([r.parent,r.upload,"sha256:"+r.zip],[sha256(canonicalJson(parent)),parent.hosted.upload??parent.hosted.id,parent.hosted.digest]);
 };
 
@@ -18,11 +19,12 @@ const published=(r,parent)=>{
  * @param r - The retained source-free consumer receipt.
  * @param parent - Previously authenticated exact Maven or NuGet corpus receipt.
  * @param host - JVM for Java/Kotlin or dotnet for C#.
+ * @param repair - Require the repaired release identity for both the parent and caller.
  */
-export function managedUnitPositions(r,parent,host)
+export function managedUnitPositions(r,parent,host,repair=false)
 {
-	assert.ok(["jvm","dotnet"].includes(host));published(r,parent);
-	assert.equal(r.scope,"successor-"+host+"-unit-callback-parameter");assert.deepEqual(r.routes.map(x=>x.route),unitRoutes);
+	assert.ok(["jvm","dotnet"].includes(host));published(r,parent,repair?workshopPackageProduct:jvmCorpusLane.artifactProduct);
+	assert.equal(r.scope,(repair?"repaired":"successor")+"-"+host+"-unit-callback-parameter");assert.deepEqual(r.routes.map(x=>x.route),unitRoutes);
 	assert.deepEqual([r.distribution,r.image],[unitImage,"sha256:febc1a2eec1fdaad5db7e542ce1fefaee9656b6e3a177f0c703d616e77b86a62"]);
 	const ids=[],jvm=host==="jvm",lines=jvm?[r.observation.libc,"x86_64",...r.observation.jre]:[];
 	if(jvm)

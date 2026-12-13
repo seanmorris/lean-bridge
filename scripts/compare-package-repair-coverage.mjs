@@ -81,6 +81,7 @@ import {installedRecursiveComposer} from "./lib/repaired-recursive-composer-inve
 import {installedManagedSignatures} from "./lib/repaired-managed-signature-inventory.mjs";
 import {installedClrWorkerPositions} from "./lib/repaired-clr-worker-inventory.mjs";
 import {installedComposerSignatures} from "./lib/repaired-composer-signature-inventory.mjs";
+import {installedManagedUnitPositions} from "./lib/repaired-managed-unit-inventory.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
@@ -259,6 +260,7 @@ current.push(...await installedIteratorSdks(bytes,new Set(current)));
 current.push(...await installedManagedProof(bytes,new Set(current)));
 current.push(...await installedLanguageProof(bytes,new Set(current)));
 current.push(...await installedComposerSignatures(bytes,new Set(current)));
+current.push(...await installedManagedUnitPositions(bytes,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
