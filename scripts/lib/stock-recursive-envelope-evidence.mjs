@@ -107,6 +107,7 @@ export function checkStockEnvelopeCapture(r,pass,c,roots){
 /** The origin comes from the authenticated green run or its independently pinned archive of that run. */
 export function qualifyStockEnvelope(control,records,origin,occupied){
 	assert.equal(hash(control),stockEnvelopeControlPin);const sites=checkStockEnvelopeControls(control.records);assert.deepEqual(control.sites,sites);
+	assert.equal(hash(origin),"1594cf41e85752b524bd45d1ea72522a075e3371da622fd97c7b72e74ea31ad9","unrecognized repaired uploads or job log");
 	const {verifier,run,job}=repairedEnvelopeOrigin;assert.deepEqual(origin.hosted,{run,job,attempt:1});
 	for(const key of ["uploads","builds"])keys(origin[key],stockEnvelopeRoutes);
 	assert.deepEqual(records.map(r=>r.route),stockEnvelopeRoutes);
