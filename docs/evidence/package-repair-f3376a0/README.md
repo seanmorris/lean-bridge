@@ -481,6 +481,8 @@ The [repaired Composer installs](php-recursive-installs.json) passed. Both autho
 
 ## PHP-Wasm iterator lifecycle
 
+For the separate owned-record application, see [PHP-Wasm ownership across two installed packages](#php-wasm-ownership-across-two-installed-packages).
+
 The [iterator job](https://github.com/seanmorris/lean-bridge/actions/runs/49082976781/job/150981953296) builds the ordinary Lean project and its independently reviewed interface twice. To verify the upload after the job succeeds, point `ENGINE_TARBALL` at the unmodified `php-wasm@0.1.0` npm archive and choose a new receipt path:
 
 ```sh
@@ -488,6 +490,19 @@ node scripts/replay-successor-php-wasm-iterators.mjs "$ENGINE_TARBALL" "$INSTALL
 ```
 
 The [independent replay](php-wasm-iterator-installs.json) matched all 64 hosted calls. It verified the four fresh builds and repeated the cursor calls after moving the installs, in Node and Chromium, with both embedded and Composer-loaded clients. This qualifies the two iterator signatures: one on each author route.
+
+## PHP-Wasm ownership across two installed packages
+
+This application distinguishes a ticket returned by one package from a ticket owned by its peer, even though both were built from the same Lean declarations. It also exercises proof fields and callback arguments and results. The [original hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/48194794341/job/147931636462) tested the full and result-only interfaces on each author route.
+
+To compare the repaired sources with those original packages, choose a new output directory for the archive:
+
+```sh
+node scripts/check-php-wasm-candidate.mjs --with-shapes 226b7fe8db2bfef130b0587bcfabd9b218e1f759 48194794341 "$ORIGINAL_RECEIPTS"
+node scripts/check-repaired-zend-owner-authors.mjs "$REPAIRED_CHECKOUT" "$ORIGINAL_RECEIPTS/artifact.zip"
+```
+
+The preflight matched all four primary and both distinct peer source trees, as well as the public caller sources. It does not establish that the repaired packages build or that downstream calls pass.
 
 ## Optional bounded callback replies in Perl
 
