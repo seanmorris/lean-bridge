@@ -7,8 +7,20 @@ import {checkNamedPortableFin,stockPortableFinReview} from "../scripts/lib/stock
 import {stockPortableCaller,stockPortableProgram} from "../scripts/lib/stock-portable-caller.mjs";
 import {portableFinBaseline} from "../scripts/lib/stock-portable-fin-origin.mjs";
 import {checkStockFinApplications} from "../scripts/lib/stock-portable-fin-handoff.mjs";
-import {checkStockFinRoute,qualifyStockFinPair} from "../scripts/lib/stock-portable-fin-evidence.mjs";
+import {checkStockFinRoute,pinnedStockFinUploads,qualifyStockFinPair} from "../scripts/lib/stock-portable-fin-evidence.mjs";
+import {portableFinUploadComparisons} from "../scripts/lib/repaired-portable-fin-uploads.mjs";
 const historical=s=>JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/"+s+".json",import.meta.url)));
+test("a hosted build comparison belongs only to its own bounded-callback upload",async()=>{
+	const pinned=await pinnedStockFinUploads(),events=[],uploads={};
+	for(const [suite,{origin,comparisons}] of Object.entries(pinned)){
+		const u=origin.upload,a={name:suite,expired:false,id:u.id,size_in_bytes:u.bytes,digest:u.digest};uploads[suite]=a;
+		for(const route of ["ordinary","reviewed"])events.push(route+" candidate language Fin receipt "+comparisons[route]);
+		events.push("SHA256 digest of uploaded artifact is "+u.digest.slice(7),"Artifact "+suite+" has been successfully uploaded! Final size is "+u.bytes+" bytes. Artifact ID is "+u.id);
+	}
+	const check=e=>portableFinUploadComparisons(e,uploads);assert.deepEqual(check(events),Object.fromEntries(Object.entries(pinned).map(([s,v])=>[s,v.comparisons])));
+	assert.throws(()=>check([...events.slice(1),events[0]]));assert.throws(()=>check([...events,events[0]]));
+	const reused=[...events];reused[4]=events[0];assert.throws(()=>check(reused));
+});
 test("four stock-installed applications reproduce the ordinary bounded-argument control before and after relocation",async()=>{
 	const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/portable-fin-argument-ordinary-stock-control.json",import.meta.url));
 	assert.equal(sha256(raw),"4a9c59476406419a2fba26db27a20d3d7cce72f4ae08a832c1e25238ec35d8f3");

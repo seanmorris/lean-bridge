@@ -12,9 +12,14 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v)),hosts=Object.keys(finLanguages);
 const image="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 const keys=(v,expected)=>assert.deepEqual(Object.keys(v).sort(),[...expected].sort());
+export async function pinnedStockFinUploads(){
+	const raw=await readFile(new URL("../../docs/evidence/package-repair-f3376a0/portable-bounded-callback-uploads.json",import.meta.url));
+	assert.equal(sha256(raw),"84aee318e150e1bb1d0def88aea22dd8e389419b0b146496a5f00dbbdc3a1d9c");return JSON.parse(raw);
+}
 export async function checkStockFinRoute(suite,route,r,authenticated=null,roots=new Set()){
 	const old=portableFinBaseline(suite),lane=finReplayLane(suite),b=old.routes.find(v=>v.route===route);assert.ok(b);
 	const repair=authenticated!==null,product=repair?workshopPackageProduct:old.candidate,verifier=repair?portableFinVerifier:old.verifier;
+	if(repair){const pin=(await pinnedStockFinUploads())[suite];assert.deepEqual(authenticated,{origin:pin.origin,comparison:pin.comparisons[route]});}
 	const origin=repair?authenticated.origin:{run:old.hosted.run,job:old.hosted.job,attempt:1,verifier,log:old.log,upload:old.hosted.uploads[route]};
 	assert.deepEqual([r.scope,r.suite,r.route,r.product,r.origin,r.release.receipt],["stock-portable-bounded-callbacks",suite,route,product,origin,b.receipt]);
 	assert.deepEqual([r.vendor.sha256,r.vendor.lockSha256,r.vendor.packages.length],[b.vendor.archive,b.vendor.lock,b.vendor.packages]);
