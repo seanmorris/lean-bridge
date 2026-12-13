@@ -637,6 +637,8 @@ node scripts/reinstall-stock-perl-signatures.mjs "$ORIGINAL_PRODUCT" "$PERL_BINS
 
 Use `--verify-inputs` in place of the output file to authenticate the upload and both programs without installing anything. Use `dependent` or `specializations` for the other interfaces and `reviewed-ir` for the other author route.
 
+For the repaired product, add `--repair` before the checkout path and supply a new output file. The replay permits one retained set of archive bytes only after it matches the receipts and compiler captures from **both** uncached builds. It checks the compiler inputs, reviewed IR, runtime identity, archives, and original positive and boundary observations before executing the independent apps.
+
 To check the repaired author inputs and client programs before allocating a runner, run this from the clean `f3376a0` checkout:
 
 ```sh

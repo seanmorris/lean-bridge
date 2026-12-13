@@ -9,8 +9,20 @@ import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "../../scr
 import {perlSignatureInputs,perlSignatureObserved,perlSignaturePins,perlSignatureSpec,repairedPerlSignatureHashes} from "../../scripts/lib/candidate-perl-signatures.mjs";
 import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
 import {composerDeclarations} from "../../scripts/lib/candidate-composer-signatures.mjs";
-import {checkGeneratedPerlSources} from "../../scripts/lib/candidate-perl-signature-replay.mjs";
+import {checkGeneratedPerlSources,checkSignatureColdBuild} from "../../scripts/lib/candidate-perl-signature-replay.mjs";
 const hash=x=>sha256(canonicalJson(x));
+test("deduplicated CPAN archives still require a distinct second uncached compiler invocation",()=>{
+	const id="defaults",route="reviewed-ir",config={selection:"test"},packages={runtime:{runtime:sha256("native"),bindingRuntime:sha256("perl")}};
+	const release={sourceTree:sha256("tree"),binding:sha256("ir"),model:sha256("model"),receipt:sha256("receipt"),archives:{component:{sha256:sha256("component")},runtime:{sha256:sha256("runtime")}}};
+	const capture=pass=>({product:workshopPackageProduct,pass,route,targets:["cpan"],cache:{policy:"off",directory:null},author:sha256(pass+" author"),output:sha256(pass+" release"),
+		tree:release.sourceTree,model:release.model,binding:release.binding,config:hash(config),review:perlSignaturePins[id].reviewSha,
+		nativeRuntime:packages.runtime.runtime,perlRuntime:packages.runtime.bindingRuntime,receipt:release.receipt,archives:release.archives});
+	const check=(c,pass,roots)=>checkSignatureColdBuild({id,config,route,pass,packages,release,trial:{capture:c}},roots);
+	const a=capture("first"),b=capture("second"),roots=new Set();check(a,"first",roots);check(b,"second",roots);assert.equal(roots.size,4);
+	for(const edit of [c=>c.cache.policy="use",c=>c.review=null,c=>c.archives.component=c.archives.runtime,c=>c.pass="first",c=>c.receipt=c.binding,c=>c.output=a.author]){
+		const bad=structuredClone(b);edit(bad);const seen=new Set();check(a,"first",seen);assert.throws(()=>check(bad,"second",seen));
+	}
+});
 test("the CPAN archive must ship the frozen generator's XS and module with the exact runtime pin",()=>{
 	const source="use LeanBridge::Runtime;\nour $VERSION = '0.001';",version="1.000",runtime="0.002123";
 	const full="use LeanBridge::Runtime;\ndie \"Incompatible shared Lean runtime package version\\n\" unless $LeanBridge::Runtime::VERSION eq '0.002123';\nour $VERSION = '1.000';";

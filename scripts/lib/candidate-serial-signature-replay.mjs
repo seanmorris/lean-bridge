@@ -7,6 +7,7 @@ import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {reviewedContractDifference} from "../../src/analyze/reviewed-source.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {directFinRoutes} from "./candidate-direct-fin.mjs";
 import {checkFinHandoffTree} from "./candidate-direct-fin-host-replay.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
@@ -14,17 +15,17 @@ import {composerDeclarations,composerSignatures} from "./candidate-composer-sign
 import {liveRefinements} from "./candidate-managed-dependent.mjs";
 const hash=x=>sha256(canonicalJson(x)),passes=["first","second"],file="package-set-receipt.json",side=file+".sha256";
 export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,lane){
-	const {host,pins,settings}=lane;assert.ok(directFinRoutes.includes(route));
+	const {host,pins,settings}=lane,repair=typeof lane.checkColdBuild==="function";assert.ok(directFinRoutes.includes(route));
 	const tree=pins.trees[route],reviewed=route==="reviewed-ir",review=inputs.review;
 	const declarations=lane.declarations??(ir=>composerDeclarations(id,ir));
 	assert.equal(hash(inputs.sources),pins.sources);assert.equal(hash(review),pins.reviewSha);declarations(review);
 	const group=await readTrialJson(join(root,"group.json"));
-	assert.deepEqual([group.candidate,group.verifier,group.route,group.sources,group.bounds],[corpusCandidate,verifier,route,inputs.sources,{[host]:sha256(inputs.bounds[host])}]);
+	assert.deepEqual([group.candidate,group.verifier,group.route,group.sources,group.bounds],[repair?workshopPackageProduct:corpusCandidate,verifier,route,inputs.sources,{[host]:sha256(inputs.bounds[host])}]);
 	lane.tools(group.tools);
 	const config=lane.config?lane.config(route):{schemaVersion:1,modules:[composerSignatures[id].module],...reviewed?{}:inputs.ordinary,targets:settings};
-	await assertTrialNames(root,["group.json","handoff","second-handoff",...passes]);const records={};
+	await assertTrialNames(root,["group.json","handoff",...repair?[]:["second-handoff"],...passes]);const records={};
 	for(const [i,pass] of passes.entries()){
-		const dir=join(root,pass),handoff=join(root,i?"second-handoff":"handoff"),defaults=id==="defaults";
+		const dir=join(root,pass),handoff=join(root,i&&!repair?"second-handoff":"handoff"),defaults=id==="defaults";
 		await assertTrialNames(dir,[file,side,"model.json","lean-bridge.exports.json","trial.json","records",...reviewed?["api.binding-ir.json"]:[],...defaults?["compiler"]:[]]);
 		for(const n of [file,side])assert.deepEqual(await readFile(join(dir,n)),await readFile(join(handoff,n)));
 		assert.deepEqual(await readTrialJson(join(dir,"lean-bridge.exports.json")),config);
@@ -46,6 +47,7 @@ export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,
 		const release={sourceTree:tree,binding,model:sha256(bytes),receipt:result.receiptSha256,archives,contract};
 		const {packages,check}=await lane.packages({id,dir,handoff,receipt,model,bytes,release,group,reviewed});
 		const trial=await readTrialJson(join(dir,"trial.json"));assert.deepEqual([trial.pass,trial.route,trial.release,Object.keys(trial.clients)],[pass,route,release,[host]]);
+		if(repair)lane.checkColdBuild({id,config,route,pass,trial,packages,release});
 		const observations={[host]:await check(trial)};
 		const semantic=hash({release,observations});assert.deepEqual(group.trials[i],{original:hash(trial),semantic});assert.equal(semantic,origin.builds[id][route][i]);
 		records[pass]={packages,trial};

@@ -8,17 +8,27 @@ import {assertTrialNames} from "./candidate-trial-handoff.mjs";
 import {verifiedPerlDistribution} from "./candidate-perl-proof-install-check.mjs";
 import {checkPerlTrialRecords} from "./candidate-perl-direct-fin-replay.mjs";
 import {perlFinArchives} from "./candidate-perl-direct-fin.mjs";
-import {perlSignatureSpec,perlSignaturePins,perlSignatureObserved} from "./candidate-perl-signatures.mjs";
+import {perlSignatureSpec,perlSignaturePins,perlSignatureObserved,repairedPerlSignatureHashes} from "./candidate-perl-signatures.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {replaySignatureRoute} from "./candidate-serial-signature-replay.mjs";
 import {fetchSignatureOrigin} from "./candidate-serial-signature-origin.mjs";
 const hash=x=>sha256(canonicalJson(x)),host="perl";
 export const perlSignatureProducer={run:48303958429,job:148303338891,verifier:"c1e3208234ca3012ee8ae1c30397b99b3e576771",tag:"ci/vo1224-perl-signatures/"};
+export const repairedPerlSignatureProducer={run:49096447032,job:151024448768,verifier:"fe52977f19be29eb3b6960122fbf7c939761d7c3",tag:"ci/vo1224-repaired-perl-signatures/"};
 const spec={
 	workflow:"candidate-perl-signatures.yml",jobName:"Install CPAN signature releases on four Perl ABIs",label:"CPAN",uploadPrefix:"perl-signature-",maxMiB:240,
 	setup:["Check out the verifier","Check out the immutable candidate","Check immutable inputs and install pinned Lean","Restore the four CPAN interpreters at their original absolute prefix","Verify or build four version and threading combinations"],
 	runStep:id=>"Install and run "+id+" CPAN callers",uploadStep:(id,r)=>"Retain "+id+" "+r+" CPAN packages and both installations"
 };
-export const fetchPerlSignatureOrigin=id=>fetchSignatureOrigin(id,perlSignatureProducer,spec);
+export const fetchPerlSignatureOrigin=(id,repair=false)=>fetchSignatureOrigin(id,repair?repairedPerlSignatureProducer:perlSignatureProducer,spec);
+/** The second handoff is deduplicated, not the second build; bind both invocations to the installed package set. */
+export function checkSignatureColdBuild({id,config,route,pass,trial,packages,release},roots){
+	const c=trial.capture;
+	assert.deepEqual(c,{product:workshopPackageProduct,pass,route,targets:["cpan"],cache:{policy:"off",directory:null},author:c.author,output:c.output,
+		tree:release.sourceTree,model:release.model,binding:release.binding,config:hash(config),review:route==="reviewed-ir"?perlSignaturePins[id].reviewSha:null,
+		nativeRuntime:packages.runtime.runtime,perlRuntime:packages.runtime.bindingRuntime,receipt:release.receipt,archives:release.archives});
+	for(const digest of [c.author,c.output]){assert.match(digest,/^[0-9a-f]{64}$/u);assert.ok(!roots.has(digest),"reused signature author or release directory");roots.add(digest);}
+}
 /** Recreate the exact generated public module, XS and binding manifest, including installed version checks. */
 export function checkGeneratedPerlSources(files,m,model,native,version,runtimeVersion,generatePerlBindingPackage){
 	const generated=generatePerlBindingPackage(model,{...native,runtimeIdentity:m.runtimeIdentity});
@@ -29,9 +39,12 @@ export function checkGeneratedPerlSources(files,m,model,native,version,runtimeVe
 	}
 }
 export async function replayPerlSignatureRoute(root,id,route,verifier,origin,inputs){
+	const repair=verifier===repairedPerlSignatureProducer.verifier,roots=new Set();
+	assert.ok(repair||verifier===perlSignatureProducer.verifier,"Unexpected Perl signature producer");
 	const s=perlSignatureSpec(id),{generatePerlBindingPackage}=await inputs.load("src/backends/perl/generate.mjs");
 	const {checkOptionalParameterNativeComponentRecords,optionalParameterNativeRecordNames:names}=await inputs.load("tests/helpers/optional-parameter-packages.mjs");
-	return replaySignatureRoute(root,id,route,verifier,origin,inputs,{host,pins:perlSignaturePins[id],settings:s.settings,archives:perlFinArchives,
+	return replaySignatureRoute(root,id,route,verifier,origin,inputs,{host,pins:{...perlSignaturePins[id],...repair?{sources:repairedPerlSignatureHashes[id]}:{}},
+		...repair?{checkColdBuild:info=>checkSignatureColdBuild(info,roots)}:{},settings:s.settings,archives:perlFinArchives,
 		tools(tools){assert.deepEqual(Object.keys(tools.executables).sort(),perlProofConfigs);for(const v of Object.values(tools.executables))assert.match(v,/^[a-f0-9]{64}$/u);assert.equal(new Set(Object.values(tools.executables)).size,4);},
 		async defaults({dir}){await assertTrialNames(join(dir,"compiler"),names);return checkOptionalParameterNativeComponentRecords(n=>readFile(join(dir,"compiler",n)),"");},
 		async packages({handoff,receipt,model,bytes,release,group}){
