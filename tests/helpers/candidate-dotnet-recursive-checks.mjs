@@ -2,11 +2,28 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {nativeRecursiveCallableReviewedIr} from "./native-recursive-callable-fixture.mjs";
+import {nativeRecursiveCallableReviewedIr,nativeRecursiveCallableExports,nativeRecursiveCallableArities} from "./native-recursive-callable-fixture.mjs";
 import {dotnetRecursiveSites} from "../../scripts/lib/candidate-dotnet-recursive.mjs";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {checkRecursiveNugetCapture,recursiveNugetControl} from "../../scripts/lib/repaired-nuget-recursive-builds.mjs";
 import {checkRecursiveNugetEvents,checkRecursiveNugetNegatives} from "../../scripts/lib/candidate-dotnet-recursive-replay.mjs";
 const get=p=>readFileSync(p);
+test("only captures for the right recursive C# release, cache policy and independent roots can qualify",async()=>{
+	const control=await recursiveNugetControl(),digest=v=>sha256(canonicalJson(v)),roots=new Set();
+	for(const row of control.routes){
+		const {route,facts,package:{runtime}}=row,ordinary=route==="ordinary-source";
+		const cfg={schemaVersion:1,modules:["Structured"],targets:{nuget:{name:"Lean.Structured",version:"1.0.0"}},
+			...ordinary?{arities:nativeRecursiveCallableArities,exports:nativeRecursiveCallableExports}:{}};
+		const c={route,author:sha256(route+" author"),output:sha256(route+" output"),cache:{policy:"off",directory:null},
+			config:digest(cfg),review:ordinary?null:digest(nativeRecursiveCallableReviewedIr()),tree:row.tree,model:facts.model,
+			binding:facts.binding,runtime,receipt:facts.receipt,archive:facts.archive};
+		const check=(v,f=facts,s=new Set())=>checkRecursiveNugetCapture(v,route,f,runtime,row,s);
+		check(c,facts,roots);assert.throws(()=>check(c,facts,roots));
+		for(const edit of [{archive:sha256("different nupkg")},{author:c.output},{config:c.model},{review:c.tree},{cache:{policy:"on",directory:null}}])assert.throws(()=>check({...c,...edit}));
+		assert.throws(()=>check(c,{...facts,negative:facts.negative.slice(1)}));
+	}
+	assert.equal(roots.size,4);
+});
 test("C# recursive and nested-alias sites match the independently reviewed contract",()=>{
 	const ir=nativeRecursiveCallableReviewedIr(),s=dotnetRecursiveSites(ir,get);
 	assert.deepEqual(s.contract.recursive,["parameter","result","callback-parameter","callback-result"]);assert.notEqual(s.contract.aliases.Alias,s.contract.aliases.Plain);
