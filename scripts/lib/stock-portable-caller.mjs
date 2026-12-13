@@ -4,8 +4,16 @@ import {portablePacketHosts,portablePacketPins,rejectRustPacket} from "./candida
 import {portableDefaultHosts,portableDefaultOutput,checkRustDefaults} from "./candidate-portable-defaults.mjs";
 import {portableLive} from "./candidate-portable-dependent.mjs";
 import {boundaryOutput} from "./candidate-managed-dependent.mjs";
+import {finBoundaryOutput,finLanguages,optionReplyClient} from "./candidate-language-fin.mjs";
 export function stockPortableCaller(suite,profile){
 	assert.ok(Object.hasOwn(portablePacketHosts,profile));const {ext,target}=portablePacketHosts[profile],rust=profile==="rust";
+	if(suite==="language-fin"||suite==="option-fin"){
+		const reply=suite==="option-fin",folder="tests/fixtures/";
+		return {packet:false,target,negative:null,name:reply?"finreplies":"reviewedcallbacks",
+			main:folder+(reply?"candidate-option-fin-consumers/valid":"callback-fin-consumers/"+profile)+"."+ext,
+			edge:folder+(reply?"candidate-option-fin-consumers/":"candidate-fin-consumers/")+"bounds."+ext,
+			...reply?optionReplyClient:{module:"lean_reviewedcallbacks",success:"callback-fin-language-ok",checks:finLanguages[profile].checks,boundary:finBoundaryOutput}};
+	}
 	assert.ok(["aliases","variants","defaults","dependent"].includes(suite));
 	const packet=suite==="aliases"||suite==="variants",defaults=suite==="defaults";
 	const base="tests/fixtures/",prefix=base+(packet?"candidate-portable-packets/"+suite:defaults?"optional-parameter-consumers/":"dependent-fin-consumers/");

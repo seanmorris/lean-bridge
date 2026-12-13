@@ -6,7 +6,7 @@ import {reviewedCallbackFinReview} from "../../tests/helpers/reviewed-callback-f
 
 export const optionRepliesFixture="tests/fixtures/onboarding/native-fin-replies";
 export const optionReplyTrees={ordinary: "530b84ea4ed5a00c7a38196e53ea20c998a5257e61c8e28b01b86dc35892ad45",reviewed: "6cb20b3f6e89259974a18565f663393a0a8f9ac35624029064643407a4559039"};
-export const optionReplyClient={success: "option-fin-valid",checks: 8,boundary: "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",module: "lean_finreplies"};
+export {optionReplyClient} from "./candidate-language-fin.mjs";
 const bounds={maybe: "5",none0: "0",wide: "184467440737095516170",twice: "5"};
 /** Supply the mathematical bounds independently of the ordinary compile and keep the original helper's checked call lifetimes. */
 export function optionRepliesReview()

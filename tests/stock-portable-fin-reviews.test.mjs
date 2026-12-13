@@ -4,6 +4,8 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {finReplayLane} from "../scripts/lib/candidate-fin-replay-lanes.mjs";
 import {checkNamedPortableFin,stockPortableFinReview} from "../scripts/lib/stock-portable-fin-reviews.mjs";
+import {stockPortableCaller,stockPortableProgram} from "../scripts/lib/stock-portable-caller.mjs";
+import {portableFinBaseline} from "../scripts/lib/stock-portable-fin-origin.mjs";
 const historical=s=>JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/"+s+".json",import.meta.url)));
 test("the submitted callback-argument and optional callback-reply contracts are distinct historical author inputs",async()=>{
 	for(const suite of ["language-fin","option-fin"]){
@@ -28,4 +30,19 @@ test("a successful callback argument cannot satisfy a callback reply or hide an 
 	}
 	assert.throws(()=>checkNamedPortableFin("option-fin",inputs["language-fin"]));
 	const v=structuredClone(inputs["option-fin"]);v.trace.observations[1].outputs[1]="invalid reply accepted";assert.throws(()=>checkNamedPortableFin("option-fin",v));
+});
+test("the offline guest ships the exact original and boundary programs, with the correct package and call direction",async()=>{
+	for(const suite of ["language-fin","option-fin"]){
+		const old=portableFinBaseline(suite),lane=finReplayLane(suite);
+		for(const host of ["python","ruby","rust"]){
+			const caller=stockPortableCaller(suite,host),{source,bounds,policy}=await stockPortableProgram(suite,host,p=>readFileSync(new URL("../"+p,import.meta.url)));
+			assert.equal(caller.name,lane.packageName);assert.equal(caller.negative,null);assert.equal(policy.resolvePython,true);
+			for(const row of old.routes)for(const run of host==="python"?row.runs.python:[row.runs[host]]){
+				assert.deepEqual([sha256(source),sha256(bounds)],[run.source,run.bounds]);
+				const outputs=[policy.success+":"+policy.checks+"\n",policy.boundary];
+				assert.deepEqual(run.observations,[false,true].map(relocated=>({relocated,outputs})));
+				assert.deepEqual(outputs,lane.expected(host));
+			}
+		}
+	}
 });

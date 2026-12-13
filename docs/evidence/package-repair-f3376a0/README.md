@@ -571,6 +571,15 @@ done
 
 To recover the source of either submitted review, run `node scripts/recover-portable-fin-author.mjs SUITE NEW_FILE` in the verifier checkout. It authenticates the historical upload and compares the bytes with the original compiler model. The repaired workflow builds twice per author and asks pip, RubyGems and Cargo for only the public package. Preflight and historical controls add no repaired coverage.
 
+For an independent install, use the two Python toolchains, MRI and Rust configured for the portable packet checks. The runner gives a network-disabled consumer only its package, caller, downstream toolchain and offline dependencies. It runs the application at the install location and after moving it. For example:
+
+```sh
+node scripts/reinstall-stock-portable-fin.mjs --control language-fin ordinary "$RUN_DIR/argument-control.json"
+node scripts/reinstall-stock-portable-fin.mjs --repair option-fin reviewed "$RUN_DIR/reply-installs.json" "$RUN_ID" "$JOB_ID"
+```
+
+Repeat with both suites and both routes. To inspect just the hosted handoff, replace the output filename with `--verify-handoff`. This checks the packages and producer observations; it does not run a fresh consumer or qualify a case.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.
