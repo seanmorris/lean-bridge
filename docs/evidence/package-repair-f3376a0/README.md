@@ -394,6 +394,19 @@ For the repaired release, stage `"$PRODUCT" "$RUN_DIR/repaired" --repair "$RUN_I
 
 The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49072932193/job/150950412244) reproduced the original packages. The [independent installs](direct-subtype-installs.json) verified the same public constructors and boundary results before and after relocation for C#, Ruby, Rust and native PHP. This qualifies eight Subtype **parameter** cases, one per language and author route. It does not qualify results or record fields.
 
+### C and C++ callback arguments and results
+
+The [C-family control](native-callback-subtype-install-control.json) uses the [earlier SDKs](../successor-c601940/native-callback-subtypes.json), not the direct-parameter packages above. GCC compiled the original 16-check C client and G++ compiled the 13-check C++ client. Each used both advertised interfaces: pkg-config and CMake. The same executables resolved the shipped libraries after moving the SDK, including with another copy at its original path. These are controls for eight callback argument/result cases; they are not repaired-product evidence.
+
+To repeat the comparison, point `PRODUCT` at `f3376a0`, preload the compiler image, and choose new output paths. The control uses the original SDK archives and verifies that the public caller bytes still match. For a repaired run, first authenticate the four builds and their uploads:
+
+```sh
+export LEAN_BRIDGE_NATIVE_REPLAY_IMAGE=sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6
+node scripts/reinstall-native-callback-subtypes.mjs "$PRODUCT" "$CONTROL" --control
+node scripts/replay-candidate-native-callback-subtype.mjs "$PRODUCT" "$RUN_ID" "$JOB_ID" "$PRODUCER" --repair
+node scripts/reinstall-native-callback-subtypes.mjs "$PRODUCT" "$INSTALLS" --repair "$PRODUCER"
+```
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.

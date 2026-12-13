@@ -51,8 +51,14 @@ export async function checkSecondReceipt(first,second,receipt)
  */
 export function stockSubtypePositions(r)
 {
-	const h=r.hosted,hosts=["c","cpp"],routes=["ordinary","reviewed"];
+	const h=r.hosted;
 	assert.deepEqual([r.scope,r.candidate,r.verifier,h.run,h.job,h.attempt],["successor-stock-c-family-callback-subtypes",subtypeProduct,subtypeOrigin.verifier,subtypeOrigin.run,subtypeOrigin.job,1]);
+	return checkStockSubtypeObservations(r);
+}
+/** Validate the actual cache, public API and relocation traces after a caller has authenticated the run. */
+export function checkStockSubtypeObservations(r)
+{
+	const h=r.hosted,hosts=["c","cpp"],routes=["ordinary","reviewed"];
 	const {schemaVersion,candidate,verifier,authors,inputs,contract,trials}=r;
 	assert.equal(schemaVersion,1);assert.match(r.log,/^[a-f0-9]{64}$/u);
 	assert.equal(sha256(canonicalJson({schemaVersion,candidate,verifier,authors,inputs,contract,trials})),r.comparison);
