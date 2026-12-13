@@ -1,0 +1,4274 @@
+{
+  "apps": {
+    "hosted": {
+      "artifact": 16653243011,
+      "attempt": 1,
+      "bytes": 323827202,
+      "digest": "sha256:156d92d868537d1fc0c6280abafafa7bc08b2fe9b39fc3cfefeaa75c10acec97",
+      "job": 150908398668,
+      "logSha256": "6542c732cb22f80d1654ed8cf9fd489cc60938bd80bd3af8a1aeb38189d23807",
+      "run": 49059792837
+    },
+    "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+    "observer": "648ed9ebac9be7ef5c394e8e688ddcaba683f30db776f14fd56e175adbcd02b4",
+    "producer": "2af540f388ede55f79c7213e5106a5e0f763d07a73c4c5d97fb6aa7796ed1352",
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "records": [
+      {
+        "archive": {
+          "bytes": 51323328,
+          "path": "archives/dials-1.0.0-c.tar.gz",
+          "sha256": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43"
+        },
+        "observation": {
+          "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "289b7bc158cf7c991dfaa7bacdd70a900c928f6c9323ac9b23c4210c1e7cdcb4",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+        "route": "ordinary",
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 51323375,
+          "path": "archives/dials-1.0.0-c.tar.gz",
+          "sha256": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9"
+        },
+        "observation": {
+          "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "08ac6bea8e9fc1c8e7fe95be8cb47aded60d877967e20073de0ecfd18d6ecae9",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+        "route": "reviewed",
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 51327216,
+          "path": "archives/dials-1.0.0-cpp.tar.gz",
+          "sha256": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb"
+        },
+        "observation": {
+          "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "753010bdb80610f06de025eba2f3cdc4996e046834fdaeec8afd20e309bb7b69",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+        "route": "ordinary",
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 51327286,
+          "path": "archives/dials-1.0.0-cpp.tar.gz",
+          "sha256": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76"
+        },
+        "observation": {
+          "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "1197b4b18f9b36334ffc58bc77bc3b16c98fcf3931936d055cfe994bc14f4f8a",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+        "route": "reviewed",
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 59195606,
+          "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+          "sha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b"
+        },
+        "observation": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+            "reviewedSourceSha256": null,
+            "route": "ordinary"
+          },
+          "manifest": "3e26f2ceab7dc7f9a28c47f7623909c275f522f732cf085b395d1ebb71c1699c",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        },
+        "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+        "route": "ordinary",
+        "target": "wit-wasi"
+      },
+      {
+        "archive": {
+          "bytes": 59196764,
+          "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+          "sha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf"
+        },
+        "observation": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+            "reviewedSourceSha256": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "route": "reviewed"
+          },
+          "manifest": "04e2747ec313f2243e6766f026854f2013c0a0213efb979bf4ddafb5e1bb412f",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        },
+        "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+        "route": "reviewed",
+        "target": "wit-wasi"
+      }
+    ],
+    "schemaVersion": 1,
+    "wasmTools": "ab280f26f95e2769d36a2f0bd8d5fa46f35a2b699010c00dd0214118cf7dc30f"
+  },
+  "positions": [
+    "c/iterator/ordinary-source/signature",
+    "c/iterator/reviewed-ir/signature",
+    "cpp/iterator/ordinary-source/signature",
+    "cpp/iterator/reviewed-ir/signature",
+    "wit-wasi/iterator/ordinary-source/signature",
+    "wit-wasi/iterator/reviewed-ir/signature"
+  ],
+  "previousStock": {
+    "hosted": {
+      "artifact": 16571324798,
+      "attempt": 1,
+      "bytes": 323798492,
+      "digest": "sha256:a7ddc63a807a8efb55b1f51ec1d45d182fa4759d12a51a0636b5f192ac959b8f",
+      "job": 150315374079,
+      "logSha256": "8a07c134c5183e4d0600559a0917a2de9c23987a073475425f128fd994a974fd",
+      "run": 48879036841
+    },
+    "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+    "observer": "648ed9ebac9be7ef5c394e8e688ddcaba683f30db776f14fd56e175adbcd02b4",
+    "producer": "e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151",
+    "product": "c601940973e36c37c08b118f29538180f435b2ae",
+    "records": [
+      {
+        "archive": {
+          "bytes": 51323328,
+          "path": "archives/dials-1.0.0-c.tar.gz",
+          "sha256": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43"
+        },
+        "observation": {
+          "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "289b7bc158cf7c991dfaa7bacdd70a900c928f6c9323ac9b23c4210c1e7cdcb4",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+        "route": "ordinary",
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 51323375,
+          "path": "archives/dials-1.0.0-c.tar.gz",
+          "sha256": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9"
+        },
+        "observation": {
+          "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "08ac6bea8e9fc1c8e7fe95be8cb47aded60d877967e20073de0ecfd18d6ecae9",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+        "route": "reviewed",
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 51327216,
+          "path": "archives/dials-1.0.0-cpp.tar.gz",
+          "sha256": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb"
+        },
+        "observation": {
+          "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "753010bdb80610f06de025eba2f3cdc4996e046834fdaeec8afd20e309bb7b69",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+        "route": "ordinary",
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 51327286,
+          "path": "archives/dials-1.0.0-cpp.tar.gz",
+          "sha256": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76"
+        },
+        "observation": {
+          "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+          "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+          "buildTree": {
+            "exit": 0,
+            "finalizer": "closed",
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/initial sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+          "installed": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "manifest": "1197b4b18f9b36334ffc58bc77bc3b16c98fcf3931936d055cfe994bc14f4f8a",
+          "occupied": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+          "relocated": {
+            "config": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "pkg": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+        "route": "reviewed",
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 59195606,
+          "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+          "sha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b"
+        },
+        "observation": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+            "reviewedSourceSha256": null,
+            "route": "ordinary"
+          },
+          "manifest": "3e26f2ceab7dc7f9a28c47f7623909c275f522f732cf085b395d1ebb71c1699c",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        },
+        "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+        "route": "ordinary",
+        "target": "wit-wasi"
+      },
+      {
+        "archive": {
+          "bytes": 59196764,
+          "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+          "sha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf"
+        },
+        "observation": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+            "reviewedSourceSha256": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "route": "reviewed"
+          },
+          "manifest": "04e2747ec313f2243e6766f026854f2013c0a0213efb979bf4ddafb5e1bb412f",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        },
+        "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+        "route": "reviewed",
+        "target": "wit-wasi"
+      }
+    ],
+    "schemaVersion": 1,
+    "wasmTools": "ab280f26f95e2769d36a2f0bd8d5fa46f35a2b699010c00dd0214118cf7dc30f"
+  },
+  "producer": {
+    "authors": {
+      "c": {
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "captures": {
+          "first": {
+            "ordinary": {
+              "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+              "author": "8694ea1b0cd8c40c54fc53756a42059614bdbba0a34c7a96ad36d50a66671ca7",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "f37dc324e36e91239baca265f826b592437f5f34b2564615915c7aeae3e8c257",
+              "config": "c113d706009b68d4d1d86409982109fa0a43c268ec87ab99acd3237ca07fa770",
+              "output": "699e4106064943649fc3beff4d805b34caffa201154b4d0449d050a731811fd1",
+              "package": {
+                "bytes": 51323328,
+                "path": "archives/dials-1.0.0-c.tar.gz",
+                "sha256": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43"
+              },
+              "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "1a6a4c5cd2dfd0672f96fed2aceca9e7e28cd6488f0e41b8d701830da0f48ea5"
+            },
+            "reviewed": {
+              "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+              "author": "8b388c1f6845bb25ae455bbf284176ce289e3f6e9913b8adb9040d2a58b71a00",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "93b0e00b11359c00e18c78a5e65bf4dd82ac2356e2eab9995c83a1c4dea89925",
+              "config": "4cb3cb6a3b6103ea80849a29e4025f3a5224b2e08757e9342e9a7b5c38b4f9de",
+              "output": "a6aac9ce8183283078f69bf8f30a4053405d008978b15ec54c61332823610243",
+              "package": {
+                "bytes": 51323375,
+                "path": "archives/dials-1.0.0-c.tar.gz",
+                "sha256": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9"
+              },
+              "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+              "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "7499eb2891b232ca9e1f778cc21e3126c2bfeccd99189dacf9c7da12ee9fad4f"
+            }
+          },
+          "second": {
+            "ordinary": {
+              "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+              "author": "8f336aedf48fecd5336da7f0a98c2805c4122c4cabc53333dd0342d8e8bfc1fb",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "472e73492367ed042d568e7dff016161a9b3d7b56bee7e3c031c80f6b7ed6298",
+              "config": "c113d706009b68d4d1d86409982109fa0a43c268ec87ab99acd3237ca07fa770",
+              "output": "7861255821a13b99eddc22f62f7deaf9773130f9783854132c555934d2c11473",
+              "package": {
+                "bytes": 51323328,
+                "path": "archives/dials-1.0.0-c.tar.gz",
+                "sha256": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43"
+              },
+              "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "1a6a4c5cd2dfd0672f96fed2aceca9e7e28cd6488f0e41b8d701830da0f48ea5"
+            },
+            "reviewed": {
+              "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+              "author": "da70bfd1a6bb978e0e788a5ffe09e48326421f3ceb8dabfe1faa4a77f3179763",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "76c25742bfb415bf17eeb10dcc0feacf4e0f0bbe0532c85f3a08207464e9205b",
+              "config": "4cb3cb6a3b6103ea80849a29e4025f3a5224b2e08757e9342e9a7b5c38b4f9de",
+              "output": "64d4ece4e4b89223ce95a14a96c86aee8d23286848927fbcecc3dee4e96c0aff",
+              "package": {
+                "bytes": 51323375,
+                "path": "archives/dials-1.0.0-c.tar.gz",
+                "sha256": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9"
+              },
+              "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+              "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "7499eb2891b232ca9e1f778cc21e3126c2bfeccd99189dacf9c7da12ee9fad4f"
+            }
+          }
+        },
+        "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+        "reviewSource": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+        "rows": {
+          "first": {
+            "ordinary": {
+              "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+              "tree": "1a6a4c5cd2dfd0672f96fed2aceca9e7e28cd6488f0e41b8d701830da0f48ea5"
+            },
+            "reviewed": {
+              "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+              "tree": "7499eb2891b232ca9e1f778cc21e3126c2bfeccd99189dacf9c7da12ee9fad4f"
+            }
+          },
+          "second": {
+            "ordinary": {
+              "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+              "tree": "1a6a4c5cd2dfd0672f96fed2aceca9e7e28cd6488f0e41b8d701830da0f48ea5"
+            },
+            "reviewed": {
+              "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+              "tree": "7499eb2891b232ca9e1f778cc21e3126c2bfeccd99189dacf9c7da12ee9fad4f"
+            }
+          }
+        },
+        "source": {
+          "Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+        }
+      },
+      "cpp": {
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "captures": {
+          "first": {
+            "ordinary": {
+              "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+              "author": "e8eb9b197b66e8de65bead76b18895446e52109cf31052066d0f2c0656d698af",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "3abe124c4cd128e1685de9599778d8310747324875850fc7c7c99cc66c2e99ed",
+              "config": "4257e65bc0dc95f405adaf19840e37941825f9d079dcc3dbcb86f7d0e1ed8b37",
+              "output": "76cad61c9b1e773fae8c7b86f6517e40454751c228461e545d1a295b280f4c30",
+              "package": {
+                "bytes": 51327216,
+                "path": "archives/dials-1.0.0-cpp.tar.gz",
+                "sha256": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb"
+              },
+              "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "dac0c10daa77abf8dc39e8605f975cbe80dae302d156f3e6276ab152ecd76017"
+            },
+            "reviewed": {
+              "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+              "author": "34cb7267ce2fd928a0f15f187078dbc1b06564be73238b0e4e3152b8240ac51e",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "457e6c1c78bd9113ec18475e968cf5072216f6aaf790a25b175cfcc374bcdf30",
+              "config": "f6436f7aefe4a20b212e8fd1966e9f7cd8b216ac2eef8127e7e916d0d7a1ed92",
+              "output": "a164c41bc19bb30db03bfc5b97800b87fe86b4322821dab199e755e66d0b0963",
+              "package": {
+                "bytes": 51327286,
+                "path": "archives/dials-1.0.0-cpp.tar.gz",
+                "sha256": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76"
+              },
+              "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+              "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "431a6bda495fabcf386ce1b01ef928823f00275811399d1c4848d1ff4ab3afb4"
+            }
+          },
+          "second": {
+            "ordinary": {
+              "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+              "author": "9d06f388acf92d44c4487297d20771669f53684ee0e0627c4ce7eaf96d5be0ee",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "da58e0969e4e1a9b4f1a979b0c840e386a4ccdf952ef0bcb92517075ad31a6f2",
+              "config": "4257e65bc0dc95f405adaf19840e37941825f9d079dcc3dbcb86f7d0e1ed8b37",
+              "output": "42a1b4fe400195b89fd719d2338bbf75cfa8699ed4f0095efeabcb314a647632",
+              "package": {
+                "bytes": 51327216,
+                "path": "archives/dials-1.0.0-cpp.tar.gz",
+                "sha256": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb"
+              },
+              "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "dac0c10daa77abf8dc39e8605f975cbe80dae302d156f3e6276ab152ecd76017"
+            },
+            "reviewed": {
+              "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+              "author": "8fe6585a7e72bb60b551a598352b83227d9187145548df09654a6831113ac51c",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "52b2adb2e6d75d4d7b972b651fef866ad0de857c42a8ee86b5b5918b26745e60",
+              "config": "f6436f7aefe4a20b212e8fd1966e9f7cd8b216ac2eef8127e7e916d0d7a1ed92",
+              "output": "1a4c5d730703eb2c9b51b037810c64d00816844fff39881fbf1365cb0684a0f7",
+              "package": {
+                "bytes": 51327286,
+                "path": "archives/dials-1.0.0-cpp.tar.gz",
+                "sha256": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76"
+              },
+              "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+              "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "431a6bda495fabcf386ce1b01ef928823f00275811399d1c4848d1ff4ab3afb4"
+            }
+          }
+        },
+        "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+        "reviewSource": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+        "rows": {
+          "first": {
+            "ordinary": {
+              "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+              "tree": "dac0c10daa77abf8dc39e8605f975cbe80dae302d156f3e6276ab152ecd76017"
+            },
+            "reviewed": {
+              "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+              "tree": "431a6bda495fabcf386ce1b01ef928823f00275811399d1c4848d1ff4ab3afb4"
+            }
+          },
+          "second": {
+            "ordinary": {
+              "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+              "tree": "dac0c10daa77abf8dc39e8605f975cbe80dae302d156f3e6276ab152ecd76017"
+            },
+            "reviewed": {
+              "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+              "tree": "431a6bda495fabcf386ce1b01ef928823f00275811399d1c4848d1ff4ab3afb4"
+            }
+          }
+        },
+        "source": {
+          "Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+        }
+      },
+      "wit-wasi": {
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "captures": {
+          "first": {
+            "ordinary": {
+              "archive": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+              "author": "7418db3dc937d480756b9476120941d2b8c51afa785f430a22a2d46686e185b4",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "db533537c6d9aee4721e2760a8a927b1ba28fbb6b98fcaffbf161e5e803f03ab",
+              "config": "ba110db0258cb50a5a670305d46c161aecd986f558ab2661b46203b5c15855c6",
+              "output": "2cd806d4857810ae4c10ed518507406448d3e0f93ad0f28326b4de00f71d4ee7",
+              "package": {
+                "bytes": 59195606,
+                "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+                "sha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b"
+              },
+              "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+            },
+            "reviewed": {
+              "archive": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+              "author": "1bac31624231b2a63b02122409fd6a8314b19c280ed0bb894e81b769541515c4",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "2d65d9f489d3e64006f62e1c1222ee0c0bf4fbe7359927b9da7fee8363bb9306",
+              "config": "b5d9548b0ca5f62380fd954ee6870c01147a718d83665f2cb4308117a159a159",
+              "output": "f69a9504cfea93f1793e129cda136b1aea169833d44d7d5c376d5c94ebf2eb43",
+              "package": {
+                "bytes": 59196764,
+                "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+                "sha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf"
+              },
+              "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+              "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+            }
+          },
+          "second": {
+            "ordinary": {
+              "archive": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+              "author": "a04c3374a7945c9f8d80b59e4a3ad2641829b6a14f59bf2d797c013fa35e0880",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "adf485f16478898dadefd3d963c2670bdb5d6dd1f9c297afb0c50dfccc505a2d",
+              "config": "ba110db0258cb50a5a670305d46c161aecd986f558ab2661b46203b5c15855c6",
+              "output": "7cf1ba7dd86a7f53414fb5f068882ebaa6f7169d348a46d6b6a49263af4c29e8",
+              "package": {
+                "bytes": 59195606,
+                "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+                "sha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b"
+              },
+              "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+            },
+            "reviewed": {
+              "archive": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+              "author": "200dc970c95cd0a5183ff2e66b45e423b80105f19a11f75532cfc6775787e778",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "cli": "c200c9442f2101338bea4cdee304a2880e75e64d8f419c9b1b58f93d36b3e837",
+              "config": "b5d9548b0ca5f62380fd954ee6870c01147a718d83665f2cb4308117a159a159",
+              "output": "873c797698673a9a986f7e816e22fe173bd88b392826b46122ce9f8d44c8d848",
+              "package": {
+                "bytes": 59196764,
+                "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+                "sha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf"
+              },
+              "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+              "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+            }
+          }
+        },
+        "review": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+        "reviewSource": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+        "rows": {
+          "first": {
+            "ordinary": {
+              "archive": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+              "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+            },
+            "reviewed": {
+              "archive": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+              "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+            }
+          },
+          "second": {
+            "ordinary": {
+              "archive": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+              "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+            },
+            "reviewed": {
+              "archive": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+              "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+              "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+              "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+            }
+          }
+        },
+        "source": {
+          "Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+        }
+      }
+    },
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "captureHash": "2846cb5a001dd76197daaa076c6eca48796409cb06f86912179b0f1d55d077ea",
+    "hosted": {
+      "artifact": 16653243011,
+      "attempt": 1,
+      "bytes": 323827202,
+      "digest": "sha256:156d92d868537d1fc0c6280abafafa7bc08b2fe9b39fc3cfefeaa75c10acec97",
+      "job": 150908398668,
+      "logSha256": "6542c732cb22f80d1654ed8cf9fd489cc60938bd80bd3af8a1aeb38189d23807",
+      "run": 49059792837
+    },
+    "installations": [
+      {
+        "archive": {
+          "bytes": 51323328,
+          "path": "archives/dials-1.0.0-c.tar.gz",
+          "sha256": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43"
+        },
+        "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+        "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+        "manifest": "289b7bc158cf7c991dfaa7bacdd70a900c928f6c9323ac9b23c4210c1e7cdcb4",
+        "providers": {
+          "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+        "route": "ordinary",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "target": "c",
+        "tree": "1a6a4c5cd2dfd0672f96fed2aceca9e7e28cd6488f0e41b8d701830da0f48ea5"
+      },
+      {
+        "archive": {
+          "bytes": 51323375,
+          "path": "archives/dials-1.0.0-c.tar.gz",
+          "sha256": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9"
+        },
+        "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+        "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+        "manifest": "08ac6bea8e9fc1c8e7fe95be8cb47aded60d877967e20073de0ecfd18d6ecae9",
+        "providers": {
+          "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+        "route": "reviewed",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "target": "c",
+        "tree": "7499eb2891b232ca9e1f778cc21e3126c2bfeccd99189dacf9c7da12ee9fad4f"
+      },
+      {
+        "archive": {
+          "bytes": 51327216,
+          "path": "archives/dials-1.0.0-cpp.tar.gz",
+          "sha256": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb"
+        },
+        "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+        "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+        "manifest": "753010bdb80610f06de025eba2f3cdc4996e046834fdaeec8afd20e309bb7b69",
+        "providers": {
+          "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+        "route": "ordinary",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "target": "cpp",
+        "tree": "dac0c10daa77abf8dc39e8605f975cbe80dae302d156f3e6276ab152ecd76017"
+      },
+      {
+        "archive": {
+          "bytes": 51327286,
+          "path": "archives/dials-1.0.0-cpp.tar.gz",
+          "sha256": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76"
+        },
+        "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+        "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+        "manifest": "1197b4b18f9b36334ffc58bc77bc3b16c98fcf3931936d055cfe994bc14f4f8a",
+        "providers": {
+          "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+        "route": "reviewed",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "target": "cpp",
+        "tree": "431a6bda495fabcf386ce1b01ef928823f00275811399d1c4848d1ff4ab3afb4"
+      },
+      {
+        "archive": {
+          "bytes": 59195606,
+          "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+          "sha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b"
+        },
+        "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+        "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+        "manifest": "3e26f2ceab7dc7f9a28c47f7623909c275f522f732cf085b395d1ebb71c1699c",
+        "providers": {
+          "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+          "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "receipt": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+        "route": "ordinary",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "target": "wit-wasi",
+        "tree": "2197c874da741fbf2f944542768eca5c5092ed282ad8739bbf9ac66564364827"
+      },
+      {
+        "archive": {
+          "bytes": 59196764,
+          "path": "archives/dials-1.0.0-wit-wasi.tar.gz",
+          "sha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf"
+        },
+        "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+        "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+        "manifest": "04e2747ec313f2243e6766f026854f2013c0a0213efb979bf4ddafb5e1bb412f",
+        "providers": {
+          "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+          "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "receipt": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+        "route": "reviewed",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "target": "wit-wasi",
+        "tree": "a098033f1bd6e9d3d9cd9b750868e73d38d20d496bdfec2214675cd7961e8698"
+      }
+    ],
+    "native": {
+      "c": {
+        "first": {
+          "ordinary": {
+            "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "289b7bc158cf7c991dfaa7bacdd70a900c928f6c9323ac9b23c4210c1e7cdcb4",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          },
+          "reviewed": {
+            "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "08ac6bea8e9fc1c8e7fe95be8cb47aded60d877967e20073de0ecfd18d6ecae9",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          }
+        },
+        "second": {
+          "ordinary": {
+            "archive": "8f8699aee220b09ddee5c5d5b9e9426046f84e2b06ff3e8c3f9a5992db0dde43",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "289b7bc158cf7c991dfaa7bacdd70a900c928f6c9323ac9b23c4210c1e7cdcb4",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "a34e3b86c886a664592fef81ccee871d9ebb21b43886c753d47ee236c53f80db",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49a6e8dffd83f1f355292471336485a067f9a350f0ea16ae7b75052cc5543fc7",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          },
+          "reviewed": {
+            "archive": "44ff4f7cd729baf88350c00100951e0e0d0cdf973eb1503e820d3781c1ea22b9",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "08ac6bea8e9fc1c8e7fe95be8cb47aded60d877967e20073de0ecfd18d6ecae9",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "4565634b9cc9092b2c56c172a2faba4fa666f7ff725a5a1c86582d903feebf97",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "ce754f19b764597b42a20db18fe376d13c7f44da19087856a9aa17b5784acf74",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          }
+        }
+      },
+      "cpp": {
+        "first": {
+          "ordinary": {
+            "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "753010bdb80610f06de025eba2f3cdc4996e046834fdaeec8afd20e309bb7b69",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          },
+          "reviewed": {
+            "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "1197b4b18f9b36334ffc58bc77bc3b16c98fcf3931936d055cfe994bc14f4f8a",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          }
+        },
+        "second": {
+          "ordinary": {
+            "archive": "36ebb0c4a8ec5a609905bdbab7ac816b51108b17758c5a44896368499324a4eb",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "753010bdb80610f06de025eba2f3cdc4996e046834fdaeec8afd20e309bb7b69",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "c9dbfc77d7c9f6a3308a90d0009d1c1ddff7ec0e9eed935ceb51e994d46db91f",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "49c70c8149ef3f5745e7ed6eb15b9ea7efe24110bc9ac60eefb994518ae4b8a0",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          },
+          "reviewed": {
+            "archive": "ea28244df40938f6f32d0c87dc0ac2dff924dbe09f071fd104daca42089ade76",
+            "binding": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "buildTree": {
+              "exit": 0,
+              "finalizer": "closed",
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib",
+                    "<trial>/initial sdk/lib",
+                    ""
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "caller": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+            "installed": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "manifest": "1197b4b18f9b36334ffc58bc77bc3b16c98fcf3931936d055cfe994bc14f4f8a",
+            "occupied": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "receipt": "ed6874324f4f6c0c15fec5d31a3a581377642bd33248bc5ee04e297533afd0aa",
+            "relocated": {
+              "config": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "pkg": {
+                "exit": 0,
+                "finalizer": "closed",
+                "search": [
+                  {
+                    "paths": [
+                      "$ORIGIN/../lib"
+                    ],
+                    "tag": "RUNPATH"
+                  }
+                ],
+                "selected": {
+                  "lib/liblbc_dials.so": "1630ba726c7ca6b2d49f74ea1fca20370b2063200a39bb1143417d5ee9e21564",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              }
+            },
+            "unchangedExecutables": true
+          }
+        }
+      }
+    },
+    "pins": {
+      "c/author.json": "73a5f2b8e26706f400963192aba02e9abad68fd0f631aabdb695e1b42136a64c",
+      "cpp/author.json": "c64e4a8e8907fc77cb92eead35293b6aafc9837c41f8c0186e2e5d9f202d2d60",
+      "native.json": "492e577dc73cde807b8ab46aefecba624d76fff2fb5c693454034c6ef1c000a8",
+      "wit-wasi/author.json": "935a8df3e1c95232c090534609303f45a27074d99e18350cadb699300b911274",
+      "wit.json": "803b8435293c84681989076add11392ae6cdb53c323c330106790545f2845180"
+    },
+    "positions": [
+      "c/iterator/ordinary-source/signature",
+      "c/iterator/reviewed-ir/signature",
+      "cpp/iterator/ordinary-source/signature",
+      "cpp/iterator/reviewed-ir/signature",
+      "wit-wasi/iterator/ordinary-source/signature",
+      "wit-wasi/iterator/reviewed-ir/signature"
+    ],
+    "verifier": "89615cc1b5868b92012eaea469d014b9dbcbc165",
+    "wit": {
+      "first": {
+        "ordinary": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+            "reviewedSourceSha256": null,
+            "route": "ordinary"
+          },
+          "manifest": "3e26f2ceab7dc7f9a28c47f7623909c275f522f732cf085b395d1ebb71c1699c",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        },
+        "reviewed": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+            "reviewedSourceSha256": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "route": "reviewed"
+          },
+          "manifest": "04e2747ec313f2243e6766f026854f2013c0a0213efb979bf4ddafb5e1bb412f",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        }
+      },
+      "second": {
+        "ordinary": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "294804f5e8a5a09e5a24a57c4bb287c48e1b7ac88d971c9ea40fbc051d13c15b",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "73acad340b5a9ef667bbafa9d571cad5028f67211f960fd08af022073cc7cb16",
+            "reviewedSourceSha256": null,
+            "route": "ordinary"
+          },
+          "manifest": "3e26f2ceab7dc7f9a28c47f7623909c275f522f732cf085b395d1ebb71c1699c",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "3e67c453d8862750f6128b768ae2bcd742be675cd30977b869e1222788025626",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        },
+        "reviewed": {
+          "caller": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0",
+          "component": "d2c1a5071e01d97a82adf38672fc31ab2591baf6e40c44bd210f0d502bed73e5",
+          "initial": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "installed": {
+            "archiveSha256": "39c8f54e58a7f4c919b26f4b3a9c8b206d09390f3f39b610357c5ddcc6b3f0cf",
+            "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+            "name": "dials",
+            "profile": "native-wit-io-v1",
+            "receiptSha256": "597f5a4b9923bec591d51b5e5176f3dc49d99be3a48cb912b04ff6f675a5432b",
+            "reviewedSourceSha256": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "route": "reviewed"
+          },
+          "manifest": "04e2747ec313f2243e6766f026854f2013c0a0213efb979bf4ddafb5e1bb412f",
+          "occupied": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relinked": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "relocated": {
+            "outcomes": {
+              "abandoned": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:abandoned-at-exit"
+              },
+              "external": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "private": {
+                "exit": 0,
+                "finalizer": true,
+                "observation": "direct-wit:6 opens;8 pulls;6 closes"
+              },
+              "trap": {
+                "exit": 0,
+                "finalizer": false,
+                "observation": "direct-wit:trapped;output-unchanged;peer-retired"
+              }
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "lib/libdials_wasmtime.so": "48d2e38ff444f358e8fa35ea4a2c72ae77f979ffd265c21fe7b9d949b2596efd",
+              "lib/liblb_wit_cursor_brands_v1.so": "a8c266977000ef39ce7ccb15d89d726efe78ffac8924333a49325332014348f5",
+              "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "sameInstalledBinary": true,
+          "trap": "a0e5b16eef4f3f7f77355feb1f417765665de8c619220b11bc667781b0c0e526"
+        }
+      }
+    }
+  }
+}

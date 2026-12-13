@@ -186,6 +186,19 @@ LEAN_BRIDGE_NATIVE_REPLAY_CPU=1 node scripts/reinstall-native-signature.mjs \
   dependent-fin "$EARLIER_HANDOFFS" reviewed cpp "$OUTPUT"
 ```
 
+## Synchronous iterator lifecycle in an installed SDK
+
+The [repaired iterator job](https://github.com/seanmorris/lean-bridge/actions/runs/49059792837/job/150908398668) built each of six SDKs twice from ordinary or reviewed source. The [installed receipts](iterator-sdks.json) match every archive from the [earlier release](../successor-c601940/systems-iterators.json). Independent C and C++ applications linked with pkg-config and CMake and observed the cursor's finalizer. The Wasmtime client exercised the bundled and external component, abandonment, and a deliberate trap. Each client ran again after moving the SDK and after reinstalling the SDK at the old path. The WIT client also relinked separately; a relink does not substitute for moving the original executable.
+
+To reproduce on Linux, use a fresh staging directory for each release. The verifier uses the repository's locked Rollup, the pinned offline consumer image, and wasm-tools 1.245.1 for the trap control. The container receives one SDK and one public caller at a time, without the author checkout or Lean toolchain.
+
+```sh
+node scripts/check-successor-iterator-upload.mjs --stage --repair "$HANDOFFS"
+LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-iterator-applications.mjs "$HANDOFFS" "$OUTPUT"
+```
+
+Repeat with `--control` for the earlier release. Together these runs qualify **six iterator signatures** (two each for C, C++ and WIT/WASI).
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
