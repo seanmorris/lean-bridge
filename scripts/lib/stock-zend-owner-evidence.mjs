@@ -10,7 +10,8 @@ const engine={version:"0.1.0",archive:"b363674a16c557719098484d846a4f192a95226dd
 export const zendOwnerStockControls=Object.freeze({
 	"ordinary-full":"b82976009e24930edcc79f446456a62243cecbe68ff5539201a435e39d84deda",
 	"ordinary-result-only":"24802ff7341059db0f2517f26bb798b019a5b56b10efb9721c5bad2a6a71eba8",
-	"reviewed-full":"2ecd77bfcf3838bc04b0ffe43c8db9ad2f11eeca22e2e57ccaaa415325190520"
+	"reviewed-full":"2ecd77bfcf3838bc04b0ffe43c8db9ad2f11eeca22e2e57ccaaa415325190520",
+	"reviewed-result-only":"b7a8c6f5387ec9d261793c7b02a3c4fe17771b5a0daa91a00e1bcff62b723fc2"
 });
 export function unpackZendOwnerStock(raw,pin){
 	assert.match(pin,/^[a-f0-9]{64}$/u);assert.equal(sha256(raw),pin);

@@ -12,7 +12,8 @@ import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 export const originalZendOwnerLocks=Object.freeze({
 	"ordinary-full":"59d0c7942d1291ca30afd4ce6c5e64ea5271e937401bf00600ec355cd6b6bc57",
 	"ordinary-result-only":"93262aa4f78065cf6d5c82594e1aaaf429383da83d88818ef0de792dff61e546",
-	"reviewed-full":"40cb0fffc4eac0fc22e487780d6799e01b0182824232007613f0aeee9e174b26"
+	"reviewed-full":"40cb0fffc4eac0fc22e487780d6799e01b0182824232007613f0aeee9e174b26",
+	"reviewed-result-only":"1c950b0f522730d8f005277c9b9d2ea8073adf33107c5351849abd07fda83b52"
 });
 
 export function installedZendOwnerPackageLocks(app){
