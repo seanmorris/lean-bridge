@@ -504,6 +504,8 @@ node scripts/check-repaired-zend-owner-authors.mjs "$REPAIRED_CHECKOUT" "$ORIGIN
 
 The preflight matched all four primary and both distinct peer source trees, as well as the public caller sources. It does not establish that the repaired packages build or that downstream calls pass.
 
+The [pinned control](zend-owner-build-control.json) keeps the original package receipts, build identities and hashes of the installed callers’ observations. To reproduce that file, append `--save-control NEW_FILE` to the archive-based preflight. CI uses `--control` in place of the ZIP. It sets `LEAN_BRIDGE_CACHE=off` for the installed CLI and verifies that the response to each of the 16 builds reports caching disabled. Node and Chromium must reproduce the original primary and cross-package behavior on all four routes.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.

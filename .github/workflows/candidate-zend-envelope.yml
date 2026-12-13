@@ -7,13 +7,13 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-zend-pulls/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-zend-pulls/{0}', github.sha)) }}
-    name: ${{ !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'Reproducible PHP-Wasm iterator packages in Node and Chromium' || 'Install the recursive record by name in Node and Chromium' }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-zend-pulls/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-zend-pulls/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-zend-owners/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-owners/') && 'Installed PHP-Wasm ownership across two packages in Node and Chromium' || !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'Reproducible PHP-Wasm iterator packages in Node and Chromium' || 'Install the recursive record by name in Node and Chromium' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
-      PULLS: ${{ !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'yes' || 'no' }}
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-pulls/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-zend-pulls/') && 'c601940973e36c37c08b118f29538180f435b2ae' || startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      LANE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-owners/') && 'owners' || startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'envelope' || 'pulls' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-zend-pulls/') && 'c601940973e36c37c08b118f29538180f435b2ae' || startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -42,6 +42,9 @@ jobs:
             /tests/fixtures/
             /docs/evidence/candidate-226b7fe8/zend-pulls-*.json
             /docs/evidence/successor-c601940/php-wasm-iterator-hosted.json
+            /docs/evidence/candidate-226b7fe8/owned-php-wasm*.json
+            /docs/evidence/package-repair-f3376a0/zend-owner-build-control.json
+            /tests/repaired-zend-owner-builds.test.mjs
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -73,7 +76,11 @@ jobs:
           if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          if [[ "$PULLS" = yes ]]; then node ../verifier/scripts/check-zend-pulls-authors.mjs . "$CANDIDATE"; fi
+          if [[ "$LANE" = pulls ]]; then node ../verifier/scripts/check-zend-pulls-authors.mjs . "$CANDIDATE"; fi
+          if [[ "$LANE" = owners ]]; then
+            node ../verifier/scripts/check-repaired-zend-owner-authors.mjs . --control
+            node --test ../verifier/tests/repaired-zend-owner-builds.test.mjs
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-npm-install-checks.mjs
       - name: Install the locked PHP-Wasm SDK and Chromium
@@ -119,7 +126,7 @@ jobs:
           test -s build/candidate-runtime/php-wasm-runtime/runtime.json
           df -h . "$RUNNER_TEMP"
       - name: Build and install each author route twice
-        if: env.PULLS == 'no'
+        if: env.LANE == 'envelope'
         timeout-minutes: 80
         run: |
           set -euo pipefail
@@ -154,7 +161,7 @@ jobs:
             --arg composer "$(composer --no-ansi --version)" --arg emcc "$("$LEAN_BRIDGE_PHP_EMSDK/upstream/emscripten/emcc" --version | sed -n '1p')" \
             '{candidate:$candidate,verifier:$verifier,lean:$lean,node:$node,npm:$npm,chromium:$chromium,composer:$composer,emcc:$emcc}' > "$out/toolchain.json"
       - name: Verify successor iterator packages on both routes and hosts
-        if: env.PULLS == 'yes'
+        if: env.LANE == 'pulls'
         timeout-minutes: 60
         run: |
           set -euo pipefail
@@ -174,7 +181,7 @@ jobs:
           if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
           node ../verifier/scripts/qualify-successor-php-wasm-iterators.mjs . "$GITHUB_WORKSPACE/zend-pulls" "$tarball" "${mode[@]}"
       - name: Retain iterator package sets, original producer logs and installed checks
-        if: ${{ !cancelled() && env.PULLS == 'yes' }}
+        if: ${{ !cancelled() && env.LANE == 'pulls' }}
         uses: actions/upload-artifact@v7
         with:
           name: successor-zend-pulls-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -189,7 +196,7 @@ jobs:
           compression-level: 0
           if-no-files-found: warn
       - name: Retain original packages, author inputs and all installed-call receipts
-        if: env.PULLS == 'no'
+        if: env.LANE == 'envelope'
         uses: actions/upload-artifact@v7
         with:
           name: zend-envelope-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -204,4 +211,35 @@ jobs:
             zend-envelope/*/release/packages/php-wasm/archives/*
           retention-days: 30
           compression-level: 0
+          if-no-files-found: error
+      - name: Build primary and peer packages twice and exercise installed ownership
+        if: env.LANE == 'owners'
+        timeout-minutes: 90
+        env:
+          LEAN_BRIDGE_CACHE: "off"
+          LEAN_BRIDGE_OWNED_CHECKED_RECORD_PHP_WASM_TEST: "1"
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          export LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME="$PWD/build/candidate-runtime/php-wasm-runtime"
+          export LEAN_BRIDGE_PHP_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
+          export LEAN_BRIDGE_PHP_WASM_HOST="$PWD/build/php-wasm-host/node_modules/php-wasm"
+          export LEAN_BRIDGE_PHP=/usr/bin/php LEAN_BRIDGE_COMPOSER=/usr/bin/composer
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          export LEAN_BRIDGE_LEAN_PREFIX CHROMIUM_PATH
+          node --test --test-reporter=tap --test-concurrency=1 tests/owned-checked-record-php-wasm-packaging.test.mjs | tee build/zend-owners.tap
+          node ../verifier/scripts/check-repaired-zend-owner-builds.mjs "$PWD" build/zend-owners.tap build/owned-checked-record-php-wasm/repair-comparison.json
+      - name: Retain owned PHP-Wasm packages and both original host reports
+        if: env.LANE == 'owners'
+        uses: actions/upload-artifact@v7
+        with:
+          name: repaired-zend-owners-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            candidate/build/owned-checked-record-php-wasm/
+            candidate/build/zend-owners.tap
+          compression-level: 0
+          retention-days: 30
           if-no-files-found: error

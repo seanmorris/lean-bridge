@@ -8,15 +8,19 @@ import {pathToFileURL} from "node:url";
 import {sha256,canonicalJson} from "../src/capsule/node.mjs";
 import {ownedPhpWasmAllPositions} from "./lib/candidate-owned-php-wasm-positions.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
-const [checkout,archive,...extra]=process.argv.slice(2);assert.ok(archive&&!extra.length,"Expected repaired checkout and the original owned checked-record PHP-Wasm upload");
+import {zendOwnerOrigin as origin,summarizeZendOwners,zendOwnerBuildControl} from "./lib/repaired-zend-owner-builds.mjs";
+const [checkout,archive,flag,output,...extra]=process.argv.slice(2);assert.ok(archive&&!extra.length&&(!flag&&!output||flag==="--save-control"&&output&&archive!=="--control"),"Expected repaired checkout, original upload or --control, optionally --save-control NEW_FILE");
 const kit=await realpath(checkout),git=(...a)=>execFileSync("git",a,{cwd:kit}),load=f=>import(pathToFileURL(join(kit,f)));
 assert.equal(git("rev-parse","HEAD").toString().trim(),workshopPackageProduct);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
-const read=f=>readFile(new URL("../docs/evidence/candidate-226b7fe8/"+f,import.meta.url)),origin={
-	candidate:"226b7fe8db2bfef130b0587bcfabd9b218e1f759",run:48194794341,job:147931636462,attempt:1,upload:16235563113,bytes:15857559,
-	archive:"20c524faf73303bb24a4122adc3cbb65a2385e915c4ae64dbad74ba5a175a0f4",receipt:"b4b76e0af734bca9e02b93858f6c1b9432291292fba5af08d80d4903c6759592",
-	shapes:"e0a2929c2c7a3f80419d3edb7cffd61703c2e918b03917f58d2c7af2d35502e8",proof:"c910ec5ffb9448e746baa86c69d456c47014b1cb6eaa3f75ffe40dc5d56724b8",
-	report:"588a66dd1d4b7710f528a0723f54fac74b774f4197cfb36675869814d919a616",tap:"724d353d23429e196651681fd8ddad8794c19cca9aa759b58996b7a289d7f278"};
-const zip=await realpath(archive),b=await readFile(zip);assert.deepEqual([b.length,sha256(b)],[origin.bytes,origin.archive]);
+const read=f=>readFile(new URL("../docs/evidence/candidate-226b7fe8/"+f,import.meta.url));
+const zip=archive==="--control"?null:await realpath(archive);let control;
+if(zip){
+	const b=await readFile(zip);assert.deepEqual([b.length,sha256(b)],[origin.bytes,origin.archive]);
+	const full=execFileSync("unzip",["-p",zip,"owned-checked-record-php-wasm/packages.json"],{maxBuffer:24<<20});
+	assert.equal(sha256(full),origin.report);control={origin,rows:summarizeZendOwners(JSON.parse(full),false)};
+}else{
+	control=await zendOwnerBuildControl();
+}
 const raw=await Promise.all(["owned-php-wasm","owned-php-wasm-shapes","owned-php-wasm-proof"].map(n=>read(n+".json")));
 const ids=ownedPhpWasmAllPositions(...raw,origin);assert.equal(new Set(ids).size,24);const [,shapes,proof]=raw.map(v=>JSON.parse(v));
 const frozen=async f=>{const original=git("show","HEAD:"+f);assert.deepEqual(await readFile(join(kit,f)),original);return original;};
@@ -38,7 +42,8 @@ try{
 		const shape=shapes.rows.find(s=>s.route===route),prefix="owned-checked-record-php-wasm/evidence/"+mode+"/"+author+"/";
 		for(const peer of [false,true]){
 			const kind=peer?"peer":"primary",dir=join(root,route+"-"+kind);await mkdir(dir);
-			const id=peer?shape.peerReceipt:row.receipt,raw=execFileSync("unzip",["-p",zip,prefix+(peer?"checked-peer-handoff":"handoff")+"/package-set-receipt.json"]);assert.equal(sha256(raw),id);
+			const id=peer?shape.peerReceipt:row.receipt,raw=Buffer.from(canonicalJson(control.rows[route][kind].receipt));assert.equal(sha256(raw),id);
+			if(zip)assert.deepEqual(execFileSync("unzip",["-p",zip,prefix+(peer?"checked-peer-handoff":"handoff")+"/package-set-receipt.json"]),raw);
 			const r=JSON.parse(raw),sel=peer?ownedCheckedRecordPhpWasmPeerSelection(reviewed):ownedCheckedRecordMixedSelection(route);
 			let cfg=sel.configuration;if(!peer){
 				cfg=reviewed?{schemaVersion:1,modules:cfg.modules}:{...cfg};const end="owned-php-wasm-checked-record"+(resultOnly?"-result-only":"");
@@ -54,4 +59,5 @@ try{
 		}
 	}
 	assert.deepEqual([trees.primary.size,trees.peer.size],[4,2]);console.log("Matched all four primary and both peer author trees. No installed case is credited by this preflight.");
+	if(output)await writeFile(output,canonicalJson(control),{flag:"wx"});
 }finally{await rm(root,{recursive:true});}
