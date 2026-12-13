@@ -130,7 +130,7 @@ export function observeOracleBuilds(candidate,receive,cacheOff=false,fixture="ty
 	const owner=["owned-checked-record-native-packaging.test.mjs","owned-checked-record-perl-packaging.test.mjs","owned-checked-record-managed-packaging.test.mjs","structural-subtype-npm-installed.test.mjs","php-host-null.test.mjs","php-wasm-host-null.test.mjs","managed-dependent-fin.test.mjs"].includes(fixture)
 		|| ["direct-proof-erasure-managed-installed.test.mjs","direct-proof-erasure-language-installed.test.mjs"].includes(fixture)
 		|| /^(optional-parameter|direct-proof-erasure)-(native|wit)-installed\.test\.mjs$/u.test(fixture);
-	assert.ok(owner||["type-corpus-native.mjs","host-null-systems-installed.mjs","host-null-managed-installed.mjs","dotnet-recursive-callable-acceptance.mjs","php-wasm-tariff-installed.mjs"].includes(fixture));
+	assert.ok(owner||["type-corpus-native.mjs","host-null-systems-installed.mjs","host-null-managed-installed.mjs","dotnet-recursive-callable-acceptance.mjs","php-wasm-tariff-installed.mjs","nested-checked-record-jvm-installed-tests.mjs"].includes(fixture));
 	const helper = pathToFileURL(resolve(candidate,owner?"tests":"tests/helpers",fixture)).href;
 	const original = pathToFileURL(resolve(candidate,"src/build/canonical-build.mjs")).href;
 	const token = Symbol.for("lean-bridge-vo1224-positive-build-observer");

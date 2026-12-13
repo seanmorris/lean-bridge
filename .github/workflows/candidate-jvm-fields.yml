@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   fields:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-fields/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-nested/{0}', github.sha)) }}
     name: Installed Java and Kotlin scalar and checked record fields
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-nested/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      NESTED_MAVEN_REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-nested/') }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -25,11 +26,17 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            tests/helpers
-            tests/fixtures
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /tests/helpers/
+            /tests/fixtures/
+            /tests/repaired-nested-maven-builds.test.mjs
+            /docs/evidence/candidate-226b7fe8/jvm-nested-*.json
+            /docs/evidence/package-repair-f3376a0/nested-maven-build-controls/
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -62,6 +69,11 @@ jobs:
           sudo apt-get install -y build-essential cmake git jq maven libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          if [[ "$NESTED_MAVEN_REPAIR" == true ]]; then
+            test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+            node ../verifier/scripts/check-nested-maven-authors.mjs "$PWD"
+            node --test ../verifier/tests/repaired-nested-maven-builds.test.mjs
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
@@ -76,6 +88,7 @@ jobs:
           } >> "$GITHUB_ENV"
           mkdir "$GITHUB_WORKSPACE/nested-fields"
       - name: Build and execute copied Java and Kotlin records twice
+        if: env.NESTED_MAVEN_REPAIR != 'true'
         timeout-minutes: 75
         run: |
           set -euo pipefail
@@ -85,7 +98,7 @@ jobs:
           export LEAN_BRIDGE_LEAN_PREFIX
           node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/collections" jvm-fields
       - name: Retain jvm-collections originals
-        if: always() && steps.setup.outcome == 'success'
+        if: always() && steps.setup.outcome == 'success' && env.NESTED_MAVEN_REPAIR != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: candidate-jvm-collections-${{ env.CANDIDATE }}-${{ github.sha }}

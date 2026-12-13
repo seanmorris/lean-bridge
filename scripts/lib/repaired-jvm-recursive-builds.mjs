@@ -8,7 +8,9 @@ export async function recursiveJvmControl(){
 	const bytes=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/jvm-recursive.json",import.meta.url));
 	assert.equal(sha256(bytes),"db6e283d35ddd9c912464207bca420b15e4ac517a4f7c86572cff8f94d9968c2");return JSON.parse(bytes);
 }
-export async function observeRecursiveJvmBuild({pass,route,projectRoot,outputRoot,cache,build,config,receipt,receiptSha256,model}){
+export function observeRecursiveJvmBuild(args){return observeCanonicalMavenBuild(args,"structured","structured.binding-ir.json");}
+export async function observeCanonicalMavenBuild({pass,route,projectRoot,outputRoot,cache,build,config,receipt,receiptSha256,model},artifact,reviewFile){
+	assert.ok((artifact==="structured"&&reviewFile==="structured.binding-ir.json")||(artifact==="nestedcheckedrecords"&&reviewFile==="api.binding-ir.json"));
 	const project=await realpath(projectRoot),output=await realpath(outputRoot),raw=await readFile(join(project,"lean-bridge.exports.json"));
 	assert.deepEqual([build.project,build.output,build.targets,build.profile,build.backend,build.ecosystem],
 		[project,output,["maven"],"native-library-v1","ordinary-jvm-v1","maven"]);
@@ -17,14 +19,14 @@ export async function observeRecursiveJvmBuild({pass,route,projectRoot,outputRoo
 	assert.deepEqual([build.bindingIrSha256,build.nativeRuntimeIdentity,build.runtimeIdentity],[model.bindingIrSha256,receipt.profiles[0].runtimeIdentity,receipt.profiles[0].runtimeIdentity]);
 	assert.deepEqual(receipt.profiles,[{id:build.profile,bindingIrSha256:build.bindingIrSha256,runtimeIdentity:build.runtimeIdentity}]);
 	assert.deepEqual(receipt.source,{treeSha256:model.sourceIdentity.sourceTreeSha256});assert.equal(receipt.packages.length,1);
-	const [pkg]=receipt.packages;assert.deepEqual([pkg.target,pkg.name,pkg.version,pkg.runtimeDelivery,pkg.requires],["maven","org.leanbridge:structured","1.0.0","embedded",[]]);
+	const [pkg]=receipt.packages;assert.deepEqual([pkg.target,pkg.name,pkg.version,pkg.runtimeDelivery,pkg.requires],["maven","org.leanbridge:"+artifact,"1.0.0","embedded",[]]);
 	assert.equal(build.packages.length,2);
 	const archives={};for(const a of pkg.artifacts){
 		const name=basename(a.path),matches=build.packages.filter(p=>p.archive===name);
 		assert.deepEqual(matches,[{archive:name,name:pkg.name,version:pkg.version,bytes:a.bytes,sha256:a.sha256,compilerAccess:false}]);
 		archives[name]=a.sha256;
 	}
-	const review=route==="reviewed"?await readFile(join(project,"structured.binding-ir.json")):null;
+	const review=route==="reviewed"?await readFile(join(project,reviewFile)):null;
 	assert.equal(model.sourceIdentity.reviewedBindingIr?.source??null,review?.toString()??null);
 	assert.deepEqual(build.reviewedBindingIrSha256??null,model.sourceIdentity.reviewedBindingIr?.semanticSha256??null);
 	assert.equal(sha256(await readFile(join(output,"package-set-receipt.json"))),receiptSha256);

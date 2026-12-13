@@ -1326,6 +1326,19 @@ node scripts/replay-candidate-jvm-recursive.mjs --install-repaired \
   "$PRODUCT" "$scratch/jvm-repaired.json"
 ```
 
+## Nested checked records in Java and Kotlin
+
+All four packages identify themselves as `org.leanbridge:nestedcheckedrecords:1.0.0`, but each combination of author route and API mode has a different JAR. Use a fresh Maven repository for each one. The full API accepts, returns and nests checked records; the result-only API verifies that a caller can read a checked value without exposing its proof.
+
+The [four historical build controls](nested-maven-build-controls/) were recovered from the [original Java/Kotlin run](https://github.com/seanmorris/lean-bridge/actions/runs/48065594161/job/147474663349). They retain the exact compiler inputs and JAR/POM identities, both caller hashes and their output. Run these from the verifier checkout:
+
+```sh
+node scripts/collect-nested-maven-controls.mjs "$EMPTY_RECEIPT_DIR"
+node scripts/check-nested-maven-authors.mjs "$REPAIRED_CHECKOUT"
+```
+
+The repaired author preflight matched all four source trees and all eight callers. It does not credit an installed case. The repaired CI lane builds each selection twice with caching disabled, checks the packages and both compiled clients, and retains the two build observations beside their installed, relocated and source-free results.
+
 ## Java and Kotlin host workers
 
 The repaired Maven producer runs the original offline-installed CLI and the original Java and Kotlin clients twice. Each pass builds three packages: the ordinary author project, a reviewed version of the same public API, and a second component with different behavior. It records the six CLI responses' cache policies, source and output directories, and the receipts found at those output paths. The comparison requires twelve distinct directories and the original reviewed API fingerprint. A rejected reviewed API must still fail without producing a package. To preflight the 22 pinned CLI, fixture and caller inputs, run `node scripts/run-candidate-jvm-workers.mjs --repair "$PRODUCT" --preflight`. Preflight does not qualify any worker position.
