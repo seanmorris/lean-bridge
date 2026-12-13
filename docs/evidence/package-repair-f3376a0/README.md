@@ -559,6 +559,8 @@ The [variant-field job](https://github.com/seanmorris/lean-bridge/actions/runs/4
 
 The [Subtype job](https://github.com/seanmorris/lean-bridge/actions/runs/49039745289/job/150843038770) and [independent Wasmtime installs](wit-sites-subtype.json) verify direct Subtype arguments and results on both author routes. Each client ran 9,262 checks, including 1,042 rejections and 12 snapshot controls, at the installed path, after relocation, and with a different SDK at the original path. Callback and record-field positions are separate.
 
+The [Subtype callback build](https://github.com/seanmorris/lean-bridge/actions/runs/49042907425/job/150853330339) and [installed Wasmtime callers](wit-sites-subtype-callback.json) qualify callback parameters and results on both author routes. Each caller passed 26 checks at installation, after moving the SDK, and with a different SDK at the old location. The [earlier installer control](wit-subtype-callback-install-control.json) exercises the same behavior.
+
 The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions/runs/49032590342/job/150819863921) and its [independent installations](wit-sites-fixed-fin.json) reproduced both programs' results on both author routes. This qualifies **four direct parameter and result positions**. Callback inputs, callback replies and record fields require their own applications.
 
 The [bounded record-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49041338255/job/150848225559) and [fresh Wasmtime installs](wit-sites-fin-field.json) verify two field positions. Both author routes produced `fin-record-ok:2056` in all three installation stages, including after replacing the old SDK path.
