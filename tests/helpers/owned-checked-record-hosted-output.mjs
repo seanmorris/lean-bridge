@@ -468,8 +468,9 @@ const checkPhpWasmRuntime = async (identity, manifest, producer) => {
  * @param root - Extracted original artifact root.
  * @param producer - Full producer revision named by the hosted run.
  * @param original - Reader of committed source bytes at `producer`.
+ * @param extraMembers - Additional files already authenticated by the caller.
  */
-const replayPhpWasm = async (lane, root, producer, original) => {
+const replayPhpWasm = async (lane, root, producer, original, extraMembers = []) => {
 	const contexts = requiresOwnedCheckedRecordPhpWasmContexts(original);
 	const contextGenerator = contexts
 		? await moduleAtProducerWithSourceReads(producer, ownedCheckedRecordPhpWasmContextModule) : null;
@@ -498,7 +499,7 @@ const replayPhpWasm = async (lane, root, producer, original) => {
 			assert.fail(`${log} is a required hosted log (${error.code})`));
 		assert.ok(text.trim().length > 0, `${log} must retain the hosted build output`);
 	}
-	const members = [lane.acceptance, ...lane.logs, reportPath];
+	const members = [lane.acceptance, ...lane.logs, reportPath, ...extraMembers];
 	const routes = new Map(), runtimes = new Set();
 	for(const [index, mode] of lane.modes.entries())
 	{
@@ -581,6 +582,17 @@ const replayPhpWasm = async (lane, root, producer, original) => {
 		, tests: tap.tests.length
 		, routes: ownedCheckedRecordHostedRoutes.map(route => routes.get(route))
 	};
+};
+
+/** Replay the repaired job's actual upload layout, without synthesizing old setup logs. */
+export const replayRepairedZendOwnerHostedOutput = async (root, producer, original, comparison) => {
+	assert.equal(producer, "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9");
+	const lane = ownedCheckedRecordHostedLanes["php-wasm"];
+	const member = lane.packaging + "/repair-comparison.json";
+	assert.equal(await readFile(join(root, member), "utf8"), canonicalJson(comparison));
+	assert.equal(comparison.product, producer);
+	return replayPhpWasm({...lane, acceptance: "zend-owners.tap", logs: []},
+		root, producer, original, [member]);
 };
 
 const checkObservations = ({ lane, entry, shape, diagnostics, source }) => {

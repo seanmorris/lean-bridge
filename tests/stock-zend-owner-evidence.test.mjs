@@ -5,6 +5,29 @@ import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {zendOwnerBuildControl} from "../scripts/lib/repaired-zend-owner-builds.mjs";
 import {checkHistoricalZendOwnerApp} from "../scripts/lib/stock-zend-owner-evidence.mjs";
+import {compareZendOwnerSites} from "../scripts/lib/zend-owner-sites.mjs";
+
+test("PHP-Wasm ownership comparison binds proof and shape sites to the installed primary and peer packages",async()=>{
+	const load=async suffix=>JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/owned-php-wasm"+suffix+".json",import.meta.url)));
+	const prior={accepted:await load(""),shapes:await load("-shapes"),proof:await load("-proof")},builds=await zendOwnerBuildControl();
+	const check=(v,b=builds)=>compareZendOwnerSites(prior,v,b.rows);
+	check(prior);
+	for(const edit of [
+		v=>v.shapes.rows[0].peerReceipt=v.shapes.rows[0].receipt,
+		v=>v.proof.rows[0].npm=v.proof.rows[0].composer,
+		v=>v.shapes.rows[0].checks--,
+		v=>v.proof.rows[0].erased="quota",
+		v=>v.accepted.producer.routes[0].checks.node.pop(),
+		v=>v.proof.rows.pop()
+	]){
+		const v=structuredClone(prior);edit(v);
+		// Rehash the projections so broken provenance isn't the only reason a mutation fails.
+		v.shapes.accepted=v.proof.accepted=sha256(canonicalJson(v.accepted));v.proof.shapes=sha256(canonicalJson(v.shapes));
+		assert.throws(()=>check(v));
+	}
+	const wrong=structuredClone(builds);wrong.rows["reviewed-full"].primary=wrong.rows["ordinary-full"].primary;
+	assert.throws(()=>check(prior,wrong));
+});
 
 for(const [route,pin] of Object.entries({"ordinary-full":"b82976009e24930edcc79f446456a62243cecbe68ff5539201a435e39d84deda","ordinary-result-only":"24802ff7341059db0f2517f26bb798b019a5b56b10efb9721c5bad2a6a71eba8"}))
 test(route+": primary and paired PHP-Wasm installs preserve all 80 Node and Chromium calls after moving",async()=>{

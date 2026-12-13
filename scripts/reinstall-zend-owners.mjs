@@ -7,7 +7,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {compareZendOwnerBuilds,summarizeZendOwners,zendOwnerBuildControl,zendOwnerOrigin} from "./lib/repaired-zend-owner-builds.mjs";
-import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
+import {zendOwnerUpload} from "./lib/zend-owner-upload.mjs";
 import {corpusPhpEngine} from "./lib/successor-php-wasm-install.mjs";
 import {installZendOwnerRoute} from "./lib/stock-zend-owner-install.mjs";
 import {checkStockZendOwnerApp,zendOwnerCallerInputs} from "./lib/stock-zend-owner-evidence.mjs";
@@ -20,18 +20,7 @@ const git=(...a)=>execFileSync("git",a,{cwd:kit});assert.equal(git("rev-parse","
 const control=await zendOwnerBuildControl(),routes=Object.keys(control.rows),filter=options[repair?2:1];
 assert.ok(options.length===(repair?2:1)+(filter?1:0)&&(!filter||routes.includes(filter)));const selected=filter?[filter]:routes;
 for(const r of selected){const p=join(out,r+".json");if(checkOnly)assert.ok((await lstat(p)).isFile());else await assert.rejects(lstat(p),{code:"ENOENT"});}
-const verifier="08a2fadff0709e5e6de3aebafe851b0f0d9fd667";let h,a,saved=null;
-if(repair){
-	assert.deepEqual(options.slice(0,2),["49087286973","150995630929"],"Expected the pinned repaired ownership run and job");
-	const lane={run:Number(options[0]),job:Number(options[1]),verifier,tag:"repaired-zend-owners",only:"repaired-zend-owners",artifactPrefix:"",artifactProduct:product,
-		workflow:"candidate-zend-envelope.yml",title:"Installed PHP-Wasm ownership across two packages in Node and Chromium",
-		setup:["Check out verifier","Check out the immutable candidate","Check the immutable checkout and verify the installer","Install the locked PHP-Wasm SDK and Chromium","Restore the authenticated shared runtime if its upload is available"],
-		execution:"Build primary and peer packages twice and exercise installed ownership",uploadStep:"Retain owned PHP-Wasm packages and both original host reports",requireSuccess:true,maxMiB:160};
-	const origin=singleSuccessorUpload(lane);a=origin.a;h={run:lane.run,job:lane.job,attempt:1,verifier,upload:a.id,bytes:a.size_in_bytes,digest:a.digest,log:sha256(origin.log)};
-}else{
-	saved=await realpath(options[0]);const o=zendOwnerOrigin;a={id:o.upload,size_in_bytes:o.bytes,digest:"sha256:"+o.archive};
-	h={run:o.run,job:o.job,attempt:1,verifier:product,upload:a.id,bytes:a.size_in_bytes,digest:a.digest};
-}
+const {a,h}=zendOwnerUpload(repair,...options.slice(0,2)),verifier=h.verifier,saved=repair?null:await realpath(options[0]);
 const engine=await corpusPhpEngine(await realpath(tarball)),phpSource=await realpath(php),emsdkRoot=await realpath(emsdk),load=f=>import(pathToFileURL(join(kit,f)));
 process.chdir(kit);await withBoundedCandidateArchive(a,saved,160,async rawRoot=>{
 	const base=join(rawRoot,"owned-checked-record-php-wasm"),raw=await readFile(join(base,"packages.json")),doc=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(doc));

@@ -519,6 +519,15 @@ The [ordinary full-API control](zend-owner-stock-ordinary-full.json.gz) and [ord
 
 For the [repaired ownership build](https://github.com/seanmorris/lean-bridge/actions/runs/49087286973/job/150995630929), use `--repair` with the repaired checkout and replace the original ZIP argument with `49087286973 150995630929`. The checker requires a successful job and authenticates its upload before running the independent installs.
 
+To check which API positions the hosted calls exercised, replay the upload against the packaged npm and Composer APIs:
+
+```sh
+node scripts/inspect-zend-owner-sites.mjs --control "$ORIGINAL_PRODUCT" "$RECEIPTS/original-sites.json" "$ORIGINAL_RECEIPTS/artifact.zip"
+node scripts/inspect-zend-owner-sites.mjs --repair "$REPAIRED_PRODUCT" "$RECEIPTS/repaired-sites.json" 49087286973 150995630929
+```
+
+The control reproduces the previous acceptance, shape and erased-proof receipts byte for byte. The repaired replay checks its own TAP, package receipts, and archive contents against the same public sites and behavior. Neither command substitutes for a fresh stock install.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.
