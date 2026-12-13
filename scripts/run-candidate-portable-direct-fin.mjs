@@ -8,6 +8,7 @@ import {join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {portableSignatureHistory,checkPortableSignatureInputs,checkPortableSignatureBuild} from "./lib/repaired-portable-signature-builds.mjs";
 import {checkPortableResolver} from "./lib/successor-portable-checked-resolution.mjs";
 import {checkDirectFinDeclarations,configureDirectFin,directFinContract,directFinRoutes} from "./lib/candidate-direct-fin.mjs";
 import {directPortable,directPortableInputs,portableFinBoundCallers,portableFinOutput,portableFinReview,portableFinTrees} from "./lib/candidate-direct-fin-portable.mjs";
@@ -20,8 +21,10 @@ import {portablePacketHosts,portablePacketPins,portablePacketInputs,packetMember
 
 const [checkout,dest,...rest]=process.argv.slice(2),live=rest[0]==="--dependent",defaults=rest[0]==="--defaults",packet=/^--packet-(aliases|variants|recursive)$/u.exec(rest[0]??"")?.[1],kind=packet?"packet":defaults?"defaults":"Fin";
 const repair=rest.at(-1)==="--repair",product=repair?workshopPackageProduct:corpusCandidate;
-assert.ok(checkout&&dest);assert.deepEqual(rest,packet?["--packet-"+packet,...repair?["--repair"]:[]]:live?["--dependent"]:defaults?["--defaults"]:repair?["--repair"]:[]);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
-const inputs=packet?await portablePacketInputs(cwd,packet,product):defaults?await portableDefaultInputs(cwd):live?await portableLiveInputs(cwd):await directPortableInputs(cwd,repair);
+assert.ok(checkout&&dest);assert.deepEqual(rest,[...packet?["--packet-"+packet]:live?["--dependent"]:defaults?["--defaults"]:[],...repair?["--repair"]:[]]);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
+const inputs=packet?await portablePacketInputs(cwd,packet,product):defaults?await portableDefaultInputs(cwd,product):live?await portableLiveInputs(cwd,product):await directPortableInputs(cwd,repair);
+const signature=repair&&(defaults||live)?defaults?"defaults":"dependent":null,history=signature?await portableSignatureHistory(signature):null,roots=new Set();
+if(signature)checkPortableSignatureInputs(signature,history,inputs.sources);
 const lane=packet?{hosts: portablePacketHosts,...portablePacketPins[packet],bounds: Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),label: "portable-packet-"+packet}
 	:defaults?{hosts: portableDefaultHosts,trees: portableDefaultTrees,review: managedDefaultPins.review,bounds: Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),label: "portable-defaults"}
 		:live?{hosts: portableLive,trees: portableLiveTrees,review: livePins.review,contract: liveRefinements,check: checkLiveBindings,bounds: portableLiveBounds,label: "portable-dependent"}
@@ -59,7 +62,8 @@ for(const route of directFinRoutes)
 		{
 			const author=join(tmp,"author"),projectRoot=join(author,"project"),outputRoot=join(author,"release"),handoff=join(tmp,"handoff"),vendor=join(tmp,"vendor");await mkdir(author);
 			const cfg=await configure(projectRoot,route);
-			const built=await buildCanonicalProject({projectRoot,outputRoot,targets,environment: env,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			const options={projectRoot,outputRoot,targets,environment:env,cache:{policy:"off",directory:null}};
+			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 			if(repair&&packet){
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
 				compilations.push({pass,project:sha256(built.project),output:sha256(built.output),binding:built.bindingIrSha256,archives:built.packages.map(p=>p.sha256).sort()});
@@ -92,6 +96,15 @@ for(const route of directFinRoutes)
 				, archives: Object.fromEntries(receipt.packages.map(p=>{assert.equal(p.artifacts.length,1);assert.equal(p.role,"component");return [p.target,p.artifacts[0]];}))
 				, vendor: record
 			};
+			if(signature){
+				const original=history.records[route][pass].trial;
+				assert.deepEqual(release,original.release,"package set or model changed on "+route+"/"+pass);
+				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
+				assert.deepEqual(built.packages.map(p=>p.sha256).sort(),Object.values(release.archives).map(a=>a.sha256).sort());
+				const capture={product,route,pass,author:sha256(built.project),output:sha256(built.output),cache:options.cache,
+					targets:built.targets,config:hash(cfg),review:reviewed?hash(review):null,tree:release.sourceTree,binding:built.bindingIrSha256,model:release.model,receipt:release.receipt,archives:release.archives};
+				checkPortableSignatureBuild(capture,original,hash(cfg),reviewed?lane.review:null,roots);compilations.push(capture);
+			}
 			await writeFile(join(dir,"model.json"),modelBytes,{flag: "wx"});await save(join(dir,"lean-bridge.exports.json"),cfg);
 			if(reviewed)await save(join(dir,packet?"reviewed.binding-ir.json":"api.binding-ir.json"),review);
 			for(const f of ["package-set-receipt.json","package-set-receipt.json.sha256"])await copyFile(join(handoff,f),join(dir,f),constants.COPYFILE_EXCL);
@@ -106,9 +119,9 @@ for(const route of directFinRoutes)
 			for(const [h,{checks,target}] of Object.entries(lane.hosts))
 			{
 				const pkg=receipt.packages.find(p=>p.target===target),policy=packet?{success: packet+"-packet",module: "lean_"+packet,checks,boundary: lane.output,resolvePython: true,checkInstalledRust: (root,tools,clean,resolverEnv)=>rejectRustPacket(root,tools,clean,packet,inputs.invalid,resolverEnv)}
-					:defaults?{success: "optional-parameter-"+h,module: "lean_defaults",checks,boundary: portableDefaultOutput,resolvePython: true,checkInstalledRust: (root,tools,clean)=>checkRustDefaults(root,tools,clean,inputs.invalid)}
+					:defaults?{success: "optional-parameter-"+h,module: "lean_defaults",checks,boundary: portableDefaultOutput,resolvePython: true,checkInstalledRust: (root,tools,clean,resolverEnv)=>checkRustDefaults(root,tools,clean,inputs.invalid,resolverEnv)}
 						:{success: live?"dependent-fin-ok":h+"-fin-ok",module: live?"lean_dependentfin":"lean_native_fin",checks,boundary: live?boundaryOutput:portableFinOutput,resolvePython: true};
-				const requestName=packet?packet+"-api":"native-fin";
+				const requestName=packet?packet+"-api":defaults?"optionalparameters":live?"dependentfin":"native-fin";
 				const run=python=>runLanguageFinClient({profile: h,load,handoff,pkg,source: Buffer.from(client[h]),bounds: bounds[h],env,python,deps,policy,...repair?{requestName}:{}});
 				const rows=[];for(const interpreter of h==="python"?py:[null])rows.push(await run(interpreter));clients[h]=rows;
 				if(repair)for(const [i,trace] of rows.entries())checkPortableResolver(requestName,{profile: h,trace,pkg,vendor: record,version: ["3.11.18","3.12.16"][i],requires: trace.requires,client: sha256(client[h]),bounds: sha256(bounds[h])});
@@ -124,12 +137,17 @@ for(const route of directFinRoutes)
 			}
 			const observations=Object.fromEntries(Object.entries(clients).map(([h,xs])=>[h,xs.map(x=>({archive: x.archive,source: x.source,bounds: x.bounds,observations: x.observations}))]));
 			const trial={pass,route,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
+			if(signature){
+				assert.equal(semantic,history.groups[route].trials[first?0:1].semantic,"installed public outputs differ");
+				if(defaults)assert.deepEqual(clients.rust[0].probes.lines,history.records[route][pass].trial.clients.rust[0].probes.lines);
+			}
 			trials.push({semantic,original: hash(trial)});console.log(route+"/"+pass+" verified "+semantic);
 		}
 		finally
 		{await rm(tmp,{recursive: true});}
 	}
 	assert.equal(trials[0].semantic,trials[1].semantic);assert.notEqual(trials[0].original,trials[1].original);
-	const group={route,candidate: product,verifier,sources,bounds: lane.bounds,tools,trials,...repair&&packet?{compilations}:{}};await save(join(folder,"group.json"),group);groups[route]=hash(group);
+	const group={route,candidate: product,verifier,sources,bounds: lane.bounds,tools,trials,...repair&&(packet||signature)?{compilations}:{}};await save(join(folder,"group.json"),group);groups[route]=hash(group);
 }
+if(signature)assert.equal(roots.size,8);
 assert.notEqual(...Object.values(groups));console.log("Verified "+lane.label+" "+kind+" routes: "+hash(groups));

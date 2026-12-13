@@ -319,6 +319,17 @@ node scripts/reinstall-native-unit.mjs c "$NEW_C_RECEIPT"
 node scripts/reinstall-native-unit.mjs cpp "$NEW_CPP_RECEIPT"
 ```
 
+## Portable signatures in Python, Ruby and Rust
+
+For the separate Python, Ruby and Rust signature lanes, use the portable producer with `--defaults --repair` or `--dependent --repair`. From an unmodified `f3376a0` checkout, check the inputs without compiling:
+
+```sh
+node "$VERIFIER/scripts/run-candidate-portable-direct-fin.mjs" "$PWD" --preflight --defaults --repair
+node "$VERIFIER/scripts/run-candidate-portable-direct-fin.mjs" "$PWD" --preflight --dependent --repair
+```
+
+Each cold build must reproduce the earlier wheel, gem and crate on its author route. The installed public callers must also reproduce their original outputs and boundary cases. Preflight checks source inputs and reviews, not installed signatures.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.

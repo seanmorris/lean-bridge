@@ -4,7 +4,10 @@ permissions:
   contents: read
 jobs:
   direct-fin:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-dependent/{0}', github.sha) }}
+    if: >-
+      github.event.ref_type == 'tag' &&
+      (github.event.ref == format('ci/vo1224-portable-dependent/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-portable-dependent/{0}', github.sha))
     name: Installed value-dependent Fin in Python Ruby and Rust
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -13,7 +16,8 @@ jobs:
         working-directory: candidate
         shell: bash
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '1' || '0' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       CARGO_BUILD_JOBS: '1'
@@ -28,12 +32,18 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            config
-            tests/fixtures/candidate-portable-dependent
+            /package*.json
+            /scripts/
+            /src/
+            /schema/
+            /config/
+            /tests/helpers/
+            /tests/fixtures/type-corpus/
+            /tests/fixtures/candidate-portable-dependent/
+            /tests/fixtures/dependent-fin-consumers/
+            /docs/evidence/candidate-226b7fe8/portable-dependent.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -70,7 +80,9 @@ jobs:
           cmp package-lock.json ../verifier/package-lock.json
           npm ci --ignore-scripts --no-fund --no-audit
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" --preflight --dependent
+          args=(--dependent)
+          if [[ "$REPAIR" == 1 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" --preflight "${args[@]}"
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -102,7 +114,9 @@ jobs:
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/portable-dependent" --dependent
+          args=(--dependent)
+          if [[ "$REPAIR" == 1 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-portable-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/portable-dependent" "${args[@]}"
       - name: Retain portable dependent caller reports and model comparisons
         uses: actions/upload-artifact@v7
         with:
