@@ -261,6 +261,17 @@ The applications use the archive selected by the stock package manager, run the 
 
 The earlier release's independent installations passed for [fixed bounds](managed-direct-fin-install-controls.json), [dependent bounds](managed-dependent-install-controls.json), and [default arguments](managed-defaults-install-controls.json). Each receipt includes the stock NuGet selection for C# and the Maven classpath used by Java and Kotlin on both authoring routes. These are comparison controls, not a claim about the repaired release.
 
+## Recursive callbacks in native PHP
+
+The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
+
+The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49065976061) runs the same acceptance test against the repaired release. To reproduce the independent install, preload the Composer image used by the control, select `control` or `repaired` for a completed job, and choose a new receipt path:
+
+```sh
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3
+node scripts/reinstall-recursive-composer.mjs "$REVISION_KIND" "$OUTPUT"
+```
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
