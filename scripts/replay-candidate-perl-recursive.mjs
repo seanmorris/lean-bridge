@@ -10,12 +10,16 @@ import {singleAttemptJob,checkUploadEvent} from "./lib/candidate-actions-upload.
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkRepairedPerlRecursiveInputs} from "./lib/repaired-perl-recursive-inputs.mjs";
 import {recursivePortableReview} from "./lib/candidate-portable-recursive.mjs";
 import {perlProofConfigs,perlProofModes} from "./lib/candidate-perl-proof.mjs";
 import {checkPerlRecursiveBuild,perlRecursiveSites} from "./lib/candidate-perl-recursive-build.mjs";
 
 const [checkout,dest,saved,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
+const repairPreflight=dest==="--preflight-repair",candidate=repairPreflight?workshopPackageProduct:corpusCandidate;
+if(repairPreflight)assert.equal(saved,undefined);
 const cwd=await realpath(checkout),out=resolve(dest),zip=saved&&await realpath(saved),git=(...v)=>execFileSync("git",v,{cwd}),blob=k=>git("show",candidate+":"+k);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p))),{inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
@@ -45,7 +49,11 @@ try{
 		trees[route]=(await inspectLeanProject(dir)).sourceTreeSha256;configs[route]=cfg;
 	}
 	assert.notEqual(...Object.values(trees));
-	if(dest==="--preflight")console.log(JSON.stringify({trees,inputs:hash(inputs),programs,probes,sites}));
+	if(repairPreflight){
+		const history=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/perl-recursive.json",import.meta.url)));
+		checkRepairedPerlRecursiveInputs(history,{trees,inputs,programs,probes,sites},docs);
+		console.log("Verified both repaired CPAN authors, extracted documentation, original public programs and fault probes");
+	}else if(dest==="--preflight")console.log(JSON.stringify({trees,inputs:hash(inputs),programs,probes,sites}));
 	else{
 		const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=singleAttemptJob(api,run);assert.equal(job.id,lane.job);
 		const page=api("runs/"+lane.run+"/artifacts?per_page=100");assert.deepEqual([page.total_count,page.artifacts.length],[1,1]);
