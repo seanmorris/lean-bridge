@@ -17,6 +17,8 @@ const clients={
 	, "defaults-original": ["OptionalParameters.Api","LeanBridge.Defaults.dll","optional-parameter-dotnet:21\n"]
 	, "defaults-boundary": ["OptionalParameters.Api","LeanBridge.Defaults.dll","184467440737095516160\n"+String((1n<<160n)+1n)+"\n7\n"]
 	, fin: ["LeanBridge.Reviewedcallbacks","LeanBridge.Reviewedcallbacks.dll","callback-fin-remaining-ok:19\n"]
+	, "option-fin-valid":["LeanBridge.Finreplies","LeanBridge.Finreplies.dll","option-fin-valid:8\n"]
+	, "option-fin-bounds":["LeanBridge.Finreplies","LeanBridge.Finreplies.dll","option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"]
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
 	, "direct-subtype-original": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})+"\n"]
 	, "direct-subtype-boundary": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1\n"]

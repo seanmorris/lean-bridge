@@ -1,0 +1,272 @@
+{
+  "group": "dotnet",
+  "hosted": {
+    "attempt": 1,
+    "job": 148462781233,
+    "run": 48348670530,
+    "uploads": {
+      "control": {
+        "bytes": 325480,
+        "digest": "sha256:d2d6103c0b08fd48aed52b8247a964ca18929d503f5ea75e60f5c260d13b0d49",
+        "upload": 16307838986
+      },
+      "first-ordinary": {
+        "bytes": 154231717,
+        "digest": "sha256:2b8a281de9da1cde151aa3f38125dbda8a1e3c83b8257c155cedb37d7a0a9ac7",
+        "upload": 16308526993
+      },
+      "first-reviewed": {
+        "bytes": 154243485,
+        "digest": "sha256:8aced2c1d313e2ed9c4a732d1a09af1b9657b8e038d53e517926bd4811ebd628",
+        "upload": 16308172146
+      },
+      "second-ordinary": {
+        "bytes": 154231717,
+        "digest": "sha256:938c4bf936188308a367e8e7b3e66e1fa321a64f60a3f9a274fdb0e2c51c9b51",
+        "upload": 16308057227
+      },
+      "second-reviewed": {
+        "bytes": 154243485,
+        "digest": "sha256:7bca00c6df27d691505f0d3cb16b1ec6b230c9c63ac0d5148301094002d96c3d",
+        "upload": 16307812320
+      }
+    }
+  },
+  "producer": "03f00d3da66e4562d12e07af33f607effce1ec0554b93fcc7cb55bdc67669071",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "rows": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51387530,
+          "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+          "sha256": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43"
+        }
+      ],
+      "host": "dotnet",
+      "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+      "results": [
+        {
+          "caller": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28",
+          "kind": "valid",
+          "trace": {
+            "api": "39537e4b5e8c948893e5983c3ac929b5cfa831e24bc953f69505e1cb15396f2d",
+            "archive": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43",
+            "caller": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28",
+            "deployed": "d973bce4be2e70c6d2dfb91ee0ee5b386c8a58154bd528b58b01643df541706e",
+            "files": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "first": "option-fin-valid:8\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "runtimes/linux-x64/native/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "receipt": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4",
+            "relocated": "option-fin-valid:8\n",
+            "resolved": {
+              "archiveSha512": "zmLIghbeAWQma1koc667vpW/Y6078vCU2aweCe8bLGGMwRzob0A+R5R64sV0xs2aLHAFMGD5s6wYSKLaArqQdg==",
+              "compile": "lib/net8.0/LeanBridge.Finreplies.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "LeanBridge.Finreplies": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "LeanBridge.Finreplies/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Finreplies.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          }
+        },
+        {
+          "caller": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+          "kind": "bounds",
+          "trace": {
+            "api": "39537e4b5e8c948893e5983c3ac929b5cfa831e24bc953f69505e1cb15396f2d",
+            "archive": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43",
+            "caller": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+            "deployed": "1ec229e63baab85cce7c58814b73aef731ff7a445a519de977a71e6a70dfe411",
+            "files": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "first": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "runtimes/linux-x64/native/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "receipt": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4",
+            "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "resolved": {
+              "archiveSha512": "zmLIghbeAWQma1koc667vpW/Y6078vCU2aweCe8bLGGMwRzob0A+R5R64sV0xs2aLHAFMGD5s6wYSKLaArqQdg==",
+              "compile": "lib/net8.0/LeanBridge.Finreplies.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "LeanBridge.Finreplies": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "LeanBridge.Finreplies/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Finreplies.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          }
+        }
+      ],
+      "route": "ordinary-source"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51391447,
+          "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+          "sha256": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0"
+        }
+      ],
+      "host": "dotnet",
+      "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+      "results": [
+        {
+          "caller": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28",
+          "kind": "valid",
+          "trace": {
+            "api": "feeb92f1076229dd3b6d7e77624c867fcffc70904e760dc84ac0d3618f69365d",
+            "archive": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0",
+            "caller": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28",
+            "deployed": "66ebc92feb5e37f4bbcd7f00f6c09158fd5dcb3a69b1589f5e5253cc34b01b45",
+            "files": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "first": "option-fin-valid:8\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "runtimes/linux-x64/native/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "receipt": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599",
+            "relocated": "option-fin-valid:8\n",
+            "resolved": {
+              "archiveSha512": "vbIyIiLLNsPQ4WgssrlE6qeDJU53Io6Xa82ybyH9URlWY8Kfrle+syCu9MmPB8W1iHdWMyTNl8qQMHzuY1bGPA==",
+              "compile": "lib/net8.0/LeanBridge.Finreplies.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "LeanBridge.Finreplies": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "LeanBridge.Finreplies/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Finreplies.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          }
+        },
+        {
+          "caller": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+          "kind": "bounds",
+          "trace": {
+            "api": "feeb92f1076229dd3b6d7e77624c867fcffc70904e760dc84ac0d3618f69365d",
+            "archive": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0",
+            "caller": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+            "deployed": "d8c31ee14d2cebae3c8f73be58ec9c2439402b36f0bc149d4160f2c52fb2a5a1",
+            "files": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "first": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "runtimes/linux-x64/native/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "receipt": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599",
+            "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "resolved": {
+              "archiveSha512": "vbIyIiLLNsPQ4WgssrlE6qeDJU53Io6Xa82ybyH9URlWY8Kfrle+syCu9MmPB8W1iHdWMyTNl8qQMHzuY1bGPA==",
+              "compile": "lib/net8.0/LeanBridge.Finreplies.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "LeanBridge.Finreplies": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "LeanBridge.Finreplies/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Finreplies.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          }
+        }
+      ],
+      "route": "reviewed-ir"
+    }
+  ],
+  "scope": "independent-installed-optional-fin-replies"
+}

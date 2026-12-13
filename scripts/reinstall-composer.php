@@ -62,7 +62,8 @@ if ($application !== null) {
     $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks',
         'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only',
         'workers' => 'lean-bridge/workshop', 'direct-subtype-original' => 'example/structuralsubtypes',
-        'direct-subtype-boundary' => 'example/structuralsubtypes'];
+        'direct-subtype-boundary' => 'example/structuralsubtypes', 'option-fin-valid' => 'lean-bridge/finreplies',
+        'option-fin-bounds' => 'lean-bridge/finreplies'];
     foreach (['defaults' => 'optionalparameters', 'dependent' => 'dependentfin', 'specializations' => 'specialized'] as $suite => $componentName)
         foreach (['original', 'boundary'] as $caller) $packages["signature-$suite-$caller"] = "example/$componentName";
     requireSame($packages[$application] ?? null, $name, 'incorrect application component');

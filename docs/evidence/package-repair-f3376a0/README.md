@@ -852,6 +852,21 @@ The verifier compares both independent builds, reinstalls the three named packag
 
 The [Fin callback run](https://github.com/seanmorris/lean-bridge/actions/runs/48981304640/job/150654582845) also passed. Its [independent receipt](managed-callback-fin.json) verifies 16 cases: bounded callback arguments and record fields on both routes across four hosts. Its Lean-produced closure return is not an example of a host supplying a bounded reply. To replay, use the same command with run `48981304640`, job `150654582845`, a new output path, and `fin --repair`.
 
+### When the host returns an optional bounded number
+
+Here the callback goes the other way: C#, Java, Kotlin or native PHP supplies an `Option (Fin n)` to Lean. The two original applications exercise eight valid outcomes and six invalid replies. Each invalid reply must prevent Lean's continuation from running, and the next valid call must still work.
+
+The independent baseline installs resolve the component by package name: [NuGet](managed-option-fin-dotnet-install-control.json), [Maven for Java and Kotlin](managed-option-fin-jvm-install-control.json), and [Composer for weak and strict PHP](managed-option-fin-php-native-install-control.json). Each application runs before and after moving the installation. These baseline receipts alone do not qualify the repaired release.
+
+Reconstruct the original handoffs from the pinned candidate checkout, using fresh output paths:
+
+```sh
+node scripts/replay-candidate-managed-option-fin.mjs "$ORIGINAL_CHECKOUT" "$RECEIPT" --stage "$STAGE"
+node scripts/reinstall-managed-option-fin.mjs "$STAGE" "$GROUP" "$INSTALL_RECEIPT"
+```
+
+Choose `dotnet`, `jvm`, or `php-native` for the group. The independent clients use .NET SDK 8.0.424, JDK 22.0.2 and Kotlin 2.2.0, or PHP 8.3.6 with Composer. For JVM, supply the locked third-party Maven feed and the Java, javac, Maven and kotlinc tool paths. For PHP, set `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE` to `sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3`.
+
 ## Installing the CPAN packages
 
 The Perl worker fixture has two separately named modules, `LeanBridge::Workshop` and `LeanBridge::Peer`. The [reviewed Workshop contract](perl-worker-review.json) was recovered from both [original reviewed archives](https://github.com/seanmorris/lean-bridge/actions/runs/48318305631/job/148353640931). Reconstruct all three author trees and verify the public Perl callers before starting the four-ABI build:
