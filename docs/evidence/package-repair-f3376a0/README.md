@@ -283,6 +283,16 @@ node scripts/replay-candidate-clr-workers.mjs --repair "$PRODUCT" "$scratch/clr-
 
 The independent delivery job starts as a downstream application. It resolves `Acme.Workshop` and `Acme.Peer` by name from the prepared feed, verifies the NuGet cache, compiles the original callers, removes the project and cache, and runs each application again after relocation. An async iterator on the peer is not evidence for the primary package's iterator.
 
+## Native PHP signatures
+
+Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
+
+To repeat a control, select `defaults`, `dependent`, or `specializations` and use the pinned Composer image shown below. Pass a new path for the receipt:
+
+```sh
+node scripts/reinstall-composer-signature-control.mjs "$SUITE" "$OUTPUT"
+```
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
