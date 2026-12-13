@@ -259,6 +259,8 @@ node scripts/reinstall-managed-signatures.mjs "$SUITE" repaired "$GROUP" "$REPAI
 
 The applications use the archive selected by the stock package manager, run the original caller and a separate boundary caller after relocation, and check both invalid source lines for default arguments.
 
+The earlier release's independent installations passed for [fixed bounds](managed-direct-fin-install-controls.json), [dependent bounds](managed-dependent-install-controls.json), and [default arguments](managed-defaults-install-controls.json). Each receipt includes the stock NuGet selection for C# and the Maven classpath used by Java and Kotlin on both authoring routes. These are comparison controls, not a claim about the repaired release.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

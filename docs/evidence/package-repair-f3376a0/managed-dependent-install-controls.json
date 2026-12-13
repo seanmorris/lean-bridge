@@ -1,0 +1,573 @@
+{
+  "applications": {
+    "dotnet": {
+      "group": "dotnet",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51353276,
+              "path": "archives/DependentFin.Api.1.0.0.nupkg",
+              "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "c064b0453d7e1fddade871d0af589fdb6d30c84613993f7b3a8c315ec2caace9",
+                  "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+                  "caller": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2",
+                  "deployed": "4d829be918aa39fee0bda7947b1d46ef5dfada2db43682fad9e3152c8b6f8892",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "dependent-fin-ok:2036\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "resolved": {
+                    "archiveSha512": "+l6fATj3xXP7FyOCcnLWJiBUz1+C5FsjlHQi9ue7214nAn4ETE+hQq5O2bUk1mO6jg4yhrjdNMbfo4T/eexlGQ==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "c064b0453d7e1fddade871d0af589fdb6d30c84613993f7b3a8c315ec2caace9",
+                  "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+                  "caller": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+                  "deployed": "afaecb18582803bc348ff8e4d9cf44e7da5541808d882ac94b3a09c3d0bf1bdf",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolved": {
+                    "archiveSha512": "+l6fATj3xXP7FyOCcnLWJiBUz1+C5FsjlHQi9ue7214nAn4ETE+hQq5O2bUk1mO6jg4yhrjdNMbfo4T/eexlGQ==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+          "route": "ordinary-source"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51355494,
+              "path": "archives/DependentFin.Api.1.0.0.nupkg",
+              "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "a50e96d08ee94bfaf916d57c5d1be970b8641db29efa73967ea50d496b7a67ef",
+                  "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+                  "caller": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2",
+                  "deployed": "e381cf24d74b119dc8cce9dc055e0c419448a0913ce5fe43b39ab3441548ea3b",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "dependent-fin-ok:2036\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "resolved": {
+                    "archiveSha512": "pozS5LNmo2bCAwEDL47Ej39BkqViJcPdEtpM0T3e9a5aUWM5ZPDWh8hzk1H8yQBAF3ehfUKOcQo3t8CE6vtO/Q==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "a50e96d08ee94bfaf916d57c5d1be970b8641db29efa73967ea50d496b7a67ef",
+                  "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+                  "caller": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+                  "deployed": "25979cd668805af9aba1de5b6d5e6e00473a7f7f8015377d77f7c21de5213941",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolved": {
+                    "archiveSha512": "pozS5LNmo2bCAwEDL47Ej39BkqViJcPdEtpM0T3e9a5aUWM5ZPDWh8hzk1H8yQBAF3ehfUKOcQo3t8CE6vtO/Q==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+          "route": "reviewed-ir"
+        }
+      ],
+      "producer": "3f01b39cd9b5718da22409414077226b45dadcceb070f9fcad2989ff4785b19a",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "scope": "independent-managed-signature-install",
+      "suite": "dependent"
+    },
+    "jvm": {
+      "group": "jvm",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51377321,
+              "path": "archives/dependentfin-1.0.0.jar",
+              "sha256": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+            },
+            {
+              "bytes": 622,
+              "path": "archives/dependentfin-1.0.0.pom",
+              "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+            }
+          ],
+          "clients": {
+            "java": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "dependent-fin-ok:2037\n",
+                  "relocated": "dependent-fin-ok:2037\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5"
+                }
+              ]
+            },
+            "kotlin": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+                }
+              ]
+            }
+          },
+          "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+          "route": "ordinary-source"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51379556,
+              "path": "archives/dependentfin-1.0.0.jar",
+              "sha256": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+            },
+            {
+              "bytes": 622,
+              "path": "archives/dependentfin-1.0.0.pom",
+              "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+            }
+          ],
+          "clients": {
+            "java": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "dependent-fin-ok:2037\n",
+                  "relocated": "dependent-fin-ok:2037\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5"
+                }
+              ]
+            },
+            "kotlin": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                    },
+                    "consumerPom": "83066125cb854e7e6ba6c5bcffa0a7c43bd7cd6d47b9bcd53424cf914e5e5ed6",
+                    "direct": [
+                      "org.leanbridge:dependentfin:1.0.0"
+                    ],
+                    "installedPom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                    "paths": [
+                      "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+                }
+              ]
+            }
+          },
+          "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+          "route": "reviewed-ir"
+        }
+      ],
+      "producer": "3f01b39cd9b5718da22409414077226b45dadcceb070f9fcad2989ff4785b19a",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "scope": "independent-managed-signature-install",
+      "suite": "dependent"
+    }
+  },
+  "producer": {
+    "attempt": 1,
+    "certificate": "43d2c1289aa3db44b25e394a35b02f184090e4f16316badc6437d16259d185a5",
+    "job": 148181034597,
+    "log": "e17d9359f37faf4bdb56b3478c9c9078a5d7bde50b235ed023b2add6c88ae743",
+    "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "rows": [
+      {
+        "group": "11e1c22ff0e78b2c5b35aa242d4da8a6bcf826bf1dbf9259c08c6be84deb1d4c",
+        "id": 16267907008,
+        "release": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51377321,
+                "path": "archives/dependentfin-1.0.0.jar",
+                "sha256": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+              },
+              {
+                "bytes": 622,
+                "path": "archives/dependentfin-1.0.0.pom",
+                "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+              }
+            ],
+            "nuget": [
+              {
+                "bytes": 51353276,
+                "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+              }
+            ]
+          },
+          "binding": "c4bf76fc90d6fa69da6a89e2221d1d789900ab229dff5c4fe97e9911309e4205",
+          "model": "6c7e7d08d8b37586ed640a441605110ca6f502cdacc70da4a216e34cc26b1248",
+          "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+          "sourceTree": "ef9773caee4cdc717873e90c5df88245b1275c2a7649ac5b35aef3681cfe62c7"
+        },
+        "route": "ordinary-source"
+      },
+      {
+        "group": "2978105b3413aabf2a7900cc534597ca57cf988d7a413491942a7f159abf21fd",
+        "id": 16267149024,
+        "release": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51379556,
+                "path": "archives/dependentfin-1.0.0.jar",
+                "sha256": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+              },
+              {
+                "bytes": 622,
+                "path": "archives/dependentfin-1.0.0.pom",
+                "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+              }
+            ],
+            "nuget": [
+              {
+                "bytes": 51355494,
+                "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+              }
+            ]
+          },
+          "binding": "77756939723713e44de847b0f7028570408d238bc143871ac8ed55afcf4f127d",
+          "model": "c7017c09f1863edecf12af4829b8c9918cae6a1a42223c4bf1b077f846a1e82c",
+          "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+          "sourceTree": "efa9c6f74d64832c833e045677507e16341beca857baa9ad72b88f4d2d071250"
+        },
+        "route": "reviewed-ir"
+      }
+    ],
+    "run": 48268816464,
+    "scope": "archived-managed-signature-control",
+    "suite": "dependent"
+  },
+  "suite": "dependent"
+}

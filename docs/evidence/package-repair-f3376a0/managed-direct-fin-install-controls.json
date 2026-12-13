@@ -1,0 +1,573 @@
+{
+  "applications": {
+    "dotnet": {
+      "group": "dotnet",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51358461,
+              "path": "archives/native-fin.1.0.0.nupkg",
+              "sha256": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "c6eb25f157784c74b2a96d1faa4a8817d1c2c0951305fb4ddc293a0dc7b3d363",
+                  "archive": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b",
+                  "caller": "458bc71a4a12a0f68c930113be8df89764fab78d33c4017b1568fa766278ef76",
+                  "deployed": "8e356b5d8829ba1f9f96869e666eb8eb2e05d64545c7dd3d621dc8e6a2b9df6a",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "dotnet-fin-ok:2022\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "229b9bf0021516890baa4782d868382bca3edc4db4df417a1457c51fc2c66e46",
+                  "relocated": "dotnet-fin-ok:2022\n",
+                  "resolved": {
+                    "archiveSha512": "WIuYde047PhiKRqh24CszsEs0rECm7fXGLlTKwWv8ljDNDuv6sUT/FtVM//ykLF+TI8a/qk0+vOuSs1YquU3nw==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "c6eb25f157784c74b2a96d1faa4a8817d1c2c0951305fb4ddc293a0dc7b3d363",
+                  "archive": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b",
+                  "caller": "bcaf83382bf4fc5b64f5f5f92a3dde31d2c9cdba4eadbdb4d40bc7fec1555369",
+                  "deployed": "9baacb09e5acb88eb47a6f3ecf196f2e6afdcb91fb1bc5a91d0b702b9a4655bb",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "229b9bf0021516890baa4782d868382bca3edc4db4df417a1457c51fc2c66e46",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolved": {
+                    "archiveSha512": "WIuYde047PhiKRqh24CszsEs0rECm7fXGLlTKwWv8ljDNDuv6sUT/FtVM//ykLF+TI8a/qk0+vOuSs1YquU3nw==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "8f17a83b9a8a6c4fcb5c7094b36cf2b8e9ad09a25516bafc928ad3d542645c7f",
+          "route": "ordinary-source"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51361357,
+              "path": "archives/native-fin.1.0.0.nupkg",
+              "sha256": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "f95714278db7c43a35614acb3aee5765821d70947adb1e7f9ef7f363eb101034",
+                  "archive": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4",
+                  "caller": "458bc71a4a12a0f68c930113be8df89764fab78d33c4017b1568fa766278ef76",
+                  "deployed": "c61ce5781ddd8d63a31519a8e22942825ba80b9d8ba0336bd00547aaee9b85b5",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "dotnet-fin-ok:2022\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "127c04bc304e2165bab94a447364985e98f4f1b67b6edf6edb1906a73415fb21",
+                  "relocated": "dotnet-fin-ok:2022\n",
+                  "resolved": {
+                    "archiveSha512": "k3r6d6f++uULkwG0waREHUE1LmYp93Fv0XpaHpU4mXlenSm1w1z5RuqNQ38SthovJtV5UfGakIq/glajAZphrA==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "f95714278db7c43a35614acb3aee5765821d70947adb1e7f9ef7f363eb101034",
+                  "archive": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4",
+                  "caller": "bcaf83382bf4fc5b64f5f5f92a3dde31d2c9cdba4eadbdb4d40bc7fec1555369",
+                  "deployed": "93e48238ab00e921bd63f6b0fb58eac8e8c7b21b751eb1af98af2d011d98042e",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "127c04bc304e2165bab94a447364985e98f4f1b67b6edf6edb1906a73415fb21",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolved": {
+                    "archiveSha512": "k3r6d6f++uULkwG0waREHUE1LmYp93Fv0XpaHpU4mXlenSm1w1z5RuqNQ38SthovJtV5UfGakIq/glajAZphrA==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "0596271f12f40aa5d683ca2411326d1c55aa72d76e821e22be78c9f7ea1474e1",
+          "route": "reviewed-ir"
+        }
+      ],
+      "producer": "0a420733b8b77deb99b560bc711c4ed1a92c3a3bf75838d62e306d4d89c9ff1c",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "scope": "independent-managed-signature-install",
+      "suite": "direct-fin"
+    },
+    "jvm": {
+      "group": "jvm",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51383152,
+              "path": "archives/native-fin-1.0.0.jar",
+              "sha256": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+            },
+            {
+              "bytes": 620,
+              "path": "archives/native-fin-1.0.0.pom",
+              "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+            }
+          ],
+          "clients": {
+            "java": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "java-fin-ok:2023\n",
+                  "relocated": "java-fin-ok:2023\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "3dce1114c690c84cb6d313fd973b66d27e5a910e677ef94fa829464f53598c14"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "970319f1ee0621da915cbf9c7f1214cd96bc82c6567ae5e4696012a34830001a"
+                }
+              ]
+            },
+            "kotlin": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "kotlin-fin-ok:2022\n",
+                  "relocated": "kotlin-fin-ok:2022\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "0da35207cc3d54eda693c509a88cbfdeb69d5e1ad3d7ca5eb1c0be64d9040368"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "bbeb542beb470b3f8eaecabf1acd85c14e06f52440edd25e04630999e8a4c106"
+                }
+              ]
+            }
+          },
+          "receipt": "8f17a83b9a8a6c4fcb5c7094b36cf2b8e9ad09a25516bafc928ad3d542645c7f",
+          "route": "ordinary-source"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51386063,
+              "path": "archives/native-fin-1.0.0.jar",
+              "sha256": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+            },
+            {
+              "bytes": 620,
+              "path": "archives/native-fin-1.0.0.pom",
+              "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+            }
+          ],
+          "clients": {
+            "java": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "java-fin-ok:2023\n",
+                  "relocated": "java-fin-ok:2023\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "3dce1114c690c84cb6d313fd973b66d27e5a910e677ef94fa829464f53598c14"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "970319f1ee0621da915cbf9c7f1214cd96bc82c6567ae5e4696012a34830001a"
+                }
+              ]
+            },
+            "kotlin": {
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "kotlin-fin-ok:2022\n",
+                  "relocated": "kotlin-fin-ok:2022\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "0da35207cc3d54eda693c509a88cbfdeb69d5e1ad3d7ca5eb1c0be64d9040368"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+                    },
+                    "consumerPom": "b4afcd5586ff4a22fb0388485355b0d391abe10564686c009d596aad5653ca24",
+                    "direct": [
+                      "org.leanbridge:native-fin:1.0.0"
+                    ],
+                    "installedPom": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f",
+                    "paths": [
+                      "org/leanbridge/native-fin/1.0.0/native-fin-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "bbeb542beb470b3f8eaecabf1acd85c14e06f52440edd25e04630999e8a4c106"
+                }
+              ]
+            }
+          },
+          "receipt": "0596271f12f40aa5d683ca2411326d1c55aa72d76e821e22be78c9f7ea1474e1",
+          "route": "reviewed-ir"
+        }
+      ],
+      "producer": "0a420733b8b77deb99b560bc711c4ed1a92c3a3bf75838d62e306d4d89c9ff1c",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "scope": "independent-managed-signature-install",
+      "suite": "direct-fin"
+    }
+  },
+  "producer": {
+    "attempt": 1,
+    "certificate": "c4eae519fe4ff6c640af211765b25eb070424c57649904100adbf169792757e8",
+    "job": 148049192263,
+    "log": "43957e70b9f294fb761a4fd07f710eb47f9412d6bab8a230fafb5060aa2d7019",
+    "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "rows": [
+      {
+        "group": "7dd70e0d5977e4f66845f11015c88539af2c4e232b5ccdefdfd4117e834e9a08",
+        "id": 16250321213,
+        "release": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51383152,
+                "path": "archives/native-fin-1.0.0.jar",
+                "sha256": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+              },
+              {
+                "bytes": 620,
+                "path": "archives/native-fin-1.0.0.pom",
+                "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+              }
+            ],
+            "nuget": [
+              {
+                "bytes": 51358461,
+                "path": "archives/native-fin.1.0.0.nupkg",
+                "sha256": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b"
+              }
+            ]
+          },
+          "binding": "4b6df29d27846ea365702af0406336687841e135277b6abe055bbe5a2958b9e0",
+          "model": "e5d25a351705b71fc71324c9dc9138b9175f13bb92ace093ff9b371f8ec1c8c2",
+          "receipt": "8f17a83b9a8a6c4fcb5c7094b36cf2b8e9ad09a25516bafc928ad3d542645c7f",
+          "sourceTree": "413df53f7fc5c974dcdc7084db1354c48cff7f2dd03c28315d3c4e02e21f2c44"
+        },
+        "route": "ordinary-source"
+      },
+      {
+        "group": "0bb823043bbc33e0dd9e73c7022372c156f74b45aa776b2e0d426d82dbb8d677",
+        "id": 16250286369,
+        "release": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51386063,
+                "path": "archives/native-fin-1.0.0.jar",
+                "sha256": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+              },
+              {
+                "bytes": 620,
+                "path": "archives/native-fin-1.0.0.pom",
+                "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+              }
+            ],
+            "nuget": [
+              {
+                "bytes": 51361357,
+                "path": "archives/native-fin.1.0.0.nupkg",
+                "sha256": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4"
+              }
+            ]
+          },
+          "binding": "3c4a50b7ab10241947d7b4fda709e9beba64c5af5cfcc1dd5eead54b529d40db",
+          "model": "6833565542a5dfbf7083091d8bfb9cb0136cb9b64c2733c17bfeab5db88fff29",
+          "receipt": "0596271f12f40aa5d683ca2411326d1c55aa72d76e821e22be78c9f7ea1474e1",
+          "sourceTree": "1f7fd2af6c04094c863786089721f9bd003994c121949adb03dece671d3d4fff"
+        },
+        "route": "reviewed-ir"
+      }
+    ],
+    "run": 48229426525,
+    "scope": "archived-managed-signature-control",
+    "suite": "direct-fin"
+  },
+  "suite": "direct-fin"
+}
