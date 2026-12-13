@@ -85,7 +85,7 @@ export function checkNullMavenDeployment(r,jar,pom,callers,apis)
  * @param opts.environment - Explicit downstream tool and verified third-party seed paths.
  * @param kind - Fixed original public application and package coordinate.
  */
-export async function runNamedNullMaven({handoff,pkg: original,source,environment=process.env},kind="host-null")
+export async function runNamedNullMaven({handoff,pkg: original,source,environment=process.env,isolated=false},kind="host-null")
 {
 	const [pkg]=select(kind),base=pkg+"-1.0.0",nullable=kind==="host-null";
 	assert.deepEqual([original.name,original.version,original.role,original.runtimeDelivery,original.requires],["org.leanbridge:"+pkg,"1.0.0","component","embedded",[]]);
@@ -120,6 +120,24 @@ export async function runNamedNullMaven({handoff,pkg: original,source,environmen
 			const outputNames=await nativeArtifactPaths(classes),main=java?"Consumer":"ConsumerKt";
 			assert.ok(outputNames.includes(main+".class"));assert.equal(outputNames.includes("Bounds.class"),nullable);assert.ok(outputNames.every(p=>p.endsWith(".class")||p==="META-INF/main.kotlin_module"));
 			const outputs={...resolved.closure};for(const n of outputNames)outputs["classes/"+n]=await digest(join(classes,n));
+			if(isolated){
+				assert.ok(nullable);const release=join(scratch,profile+"-release"),installed=join(release,"installed");
+				assert.deepEqual(await nativeArtifactPaths(app),Object.keys(outputs).sort());
+				for(const [path,h] of Object.entries(outputs))assert.equal(await digest(join(app,path)),h);
+				await mkdir(release);await rename(app,installed);
+				run(tools.jlink,["-J-XX:ActiveProcessorCount=1","--module-path",join(tools.jdk,"jmods"),"--add-modules","java.base","--no-header-files","--no-man-pages","--output",join(release,"runtime")],build);
+				await rm(build,{recursive:true});await assert.rejects(access(app),{code:"ENOENT"});
+				const {runRelocatedJvm,recursiveJvmRuntimeImage}=await import("./repaired-jvm-recursive-installs.mjs");
+				const actual=await runRelocatedJvm(release,scratch,[main,"Bounds"],resolved.paths),lines=actual.trimEnd().split("\n");
+				const result=at=>{
+					const [s,b,apiHash]=lines.slice(at,at+3);
+					assert.deepEqual([s,b,apiHash],["host-null-"+profile+":22","host-null-"+profile+":2-bounds:2-refusals:recovered","api:"+apis[api]]);
+					return {stdout:s+"\n",boundary:b+"\n",api:apiHash.slice(4)};
+				};
+				assert.equal(lines.length,6);
+				profiles[profile]={resolved,caller:sha256(caller),probe:sha256(probe),classes:Object.fromEntries(outputNames.map(n=>[n,outputs["classes/"+n]])),deployed:sha256(canonicalJson(outputs)),image:recursiveJvmRuntimeImage,first:result(0),relocated:result(3)};
+				await rm(release,{recursive:true});continue;
+			}
 			const execute=async root=>{
 				assert.deepEqual(await nativeArtifactPaths(root),Object.keys(outputs).sort());
 				for(const [n,h] of Object.entries(outputs))assert.equal(await digest(join(root,n)),h,n);

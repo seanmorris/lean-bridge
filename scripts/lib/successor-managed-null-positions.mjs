@@ -17,6 +17,11 @@ export function successorNugetNullPositions(r)
 	const {hosted: h}=r,origin=stockNullNuget;
 	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.group],[1,"stock-managed-host-null-execute",successorNpmProduct,origin.verifier,"dotnet"]);
 	assert.deepEqual([h.run,h.job,h.attempt,h.conclusion],[origin.run,origin.job,1,"success"]);hash(r.log);
+	return installedNugetNullRows(r);
+}
+/** Validate the real installations; the caller must separately authenticate the producer and uploads. */
+export function installedNugetNullRows(r){
+	const h=r.hosted;
 	assert.deepEqual(Object.keys(h.uploads).sort(),managedRoutes);assert.notEqual(h.uploads.ordinary.id,h.uploads.reviewed.id);
 	assert.deepEqual(r.rows.map(v=>v.route),managedRoutes);const keys=[];
 	for(const row of r.rows)

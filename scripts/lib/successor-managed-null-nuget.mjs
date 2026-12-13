@@ -66,7 +66,7 @@ export function namedNugetResolution(assets,root,original,name,assembly)
  * @param options.command - Trusted .NET 8 host.
  * @param kind - Fixed resolver and expected output of the original client.
  */
-export async function runNamedNullNuget({load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE},kind="host-null")
+export async function runNamedNullNuget({load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,isolated=false},kind="host-null")
 {
 	const [name,assembly,expected]=client(kind),lib="lib/net8.0/"+assembly;
 	const {installFinContainerEdgeDotnet}=await load("tests/helpers/fin-container-edge-dotnet-closure.mjs");
@@ -84,7 +84,7 @@ export async function runNamedNullNuget({load,file,archive,caller,command,runtim
 		const resolved=nullNugetResolution(assets,root,original,kind),sdk=JSON.parse(await readFile(join(root,"global.json"))).sdk;
 		const receipt=JSON.parse(context.receiptBytes),api=receipt.files[lib];assert.deepEqual(context.outputs[assembly],api);
 		assert.deepEqual([receipt.name,receipt.version,receipt.assembly+".dll"],[name,"1.0.0",assembly]);
-		if(kind.startsWith("owned-")||kind.startsWith("specialization-"))
+		if(isolated||kind.startsWith("owned-")||kind.startsWith("specialization-"))
 		{
 			const image=runtimeImage,version="8.0.30";
 			assert.equal(sdk.version,"8.0.424");

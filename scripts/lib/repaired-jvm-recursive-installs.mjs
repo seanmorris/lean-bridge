@@ -15,22 +15,32 @@ tar -xf -
 test "$(/work/runtime/bin/java --list-modules)" = java.base@22.0.2
 test ! -e /work/runtime/bin/javac
 mkdir /work/native
+classpath="$1"
+shift
 for stage in installed relocated; do
   if test "$stage" = relocated; then mv /work/installed /work/relocated; test ! -e /work/installed; fi
   cd "/work/$stage"
   for main do
-    /work/runtime/bin/java --enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=/work/native -classpath 'classes:package.jar:dependencies/*' "$main"
+    /work/runtime/bin/java --enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=/work/native -classpath "$classpath" "$main"
     test -z "$(ls -A /work/native)"
   done
 done`;
 
+/** Preserve Maven's relative package paths when the caller checks its loaded code source. */
+export function relocatedJvmClasspath(paths){
+	if(paths===undefined)return "classes:package.jar:dependencies/*";
+	assert.ok(Array.isArray(paths)&&paths.length&&new Set(paths).size===paths.length);
+	for(const p of paths)assert.match(p,/^(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)+[A-Za-z0-9][A-Za-z0-9_.-]*\.jar$/u);
+	return ["classes",...paths].join(":");
+}
 /** Only the packaged application and a linked java.base JRE enter the networkless runtime. */
-export async function runRelocatedJvm(release,scratch,mains){
+export async function runRelocatedJvm(release,scratch,mains,paths){
 	assert.ok(mains.length&&mains.every(n=>/^[A-Za-z][A-Za-z0-9]*$/u.test(n)));
+	const classpath=relocatedJvmClasspath(paths);
 	const tar=join(scratch,"runtime.tar");execFileSync("tar",["-cf",tar,"-C",release,"installed","runtime"]);
 	const fd=await open(tar),cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
 	try{
-		return execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",...mains],{stdio:[fd.fd,"pipe","pipe"],encoding:"utf8",timeout:360000,maxBuffer:4<<20});
+		return execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",classpath,...mains],{stdio:[fd.fd,"pipe","pipe"],encoding:"utf8",timeout:360000,maxBuffer:4<<20});
 	}finally{await fd.close();}
 }
 

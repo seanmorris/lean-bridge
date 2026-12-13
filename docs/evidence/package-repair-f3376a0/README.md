@@ -924,6 +924,19 @@ The repair workflow rebuilds both routes twice with caching disabled. Each insta
 
 The [repaired systems job](https://github.com/seanmorris/lean-bridge/actions/runs/49008877410/job/150742921383) passed. An [independent replay](systems-host-null.json) authenticated both route archives and the deployment report, then installed the Rust crates by name and repeated the null and boundary checks. Together these qualify 40 distinct positions: five nullable cases on each of four hosts, on both author routes. Reproduce the replay with `node scripts/check-successor-host-null-upload.mjs --repair "$PRODUCT" "$scratch/systems-host-null.json"`.
 
+## Nullable values in Java, Kotlin and C#
+
+The original applications distinguish a missing option from an explicit host null in parameters, results, record fields and both sides of a callback. Each author route (ordinary Lean source or reviewed binding IR) must produce identical releases in two independent builds with caching disabled.
+
+The [Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/49046022092/job/150863507331) builds packages for Java and Kotlin; the [NuGet job](https://github.com/seanmorris/lean-bridge/actions/runs/49046610218/job/150865429842) builds the C# package. Replaying these jobs requires a checkout of the exact repaired product, the pinned downstream toolchains, and the offline runtime images. For Maven, seed the dependency repository with `scripts/seed-candidate-jvm-maven.mjs` and set `LEAN_BRIDGE_HOST_NULL_MAVEN_SEED` to its directory. For NuGet, use the ICU-equipped runtime image and .NET SDK 8.0.424. Run each replay from the verifier checkout with a new output path:
+
+```sh
+node scripts/replay-candidate-managed-host-null.mjs --repair jvm "$PRODUCT" --execute "$scratch/jvm-host-null.json" 49046022092 150863507331
+node scripts/replay-candidate-managed-host-null.mjs --repair dotnet "$PRODUCT" --execute "$scratch/dotnet-host-null.json" 49046610218 150865429842
+```
+
+The replay checks the uploaded bytes against the hosted build, installs the package by coordinate or package name, and executes the application offline before and after moving it. Both JVM clients also check that the public API loaded from the resolved Maven path. A hosted success alone does not qualify a matrix case.
+
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
 `NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.
