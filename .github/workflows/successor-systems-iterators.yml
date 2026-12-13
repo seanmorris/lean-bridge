@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-successor-systems-iterators/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-successor-systems-iterators/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-systems-iterators/{0}', github.sha)) }}
     name: Installed C, C++ and WIT iterator lifecycles
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-systems-iterators/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
       LEAN_NUM_THREADS: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       OMP_NUM_THREADS: '1'
@@ -33,6 +33,10 @@ jobs:
             /scripts/
             /src/
             /schema/
+            /config/
+            /site/paths.mjs
+            /site/serve.mjs
+            /docs/evidence/successor-c601940/systems-iterators.json
             /tests/helpers/
             /tests/fixtures/
       - uses: actions/checkout@v6
@@ -57,11 +61,18 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config python3 xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           node --input-type=module -e 'await import("../verifier/scripts/lib/candidate-native-dials-trial.mjs");await import("../verifier/scripts/lib/candidate-wit-dials-consumer.mjs");'
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            for target in c cpp wit-wasi; do
+              node ../verifier/scripts/build-candidate-wit-dials.mjs "$PWD" --preflight --target "$target" --revision "$CANDIDATE"
+            done
+          fi
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-toolchains.sh --wasm-tools-only
           stage=$(mktemp -d "$RUNNER_TEMP/dials-wasmtime.XXXXXX")
@@ -95,7 +106,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: successor-systems-iterators-${{ env.CANDIDATE }}-${{ github.sha }}
+          name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-systems-iterators/') && 'repaired' || 'successor' }}-systems-iterators-${{ env.CANDIDATE }}-${{ github.sha }}
           path: |
             results/
             !results/*/${{ job.status == 'success' && 'second' || 'never-created' }}/*/archives/**
