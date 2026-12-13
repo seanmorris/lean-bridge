@@ -14,3 +14,13 @@ test("original ownership positions cannot be relabeled as repaired Java/Kotlin r
 	{const copy=structuredClone(row);change(copy);assert.throws(()=>ownedMavenPositions(copy));}
 	assert.throws(()=>checkOwnedMavenInstalls(previous,{scope:"historical-stock-owned-maven",candidate:row.candidate,parent:sha256(previous),installs:[]},false));
 });
+test("both ownership variants resolve by name and run in each language after relocation",async()=>{
+	const bytes=await readFile(new URL("../docs/evidence/package-repair-f3376a0/owned-maven-install-controls.json",import.meta.url));
+	assert.equal(sha256(bytes),"e5f2177037f00447ea6e6dbbd307cc5342e815a5868756d7841ce9ab0c3dbe85");
+	const c=JSON.parse(bytes);checkOwnedMavenInstalls(previous,c,false);assert.throws(()=>checkOwnedMavenInstalls(previous,c,true));
+	for(const change of [x=>{x.installs.pop();},x=>{const a=x.installs[1];a.clients.java=x.installs[0].clients.java;},
+		x=>{x.installs[2].clients.kotlin.resolution.direct.push("org.jetbrains.kotlin:kotlin-stdlib");},
+		x=>{delete x.installs[3].clients.java.relocated;},x=>{x.installs[0].clients.kotlin.source=x.installs[0].clients.java.source;}]){
+		const copy=structuredClone(c);change(copy);assert.throws(()=>checkOwnedMavenInstalls(previous,copy,false));
+	}
+});
