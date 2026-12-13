@@ -937,6 +937,8 @@ node scripts/replay-candidate-managed-host-null.mjs --repair dotnet "$PRODUCT" -
 
 The replay checks the uploaded bytes against the hosted build, installs the package by coordinate or package name, and executes the application offline before and after moving it. Both JVM clients also check that the public API loaded from the resolved Maven path. A hosted success alone does not qualify a matrix case.
 
+The [Java/Kotlin receipt](jvm-host-null.json) and [C# receipt](dotnet-host-null.json) qualify 30 cases: five positions × two author routes × three languages. Each caller passed 22 checks at both locations. Java and Kotlin also accepted 0 and the maximum UInt32, refused the two out-of-range values, then recovered. The cross-language comparison matched all four native libraries inside the installed JAR and NuGet package on each author route.
+
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
 `NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.

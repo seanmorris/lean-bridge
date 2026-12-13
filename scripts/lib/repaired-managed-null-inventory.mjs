@@ -17,6 +17,22 @@ export const repairedManagedNullJobs={
 	jvm:{run:49046022092,job:150863507331},
 	dotnet:{run:49046610218,job:150865429842}
 };
+export const repairedManagedNullPins={
+	jvm:{receipt:"2f99a59ac10de7c7d6b04580054ecf377cb4eec5a98d8564aa75c16be826af94",log:"5786ff5c7139780c5ae6e799d58893e50bb46dbd842e04fec9912cad07c74a53"},
+	dotnet:{receipt:"b17f783555d7833751cc057acbc0007eb9b32a5a11009852bacab5b0b39912a8",log:"75f494eb2e450ff665043594b1177acf01b79979fca48fb9c0ab0e76d2ac3061"}
+};
+export async function installedManagedNullReceipt(raw,group,existing){
+	const pin=repairedManagedNullPins[group];assert.equal(sha256(raw),pin.receipt);
+	return qualifyManagedNullReplay(JSON.parse(raw),group,{...repairedManagedNullJobs[group],log:pin.log},existing);
+}
+export async function installedManagedNullBatch(read,existing){
+	const receipts={},ids=[];
+	for(const group of Object.keys(repairedManagedNullPins)){
+		const raw=await read(group+"-host-null.json");
+		ids.push(...await installedManagedNullReceipt(raw,group,new Set([...existing,...ids])));receipts[group]=JSON.parse(raw);
+	}
+	checkManagedNullParity(receipts.jvm.rows,receipts.dotnet.rows);assert.equal(ids.length,30);return ids;
+}
 const netImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 export function checkManagedNullCapture(c,group,row,roots){
 	const target=group==="jvm"?"maven":"nuget",name=group==="jvm"?"org.leanbridge:host-null-demo":"HostNullDemo.Api";
