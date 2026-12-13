@@ -547,6 +547,21 @@ done
 node scripts/archive-stock-recursive-envelope.mjs --control "$RUN_DIR" "$RUN_DIR/controls.json"
 ```
 
+## Bounded callback arguments and replies in Python, Ruby and Rust
+
+The [argument and reply fixtures](../candidate-226b7fe8/language-fin.md) test different directions. The argument check observes every `Fin 5` value Lean passes into the application. The reply check returns `Option (Fin n)` from the application, rejects out-of-range replies, and verifies that the next callback was not invoked. A bounded value returned by a Lean closure is not a substitute for that latter case.
+
+The repaired portable workflow uses the two original submitted IR files, retained with their corresponding boundary callers. To check both ordinary and reviewed inputs ahead of CI, run the following from the clean `f3376a0` checkout with `VERIFIER` pointing to this verifier checkout:
+
+```sh
+export GITHUB_SHA="$(git -C "$VERIFIER" rev-parse HEAD)"
+for suite in language-fin option-fin; do
+  LEAN_BRIDGE_FIN_SUITE="$suite" node "$VERIFIER/scripts/run-candidate-language-fin.mjs" --repair-fin "$PWD" --preflight
+done
+```
+
+To recover the source of either submitted review, run `node scripts/recover-portable-fin-author.mjs SUITE NEW_FILE` in the verifier checkout. It authenticates the historical upload and compares the bytes with the original compiler model. The repaired workflow builds twice per author and asks pip, RubyGems and Cargo for only the public package. Preflight and historical controls add no repaired coverage.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.

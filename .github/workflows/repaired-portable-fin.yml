@@ -1,0 +1,123 @@
+name: Repaired bounded callbacks in Python, Ruby and Rust
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-portable-fin/{0}', github.sha) }}
+    name: Install both bounded callback contracts by public package name
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    env:
+      PRODUCT: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      CARGO_BUILD_JOBS: "1"
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out verifier, submitted contracts and downstream clients
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures/candidate-fin-consumers
+            tests/fixtures/candidate-option-fin-consumers
+      - name: Check out repaired product without historical evidence
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.PRODUCT }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Verify the four author inputs before installing downstream toolchains
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PRODUCT"
+          test ! -e docs/evidence
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          for suite in language-fin option-fin; do
+            LEAN_BRIDGE_FIN_SUITE="$suite" node ../verifier/scripts/run-candidate-language-fin.mjs --repair-fin "$PWD" --preflight
+          done
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-python@v6
+        id: py312
+        with:
+          python-version: '3.12.16'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install pinned producer and downstream tools
+        id: toolchains
+        env:
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-rust-ci.sh
+          "$PY311" -m pip download --no-deps --only-binary=:all: --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
+          echo '481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  build/python-typing-wheels/4.16.0/typing_extensions-4.16.0-py3-none-any.whl' | sha256sum -c -
+          source scripts/env.sh
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$PY311" "$PY312")"
+            echo "LEAN_BRIDGE_PYTHON=$PY311"
+            echo "LEAN_BRIDGE_PYTHON_TYPING_WHEELS=$PWD/build/python-typing-wheels"
+            echo "LEAN_BRIDGE_RUBY=$(command -v ruby)"
+            echo "LEAN_BRIDGE_GEM=$(command -v gem)"
+            echo "LEAN_BRIDGE_RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc"
+            echo "LEAN_BRIDGE_CARGO=$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          } >> "$GITHUB_ENV"
+      - name: Build twice per author and install bounded callback arguments
+        env:
+          LEAN_BRIDGE_FIN_SUITE: language-fin
+        run: node ../verifier/scripts/run-candidate-language-fin.mjs --repair-fin "$PWD" "$GITHUB_WORKSPACE/language-fin"
+      - name: Retain bounded argument packages and applications
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: language-fin-${{ env.PRODUCT }}-${{ github.sha }}
+          path: language-fin/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build twice per author and install application-produced optional bounded replies
+        if: ${{ !cancelled() && steps.toolchains.outcome == 'success' }}
+        env:
+          LEAN_BRIDGE_FIN_SUITE: option-fin
+        run: node ../verifier/scripts/run-candidate-language-fin.mjs --repair-fin "$PWD" "$GITHUB_WORKSPACE/option-fin"
+      - name: Retain bounded reply packages and applications
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: option-fin-${{ env.PRODUCT }}-${{ github.sha }}
+          path: option-fin/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
