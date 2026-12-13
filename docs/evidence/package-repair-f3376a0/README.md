@@ -515,7 +515,7 @@ node scripts/reinstall-zend-owners.mjs --control "$ORIGINAL_PRODUCT" "$ENGINE_TA
 
 The first app requests only the primary package. The second requests the primary and peer together. npm resolves their shared runtime and engine; Composer resolves the public PHP APIs and their math dependency. After removing the feeds, the checker runs the original ownership callers, moves both app directories, and repeats them. Append `--check-only` to verify a saved route against the authenticated reference without installing again. Omit the route to process all four.
 
-The [ordinary, full-API control](zend-owner-stock-ordinary-full.json.gz) records 80 matching calls across the two installed apps and the same 80 after relocation. It covers embedded and Composer loading, startup and lazy loading, weak and strict calls, and both package load orders. Use `gzip -dc` to inspect the receipt. To reproduce the archive from the local result, run `node scripts/archive-zend-owner-control.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$RECEIPTS/ordinary-full.json" "$RECEIPTS/ordinary-full.json.gz"`. This is historical evidence only.
+The [ordinary full-API control](zend-owner-stock-ordinary-full.json.gz) and [ordinary result-only control](zend-owner-stock-ordinary-result-only.json.gz) each record 80 matching calls across the two installed apps and the same 80 after relocation. They cover embedded and Composer loading, startup and lazy loading, weak and strict calls, and both package load orders. Use `gzip -dc` to inspect a receipt. To reproduce the archive from the local result, run `node scripts/archive-zend-owner-control.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$RECEIPTS/ordinary-full.json" "$RECEIPTS/ordinary-full.json.gz"`. These are historical controls only.
 
 For the [repaired ownership build](https://github.com/seanmorris/lean-bridge/actions/runs/49087286973/job/150995630929), use `--repair` with the repaired checkout and replace the original ZIP argument with `49087286973 150995630929`. The checker requires a successful job and authenticates its upload before running the independent installs.
 
@@ -1338,6 +1338,14 @@ node scripts/check-nested-maven-authors.mjs "$REPAIRED_CHECKOUT"
 ```
 
 The repaired author preflight matched all four source trees and all eight callers. It does not credit an installed case. The repaired CI lane builds each selection twice with caching disabled, checks the packages and both compiled clients, and retains the two build observations beside their installed, relocated and source-free results.
+
+For the independent install, supply the pinned Java 22, Kotlin 2.2.0 and Maven tools, the 460-file third-party Maven feed and the compiler-free JRE container used by the other JVM replays. A single command checks both languages on one route:
+
+```sh
+node scripts/reinstall-nested-maven.mjs --control "$ORIGINAL_PRODUCT" "$EMPTY_RECEIPT_DIR" ordinary-full
+```
+
+The verifier reopens the exact JAR and POM, checks the public constructors with `javap`, and checks the recorded Java and Kotlin programs and field observations. The installer then resolves the component separately for Java and Kotlin, compiles the unchanged callers against that classpath, removes their sources, and executes each in the isolated JRE before and after moving the application. Append `--inspect-only` to examine the hosted evidence without claiming a fresh install.
 
 ## Java and Kotlin host workers
 
