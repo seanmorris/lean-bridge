@@ -103,7 +103,7 @@ export function managedProofPositions(group,pair,existing){
 	for(const k of positions)assert.ok(!existing.has(k),"already credited: "+k);
 	return positions;
 }
-export const managedProofReceipts={dotnet:"1fe5818740b34a710144804bf2088b4716d0ceb59694d7c3343eeeb29b0cf8a7"};
+export const managedProofReceipts={dotnet:"1fe5818740b34a710144804bf2088b4716d0ceb59694d7c3343eeeb29b0cf8a7",jvm:"f68a1f616597165c6b2abff6ba928248d597dac0e4e13f6dcc152008dd414844"};
 export async function installedManagedProof(bytes,existing){
 	const ids=[],seen=new Set(existing);
 	for(const [group,pin] of Object.entries(managedProofReceipts)){

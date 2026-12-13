@@ -216,6 +216,8 @@ The [C# installation receipt](managed-proof-dotnet.json) qualifies four cases: p
 
 The NuGet archives reproduce within each revision, not across revisions. MSBuild embeds the Git revision in the DLL. The comparison checks every DLL byte after masking the two exact revision strings, COFF timestamp, and module version ID, then recomputes the affected package-manifest digests. All other receipted package members, including the native libraries, match without masking.
 
+The [Java and Kotlin installations](managed-proof-jvm.json) qualify eight more cases: both call sites on each route in each language. Stock Maven resolved the published component POM, Kotlin standard library and annotations from a closed feed. Each original program ran 1,005 checks on the installed and relocated classpath. Java rejected the three-argument overload; Kotlin rejected the named `_before` argument. Each route's JAR and POM match their earlier counterparts byte for byte. This receipt does not cover proof-valued record fields.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

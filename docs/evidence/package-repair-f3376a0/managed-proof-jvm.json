@@ -1,0 +1,729 @@
+{
+  "group": "jvm",
+  "positions": [
+    "java/proof/ordinary-source/parameter",
+    "java/proof/ordinary-source/signature",
+    "java/proof/reviewed-ir/parameter",
+    "java/proof/reviewed-ir/signature",
+    "kotlin/proof/ordinary-source/parameter",
+    "kotlin/proof/ordinary-source/signature",
+    "kotlin/proof/reviewed-ir/parameter",
+    "kotlin/proof/reviewed-ir/signature"
+  ],
+  "releases": {
+    "earlier": {
+      "application": {
+        "group": "jvm",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102892662,
+          "digest": "sha256:fe1ee2f9dc6fa459280ef99a1b788795c6f70ed61517f33c61336a00382af0fd",
+          "job": 150912294933,
+          "log": "038e46a7c06ec0422a5742783eb25ac821cd64cf1f3d6a63c4f94e1c61fcba0b",
+          "run": 49060995977,
+          "upload": 16654311226
+        },
+        "installs": [
+          {
+            "archives": [
+              {
+                "bytes": 51366888,
+                "path": "archives/directprooferasure-1.0.0.jar",
+                "sha256": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+              },
+              {
+                "bytes": 628,
+                "path": "archives/directprooferasure-1.0.0.pom",
+                "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+              }
+            ],
+            "clients": {
+              "java": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-java:1005\n",
+                "negative": {
+                  "diagnostic": "method keep in class Api cannot be applied",
+                  "exit": 1,
+                  "source": "75f452bc12b9adc388c157d8aac45ad4fb59cf05ffcac9dc94af7a831b26c697"
+                },
+                "relocated": "direct-proof-java:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef"
+              },
+              "kotlin": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-kotlin:1005\n",
+                "negative": {
+                  "diagnostic": "no parameter with name '_before' found",
+                  "exit": 1,
+                  "source": "2ecd83c71c6ab74002ac765f5389c35b4d3739eba4a6cc5ddf3612a8bedfcd1c"
+                },
+                "relocated": "direct-proof-kotlin:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565"
+              }
+            },
+            "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+            "route": "ordinary"
+          },
+          {
+            "archives": [
+              {
+                "bytes": 51368931,
+                "path": "archives/directprooferasure-1.0.0.jar",
+                "sha256": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+              },
+              {
+                "bytes": 628,
+                "path": "archives/directprooferasure-1.0.0.pom",
+                "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+              }
+            ],
+            "clients": {
+              "java": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-java:1005\n",
+                "negative": {
+                  "diagnostic": "method keep in class Api cannot be applied",
+                  "exit": 1,
+                  "source": "75f452bc12b9adc388c157d8aac45ad4fb59cf05ffcac9dc94af7a831b26c697"
+                },
+                "relocated": "direct-proof-java:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef"
+              },
+              "kotlin": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-kotlin:1005\n",
+                "negative": {
+                  "diagnostic": "no parameter with name '_before' found",
+                  "exit": 1,
+                  "source": "2ecd83c71c6ab74002ac765f5389c35b4d3739eba4a6cc5ddf3612a8bedfcd1c"
+                },
+                "relocated": "direct-proof-kotlin:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565"
+              }
+            },
+            "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "f727056145bc0e21f516b5fa2a2de71f6b565921ebeaa4ce7d120132f60a1d7d",
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "scope": "installed-proof-free-managed-signature"
+      },
+      "producer": {
+        "comparison": "ff71edc8b30da952349cb6028eb10fe535ab375b02a8a709829b8258cee710e2",
+        "group": "jvm",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102892662,
+          "digest": "sha256:fe1ee2f9dc6fa459280ef99a1b788795c6f70ed61517f33c61336a00382af0fd",
+          "job": 150912294933,
+          "log": "038e46a7c06ec0422a5742783eb25ac821cd64cf1f3d6a63c4f94e1c61fcba0b",
+          "run": 49060995977,
+          "upload": 16654311226
+        },
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51366888,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "e8e8e187035b864b665cdbf035f68f5a343afd5c307c864d8cd98f790cec083a",
+                "binding": "aedb0e3f65aea4bd5601184d6cb65538e93249591cc89b153a50068f780b32d2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "ead6c8b713a86e778e3587a7d76ff8fbdba6d01a2d332917f06bbb8f8bb06383",
+                "model": "c191513b851a95d32e0f4302d9770d4c6c7464e75f3f71e33bf37ea3ca059f69",
+                "output": "41a330c4afc6687bca1c12e107c8ba963b1201cb6e6900125023eadc4ce88ba1",
+                "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "2c28f0d5322f88804411841c1816fd95c3ad87eb33ac40b1e1989e018cccc9a6"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51366888,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "f6b5e107a83aed41aada0ea08c66f2be78e5b855c4de262a417a16445a196276",
+                "binding": "aedb0e3f65aea4bd5601184d6cb65538e93249591cc89b153a50068f780b32d2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "ead6c8b713a86e778e3587a7d76ff8fbdba6d01a2d332917f06bbb8f8bb06383",
+                "model": "c191513b851a95d32e0f4302d9770d4c6c7464e75f3f71e33bf37ea3ca059f69",
+                "output": "8c98b112adccedfe2b8dff2d86716b65c38b219f7a4e450a60345bcc2d70ae3d",
+                "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "2c28f0d5322f88804411841c1816fd95c3ad87eb33ac40b1e1989e018cccc9a6"
+              }
+            ],
+            "group": "jvm",
+            "report": "951855bc5b46e2c3f5ac0a23aa484bef9ca9055469d63037218862c55e66bbe3",
+            "route": "ordinary",
+            "summary": {
+              "checks": 2010,
+              "executions": 4,
+              "group": "jvm",
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profiles": [
+                "java",
+                "kotlin"
+              ],
+              "rejectedProofArguments": 2,
+              "route": "ordinary"
+            },
+            "tap": "bc2245e8a3ceb8564606a5392dc453b6f9843f26bc56b06b4f85700c6aed9e04"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51368931,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "235ca358b18de9a7c54c0ab088dec67b8a1a7c16d9ba6aab41385c612321e4f0",
+                "binding": "cca6743e648b5bf758efba16e7a6fdc385fbfdd50efa173000d00c43fdda927e",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a5c68f3f9b9f35799a7e905c6b4793e8e3957a67e9be0d70ff9dcd09a1917ec4",
+                "model": "4586359ad22a0afb733089da3f3b1df7306d48dd4b704db154cf192d559bac37",
+                "output": "b5a1cb5aa68a2c500cb497569e2bb25ca38b97488f29c1c4fe7c28ed3d2db42e",
+                "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "8a30d6d36ae52c847ee03ea8c8b794c336881d6540e7c37118f66868757453b4"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51368931,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "26285ba27631f7d077499e1339b57c11984c6a407fedcbced08ad43f8b43b14f",
+                "binding": "cca6743e648b5bf758efba16e7a6fdc385fbfdd50efa173000d00c43fdda927e",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a5c68f3f9b9f35799a7e905c6b4793e8e3957a67e9be0d70ff9dcd09a1917ec4",
+                "model": "4586359ad22a0afb733089da3f3b1df7306d48dd4b704db154cf192d559bac37",
+                "output": "45e99d54c36589be6045fea1c41c15537bcc3a2e6a6bb90fca14578d8cb05f41",
+                "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "8a30d6d36ae52c847ee03ea8c8b794c336881d6540e7c37118f66868757453b4"
+              }
+            ],
+            "group": "jvm",
+            "report": "918c54a2fc9acee58e0d07b3580b70bf040a61d95a69038dae40f8e6fae92051",
+            "route": "reviewed",
+            "summary": {
+              "checks": 2010,
+              "executions": 4,
+              "group": "jvm",
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profiles": [
+                "java",
+                "kotlin"
+              ],
+              "rejectedProofArguments": 2,
+              "route": "reviewed"
+            },
+            "tap": "9479f1d600ddeab709a3353872cf6b3408eacc5fa79c2d3b3aaa798977c7f137"
+          }
+        ],
+        "test": "d40cb38f2d34a0b98a0f50ea7c940e749bba684c8b06100f072750aa0224ac52",
+        "verifier": "3fdb4c840ce41227e7b4f0168beeb17b2eaa0ab5"
+      }
+    },
+    "repaired": {
+      "application": {
+        "group": "jvm",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102892662,
+          "digest": "sha256:d4bb64751b36d595d7c4c565c5df21275e8b370beaa9fb3041c899643fc9020b",
+          "job": 150912294689,
+          "log": "39db1ae863e614b84ef0a3707fde74ac56a858fb87dd3ff42ee15d4ff77fd1c9",
+          "run": 49060995977,
+          "upload": 16654222073
+        },
+        "installs": [
+          {
+            "archives": [
+              {
+                "bytes": 51366888,
+                "path": "archives/directprooferasure-1.0.0.jar",
+                "sha256": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+              },
+              {
+                "bytes": 628,
+                "path": "archives/directprooferasure-1.0.0.pom",
+                "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+              }
+            ],
+            "clients": {
+              "java": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-java:1005\n",
+                "negative": {
+                  "diagnostic": "method keep in class Api cannot be applied",
+                  "exit": 1,
+                  "source": "75f452bc12b9adc388c157d8aac45ad4fb59cf05ffcac9dc94af7a831b26c697"
+                },
+                "relocated": "direct-proof-java:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef"
+              },
+              "kotlin": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-kotlin:1005\n",
+                "negative": {
+                  "diagnostic": "no parameter with name '_before' found",
+                  "exit": 1,
+                  "source": "2ecd83c71c6ab74002ac765f5389c35b4d3739eba4a6cc5ddf3612a8bedfcd1c"
+                },
+                "relocated": "direct-proof-kotlin:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565"
+              }
+            },
+            "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+            "route": "ordinary"
+          },
+          {
+            "archives": [
+              {
+                "bytes": 51368931,
+                "path": "archives/directprooferasure-1.0.0.jar",
+                "sha256": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+              },
+              {
+                "bytes": 628,
+                "path": "archives/directprooferasure-1.0.0.pom",
+                "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+              }
+            ],
+            "clients": {
+              "java": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-java:1005\n",
+                "negative": {
+                  "diagnostic": "method keep in class Api cannot be applied",
+                  "exit": 1,
+                  "source": "75f452bc12b9adc388c157d8aac45ad4fb59cf05ffcac9dc94af7a831b26c697"
+                },
+                "relocated": "direct-proof-java:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef"
+              },
+              "kotlin": {
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "installed": "direct-proof-kotlin:1005\n",
+                "negative": {
+                  "diagnostic": "no parameter with name '_before' found",
+                  "exit": 1,
+                  "source": "2ecd83c71c6ab74002ac765f5389c35b4d3739eba4a6cc5ddf3612a8bedfcd1c"
+                },
+                "relocated": "direct-proof-kotlin:1005\n",
+                "resolution": {
+                  "closure": {
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  "consumerPom": "106a6536f3c7c06c45215edaba42230538a5bc273092f9f96007b531b3b1402c",
+                  "direct": [
+                    "org.leanbridge:directprooferasure:1.0.0"
+                  ],
+                  "installedPom": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5",
+                  "paths": [
+                    "org/leanbridge/directprooferasure/1.0.0/directprooferasure-1.0.0.jar",
+                    "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                    "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                  ],
+                  "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                  "seedFiles": 460
+                },
+                "source": "b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565"
+              }
+            },
+            "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "09b8528dd3c75556c5287b6e056d3251386b42151adf008d63075aaebc4651ed",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "scope": "installed-proof-free-managed-signature"
+      },
+      "producer": {
+        "comparison": "df2bea7b9bef72a895707bf24b58865db3cd6f51b4688f1f7c8e13c834c6e71c",
+        "group": "jvm",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102892662,
+          "digest": "sha256:d4bb64751b36d595d7c4c565c5df21275e8b370beaa9fb3041c899643fc9020b",
+          "job": 150912294689,
+          "log": "39db1ae863e614b84ef0a3707fde74ac56a858fb87dd3ff42ee15d4ff77fd1c9",
+          "run": 49060995977,
+          "upload": 16654222073
+        },
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51366888,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "4ef730ebb43d18d1d2910d81c1c102dd7b718b2678671a63d37c8fc3d2b89a27",
+                "binding": "aedb0e3f65aea4bd5601184d6cb65538e93249591cc89b153a50068f780b32d2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "ead6c8b713a86e778e3587a7d76ff8fbdba6d01a2d332917f06bbb8f8bb06383",
+                "model": "c191513b851a95d32e0f4302d9770d4c6c7464e75f3f71e33bf37ea3ca059f69",
+                "output": "a88a42fd09a071875bcbb95125d76a726efd9cca7bfac2e1fb8672fa3529727b",
+                "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "2c28f0d5322f88804411841c1816fd95c3ad87eb33ac40b1e1989e018cccc9a6"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51366888,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "b7cee78d494a91f2efad14bd3cded9c0b38b8de41fd2b6aa3243b533e986af05"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "42edaff5424568b42a8203462afb8e148e03bbe5c4edf124328e697045c85b61",
+                "binding": "aedb0e3f65aea4bd5601184d6cb65538e93249591cc89b153a50068f780b32d2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "ead6c8b713a86e778e3587a7d76ff8fbdba6d01a2d332917f06bbb8f8bb06383",
+                "model": "c191513b851a95d32e0f4302d9770d4c6c7464e75f3f71e33bf37ea3ca059f69",
+                "output": "2152fc800655d7d7e85a05b8ea1e01b6d00ada84622818164d6f7947fd79d18e",
+                "receipt": "2c929e008ee5f2d358197e28561ef25e543e754a64b7f22f4a6c58f15d069a05",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "2c28f0d5322f88804411841c1816fd95c3ad87eb33ac40b1e1989e018cccc9a6"
+              }
+            ],
+            "group": "jvm",
+            "report": "24cc55b6a0a22e6f48c6e9d0468bc60a2430d7177818bccaa85eb69690e5abbd",
+            "route": "ordinary",
+            "summary": {
+              "checks": 2010,
+              "executions": 4,
+              "group": "jvm",
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profiles": [
+                "java",
+                "kotlin"
+              ],
+              "rejectedProofArguments": 2,
+              "route": "ordinary"
+            },
+            "tap": "dd4f9c996c1f18e303d5f48a154e7ddf6fdab4293ea4f0d89b5efda7fcefea7d"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51368931,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "6848f158c200f82c5aaddd17dacbc472a8008bce5eb7c5ffc421b0d1309cbc3a",
+                "binding": "cca6743e648b5bf758efba16e7a6fdc385fbfdd50efa173000d00c43fdda927e",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a5c68f3f9b9f35799a7e905c6b4793e8e3957a67e9be0d70ff9dcd09a1917ec4",
+                "model": "4586359ad22a0afb733089da3f3b1df7306d48dd4b704db154cf192d559bac37",
+                "output": "ba49b7e4610a9c67817430f684e44a65778486b0e87532d3f3c9d52178a6f175",
+                "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "8a30d6d36ae52c847ee03ea8c8b794c336881d6540e7c37118f66868757453b4"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51368931,
+                    "path": "archives/directprooferasure-1.0.0.jar",
+                    "sha256": "95a91a722eb512942add920ce3acd28812be074ab8f60ee5beff6d0b75a5d703"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/directprooferasure-1.0.0.pom",
+                    "sha256": "9b77c1d88edff5581642cbf4123ae4d7211ed1af31229418e6997dee749b4bb5"
+                  }
+                ],
+                "author": "c2631c543d855e9f9e87223a79bc697453a95adc6f178767b7a181f163d561b5",
+                "binding": "cca6743e648b5bf758efba16e7a6fdc385fbfdd50efa173000d00c43fdda927e",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a5c68f3f9b9f35799a7e905c6b4793e8e3957a67e9be0d70ff9dcd09a1917ec4",
+                "model": "4586359ad22a0afb733089da3f3b1df7306d48dd4b704db154cf192d559bac37",
+                "output": "dea5df9a5331659c761075320f9083958e0ab072d62032a5b726517e5bbc4111",
+                "receipt": "17f5aef8e925cd8692b1e9eacc4e8617903d77edc121d2182de1fed656d905f1",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "maven"
+                ],
+                "tree": "8a30d6d36ae52c847ee03ea8c8b794c336881d6540e7c37118f66868757453b4"
+              }
+            ],
+            "group": "jvm",
+            "report": "d4878eee2bc59bd7c93a05240ec5f5c38b60468000f3f37f54f5ce75e1b084e5",
+            "route": "reviewed",
+            "summary": {
+              "checks": 2010,
+              "executions": 4,
+              "group": "jvm",
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profiles": [
+                "java",
+                "kotlin"
+              ],
+              "rejectedProofArguments": 2,
+              "route": "reviewed"
+            },
+            "tap": "9066ba3f8d087561ff64423c7b116a20f9aac383ae5cfb408157130cbe72cc9a"
+          }
+        ],
+        "test": "d40cb38f2d34a0b98a0f50ea7c940e749bba684c8b06100f072750aa0224ac52",
+        "verifier": "3fdb4c840ce41227e7b4f0168beeb17b2eaa0ab5"
+      }
+    }
+  }
+}
