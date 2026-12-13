@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {optionRepliesConfig,optionRepliesFixture,optionRepliesReview,optionReplyContract} from "./candidate-fin-option-replies.mjs";
 
 export const replyHosts={java:{target:"maven",ext:"java"},kotlin:{target:"maven",ext:"kt"},dotnet:{target:"nuget",ext:"cs"},"php-native":{target:"php-native",ext:"php"}};
@@ -15,14 +16,14 @@ export const replyPins={review:"db5e9da23772219de1d4a5145baeed1dfd1a589a998452bc
 export const replyOutputs=["option-fin-valid:8\n","option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"];
 const hash=x=>sha256(canonicalJson(x));
 
-export async function managedReplyInputs(cwd){
+export async function managedReplyInputs(cwd,product=corpusCandidate){
 	const git=(...a)=>execFileSync("git",a,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const fixture=optionRepliesFixture,files=git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n");
 	assert.deepEqual(files,["FinReplies.lean","LICENSE","lakefile.toml","lean-toolchain","package.json"].map(f=>fixture+"/"+f));
 	const sources={},client={},bounds={},review=optionRepliesReview();
 	for(const p of [...files,...["type-corpus-jvm-tools","jvm-maven-installed","fin-container-edge-closure","fin-container-edge-dotnet-closure","fin-container-edge-jvm-closure","fin-container-edge-php-closure","copied-fixture-install","reviewed-callback-fin-fixture"].map(s=>"tests/helpers/"+s+".mjs"),
-		"tests/fixtures/jvm-sync-io/settings.xml","tests/fixtures/jvm-sync-io/prerequisites.xml"]){
+		"tests/fixtures/jvm-sync-io/settings.xml","tests/fixtures/jvm-sync-io/prerequisites.xml",...product===workshopPackageProduct?["tests/helpers/pkg-config-arguments.mjs"]:[]]){
 		const b=git("show","HEAD:"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);
 	}
 	assert.equal(hash(review),replyPins.review);const contract=optionReplyContract(review);assert.equal(contract.direction,"application-to-lean");

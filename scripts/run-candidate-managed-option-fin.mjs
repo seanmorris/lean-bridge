@@ -8,8 +8,10 @@ import {composerTools,runComposerPair} from "./lib/candidate-composer-install.mj
 import {runManagedSignatureClient} from "./lib/candidate-managed-specialization-clients.mjs";
 import {optionReplyContract} from "./lib/candidate-fin-option-replies.mjs";
 import {replyHosts,replyTargets,replyPins,managedReplyInputs,configureManagedReplies,checkManagedReplyResults,managedReplyObserved} from "./lib/candidate-managed-option-fin.mjs";
+import {managedSignatureRevision} from "./lib/managed-signature-cold-build.mjs";
+import {originalOptionReplies,optionRepairSources,checkReplyInputs,checkBuiltOptionReplies} from "./lib/repaired-managed-option-fin.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);
+const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout&&dest);const product=managedSignatureRevision(rest),repair=rest.length===1,old=repair?await originalOptionReplies():null;
 if(dest!=="--preflight"){
 	assert.equal(process.env.GITHUB_ACTIONS,"true");const workspace=process.env.GITHUB_WORKSPACE;
 	assert.equal(await realpath(checkout),await realpath(join(workspace,"candidate")));assert.equal(resolve(dest),join(workspace,"managed-option-fin"));
@@ -20,7 +22,9 @@ const tools=async env=>{
 	assert.match(java,/22\.0\.2/u);assert.match(javac,/22\.0\.2/u);assert.equal(dotnet,"8.0.424");return {java,javac,dotnet,...await composerTools(env)};
 };
 await runDirectFinHosts(checkout,dest,{name:"managed-option-fin",kind:"host-produced optional Fin",hosts:replyHosts,settings:replyTargets,tools,
-	reviewSha:replyPins.review,trees:replyPins.trees,sources:replyPins.sources,inputs:managedReplyInputs,configure:configureManagedReplies,
+	product,captureTargets:["maven","nuget","php-native"],reviewSha:replyPins.review,trees:replyPins.trees,sources:repair?optionRepairSources:replyPins.sources,
+	inputs:async cwd=>{const s=await managedReplyInputs(cwd,product);if(repair)checkReplyInputs(old,s.sources);return s;},configure:configureManagedReplies,
 	checkDeclarations:optionReplyContract,checkModel:model=>optionReplyContract(model.bindingIr),retainSecond:true,collectClientFailures:true,
 	run:async o=>o.profile==="php-native"?{...await runComposerPair(o),checks:14}:runManagedSignatureClient({...o,checkResults:checkManagedReplyResults}),
 	observed:managedReplyObserved});
+if(repair&&dest!=="--preflight"){await checkBuiltOptionReplies(resolve(dest),old);console.log("Repaired optional Fin SDKs match both historical routes and four original callers");}

@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   languages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-option-fin/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-managed-option-fin/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-managed-option-fin/{0}', github.sha)) }}
     name: Verify callback replies in C#, Java, Kotlin and native PHP
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-managed-option-fin/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-managed-option-fin/') && '1' || '0' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -40,6 +41,7 @@ jobs:
             /package-lock.json
             /tests/helpers/
             /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/managed-option-fin.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -79,7 +81,9 @@ jobs:
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           test "$(realpath "$(command -v dotnet)")" = "$RUNNER_TEMP/managed-option-fin-dotnet/dotnet"
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-managed-option-fin-checks.mjs
-          node ../verifier/scripts/run-candidate-managed-option-fin.mjs "$PWD" --preflight
+          args=()
+          if [[ "$REPAIR" == 1 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-managed-option-fin.mjs "$PWD" --preflight "${args[@]}"
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
@@ -119,7 +123,9 @@ jobs:
         timeout-minutes: 100
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-managed-option-fin.mjs "$PWD" "$GITHUB_WORKSPACE/managed-option-fin"
+          args=()
+          if [[ "$REPAIR" == 1 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-managed-option-fin.mjs "$PWD" "$GITHUB_WORKSPACE/managed-option-fin" "${args[@]}"
       - name: Retain failed consumer diagnostics only
         if: failure()
         uses: actions/upload-artifact@v7
@@ -162,7 +168,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: managed-option-fin-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
-          path: managed-option-fin/ordinary-source/second-handoff/
+          path: managed-option-fin/ordinary-source/second-handoff/${{ env.REPAIR == '1' && 'package-set-receipt.json*' || '' }}
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
@@ -170,7 +176,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: managed-option-fin-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
-          path: managed-option-fin/reviewed-ir/second-handoff/
+          path: managed-option-fin/reviewed-ir/second-handoff/${{ env.REPAIR == '1' && 'package-set-receipt.json*' || '' }}
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
