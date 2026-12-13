@@ -452,6 +452,18 @@ node scripts/reinstall-stock-workshops.mjs "$INSTALLS" --repair "$RUN_ID" "$JOB_
 
 The [repaired Workshop build](https://github.com/seanmorris/lean-bridge/actions/runs/49078973320/job/150969411628) reproduced all six SDKs twice. The [independent installs](workshop-stock-installs.json) ran the C and C++ callers in both link orders against the packaged Workshop and Peer libraries. The same executables passed after moving the installation and putting other files at the old paths. This qualifies eight host-object positions: parameter and result, on both author routes, for each language.
 
+### A variant inside a C or C++ record
+
+The public caller inspects the `current` field of a returned `Variants.Packet`. The [baseline stock installs](native-variant-stock-install-control.json) cover plain C, GMP-backed C and C++ on both author routes. Each application links with both pkg-config and CMake and checks the paths of the libraries it actually loads before and after the SDK moves. Putting libraries back at the old location must not change which ones the application loads.
+
+To reproduce the control, select the pinned stock native compiler image used above and supply the repaired checkout for its install helpers. The container gets the original caller, the verified archive and the checkers, not the Lean author project.
+
+```sh
+node scripts/check-successor-variant-upload.mjs "$PRODUCER" --install "$REPAIRED_CHECKOUT" "$INSTALL_RECEIPT"
+```
+
+The two C profiles exercise the same C field; the list field in this fixture is not another variant-field result. Across both routes, only four distinct positions can qualify.
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.

@@ -14,14 +14,21 @@ import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
 import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {variantAuthor,variantDeployment,variantHarness,variantOrigin,variantProduct,variantReferences,variantSites,variantTitles,verifiedVariantPositions} from "./lib/successor-variant-sdk.mjs";
+import {originalVariantBuilds,checkVariantCapture} from "./lib/repaired-variant-builds.mjs";
+import {stockVariantInstaller} from "./lib/stock-variant-installer.mjs";
+import {checkStockVariantInstalls} from "./lib/stock-variant-evidence.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [out,saved,...extra]=process.argv.slice(2);assert.ok(out&&!extra.length);
+const args=process.argv.slice(2),install=args.at(-3)==="--install"?args.splice(-3):null,repair=args.at(-3)==="--repair"?args.splice(-3):null;
+const [out,saved,...extra]=args;assert.ok(out&&!extra.length);
+const baseline=await originalVariantBuilds(),product=repair?workshopPackageProduct:variantProduct,kit=repair?product:variantHarness;
+const application=install?await stockVariantInstaller(install[1]):null;
 const lane={
-	...variantOrigin,artifactProduct: variantProduct,only: "native-variants"
-	, artifactPrefix: "",tag: "unified-native-variants"
+	...repair?{run:Number(repair[1]),job:Number(repair[2]),verifier:"27d1c3a9386a63c79c5f21fd81c65b3da9d631e6"}:variantOrigin,artifactProduct:product,only:"native-variants"
+	, artifactPrefix: "",tag:repair?"repaired-native-variants":"unified-native-variants"
 	, workflow: "successor-native-variants.yml"
 	, title: "Stock plain C, GMP C and C++ variant fields"
-	, setup: ["Check out the verifier and frozen caller identities","Check out only the repaired test harness","Check out the immutable product","Preflight product, harness and both author routes"]
+	, setup: ["Check out the verifier and frozen caller identities",...repair?[]:["Check out only the repaired test harness"],"Check out the immutable product","Preflight product, harness and both author routes"]
 	, execution: "Build both variant sets and execute all three stock native consumers"
 	, uploadStep: "Retain both builds, public calls, provider paths and the original variant packages"
 	, requireSuccess: true,maxMiB: 360
@@ -31,8 +38,10 @@ const overlay=["tests/c-variants.test.mjs","tests/cpp-variants.test.mjs",...["st
 const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 	const read=p=>readFile(join(root,p)),json=async p=>{const b=await read(p),v=JSON.parse(b);assert.equal(b.toString(),canonicalJson(v));return v;};
 	const c=await json("comparison.json"),inventory=["comparison.json"],order=[],deployments={},taps={},reports={};let seq=0;
-	assert.deepEqual([c.product,c.harness,c.verifier],[variantProduct,variantHarness,lane.verifier]);
-	assert.deepEqual(c.hashes,Object.fromEntries(overlay.map(p=>[p,sha256(blob(variantHarness,p))])));
+	assert.deepEqual([c.product,c.harness,c.verifier],[product,kit,lane.verifier]);
+	assert.deepEqual(c.hashes,Object.fromEntries(overlay.map(p=>[p,sha256(blob(kit,p))])));
+	const seen=new Set(),captures=[];
+	if(repair){assert.deepEqual(c.rows,baseline.rows);assert.ok(c.roots.every(r=>!baseline.roots.includes(r)));}
 	assert.equal(c.roots.length,4);assert.equal(new Set(c.roots).size,4);
 	for(const pass of ["first","second"])
 	{
@@ -54,7 +63,7 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 				for(const module of cfg.modules)
 				{
 					const src=module==="Variants"?"tests/fixtures/onboarding/native-variants/Variants.lean":"tests/fixtures/variant-consumers/Extra.lean";
-					assert.deepEqual(m.sourceIdentity.modules.filter(v=>v.module===module).map(v=>v.source.sha256),[sha256(blob(variantProduct,src))]);
+					assert.deepEqual(m.sourceIdentity.modules.filter(v=>v.module===module).map(v=>v.source.sha256),[sha256(blob(product,src))]);
 				}
 				if(reviewed)assert.deepEqual(await json(join(dir,"reviewed.binding-ir.json")),review);
 				inventory.push(...["model.json","lean-bridge.exports.json",...reviewed?["reviewed.binding-ir.json"]:[]].map(p=>join(dir,p)));
@@ -67,7 +76,7 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 				const [pkg]=r.packages,[archive]=pkg.artifacts;
 				assert.deepEqual([pkg.target,pkg.name,pkg.version,pkg.artifacts.length,pkg.role,pkg.runtimeDelivery,pkg.requires,archive.path],[host,"variants","1.0.0",1,"component","embedded",[],prior.packages[0].artifacts[0].path]);
 				const counts=variantDeployment(r,prior,r.installedFiles),caller=group==="cpp"?"cpp.cpp":group==="gmp"?"c.c":"c-basic.c";
-				assert.equal(r.consumerSha256,sha256(blob(variantProduct,"tests/fixtures/variant-consumers/"+caller)));
+				assert.equal(r.consumerSha256,sha256(blob(product,"tests/fixtures/variant-consumers/"+caller)));
 				if(pass==="first")
 				{
 					const p=join(hand,archive.path);inventory.push(p);const files=readClosedPackageTarGz(await read(p),{root: basename(p,".tar.gz")});
@@ -80,7 +89,8 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 					assert.deepEqual(JSON.parse(files.get(share+"component/binding-ir.json")),ir);assert.equal(sha256(files.get(share+"runtime.json")),pkg.runtimeIdentity);
 					assert.ok(files.get("include/variants."+(host==="cpp"?"hpp":"h")).includes("echo_nested"));
 					for(const [name,d] of [["component/native-component.json",manifest.componentReceiptSha256],["native-c-adapter.json",manifest.adapterReceiptSha256]])assert.equal(hash(JSON.parse(files.get(share+name))),d);
-					files.clear();
+					const manifestBytes=files.get("lean-bridge-package.json");files.clear();
+					if(application)await application.install(r,join(root,p),manifestBytes);
 				}
 				else
 				{
@@ -89,16 +99,25 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 				}
 				deployments[pass][group+"/"+path]=hash(r.deployment);
 				rows.push({host,group,path,caller: r.consumerSha256,sites: variantSites,counts,receipt: r.receiptSha256,archive,model: r.modelSha256,binding: r.bindingIrSha256,tree: r.sourceTreeSha256});
+				if(repair){const p=join(base,group+"-"+path+"-build.json"),cap=await json(p);inventory.push(p);checkVariantCapture(pass,rows.at(-1),cap,seen);captures.push(cap);}
 			}
 			order.push("Variant "+pass+" "+host+" verified "+hash(report));
 		}
 		assert.deepEqual(rows,c.rows);
 	}
 	order.push("Variant SDK paired "+hash(c));assert.deepEqual(events.filter(e=>/^Variant (first |second |SDK paired )/u.test(e)),order);
+	if(repair){assert.equal(seen.size,24);assert.deepEqual(c.captures,captures);}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	return {...c,comparison: hash(c),deployments,taps,reports};
 });
 const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,digest: a.digest,bytes: a.size_in_bytes,log: sha256(log)};
 const positions=["c","cpp"].flatMap(h=>["ordinary-source","reviewed-ir"].map(p=>h+"/variant/"+p+"/field")).sort();
-const r={...observed,scope: "successor-installed-native-variant-fields",hosted,positions};await verifiedVariantPositions(r);
+const r={...observed,scope:repair?"repaired-installed-native-variant-fields":"successor-installed-native-variant-fields",hosted,positions};
+if(repair)assert.deepEqual(positions,baseline.positions);else{await verifiedVariantPositions(r);assert.deepEqual(r,baseline);}
+if(application){
+	const {records,image,compilers}=application;assert.equal(records.length,6);assert.deepEqual(records.map(v=>[v.host,v.group,v.route]),baseline.rows.map(v=>[v.host,v.group,v.path]));
+	const logged={scope:"independently-installed-native-variants",product,producer:hash(r),hosted,image,compilers,records};
+	checkStockVariantInstalls(baseline,r,logged);
+	await writeFile(install[2],canonicalJson(logged),{flag:"wx"});
+}
 await writeFile(out,canonicalJson(r),{flag: "wx"});console.log("Verified variant field on both author routes with plain C, GMP C and C++ (four distinct installed positions)");
