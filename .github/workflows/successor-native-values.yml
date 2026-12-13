@@ -20,6 +20,7 @@ jobs:
        github.event.ref == format('ci/vo1224-repaired-sites-recursive-field/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-pulse/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-journal/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-host-fields/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-scalar/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-field/{0}', github.sha) ||
@@ -57,6 +58,7 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-recursive-field/') && '["recursive-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-pulse/') && '["pulse"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-journal/') && '["journal"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-fields/') && '["host-fields"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-scalar/') && '["subtype-scalar"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-field/') && '["subtype-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-specializations/') && '["specializations"]' ||
@@ -117,6 +119,7 @@ jobs:
             /docs/evidence/successor-c601940/native-recursive-field-hosted.json
             /docs/evidence/successor-c601940/native-pulse-hosted.json
             /docs/evidence/successor-c601940/native-journal-hosted.json
+            /docs/evidence/successor-c601940/native-host-fields-hosted.json
       - uses: actions/checkout@v6
         with:
           path: candidate
@@ -142,7 +145,9 @@ jobs:
           if [[ "$SUITE" == workshop ]]; then
             node ../verifier/scripts/qualify-successor-workshop.mjs . --preflight
           elif [[ "$SUITE" == host-fields ]]; then
-            node ../verifier/scripts/qualify-successor-native-host-fields.mjs . --preflight
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-host-fields.mjs . --preflight "${args[@]}"
           elif [[ "$SUITE" == host-worker-* ]]; then
             node ../verifier/scripts/qualify-successor-native-host-workers.mjs . --preflight "${SUITE#host-worker-}"
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
@@ -175,7 +180,9 @@ jobs:
           if [[ "$SUITE" == workshop ]]; then
             node ../verifier/scripts/qualify-successor-workshop.mjs . "$GITHUB_WORKSPACE/results"
           elif [[ "$SUITE" == host-fields ]]; then
-            node ../verifier/scripts/qualify-successor-native-host-fields.mjs . "$GITHUB_WORKSPACE/results"
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-host-fields.mjs . "$GITHUB_WORKSPACE/results" "${args[@]}"
           elif [[ "$SUITE" == host-worker-* ]]; then
             node ../verifier/scripts/qualify-successor-native-host-workers.mjs . "$GITHUB_WORKSPACE/results" "${SUITE#host-worker-}"
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then

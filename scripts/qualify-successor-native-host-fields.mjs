@@ -9,9 +9,12 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {callbackSdkMove} from "./lib/candidate-callback-sdk-move.mjs";
 import {gaugeCmake,gaugeNative,gaugePublicApi} from "./lib/successor-gauge-contract.mjs";
 import {inspectGauge,checkGaugeTrial,gaugePositions} from "./lib/successor-native-host-fields.mjs";
-import {nestedProduct as product} from "./lib/successor-native-nested.mjs";
+import {nestedProduct} from "./lib/successor-native-nested.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {originalGaugeSdk,checkGaugeRebuild,gaugeConfigHashes} from "./lib/repaired-gauge-builds.mjs";
 
-const [checkout,destination,...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length);
+const [checkout,destination,...extra]=process.argv.slice(2),repair=extra[0]==="--repair";assert.ok(destination);assert.deepEqual(extra,repair?["--repair"]:[]);
+const product=repair?workshopPackageProduct:nestedProduct,history=repair?await originalGaugeSdk():null,builds=[],roots=new Set();
 const p=await realpath(checkout),out=resolve(destination),preflight=destination==="--preflight";process.chdir(p);
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=dir=>git(dir,"rev-parse","HEAD").toString().trim();
 const clean=()=>{assert.equal(head(p),product);assert.equal(git(p,"status","--porcelain","--untracked-files=no").length,0);};clean();
@@ -28,6 +31,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		const expected=gaugeNative[h],caller=git(p,"show",product+":tests/fixtures/"+h+"-host-record/consumer."+h);
 		assert.equal(sha256(caller),expected.caller);
 		const folder=join(out,pass,h,route),work=await mkdtemp(join(tmpdir(),"gauge-author-")),project=join(work,"author"),release=join(work,"release"),root=sha256(work);
+		let captured;
 		try
 		{
 			await prepareNativeHostFixture(project,h);await copyFile(join(p,"LICENSE"),join(project,"LICENSE"));
@@ -38,9 +42,18 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			if(route==="reviewed")
 			{delete cfg.exports;await save(join(project,"records.binding-ir.json"),review);}
 			else cfg.exports=["Gauge.createPair","Gauge.flip","Gauge.sumRead","Gauge.choose","Gauge.duplicateSample"];
-			await writeFile(cfgFile,canonicalJson(cfg));assert.equal((await inspectLeanProject(project)).sourceTreeSha256,expected[route]);if(preflight)continue;
+			await writeFile(cfgFile,canonicalJson(cfg));assert.equal((await inspectLeanProject(project)).sourceTreeSha256,expected[route]);
+			if(repair){assert.equal(hash(cfg),gaugeConfigHashes[h][route]);if(route==="reviewed")assert.equal(hash(review),expected.review);}
+			if(preflight)continue;
 			console.log("Gauge SDK",pass,h,route,"started",root);
-			await buildCanonicalProject({projectRoot: project,outputRoot: release,targets: [h],environment: nativeFixtureEnvironment([h]),cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			const options={projectRoot: project,outputRoot: release,targets: [h],environment: nativeFixtureEnvironment([h]),cache: {policy: "off",directory: null}};
+			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			if(repair){
+				assert.deepEqual([built.project,built.output,built.targets],[await realpath(project),await realpath(release),[h]]);assert.equal(built.packages.length,1);
+				captured={product,pass,host:h,route,root,author:sha256(built.project),output:sha256(built.output),targets:built.targets,cache:options.cache,config:hash(cfg),
+					review:route==="reviewed"?hash(review):null,tree:expected[route],binding:built.bindingIrSha256,archive:built.packages[0].sha256,
+					receipt:sha256(await readFile(join(built.output,"package-set-receipt.json")))};
+			}
 			await mkdir(folder,{recursive: true});await retainPackageSetEvidence(release,join(folder,"handoff"));
 			for(const f of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(release,f),join(folder,f));
 		}
@@ -50,6 +63,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		const {row,archivePath,selected}=await inspectGauge(folder,h,route);
 		const trial=await callbackSdkMove(row,await readFile(archivePath),caller,{project: gaugeCmake(h),traceInitializers: true,expectedNeeded: [row.library],normalize: stdout=>{assert.equal(stdout,expected.output);return stdout;}});
 		checkGaugeTrial(trial,row,selected);const entry={root,row,selected,trial};await save(join(folder,"trial.json"),{root,trial});passes[pass].push(entry);
+		if(repair){checkGaugeRebuild(history,pass,entry,captured,roots);builds.push(captured);}
 		if(pass==="second")
 		{assert.deepEqual(row,passes.first[passes.second.length-1].row);await rm(archivePath);}
 		console.log("Gauge SDK",pass,h,route,"verified",hash(entry));clean();
@@ -57,4 +71,4 @@ for(const pass of preflight?["preflight"]:["first","second"])
 }
 if(preflight)console.log("Both native Gauge hosts match their ordinary and reviewed inputs and original callers.");
 else
-{gaugePositions(passes);const result={product,verifier,passes};await save(join(out,"comparison.json"),result);console.log("Gauge SDK paired",hash(result));}
+{gaugePositions(passes);if(repair)assert.equal(roots.size,24);const result={product,verifier,passes,...repair?{builds}:{}};await save(join(out,"comparison.json"),result);console.log("Gauge SDK paired",hash(result));}
