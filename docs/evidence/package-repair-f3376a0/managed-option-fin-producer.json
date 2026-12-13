@@ -1,0 +1,2715 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "comparison": "da1e6e6659759f6f3eda4a9779a836b3c1ee3c58c6f69fd3d89bc5f6d11b2b2c",
+  "contract": {
+    "calls": {
+      "maybe": {
+        "bound": "5",
+        "callback": "bridge:Callback7dac04b909ee4f3ae137"
+      },
+      "none0": {
+        "bound": "0",
+        "callback": "bridge:Callbackc21ab597a82961906e69"
+      },
+      "twice": {
+        "bound": "5",
+        "callback": "bridge:Callback7dac04b909ee4f3ae137"
+      },
+      "wide": {
+        "bound": "184467440737095516170",
+        "callback": "bridge:Callbackdf68e6a8d972c09443fe"
+      }
+    },
+    "container": "option",
+    "direction": "application-to-lean",
+    "failureValue": "none"
+  },
+  "groups": {
+    "ordinary-source": {
+      "bounds": {
+        "dotnet": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+        "java": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e",
+        "kotlin": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1",
+        "php-native": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613"
+      },
+      "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "route": "ordinary-source",
+      "sources": {
+        "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+        "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+        "tests/fixtures/onboarding/native-fin-replies/FinReplies.lean": "25b147e9634f9353ca95ec8b83596f387718fb736db7721630776ceb8f9bb2bc",
+        "tests/fixtures/onboarding/native-fin-replies/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/native-fin-replies/lakefile.toml": "9f2f09d0b646a28445820812decd1ff59dbd26f84164c7ba7a7ef7d1bbae7681",
+        "tests/fixtures/onboarding/native-fin-replies/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-fin-replies/package.json": "72cedc8951753b29406a044473df6551b5bc91b08445ef43f3d793470a1e33d3",
+        "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+        "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+        "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+        "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+        "tests/helpers/pkg-config-arguments.mjs": "ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0",
+        "tests/helpers/reviewed-callback-fin-fixture.mjs": "29cee4a01cd4d7fa9abf8a4d2ffa3d18507aa368b6811ff1c72029d68822b781",
+        "tests/helpers/type-corpus-jvm-tools.mjs": "eddd4a6000aa8e0b3d9e906ec10fc25d8f9b3ba617c197518bde0ba900fa30bd",
+        "verifier:bounds.cs": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+        "verifier:bounds.java": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e",
+        "verifier:bounds.kt": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1",
+        "verifier:bounds.php": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+        "verifier:valid.cs": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28",
+        "verifier:valid.java": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126",
+        "verifier:valid.kt": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558",
+        "verifier:valid.php": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080"
+      },
+      "tools": {
+        "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "dotnet": "8.0.424",
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2",
+        "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "version": "8.3.6"
+      },
+      "trials": [
+        {
+          "original": "52821d5b678b7698f29803f8ba33bd55b6c0d97ca56bc74e2a3392ec12f8f751",
+          "semantic": "38eeed0e4fdaf2a07e8c4ad0c7844eb57e2b5f90882f1a7d63ce74ccc1c4ddf3"
+        },
+        {
+          "original": "514d084a830eeacd62208855bb7a0d006d0b510e6336412fe849a01ab5a9a341",
+          "semantic": "38eeed0e4fdaf2a07e8c4ad0c7844eb57e2b5f90882f1a7d63ce74ccc1c4ddf3"
+        }
+      ],
+      "verifier": "041cba8750110aabe962a796a8d433f6170bb814"
+    },
+    "reviewed-ir": {
+      "bounds": {
+        "dotnet": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+        "java": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e",
+        "kotlin": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1",
+        "php-native": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613"
+      },
+      "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "route": "reviewed-ir",
+      "sources": {
+        "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+        "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+        "tests/fixtures/onboarding/native-fin-replies/FinReplies.lean": "25b147e9634f9353ca95ec8b83596f387718fb736db7721630776ceb8f9bb2bc",
+        "tests/fixtures/onboarding/native-fin-replies/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/native-fin-replies/lakefile.toml": "9f2f09d0b646a28445820812decd1ff59dbd26f84164c7ba7a7ef7d1bbae7681",
+        "tests/fixtures/onboarding/native-fin-replies/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-fin-replies/package.json": "72cedc8951753b29406a044473df6551b5bc91b08445ef43f3d793470a1e33d3",
+        "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+        "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+        "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+        "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+        "tests/helpers/pkg-config-arguments.mjs": "ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0",
+        "tests/helpers/reviewed-callback-fin-fixture.mjs": "29cee4a01cd4d7fa9abf8a4d2ffa3d18507aa368b6811ff1c72029d68822b781",
+        "tests/helpers/type-corpus-jvm-tools.mjs": "eddd4a6000aa8e0b3d9e906ec10fc25d8f9b3ba617c197518bde0ba900fa30bd",
+        "verifier:bounds.cs": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f",
+        "verifier:bounds.java": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e",
+        "verifier:bounds.kt": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1",
+        "verifier:bounds.php": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+        "verifier:valid.cs": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28",
+        "verifier:valid.java": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126",
+        "verifier:valid.kt": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558",
+        "verifier:valid.php": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080"
+      },
+      "tools": {
+        "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "dotnet": "8.0.424",
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2",
+        "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "version": "8.3.6"
+      },
+      "trials": [
+        {
+          "original": "c9f01207950c8a5273bb8228a5da09816f4a724899e08ec5d0a4c59b16b5079d",
+          "semantic": "c1f15cec87e7bc556bb94fe78deeafda4bd77d8eaf2aea3d6ac3bbcb73f6aafd"
+        },
+        {
+          "original": "2558dd2b5aea2781673f048cb2a7161eb678b31362a0537d3961725fd2c420fb",
+          "semantic": "c1f15cec87e7bc556bb94fe78deeafda4bd77d8eaf2aea3d6ac3bbcb73f6aafd"
+        }
+      ],
+      "verifier": "041cba8750110aabe962a796a8d433f6170bb814"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 150971579473,
+    "run": 49079667680,
+    "uploads": {
+      "control": {
+        "bytes": 333178,
+        "digest": "sha256:068cf84663900b7fd0144f6aff6fa20124c9db029cd223d6a203b5e486f1f5d1",
+        "upload": 16662410768
+      },
+      "first-ordinary": {
+        "bytes": 154231717,
+        "digest": "sha256:0b7108386d6daa145109e1374f9e10da94d4164da3746438a46e087b914d6a15",
+        "upload": 16662276227
+      },
+      "first-reviewed": {
+        "bytes": 154243485,
+        "digest": "sha256:23e8c7a66bb1b9be4dc51c4878d61cd6924e86b6510ac76d8d0c5deb629a5956",
+        "upload": 16662395843
+      },
+      "second-ordinary": {
+        "bytes": 2879,
+        "digest": "sha256:1f343114b42b553ea138c3a8f7754bf48b2146897bb6b85ac1181d7dac876daf",
+        "upload": 16662565500
+      },
+      "second-reviewed": {
+        "bytes": 2879,
+        "digest": "sha256:05de830c0bd6a3aa353ef259253582c865eba15a5138adab7b4b96e50bd90f8e",
+        "upload": 16662395850
+      }
+    }
+  },
+  "log": "643a745d6b2c2f7bf2f000474cc09c8a9bf5bc1e723424d399817ac87097a569",
+  "records": {
+    "ordinary-source": {
+      "first": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/finreplies/Api.class": "bdef7b9196b0895384d9160aedbbaf4f47ca8cb9eabaa4ff8fbcd6614319d429",
+              "org/leanbridge/finreplies/kotlin/Api.class": "fdac1dcf529c8a89384a7880f3c3c09f9d4dd041dc12d989c86ebe7b7fa0d027"
+            },
+            "archive": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+            "manifest": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69",
+            "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Finreplies.dll": "39537e4b5e8c948893e5983c3ac929b5cfa831e24bc953f69505e1cb15396f2d"
+            },
+            "archive": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "manifest": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "php-native": {
+            "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+            "artifact": {
+              "bytes": 51373206,
+              "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+              "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+            },
+            "binding": "c0a7c68b249c338cb316a2ba8455e790e2b90d4c48eca2f64f55ac51d35ddc37",
+            "compiler": {
+              "artifacts.json": "22e4b0039d9af4a65b1ccdc8066bad6b56443e59e755149d5e4f0f561e2b477d",
+              "binding-ir.json": "a1d7b060d4269ed3260dd4d411f0f8372ba1ab48d2c74e9a6f91c14b250f7049",
+              "generated.lean": "7526ec624c6826761f0b7bffac191427bb38d5594d3118974066693cb2856c72",
+              "metadata.json": "bc481cafb627302ebfb7cb91dd0f5baefc0239b686968b44f56cf22f2e5891e5",
+              "model.json": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+              "native-component.json": "30a0951c9a05899eec53332b9e8827379d6cfd4230c9191585efc1eec6058469"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "8b214239eb5e2ce12dc4e0a991b71b9f37bde842447f4e05beea53075bfe5a79",
+            "fileSet": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+            "libs": {
+              "native/linux-x64/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "native/linux-x64/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "6662203e217effd22c0f0fb2b2339c48b4a2b2072c265fce545ccfdc1420800f",
+            "model": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+            "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "d105d9986a31052f0f372f2739860f6cc22a1cc0bd19b6396a3c45ade21f5770"
+          }
+        },
+        "trial": {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51466806,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51387530,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51373206,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                }
+              ]
+            },
+            "author": "21ae91b02d65ef54b9c8b7aebba2e53fa9d111c8cb2f636685c4928d5eaa2811",
+            "binding": "c0a7c68b249c338cb316a2ba8455e790e2b90d4c48eca2f64f55ac51d35ddc37",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "1a8bfabf559d25253d9fca9f5f2b1ca8c1a68222c951c14bac284a0d870c8dc4",
+            "model": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+            "output": "2a9251cf6afb983a0616c9ab30c0a536fd8bbd526edd5b2ffd4521acbc1b1d52",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven",
+              "nuget",
+              "php-native"
+            ],
+            "tree": "d105d9986a31052f0f372f2739860f6cc22a1cc0bd19b6396a3c45ade21f5770"
+          },
+          "clients": {
+            "dotnet": {
+              "archive": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "3b398fcaab636437f6cc03c4343784e47ecc85e0f7f62152262f1e1101f5ab10",
+                    "cacheFilesSha256": "4bf358d88396941f7b94ad94d8e5779cf5a441a6e778b21c79f3ad257b6846a9",
+                    "deployedFilesSha256": "19c56dda188e948e4c8b7736b583532094b9482697a17e2a04d3e58c1b1c908e",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "f83d3e93518e581902dd5c26e24ffc0d8ab23b8470d38384c218f0ce3c85a368",
+                    "cacheFilesSha256": "0e6a9170cf57d51773c6b5dc1432c396c4ff5362140b749ccddad1aac2e3f28b",
+                    "deployedFilesSha256": "53510d165a09e4a3aa62f275092e8f6981ee7522b7f62b6cfd8d3bbee2f451c8",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f"
+                }
+              ]
+            },
+            "java": {
+              "archive": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "25a5d746b5704ca30816374d0700eb1e3e212745ce9bd39602dd3ebdc1c10e96",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "993a17291a1a1f3103d4a114c0d27668f34e4c6ce9bc4d4030b386af47ac8a03",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "d180b63730ba45cd3a9503bb4b06329330e35595b1af8834f07ac3080ba6efd4",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "6c13a9dcfaa9cf3a0484813b07c70b914ecfecb3158cda107ccac2f7c268b3d1",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                }
+              }
+            },
+            "php-native": {
+              "archive": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "4325a27eefd4784dd21c07effe50a8a52560970eadc2a5d9e3cda49dcb241886",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "6662203e217effd22c0f0fb2b2339c48b4a2b2072c265fce545ccfdc1420800f",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "90b061e3054c4c4397bde38835b8ae218dcdf6fa8a253674d843ee4ce327b859"
+                  },
+                  "cold": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51373206,
+                      "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                    }
+                  },
+                  "id": "original",
+                  "relocated": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "source": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080",
+                  "strict": "a2b956769cec09e9d483ecd0be44fbfa0606bc631932d2d602642c0639fa53d7",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                },
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "756e5a1fe9872951df600a4968cb41bc2de7c2d195a5e4f9306039970df99549",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "6662203e217effd22c0f0fb2b2339c48b4a2b2072c265fce545ccfdc1420800f",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "dadf25d8d039379bb797de8fab493e1d3f91f843f1fbf76c7fefea69ec0df0f4"
+                  },
+                  "cold": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51373206,
+                      "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                    }
+                  },
+                  "id": "boundary",
+                  "relocated": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "source": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+                  "strict": "04ae81bca07b05b640cce72677b37f158d2edc2c280b434e4f0acaf9c3cff6e2",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51466806,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51387530,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51373206,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                }
+              ]
+            },
+            "binding": "c0a7c68b249c338cb316a2ba8455e790e2b90d4c48eca2f64f55ac51d35ddc37",
+            "contract": {
+              "calls": {
+                "maybe": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "none0": {
+                  "bound": "0",
+                  "callback": "bridge:Callbackc21ab597a82961906e69"
+                },
+                "twice": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "wide": {
+                  "bound": "184467440737095516170",
+                  "callback": "bridge:Callbackdf68e6a8d972c09443fe"
+                }
+              },
+              "container": "option",
+              "direction": "application-to-lean",
+              "failureValue": "none"
+            },
+            "model": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+            "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+            "sourceTree": "d105d9986a31052f0f372f2739860f6cc22a1cc0bd19b6396a3c45ade21f5770"
+          },
+          "route": "ordinary-source"
+        }
+      },
+      "second": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/finreplies/Api.class": "bdef7b9196b0895384d9160aedbbaf4f47ca8cb9eabaa4ff8fbcd6614319d429",
+              "org/leanbridge/finreplies/kotlin/Api.class": "fdac1dcf529c8a89384a7880f3c3c09f9d4dd041dc12d989c86ebe7b7fa0d027"
+            },
+            "archive": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+            "manifest": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69",
+            "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Finreplies.dll": "39537e4b5e8c948893e5983c3ac929b5cfa831e24bc953f69505e1cb15396f2d"
+            },
+            "archive": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "manifest": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "php-native": {
+            "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+            "artifact": {
+              "bytes": 51373206,
+              "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+              "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+            },
+            "binding": "c0a7c68b249c338cb316a2ba8455e790e2b90d4c48eca2f64f55ac51d35ddc37",
+            "compiler": {
+              "artifacts.json": "22e4b0039d9af4a65b1ccdc8066bad6b56443e59e755149d5e4f0f561e2b477d",
+              "binding-ir.json": "a1d7b060d4269ed3260dd4d411f0f8372ba1ab48d2c74e9a6f91c14b250f7049",
+              "generated.lean": "7526ec624c6826761f0b7bffac191427bb38d5594d3118974066693cb2856c72",
+              "metadata.json": "bc481cafb627302ebfb7cb91dd0f5baefc0239b686968b44f56cf22f2e5891e5",
+              "model.json": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+              "native-component.json": "30a0951c9a05899eec53332b9e8827379d6cfd4230c9191585efc1eec6058469"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "8b214239eb5e2ce12dc4e0a991b71b9f37bde842447f4e05beea53075bfe5a79",
+            "fileSet": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+            "libs": {
+              "native/linux-x64/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "native/linux-x64/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "6662203e217effd22c0f0fb2b2339c48b4a2b2072c265fce545ccfdc1420800f",
+            "model": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+            "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "d105d9986a31052f0f372f2739860f6cc22a1cc0bd19b6396a3c45ade21f5770"
+          }
+        },
+        "trial": {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51466806,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51387530,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51373206,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                }
+              ]
+            },
+            "author": "10cb3ec1b7bb4a16464eb60d14534b0ac35c268722c2d4e7f0355b6ea8259fa7",
+            "binding": "c0a7c68b249c338cb316a2ba8455e790e2b90d4c48eca2f64f55ac51d35ddc37",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "1a8bfabf559d25253d9fca9f5f2b1ca8c1a68222c951c14bac284a0d870c8dc4",
+            "model": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+            "output": "0630a05a3e688a4c17ca86744bac1c9ffade5675a462271b2ebf1d1d00070443",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven",
+              "nuget",
+              "php-native"
+            ],
+            "tree": "d105d9986a31052f0f372f2739860f6cc22a1cc0bd19b6396a3c45ade21f5770"
+          },
+          "clients": {
+            "dotnet": {
+              "archive": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "a86fe00fe32b5817358b0783df6a6cc1eba8dc71e1986a0a13e4b5bfbedd623f",
+                    "cacheFilesSha256": "0034ee2a454f9a751f5ca925831e78c4f00e61bd468135c1d9405b9ae3120238",
+                    "deployedFilesSha256": "272b3901cef3dc762dfdbf42f166980fc3254837aeba93bcc9b3585f3a85661f",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "64bdd9a2984a9b8b459d69117f5c97f6ca289f0375232ecae923671ee1da401b",
+                    "cacheFilesSha256": "30fa06fb85c7f90dd48964dd15805bf0ac60c90be78a4fd3247ec6ea6b4ce3af",
+                    "deployedFilesSha256": "6863e2c4d0525eb96627b8d6e34ef59e95807346532ff033a86048899dd90040",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "65d7987f85c58dc44ecf5db142464dd39226bf22ba1c67003ca14c2fc85fbda4"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f"
+                }
+              ]
+            },
+            "java": {
+              "archive": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "25a5d746b5704ca30816374d0700eb1e3e212745ce9bd39602dd3ebdc1c10e96",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "993a17291a1a1f3103d4a114c0d27668f34e4c6ce9bc4d4030b386af47ac8a03",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "d180b63730ba45cd3a9503bb4b06329330e35595b1af8834f07ac3080ba6efd4",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "6c13a9dcfaa9cf3a0484813b07c70b914ecfecb3158cda107ccac2f7c268b3d1",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "fc9cbe820a945b28ac245354d7d37bf533a1cef680702c77f7b54630346f2f69"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                }
+              }
+            },
+            "php-native": {
+              "archive": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "b226d1fe8700b19772a85fd4eaafdc0c51e864d2c5d0d3e47b1a2a1d6da16729",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "6662203e217effd22c0f0fb2b2339c48b4a2b2072c265fce545ccfdc1420800f",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "ecbee9025e9d4625f101808f2e2375aed3d3f7a138401a6f3f5d3b15ac29066f"
+                  },
+                  "cold": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51373206,
+                      "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                    }
+                  },
+                  "id": "original",
+                  "relocated": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "source": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080",
+                  "strict": "a2b956769cec09e9d483ecd0be44fbfa0606bc631932d2d602642c0639fa53d7",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                },
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "7200794c9cf15df636c273e7aa3fdce89568ae4a305c604fa1c26e050eeeb873",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "6662203e217effd22c0f0fb2b2339c48b4a2b2072c265fce545ccfdc1420800f",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "568faada9db8e927b2f0ba2c71613a332221854cb0fbc896c1c8b16205067d12"
+                  },
+                  "cold": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51373206,
+                      "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                    }
+                  },
+                  "id": "boundary",
+                  "relocated": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "source": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+                  "strict": "04ae81bca07b05b640cce72677b37f158d2edc2c280b434e4f0acaf9c3cff6e2",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51466806,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51387530,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "a6f0a3849aef101f4d3bac3db0dae7699b76680772cf4b3054d7c241d6de8a43"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51373206,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+                }
+              ]
+            },
+            "binding": "c0a7c68b249c338cb316a2ba8455e790e2b90d4c48eca2f64f55ac51d35ddc37",
+            "contract": {
+              "calls": {
+                "maybe": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "none0": {
+                  "bound": "0",
+                  "callback": "bridge:Callbackc21ab597a82961906e69"
+                },
+                "twice": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "wide": {
+                  "bound": "184467440737095516170",
+                  "callback": "bridge:Callbackdf68e6a8d972c09443fe"
+                }
+              },
+              "container": "option",
+              "direction": "application-to-lean",
+              "failureValue": "none"
+            },
+            "model": "cfe402aeac4e633b9d4ffbf5759bcf9161f222904315a567ed3cdeeb0575fe80",
+            "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+            "sourceTree": "d105d9986a31052f0f372f2739860f6cc22a1cc0bd19b6396a3c45ade21f5770"
+          },
+          "route": "ordinary-source"
+        }
+      }
+    },
+    "reviewed-ir": {
+      "first": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/finreplies/Api.class": "bdef7b9196b0895384d9160aedbbaf4f47ca8cb9eabaa4ff8fbcd6614319d429",
+              "org/leanbridge/finreplies/kotlin/Api.class": "fdac1dcf529c8a89384a7880f3c3c09f9d4dd041dc12d989c86ebe7b7fa0d027"
+            },
+            "archive": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+            "manifest": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935",
+            "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Finreplies.dll": "feeb92f1076229dd3b6d7e77624c867fcffc70904e760dc84ac0d3618f69365d"
+            },
+            "archive": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "manifest": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "php-native": {
+            "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+            "artifact": {
+              "bytes": 51377105,
+              "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+              "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+            },
+            "binding": "68308b09e96ac448d6ef5b591ac3b2472e5576d3c28e320b709d4fe316bf5515",
+            "compiler": {
+              "artifacts.json": "2bfa492238898f983d04adc0310cca450e7aacef8b66d186955a5a29cce8de93",
+              "binding-ir.json": "951e4e1796b13c92fb5be44fc3830af42cabdc16dc0e4aa0721eb06956947d7a",
+              "generated.lean": "7526ec624c6826761f0b7bffac191427bb38d5594d3118974066693cb2856c72",
+              "metadata.json": "df02ab54d81d897c5b739e1772acda4dedaba59a2a14a451d41ed138f4888147",
+              "model.json": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+              "native-component.json": "38c35cc2f64e0b56b7146f8188887809ee45b2dde021cfd318274138d3708725"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "192d53ca2f4f09278c8193a1a8b178d5448075dffd68ed18b94346b9c463edeb",
+            "fileSet": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+            "libs": {
+              "native/linux-x64/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "native/linux-x64/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "a8b45e5036463d9398a76e8bc7f78886147cdc45285656993e6215ab3e9dc569",
+            "model": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+            "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "554e56191847f7765fe1e6d6264d9db0966a393c8a08a176e8042466d3a0f7df"
+          }
+        },
+        "trial": {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51470758,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51391447,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51377105,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                }
+              ]
+            },
+            "author": "477c0ca4e496c044d3a4637f9cc418f3cbbb57f9ecdc3aad8e25f036726ad33e",
+            "binding": "68308b09e96ac448d6ef5b591ac3b2472e5576d3c28e320b709d4fe316bf5515",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "d83cd1cc28173b710553609b6ccc5daa0b4d41d3b05260405a804166e96884f4",
+            "model": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+            "output": "af4f79bfd28d2ee0a2c75560faa27a82a024381d6d0d65a8fb203a5a3dc27e98",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+            "review": "db5e9da23772219de1d4a5145baeed1dfd1a589a998452bcbdb9074637532be9",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven",
+              "nuget",
+              "php-native"
+            ],
+            "tree": "554e56191847f7765fe1e6d6264d9db0966a393c8a08a176e8042466d3a0f7df"
+          },
+          "clients": {
+            "dotnet": {
+              "archive": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "4be5373e8412cfd01bd7c63c4c7df026c0af84bbafa1edd2bb1e7475a32f6946",
+                    "cacheFilesSha256": "2b4be969a205fc85183a213b7a6c371019ab23bb030ddb39650aac740ac7c059",
+                    "deployedFilesSha256": "adb4a73d940fc15a72f9b16d99e72549ed2325ec99ca6f94f2c7da8cc90d104d",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "2933a8888318804de7685663e831f1d2fac2fbd387c8886d1cca50c442e05e03",
+                    "cacheFilesSha256": "8fabdc4f3b71f25122fa7de95f17d84d0ab5a5933b3bd7cd459596ea3516d482",
+                    "deployedFilesSha256": "0848df8f7f1f3ab8db486f2d347e489ddf35db03e49f4da7669685e8efaa5b6f",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f"
+                }
+              ]
+            },
+            "java": {
+              "archive": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "363f00bdc966aa3529c3776528d5f3de8fec7f7eecd743fc8fd0c5d8dfdfc21c",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "b6d39148511b405f52d083a4c902034160fbe6cd12c806cae83960e58f6ca067",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "1831e045eb61682064f834b3d1168a669878b6d743e9510107a20f6d1a06cb74",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "350d51fe6931af2b5c74f2aae167a83511d994f100d7f6a413f4a135705adaea",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                }
+              }
+            },
+            "php-native": {
+              "archive": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "259afcffb2d5ae60ec1798ff3310fc4f35573aca17513caa783077c2d95e2e31",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "a8b45e5036463d9398a76e8bc7f78886147cdc45285656993e6215ab3e9dc569",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "6c7f358b3c3ddbfd8dbd668b55a868c137a60de6f5db9008105e5177b97484ef"
+                  },
+                  "cold": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51377105,
+                      "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                    }
+                  },
+                  "id": "original",
+                  "relocated": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "source": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080",
+                  "strict": "a2b956769cec09e9d483ecd0be44fbfa0606bc631932d2d602642c0639fa53d7",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                },
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "4fc0eef9d9813af1adb8e8a56188bcc88c1dd361fdd14ca821626b2ba1bb5bc6",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "a8b45e5036463d9398a76e8bc7f78886147cdc45285656993e6215ab3e9dc569",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "ba4166b50150c2eced06b12932ebefa054372af6d0f915d5f97988b4a57688e9"
+                  },
+                  "cold": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51377105,
+                      "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                    }
+                  },
+                  "id": "boundary",
+                  "relocated": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "source": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+                  "strict": "04ae81bca07b05b640cce72677b37f158d2edc2c280b434e4f0acaf9c3cff6e2",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51470758,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51391447,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51377105,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                }
+              ]
+            },
+            "binding": "68308b09e96ac448d6ef5b591ac3b2472e5576d3c28e320b709d4fe316bf5515",
+            "contract": {
+              "calls": {
+                "maybe": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "none0": {
+                  "bound": "0",
+                  "callback": "bridge:Callbackc21ab597a82961906e69"
+                },
+                "twice": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "wide": {
+                  "bound": "184467440737095516170",
+                  "callback": "bridge:Callbackdf68e6a8d972c09443fe"
+                }
+              },
+              "container": "option",
+              "direction": "application-to-lean",
+              "failureValue": "none"
+            },
+            "model": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+            "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+            "sourceTree": "554e56191847f7765fe1e6d6264d9db0966a393c8a08a176e8042466d3a0f7df"
+          },
+          "route": "reviewed-ir"
+        }
+      },
+      "second": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/finreplies/Api.class": "bdef7b9196b0895384d9160aedbbaf4f47ca8cb9eabaa4ff8fbcd6614319d429",
+              "org/leanbridge/finreplies/kotlin/Api.class": "fdac1dcf529c8a89384a7880f3c3c09f9d4dd041dc12d989c86ebe7b7fa0d027"
+            },
+            "archive": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+            "manifest": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935",
+            "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Finreplies.dll": "feeb92f1076229dd3b6d7e77624c867fcffc70904e760dc84ac0d3618f69365d"
+            },
+            "archive": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0",
+            "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+            "fileSet": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+            "manifest": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "php-native": {
+            "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+            "artifact": {
+              "bytes": 51377105,
+              "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+              "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+            },
+            "binding": "68308b09e96ac448d6ef5b591ac3b2472e5576d3c28e320b709d4fe316bf5515",
+            "compiler": {
+              "artifacts.json": "2bfa492238898f983d04adc0310cca450e7aacef8b66d186955a5a29cce8de93",
+              "binding-ir.json": "951e4e1796b13c92fb5be44fc3830af42cabdc16dc0e4aa0721eb06956947d7a",
+              "generated.lean": "7526ec624c6826761f0b7bffac191427bb38d5594d3118974066693cb2856c72",
+              "metadata.json": "df02ab54d81d897c5b739e1772acda4dedaba59a2a14a451d41ed138f4888147",
+              "model.json": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+              "native-component.json": "38c35cc2f64e0b56b7146f8188887809ee45b2dde021cfd318274138d3708725"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "192d53ca2f4f09278c8193a1a8b178d5448075dffd68ed18b94346b9c463edeb",
+            "fileSet": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+            "libs": {
+              "native/linux-x64/libcomponent_afd9fb9efe01a80ce3d8.so": {
+                "bytes": 61032,
+                "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+              },
+              "native/linux-x64/libfinreplies.so": {
+                "bytes": 44952,
+                "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "a8b45e5036463d9398a76e8bc7f78886147cdc45285656993e6215ab3e9dc569",
+            "model": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+            "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "554e56191847f7765fe1e6d6264d9db0966a393c8a08a176e8042466d3a0f7df"
+          }
+        },
+        "trial": {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51470758,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51391447,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51377105,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                }
+              ]
+            },
+            "author": "048f15ca67780ec5b461d2629781ffd2a20bb6d67de1291246db09444bfc5c1e",
+            "binding": "68308b09e96ac448d6ef5b591ac3b2472e5576d3c28e320b709d4fe316bf5515",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "d83cd1cc28173b710553609b6ccc5daa0b4d41d3b05260405a804166e96884f4",
+            "model": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+            "output": "1c1e7b716b21f6d063e55015f5e76e14b6083660254b98d2a105070bcc87f9d9",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+            "review": "db5e9da23772219de1d4a5145baeed1dfd1a589a998452bcbdb9074637532be9",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven",
+              "nuget",
+              "php-native"
+            ],
+            "tree": "554e56191847f7765fe1e6d6264d9db0966a393c8a08a176e8042466d3a0f7df"
+          },
+          "clients": {
+            "dotnet": {
+              "archive": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "992cbf501efd975a7512d56bb77bbbc1017b4d2ccac8953a5ac4f1765ec5746c",
+                    "cacheFilesSha256": "564741813c366054585ebc324237f96aaccf41736fc8ed4413ff257b54173596",
+                    "deployedFilesSha256": "c4d3c0db59349b1497b477da8672616e0efb167a4d8c077ed0ce75af20ffc03b",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "da3707f46576714cafcce5eee51ec5b2ec4b3fb71c754745caee71921c48df28"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "8f63e3661afc1a84933adabda25a515e8bae4c414a3290806f26f10f294c036b",
+                    "cacheFilesSha256": "77935d065edcf58521d6bc9d3cce59790388eaf5642beaf24b423f1c87ffa7fc",
+                    "deployedFilesSha256": "bf37019289a49ce66cd4c6bdb610cb0d0e8e6a8582e97b4694f3962dda96cd92",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "1346c4ef535c7b9a0b9ef1e6c291c29c303a510a5c9ee1eecb259cd8c20549f6",
+                    "receiptSha256": "3c6480fc001f6c8f7bfd8d05fcbb45fa438615cee3757d776ec84b97a5998599"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "609f09ebfa6bace6557a23bf7e2779be00e0c807330de81205442fa6202a679f"
+                }
+              ]
+            },
+            "java": {
+              "archive": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "363f00bdc966aa3529c3776528d5f3de8fec7f7eecd743fc8fd0c5d8dfdfc21c",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "b6d39148511b405f52d083a4c902034160fbe6cd12c806cae83960e58f6ca067",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "1831e045eb61682064f834b3d1168a669878b6d743e9510107a20f6d1a06cb74",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "original",
+                  "original": "option-fin-valid:8\n",
+                  "relocated": "option-fin-valid:8\n",
+                  "source": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "350d51fe6931af2b5c74f2aae167a83511d994f100d7f6a413f4a135705adaea",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "b5a974501f0e63e611205b66749b584120ea8cf81a21b908d61fda689c11331c",
+                    "receiptSha256": "1c1630ffd31883074d2c9397a878cde93e51cb1b83822112a51a6131a6736935"
+                  },
+                  "id": "boundary",
+                  "original": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                  "source": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1"
+                }
+              ],
+              "resolution": {
+                "pom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                }
+              }
+            },
+            "php-native": {
+              "archive": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348",
+              "checks": 14,
+              "observations": [
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "b6f215421ea7a4d010dee45679616709539e659bf37c4712293f982b91559308",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "a8b45e5036463d9398a76e8bc7f78886147cdc45285656993e6215ab3e9dc569",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "47768691fae845a88f4832804f036e47c3c19dfe2ea118eff1cc719c8ed78196"
+                  },
+                  "cold": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51377105,
+                      "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                    }
+                  },
+                  "id": "original",
+                  "relocated": {
+                    "strict": "option-fin-valid:8\n",
+                    "weak": "option-fin-valid:8\n"
+                  },
+                  "source": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080",
+                  "strict": "a2b956769cec09e9d483ecd0be44fbfa0606bc631932d2d602642c0639fa53d7",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                },
+                {
+                  "closure": {
+                    "dependencyFilesSha256": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+                    "generatedFilesSha256": "ed11d92a6bb983c861959c87bc9f9f000a8f6c3bd2f2bcab5a209caa2d024a85",
+                    "packageFileSetSha256": "e2bef902a0963e02adc11a6e2a06fc9877a8ffaee6db767087145448a58f996d",
+                    "receiptSha256": "a8b45e5036463d9398a76e8bc7f78886147cdc45285656993e6215ab3e9dc569",
+                    "toolsSha256": "8fed635b9f3da749bbfc31cb6639a02c68cb82ea91f77fe5424f9fd11c74146c",
+                    "vendorFilesSha256": "146cc65286f130b3f0ba170f1df5beb8a55692c717463750418fc1fe1bff7e4a"
+                  },
+                  "cold": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "feed": {
+                    "brick-math-1.0.0.zip": {
+                      "bytes": 48201,
+                      "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+                    },
+                    "brick-math/LICENSE": {
+                      "bytes": 1089,
+                      "sha256": "d2625cc652e6ffa9f16827f1dba2d83ac12b050dc8150a38720420dbb810cae3"
+                    },
+                    "brick-math/composer.json": {
+                      "bytes": 816,
+                      "sha256": "fe93d538393d24617d615b373389d8a8970d8be18a8928d17c5a5cd9381a6522"
+                    },
+                    "brick-math/src/BigDecimal.php": {
+                      "bytes": 38820,
+                      "sha256": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+                    },
+                    "brick-math/src/BigInteger.php": {
+                      "bytes": 47781,
+                      "sha256": "a6d7b7824a8399ece864332672800f13be4ef57609f868dd577de2cf586bc3a1"
+                    },
+                    "brick-math/src/BigNumber.php": {
+                      "bytes": 31254,
+                      "sha256": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049"
+                    },
+                    "brick-math/src/BigRational.php": {
+                      "bytes": 18121,
+                      "sha256": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab"
+                    },
+                    "brick-math/src/Exception/DivisionByZeroException.php": {
+                      "bytes": 1296,
+                      "sha256": "6dad71505461e21c56db4222659891b1a4efa8bf7737290418668aa881f6c3d3"
+                    },
+                    "brick-math/src/Exception/IntegerOverflowException.php": {
+                      "bytes": 1174,
+                      "sha256": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b"
+                    },
+                    "brick-math/src/Exception/InvalidArgumentException.php": {
+                      "bytes": 2957,
+                      "sha256": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+                    },
+                    "brick-math/src/Exception/MathException.php": {
+                      "bytes": 179,
+                      "sha256": "34033cc2b90fa897e9e79d05a589c8e6411b9a117a80765b58013eacad0b255e"
+                    },
+                    "brick-math/src/Exception/NegativeNumberException.php": {
+                      "bytes": 1316,
+                      "sha256": "2c6a1c878e96bbb06d07fcd64ce06b66e5ac56f5ba51a2ba69cdd62b1f5dfd6d"
+                    },
+                    "brick-math/src/Exception/NoInverseException.php": {
+                      "bytes": 658,
+                      "sha256": "1e072b6b8802ef678cd8aed6aab4f5534e83e514c67c10cfbd457aa9e67d77d2"
+                    },
+                    "brick-math/src/Exception/NumberFormatException.php": {
+                      "bytes": 3718,
+                      "sha256": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+                    },
+                    "brick-math/src/Exception/PlatformException.php": {
+                      "bytes": 1283,
+                      "sha256": "b2bc33189336bf6c8b3b145bd8c8397218e90588cca9ead140ef4a66d1c6be51"
+                    },
+                    "brick-math/src/Exception/RandomSourceException.php": {
+                      "bytes": 1343,
+                      "sha256": "462eb152713684b4d5ac0efe2fa27f8b2fd0d877ceb3e7315516757c5640e67c"
+                    },
+                    "brick-math/src/Exception/RoundingNecessaryException.php": {
+                      "bytes": 3878,
+                      "sha256": "3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549"
+                    },
+                    "brick-math/src/Internal/Calculator.php": {
+                      "bytes": 20316,
+                      "sha256": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655"
+                    },
+                    "brick-math/src/Internal/Calculator/BcMathCalculator.php": {
+                      "bytes": 2078,
+                      "sha256": "aaf790516424d97f2257bf6fdc7eee9a95fc5440abd11d2fbc4f09ba73549b6a"
+                    },
+                    "brick-math/src/Internal/Calculator/GmpCalculator.php": {
+                      "bytes": 3668,
+                      "sha256": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420"
+                    },
+                    "brick-math/src/Internal/Calculator/NativeCalculator.php": {
+                      "bytes": 14245,
+                      "sha256": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a"
+                    },
+                    "brick-math/src/Internal/CalculatorRegistry.php": {
+                      "bytes": 1887,
+                      "sha256": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088"
+                    },
+                    "brick-math/src/Internal/DecimalHelper.php": {
+                      "bytes": 4779,
+                      "sha256": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016"
+                    },
+                    "brick-math/src/Internal/Safe.php": {
+                      "bytes": 1645,
+                      "sha256": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+                    },
+                    "brick-math/src/NumberSyntax.php": {
+                      "bytes": 1705,
+                      "sha256": "f5ad04274721dd3bbc4572b90eb8e71fb47d052fd1ab6974e08aa013fef94b9e"
+                    },
+                    "brick-math/src/RoundingMode.php": {
+                      "bytes": 5370,
+                      "sha256": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+                    },
+                    "component.zip": {
+                      "bytes": 51377105,
+                      "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                    }
+                  },
+                  "id": "boundary",
+                  "relocated": {
+                    "strict": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+                    "weak": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                  },
+                  "source": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+                  "strict": "04ae81bca07b05b640cce72677b37f158d2edc2c280b434e4f0acaf9c3cff6e2",
+                  "tools": {
+                    "/usr/bin/composer": {
+                      "bytes": 3156,
+                      "sha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+                    },
+                    "/usr/bin/php8.3": {
+                      "bytes": 5837264,
+                      "sha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291"
+                    },
+                    "/usr/lib/php/20230831/ctype.so": {
+                      "bytes": 14600,
+                      "sha256": "9cb283b0c817911f204b5fda6e34f1c45cc97f829f6f4c1e055f2829f0d0bf31"
+                    },
+                    "/usr/lib/php/20230831/ffi.so": {
+                      "bytes": 178440,
+                      "sha256": "da529e704a05c56fc1e9c87d764ca9b3a54af780ae9a679fdcf1109426336b20"
+                    },
+                    "/usr/lib/php/20230831/iconv.so": {
+                      "bytes": 55560,
+                      "sha256": "1c73adca86cb052d1ced1a2c037cbbd311d482c754bfe139aef14b711f6ae634"
+                    },
+                    "/usr/lib/php/20230831/mbstring.so": {
+                      "bytes": 1217408,
+                      "sha256": "1fe211ca27da139f40265233b1a5cce6d9810a963a106570be9f998733b4150d"
+                    },
+                    "/usr/lib/php/20230831/phar.so": {
+                      "bytes": 293128,
+                      "sha256": "f2c48141be524493c35fc4c7148d41247177b480a9350cac8afa6fc72f997325"
+                    },
+                    "/usr/lib/php/20230831/tokenizer.so": {
+                      "bytes": 35080,
+                      "sha256": "6bd8917c99c57ba2a1a86cea2e3175a336ce4cb9aafe078b2477a6bcb1452e08"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51470758,
+                  "path": "archives/finreplies-1.0.0.jar",
+                  "sha256": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+                },
+                {
+                  "bytes": 620,
+                  "path": "archives/finreplies-1.0.0.pom",
+                  "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51391447,
+                  "path": "archives/LeanBridge.Finreplies.1.0.0.nupkg",
+                  "sha256": "47442e076be21df88532ea4021f9d2393e6402b245719fb6f239b7eb8fca0cb0"
+                }
+              ],
+              "php-native": [
+                {
+                  "bytes": 51377105,
+                  "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+                  "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+                }
+              ]
+            },
+            "binding": "68308b09e96ac448d6ef5b591ac3b2472e5576d3c28e320b709d4fe316bf5515",
+            "contract": {
+              "calls": {
+                "maybe": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "none0": {
+                  "bound": "0",
+                  "callback": "bridge:Callbackc21ab597a82961906e69"
+                },
+                "twice": {
+                  "bound": "5",
+                  "callback": "bridge:Callback7dac04b909ee4f3ae137"
+                },
+                "wide": {
+                  "bound": "184467440737095516170",
+                  "callback": "bridge:Callbackdf68e6a8d972c09443fe"
+                }
+              },
+              "container": "option",
+              "direction": "application-to-lean",
+              "failureValue": "none"
+            },
+            "model": "c6bd67fca805dcc336a65c8f74c4332cca232c494b165f4b5a0c6c1ad866603e",
+            "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+            "sourceTree": "554e56191847f7765fe1e6d6264d9db0966a393c8a08a176e8042466d3a0f7df"
+          },
+          "route": "reviewed-ir"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "repaired-installed-managed-option-fin",
+  "verifier": "041cba8750110aabe962a796a8d433f6170bb814"
+}

@@ -1,0 +1,348 @@
+{
+  "group": "jvm",
+  "hosted": {
+    "attempt": 1,
+    "job": 150971579473,
+    "run": 49079667680,
+    "uploads": {
+      "control": {
+        "bytes": 333178,
+        "digest": "sha256:068cf84663900b7fd0144f6aff6fa20124c9db029cd223d6a203b5e486f1f5d1",
+        "upload": 16662410768
+      },
+      "first-ordinary": {
+        "bytes": 154231717,
+        "digest": "sha256:0b7108386d6daa145109e1374f9e10da94d4164da3746438a46e087b914d6a15",
+        "upload": 16662276227
+      },
+      "first-reviewed": {
+        "bytes": 154243485,
+        "digest": "sha256:23e8c7a66bb1b9be4dc51c4878d61cd6924e86b6510ac76d8d0c5deb629a5956",
+        "upload": 16662395843
+      },
+      "second-ordinary": {
+        "bytes": 2879,
+        "digest": "sha256:1f343114b42b553ea138c3a8f7754bf48b2146897bb6b85ac1181d7dac876daf",
+        "upload": 16662565500
+      },
+      "second-reviewed": {
+        "bytes": 2879,
+        "digest": "sha256:05de830c0bd6a3aa353ef259253582c865eba15a5138adab7b4b96e50bd90f8e",
+        "upload": 16662395850
+      }
+    }
+  },
+  "producer": "69d685fee17fe98d1f065334c6ae0a6ea12f105377a2ae4f83cc7ad90fb1c8db",
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "rows": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51466806,
+          "path": "archives/finreplies-1.0.0.jar",
+          "sha256": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+        },
+        {
+          "bytes": 620,
+          "path": "archives/finreplies-1.0.0.pom",
+          "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+        }
+      ],
+      "host": "java",
+      "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+      "results": [
+        {
+          "caller": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126",
+          "kind": "valid",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-valid:8\n",
+            "relocated": "option-fin-valid:8\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126"
+          }
+        },
+        {
+          "caller": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e",
+          "kind": "bounds",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e"
+          }
+        }
+      ],
+      "route": "ordinary-source"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51466806,
+          "path": "archives/finreplies-1.0.0.jar",
+          "sha256": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+        },
+        {
+          "bytes": 620,
+          "path": "archives/finreplies-1.0.0.pom",
+          "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+        }
+      ],
+      "host": "kotlin",
+      "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+      "results": [
+        {
+          "caller": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558",
+          "kind": "valid",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-valid:8\n",
+            "relocated": "option-fin-valid:8\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558"
+          }
+        },
+        {
+          "caller": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1",
+          "kind": "bounds",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "519f217ca83f96f5c34ebfd1d30df015d1406560ae47d2f91126950d96ad0300"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1"
+          }
+        }
+      ],
+      "route": "ordinary-source"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51470758,
+          "path": "archives/finreplies-1.0.0.jar",
+          "sha256": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+        },
+        {
+          "bytes": 620,
+          "path": "archives/finreplies-1.0.0.pom",
+          "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+        }
+      ],
+      "host": "java",
+      "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+      "results": [
+        {
+          "caller": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126",
+          "kind": "valid",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-valid:8\n",
+            "relocated": "option-fin-valid:8\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "140d07f2bee3e4718014454a41f70a26abb5707f416ab6ffa2035f52d74ed126"
+          }
+        },
+        {
+          "caller": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e",
+          "kind": "bounds",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "20fa7279374ff00d1ff3fa9f682c7d893156de71e2c61ddb873141ea41669f2e"
+          }
+        }
+      ],
+      "route": "reviewed-ir"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51470758,
+          "path": "archives/finreplies-1.0.0.jar",
+          "sha256": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+        },
+        {
+          "bytes": 620,
+          "path": "archives/finreplies-1.0.0.pom",
+          "sha256": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c"
+        }
+      ],
+      "host": "kotlin",
+      "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+      "results": [
+        {
+          "caller": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558",
+          "kind": "valid",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-valid:8\n",
+            "relocated": "option-fin-valid:8\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "2139147bda2c80d6d36dc630e101eac1fab26b54ed6fe7ec7807ed37f76be558"
+          }
+        },
+        {
+          "caller": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1",
+          "kind": "bounds",
+          "trace": {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "relocated": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar": "2b36b7d408edc7378ecefe4505657f660b996da8f32547fd9c463962e5b0f860"
+              },
+              "consumerPom": "0e3764f11961f4dbb6b4ab4de838496f2314d79eaddfe845601f420be91937ca",
+              "direct": [
+                "org.leanbridge:finreplies:1.0.0"
+              ],
+              "installedPom": "35f987492a43b5e1220ed0957e5c300997d0f5fab2762aeffe5ff570f73d285c",
+              "paths": [
+                "org/leanbridge/finreplies/1.0.0/finreplies-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "f14690a7d1d550dbaa1009afe172119ebe6499b9b9e9750df1e33a3d7adb9eb1"
+          }
+        }
+      ],
+      "route": "reviewed-ir"
+    }
+  ],
+  "scope": "independent-installed-optional-fin-replies"
+}

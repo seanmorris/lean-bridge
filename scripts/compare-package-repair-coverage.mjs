@@ -9,6 +9,7 @@ import {installedNativeCallbackSubtypes} from "./lib/repaired-native-subtype-ins
 import {installedGaugeFields} from "./lib/repaired-gauge-installs.mjs";
 import {repairedWorkerInstalls,installedPairedWorkerPositions} from "./lib/repaired-paired-worker-installs.mjs";
 import {installedStockWorkshopCases} from "./lib/stock-workshop-evidence.mjs";
+import {installedOptionReplyCases} from "./lib/stock-option-reply-installs.mjs";
 import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlementCases} from "./lib/workshop-package-repair-observations.mjs";
 import {workshopIoCases} from "./lib/repaired-workshop-io.mjs";
 import {repairedPortableReceipts,verifiedPortableRepairCases} from "./lib/repaired-portable-receipts.mjs";
@@ -277,6 +278,7 @@ current.push(...await installedNativeCallbackSubtypes(bytes,new Set(current)));
 current.push(...await installedGaugeFields(bytes,new Set(current)));
 for(const host of Object.keys(repairedWorkerInstalls))current.push(...await installedPairedWorkerPositions(host,bytes,new Set(current)));
 current.push(...await installedStockWorkshopCases(bytes,new Set(current)));
+current.push(...await installedOptionReplyCases(bytes,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

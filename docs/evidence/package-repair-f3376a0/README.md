@@ -858,12 +858,16 @@ Here the callback goes the other way: C#, Java, Kotlin or native PHP supplies an
 
 The independent baseline installs resolve the component by package name: [NuGet](managed-option-fin-dotnet-install-control.json), [Maven for Java and Kotlin](managed-option-fin-jvm-install-control.json), and [Composer for weak and strict PHP](managed-option-fin-php-native-install-control.json). Each application runs before and after moving the installation. These baseline receipts alone do not qualify the repaired release.
 
+The [repaired release job](https://github.com/seanmorris/lean-bridge/actions/runs/49079667680/job/150971579473) rebuilt each route twice. Independent [C#](managed-option-fin-dotnet-installs.json), [Java and Kotlin](managed-option-fin-jvm-installs.json), and [PHP](managed-option-fin-php-native-installs.json) installations reproduced both programs' results using the released packages. This qualifies eight host-to-Lean callback-result positions, not eight additional callback inputs.
+
 Reconstruct the original handoffs from the pinned candidate checkout, using fresh output paths:
 
 ```sh
 node scripts/replay-candidate-managed-option-fin.mjs "$ORIGINAL_CHECKOUT" "$RECEIPT" --stage "$STAGE"
 node scripts/reinstall-managed-option-fin.mjs "$STAGE" "$GROUP" "$INSTALL_RECEIPT"
 ```
+
+For the repaired producer, use `"$REPAIRED_CHECKOUT" "$RECEIPT" --repair 49079667680 150971579473 --stage "$STAGE"` as the replay script’s arguments, then run the same independent installer.
 
 Choose `dotnet`, `jvm`, or `php-native` for the group. The independent clients use .NET SDK 8.0.424, JDK 22.0.2 and Kotlin 2.2.0, or PHP 8.3.6 with Composer. For JVM, supply the locked third-party Maven feed and the Java, javac, Maven and kotlinc tool paths. For PHP, set `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE` to `sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3`.
 
