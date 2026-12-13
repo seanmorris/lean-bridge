@@ -1590,6 +1590,17 @@ The [CLI installs](php-native-null.json) and [PHP-Wasm installs](php-wasm-null.j
 
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
+The portable callback checks exercise two different contracts. In `language-fin`, Lean passes an argument with a known bound to a downstream callback. In `option-fin`, the downstream callback returns an optional bounded value to Lean. The [historical ordinary-argument control](portable-fin-argument-ordinary-stock-control.json) records fresh installs on CPython 3.11 and 3.12, MRI and Rust, before and after relocation. A passing argument does not qualify a callback result. Neither callback suite counts toward direct parameters or direct results.
+
+To reproduce a stock callback application run, choose a suite and an author route (`ordinary` or `reviewed`). Use a distinct output file for each release:
+
+```sh
+node scripts/reinstall-stock-portable-fin.mjs --control "$SUITE" "$ROUTE" "$RECEIPTS/$SUITE-$ROUTE-control.json"
+node scripts/reinstall-stock-portable-fin.mjs --repair "$SUITE" "$ROUTE" "$RECEIPTS/$SUITE-$ROUTE-repair.json" "$RUN" "$JOB"
+```
+
+After all eight route receipts exist, `node scripts/qualify-stock-portable-fin.mjs "$RECEIPTS" "$NEW_INDEX"` reconstructs the two original build records from the package and caller data on each route and matches the repaired comparisons to the hosted job log.
+
 `NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.
 
 The [eight installer controls](portable-direct-fin-install-controls.json) reproduce the original [portable Fin receipt](../candidate-226b7fe8/portable-direct-fin.json) on both routes. Set `PRODUCT` to the repaired checkout and use an empty scratch directory. These are historical controls; they do not qualify the repaired release.

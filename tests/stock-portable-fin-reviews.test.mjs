@@ -7,11 +7,18 @@ import {checkNamedPortableFin,stockPortableFinReview} from "../scripts/lib/stock
 import {stockPortableCaller,stockPortableProgram} from "../scripts/lib/stock-portable-caller.mjs";
 import {portableFinBaseline} from "../scripts/lib/stock-portable-fin-origin.mjs";
 import {checkStockFinApplications} from "../scripts/lib/stock-portable-fin-handoff.mjs";
+import {checkStockFinRoute,qualifyStockFinPair} from "../scripts/lib/stock-portable-fin-evidence.mjs";
 const historical=s=>JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/"+s+".json",import.meta.url)));
 test("four stock-installed applications reproduce the ordinary bounded-argument control before and after relocation",async()=>{
 	const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/portable-fin-argument-ordinary-stock-control.json",import.meta.url));
 	assert.equal(sha256(raw),"4a9c59476406419a2fba26db27a20d3d7cce72f4ae08a832c1e25238ec35d8f3");
 	const r=JSON.parse(raw),s="language-fin",old=portableFinBaseline(s),base=old.routes.find(v=>v.route==="ordinary");
+	await checkStockFinRoute(s,"ordinary",r);
+	for(const edit of [v=>v.comparison=v.release.receipt,v=>v.captures.push({}),v=>v.hosts.rust.trials[0].archive=v.hosts.python.trials[0].archive,
+		v=>v.packages.python.requires.push("private-runtime"),v=>v.release.archives.cargo.bytes--]){
+		const bad=structuredClone(r);edit(bad);await assert.rejects(checkStockFinRoute(s,"ordinary",bad));
+	}
+	await assert.rejects(checkStockFinRoute("option-fin","ordinary",r));await assert.rejects(qualifyStockFinPair(s,[r],[r],{},new Set()));
 	assert.deepEqual([r.scope,r.suite,r.route,r.product],["stock-portable-bounded-callbacks",s,base.route,old.candidate]);
 	assert.deepEqual(r.origin,{run:old.hosted.run,job:old.hosted.job,attempt:1,verifier:old.verifier,log:old.log,upload:old.hosted.uploads.ordinary});
 	for(const profile of ["python","ruby","rust"]){
