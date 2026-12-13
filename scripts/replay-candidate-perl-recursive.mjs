@@ -1,7 +1,8 @@
 /** @file Reconstruct both CPAN authors and authenticate every original four-ABI installation and XS/native trace in two clean trials. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {mkdir,mkdtemp,readFile,realpath,rm,symlink,writeFile} from "node:fs/promises";
+import {copyFile,link,mkdir,mkdtemp,readFile,realpath,rm,symlink,writeFile} from "node:fs/promises";
+import {constants} from "node:fs";
 import {tmpdir} from "node:os";
 import {dirname,join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -12,14 +13,19 @@ import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {checkInstalledSuiteOrigin} from "./lib/candidate-installed-origin.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
-import {checkRepairedPerlRecursiveInputs} from "./lib/repaired-perl-recursive-inputs.mjs";
+import {checkRepairedPerlRecursiveInputs,perlRecursiveHistoryPin} from "./lib/repaired-perl-recursive-inputs.mjs";
+import {checkRecursivePerlCaptures} from "./lib/repaired-perl-recursive-builds.mjs";
 import {recursivePortableReview} from "./lib/candidate-portable-recursive.mjs";
 import {perlProofConfigs,perlProofModes} from "./lib/candidate-perl-proof.mjs";
 import {checkPerlRecursiveBuild,perlRecursiveSites} from "./lib/candidate-perl-recursive-build.mjs";
 
-const [checkout,dest,saved,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
-const repairPreflight=dest==="--preflight-repair",candidate=repairPreflight?workshopPackageProduct:corpusCandidate;
-if(repairPreflight)assert.equal(saved,undefined);
+const [checkout,dest,...args]=process.argv.slice(2);assert.ok(checkout&&dest);
+const repairPreflight=dest==="--preflight-repair",repairRun=args[0]==="--repair",candidate=repairPreflight||repairRun?workshopPackageProduct:corpusCandidate;
+if(repairRun)args.shift();
+const runId=repairRun?Number(args.shift()):null,jobId=repairRun?Number(args.shift()):null;
+if(repairRun)assert.ok([runId,jobId].every(n=>Number.isSafeInteger(n)&&n>0));
+const stage=args[0]==="--handoffs"?(args.shift(),resolve(args.shift())):null,[saved,...extra]=args;assert.equal(extra.length,0);
+if(dest.startsWith("--"))assert.ok(!repairRun&&!stage&&!saved);
 const cwd=await realpath(checkout),out=resolve(dest),zip=saved&&await realpath(saved),git=(...v)=>execFileSync("git",v,{cwd}),blob=k=>git("show",candidate+":"+k);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const load=p=>import(pathToFileURL(join(cwd,p))),{inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
@@ -30,6 +36,7 @@ const hash=v=>sha256(canonicalJson(v)),parse=b=>{const v=JSON.parse(b);assert.eq
 const lane={run:48248784361,job:148113739043,verifier:"1103f3ed9baf6645114b305a0e9904221803c9eb",only:"perl-recursive",tag:"perl-recursive",workflow:"candidate-perl-recursive.yml",
 	title:"Exercise recursive CPAN archives on four Perl ABIs and both install modes",setup:["Check out the verifier","Check out the immutable candidate","Check immutable inputs and install pinned Lean","Verify or build four version and threading combinations"],
 	execution:"Run both clean builds with prebuilt and XS-only consumers",uploadStep:"Retain CPAN archives and the original sixteen relocated install records per trial",requireSuccess:true,maxMiB:230};
+if(repairRun)Object.assign(lane,{run:runId,job:jobId,tag:"repaired-perl-recursive",artifactProduct:candidate,verifier:"f9902d73c758048ca7466a88c93f0e21bc9aed3a"});
 const inputs={},trees={},configs={},scratch=await mkdtemp(join(tmpdir(),"lb-perl-recursive-inputs-")),prev=process.cwd();
 try{
 	for(const p of ["docs/publish/cpan.md","docs/consume/perl.md"]){const b=blob(p),path=join(scratch,p);await mkdir(dirname(path),{recursive:true});await writeFile(path,b,{flag:"wx"});inputs[p]=sha256(b);}
@@ -49,18 +56,25 @@ try{
 		trees[route]=(await inspectLeanProject(dir)).sourceTreeSha256;configs[route]=cfg;
 	}
 	assert.notEqual(...Object.values(trees));
-	if(repairPreflight){
+	if(repairPreflight||repairRun){
 		const history=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/perl-recursive.json",import.meta.url)));
 		checkRepairedPerlRecursiveInputs(history,{trees,inputs,programs,probes,sites},docs);
 		console.log("Verified both repaired CPAN authors, extracted documentation, original public programs and fault probes");
-	}else if(dest==="--preflight")console.log(JSON.stringify({trees,inputs:hash(inputs),programs,probes,sites}));
-	else{
+	}
+	if(dest==="--preflight")console.log(JSON.stringify({trees,inputs:hash(inputs),programs,probes,sites}));
+	else if(!repairPreflight){
 		const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+lane.run),job=singleAttemptJob(api,run);assert.equal(job.id,lane.job);
 		const page=api("runs/"+lane.run+"/artifacts?per_page=100");assert.deepEqual([page.total_count,page.artifacts.length],[1,1]);
 		const a=api("artifacts/"+page.artifacts[0].id);checkInstalledSuiteOrigin(lane,lane.only,run,job,a);
+		assert.equal(job.runner_group_name,"GitHub Actions");assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
 		const log=corpusApi("jobs/"+job.id+"/logs"),events=log.toString().split(/\r?\n/u).filter(l=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(l)).map(l=>l.slice(l.indexOf("Z ")+2));checkUploadEvent(events,a);
 		await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
-			const read=p=>readFile(join(root,p)),raw=await read("comparison.json"),c=parse(raw);assert.deepEqual(c,{candidate,verifier:lane.verifier,suite,test:inputs[testPath],rows:c.rows});
+			const read=p=>readFile(join(root,p)),raw=await read("comparison.json"),c=parse(raw);assert.deepEqual(c,{candidate,verifier:lane.verifier,suite,test:inputs[testPath],rows:c.rows,...repairRun?{captures:c.captures}:{}});
+			if(repairRun){
+				checkRecursivePerlCaptures(c.captures,c.rows);
+				const accepted=events.filter(e=>e.startsWith(suite+" first started")||e.startsWith(suite+" second started")||e.startsWith("Recursive CPAN ")||e.startsWith(suite+" checked: "));
+				assert.deepEqual(accepted,[...c.captures.flatMap(t=>[suite+" "+t.pass+" started","Recursive CPAN "+t.pass+" author calls "+hash(t.builds)]),suite+" checked: "+sha256(raw)]);
+			}
 			assert.deepEqual(events.filter(e=>e===suite+" first started"||e===suite+" second started"||e.startsWith(suite+" checked: ")),[suite+" first started",suite+" second started",suite+" checked: "+sha256(raw)]);
 			const expected=["comparison.json"],originals={};assert.deepEqual(c.rows.map(i=>i.path),routes);
 			for(const pass of passes){
@@ -86,7 +100,25 @@ try{
 				originals[pass]={tap:sha256(tap),report:sha256(report),installRecords};
 			}
 			assert.deepEqual(await nativeArtifactPaths(root),expected.sort());clean();
-			const compact=canonicalJson({...c,schemaVersion:1,scope:"four-abi-installed-recursive-cpan",inputs,trees,programs,probes,originals,comparison:sha256(raw),log:sha256(log),hosted:{run:run.id,job:job.id,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest}});
+			const compact=canonicalJson({...c,schemaVersion:1,scope:repairRun?"repaired-four-abi-installed-recursive-cpan":"four-abi-installed-recursive-cpan",inputs,trees,programs,probes,originals,comparison:sha256(raw),log:sha256(log),hosted:{run:run.id,job:job.id,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest}});
+			if(!repairRun)assert.equal(sha256(compact),perlRecursiveHistoryPin);
+			if(stage){
+				await mkdir(stage);const rows={},shared=new Map(),caller=blob(fx+"perl-recursive.pl");assert.equal(sha256(caller),programs.recursive);
+				for(const r of c.rows){
+					const h=join(root,"first",r.path,"handoff"),dest=join(stage,r.path),packages=parse(await readFile(join(h,"package-set-receipt.json"))).packages;
+					await mkdir(join(dest,"archives"),{recursive:true});await writeFile(join(dest,"consumer.pl"),caller,{flag:"wx"});
+					for(const p of packages){
+						const [archive]=p.artifacts;assert.deepEqual(archive,r.packages[p.role].archive);
+						const to=join(dest,archive.path),prev=shared.get(archive.sha256);
+						if(prev)await link(prev,to);else{await copyFile(join(h,archive.path),to,constants.COPYFILE_EXCL|constants.COPYFILE_FICLONE);shared.set(archive.sha256,to);}
+					}
+					const observations=Object.fromEntries(r.installs.map(i=>[i.configuration+"/"+i.mode,{checks:i.outcome.checks,perl:"v"+i.configuration.split("-")[0],threaded:i.configuration.endsWith("-threaded"),identities:0}]));
+					const row=canonicalJson({product:candidate,route:r.path,pin:sha256(compact),receipt:r.receipt,packages,caller:programs.recursive,
+						abis:Object.fromEntries(r.installs.map(i=>[i.configuration,i.abi])),observations});
+					rows[r.path]=sha256(row);await writeFile(join(dest,"source.json"),row,{flag:"wx"});
+				}
+				await writeFile(join(stage,"stage.json"),canonicalJson({product:candidate,pin:sha256(compact),rows}),{flag:"wx"});
+			}
 			await writeFile(out,compact,{flag:"wx"});console.log("Verified original recursive CPAN upload: "+sha256(compact));
 		});
 	}

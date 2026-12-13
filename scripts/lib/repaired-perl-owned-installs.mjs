@@ -9,9 +9,9 @@ import {perlAbis} from "./native-perl-candidate.mjs";
 
 export const perlOwnerAppImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 const module="LeanBridge::OwnedCheckedRecords",modes=["prebuilt-only","build-xs"],hash=x=>sha256(canonicalJson(x));
-const toolPins=["7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+export const cpanResolverToolPins=["7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
 	"280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"];
-const roles=["component","runtime"],digest=v=>assert.match(v,/^[0-9a-f]{64}$/u);
+const toolPins=cpanResolverToolPins,roles=["component","runtime"],digest=v=>assert.match(v,/^[0-9a-f]{64}$/u);
 const fullResult={borrowed_rejection_preserved:true,callback_calls:2,callback_recovered:true,checks:202,closure_reused:true,live_identities:1,successful_transfer_consumed:true,transfer_rejection_preserved:true};
 /** Keep a resolver transcript once per route, only if every observation actually reproduced it. */
 export function packPerlOwnerInstall(source,runs){

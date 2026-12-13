@@ -10,8 +10,10 @@ import {copiedCleanEnvironment,runCopied} from "../tests/helpers/copied-fixture-
 import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 import {checkProofPerlTrace} from "./lib/candidate-perl-proof-install-check.mjs";
 const [handoff,command,configuration,sourcePin,...modes]=process.argv.slice(2),source=await readFile(join(handoff,"source.json"));
+const recursive=modes[0]==="--recursive";if(recursive)modes.shift();
 assert.equal(sha256(source),sourcePin);assert.deepEqual(modes,["prebuilt-only","build-xs"]);
-const s=JSON.parse(source),module="LeanBridge::OwnedCheckedRecords",hash=o=>sha256(canonicalJson(o)),caller=await readFile(join(handoff,"consumer.pl"));
+const s=JSON.parse(source),module=recursive?"LeanBridge::Recursive":"LeanBridge::OwnedCheckedRecords",hash=o=>sha256(canonicalJson(o)),caller=await readFile(join(handoff,"consumer.pl"));
+if(recursive)assert.equal(s.caller,"3bb8d3c1ac8f4477194d3062a38b83305b750a50ddb3fdbca6dc10b3fb86c4f3");
 assert.equal(sha256(caller),s.caller);const rows=[];
 for(const mode of modes){
 	const root=await mkdtemp("/tmp/lb-owned-cpan-app-");
@@ -28,13 +30,14 @@ for(const mode of modes){
 			const raw=tar("lean-bridge-package.json"),manifest=JSON.parse(raw),relative=manifest.module.replaceAll("::","/"),dir=join(root,p.role);
 			assert.equal(manifest.module,p.role==="runtime"?"LeanBridge::Runtime":module);await mkdir(dir);
 			await writeFile(join(dir,"lean-bridge-package.json"),raw);let ownedRecordLoader;
-			if(p.role==="component"){
+			if(p.role==="component"&&!recursive){
 				ownedRecordLoader=tar("lib/"+relative+".pm");await mkdir(join(dir,"lib/LeanBridge"),{recursive:true});await writeFile(join(dir,"lib/"+relative+".pm"),ownedRecordLoader);
 			}
 			const installation=JSON.parse(await readFile(join(lib,relative,"install-receipt.json")));
 			const trace=await traceCpanInstall({packageRoot:dir,installRoot:lib});checkProofPerlTrace({manifest,installation,trace,files,identity,mode,ownedRecordLoader});
 			const variant=manifest.prebuilt.find(v=>canonicalJson(v.abi)===canonicalJson(installation.abi));assert.ok(variant);
-			if(p.role==="component"){assert.equal(variant.abiKey,s.images[configuration].abi);assert.equal(manifest.files[variant.path],s.images[configuration].elf);}
+			if(recursive)assert.equal(variant.abiKey,s.abis[configuration]);
+			else if(p.role==="component"){assert.equal(variant.abiKey,s.images[configuration].abi);assert.equal(manifest.files[variant.path],s.images[configuration].elf);}
 			traces[p.role]={archive:a.sha256,manifest:hash(manifest),operation:trace.operation,prebuilt:manifest.files[variant.path],xs:installation.outputSha256,abi:variant.abiKey,trace:hash(trace)};
 			await rm(dir,{recursive:true});
 		}
@@ -42,7 +45,7 @@ for(const mode of modes){
 		const exercise=async dir=>{
 			const libs=join(dir,"prefix/lib/perl5"),env={...copiedCleanEnvironment,PERL5LIB:libs,LD_BIND_NOW:"1",LEAN_NUM_THREADS:"1"};
 			const call=async args=>{const r=await runCopied(command,args,dir,env);assert.equal(r.stderr,"");return JSON.parse(r.stdout);};
-			const paths=await call(["-MLeanBridge::OwnedCheckedRecords","-MJSON::PP","-e",'print JSON::PP->new->encode({map {$_=>$INC{$_}} qw(LeanBridge/Runtime.pm LeanBridge/OwnedCheckedRecords.pm)})']);
+			const entry=module.replaceAll("::","/")+".pm",paths=await call(["-M"+module,"-MJSON::PP","-e","print JSON::PP->new->encode({map {$_=>$INC{$_}} qw(LeanBridge/Runtime.pm "+entry+")})"]);
 			const modules={};for(const [n,p] of Object.entries(paths)){assert.ok(p.startsWith(libs+"/")&&p.endsWith("/"+n));modules[n]=sha256(await readFile(p));}
 			const result=await call(["consumer.pl"]);assert.deepEqual(result,s.observations[configuration+"/"+mode]);return {modules,result};
 		};

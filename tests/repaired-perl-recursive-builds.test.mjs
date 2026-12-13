@@ -9,6 +9,10 @@ import {nativeRecursiveCallableExports as exports,nativeRecursiveCallableArities
 import {recursivePortableReview} from "../scripts/lib/candidate-portable-recursive.mjs";
 import {stageRecursivePerlCompiler,checkRecursivePerlCaptures,recursivePerlBindingIdentity} from "../scripts/lib/repaired-perl-recursive-builds.mjs";
 import {perlRecursiveHistoryPin} from "../scripts/lib/repaired-perl-recursive-inputs.mjs";
+test("the recursive CPAN distributions identify the native payload separately from their XS binding",()=>{
+	// Both manifests in the original ordinary-source handoff, upload 16257919537.
+	assert.equal(recursivePerlBindingIdentity("f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"),"c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac");
+});
 test("the Perl observer preserves the pinned acceptance test, original compiler arguments and progress callback",async t=>{
 	const dir=await mkdtemp(join(tmpdir(),"lb-perl-observer-test-"));t.after(()=>rm(dir,{recursive:true,force:true}));
 	const base=join(dir,"tests/helpers"),name="perl-recursive-callable-acceptance.mjs";await mkdir(base,{recursive:true});await copyFile(new URL("./helpers/"+name,import.meta.url),join(base,name));

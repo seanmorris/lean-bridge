@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {checkNamedRecursivePerl,recursivePerlInstallControlPin,namedRecursivePerlPositions} from "../scripts/lib/repaired-perl-recursive-installs.mjs";
+const data=p=>readFile(new URL("../docs/evidence/"+p,import.meta.url)),hash=x=>sha256(canonicalJson(x));
+const old=JSON.parse(await data("candidate-226b7fe8/perl-recursive.json")),raw=await data("package-repair-f3376a0/perl-recursive-install-control.json"),control=JSON.parse(raw);
+test("the original caller ran installed and relocated on two routes, four Perl ABIs and two XS modes",()=>{
+	assert.equal(sha256(raw),recursivePerlInstallControlPin);checkNamedRecursivePerl(old,control);
+	assert.throws(()=>namedRecursivePerlPositions(old,control,old,control,new Set()));
+});
+test("a complete-looking CPAN report cannot omit an ABI, substitute the runtime, skip XS or lose a nested callback",()=>{
+	for(const mutation of [r=>r.calls.pop(),r=>r.calls[0].rows.pop(),r=>r.resolution.requested.push("LeanBridge::Runtime"),
+		r=>r.resolution.installed.reverse(),r=>r.calls[0].rows[0].traces.runtime.prebuilt=r.calls[1].rows[0].traces.runtime.prebuilt,
+		r=>r.calls[0].rows[1].traces.component.operation="prebuilt-xs",r=>r.calls[0].rows[1].traces.runtime.manifest="1".repeat(64),
+		r=>r.calls[0].rows[0].installed.result.identities=2,r=>r.calls[0].rows[1].relocated.result.checks--,
+		r=>delete r.calls[0].rows[1].installed.modules["LeanBridge/Recursive.pm"],r=>r.source.caller="2".repeat(64)]){
+		const b=structuredClone(control),route=b.routes[0];mutation(route);
+		for(const c of route.calls){c.sourcePin=hash(route.source);for(const m of c.rows)m.resolution=hash(route.resolution);}
+		assert.throws(()=>checkNamedRecursivePerl(old,b),undefined,String(mutation));
+	}
+});

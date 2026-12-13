@@ -306,6 +306,19 @@ node scripts/reinstall-recursive-composer.mjs "$REVISION_KIND" "$OUTPUT"
 
 The [repaired Composer installs](php-recursive-installs.json) passed. Both author routes produced the same ZIP bytes as their respective controls. Composer selected those packages by name; the original weak and strict callers agreed both before and after relocation. This qualifies 12 native PHP cases: four recursive positions and two alias callback positions on each route.
 
+## Recursive callbacks in Perl
+
+The [historical CPAN control](perl-recursive-install-control.json) uses the [original two-route release](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043). The application asks stock `cpanm` for `LeanBridge::Recursive`; the installer selects `LeanBridge::Runtime` from the closed mirror. Perl 5.36.3 and 5.38.2 each ran threaded and unthreaded, with both prebuilt XS and XS built at install time. All 16 installations ran the original program before and after relocation: 206 checks per threaded invocation, 204 per unthreaded invocation. Rebuilding XS does not rebuild Lean. This receipt is the comparison control, not evidence that the repaired release passed.
+
+To repeat the control with a clean checkout of `226b7fe8`, the four interpreter prefixes in `PERL_BINS`, and fresh output paths:
+
+```sh
+node scripts/replay-candidate-perl-recursive.mjs "$EARLIER_PRODUCT" "$PRODUCER" --handoffs "$HANDOFFS"
+node scripts/reinstall-perl-recursive.mjs "$PRODUCER" "$HANDOFFS" "$PERL_BINS" "$RESULTS" "$RECEIPT"
+```
+
+The same installer accepts the repaired handoffs. Recover them from its completed producer with `node scripts/replay-candidate-perl-recursive.mjs "$PRODUCT" "$PRODUCER" --repair "$RUN_ID" "$JOB_ID" --handoffs "$HANDOFFS"`. Both replays require the offline Linux consumer image recorded in the control, stock `cpanm`, and fresh directories. They run one ABI at a time.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
