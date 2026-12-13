@@ -499,6 +499,8 @@ Set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the pinned native compiler image above 
 node scripts/check-successor-perl-fin-upload.mjs "$PRODUCER" --install "$REPAIRED_CHECKOUT" "$PERL_ROOT" "$INSTALL_RECEIPT"
 ```
 
+Both Perl callback-result cases qualified on the repaired release. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/49081983578/job/150978851552) passed all 32 installs. The [16 independent module-name installs](perl-fin-stock-installs.json) reproduced the control’s dependency resolution, runtime and component XS traces, bounded replies, rejection and recovery. Each ran before and after relocation. To repeat the repaired run, insert `--repair 49081983578 150978851552` before `--install`.
+
 ## Recursive callbacks in Perl
 
 The [historical CPAN control](perl-recursive-install-control.json) uses the [original two-route release](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043). The application asks stock `cpanm` for `LeanBridge::Recursive`; the installer selects `LeanBridge::Runtime` from the closed mirror. Perl 5.36.3 and 5.38.2 each ran threaded and unthreaded, with both prebuilt XS and XS built at install time. All 16 installations ran the original program before and after relocation: 206 checks per threaded invocation, 204 per unthreaded invocation. Rebuilding XS does not rebuild Lean. This receipt is the comparison control, not evidence that the repaired release passed.

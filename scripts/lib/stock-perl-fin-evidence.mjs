@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 import {cpanResolverToolPins,perlOwnerAppImage} from "./repaired-perl-owned-installs.mjs";
-import {checkPerlFinRepair} from "./repaired-perl-fin-builds.mjs";
+import {checkPerlFinRepair,originalPerlFinBuilds} from "./repaired-perl-fin-builds.mjs";
 import {checkCpanResolution} from "./successor-perl-corpus.mjs";
-import {finInstallMatches} from "./successor-perl-fin-install.mjs";
+import {finInstallMatches,resolvedFinPositions} from "./successor-perl-fin-install.mjs";
 import {verifiedPerlFinPositions} from "./successor-perl-fin.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u);
@@ -39,4 +39,31 @@ export function checkStockPerlFin(old,producer,r){
 		}
 	}
 	assert.equal(new Set(Object.values(interpreters).map(v=>v.executableSha256)).size,4);return ids;
+}
+export function qualifyStockPerlFin(old,named,control,producer,installed,existing){
+	assert.equal(hash(control),stockPerlFinControlPin);
+	assert.equal(producer.product,workshopPackageProduct);
+	assert.deepEqual(producer.hosted,{run:49081983578,job:150978851552,attempt:1,upload:16663390460,bytes:103695126,
+		digest:"sha256:0a86cdd0cea9f9fd70bf59dc349c3af1b616bcd7f9071b1a8593611fd82ac4eb",log:"3bb4260e37edcdc23648aba6c828fd8877abcfdb8b05118532847d64424961a9"});
+	const ids=checkStockPerlFin(old,producer,installed);
+	assert.deepEqual(ids,resolvedFinPositions(named,old));assert.deepEqual(ids,checkStockPerlFin(old,old,control));
+	for(const [i,group] of installed.groups.entries()){
+		const prior=control.groups[i];assert.deepEqual([group.route,group.receipt,group.packages],[prior.route,prior.receipt,prior.packages]);
+		for(const [j,run] of group.runs.entries())for(const [k,call] of run.calls.entries()){
+			const previous=prior.runs[j].calls[k];assert.deepEqual(call.resolution,previous.resolution);
+			// CPAN keeps install-specific bookkeeping. qualifyPerlTracePair checks the actual
+			// inventory against both payloads; the payload traces, including compiled XS, must match.
+			const {files,...observed}=call.row,{files:oldFiles,...baseline}=previous.row;
+			hex(files);hex(oldFiles);assert.deepEqual(observed,baseline);
+		}
+	}
+	assert.equal(new Set(ids).size,2);for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);return ids;
+}
+export async function installedStockPerlFin(bytes,existing){
+	const read=async(path,pin)=>{const raw=await bytes(path);assert.equal(sha256(raw),pin);return JSON.parse(raw);};
+	return qualifyStockPerlFin(await originalPerlFinBuilds(),
+		await read("../successor-c601940/perl-fin-by-name-hosted.json","056312e4799cbd762aab635cc42bdb3743942e83bb9a7e32a5f27bac3cf0e922"),
+		await read("perl-fin-stock-install-control.json",stockPerlFinControlPin),
+		await read("perl-fin-stock-producer.json","4bc0e73dc6dca050adade943cd84be7e3b77145978903bf850f5687a69fd12af"),
+		await read("perl-fin-stock-installs.json","59480f371c009d862c2c8d1c31139a717e6000092a4a84e8a24db9edbdb089f9"),existing);
 }
