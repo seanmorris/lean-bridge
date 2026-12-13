@@ -1,0 +1,1297 @@
+{
+  "attempt": 1,
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "inputs": {
+    "docs/consume/java.md": "9f7bf94ea744fbea4ef42214af96fce56720b67ea02c81662620d67f7f8691f1",
+    "docs/consume/kotlin.md": "5ef8cac4a319723ede0a75fa6480de05058663efb21814580659c2548f28f590",
+    "docs/publish/maven.md": "90b669abfc642285b4f95d6ab99348520a1b51d1ade4a292d0449f49f76b2ff3",
+    "tests/fixtures/onboarding/structured-callables/Structured.lean": "1c51c2ed7683ad33163af74d27ce8a4f1dbdda7e7c3951a49c390e560b9afbc7",
+    "tests/fixtures/onboarding/structured-callables/lakefile.toml": "f0e1e65616c8121225fd944a3adf8c9288617b85357dbc653a09bde58177c9f0",
+    "tests/fixtures/onboarding/structured-callables/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/structured-callables/package.json": "771e296cf22f68141c2922b85d4cc4a9e48f08521951c66c5347fca60209fa9b",
+    "tests/fixtures/structured-callable-consumers/java-recursive.java": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+    "tests/fixtures/structured-callable-consumers/java-values.java": "7264fceb2ad29d76bb71c0f9a6aea68b55926d104fd8bdc136682874429d8538",
+    "tests/fixtures/structured-callable-consumers/java.java": "901d37d33d2057bb3191f66b553390a212ef499673ef8da8483e44b830a3241f",
+    "tests/fixtures/structured-callable-consumers/kotlin-recursive.kt": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+    "tests/fixtures/structured-callable-consumers/kotlin-values.kt": "0271afefb00085ac5ebecc470e4461e5542a78cc2853d7eb3302ac8ea743ea15",
+    "tests/fixtures/structured-callable-consumers/kotlin.kt": "8a9b83cea89a28031b297b77314400a4a46f68331093abdfb36e5497e91e6bea",
+    "tests/fixtures/structured-callable-consumers/wit-aliases.lean": "51c6527ad88b174427c5c9a667632c7f73fc424b933d431997a5f8edde3976b1"
+  },
+  "job": 150848223931,
+  "log": "96e34d65973849ed64f87f4a1b534d428b0585ea16d849b79dd957c5f84eeabb",
+  "reviewSha": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+  "routes": [
+    {
+      "aliases": {
+        "java": {
+          "api": "b39c4421b37e5226818f536c5b56ae1d24a16fa279f323863e93460a87aac65b",
+          "archive": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322",
+          "codes": [
+            "compiler.err.cant.apply.symbol"
+          ],
+          "ids": {
+            "Alias": "bridge:Callback4eeec1e3a5319027259b",
+            "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+          },
+          "interfaces": {
+            "Alias": "5683b65919a58a088cabf1294bd9fa44c0535c0147fa171a0da569d934030d4d",
+            "Plain": "3c634dedd147c8c1f6df614e465c84b5ef8a916aa425dbe38a192f4585753d0d"
+          },
+          "positions": [
+            "callback-parameter",
+            "callback-result"
+          ],
+          "program": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+          "rejection": "58c8008c72c530b7f7f571f6ff97962eb4c153bd6523491b69e9751acdcffc60",
+          "stdout": "{\"profile\":\"java\",\"recursiveChecks\":661}\n"
+        },
+        "kotlin": {
+          "api": "8d1cc9f4428f2708f096bbdb48860b7526aaab48032bbf91867e23b3aac866fd",
+          "archive": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322",
+          "codes": [
+            "RETURN_TYPE_MISMATCH",
+            "TYPE_MISMATCH"
+          ],
+          "ids": {
+            "Alias": "bridge:Callback4eeec1e3a5319027259b",
+            "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+          },
+          "interfaces": {
+            "Alias": "fc4ded3ebb01cc437250faedb8f248b4ec7df6dcd1d0b682b3b39ce03667fe85",
+            "Plain": "74e4f5c485c7f0c9c0a1a0782fd5c37c590739d40285f2f02e3645a553a0ae34"
+          },
+          "positions": [
+            "callback-parameter",
+            "callback-result"
+          ],
+          "program": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+          "rejection": "0d3bb3d362ff6f714bd8715f8580d4a1be25daacc2f0bbd01d1f9c33e19a9f89",
+          "stdout": "{\"profile\":\"kotlin\",\"recursiveChecks\":658}\n"
+        }
+      },
+      "archive": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322",
+      "binding": "ae7990fcb6b318ceaceee7eca6f6bf9819ece0f533c0a8e62b95b66c67a8f13c",
+      "bytes": 52710888,
+      "callers": {
+        "java": {
+          "checks": 257978,
+          "classes": {
+            "Api": "b39c4421b37e5226818f536c5b56ae1d24a16fa279f323863e93460a87aac65b",
+            "Tree": "c5ea63d7b9012f39479e5c326aa933f18695563275fc4d21a06753e0e41754f3",
+            "TreeBranch": "581801a3980449941ae2fff86701e4e716b2c69f06dce33010f41ddadd38db56",
+            "TreeLeaf": "03169aa2cfb49e9a10efb83fa600a11318ff8fe5ca369bac92d98ea252b71d5a"
+          },
+          "compiler": "7d3e3f26e61afe89b815484daaab3e74508761f02060413bb295465354ecd54b",
+          "dependencies": [
+            {
+              "mavenPath": "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+            },
+            {
+              "mavenPath": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+              "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+            }
+          ],
+          "guide": "97aa47c2ed6d7c5d5ddf96dfba0176a4915fe4b707da0184dc4bbeaa892c6443",
+          "libs": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "profile": "java",
+          "program": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+          "recursiveChecks": 661,
+          "refusals": 23,
+          "runtimeJava": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+          "structured": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+        },
+        "kotlin": {
+          "checks": 177270,
+          "classes": {
+            "Api": "8d1cc9f4428f2708f096bbdb48860b7526aaab48032bbf91867e23b3aac866fd",
+            "Tree": "454761252d1b68572d65eaa5eec5b0c0cc9e1eeea370d2176bcf546952e360ef",
+            "TreeBranch": "c3f80d271b52e11a2c9c57885eef72e7cc943c7f4d4144d6d59938379dcab99d",
+            "TreeLeaf": "5ec07f578a71f3fe0167a066275d6cac27332297cbdd13dc1df3d00b6144e6af"
+          },
+          "compiler": "7d3e3f26e61afe89b815484daaab3e74508761f02060413bb295465354ecd54b",
+          "dependencies": [
+            {
+              "mavenPath": "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+            },
+            {
+              "mavenPath": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+              "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+            }
+          ],
+          "guide": "0899637e7edc6391e42fb397b4fd9184d6bf2f2c4b38ded89d31bdc2f80543eb",
+          "libs": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "profile": "kotlin",
+          "program": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+          "recursiveChecks": 658,
+          "refusals": 27,
+          "runtimeJava": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+          "structured": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+        }
+      },
+      "captures": [
+        {
+          "archives": {
+            "structured-1.0.0.jar": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322",
+            "structured-1.0.0.pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          },
+          "author": "1d07bc4999a1a3b6a6e6558c40150afd5b326f1ffac529f8a3183a20f2a66c7d",
+          "binding": "ae7990fcb6b318ceaceee7eca6f6bf9819ece0f533c0a8e62b95b66c67a8f13c",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "cba683d91da037280446c00f09709d8086db6d7ddddeff2db98331cee3370c3e",
+          "output": "bbf3359e0bdde008e7ebc702df4a71f0a5139a796a3a5b6997684e4756035cdd",
+          "pass": "first",
+          "receipt": "668093879b171e733f9ef5294d7d0bf1ead4f820105f21409498134acbc73251",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "f0cec6703c8d651e4f927a52bca96a522ba96dfcdd1a75c2bcdc68bea7d886ff"
+        },
+        {
+          "archives": {
+            "structured-1.0.0.jar": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322",
+            "structured-1.0.0.pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          },
+          "author": "3f44afc45163f7c84c045a54e7d36a679b709ef10ab73f82a11e4131224f9c91",
+          "binding": "ae7990fcb6b318ceaceee7eca6f6bf9819ece0f533c0a8e62b95b66c67a8f13c",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "cba683d91da037280446c00f09709d8086db6d7ddddeff2db98331cee3370c3e",
+          "output": "bf304e2f6cfa40cbd7545654e1ac29a187b4e6cb0174014d1116b47de612ac92",
+          "pass": "second",
+          "receipt": "668093879b171e733f9ef5294d7d0bf1ead4f820105f21409498134acbc73251",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "f0cec6703c8d651e4f927a52bca96a522ba96dfcdd1a75c2bcdc68bea7d886ff"
+        }
+      ],
+      "comparison": "42c86172f147b90b05ae35d73d3f5c67fa4be9640c67977727074c1b26daabca",
+      "digest": "sha256:73fd23b37a34c33dc13ad01dcb6891a0fde9c9b29aab83c0d66703352b8427d8",
+      "installs": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "profile": "java",
+          "refusals": [
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 1,
+                  "file": "src/reject-leaf-payload.java",
+                  "line": 4,
+                  "message": "kindname.constructor, TreeLeaf, java.math.BigInteger, java.lang.String, kindname.record, org.leanbridge.structured.TreeLeaf, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, java.math.BigInteger))"
+                }
+              ],
+              "id": "recursive/leaf-payload",
+              "source": "88c57d8ce3450c942acd283c3ed5f4a283171ad0d0d6bc3241e8b35116efbf7d"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 1,
+                  "file": "src/reject-branch-collection.java",
+                  "line": 4,
+                  "message": "kindname.constructor, TreeBranch, org.leanbridge.structured.Tree[], java.util.List<org.leanbridge.structured.Tree>, kindname.record, org.leanbridge.structured.TreeBranch, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.util.List<org.leanbridge.structured.Tree>, org.leanbridge.structured.Tree[]))"
+                }
+              ],
+              "id": "recursive/branch-collection",
+              "source": "14e60df97a0e4d8d2279fe4765034349972ff05d07e5d5641b3ec99ce7ef2426"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 4,
+                  "file": "src/reject-callback-parameter.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.TreeLeaf,@50, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.arg.types.in.lambda))"
+                }
+              ],
+              "id": "recursive/callback-parameter",
+              "source": "e4112a17064ed5b14cdc19efd2d8f611e8c2c73916644f92d9f0b0895c99a03f"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 18,
+                  "file": "src/reject-callback-result.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.TreeLeaf,@50, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.inconvertible.types: org.leanbridge.structured.PacketEmpty, org.leanbridge.structured.Tree)))"
+                }
+              ],
+              "id": "recursive/callback-result",
+              "source": "df0eada792c8a554ba6819c7cf344de8c4a0f97e6be956a76cd9377b243018a1"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 18,
+                  "file": "src/reject-async-result.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.TreeLeaf,@50, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.infer.no.conforming.instance.exists: U, java.util.concurrent.CompletableFuture<U>, org.leanbridge.structured.Tree)))"
+                }
+              ],
+              "id": "recursive/async-result",
+              "source": "7a2bf63e3f04fb6bfdba011cfd712f778e4aa44b834fe8a9b69c06c4af8cdf7f"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 49,
+                  "file": "src/reject-closure-argument.java",
+                  "line": 4,
+                  "message": "kindname.method, invoke, boolean,org.leanbridge.structured.Tree, int,org.leanbridge.structured.TreeLeaf, kindname.class, org.leanbridge.structured.FnCallback9a5fcf70d60eef8663d8.LeanClosure, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, boolean))"
+                }
+              ],
+              "id": "recursive/closure-argument",
+              "source": "15fc957391250fcf24572be81abadd319ec53dfb575615d154a1ef659bf1cce4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.prob.found.req",
+                  "column": 72,
+                  "file": "src/reject-closure-result.java",
+                  "line": 4,
+                  "message": "(compiler.misc.inconvertible.types: org.leanbridge.structured.Tree, java.lang.String)"
+                }
+              ],
+              "id": "recursive/closure-result",
+              "source": "fe3d4dd82219be52a0ed89816e03bf41f58923dc34ca1b8324c0c623156edee6"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 4,
+                  "file": "src/reject-cross-language.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.kotlin.TreeLeaf,@83, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: org.leanbridge.structured.kotlin.TreeLeaf, org.leanbridge.structured.Tree))"
+                }
+              ],
+              "id": "recursive/cross-language",
+              "source": "9ae7b4b89056ce60701e6fd24fd35255aa55153c6fa2758c3cac472ee321da58"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 20,
+                  "file": "src/reject-alias-callback.java",
+                  "line": 4,
+                  "message": "kindname.method, callNestedAlias, org.leanbridge.structured.Payload,org.leanbridge.structured.FnCallback4eeec1e3a5319027259b, compiler.misc.type.null,@27, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.inconvertible.types: org.leanbridge.structured.Payload[], org.leanbridge.structured.Option<org.leanbridge.structured.Payload>[])))"
+                }
+              ],
+              "id": "recursive/alias-callback",
+              "source": "58c8008c72c530b7f7f571f6ff97962eb4c153bd6523491b69e9751acdcffc60"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.not.def.public.cant.access",
+                  "column": 1,
+                  "file": "src/reject-closure-constructor.java",
+                  "line": 4,
+                  "message": "org.leanbridge.structured.FnCallback9a5fcf70d60eef8663d8.LeanClosure(org.leanbridge.structured._CallableGraphRuntime.ClosureLease), org.leanbridge.structured.FnCallback9a5fcf70d60eef8663d8.LeanClosure"
+                }
+              ],
+              "id": "recursive/closure-constructor",
+              "source": "6c7ae6de7f2ffaf50d10cc2060033da0a4a3a2f8d0389b0346d81c2559c463ea"
+            }
+          ],
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322"
+            },
+            "consumerPom": "5ecc691ed32744dde6ecafeaf780d60c017a01d6912a75d1d3f065a00bfbc7e5",
+            "direct": [
+              "org.leanbridge:structured:1.0.0"
+            ],
+            "installedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "paths": [
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "sources": {
+            "Consumer": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "RecursiveChecks": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+            "RecursiveExample": "97aa47c2ed6d7c5d5ddf96dfba0176a4915fe4b707da0184dc4bbeaa892c6443",
+            "Wire": "0cca83e8133a0ee25e3ca8a83f7826d20768e7aaf5f64dd046d62d8965746b2c"
+          },
+          "stages": [
+            {
+              "apiLocation": "/work/installed/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "2a44e388f8c13a37b6beb28132f16c9612bb32c53752198aa1d7b38b5bfc4a95",
+              "recursive": {
+                "profile": "java",
+                "recursiveChecks": 661
+              },
+              "stage": "installed"
+            },
+            {
+              "apiLocation": "/work/relocated/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "2a44e388f8c13a37b6beb28132f16c9612bb32c53752198aa1d7b38b5bfc4a95",
+              "recursive": {
+                "profile": "java",
+                "recursiveChecks": 661
+              },
+              "stage": "relocated"
+            }
+          ]
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "profile": "kotlin",
+          "refusals": [
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 10,
+                  "file": "src/reject-leaf-payload.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'String', but 'BigInteger' was expected."
+                }
+              ],
+              "id": "recursive/leaf-payload",
+              "source": "2e5f4cce4d6241458ef8a9e4e493e7a34312ac68e4b87a338dc6feebcd2abda8"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 12,
+                  "file": "src/reject-branch-collection.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'List<Tree>', but 'Array<Tree>' was expected."
+                }
+              ],
+              "id": "recursive/branch-collection",
+              "source": "f2d95a9ce1b47cc8e0781ee270e7a0fba782787723cb2be6dc48557cd75047fa"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 46,
+                  "file": "src/reject-callback-parameter.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'Function1<String, Tree!>', but 'Function1<Tree!, Tree!>' was expected."
+                }
+              ],
+              "id": "recursive/callback-parameter",
+              "source": "e2074fd19dba56dd06fb8a7932cbbed9539f4e18f9c0cd439c3c277c26dc2755"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "RETURN_TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-callback-result.kt",
+                  "line": 4,
+                  "message": "Return type mismatch: expected 'Tree!', actual 'PacketEmpty'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-callback-result.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'PacketEmpty', but 'Tree!' was expected."
+                }
+              ],
+              "id": "recursive/callback-result",
+              "source": "a8e03adea8c14e06db27059fcdabf54dd3b2dbe1f73cd73b991876db4489b1f3"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "RETURN_TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-async-result.kt",
+                  "line": 4,
+                  "message": "Return type mismatch: expected 'Tree!', actual 'CompletableFuture<Tree!>!'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-async-result.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'CompletableFuture<Tree!>!', but 'Tree!' was expected."
+                }
+              ],
+              "id": "recursive/async-result",
+              "source": "a5caec29c4c6c254544b3d245513991ee165cbd550fe7bf5b34dc2703082782e"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 53,
+                  "file": "src/reject-closure-argument.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'Int', but 'Boolean' was expected."
+                }
+              ],
+              "id": "recursive/closure-argument",
+              "source": "a316d0896818f9bf1a8826c08e56b2ec3d4e5fc69c97741e904b97a61df3e7d5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "INITIALIZER_TYPE_MISMATCH",
+                  "column": 22,
+                  "file": "src/reject-closure-result.kt",
+                  "line": 4,
+                  "message": "Initializer type mismatch: expected 'String', actual 'Tree!'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 22,
+                  "file": "src/reject-closure-result.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'Tree!', but 'String' was expected."
+                }
+              ],
+              "id": "recursive/closure-result",
+              "source": "87c4f0e81c47e4539e5b85a0dad3b3ad616e014499e8e5811ec2cda2f275bdfc"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 19,
+                  "file": "src/reject-cross-language.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'TreeLeaf', but 'Tree' was expected."
+                }
+              ],
+              "id": "recursive/cross-language",
+              "source": "1767b0c72d68e8a42b0346939033278c60ce7241dbdbbc1c7365fda6644fa592"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "RETURN_TYPE_MISMATCH",
+                  "column": 82,
+                  "file": "src/reject-alias-callback.kt",
+                  "line": 4,
+                  "message": "Return type mismatch: expected 'Array<(out) Option<Payload!>!>!', actual 'Array<Payload>'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 82,
+                  "file": "src/reject-alias-callback.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'Payload', but 'Option<Payload!>!' was expected."
+                }
+              ],
+              "id": "recursive/alias-callback",
+              "source": "0d3bb3d362ff6f714bd8715f8580d4a1be25daacc2f0bbd01d1f9c33e19a9f89"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "INVISIBLE_REFERENCE",
+                  "column": 64,
+                  "file": "src/reject-closure-constructor.kt",
+                  "line": 4,
+                  "message": "Cannot access 'constructor(p0: _CallableGraphRuntime.ClosureLease!): KotlinFnCallback9a5fcf70d60eef8663d8.LeanClosure': it is package-private in 'org/leanbridge/structured/KotlinFnCallback9a5fcf70d60eef8663d8.LeanClosure'."
+                }
+              ],
+              "id": "recursive/closure-constructor",
+              "source": "d61f46e322790de420ae65e7495325f33aa6dfe7dec8d29ab113d09f4d28e646"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "NULL_FOR_NONNULL_TYPE",
+                  "column": 19,
+                  "file": "src/reject-null-tree.kt",
+                  "line": 4,
+                  "message": "Null cannot be a value of a non-null type 'Tree'."
+                }
+              ],
+              "id": "recursive/null-tree",
+              "source": "15641d72c644d7363159eebe9f555a961a451eeb88cc5eb0b589acf788349a60"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "NULL_FOR_NONNULL_TYPE",
+                  "column": 46,
+                  "file": "src/reject-null-callback.kt",
+                  "line": 4,
+                  "message": "Null cannot be a value of a non-null type 'KotlinFnCallbackf4488fe53adb351ea5ca'."
+                }
+              ],
+              "id": "recursive/null-callback",
+              "source": "222a3fe4b3bdf8cf3257704592fc01ebbe9401dc27b40d1ae045276f72e48b47"
+            }
+          ],
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar": "a118d69df4007482dab212326ea2985e60baea474099ab43f7b2ed2e240ef322"
+            },
+            "consumerPom": "5ecc691ed32744dde6ecafeaf780d60c017a01d6912a75d1d3f065a00bfbc7e5",
+            "direct": [
+              "org.leanbridge:structured:1.0.0"
+            ],
+            "installedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "paths": [
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "sources": {
+            "Consumer": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9",
+            "RecursiveChecks": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+            "RecursiveExample": "0899637e7edc6391e42fb397b4fd9184d6bf2f2c4b38ded89d31bdc2f80543eb",
+            "Wire": "0cca83e8133a0ee25e3ca8a83f7826d20768e7aaf5f64dd046d62d8965746b2c"
+          },
+          "stages": [
+            {
+              "apiLocation": "/work/installed/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "67cf3930b33526a58172f3b67b9a8755b42cff5c49e6b58c9ec4f7fce82a27df",
+              "recursive": {
+                "profile": "kotlin",
+                "recursiveChecks": 658
+              },
+              "stage": "installed"
+            },
+            {
+              "apiLocation": "/work/relocated/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "67cf3930b33526a58172f3b67b9a8755b42cff5c49e6b58c9ec4f7fce82a27df",
+              "recursive": {
+                "profile": "kotlin",
+                "recursiveChecks": 658
+              },
+              "stage": "relocated"
+            }
+          ]
+        }
+      },
+      "manifest": "b22e3cb912cb6e21ddde1d1931baf0a917e097a3be6c7e5acf8a3bd5c4a54968",
+      "model": "73298702b4dddfb553a680c8731bcf57e5e867cf54366f0807db2f99f6561a03",
+      "observations": {
+        "java": "9bf5771a2585e7ee0387b067538e89a60f377f6eac31de33a565759fbaca211b",
+        "kotlin": "755b04bab63b1a3ddbfdcdb5c0845ed0957d46783da9391990244450aae56cf9"
+      },
+      "pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+      "receipt": "668093879b171e733f9ef5294d7d0bf1ead4f820105f21409498134acbc73251",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "f0cec6703c8d651e4f927a52bca96a522ba96dfcdd1a75c2bcdc68bea7d886ff",
+      "upload": 16645043741
+    },
+    {
+      "aliases": {
+        "java": {
+          "api": "b39c4421b37e5226818f536c5b56ae1d24a16fa279f323863e93460a87aac65b",
+          "archive": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b",
+          "codes": [
+            "compiler.err.cant.apply.symbol"
+          ],
+          "ids": {
+            "Alias": "bridge:Callback4eeec1e3a5319027259b",
+            "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+          },
+          "interfaces": {
+            "Alias": "5683b65919a58a088cabf1294bd9fa44c0535c0147fa171a0da569d934030d4d",
+            "Plain": "3c634dedd147c8c1f6df614e465c84b5ef8a916aa425dbe38a192f4585753d0d"
+          },
+          "positions": [
+            "callback-parameter",
+            "callback-result"
+          ],
+          "program": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+          "rejection": "58c8008c72c530b7f7f571f6ff97962eb4c153bd6523491b69e9751acdcffc60",
+          "stdout": "{\"profile\":\"java\",\"recursiveChecks\":661}\n"
+        },
+        "kotlin": {
+          "api": "8d9c05c8459107976e43945b45931a9c49663dda50f8bf4919203d5c4e01642d",
+          "archive": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b",
+          "codes": [
+            "RETURN_TYPE_MISMATCH",
+            "TYPE_MISMATCH"
+          ],
+          "ids": {
+            "Alias": "bridge:Callback4eeec1e3a5319027259b",
+            "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+          },
+          "interfaces": {
+            "Alias": "fc4ded3ebb01cc437250faedb8f248b4ec7df6dcd1d0b682b3b39ce03667fe85",
+            "Plain": "74e4f5c485c7f0c9c0a1a0782fd5c37c590739d40285f2f02e3645a553a0ae34"
+          },
+          "positions": [
+            "callback-parameter",
+            "callback-result"
+          ],
+          "program": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+          "rejection": "0d3bb3d362ff6f714bd8715f8580d4a1be25daacc2f0bbd01d1f9c33e19a9f89",
+          "stdout": "{\"profile\":\"kotlin\",\"recursiveChecks\":658}\n"
+        }
+      },
+      "archive": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b",
+      "binding": "f2548e49563374494dcd9f0987730bb94335df5d10c96d46f5588df285914344",
+      "bytes": 52968903,
+      "callers": {
+        "java": {
+          "checks": 257978,
+          "classes": {
+            "Api": "b39c4421b37e5226818f536c5b56ae1d24a16fa279f323863e93460a87aac65b",
+            "Tree": "c5ea63d7b9012f39479e5c326aa933f18695563275fc4d21a06753e0e41754f3",
+            "TreeBranch": "581801a3980449941ae2fff86701e4e716b2c69f06dce33010f41ddadd38db56",
+            "TreeLeaf": "03169aa2cfb49e9a10efb83fa600a11318ff8fe5ca369bac92d98ea252b71d5a"
+          },
+          "compiler": "7d3e3f26e61afe89b815484daaab3e74508761f02060413bb295465354ecd54b",
+          "dependencies": [
+            {
+              "mavenPath": "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+            },
+            {
+              "mavenPath": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+              "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+            }
+          ],
+          "guide": "97aa47c2ed6d7c5d5ddf96dfba0176a4915fe4b707da0184dc4bbeaa892c6443",
+          "libs": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "profile": "java",
+          "program": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+          "recursiveChecks": 661,
+          "refusals": 23,
+          "runtimeJava": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+          "structured": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+        },
+        "kotlin": {
+          "checks": 177270,
+          "classes": {
+            "Api": "8d9c05c8459107976e43945b45931a9c49663dda50f8bf4919203d5c4e01642d",
+            "Tree": "454761252d1b68572d65eaa5eec5b0c0cc9e1eeea370d2176bcf546952e360ef",
+            "TreeBranch": "c3f80d271b52e11a2c9c57885eef72e7cc943c7f4d4144d6d59938379dcab99d",
+            "TreeLeaf": "5ec07f578a71f3fe0167a066275d6cac27332297cbdd13dc1df3d00b6144e6af"
+          },
+          "compiler": "7d3e3f26e61afe89b815484daaab3e74508761f02060413bb295465354ecd54b",
+          "dependencies": [
+            {
+              "mavenPath": "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+            },
+            {
+              "mavenPath": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+              "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+            }
+          ],
+          "guide": "0899637e7edc6391e42fb397b4fd9184d6bf2f2c4b38ded89d31bdc2f80543eb",
+          "libs": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "profile": "kotlin",
+          "program": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+          "recursiveChecks": 658,
+          "refusals": 27,
+          "runtimeJava": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+          "structured": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+        }
+      },
+      "captures": [
+        {
+          "archives": {
+            "structured-1.0.0.jar": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b",
+            "structured-1.0.0.pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          },
+          "author": "3fec02b16d8507a9403616c85812235162ec7ccd912e97882771959c2b6c8f53",
+          "binding": "f2548e49563374494dcd9f0987730bb94335df5d10c96d46f5588df285914344",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "5523db96303b5bebfe6e30d9049148b365836947e5fe483b462aa1ace72c8528",
+          "output": "76f51faed190c78faa8a06e0c04196f7f9d702bed1669157b18bdf80358d6b6b",
+          "pass": "first",
+          "receipt": "0522062252feaee4965338b2360ed4903b9c0f9ad96ca7b549f7d2c6b07d8e99",
+          "review": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "b3efca08f4353d67c58db9dc3394f299ccce64bfb9be16259ed9821206b7e4ac"
+        },
+        {
+          "archives": {
+            "structured-1.0.0.jar": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b",
+            "structured-1.0.0.pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          },
+          "author": "aa3c337bf269826c1126cb86033620dc02a87b0cd83a27981990a8e770aaf473",
+          "binding": "f2548e49563374494dcd9f0987730bb94335df5d10c96d46f5588df285914344",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "5523db96303b5bebfe6e30d9049148b365836947e5fe483b462aa1ace72c8528",
+          "output": "8dea80ada04d960fc6c9f475a29546099b8b581409f1c0eaf189bcdd29503905",
+          "pass": "second",
+          "receipt": "0522062252feaee4965338b2360ed4903b9c0f9ad96ca7b549f7d2c6b07d8e99",
+          "review": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "b3efca08f4353d67c58db9dc3394f299ccce64bfb9be16259ed9821206b7e4ac"
+        }
+      ],
+      "comparison": "995e65adc4165f086f2ca854e09948a8d841e0a48eb0774acccc8b008ba1fe49",
+      "digest": "sha256:9ce53234d4ebb905bec316d338cd21d0ff01f2943324343f042c13e22ed01861",
+      "installs": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "profile": "java",
+          "refusals": [
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 1,
+                  "file": "src/reject-leaf-payload.java",
+                  "line": 4,
+                  "message": "kindname.constructor, TreeLeaf, java.math.BigInteger, java.lang.String, kindname.record, org.leanbridge.structured.TreeLeaf, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, java.math.BigInteger))"
+                }
+              ],
+              "id": "recursive/leaf-payload",
+              "source": "88c57d8ce3450c942acd283c3ed5f4a283171ad0d0d6bc3241e8b35116efbf7d"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 1,
+                  "file": "src/reject-branch-collection.java",
+                  "line": 4,
+                  "message": "kindname.constructor, TreeBranch, org.leanbridge.structured.Tree[], java.util.List<org.leanbridge.structured.Tree>, kindname.record, org.leanbridge.structured.TreeBranch, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.util.List<org.leanbridge.structured.Tree>, org.leanbridge.structured.Tree[]))"
+                }
+              ],
+              "id": "recursive/branch-collection",
+              "source": "14e60df97a0e4d8d2279fe4765034349972ff05d07e5d5641b3ec99ce7ef2426"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 4,
+                  "file": "src/reject-callback-parameter.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.TreeLeaf,@50, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.arg.types.in.lambda))"
+                }
+              ],
+              "id": "recursive/callback-parameter",
+              "source": "e4112a17064ed5b14cdc19efd2d8f611e8c2c73916644f92d9f0b0895c99a03f"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 18,
+                  "file": "src/reject-callback-result.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.TreeLeaf,@50, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.inconvertible.types: org.leanbridge.structured.PacketEmpty, org.leanbridge.structured.Tree)))"
+                }
+              ],
+              "id": "recursive/callback-result",
+              "source": "df0eada792c8a554ba6819c7cf344de8c4a0f97e6be956a76cd9377b243018a1"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 18,
+                  "file": "src/reject-async-result.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.TreeLeaf,@50, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.infer.no.conforming.instance.exists: U, java.util.concurrent.CompletableFuture<U>, org.leanbridge.structured.Tree)))"
+                }
+              ],
+              "id": "recursive/async-result",
+              "source": "7a2bf63e3f04fb6bfdba011cfd712f778e4aa44b834fe8a9b69c06c4af8cdf7f"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 49,
+                  "file": "src/reject-closure-argument.java",
+                  "line": 4,
+                  "message": "kindname.method, invoke, boolean,org.leanbridge.structured.Tree, int,org.leanbridge.structured.TreeLeaf, kindname.class, org.leanbridge.structured.FnCallback9a5fcf70d60eef8663d8.LeanClosure, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, boolean))"
+                }
+              ],
+              "id": "recursive/closure-argument",
+              "source": "15fc957391250fcf24572be81abadd319ec53dfb575615d154a1ef659bf1cce4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.prob.found.req",
+                  "column": 72,
+                  "file": "src/reject-closure-result.java",
+                  "line": 4,
+                  "message": "(compiler.misc.inconvertible.types: org.leanbridge.structured.Tree, java.lang.String)"
+                }
+              ],
+              "id": "recursive/closure-result",
+              "source": "fe3d4dd82219be52a0ed89816e03bf41f58923dc34ca1b8324c0c623156edee6"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 4,
+                  "file": "src/reject-cross-language.java",
+                  "line": 4,
+                  "message": "kindname.method, callRecursive, org.leanbridge.structured.Tree,org.leanbridge.structured.FnCallbackf4488fe53adb351ea5ca, org.leanbridge.structured.kotlin.TreeLeaf,@83, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: org.leanbridge.structured.kotlin.TreeLeaf, org.leanbridge.structured.Tree))"
+                }
+              ],
+              "id": "recursive/cross-language",
+              "source": "9ae7b4b89056ce60701e6fd24fd35255aa55153c6fa2758c3cac472ee321da58"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.cant.apply.symbol",
+                  "column": 20,
+                  "file": "src/reject-alias-callback.java",
+                  "line": 4,
+                  "message": "kindname.method, callNestedAlias, org.leanbridge.structured.Payload,org.leanbridge.structured.FnCallback4eeec1e3a5319027259b, compiler.misc.type.null,@27, kindname.class, org.leanbridge.structured.Api, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.inconvertible.types: org.leanbridge.structured.Payload[], org.leanbridge.structured.Option<org.leanbridge.structured.Payload>[])))"
+                }
+              ],
+              "id": "recursive/alias-callback",
+              "source": "58c8008c72c530b7f7f571f6ff97962eb4c153bd6523491b69e9751acdcffc60"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "compiler.err.not.def.public.cant.access",
+                  "column": 1,
+                  "file": "src/reject-closure-constructor.java",
+                  "line": 4,
+                  "message": "org.leanbridge.structured.FnCallback9a5fcf70d60eef8663d8.LeanClosure(org.leanbridge.structured._CallableGraphRuntime.ClosureLease), org.leanbridge.structured.FnCallback9a5fcf70d60eef8663d8.LeanClosure"
+                }
+              ],
+              "id": "recursive/closure-constructor",
+              "source": "6c7ae6de7f2ffaf50d10cc2060033da0a4a3a2f8d0389b0346d81c2559c463ea"
+            }
+          ],
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b"
+            },
+            "consumerPom": "5ecc691ed32744dde6ecafeaf780d60c017a01d6912a75d1d3f065a00bfbc7e5",
+            "direct": [
+              "org.leanbridge:structured:1.0.0"
+            ],
+            "installedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "paths": [
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "sources": {
+            "Consumer": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "RecursiveChecks": "9c647a8a024a2bbd2aa45b4de696cc06ad39861211afcd18bf349118a265ae84",
+            "RecursiveExample": "97aa47c2ed6d7c5d5ddf96dfba0176a4915fe4b707da0184dc4bbeaa892c6443",
+            "Wire": "0cca83e8133a0ee25e3ca8a83f7826d20768e7aaf5f64dd046d62d8965746b2c"
+          },
+          "stages": [
+            {
+              "apiLocation": "/work/installed/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "2a44e388f8c13a37b6beb28132f16c9612bb32c53752198aa1d7b38b5bfc4a95",
+              "recursive": {
+                "profile": "java",
+                "recursiveChecks": 661
+              },
+              "stage": "installed"
+            },
+            {
+              "apiLocation": "/work/relocated/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "2a44e388f8c13a37b6beb28132f16c9612bb32c53752198aa1d7b38b5bfc4a95",
+              "recursive": {
+                "profile": "java",
+                "recursiveChecks": 661
+              },
+              "stage": "relocated"
+            }
+          ]
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "profile": "kotlin",
+          "refusals": [
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 10,
+                  "file": "src/reject-leaf-payload.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'String', but 'BigInteger' was expected."
+                }
+              ],
+              "id": "recursive/leaf-payload",
+              "source": "2e5f4cce4d6241458ef8a9e4e493e7a34312ac68e4b87a338dc6feebcd2abda8"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 12,
+                  "file": "src/reject-branch-collection.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'List<Tree>', but 'Array<Tree>' was expected."
+                }
+              ],
+              "id": "recursive/branch-collection",
+              "source": "f2d95a9ce1b47cc8e0781ee270e7a0fba782787723cb2be6dc48557cd75047fa"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 46,
+                  "file": "src/reject-callback-parameter.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'Function1<String, Tree!>', but 'Function1<Tree!, Tree!>' was expected."
+                }
+              ],
+              "id": "recursive/callback-parameter",
+              "source": "e2074fd19dba56dd06fb8a7932cbbed9539f4e18f9c0cd439c3c277c26dc2755"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "RETURN_TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-callback-result.kt",
+                  "line": 4,
+                  "message": "Return type mismatch: expected 'Tree!', actual 'PacketEmpty'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-callback-result.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'PacketEmpty', but 'Tree!' was expected."
+                }
+              ],
+              "id": "recursive/callback-result",
+              "source": "a8e03adea8c14e06db27059fcdabf54dd3b2dbe1f73cd73b991876db4489b1f3"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "RETURN_TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-async-result.kt",
+                  "line": 4,
+                  "message": "Return type mismatch: expected 'Tree!', actual 'CompletableFuture<Tree!>!'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 48,
+                  "file": "src/reject-async-result.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'CompletableFuture<Tree!>!', but 'Tree!' was expected."
+                }
+              ],
+              "id": "recursive/async-result",
+              "source": "a5caec29c4c6c254544b3d245513991ee165cbd550fe7bf5b34dc2703082782e"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 53,
+                  "file": "src/reject-closure-argument.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'Int', but 'Boolean' was expected."
+                }
+              ],
+              "id": "recursive/closure-argument",
+              "source": "a316d0896818f9bf1a8826c08e56b2ec3d4e5fc69c97741e904b97a61df3e7d5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "INITIALIZER_TYPE_MISMATCH",
+                  "column": 22,
+                  "file": "src/reject-closure-result.kt",
+                  "line": 4,
+                  "message": "Initializer type mismatch: expected 'String', actual 'Tree!'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 22,
+                  "file": "src/reject-closure-result.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'Tree!', but 'String' was expected."
+                }
+              ],
+              "id": "recursive/closure-result",
+              "source": "87c4f0e81c47e4539e5b85a0dad3b3ad616e014499e8e5811ec2cda2f275bdfc"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "ARGUMENT_TYPE_MISMATCH",
+                  "column": 19,
+                  "file": "src/reject-cross-language.kt",
+                  "line": 4,
+                  "message": "Argument type mismatch: actual type is 'TreeLeaf', but 'Tree' was expected."
+                }
+              ],
+              "id": "recursive/cross-language",
+              "source": "1767b0c72d68e8a42b0346939033278c60ce7241dbdbbc1c7365fda6644fa592"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "RETURN_TYPE_MISMATCH",
+                  "column": 82,
+                  "file": "src/reject-alias-callback.kt",
+                  "line": 4,
+                  "message": "Return type mismatch: expected 'Array<(out) Option<Payload!>!>!', actual 'Array<Payload>'."
+                },
+                {
+                  "code": "TYPE_MISMATCH",
+                  "column": 82,
+                  "file": "src/reject-alias-callback.kt",
+                  "line": 4,
+                  "message": "Type mismatch: inferred type is 'Payload', but 'Option<Payload!>!' was expected."
+                }
+              ],
+              "id": "recursive/alias-callback",
+              "source": "0d3bb3d362ff6f714bd8715f8580d4a1be25daacc2f0bbd01d1f9c33e19a9f89"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "INVISIBLE_REFERENCE",
+                  "column": 64,
+                  "file": "src/reject-closure-constructor.kt",
+                  "line": 4,
+                  "message": "Cannot access 'constructor(p0: _CallableGraphRuntime.ClosureLease!): KotlinFnCallback9a5fcf70d60eef8663d8.LeanClosure': it is package-private in 'org/leanbridge/structured/KotlinFnCallback9a5fcf70d60eef8663d8.LeanClosure'."
+                }
+              ],
+              "id": "recursive/closure-constructor",
+              "source": "d61f46e322790de420ae65e7495325f33aa6dfe7dec8d29ab113d09f4d28e646"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "NULL_FOR_NONNULL_TYPE",
+                  "column": 19,
+                  "file": "src/reject-null-tree.kt",
+                  "line": 4,
+                  "message": "Null cannot be a value of a non-null type 'Tree'."
+                }
+              ],
+              "id": "recursive/null-tree",
+              "source": "15641d72c644d7363159eebe9f555a961a451eeb88cc5eb0b589acf788349a60"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "NULL_FOR_NONNULL_TYPE",
+                  "column": 46,
+                  "file": "src/reject-null-callback.kt",
+                  "line": 4,
+                  "message": "Null cannot be a value of a non-null type 'KotlinFnCallbackf4488fe53adb351ea5ca'."
+                }
+              ],
+              "id": "recursive/null-callback",
+              "source": "222a3fe4b3bdf8cf3257704592fc01ebbe9401dc27b40d1ae045276f72e48b47"
+            }
+          ],
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar": "270da0051fcf830dd1c77b7d68be9be04f3d8583cbd094abaa7f529b9208b88b"
+            },
+            "consumerPom": "5ecc691ed32744dde6ecafeaf780d60c017a01d6912a75d1d3f065a00bfbc7e5",
+            "direct": [
+              "org.leanbridge:structured:1.0.0"
+            ],
+            "installedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "paths": [
+              "org/leanbridge/structured/1.0.0/structured-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "sources": {
+            "Consumer": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9",
+            "RecursiveChecks": "5d3ae71424ea68766892b35d63ef489463ae2f455df8b0f9b3f8c077a5d6901d",
+            "RecursiveExample": "0899637e7edc6391e42fb397b4fd9184d6bf2f2c4b38ded89d31bdc2f80543eb",
+            "Wire": "0cca83e8133a0ee25e3ca8a83f7826d20768e7aaf5f64dd046d62d8965746b2c"
+          },
+          "stages": [
+            {
+              "apiLocation": "/work/installed/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "67cf3930b33526a58172f3b67b9a8755b42cff5c49e6b58c9ec4f7fce82a27df",
+              "recursive": {
+                "profile": "kotlin",
+                "recursiveChecks": 658
+              },
+              "stage": "installed"
+            },
+            {
+              "apiLocation": "/work/relocated/package.jar",
+              "guide": "42\n20\n42\n",
+              "libs": {
+                "libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "libstructured.so": "c6d2374c84579853a8216f20263ee4c4c9b00975a76a3f5d38e11fb98101e73b"
+              },
+              "observed": "67cf3930b33526a58172f3b67b9a8755b42cff5c49e6b58c9ec4f7fce82a27df",
+              "recursive": {
+                "profile": "kotlin",
+                "recursiveChecks": 658
+              },
+              "stage": "relocated"
+            }
+          ]
+        }
+      },
+      "manifest": "c9a577c025cd98f137954085c84e291e25e014cb07395d8648b4a51f1fbe7540",
+      "model": "97e7ba6b712d4fb9e9d080d36dbc0bc27f61a4c01fe60d09c79fef4e657d71e5",
+      "observations": {
+        "java": "5c5d1022ab38f5c3438f2a2c9880af116937a76ef31932b117c99ba396589059",
+        "kotlin": "11fed0141ef8131266db2de44faf6096bf358d79fe29d403599fa5d057fc5c68"
+      },
+      "pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+      "receipt": "0522062252feaee4965338b2360ed4903b9c0f9ad96ca7b549f7d2c6b07d8e99",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "b3efca08f4353d67c58db9dc3394f299ccce64bfb9be16259ed9821206b7e4ac",
+      "upload": 16645113312
+    }
+  ],
+  "run": 49041337721,
+  "schemaVersion": 1,
+  "scope": "repaired-installed-recursive-jvm",
+  "verifier": "f52e24c246538d4bb70c0d1b602bf8166332c32e"
+}

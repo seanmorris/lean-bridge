@@ -709,6 +709,8 @@ The separate [callback-input run](https://github.com/seanmorris/lean-bridge/acti
 
 The [callback-result run](https://github.com/seanmorris/lean-bridge/actions/runs/49038449393/job/150838815283) and [four independent C and C++ installs](native-sites-fin-callback-reply.json) cover the return direction. The public clients accepted valid and absent replies, rejected out-of-bound values without running the continuation, and recovered for the next call. Both author routes passed after relocation.
 
+The [recursive-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49041969703/job/150850276960) and [C and C++ installs](native-sites-recursive-field.json) verify a record containing a recursive tree on both author routes. Both clients exercised a leaf and an empty branch, rejected a negative nested natural without changing the output, recovered on the next call, and checked ownership of the children. These are four field positions, separate from recursive function or callback arguments.
+
 ## Borrowed callbacks and returned closures
 
 The [direct-call receipt](direct-callable-sites.json) verifies two different operations: passing a callback borrowed for the duration of a call, and receiving an owned closure that the consumer can invoke and dispose. The eleven consumer profiles cover JavaScript and TypeScript in Node, browser JavaScript, React, browser workers, C#, Java, Kotlin, Rust, Ruby and Python. Both Lean author routes are exercised. The public callers and results match the earlier release, including a strict TypeScript client compiled and run again after installation by name.
@@ -779,6 +781,14 @@ The independent installer resolves the component in an empty Maven project, comp
 
 ```sh
 node scripts/replay-candidate-jvm-recursive.mjs --install-control "$EARLIER_PRODUCT" "$scratch/jvm-control.json"
+```
+
+The [repaired Java/Kotlin build](https://github.com/seanmorris/lean-bridge/actions/runs/49041337721/job/150848223931) and [independent Maven installs](jvm-recursive-installs.json) verify **24 cases**: 16 recursive function and callback positions, and eight nested-alias callback positions. The JAR and POM from each route matched its historical counterpart byte-for-byte. In a JRE without a compiler, the original Java client passed 661 recursive checks and the Kotlin client passed 658, both before and after relocation. Their structured-value suites also reproduced 257,978 and 177,270 checks respectively. Both compilers rejected the invalid alias callback at its original source location.
+
+```sh
+node scripts/replay-candidate-jvm-recursive.mjs --install-repaired \
+  f52e24c246538d4bb70c0d1b602bf8166332c32e 49041337721 150848223931 \
+  "$PRODUCT" "$scratch/jvm-repaired.json"
 ```
 
 ## Java and Kotlin host workers

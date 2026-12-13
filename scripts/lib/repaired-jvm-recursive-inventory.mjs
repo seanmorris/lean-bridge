@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {sha256} from "../../src/capsule/node.mjs";
 import {jvmRecursiveCallableRejections} from "../../tests/helpers/jvm-recursive-callable-types.mjs";
+import {nativeRecursiveCallableExports,nativeRecursiveCallableArities} from "../../tests/helpers/native-recursive-callable-fixture.mjs";
+import {checkRecursiveJvmBuilds} from "./repaired-jvm-recursive-builds.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {addJvmRecursiveCells,addJvmNestedAliasCells} from "./candidate-jvm-recursive-cells.mjs";
 import {checkRepairedMavenResolution} from "./repaired-jvm-resolution.mjs";
 import {recursiveJvmRuntimeImage} from "./repaired-jvm-recursive-installs.mjs";
@@ -43,4 +46,26 @@ export async function recursiveJvmInstallerControl(){
 	const ledger=JSON.parse(await read(base+"ledger.json")),exact=new Map();
 	assert.equal(addJvmRecursiveCells(exact,ledger,n=>files[n]),16);assert.equal(addJvmNestedAliasCells(exact,ledger,n=>files[n]),8);
 	return {routes,old,ids:[...exact.keys()]};
+}
+export async function repairedRecursiveJvmPositions(r,occupied){
+	const {routes,old,ids}=await recursiveJvmInstallerControl(),roots=new Set(),uploads=[
+		[16645043741,52710888,"sha256:73fd23b37a34c33dc13ad01dcb6891a0fde9c9b29aab83c0d66703352b8427d8"],
+		[16645113312,52968903,"sha256:9ce53234d4ebb905bec316d338cd21d0ff01f2943324343f042c13e22ed01861"]
+	];
+	assert.deepEqual([r.schemaVersion,r.scope,r.candidate,r.verifier,r.run,r.job,r.attempt,r.log,r.inputs,r.reviewSha],
+		[1,"repaired-installed-recursive-jvm",workshopPackageProduct,"f52e24c246538d4bb70c0d1b602bf8166332c32e",49041337721,150848223931,1,"96e34d65973849ed64f87f4a1b534d428b0585ea16d849b79dd957c5f84eeabb",old.inputs,old.reviewSha]);
+	checkRecursiveJvmInstalls(r.routes);
+	for(const [i,row] of r.routes.entries()){
+		const config={schemaVersion:1,modules:["Structured"],targets:{maven:{name:"org.leanbridge:structured",version:"1.0.0"}},...i?{}:{exports:nativeRecursiveCallableExports,arities:nativeRecursiveCallableArities}};
+		checkRecursiveJvmBuilds(row.captures,row,old,config,roots);
+		assert.deepEqual([row.upload,row.bytes,row.digest],uploads[i]);
+		for(const key of ["route","tree","binding","runtime","model","pom","archive","manifest","receipt","callers","aliases","installs"])
+			assert.deepEqual(row[key],routes[i][key],key);
+		assert.notEqual(row.comparison,routes[i].comparison);
+	}
+	assert.equal(roots.size,8);for(const id of ids)assert.ok(!occupied.has(id),id);return ids;
+}
+export async function installedRecursiveJvmInventory(raw,occupied){
+	assert.equal(sha256(raw),"64d8719c2df7ceaf223c966bf70e343adc6dad88ae338114de0e283a75208825");
+	return repairedRecursiveJvmPositions(JSON.parse(raw),occupied);
 }
