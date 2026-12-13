@@ -20,6 +20,8 @@ const refs={
 	"values-wit-recursive-field":["recursive-field","67847b78a95b10128b9946b989c74ccf9336647eaf4f9de104295ae87a513b1d"],
 };
 export const installedWitSitePins={
+	"values-wit-fin-callback":{stem:"fin-callback",control:"3b6e3fb5f1d92ad9576acc674e60f4a10e6e651aac3c4108fa0367051f20e321",receipt:"ec1e47fde12396e1198d9c24afc9667b664232afef292dfeafbbaad065921687",
+		hosted:{run:49043546422,job:150855362286,attempt:1,upload:16646486628,bytes:118879580,digest:"sha256:dc38d23b77f9dd8ed477419402143a198d3c7ea2e5690d451a2238fd7dd76684",log:"cd7df9aa79f69705c1faccf0667f881a9a2e7573390b41374bd70092464c007c"}},
 	"values-wit-subtype-callback":{stem:"subtype-callback",control:"bff919802f92ef99d380cb29dffa189acf60c1e392c886f252bfdb803bfe1aad",receipt:"928770b0eb2ed670f8b9f6690c260ce89a61919be3a8a3b1918797a7d0459e73",
 		hosted:{run:49042907425,job:150853330339,attempt:1,upload:16646356328,bytes:119041922,digest:"sha256:1546627fdf811bf3e48ef369bc5007c499197ec7ccded8811e9b179d1ad60e95",log:"bfe1168b5253bd2b6dfb2ea3523517aedf5704af4c14bcaec94a0a59bd9735e1"}},
 	"values-wit-fin-field":{stem:"fin-field",control:"36997dca089260e4e9d25c52d57e14820eef343fb6292a863669e3f0a6e49071",receipt:"993ad5a7315ec97805ab92c11c9e07b5f222610a703bbe739ea79d6a9a893612",

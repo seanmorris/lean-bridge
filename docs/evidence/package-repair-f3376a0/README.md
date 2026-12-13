@@ -565,6 +565,8 @@ The [repaired fixed-Fin build](https://github.com/seanmorris/lean-bridge/actions
 
 The [bounded record-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49041338255/job/150848225559) and [fresh Wasmtime installs](wit-sites-fin-field.json) verify two field positions. Both author routes produced `fin-record-ok:2056` in all three installation stages, including after replacing the old SDK path.
 
+The [bounded callback-input build](https://github.com/seanmorris/lean-bridge/actions/runs/49043546422/job/150855362286) and [installed Wasmtime results](wit-sites-fin-callback.json) reproduce the [original client control](wit-fin-callback-install-control.json): 18 checks per installation stage on each author route. This covers the two callback **parameter** positions; it does not cover bounded values returned by a callback.
+
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.
 
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
