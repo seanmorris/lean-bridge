@@ -159,12 +159,16 @@ export const runFinContainerEdgeDotnet = async context => {
  * @param options.command - Explicit trusted .NET host.
  * @param options.receiptKind - Optional non-default package receipt kind.
  * @param options.receiptSchemaVersion - Optional non-default receipt schema.
+ * @param options.additionalSources - Additional explicit C# compilation units supplied by a verified public fixture.
  */
 export const installFinContainerEdgeDotnet = async options => {
 	const { root, archive, archiveSha256, command: selected
 		, receiptKind, receiptSchemaVersion } = options;
 	assert.equal(await realpath(root), resolve(root));
 	assert.deepEqual(await nativeArtifactPaths(root), ["consumer.cs"], "fresh .NET consumer directory required");
+	const additionalSources = options.additionalSources ?? {}, names = Object.keys(additionalSources).sort();
+	for(const name of names) assert.match(name, /^[A-Za-z][A-Za-z0-9_]*\.cs$/u);
+	assert.equal(new Set(["consumer.cs", ...names.map(n => n.toLowerCase())]).size, names.length + 1);
 	const bytes = await readFile(archive), original = inspectFinContainerEdgeDotnetArchive(bytes, archiveSha256, {
 		...(receiptKind === undefined ? {} : { kind: receiptKind })
 		, ...(receiptSchemaVersion === undefined ? {} : { schemaVersion: receiptSchemaVersion })
@@ -178,7 +182,8 @@ export const installFinContainerEdgeDotnet = async options => {
 	const project = `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><UseAppHost>false</UseAppHost><NuGetAudit>false</NuGetAudit><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultItems>false</EnableDefaultItems><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="consumer.cs"/><PackageReference Include="${receipt.name}" Version="[${receipt.version}]"/></ItemGroup></Project>`;
 	const contents = {
 		"consumer.cs": await readFile(join(root, "consumer.cs"))
-		, "Consumer.csproj": project
+		, ...additionalSources
+		, "Consumer.csproj": project.replace("<PackageReference", names.map(n => '<Compile Include="' + n + '"/>').join("") + "<PackageReference")
 		, "NuGet.Config": '<configuration><packageSources><clear/><add key="prepared" value="feed"/></packageSources><fallbackPackageFolders><clear/></fallbackPackageFolders></configuration>'
 		, "global.json": canonicalJson({ sdk: { version: sdk.version, rollForward: "disable", allowPrerelease: false } })
 		, [`feed/${archiveName}`]: bytes };

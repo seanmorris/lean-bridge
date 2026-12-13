@@ -5,16 +5,18 @@ import {checkUploadEvent} from "./candidate-actions-upload.mjs";
 import {nugetRecursiveRoutes} from "./candidate-dotnet-recursive.mjs";
 import {checkInstalledSuiteOrigin} from "./candidate-installed-origin.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const recursiveNugetOrigin={verifier:"d3eb019da3281e9f44bf622bfd8c89e7ce4d3a0b",run:48241332170,job:148088858380};
+export const repairedRecursiveNugetOrigin={verifier:"716de5963abe80a60b5ca8d4a8f6617e4f578669",run:49049728309,job:150875617735};
 export const recursiveNugetInputDigest="efe0589871419a0a5658c169f283ce62d34efd606c676bfb6ea5572f5f3814e0";
-export const recursiveNugetUpload=route=>"nuget-recursive-"+route+"-"+corpusCandidate+"-"+recursiveNugetOrigin.verifier;
+export const recursiveNugetUpload=(route,repair=false)=>"nuget-recursive-"+route+"-"+(repair?workshopPackageProduct:corpusCandidate)+"-"+(repair?repairedRecursiveNugetOrigin:recursiveNugetOrigin).verifier;
 
-export function checkRecursiveNugetOrigin(route,run,job,a,events)
+export function checkRecursiveNugetOrigin(route,run,job,a,events,repair=false)
 {
 	assert.ok(nugetRecursiveRoutes.includes(route));
 	const suite="nuget-recursive-"+route,execution="Build both author routes twice and execute the original installed C# consumers";
-	const lane={...recursiveNugetOrigin,host:"nuget",only:suite,artifactPrefix:"",tag:"dotnet-recursive",workflow:"candidate-dotnet-recursive.yml",title:"Installed NuGet recursive and nested alias callbacks",requireSuccess:true,maxMiB:128,
+	const lane={...repair?repairedRecursiveNugetOrigin:recursiveNugetOrigin,host:"nuget",only:suite,artifactPrefix:"",tag:repair?"repaired-dotnet-recursive":"dotnet-recursive",...repair?{artifactProduct:workshopPackageProduct}:{},workflow:"candidate-dotnet-recursive.yml",title:"Installed NuGet recursive and nested alias callbacks",requireSuccess:true,maxMiB:128,
 		setup:["Check out the verifier","Check out the immutable candidate","Verify the isolated SDK before building either package","Install the pinned Lean and .NET toolchains","Check the recursive and alias controls"],
 		execution,uploadStep:"Retain "+route+" package and original NuGet reports"};
 	checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);

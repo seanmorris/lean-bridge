@@ -11,9 +11,14 @@ export DOTNET_MULTILEVEL_LOOKUP=0
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 ./dotnet --list-runtimes
-(cd installed && sha256sum --check --status ../app.sha256 && ../dotnet Consumer.dll && sha256sum --check --status ../app.sha256)
+run_app() {
+  sha256sum --check --status ../app.sha256
+  if [ "$#" -eq 0 ]; then ../dotnet Consumer.dll; else for mode do ../dotnet Consumer.dll "$mode"; done; fi
+  sha256sum --check --status ../app.sha256
+}
+(cd installed && run_app "$@")
 mv installed relocated
-(cd relocated && sha256sum --check --status ../app.sha256 && ../dotnet Consumer.dll && sha256sum --check --status ../app.sha256)`;
+(cd relocated && run_app "$@")`;
 /**
  * Recheck every deployed file before and after both executions, including after moving the application.
  *
@@ -24,10 +29,12 @@ mv installed relocated
  * @param options.version - Exact framework and hostfxr version.
  * @param options.image - Immutable local runtime image ID.
  * @param options.expected - Complete expected application output, including its newline.
+ * @param options.modes - Optional list of individual public client invocations, each in a fresh process.
  */
-export async function runIsolatedNugetDeployment({scratch,root,context,version,image,expected})
+export async function runIsolatedNugetDeployment({scratch,root,context,version,image,expected,modes=[]})
 {
 	assert.equal(version,"8.0.30");assert.match(image,/^sha256:[0-9a-f]{64}$/u);
+	assert.ok(Array.isArray(modes)&&modes.every(m=>/^[a-z]+$/u.test(m)));
 	assert.ok(expected.endsWith("\n"));await rename(join(root,"out"),join(scratch,"installed"));await rm(root,{recursive: true});
 	await writeFile(join(scratch,"app.sha256"),Object.entries(context.outputs).map(([p,v])=>v.sha256+"  "+p+"\n").join(""),{flag: "wx"});
 	const tar=join(scratch,"deployment.tar");execFileSync("tar",["-cf",tar,"-C",scratch,"installed","app.sha256","-C",dirname(context.command),"dotnet","host/fxr/"+version,"shared/Microsoft.NETCore.App/"+version]);
@@ -36,7 +43,7 @@ export async function runIsolatedNugetDeployment({scratch,root,context,version,i
 	{
 		const affinity=process.env.LEAN_BRIDGE_REPLAY_CPU;
 		if(affinity!==undefined)assert.match(affinity,/^\d+$/u);
-		const output=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...affinity?["--cpuset-cpus="+affinity]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec",runApplication],{encoding: "utf8",timeout: 240000,maxBuffer: 1<<20,stdio: [fd.fd,"pipe","pipe"]});
+		const output=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...affinity?["--cpuset-cpus="+affinity]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec",runApplication,"nuget-consumer",...modes],{encoding: "utf8",timeout: 240000,maxBuffer: 1<<20,stdio: [fd.fd,"pipe","pipe"]});
 		const framework="Microsoft.NETCore.App "+version+" [/tmp/shared/Microsoft.NETCore.App]\n";
 		assert.equal(output,framework+expected+expected);
 		const calls=output.slice(framework.length);return {first:calls.slice(0,expected.length),relocated:calls.slice(expected.length)};

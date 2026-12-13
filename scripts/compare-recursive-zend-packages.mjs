@@ -1,4 +1,4 @@
-/** Compare every shipped file in both exact recursive Zend publications (and both hosted builds per route). */
+/** Compare every shipped file in both publications of a recursive or nullable PHP-Wasm release. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -7,8 +7,11 @@ import {readClosedPackageTarGz} from "../tests/helpers/closed-package-tar.mjs";
 import {readClosedPackageZip} from "../tests/helpers/closed-package-zip.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
-const [out,...extra]=process.argv.slice(2);assert.ok(out&&!extra.length);
-const uploads=[
+const [out,...extra]=process.argv.slice(2),nullable=extra[0]==="--php-null";assert.ok(out);assert.deepEqual(extra,nullable?["--php-null"]:[]);
+const uploads=nullable?[
+	{run:48154452221,id:16214773116,bytes:4857950,digest:"sha256:0946a82ff7c99e9fb243b0f5cc2d26504ccf1155d7480076a9f2704f5329a647",comparison:"fb3639ada9a3e61e0cef59c6bf408fad7ba9915d0b046c35c2e17c4fe9f4174e"},
+	{run:49048156323,id:16649120928,bytes:4862018,digest:"sha256:5ee663bcc0ca25e07f60d6386fe48dca56cf635b0c6496e56cfff9cb5f9c9d61",comparison:"e609e72da6e177f868261b66cebbc5d4d82f0fac99dad97b4f69b8e355f6aa2d"}
+]:[
 	{run:48249962889,id:16259001986,bytes:17469882,digest:"sha256:a9dccdbb25d30d6d97619d7159589620dd22764d1b1838a014ffde27aefaccb4",comparison:"2a04b5d6f58f34f551da9ef0d7d386933eb4a18a62a23c58ee24a4d25d7ee24b"},
 	{run:49039832605,id:16645470481,bytes:17478918,digest:"sha256:96909f9d3c051f821058472b49caaf8d0c2f7ee7b755b8711806dfbffed295ba",comparison:"3f18fa68379201acd2696e44d8c57cf94edf1dd0a07b792b2ddb1c5b3bbad1bf"}
 ];
@@ -17,7 +20,16 @@ for(const pin of uploads){
 	const a=JSON.parse(corpusApi("artifacts/"+pin.id));assert.deepEqual([a.workflow_run.id,a.id,a.size_in_bytes,a.digest],[pin.run,pin.id,pin.bytes,pin.digest]);
 	sets.push(await withBoundedCandidateArchive(a,null,64,async dir=>{
 		const c=await readFile(join(dir,"comparison.json"));assert.equal(sha256(c),pin.comparison);
-		const rows={};for(const row of JSON.parse(c).rows){
+		const comparison=JSON.parse(c),rows={};
+		if(nullable){
+			assert.deepEqual(comparison.records.map(b=>b.pass),["first","second"]);const [one,two]=comparison.records;assert.deepEqual(one.facts,two.facts);
+			for(const fact of one.facts){
+				const files={};for(const {role,artifacts} of fact.packages){assert.equal(artifacts.length,1);const [a]=artifacts,b=await readFile(join(dir,"packages",fact.route,a.path));
+					assert.deepEqual([b.length,sha256(b)],[a.bytes,a.sha256]);files[role]=role==="api"?readClosedPackageZip(b):readClosedPackageTarGz(b,{root:"package",maxInput:24<<20,maxBytes:72<<20});
+				}rows[fact.route]=files;
+			}return rows;
+		}
+		for(const row of comparison.rows){
 			const files={};for(const [role,pkg] of Object.entries(row.packages)){
 				const path=pass=>join(dir,pass,row.path,"handoff",pkg.archive.path),a=await readFile(path("first")),b=await readFile(path("second"));
 				assert.deepEqual(a,b);assert.deepEqual([sha256(a),a.length],[pkg.archive.sha256,pkg.archive.bytes]);
@@ -57,5 +69,5 @@ for(const route of ["ordinary-source","reviewed-ir"]){
 	}
 	rows[route]=row;
 }
-const output=canonicalJson({schemaVersion:1,scope:"recursive-zend-package-byte-comparison",uploads,rows});
-await writeFile(out,output,{flag:"wx"});console.log("Compared recursive Zend originals: "+sha256(output));
+const output=canonicalJson({schemaVersion:1,scope:nullable?"php-null-package-byte-comparison":"recursive-zend-package-byte-comparison",uploads,rows});
+await writeFile(out,output,{flag:"wx"});console.log("Compared "+(nullable?"nullable":"recursive")+" Zend originals: "+sha256(output));

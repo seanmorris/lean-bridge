@@ -789,6 +789,18 @@ node scripts/reinstall-native-tariff-fields.mjs --repair "$scratch/native-functi
 
 The [repaired Tariff field receipt](native-tariff-fields.json) qualifies 30 additional positions. For both independent builds, a separate consumer installed each of the six SDKs and linked the field caller with CMake and pkg-config. The same binaries still found the intended libraries and produced the expected output after moving the SDK and after putting a different SDK at its old path. Repeating a build, linker or move does not add positions.
 
+## Recursive C# values and nested aliases
+
+The [C# job](https://github.com/seanmorris/lean-bridge/actions/runs/49049728309/job/150875617735) builds the ordinary and reviewed Lean projects twice with caching disabled. Its original application exercises recursive inputs, outputs and callbacks, distinguishes a nested alias from its plain counterpart, and compiles ten invalid C# programs to check that the installed DLL rejects them. A recursive field is a different case; this batch does not cover it.
+
+The independent consumer requests only `Lean.Structured` version 1.0.0 from an offline NuGet feed. It checks the resolved assembly and four native libraries, removes the project and package cache, then runs the deployed application in an SDK-free container before and after moving it. The [historical installer control](nuget-recursive-install-control.json) recorded 15 recursive public checks, five cold-start checks and 274,237 acyclic checks at each location on each route. It does not count as current-product evidence.
+
+```sh
+node scripts/replay-candidate-dotnet-recursive.mjs "$PRODUCT" "$scratch/nuget-recursive.json" --repair
+```
+
+Set `LEAN_BRIDGE_DOTNET` to the .NET 8.0.424 host and `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the pinned runtime image used by the control. To reproduce the historical control, select the `226b7fe8` checkout, pass `--control` instead, and use a fresh output file.
+
 ## Recursive Java and Kotlin callbacks
 
 The separate recursive Maven job builds the original ordinary and reviewed authors twice at distinct paths on the repaired product. Run its fixture checks from that product checkout:
@@ -964,6 +976,8 @@ node scripts/replay-candidate-php-host-null.mjs "$PRODUCT" php-wasm "$scratch/ph
 ```
 
 Use `--control` with the original `226b7fe8` checkout to exercise the same installers on the historical releases. The [PHP CLI control](php-native-null-control.json) recorded 215 checks per lexical caller; the [PHP-Wasm control](php-wasm-null-control.json) recorded 214 and verified the resolved npm package graph. A control or a completed build alone does not qualify the repaired packages.
+
+The [CLI installs](php-native-null.json) and [PHP-Wasm installs](php-wasm-null.json) qualify **20 cases**: parameters, results, fields and both callback directions on each author route and profile. Each caller matched its historical results. The [Wasm package comparison](php-wasm-null-package-delta.json) checks every archive member. Only the PHP-header digest in the component manifest changed, along with five files that embed the component identity. All 22 runtime files and the compiled extension were byte-identical on both routes. Reproduce the comparison with `node scripts/compare-recursive-zend-packages.mjs "$scratch/php-null-delta.json" --php-null`.
 
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
