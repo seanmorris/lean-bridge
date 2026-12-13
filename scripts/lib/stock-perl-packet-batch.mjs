@@ -19,6 +19,15 @@ export function unpackStockPerlPackets(raw,digest){
 	assert.equal(sha256(raw),digest);const plain=gunzipSync(raw,{maxOutputLength:5<<20}),r=JSON.parse(plain);assert.equal(plain.toString(),canonicalJson(r));return r;
 }
 export const packetRoutes=Object.keys(perlPacketPins).flatMap(s=>packetSpec.groups.map(r=>[s,r]));
+export const stockPacketControlPin="c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6";
+/** The stock installer checked each inventory against the payloads. CPAN bookkeeping files can be installation-specific. */
+export function compareStockPacketInstalls(control,installed){
+	assert.deepEqual([installed.suite,installed.route,installed.release,installed.entries,installed.image,installed.interpreters,installed.stock],
+		[control.suite,control.route,control.release,control.entries,control.image,control.interpreters,control.stock]);
+	const observations=client=>({...client,installs:client.installs.map(({files,...actual})=>{hex(files);return actual;})});
+	// Keep actual loaded library hashes even for locally compiled XS, as well as traces, rejections and recovery.
+	assert.deepEqual(observations(installed.client),observations(control.client));
+}
 const seenOnce=(s,v)=>{assert.ok(!s.has(v),"repeated CPAN evidence");s.add(v);};
 export async function checkPacketBatch(old,records,repair){
 	const ids=perlPacketReceiptKeys(old),pairs=records.groups;assert.deepEqual([records.scope,records.product],["verified-stock-perl-packet-applications",repair?workshopPackageProduct:corpusCandidate]);

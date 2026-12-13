@@ -5,7 +5,7 @@ import {sha256} from "../src/capsule/node.mjs";
 import {earlierPerlPackets} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 import {checkStockPacketApplication} from "../scripts/lib/stock-perl-packet-evidence.mjs";
 import {checkPacketPackageGraph} from "../scripts/lib/repaired-perl-packet-builds.mjs";
-import {checkPacketBatch,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
+import {checkPacketBatch,compareStockPacketInstalls,stockPacketControlPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
 test("stock packet clients must resolve both archives by component name and reuse the installed caller after the move",async()=>{
 	const read=p=>readFile(new URL("../"+p,import.meta.url)),old=await earlierPerlPackets(),ref=old.records.compounds["ordinary-source"];
 	const raw=await read("docs/evidence/package-repair-f3376a0/perl-packet-control-compounds-ordinary.json");
@@ -22,7 +22,7 @@ test("stock packet clients must resolve both archives by component name and reus
 });
 test("all six authenticated packet controls agree with their hosted callers and dependency graphs",async()=>{
 	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/perl-packet-stock-control.json.gz",import.meta.url));
-	const pin="c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6";
+	const pin=stockPacketControlPin;
 	const batch=unpackStockPerlPackets(raw,pin),old=await earlierPerlPackets();
 	assert.throws(()=>unpackStockPerlPackets(raw.subarray(0,-10),pin));
 	const truncated=raw.subarray(0,-10);assert.throws(()=>unpackStockPerlPackets(truncated,sha256(truncated)));
@@ -30,6 +30,9 @@ test("all six authenticated packet controls agree with their hosted callers and 
 	assert.equal(batch.groups.flatMap(g=>g.client.installs).length,48);
 	for(const g of batch.groups){
 		checkPacketPackageGraph(g.entries);
+		compareStockPacketInstalls(g,g);const copy=structuredClone(g);
+		copy.client.installs[1].files="1".repeat(64);compareStockPacketInstalls(g,copy);
+		copy.client.installs[1].traces.runtime.operation="other";assert.throws(()=>compareStockPacketInstalls(g,copy));
 		const broken=structuredClone(g.entries);broken.find(p=>p.role==="component").requires[0].version="wrong";assert.throws(()=>checkPacketPackageGraph(broken));
 		assert.throws(()=>checkPacketPackageGraph([g.entries[0],g.entries[0]]));
 	}

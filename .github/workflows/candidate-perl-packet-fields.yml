@@ -88,6 +88,7 @@ jobs:
             done
           done
       - name: Run both clean builds with prebuilt and XS-only consumers
+        id: packets
         timeout-minutes: 150
         run: |
           set -euo pipefail
@@ -99,6 +100,7 @@ jobs:
           if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
           node ../verifier/scripts/run-candidate-perl-packet-fields.mjs "$PWD" "$GITHUB_WORKSPACE/perl-packet-fields" "${mode[@]}"
       - name: Retain compounds ordinary-source handoffs and installations
+        if: ${{ !cancelled() && (steps.packets.outcome == 'success' || (steps.packets.outcome == 'failure' && hashFiles('perl-packet-fields/compounds/ordinary-source/group.json') != '')) }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-packet-fields-compounds-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -107,6 +109,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain compounds reviewed-ir handoffs and installations
+        if: ${{ !cancelled() && (steps.packets.outcome == 'success' || (steps.packets.outcome == 'failure' && hashFiles('perl-packet-fields/compounds/reviewed-ir/group.json') != '')) }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-packet-fields-compounds-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -115,6 +118,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain aliases ordinary-source handoffs and installations
+        if: ${{ !cancelled() && (steps.packets.outcome == 'success' || (steps.packets.outcome == 'failure' && hashFiles('perl-packet-fields/aliases/ordinary-source/group.json') != '')) }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-packet-fields-aliases-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -123,6 +127,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain aliases reviewed-ir handoffs and installations
+        if: ${{ !cancelled() && (steps.packets.outcome == 'success' || (steps.packets.outcome == 'failure' && hashFiles('perl-packet-fields/aliases/reviewed-ir/group.json') != '')) }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-packet-fields-aliases-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -131,6 +136,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain variants ordinary-source handoffs and installations
+        if: ${{ !cancelled() && (steps.packets.outcome == 'success' || (steps.packets.outcome == 'failure' && hashFiles('perl-packet-fields/variants/ordinary-source/group.json') != '')) }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-packet-fields-variants-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -139,6 +145,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain variants reviewed-ir handoffs and installations
+        if: ${{ !cancelled() && (steps.packets.outcome == 'success' || (steps.packets.outcome == 'failure' && hashFiles('perl-packet-fields/variants/reviewed-ir/group.json') != '')) }}
         uses: actions/upload-artifact@v7
         with:
           name: perl-packet-fields-variants-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
