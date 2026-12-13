@@ -549,7 +549,9 @@ done
 node scripts/archive-stock-recursive-envelope.mjs --control "$RUN_DIR" "$RUN_DIR/controls.json"
 ```
 
-After the [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49092805573/job/151012941334) succeeds, point `REPAIRED_CHECKOUT` at `f3376a0` and use a new `RUN_DIR`. Each command checks the original upload digest before opening either handoff. The final comparison checks the named package resolution, both producer runs and both relocated applications against the historical controls.
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49092805573/job/151012941334) and [independent stock installs](recursive-envelope-stock-installs.json) qualify **four recursive field cases**: `Envelope.tree` in .NET and native PHP on both author routes. Both clean builds on each route reproduced the original NuGet and Composer archives. The independent applications checked the empty and twelve-level trees, rejected a cycle, and recovered after moving the installation. The .NET receipt records each shipped assembly and native library separately from files built by the downstream application.
+
+To repeat the repaired check, point `REPAIRED_CHECKOUT` at `f3376a0` and use a new `RUN_DIR`. Each command checks the original upload digest before opening either handoff.
 
 ```sh
 for route in ordinary-source reviewed-ir; do

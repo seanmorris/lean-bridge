@@ -13,6 +13,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const stockEnvelopeRoutes=["ordinary-source","reviewed-ir"];
 export const stockEnvelopeControlPin="a07921272925261bdde6e7fdbb2fa537127a0057b398e3e294e0ab02ba72ff6a";
+export const stockEnvelopeRepairPin="e919c943eb8c4121d36a76c23180b605998a0db85cd3eb3fbed5c8c00c336f3a";
 const hash=v=>sha256(canonicalJson(v));
 const configs=["f955d274d2ca51d02d31efd1a4fee73c646a03739a662d9449a048f38b585dcf","af5ed77723694432b6d99d315a524c0555fdcb4168a54b383a7160c1cc498674"];
 const nativeImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
@@ -140,4 +141,10 @@ export function qualifyStockEnvelope(control,records,origin,occupied){
 	}
 	assert.equal(hash(groups),origin.comparison);assert.equal(roots.size,8);assert.equal(uploads.size,2);assert.equal(new Set(sites).size,4);
 	for(const id of sites)assert.ok(!occupied.has(id),"recursive field already credited: "+id);return sites;
+}
+export async function installedStockEnvelope(bytes,occupied){
+	const fresh=await bytes("recursive-envelope-stock-installs.json");assert.equal(sha256(fresh),stockEnvelopeRepairPin);
+	const r=JSON.parse(fresh);assert.equal(r.scope,"stock-recursive-envelope-installs");assert.equal(canonicalJson(r),fresh.toString());
+	const c=JSON.parse(await bytes("recursive-envelope-stock-controls.json")),ids=qualifyStockEnvelope(c,r.records,r.origin,occupied);
+	assert.deepEqual(r.sites,ids);return ids;
 }

@@ -2,11 +2,22 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {checkEnvelopeDeployment,checkStockEnvelopeCapture,checkStockEnvelopeControls,qualifyStockEnvelope} from "../scripts/lib/stock-recursive-envelope-evidence.mjs";
+import {checkEnvelopeDeployment,checkStockEnvelopeCapture,checkStockEnvelopeControls,qualifyStockEnvelope,stockEnvelopeRepairPin} from "../scripts/lib/stock-recursive-envelope-evidence.mjs";
 import {repairedEnvelopeOrigin} from "../scripts/lib/stock-recursive-envelope-origin.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 const bytes=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/recursive-envelope-stock-controls.json",import.meta.url));
 const controls=JSON.parse(bytes);
+
+test("repaired stock NuGet and native Composer qualify exactly four recursive fields after both builds and both local relocations",()=>{
+	const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/recursive-envelope-stock-installs.json",import.meta.url));
+	assert.equal(sha256(raw),stockEnvelopeRepairPin);const r=JSON.parse(raw);
+	const ids=qualifyStockEnvelope(controls,r.records,r.origin,new Set());assert.deepEqual(ids,r.sites);assert.equal(ids.length,4);
+	assert.throws(()=>qualifyStockEnvelope(controls,r.records,r.origin,new Set([ids[0]])),/already credited/);
+	for(const edit of [v=>{v.records[0].stock.dotnet.boundary.deployment["Consumer.pdb"].bytes++;},v=>{v.records[1].captures[1].author=v.records[0].captures[0].author;},
+		v=>{v.records[0].stock["php-native"].original.observations.relocated.weak.stdout="missing";},v=>{v.origin.uploads["ordinary-source"]=v.origin.uploads["reviewed-ir"];}]){
+		const bad=structuredClone(r);edit(bad);assert.throws(()=>qualifyStockEnvelope(controls,bad.records,bad.origin,new Set()));
+	}
+});
 
 test("recursive field controls bind the stock NuGet and Composer applications to the two historical archives",()=>{
 	assert.equal(sha256(bytes),"a07921272925261bdde6e7fdbb2fa537127a0057b398e3e294e0ab02ba72ff6a");
