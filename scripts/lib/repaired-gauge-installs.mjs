@@ -7,8 +7,9 @@ import {originalGaugeSdk,checkGaugeRebuild} from "./repaired-gauge-builds.mjs";
 import {nativeUnitImage} from "./repaired-native-unit-installs.mjs";
 import {stockNativeCompilers} from "./stock-native-compiler.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {repairedNativeHostVerifier} from "./repaired-native-host-verifier.mjs";
 const hash=v=>sha256(canonicalJson(v));
-export const gaugeRepairVerifier="7814a067b0991987244b1ef6c55212b5c4dd4a89";
+export const gaugeRepairVerifier=repairedNativeHostVerifier;
 export async function checkGaugeInstalls(producer,receipt){
 	const old=await originalGaugeSdk(),repair=producer.product===workshopPackageProduct;
 	if(!repair)assert.deepEqual(producer,old);

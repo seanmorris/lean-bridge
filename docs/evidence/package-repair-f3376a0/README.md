@@ -420,6 +420,17 @@ node scripts/reinstall-gauge-fields.mjs "$CONTROL" --control
 node scripts/reinstall-gauge-fields.mjs "$INSTALLS" --repair "$RUN_ID" "$JOB_ID" "$PRODUCER"
 ```
 
+### C and C++ host-worker callbacks
+
+The [C control](native-host-worker-c-install-control.json) and [C++ control](native-host-worker-cpp-install-control.json) install two SDKs, Workshop and Peer. The original clients use a host object as a callback argument and return value. Each client links Workshop first and then Peer first, using both pkg-config and CMake. The observations record which component libraries the loader selected before and after the installation moved, even with the old location reoccupied. These controls use the earlier release; they do not qualify a repaired package.
+
+Use the stock compiler image above and set `HOST` to `c` or `cpp`. Each repaired run covers one host and both author routes:
+
+```sh
+node scripts/reinstall-paired-host-workers.mjs "$HOST" "$CONTROL" --control
+node scripts/reinstall-paired-host-workers.mjs "$HOST" "$INSTALLS" --repair "$RUN_ID" "$JOB_ID" "$PRODUCER"
+```
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
