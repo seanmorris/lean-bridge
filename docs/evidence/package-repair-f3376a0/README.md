@@ -357,6 +357,8 @@ The [repaired optional-argument job](https://github.com/seanmorris/lean-bridge/a
 
 The [earlier dependent-bound installs](portable-dependent-install-control.json) checked 2,038 Python, 2,037 Ruby and 2,035 Rust outcomes per original caller, plus a boundary program on each route. These are historical controls, not repaired-product credit.
 
+For dependent bounds, the [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49074991066/job/150956822036) reproduced the three distributions on both author routes. The [independent installed callers](portable-dependent-installs.json) verified that the accepted range changes with the value of the earlier argument, before and after relocation. This qualifies six dependent signatures, separate from the six default-argument signatures above.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.

@@ -14,7 +14,9 @@ import {comparePortableInstalls} from "./successor-portable-checked-replay.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v)),routes=["ordinary-source","reviewed-ir"],hosts=["python","ruby","rust"],passes=["first","second"];
 const pins={defaults:{control:"be3dc723a664edaf834838780000c3dabe741d3cbe2ce4e91c62d08481a9c392",producer:"ba31e6eb6239dcad8810ec121d4f7179f530aefe94a360ef3d59ea8f4d223ed2",installs:"8d88417630046ca8f83bba985c860113a9eac64fdb5c48dfc7ae835a0add132b",
-	log:"b3ddf46b31fcc0f32560e91b6ec0bc983f7058c7b0d0c807752221567b697751",run:49074028842,job:150953832862,uploads:"f9da22d81845719d6d3d8097ad942c611d650e9c862db268283cd71978cd2304"}};
+	log:"b3ddf46b31fcc0f32560e91b6ec0bc983f7058c7b0d0c807752221567b697751",run:49074028842,job:150953832862,uploads:"f9da22d81845719d6d3d8097ad942c611d650e9c862db268283cd71978cd2304"},
+	dependent:{control:"133a16a98234fa2f17d0a005da928eabe362d5cb5d13ed34cca90530d27ffbe5",producer:"3f81dc957eed914b5d9ec58566a98e1a883130960fe218a917b2b1d21ed63ff4",installs:"2a14a96fd2cf76cdb8de13ca716843437819ce3d3e12ee6acd5f39e1136b2b11",
+	log:"170960745be70cd00318e35e3f663c57dae386cbf28d9d5e8b46a963f045d774",run:49074991066,job:150956822036,uploads:"33ee10b3b2e4a8f004287f9037e8234c4345db22225a7e86bb7ff69208c94d0a"}};
 export async function qualifyStockPortableSignature(suite,control,p,installs,origin,existing){
 	const old=await portableSignatureHistory(suite),defaults=suite==="defaults",roots=new Set(),groups={};
 	assert.deepEqual([p.schemaVersion,p.candidate,p.scope,p.contract,p.log,p.hosted],[1,workshopPackageProduct,"repaired-"+old.scope,old.contract,origin.log,origin.hosted]);

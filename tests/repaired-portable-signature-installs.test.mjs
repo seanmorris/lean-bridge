@@ -24,3 +24,13 @@ test("the dependent control covers all public bounds without qualifying a repair
 	const keys=await checkStockPortableSignatures("dependent",p,c.rows);assert.equal(keys.length,6);
 	const bad=structuredClone(c.rows);bad[0].applications[2].trials[0].observations[1].outputs.pop();await assert.rejects(checkStockPortableSignatures("dependent",p,bad));
 });
+test("dependent arguments must preserve the earlier value-sensitive bounds and the original resolver observations on each author route",async()=>{
+	const s="dependent",c=await get(s,"install-control"),p=await get(s,"producer"),r=await get(s,"installs"),pin={hosted:p.hosted,log:p.log};
+	const ids=await qualifyStockPortableSignature(s,c,p,r,pin,new Set());
+	assert.deepEqual(ids,["ordinary-source","reviewed-ir"].flatMap(route=>["python","ruby","rust"].map(h=>h+"/dependent/"+route+"/signature")));
+	for(const edit of [(v,t)=>v.contract=Object.create(null),(v,t)=>t.rows[1].applications[0].trials[1].observations[0].outputs.pop(),
+		(v,t)=>v.groups["reviewed-ir"].compilations[0].review=null,(v,t)=>delete t.rows[0].applications[2].trials[0].resolution.selected["dependentfin-1.0.0"]]){
+		const a=structuredClone(p),b=structuredClone(r);edit(a,b);await assert.rejects(qualifyStockPortableSignature(s,c,a,b,pin,new Set()));
+	}
+	await assert.rejects(installedPortableSignatures(bytes,new Set([ids[5]])),/already credited/u);
+});
