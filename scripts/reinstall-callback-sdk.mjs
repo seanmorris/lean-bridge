@@ -6,6 +6,11 @@ import {callbackBytes,callbackSdkMove} from "./lib/candidate-callback-sdk-move.m
 import {collectionOutput} from "./lib/native-value-loader-output.mjs";
 const [row,archive,caller]=await Promise.all(["row.json","sdk.tar.gz","caller"].map(file=>readFile(file)));
 const r=JSON.parse(row);let stock;
+if(r.unitCallback===true){
+	const expected={c:"c: canonical zero x5; nonzero and null rejected; declared error; recovered\n",cpp:"cpp: std::monostate x5; same exception; recovered\n"}[r.profile];
+	assert.ok(expected&&r.checks===5);assert.equal(callbackBytes(expected),r.stdout);
+	stock={normalize:out=>{assert.equal(out,expected);return out;}};
+}
 if(r.oracle)
 {
 	const header=await readFile("c-family.h");assert.equal(callbackBytes(header),r.oracle.header);

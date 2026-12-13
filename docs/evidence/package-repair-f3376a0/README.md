@@ -307,6 +307,18 @@ export LEAN_BRIDGE_MAVEN=/path/to/apache-maven-3.8.7/bin/mvn
 node scripts/replay-candidate-jvm-unit.mjs --repair "$MAVEN_ZIP" "$JDK_DIR" "$KOTLIN_HOME" "$NEW_JVM_RECEIPT"
 ```
 
+## Unit callback arguments in C and C++
+
+The [C](c-unit-installs.json) and [C++](cpp-unit-installs.json) installs qualify four callback-parameter cases on the two author routes. C received canonical zero five times and rejected invalid inputs; C++ received `std::monostate` five times and preserved exception identity. Both recovered after an error. These are dedicated Unit callers, not results inferred from a broader callback test.
+
+For each of the two builds, the consumer linked once with pkg-config and once with CMake. Each binary ran against the installed SDK, after it moved, and after the former path was occupied again. The checks verify the loaded library paths and digests on every run. They compare the release archives byte for byte, not separately compiled downstream executables across machines.
+
+```sh
+export LEAN_BRIDGE_NATIVE_REPLAY_IMAGE=sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6
+node scripts/reinstall-native-unit.mjs c "$NEW_C_RECEIPT"
+node scripts/reinstall-native-unit.mjs cpp "$NEW_CPP_RECEIPT"
+```
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
@@ -369,6 +381,8 @@ node scripts/reinstall-perl-recursive.mjs "$PRODUCER" "$HANDOFFS" "$PERL_BINS" "
 The same installer accepts the repaired handoffs. Recover them from its completed producer with `node scripts/replay-candidate-perl-recursive.mjs "$PRODUCT" "$PRODUCER" --repair "$RUN_ID" "$JOB_ID" --handoffs "$HANDOFFS"`. Both replays require the offline Linux consumer image recorded in the control, stock `cpanm`, and fresh directories. They run one ABI at a time.
 
 The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49070967501/job/150944181203) passed. Its [build receipt](perl-recursive-builds.json) binds the two cold builds on each route to the original component and runtime archives, Perl binding identity, ABI configurations and caller outcomes. The build receipt alone does not qualify the independent installations.
+
+The [independent repaired installs](perl-recursive-installs.json) also passed. Stock `cpanm` resolved the runtime when the application requested only `LeanBridge::Recursive`. Each of the 16 combinations (two routes, four Perl configurations, two XS modes) reproduced its original result after relocation. These qualify 12 positions: recursive arguments, results and both callback directions, plus the two alias callback directions on each route.
 
 ## Proof-valued results stop at the compiler
 

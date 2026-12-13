@@ -12,6 +12,12 @@ import {checkRecursivePerlCaptures} from "./repaired-perl-recursive-builds.mjs";
 const hash=x=>sha256(canonicalJson(x)),digest=x=>assert.match(x,/^[a-f0-9]{64}$/u);
 export const recursivePerlInstallControlPin="b71cd91d2438741c8833f83956e948290494a475817484a1310e8b1bc41a6f38";
 export const recursivePerlBuildPin="516a0203bef01e7ba777e43a81127137c6eb6557690be91d714f716f1ab2cbee";
+export async function installedRecursivePerl(bytes,existing){
+	const history=await bytes("../candidate-226b7fe8/perl-recursive.json");assert.equal(sha256(history),perlRecursiveHistoryPin);const old=JSON.parse(history);
+	const r=readRecursivePerlBuilds(await bytes("perl-recursive-builds.json"),old),before=await bytes("perl-recursive-install-control.json"),after=await bytes("perl-recursive-installs.json");
+	assert.equal(sha256(before),recursivePerlInstallControlPin);assert.equal(sha256(after),"4b1f939e94298e3de6f177d334548669c37d4cefff8dfc0c2d07d55d3880ebec");
+	return namedRecursivePerlPositions(old,JSON.parse(before),r,JSON.parse(after),existing);
+}
 /** Both archived cold builds and the 16 mode/ABI producer calls are a prerequisite, not independent install credit. */
 export function readRecursivePerlBuilds(raw,history){
 	assert.equal(sha256(raw),recursivePerlBuildPin);assert.equal(hash(history),perlRecursiveHistoryPin);
