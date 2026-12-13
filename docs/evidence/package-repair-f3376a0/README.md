@@ -536,6 +536,17 @@ The field test passes an empty tree and a twelve-level tree through `Recursive.e
 
 From the repaired checkout, run `node "$VERIFIER/scripts/run-candidate-recursive-envelope.mjs" . --preflight --repair` with `VERIFIER` pointing to this verifier checkout. It checks both author projects, the independently supplied binding IR and both consumer programs before compiling. The repaired producer then records two cache-disabled builds per author and runs both applications on each handoff. Preflight alone does not qualify either language's field cases.
 
+The [independent stock installs](recursive-envelope-stock-controls.json) show what a downstream application observed on the original release. Each .NET application requests only `Lean.Recursive`; each PHP application requests only `lean-bridge/recursive`. They repeat the calls after moving the application, without a Lean checkout or compiler. The NuGet restore hash is checked against the original `.nupkg`, and both PHP typing modes must agree. These controls establish the baseline for four field cases; they do not qualify the repaired packages.
+
+To repeat the controls, point `LEAN_BRIDGE_DOTNET` at the .NET 8.0.424 SDK executable and use the native and Composer replay images pinned above. Set `CONTROL_CHECKOUT` to the `226b7fe8` checkout and `RUN_DIR` to an empty directory. Run from the verifier checkout:
+
+```sh
+for route in ordinary-source reviewed-ir; do
+  node scripts/reinstall-recursive-envelope.mjs --control "$CONTROL_CHECKOUT" "$route" "$RUN_DIR/$route-stock.json"
+done
+node scripts/archive-stock-recursive-envelope.mjs --control "$RUN_DIR" "$RUN_DIR/controls.json"
+```
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.

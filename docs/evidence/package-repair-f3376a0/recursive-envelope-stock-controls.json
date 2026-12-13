@@ -1,0 +1,799 @@
+{
+  "records": [
+    {
+      "captures": [],
+      "comparison": "69a9c04fa11d531066ea87256f03157a992a6a2252be9a540e74c28b898cf6bf",
+      "control": "5626023c0b653cbb2adc2215990834419dceb2c729e6799ce847ab9e5fedf0d3",
+      "group": {
+        "bounds": {
+          "dotnet": "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820",
+          "php-native": "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "author:Recursive.lean": "897fa954a62ee01cdf51686ffcd8af7b2fde27ca77267740b66b092125af10d7",
+          "ordinary-source:recursive-dotnet-installed.cs": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+          "ordinary-source:recursive-php-installed.php": "f293c56e8f77e3c1e5a0f143ca71d3068d7bdccbd8c046302d3947d0c74dc0d7",
+          "reviewed-ir:recursive-dotnet-installed.cs": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+          "reviewed-ir:recursive-php-installed.php": "87a2a224e123903c9b3792a1ad0f57ebfbd7a6f39bbb312ef5ac493d88e8fe90",
+          "tests/fixtures/onboarding/npm-recursive/Recursive.lean": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+          "tests/fixtures/onboarding/npm-recursive/lakefile.toml": "b239924759d92c81602411eff6fed58516504a385e430b0d766d87c5f4f63fc7",
+          "tests/fixtures/onboarding/npm-recursive/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/structured-types/recursive-dotnet-installed.cs": "e53a08408d1df60a7844c601bb995cb0a6e853e613687c1c47054ae32487d0c7",
+          "tests/fixtures/structured-types/recursive-php-installed.php": "fe0e140089a68e394d93ed47a9501dcee4ed50bdb15d96d214d7a5b239ac317d",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/closed-package-zip.mjs": "c0195e5c1145f1a9b8bdcbbd5f55a1477886714e1633fd2593687fdb6e45bdcf",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/dotnet-graph-packages.mjs": "0a15525d8aa1664b58a35dd817a7b2a13924102fe7d654171a817b00c741659c",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/native-recursive-reviewed.mjs": "110c4cd45b95b3f0660cac0aae48f0db3af989b21e79fec83aa3baad75d3e439",
+          "tests/helpers/native-recursive-transport.mjs": "f6fa961b51501f6c287c614f351ad32746a3be82645517cd87d855e6fcbbc6eb",
+          "tests/helpers/php-graph-packages.mjs": "0c1eefc569a66bc9363482327d024c56eecab60da0b5cc56ed91bce2ba4c798f",
+          "tests/helpers/recursive-fixture.mjs": "18973bd78828c2bf98b3cf26191f2ff1b5d8fa32ab1d16dad31374b59a928dbb",
+          "verifier:Boundary.cs": "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820",
+          "verifier:boundary.php": "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+        },
+        "tools": {
+          "dotnet": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+          "php": {
+            "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "version": "8.3.6"
+          },
+          "sdk": "8.0.424"
+        },
+        "trials": [
+          {
+            "original": "611402f767c5f91a0d8577dbfcf9f0cc895502d28a1747e9183e7eab33683161",
+            "semantic": "be63a602a11c4bda9dc0cec0a627d8558c568f06584d6a4940daae1df0240bbd"
+          },
+          {
+            "original": "a8e861885af2e409787cc270cab06be2c6db24b627b111935a97eb44f817a4d1",
+            "semantic": "be63a602a11c4bda9dc0cec0a627d8558c568f06584d6a4940daae1df0240bbd"
+          }
+        ],
+        "verifier": "a2a4ff68a17610eaf4191b85b39765b8d8ea5f80"
+      },
+      "hosted": {
+        "attempt": 1,
+        "job": 148630762218,
+        "run": 48395529271
+      },
+      "log": "2aec5c7a6904957c4878275511b0b207a777cb8b1b3eef62072c01c81b8acdf7",
+      "observed": {
+        "dotnet": {
+          "archive": "9bdc1414f80feed0e4216a8e145a9db3a1606f16d988125ed314638337718d29",
+          "callers": [
+            "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+            "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820"
+          ],
+          "checks": 685,
+          "outputs": [
+            [
+              "recursive-dotnet-installed:685:256\n",
+              "recursive-dotnet-installed:685:256\n"
+            ],
+            [
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+            ]
+          ]
+        },
+        "php-native": {
+          "archive": "8e572a02ae89908cc54bb4fdf34bd2f8b7de633e95890ab27919fb03cd4001ed",
+          "callers": [
+            "f293c56e8f77e3c1e5a0f143ca71d3068d7bdccbd8c046302d3947d0c74dc0d7",
+            "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+          ],
+          "checks": 1457,
+          "outputs": [
+            [
+              "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n",
+              "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+            ],
+            [
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+            ]
+          ]
+        }
+      },
+      "packages": {
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.Recursive.dll": "f33d8496de3a60d146494468811cbc1fac601086ce9fc9e997281f782f6ef5f2"
+          },
+          "archive": "9bdc1414f80feed0e4216a8e145a9db3a1606f16d988125ed314638337718d29",
+          "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+          "fileSet": "d44281a751c9ebee53978d8c5ca64c4c2217f1f35e7683f2c4b64165f611b339",
+          "manifest": "37d97b664afcf62a813cc7a19f1749d3cfb75874390b74269de90baf3b219bce",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "php-native": {
+          "archive": "8e572a02ae89908cc54bb4fdf34bd2f8b7de633e95890ab27919fb03cd4001ed",
+          "composer": {
+            "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+            "artifact": {
+              "bytes": 51971659,
+              "path": "archives/lean-bridge-recursive-1.0.0-linux-x86_64.zip",
+              "sha256": "8e572a02ae89908cc54bb4fdf34bd2f8b7de633e95890ab27919fb03cd4001ed"
+            },
+            "binding": "1c5bbdf9fe40c26f01add6051ffd23669924074eab452d03cdefbea6f18e3bd2",
+            "compiler": {
+              "artifacts.json": "3bb7900ad215c8a205486f55c24cbdfcecb9b2993b98d8b2ad048535fcb4ab0e",
+              "binding-ir.json": "d87dd82fb91e43611bc0dbf7f17f34b813a471b4a93ff165f2f7facb83171afa",
+              "generated.lean": "f94fac086fb19d33661ab8e137bf7ec52a1595c0247855de3dac5bdbcda57a97",
+              "metadata.json": "505fd479c841601c1fac82e8561d685e25ebe9cbff3f31eab3180fe0275d5b9a",
+              "model.json": "e57d43f0730112284fc9d341cc1e49ba58e265c7d580dbb456d224d70f253994",
+              "native-component.json": "98022cc1658d24f99950c3ee92c4e5b785588f08deeb41ce3e368b412bdaf192"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "b3fae0fcbe0a9844ae2fb5d1141114911983ef4484deaa06d59cdbc8c803152c",
+            "fileSet": "d6ff71387e1d17442aeeb1668a3ca5456e78bece81e6048e24ed2540bead4a64",
+            "libs": {
+              "native/linux-x64/libcomponent_715ae96a00c066a4ae1e.so": {
+                "bytes": 2051456,
+                "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "native/linux-x64/librecursive.so": {
+                "bytes": 228952,
+                "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+              }
+            },
+            "manifest": "c60dadc6dc904a6ba3f74fdb638601b0e71350e391977505e21301b4f7a16bd9",
+            "model": "e57d43f0730112284fc9d341cc1e49ba58e265c7d580dbb456d224d70f253994",
+            "receipt": "788b029829be7188767267c7d7043414c11d11ba57077b0c74ec899781a69e44",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "a0e926dcea6e973d7dccfb30f26e2f89aa5e79a9ac3bc26ace0d85a6edc7ff2a"
+          },
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "phpImage": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "release": {
+        "archives": {
+          "nuget": [
+            {
+              "bytes": 52006542,
+              "path": "archives/Lean.Recursive.1.0.0.nupkg",
+              "sha256": "9bdc1414f80feed0e4216a8e145a9db3a1606f16d988125ed314638337718d29"
+            }
+          ],
+          "php-native": [
+            {
+              "bytes": 51971659,
+              "path": "archives/lean-bridge-recursive-1.0.0-linux-x86_64.zip",
+              "sha256": "8e572a02ae89908cc54bb4fdf34bd2f8b7de633e95890ab27919fb03cd4001ed"
+            }
+          ]
+        },
+        "binding": "1c5bbdf9fe40c26f01add6051ffd23669924074eab452d03cdefbea6f18e3bd2",
+        "contract": {
+          "sites": [
+            {
+              "declaration": "lean:Recursive.envelope",
+              "member": "tree",
+              "position": "field",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive"
+            }
+          ],
+          "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+        },
+        "model": "e57d43f0730112284fc9d341cc1e49ba58e265c7d580dbb456d224d70f253994",
+        "receipt": "788b029829be7188767267c7d7043414c11d11ba57077b0c74ec899781a69e44",
+        "sourceTree": "a0e926dcea6e973d7dccfb30f26e2f89aa5e79a9ac3bc26ace0d85a6edc7ff2a"
+      },
+      "route": "ordinary-source",
+      "scope": "stock-installed-recursive-envelope",
+      "stock": {
+        "dotnet": {
+          "boundary": {
+            "api": "f33d8496de3a60d146494468811cbc1fac601086ce9fc9e997281f782f6ef5f2",
+            "archive": "9bdc1414f80feed0e4216a8e145a9db3a1606f16d988125ed314638337718d29",
+            "caller": "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820",
+            "deployed": "00975f02e8fe3171e14f8bee504f967a8f8463e10faaf0384cba4a406c0adca1",
+            "files": "d44281a751c9ebee53978d8c5ca64c4c2217f1f35e7683f2c4b64165f611b339",
+            "first": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+                "bytes": 2051456,
+                "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "runtimes/linux-x64/native/librecursive.so": {
+                "bytes": 228952,
+                "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+              }
+            },
+            "receipt": "37d97b664afcf62a813cc7a19f1749d3cfb75874390b74269de90baf3b219bce",
+            "relocated": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+            "resolved": {
+              "archiveSha512": "+vG6Y0l7eqTe7dGBvtRQme04Fl7uH9APhJ2rqyZYQ4KAzbTiHBRc8ZtWzVhh8Dx/hxftiiCpHS1lqh5+WjmB0w==",
+              "compile": "lib/net8.0/LeanBridge.Recursive.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "Lean.Recursive": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "Lean.Recursive/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Recursive.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          },
+          "original": {
+            "api": "f33d8496de3a60d146494468811cbc1fac601086ce9fc9e997281f782f6ef5f2",
+            "archive": "9bdc1414f80feed0e4216a8e145a9db3a1606f16d988125ed314638337718d29",
+            "caller": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+            "deployed": "4af9f7a212a33a412ceff8304e2abd236131a491b34c8aad84a8d0feb25de0ee",
+            "files": "d44281a751c9ebee53978d8c5ca64c4c2217f1f35e7683f2c4b64165f611b339",
+            "first": "recursive-dotnet-installed:685:256\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+                "bytes": 2051456,
+                "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "runtimes/linux-x64/native/librecursive.so": {
+                "bytes": 228952,
+                "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+              }
+            },
+            "receipt": "37d97b664afcf62a813cc7a19f1749d3cfb75874390b74269de90baf3b219bce",
+            "relocated": "recursive-dotnet-installed:685:256\n",
+            "resolved": {
+              "archiveSha512": "+vG6Y0l7eqTe7dGBvtRQme04Fl7uH9APhJ2rqyZYQ4KAzbTiHBRc8ZtWzVhh8Dx/hxftiiCpHS1lqh5+WjmB0w==",
+              "compile": "lib/net8.0/LeanBridge.Recursive.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "Lean.Recursive": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "Lean.Recursive/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Recursive.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          }
+        },
+        "php-native": {
+          "boundary": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                },
+                "weak": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                },
+                "weak": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "sources": {
+              "strict": "c83d8fcc085fc59dbabe991f03532a6b9d8b76fdee143f153463ba99c9fe4463",
+              "weak": "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+            }
+          },
+          "original": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                },
+                "weak": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                },
+                "weak": {
+                  "api": "6af985f4a0b5e495cce87c1cb18524cd04717a4996a0d2dbe4551adc8fa393e3",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "sources": {
+              "strict": "4e32fb12da1392598a85ddb5cf3965fba75667fd53eeafb9559e0fdd35bfb1cf",
+              "weak": "f293c56e8f77e3c1e5a0f143ca71d3068d7bdccbd8c046302d3947d0c74dc0d7"
+            }
+          }
+        }
+      },
+      "upload": {
+        "bytes": 209409809,
+        "digest": "sha256:612fe3ff32b4b4bdb4c91ae72ee102b7d4872aa1ccb82ebf3d140aacce1ba446",
+        "id": 16331182545
+      },
+      "verifier": "a2a4ff68a17610eaf4191b85b39765b8d8ea5f80"
+    },
+    {
+      "captures": [],
+      "comparison": "69a9c04fa11d531066ea87256f03157a992a6a2252be9a540e74c28b898cf6bf",
+      "control": "5626023c0b653cbb2adc2215990834419dceb2c729e6799ce847ab9e5fedf0d3",
+      "group": {
+        "bounds": {
+          "dotnet": "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820",
+          "php-native": "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "author:Recursive.lean": "897fa954a62ee01cdf51686ffcd8af7b2fde27ca77267740b66b092125af10d7",
+          "ordinary-source:recursive-dotnet-installed.cs": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+          "ordinary-source:recursive-php-installed.php": "f293c56e8f77e3c1e5a0f143ca71d3068d7bdccbd8c046302d3947d0c74dc0d7",
+          "reviewed-ir:recursive-dotnet-installed.cs": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+          "reviewed-ir:recursive-php-installed.php": "87a2a224e123903c9b3792a1ad0f57ebfbd7a6f39bbb312ef5ac493d88e8fe90",
+          "tests/fixtures/onboarding/npm-recursive/Recursive.lean": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+          "tests/fixtures/onboarding/npm-recursive/lakefile.toml": "b239924759d92c81602411eff6fed58516504a385e430b0d766d87c5f4f63fc7",
+          "tests/fixtures/onboarding/npm-recursive/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/structured-types/recursive-dotnet-installed.cs": "e53a08408d1df60a7844c601bb995cb0a6e853e613687c1c47054ae32487d0c7",
+          "tests/fixtures/structured-types/recursive-php-installed.php": "fe0e140089a68e394d93ed47a9501dcee4ed50bdb15d96d214d7a5b239ac317d",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/closed-package-zip.mjs": "c0195e5c1145f1a9b8bdcbbd5f55a1477886714e1633fd2593687fdb6e45bdcf",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/dotnet-graph-packages.mjs": "0a15525d8aa1664b58a35dd817a7b2a13924102fe7d654171a817b00c741659c",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/native-recursive-reviewed.mjs": "110c4cd45b95b3f0660cac0aae48f0db3af989b21e79fec83aa3baad75d3e439",
+          "tests/helpers/native-recursive-transport.mjs": "f6fa961b51501f6c287c614f351ad32746a3be82645517cd87d855e6fcbbc6eb",
+          "tests/helpers/php-graph-packages.mjs": "0c1eefc569a66bc9363482327d024c56eecab60da0b5cc56ed91bce2ba4c798f",
+          "tests/helpers/recursive-fixture.mjs": "18973bd78828c2bf98b3cf26191f2ff1b5d8fa32ab1d16dad31374b59a928dbb",
+          "verifier:Boundary.cs": "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820",
+          "verifier:boundary.php": "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+        },
+        "tools": {
+          "dotnet": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+          "php": {
+            "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "composerVersion": "Composer version 2.7.1 2024-02-09 15:26:28",
+            "php": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "version": "8.3.6"
+          },
+          "sdk": "8.0.424"
+        },
+        "trials": [
+          {
+            "original": "e26ea3e29ca7223d5f045ee83436159abc5611840f81b79f4ce8e2c21870ee4f",
+            "semantic": "24f774f6bd67c422411d0c1ef34485a1609c88d4695c498f2d5d01dc69941a0b"
+          },
+          {
+            "original": "50320f7c667c661cb2c546420d6c3a6c8b54124c0af64c668bcc8ebff00850da",
+            "semantic": "24f774f6bd67c422411d0c1ef34485a1609c88d4695c498f2d5d01dc69941a0b"
+          }
+        ],
+        "verifier": "a2a4ff68a17610eaf4191b85b39765b8d8ea5f80"
+      },
+      "hosted": {
+        "attempt": 1,
+        "job": 148630762218,
+        "run": 48395529271
+      },
+      "log": "2aec5c7a6904957c4878275511b0b207a777cb8b1b3eef62072c01c81b8acdf7",
+      "observed": {
+        "dotnet": {
+          "archive": "d7eaace1153b2f6b85ba02eccbc4e79c8c55fc07ce3be063ee7409257e0e1c2a",
+          "callers": [
+            "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+            "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820"
+          ],
+          "checks": 685,
+          "outputs": [
+            [
+              "recursive-dotnet-installed:685:256\n",
+              "recursive-dotnet-installed:685:256\n"
+            ],
+            [
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+            ]
+          ]
+        },
+        "php-native": {
+          "archive": "ad2022e1f4c649de90794406069b926de7de246857853e3ba5575a8506c1eaa1",
+          "callers": [
+            "87a2a224e123903c9b3792a1ad0f57ebfbd7a6f39bbb312ef5ac493d88e8fe90",
+            "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+          ],
+          "checks": 1457,
+          "outputs": [
+            [
+              "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n",
+              "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+            ],
+            [
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+              "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+            ]
+          ]
+        }
+      },
+      "packages": {
+        "nuget": {
+          "api": {
+            "lib/net8.0/LeanBridge.Recursive.dll": "385971ec81552397a0a160a3d69f67943afa31d97841d281322f1cf82f7ed859"
+          },
+          "archive": "d7eaace1153b2f6b85ba02eccbc4e79c8c55fc07ce3be063ee7409257e0e1c2a",
+          "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+          "fileSet": "d44281a751c9ebee53978d8c5ca64c4c2217f1f35e7683f2c4b64165f611b339",
+          "manifest": "9ce7e610d91c824acf5531ea8b5d1423950797c474c613c88b69d5b55ef98f15",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "php-native": {
+          "archive": "ad2022e1f4c649de90794406069b926de7de246857853e3ba5575a8506c1eaa1",
+          "composer": {
+            "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+            "artifact": {
+              "bytes": 51982444,
+              "path": "archives/lean-bridge-recursive-1.0.0-linux-x86_64.zip",
+              "sha256": "ad2022e1f4c649de90794406069b926de7de246857853e3ba5575a8506c1eaa1"
+            },
+            "binding": "9b0ddfd64bede3cdc37d465133a61455d165808361567a4cac3c8c9e6e36678d",
+            "compiler": {
+              "artifacts.json": "298ffe1fb992c79fafbc908e835d0cf573a0a142c00c47bcc821095e53034add",
+              "binding-ir.json": "eeb7b48e2ab5ff99cdc35e501a77250acad154bcf73a9eb0acab3fc960b08d86",
+              "generated.lean": "f94fac086fb19d33661ab8e137bf7ec52a1595c0247855de3dac5bdbcda57a97",
+              "metadata.json": "b2ebf14f4f1a14d6e2b0fe60eaf2663cbd1eba30998eede55d77fa9ef78f5104",
+              "model.json": "79d51627dbc59f3210b8821d20507f3b3e7d45be9fe1d4ba719ea2baf82d7416",
+              "native-component.json": "0a5599cf2e32bba3da007b0f1b2c2635b8297e57e9cc7708cd3de84aa4a8061c"
+            },
+            "dependency": "ff3be281223b1221b476ac57c55a474e75bd3732388d057d1f9cb659c4cdf32c",
+            "dependencyZip": {
+              "bytes": 48201,
+              "sha256": "4563893ce709e3be081c369fd9799289c2a97791b5df2113524bc85696ffefd2"
+            },
+            "feed": "8b21a2721576a21371aafcf4e705defd87ac37e054371587fd8d3dffcd3bead5",
+            "fileSet": "d6ff71387e1d17442aeeb1668a3ca5456e78bece81e6048e24ed2540bead4a64",
+            "libs": {
+              "native/linux-x64/libcomponent_715ae96a00c066a4ae1e.so": {
+                "bytes": 2051456,
+                "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "native/linux-x64/librecursive.so": {
+                "bytes": 228952,
+                "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+              }
+            },
+            "manifest": "2585c9b9e3f79d418e654fe21a75694d98e4abc563b880bfc743a9556d52258f",
+            "model": "79d51627dbc59f3210b8821d20507f3b3e7d45be9fe1d4ba719ea2baf82d7416",
+            "receipt": "3eb5b372ab17761c0a570f1e5f44004e44610e9bf43b1e1f1c296566af55c5f3",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "8e64ec41d35d05f8435b378d92c3da902eda531c39b89659d264cba348b8afe5"
+          },
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      },
+      "phpImage": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "release": {
+        "archives": {
+          "nuget": [
+            {
+              "bytes": 52017322,
+              "path": "archives/Lean.Recursive.1.0.0.nupkg",
+              "sha256": "d7eaace1153b2f6b85ba02eccbc4e79c8c55fc07ce3be063ee7409257e0e1c2a"
+            }
+          ],
+          "php-native": [
+            {
+              "bytes": 51982444,
+              "path": "archives/lean-bridge-recursive-1.0.0-linux-x86_64.zip",
+              "sha256": "ad2022e1f4c649de90794406069b926de7de246857853e3ba5575a8506c1eaa1"
+            }
+          ]
+        },
+        "binding": "9b0ddfd64bede3cdc37d465133a61455d165808361567a4cac3c8c9e6e36678d",
+        "contract": {
+          "sites": [
+            {
+              "declaration": "lean:Recursive.envelope",
+              "member": "tree",
+              "position": "field",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive"
+            }
+          ],
+          "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+        },
+        "model": "79d51627dbc59f3210b8821d20507f3b3e7d45be9fe1d4ba719ea2baf82d7416",
+        "receipt": "3eb5b372ab17761c0a570f1e5f44004e44610e9bf43b1e1f1c296566af55c5f3",
+        "sourceTree": "8e64ec41d35d05f8435b378d92c3da902eda531c39b89659d264cba348b8afe5"
+      },
+      "route": "reviewed-ir",
+      "scope": "stock-installed-recursive-envelope",
+      "stock": {
+        "dotnet": {
+          "boundary": {
+            "api": "385971ec81552397a0a160a3d69f67943afa31d97841d281322f1cf82f7ed859",
+            "archive": "d7eaace1153b2f6b85ba02eccbc4e79c8c55fc07ce3be063ee7409257e0e1c2a",
+            "caller": "fe1424e73dfe1ead0669a66048d3668347efeec8b87ed59637b024bdfec54820",
+            "deployed": "4ba317169a8b31670a41e586c6265969063b7f0c2e6116e5135dc5e3d4fcb11e",
+            "files": "d44281a751c9ebee53978d8c5ca64c4c2217f1f35e7683f2c4b64165f611b339",
+            "first": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+                "bytes": 2051456,
+                "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "runtimes/linux-x64/native/librecursive.so": {
+                "bytes": 228952,
+                "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+              }
+            },
+            "receipt": "9ce7e610d91c824acf5531ea8b5d1423950797c474c613c88b69d5b55ef98f15",
+            "relocated": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n",
+            "resolved": {
+              "archiveSha512": "o+bQ9XqYWeasAI4lTUNwKlzDh7HH5wq9RlAz6mB0oUQsRzZj5koxEiNukgeUpzVAw83wlUEYZkYWFsEn+ZtR8A==",
+              "compile": "lib/net8.0/LeanBridge.Recursive.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "Lean.Recursive": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "Lean.Recursive/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Recursive.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          },
+          "original": {
+            "api": "385971ec81552397a0a160a3d69f67943afa31d97841d281322f1cf82f7ed859",
+            "archive": "d7eaace1153b2f6b85ba02eccbc4e79c8c55fc07ce3be063ee7409257e0e1c2a",
+            "caller": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+            "deployed": "949f995f49f025cb562e391546dc9f61523755ab763d8241039cd146e5b381f8",
+            "files": "d44281a751c9ebee53978d8c5ca64c4c2217f1f35e7683f2c4b64165f611b339",
+            "first": "recursive-dotnet-installed:685:256\n",
+            "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "native": {
+              "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+                "bytes": 2051456,
+                "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+              },
+              "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "runtimes/linux-x64/native/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "runtimes/linux-x64/native/librecursive.so": {
+                "bytes": 228952,
+                "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+              }
+            },
+            "receipt": "9ce7e610d91c824acf5531ea8b5d1423950797c474c613c88b69d5b55ef98f15",
+            "relocated": "recursive-dotnet-installed:685:256\n",
+            "resolved": {
+              "archiveSha512": "o+bQ9XqYWeasAI4lTUNwKlzDh7HH5wq9RlAz6mB0oUQsRzZj5koxEiNukgeUpzVAw83wlUEYZkYWFsEn+ZtR8A==",
+              "compile": "lib/net8.0/LeanBridge.Recursive.dll",
+              "feed": "prepared-only",
+              "requested": {
+                "Lean.Recursive": "[1.0.0, 1.0.0]"
+              },
+              "resolved": "Lean.Recursive/1.0.0",
+              "runtime": "lib/net8.0/LeanBridge.Recursive.dll"
+            },
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sdk": {
+              "allowPrerelease": false,
+              "rollForward": "disable",
+              "version": "8.0.424"
+            },
+            "version": "8.0.30"
+          }
+        },
+        "php-native": {
+          "boundary": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                },
+                "weak": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                },
+                "weak": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "sources": {
+              "strict": "c83d8fcc085fc59dbabe991f03532a6b9d8b76fdee143f153463ba99c9fe4463",
+              "weak": "f18b79397c2633a7ba1378db59531e88c75930dc63858681708555a578b0c395"
+            }
+          },
+          "original": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                },
+                "weak": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                },
+                "weak": {
+                  "api": "0ec35c359f73d12b2cc002bd4eac6d839b1b8787cf43ef91d6260161170d820a",
+                  "component": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222",
+                  "stdout": "{\"checks\":1457,\"rejections\":35,\"exports\":18,\"hostVersion\":\"8.3.6\",\"actualPhpBits\":64,\"nativeLibraries\":{\"libcomponent_715ae96a00c066a4ae1e.so\":\"31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222\",\"liblean_bridge_native.so\":\"ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0\",\"libleanshared.so\":\"d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4\",\"librecursive.so\":\"b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b\"},\"compiledLean\":true,\"installedPackage\":true}\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/recursive": "1.0.0"
+            },
+            "sources": {
+              "strict": "056c980a57414c8b2110c9648f0c1658c28df95065b473f51c322dbaf253eed2",
+              "weak": "87a2a224e123903c9b3792a1ad0f57ebfbd7a6f39bbb312ef5ac493d88e8fe90"
+            }
+          }
+        }
+      },
+      "upload": {
+        "bytes": 210031259,
+        "digest": "sha256:76fcbb6daa09ba394e80e29adf969d7d1ceef1b287459bc1a788057833fd2a3f",
+        "id": 16332541420
+      },
+      "verifier": "a2a4ff68a17610eaf4191b85b39765b8d8ea5f80"
+    }
+  ],
+  "scope": "stock-recursive-envelope-controls",
+  "sites": [
+    "dotnet/recursive/ordinary-source/field",
+    "php-native/recursive/ordinary-source/field",
+    "dotnet/recursive/reviewed-ir/field",
+    "php-native/recursive/reviewed-ir/field"
+  ]
+}

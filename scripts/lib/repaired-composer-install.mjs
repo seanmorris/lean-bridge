@@ -41,6 +41,8 @@ export async function reinstallComposer(row,archive,clients,original,application
 	{
 		const recipes={
 			fin: ["lean-bridge/reviewedcallbacks","callback-fin-remaining-ok:19"]
+			, "envelope-original":["lean-bridge/recursive",original.stdout?.trimEnd()]
+			, "envelope-boundary":["lean-bridge/recursive","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0"]
 			, subtype: ["lean-bridge/callbacksubtypes","callback-subtype-remaining-ok:14"]
 			, "direct-subtype-original":["example/structuralsubtypes",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})]
 			, "option-fin-valid":["lean-bridge/finreplies","option-fin-valid:8"]

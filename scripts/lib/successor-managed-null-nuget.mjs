@@ -9,6 +9,8 @@ import {runIsolatedNugetDeployment} from "./isolated-nuget-deployment.mjs";
 
 const clients={
 	"host-null": ["HostNullDemo.Api","LeanBridge.HostNullDemo.dll","host-null-dotnet:22\n"]
+	, "envelope-original":["Lean.Recursive","LeanBridge.Recursive.dll","recursive-dotnet-installed:685:256\n"]
+	, "envelope-boundary":["Lean.Recursive","LeanBridge.Recursive.dll","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"]
 	, "direct-proof": ["DirectProofErasure.Api","LeanBridge.Directprooferasure.dll","direct-proof-dotnet:1005\n"]
 	, "direct-fin-original": ["native-fin","LeanBridge.NativeFin.dll","dotnet-fin-ok:2022\n"]
 	, "direct-fin-boundary": ["native-fin","LeanBridge.NativeFin.dll","direct-fin: 7 0 1180591620717411303423 slot:14\n"]

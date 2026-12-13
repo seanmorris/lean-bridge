@@ -61,6 +61,7 @@ $application = $input['application'] ?? null;
 if ($application !== null) {
     $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks',
         'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only',
+        'envelope-original' => 'lean-bridge/recursive', 'envelope-boundary' => 'lean-bridge/recursive',
         'workers' => 'lean-bridge/workshop', 'direct-subtype-original' => 'example/structuralsubtypes',
         'direct-subtype-boundary' => 'example/structuralsubtypes', 'option-fin-valid' => 'lean-bridge/finreplies',
         'option-fin-bounds' => 'lean-bridge/finreplies'];
@@ -101,7 +102,9 @@ foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
         continue;
     }
     foreach (['weak', 'strict'] as $mode) {
-        $out = runTool([PHP_BINARY, '-d', 'ffi.enable=1', "$mode.php"], "$base/$dir", ['PATH' => '/unavailable']);
+        $executionEnv = ['PATH' => '/unavailable'];
+        if ($application === 'envelope-original' || $application === 'envelope-boundary') $executionEnv['LEAN_BRIDGE_NATIVE_ROOT'] = '/unavailable/runtime';
+        $out = runTool([PHP_BINARY, '-d', 'ffi.enable=1', "$mode.php"], "$base/$dir", $executionEnv);
         if ($application !== null) {
             $lib = readJson("$root/lean-bridge/component/native-component.json")['library'];
             requireSame(basename($lib), $lib, 'native component path');
