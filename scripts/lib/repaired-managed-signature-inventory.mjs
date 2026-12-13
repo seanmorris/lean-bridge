@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {managedControlPins,originalManagedControl} from "./managed-signature-controls.mjs";
-import {managedSignatureRun,managedSignatureVerifier} from "./installed-managed-signature-origin.mjs";
+import {managedSignatureSource} from "./installed-managed-signature-origin.mjs";
 import {checkRepairedMavenResolution} from "./repaired-jvm-resolution.mjs";
 import {recursiveJvmRuntimeImage} from "./repaired-jvm-recursive-installs.mjs";
 import {signatureImage} from "./repaired-signature-applications.mjs";
@@ -32,7 +32,8 @@ export function checkManagedSignatureApplication(suite,group,history,kind,{produ
 		["independent-managed-signature-install",suite,product,group,hash(producer),routes]);
 	if(repaired){
 		const {hosted,comparison,...record}=producer;
-		assert.deepEqual([record.product,record.suite,record.verifier,hosted.run,hosted.job,hosted.attempt],[product,suite,managedSignatureVerifier,managedSignatureRun,150922890426,1]);
+		const lane=managedSignatureSource(group);
+		assert.deepEqual([record.product,record.suite,record.verifier,hosted.run,hosted.job,hosted.attempt],[product,suite,lane.verifier,lane.run,lane.job,1]);
 		assert.deepEqual([hosted,comparison,hash(record)],[origin.hosted,origin.comparison,origin.comparison]);
 	}else{
 		assert.deepEqual([producer.scope,producer.suite,producer.product,producer.certificate,producer.run,producer.job,producer.attempt,producer.log],
@@ -105,7 +106,8 @@ export function managedSignaturePositions(suite,group,history,pair,origin,existi
 // against the published log, original archives, and both offline consumers. No GitHub access during replay.
 export const managedSignatureInstallPins={
 	"direct-fin":{jvm:"6bbc0ef47dbfc674e2f87a50a347986098a2f2867b9a8d18bc594424408345d3"},
-	dependent:{jvm:"a5489c125866a0206e3a41385c323a424d6fe82fca8fc7a44166cafb94065653"}
+	dependent:{jvm:"a5489c125866a0206e3a41385c323a424d6fe82fca8fc7a44166cafb94065653"},
+	defaults:{jvm:"cb67cc871ae087847437c6c0a186f975e2364a9d475a89b215bbc960e509b377"}
 };
 export async function installedManagedSignatures(bytes,existing){
 	const ids=[],seen=new Set(existing);

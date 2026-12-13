@@ -265,7 +265,11 @@ The [repaired fixed-bound Java and Kotlin installs](managed-direct-fin-jvm-insta
 
 The [dependent-bound JVM installs](managed-dependent-jvm-installs.json) qualify four more signatures. The boundary is supplied by another argument at runtime; these are not inferred from the fixed-bound results.
 
+The [default-argument JVM installs](managed-defaults-jvm-installs.json) qualify four signatures. The original and boundary callers ran against the installed Java and Kotlin packages on both routes, and their compilers rejected the two invalid calls.
+
 The first managed build did **not** qualify the C# packages. Its job-level `PRODUCT` variable became an MSBuild property, so `AssemblyProductAttribute` contained the SHA instead of the library name. The fixed-bound producer also selected a different .NET SDK patch. The verifier now uses a namespaced revision variable, isolates the original publisher SDKs, and compares each NuGet archive against the earlier release before accepting the job. The optional [metadata inspector](../../../scripts/fixtures/managed-signature-assembly/Program.cs) explains the first run's changed attribute without executing package code; it cannot grant coverage.
+
+For C#, stage the [corrected producer](https://github.com/seanmorris/lean-bridge/actions/runs/49067801521) with `node scripts/stage-repaired-managed-signatures.mjs --nuget "$SUITE" "$REPAIRED_HANDOFFS"`. The independent C# installer rejects receipts from the first job.
 
 ## Recursive callbacks in native PHP
 

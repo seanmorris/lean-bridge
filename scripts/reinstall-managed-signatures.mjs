@@ -26,7 +26,7 @@ assert.equal(raw.toString(),canonicalJson(r));assert.deepEqual([r.suite,r.produc
 const groups=direct?Object.fromEntries(Object.entries(control.routes).map(([k,v])=>[k,v.group])):control.groups;
 assert.deepEqual(r.rows.map(row=>row.route),Object.keys(groups));
 if(repair){
-	const {hosted,comparison,...record}=r,origin=managedSignatureOrigin(suite);
+	const {hosted,comparison,...record}=r,origin=managedSignatureOrigin(suite,undefined,group);
 	assert.deepEqual([hosted,comparison,hash(record)],[origin.hosted,origin.comparison,origin.comparison]);
 }else assert.deepEqual([r.scope,r.certificate,r.run,r.job,r.attempt,r.log],["archived-managed-signature-control",managedControlPins[suite],control.hosted.run,control.hosted.job,1,control.log]);
 const artifact=direct?"native-fin":defaults?"optionalparameters":"dependentfin",nupkg=direct?"native-fin":defaults?"OptionalParameters.Api":"DependentFin.Api";
