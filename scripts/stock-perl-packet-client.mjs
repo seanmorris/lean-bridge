@@ -8,17 +8,20 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {runPerlPacketClient} from "./lib/candidate-perl-packet-clients.mjs";
 import {perlPacketSpec} from "./lib/candidate-perl-packet-fields.mjs";
+import {perlSignatureSpec} from "./lib/candidate-perl-signatures.mjs";
+import {runStockPerlSignature} from "./lib/stock-perl-signature-program.mjs";
 import {qualifyPerlTracePair,verifiedPerlDistribution} from "./lib/candidate-perl-proof-install-check.mjs";
 import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 import {checkCpanResolution} from "./lib/successor-perl-corpus.mjs";
-const [kit,handoff,bins,suite,abi,expected,caller,probe,...extra]=process.argv.slice(2);assert.ok(probe&&!extra.length);
-const name="LeanBridge::"+perlPacketSpec(suite).module,{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
+const [kit,handoff,bins,suite,abi,expected,caller,probe,...extra]=process.argv.slice(2),signature=extra[0]==="--signature";assert.ok(probe&&extra.length===(signature?1:0));
+const name=signature?perlSignatureSpec(suite).module:"LeanBridge::"+perlPacketSpec(suite).module,{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
 assert.equal(result.receiptSha256,expected);const source=await readFile(caller),bounds=await readFile(probe),load=f=>import(pathToFileURL(join(kit,f)));
 const files={},tools=[],root=await mkdtemp(join(tmpdir(),"stock-packet-"));
 try{
 	for(const p of receipt.packages)files[p.role]=await verifiedPerlDistribution(handoff,p,name);
 	for(const p of ["/usr/bin/cpanm","/usr/share/perl5/App/cpanminus/script.pm"])tools.push(sha256(await readFile(p))+"  "+p);
-	const c=await runPerlPacketClient({profile:"perl",records:root,load,packages:receipt.packages,handoff,source,bounds,resolveComponent:resolveCpanComponent,configurations:[abi],log:console.error},
+	const run=signature?runStockPerlSignature:runPerlPacketClient;
+	const c=await run({profile:"perl",records:root,load,packages:receipt.packages,handoff,source,bounds,resolveComponent:resolveCpanComponent,configurations:[abi],log:console.error},
 		suite,{[abi]:join(bins,abi,"bin/perl")},{client:{perl:source},bounds:{perl:bounds}});
 	const resolutions=[];
 	for(const row of c.installs){

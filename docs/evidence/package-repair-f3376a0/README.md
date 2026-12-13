@@ -629,6 +629,14 @@ The [repaired stock installs](perl-packet-stock-installs.json.gz) qualify **ten 
 
 Three separate CPAN clients test [default arguments](../candidate-226b7fe8/cpan-defaults.json), [dependent bounds](../candidate-226b7fe8/cpan-dependent.json), and [generic, implicit and instance arguments](../candidate-226b7fe8/cpan-specializations.json). The repaired producer builds each author twice with the cache off and runs every client on four Perl configurations in both XS modes. It saves one copy of archives with matching digests, along with both compiler invocations and sets of install observations. Preflight alone does not qualify a signature.
 
+The [repaired signature job](https://github.com/seanmorris/lean-bridge/actions/runs/49096447032/job/151024448768) is separate from the stock application check. To reproduce one historical control, the independent installer requests only the public component from an offline CPAN mirror. It verifies which runtime and XS module were actually installed, moves the app, and repeats both Perl programs without the old directory:
+
+```sh
+node scripts/reinstall-stock-perl-signatures.mjs "$ORIGINAL_PRODUCT" "$PERL_BINS" defaults ordinary-source "$RECEIPTS/defaults-ordinary.json"
+```
+
+Use `--verify-inputs` in place of the output file to authenticate the upload and both programs without installing anything. Use `dependent` or `specializations` for the other interfaces and `reviewed-ir` for the other author route.
+
 To check the repaired author inputs and client programs before allocating a runner, run this from the clean `f3376a0` checkout:
 
 ```sh

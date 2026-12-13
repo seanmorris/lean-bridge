@@ -39,10 +39,11 @@ export async function perlSignatureInputs(cwd,id,product=corpusCandidate){
 	}
 	return {sources,load,review,ordinary,client:{perl:client},bounds:{perl:bounds},configure:(root,route)=>configureComposer(cwd,root,id,route,review,ordinary,s.settings)};
 }
-export function perlSignatureObserved(id,inputs,profile,c){
+export function perlSignatureObserved(id,inputs,profile,c,configurations=perlProofConfigs){
 	const s=perlSignatureSpec(id);assert.equal(profile,"perl");
+	assert.ok(configurations.length&&configurations.every(k=>perlProofConfigs.includes(k))&&new Set(configurations).size===configurations.length);
 	for(const v of [c.component,c.runtime])assert.match(v,/^[a-f0-9]{64}$/u);assert.notEqual(c.component,c.runtime);
-	assert.deepEqual(c.installs.map(row=>[row.configuration,row.mode]),perlProofConfigs.flatMap(c=>perlProofModes.map(m=>[c,m])));
+	assert.deepEqual(c.installs.map(row=>[row.configuration,row.mode]),configurations.flatMap(c=>perlProofModes.map(m=>[c,m])));
 	const observations=c.installs.map(row=>{
 		assert.deepEqual([row.caller,row.probe,row.checks],[sha256(inputs.client.perl),sha256(inputs.bounds.perl),s.checks]);
 		assert.deepEqual(row.cold,[s.original,s.boundary]);assert.deepEqual(row.relocated,row.cold);

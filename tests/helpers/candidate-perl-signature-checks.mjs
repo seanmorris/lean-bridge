@@ -39,6 +39,9 @@ for(const [id,pins] of Object.entries(perlSignaturePins)){
 				traces:{component:{archive:component,operation},runtime:{archive:runtime,operation}}};
 		}));
 		const client={component,runtime,installs};assert.equal(perlSignatureObserved(id,inputs,"perl",client).observations.length,8);
+		const slice={...client,installs:installs.slice(0,2)};
+		assert.equal(perlSignatureObserved(id,inputs,"perl",slice,[perlProofConfigs[0]]).observations.length,2);
+		assert.throws(()=>perlSignatureObserved(id,inputs,"perl",slice));assert.throws(()=>perlSignatureObserved(id,inputs,"perl",slice,[perlProofConfigs[1]]));
 		for(const change of [c=>c.installs.pop(),c=>c.installs.reverse(),c=>{c.installs[1].probe=c.installs[1].caller;},c=>{c.installs[1].relocated[1]="";},c=>{c.installs[0].traces.runtime.archive=component;},c=>{c.installs[0].traces.component.operation="unknown";}]){
 			const bad=structuredClone(client);change(bad);assert.throws(()=>perlSignatureObserved(id,inputs,"perl",bad));
 		}
