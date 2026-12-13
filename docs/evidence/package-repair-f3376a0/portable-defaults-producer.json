@@ -1,0 +1,2057 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "comparison": "6137dfdbf49fc1d4edfeb2fd69cbdb188821835036f18e79ccce559909608e97",
+  "contract": {
+    "character": {
+      "kind": "char",
+      "value": "λ"
+    },
+    "maybe": {
+      "kind": "option-none"
+    },
+    "natural": {
+      "kind": "integer",
+      "value": "184467440737095516160"
+    },
+    "present": {
+      "kind": "option-some",
+      "value": {
+        "kind": "integer",
+        "value": "9"
+      }
+    },
+    "text": {
+      "kind": "string",
+      "value": "Lean\nBridge"
+    },
+    "unitValue": {
+      "kind": "unit"
+    },
+    "word": {
+      "kind": "integer",
+      "value": "7"
+    }
+  },
+  "groups": {
+    "ordinary-source": {
+      "bounds": {
+        "python": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+        "ruby": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+        "rust": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff"
+      },
+      "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "compilations": [
+        {
+          "archives": {
+            "cargo": {
+              "bytes": 51336946,
+              "path": "archives/optionalparameters-1.0.0.crate",
+              "sha256": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd"
+            },
+            "pypi": {
+              "bytes": 51350514,
+              "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b"
+            },
+            "rubygems": {
+              "bytes": 50080256,
+              "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+              "sha256": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb"
+            }
+          },
+          "author": "9e18aa2882e006aed37fe06b910e02037f85a4038f09e18f773e631629bd4a99",
+          "binding": "3547e13b4f1dd0859c7b4b9e4366bee50c92ce373ddf7c3eaec42c5890beb9a6",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "094d0d90061ccdfa81d1e2778dd4fd1c53ee917104ec2dbef432837d511700a0",
+          "model": "4341210b02d668ec85fa835dabc0e30384dd4c105a350c646fca3eea077eeea0",
+          "output": "ee120633f59abbbcb111655a69824f333fbc4c9eae302fda8e17bec42def804e",
+          "pass": "first",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "e8b8ae9f6d71a51e2588b7440f1351a8a22cc1dbcd58bde5b3cf0b2b7cee5de1",
+          "review": null,
+          "route": "ordinary-source",
+          "targets": [
+            "pypi",
+            "rubygems",
+            "cargo"
+          ],
+          "tree": "145ed6d23428f19e2bce45d035bf98ca09756f06b35ba75e19e6fdfc78a9a7ab"
+        },
+        {
+          "archives": {
+            "cargo": {
+              "bytes": 51336946,
+              "path": "archives/optionalparameters-1.0.0.crate",
+              "sha256": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd"
+            },
+            "pypi": {
+              "bytes": 51350514,
+              "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b"
+            },
+            "rubygems": {
+              "bytes": 50080256,
+              "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+              "sha256": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb"
+            }
+          },
+          "author": "ed5b2f1ae596336ce12b92ec15107441616ccc241025282c7a13f8f114e76635",
+          "binding": "3547e13b4f1dd0859c7b4b9e4366bee50c92ce373ddf7c3eaec42c5890beb9a6",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "094d0d90061ccdfa81d1e2778dd4fd1c53ee917104ec2dbef432837d511700a0",
+          "model": "4341210b02d668ec85fa835dabc0e30384dd4c105a350c646fca3eea077eeea0",
+          "output": "7492efdab7d354c5bf3c82b0d803ff590521a6ef86665c4e91477ea9ea6c6cea",
+          "pass": "second",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "e8b8ae9f6d71a51e2588b7440f1351a8a22cc1dbcd58bde5b3cf0b2b7cee5de1",
+          "review": null,
+          "route": "ordinary-source",
+          "targets": [
+            "pypi",
+            "rubygems",
+            "cargo"
+          ],
+          "tree": "145ed6d23428f19e2bce45d035bf98ca09756f06b35ba75e19e6fdfc78a9a7ab"
+        }
+      ],
+      "route": "ordinary-source",
+      "sources": {
+        "tests/fixtures/onboarding/optional-parameters/Defaults.lean": "9c049717aced084b5951b17d1fdcae6c39f98abe8b03769cf8580597d1ae7541",
+        "tests/fixtures/onboarding/optional-parameters/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+        "tests/fixtures/onboarding/optional-parameters/lakefile.toml": "c90e56ccd8c3225c5a8c810132ffef4dedf33580625f83a6f80de77afce9eb04",
+        "tests/fixtures/onboarding/optional-parameters/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/optional-parameters/package.json": "1555ef3e0ff36141a740db454abb18df7130d4f15c99829bc576b8af22e74805",
+        "tests/fixtures/optional-parameter-consumers/python.py": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+        "tests/fixtures/optional-parameter-consumers/ruby.rb": "a3c32a694642f87781fba865609ff7fd970a51a2ff597ed71de2a5894bf939ba",
+        "tests/fixtures/optional-parameter-consumers/rust-invalid.rs": "0a8f8e219c67c5ee6dfada3c2566fb621d109162766a0cfa8fa667fb2a2dc1d5",
+        "tests/fixtures/optional-parameter-consumers/rust.rs": "a0a8acb011d3a162942ede44530401ab6ff3b82e04f0c42ea874c40d3a1995ce",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+        "tests/helpers/fin-container-edge-ruby-closure.mjs": "76556c24a4d540695aed2fd5dcb20cb25d98a7da0ceabff99ad291a92c444a5c",
+        "tests/helpers/optional-parameter-fixture.mjs": "6fb7703bf0f3748723d43a3e92131fa3a42e097131caa252d8543b3032c003df",
+        "tests/helpers/optional-parameter-installed-contract.mjs": "600557674b2d69496d0bce311fb1fbc86d5a5a07063eb3134f9587f75e22625d",
+        "tests/helpers/optional-parameter-ir.mjs": "7b8fd054c0e79f5d8d04001c01013e4ccebe4787a9c92d5b4f943c5fd4842b30",
+        "tests/helpers/optional-parameter-language-report.mjs": "05f147fa505d0ee3143718131727e21e33839ef2cd87998336fe5068100186f9",
+        "tests/helpers/optional-parameter-packages.mjs": "c54511f741c8889c078d89c9e2be2a0f541e52c4ba7ea2c6badc60daa5696e94",
+        "tests/helpers/python-wheel-install.mjs": "f075880a23027dd52c73e8d73a08244e5b8339d3c9d1f2fa1b698afda4edc189",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+        "tests/optional-parameter-language-installed.test.mjs": "6470de704faa718155c1e7e3050f197875d1697ee2dcd8a08946749c1569073a",
+        "verifier:bounds.py": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+        "verifier:bounds.rb": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+        "verifier:bounds.rs": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "trials": [
+        {
+          "original": "0b7723863aeb98ce55518d18a6a33768e4f58f65bafba605509f71fff39aca49",
+          "semantic": "2fb92e9791f94b6d22ddaa2a49ad30cd42538716c9dd5a5f213b53b6fc652d8a"
+        },
+        {
+          "original": "3a159573975213a8293eb5fbaab6b6c89a90b79f0bca70fb4c6e2efb8431b9a8",
+          "semantic": "2fb92e9791f94b6d22ddaa2a49ad30cd42538716c9dd5a5f213b53b6fc652d8a"
+        }
+      ],
+      "verifier": "c9cf8e4de556d62292cf09d52193fafbcff717a7"
+    },
+    "reviewed-ir": {
+      "bounds": {
+        "python": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+        "ruby": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+        "rust": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff"
+      },
+      "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "compilations": [
+        {
+          "archives": {
+            "cargo": {
+              "bytes": 51338891,
+              "path": "archives/optionalparameters-1.0.0.crate",
+              "sha256": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997"
+            },
+            "pypi": {
+              "bytes": 51353196,
+              "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58"
+            },
+            "rubygems": {
+              "bytes": 50081792,
+              "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+              "sha256": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569"
+            }
+          },
+          "author": "77d18571fba82717224365c267702b03b97fc23b8def7de4a8235d40252b66d7",
+          "binding": "8f4d072de01cbcc5b343a7e794bf52b883cbf03e18df4138ff0f771e4a667017",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "27d80ff8ba4a8dc7fffdf3aac74854d5bb5e2dd55885bde44f1563bb78599ff1",
+          "model": "c11200f77ad10bf6912d2de111f5738b92656c17abf7f5aea9620649faaa925b",
+          "output": "2216243e9a0c0c2054cce705f9f6daa8a4a913fa57f7aa10ff7ba14dc86f7e26",
+          "pass": "first",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "e7b074e387601189adef005e45cf696480681c02e640237086826f4b1996c874",
+          "review": "354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",
+          "route": "reviewed-ir",
+          "targets": [
+            "pypi",
+            "rubygems",
+            "cargo"
+          ],
+          "tree": "5dfe707d8d6da26a5e6d6a54fdb82bcff06a31b6f79793efb5a064199bcb14a3"
+        },
+        {
+          "archives": {
+            "cargo": {
+              "bytes": 51338891,
+              "path": "archives/optionalparameters-1.0.0.crate",
+              "sha256": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997"
+            },
+            "pypi": {
+              "bytes": 51353196,
+              "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58"
+            },
+            "rubygems": {
+              "bytes": 50081792,
+              "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+              "sha256": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569"
+            }
+          },
+          "author": "c3befc66fe339abdf5f1b88930cd068394bf2eb29041961ad7595f5a1c4136ad",
+          "binding": "8f4d072de01cbcc5b343a7e794bf52b883cbf03e18df4138ff0f771e4a667017",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "27d80ff8ba4a8dc7fffdf3aac74854d5bb5e2dd55885bde44f1563bb78599ff1",
+          "model": "c11200f77ad10bf6912d2de111f5738b92656c17abf7f5aea9620649faaa925b",
+          "output": "a09a036617742a34b1f5c4cc8cb012119feaca9dc419b4f1374041fb2e09bf42",
+          "pass": "second",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "e7b074e387601189adef005e45cf696480681c02e640237086826f4b1996c874",
+          "review": "354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",
+          "route": "reviewed-ir",
+          "targets": [
+            "pypi",
+            "rubygems",
+            "cargo"
+          ],
+          "tree": "5dfe707d8d6da26a5e6d6a54fdb82bcff06a31b6f79793efb5a064199bcb14a3"
+        }
+      ],
+      "route": "reviewed-ir",
+      "sources": {
+        "tests/fixtures/onboarding/optional-parameters/Defaults.lean": "9c049717aced084b5951b17d1fdcae6c39f98abe8b03769cf8580597d1ae7541",
+        "tests/fixtures/onboarding/optional-parameters/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+        "tests/fixtures/onboarding/optional-parameters/lakefile.toml": "c90e56ccd8c3225c5a8c810132ffef4dedf33580625f83a6f80de77afce9eb04",
+        "tests/fixtures/onboarding/optional-parameters/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/optional-parameters/package.json": "1555ef3e0ff36141a740db454abb18df7130d4f15c99829bc576b8af22e74805",
+        "tests/fixtures/optional-parameter-consumers/python.py": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+        "tests/fixtures/optional-parameter-consumers/ruby.rb": "a3c32a694642f87781fba865609ff7fd970a51a2ff597ed71de2a5894bf939ba",
+        "tests/fixtures/optional-parameter-consumers/rust-invalid.rs": "0a8f8e219c67c5ee6dfada3c2566fb621d109162766a0cfa8fa667fb2a2dc1d5",
+        "tests/fixtures/optional-parameter-consumers/rust.rs": "a0a8acb011d3a162942ede44530401ab6ff3b82e04f0c42ea874c40d3a1995ce",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+        "tests/helpers/fin-container-edge-ruby-closure.mjs": "76556c24a4d540695aed2fd5dcb20cb25d98a7da0ceabff99ad291a92c444a5c",
+        "tests/helpers/optional-parameter-fixture.mjs": "6fb7703bf0f3748723d43a3e92131fa3a42e097131caa252d8543b3032c003df",
+        "tests/helpers/optional-parameter-installed-contract.mjs": "600557674b2d69496d0bce311fb1fbc86d5a5a07063eb3134f9587f75e22625d",
+        "tests/helpers/optional-parameter-ir.mjs": "7b8fd054c0e79f5d8d04001c01013e4ccebe4787a9c92d5b4f943c5fd4842b30",
+        "tests/helpers/optional-parameter-language-report.mjs": "05f147fa505d0ee3143718131727e21e33839ef2cd87998336fe5068100186f9",
+        "tests/helpers/optional-parameter-packages.mjs": "c54511f741c8889c078d89c9e2be2a0f541e52c4ba7ea2c6badc60daa5696e94",
+        "tests/helpers/python-wheel-install.mjs": "f075880a23027dd52c73e8d73a08244e5b8339d3c9d1f2fa1b698afda4edc189",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+        "tests/optional-parameter-language-installed.test.mjs": "6470de704faa718155c1e7e3050f197875d1697ee2dcd8a08946749c1569073a",
+        "verifier:bounds.py": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+        "verifier:bounds.rb": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+        "verifier:bounds.rs": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "trials": [
+        {
+          "original": "e46372efaad290d345948042a849b76e6f3569e56491b706ad9d703cc745cddb",
+          "semantic": "ecfbc86df32efa98dd0eb724491fe6babae2323c34828a209233c414cbb557e5"
+        },
+        {
+          "original": "3651aa58921ea39731ae1b7ac5ae485dbdbaf5cde1e9aab11adcbf2c2c01cb56",
+          "semantic": "ecfbc86df32efa98dd0eb724491fe6babae2323c34828a209233c414cbb557e5"
+        }
+      ],
+      "verifier": "c9cf8e4de556d62292cf09d52193fafbcff717a7"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 150953832862,
+    "run": 49074028842,
+    "uploads": {
+      "control": {
+        "bytes": 2874976,
+        "digest": "sha256:920640b21bb10fe0e7b0f00ca8946f9060ee6e9615b09d1dd8cd4307d1429fdf",
+        "upload": 16659767018
+      },
+      "first-ordinary": {
+        "bytes": 152771012,
+        "digest": "sha256:3cb442b22e3a2fae460d3da0c625dbb23aabc34a2fae40e93b54d7cd6bf79929",
+        "upload": 16660100219
+      },
+      "first-reviewed": {
+        "bytes": 152777175,
+        "digest": "sha256:84b3a866755315ca10b00c27c8794e347db64a684579ea3ac99a510ec8f5081f",
+        "upload": 16658969885
+      },
+      "second-ordinary": {
+        "bytes": 152771012,
+        "digest": "sha256:1b91d39441aa678e1e22f695150a19fbf906139092168df10ae7b739a9151061",
+        "upload": 16658873523
+      },
+      "second-reviewed": {
+        "bytes": 152777175,
+        "digest": "sha256:a226144e73837bb55f2e1778e5bc396df0848049ba05941c1491950d2d96e41d",
+        "upload": 16658958461
+      }
+    }
+  },
+  "log": "b3ddf46b31fcc0f32560e91b6ec0bc983f7058c7b0d0c807752221567b697751",
+  "records": {
+    "ordinary-source": {
+      "first": {
+        "packages": {
+          "python": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "293fbbd54fc8a5b11f6d5ec3421aed06ffa58bc754b1e45600c098eb85e86504",
+            "archive": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+            "dependency": null,
+            "fileSet": "5547af33028f42e1d2af9cd068c4b958784efb67b30c7ef3d74d39886add4dd7",
+            "implementation": "f319d16c73d585a53b3b7d0bbbb439dfd2977044cb13136c3db49b7bfe6dd8c9",
+            "inner": "4dd2f71db9d0b912dfd8bd76b5982b032176857c60389edfa2e28bcd80254110",
+            "interface": "2a4ddd8b8ef0fb8321c88a9ec1b904c26d7cfd971c3c77c106ce6cfff3705f32",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "16de2d19cfad749288cf7c3eaf11e167b92a15c2ff10e877e3b587b0b3222f79",
+            "archive": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb",
+            "fileSet": "7be9eaa470f3c4f8109e70983ceed938af6a35ee75665e5ed94212c5f61da319",
+            "implementation": "90b0a4fc161a2077ce309240de18d68178770fa394fff52d4ebba8013a439414",
+            "inner": "e54e870600261f8ee44bc17771e98f427aec367d7e082de2bb132ca413c27a62",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "e6eea68a1512e44650e13515f54afb71dcdf7fc29d5069bc8a4bed0173e7792f",
+            "archive": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd",
+            "fileSet": "94e8b73b6bbacc46811eb47089595ab784a69aabbba1e8a02ccc4804f32f28ff",
+            "implementation": "9947e7e695cfe6881fbb70f22b5f1d04070147e6736ea9d37d5bab6e0dfdd00f",
+            "inner": "eeac5967896400a1fddf8a31727ca5d909cd8dd3a6cb9dfad8f284de7ae01b12",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "4dd2f71db9d0b912dfd8bd76b5982b032176857c60389edfa2e28bcd80254110",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "24.0",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "4dd2f71db9d0b912dfd8bd76b5982b032176857c60389edfa2e28bcd80254110",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "25.0.1",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb",
+                "bounds": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "resolution": {
+                  "archive": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb",
+                  "file": "optionalparameters-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": "optionalparameters",
+                  "specs": [
+                    "optionalparameters-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed optionalparameters-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "source": "a3c32a694642f87781fba865609ff7fd970a51a2ff597ed71de2a5894bf939ba"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd",
+                "bounds": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff",
+                "executables": {
+                  "bounds": "9bed87b27d0e8d5ee68255567fa528c995a97ee5dcabbd7d8d2d5c6df9bccdbf",
+                  "consumer": "d7ad1533bdc5edbe4c987aee1608ca1a15a1b917b83a1a2b84518ef65db70619"
+                },
+                "inner": "eeac5967896400a1fddf8a31727ca5d909cd8dd3a6cb9dfad8f284de7ae01b12",
+                "lock": "dd082591c340be29ca3767fbd6d1da74f5939a1fd37d9593f93070a6d2a98e36",
+                "manifest": "b16ae500a577465cf7a91010a0de10361584f198368e85d759c0b3da36f0c08b",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "errors": [
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 53,
+                            "byte_start": 49,
+                            "column_end": 42,
+                            "column_start": 38,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `u32`, found `Option<_>`",
+                            "line_end": 2,
+                            "line_start": 2,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 42,
+                                "highlight_start": 38,
+                                "text": "    let _ = optionalparameters::word(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    },
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 100,
+                            "byte_start": 96,
+                            "column_end": 45,
+                            "column_start": 41,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `&BigUint`, found `Option<_>`",
+                            "line_end": 3,
+                            "line_start": 3,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 45,
+                                "highlight_start": 41,
+                                "text": "    let _ = optionalparameters::natural(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    }
+                  ],
+                  "exit": 101,
+                  "lines": [
+                    2,
+                    3
+                  ],
+                  "source": "0a8f8e219c67c5ee6dfada3c2566fb621d109162766a0cfa8fa667fb2a2dc1d5"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "optionalparameters-1.0.0": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "a0a8acb011d3a162942ede44530401ab6ff3b82e04f0c42ea874c40d3a1995ce",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51336946,
+                "path": "archives/optionalparameters-1.0.0.crate",
+                "sha256": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd"
+              },
+              "pypi": {
+                "bytes": 51350514,
+                "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b"
+              },
+              "rubygems": {
+                "bytes": 50080256,
+                "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+                "sha256": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb"
+              }
+            },
+            "binding": "3547e13b4f1dd0859c7b4b9e4366bee50c92ce373ddf7c3eaec42c5890beb9a6",
+            "component": {
+              "artifactsSha256": "7a6bba1a0909ffa1e170c50e0a0fd0812d14a4055db711e16b9795c7296660f2",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "3c642bfd8e1fe4b86ba607b86678298dc6484da5bfa0984a45b0f9638163829e",
+              "bindingIrSha256": "3547e13b4f1dd0859c7b4b9e4366bee50c92ce373ddf7c3eaec42c5890beb9a6",
+              "componentReceiptSha256": "e6baa13126fe36d8580ca943faa5fd8bfacd8d2dc0e3fa357eabce9922a6b513",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "4c887a8ef0e25c0f23686c87eddf8857821aece09422921f5361e6134cb7bf1b",
+              "modelSha256": "4341210b02d668ec85fa835dabc0e30384dd4c105a350c646fca3eea077eeea0"
+            },
+            "model": "4341210b02d668ec85fa835dabc0e30384dd4c105a350c646fca3eea077eeea0",
+            "receipt": "e8b8ae9f6d71a51e2588b7440f1351a8a22cc1dbcd58bde5b3cf0b2b7cee5de1",
+            "sourceTree": "145ed6d23428f19e2bce45d035bf98ca09756f06b35ba75e19e6fdfc78a9a7ab",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "ordinary-source"
+        }
+      },
+      "second": {
+        "packages": {
+          "python": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "293fbbd54fc8a5b11f6d5ec3421aed06ffa58bc754b1e45600c098eb85e86504",
+            "archive": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+            "dependency": null,
+            "fileSet": "5547af33028f42e1d2af9cd068c4b958784efb67b30c7ef3d74d39886add4dd7",
+            "implementation": "f319d16c73d585a53b3b7d0bbbb439dfd2977044cb13136c3db49b7bfe6dd8c9",
+            "inner": "4dd2f71db9d0b912dfd8bd76b5982b032176857c60389edfa2e28bcd80254110",
+            "interface": "2a4ddd8b8ef0fb8321c88a9ec1b904c26d7cfd971c3c77c106ce6cfff3705f32",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "16de2d19cfad749288cf7c3eaf11e167b92a15c2ff10e877e3b587b0b3222f79",
+            "archive": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb",
+            "fileSet": "7be9eaa470f3c4f8109e70983ceed938af6a35ee75665e5ed94212c5f61da319",
+            "implementation": "90b0a4fc161a2077ce309240de18d68178770fa394fff52d4ebba8013a439414",
+            "inner": "e54e870600261f8ee44bc17771e98f427aec367d7e082de2bb132ca413c27a62",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "e6eea68a1512e44650e13515f54afb71dcdf7fc29d5069bc8a4bed0173e7792f",
+            "archive": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd",
+            "fileSet": "94e8b73b6bbacc46811eb47089595ab784a69aabbba1e8a02ccc4804f32f28ff",
+            "implementation": "9947e7e695cfe6881fbb70f22b5f1d04070147e6736ea9d37d5bab6e0dfdd00f",
+            "inner": "eeac5967896400a1fddf8a31727ca5d909cd8dd3a6cb9dfad8f284de7ae01b12",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "4dd2f71db9d0b912dfd8bd76b5982b032176857c60389edfa2e28bcd80254110",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "24.0",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "4dd2f71db9d0b912dfd8bd76b5982b032176857c60389edfa2e28bcd80254110",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "25.0.1",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb",
+                "bounds": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "resolution": {
+                  "archive": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb",
+                  "file": "optionalparameters-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": "optionalparameters",
+                  "specs": [
+                    "optionalparameters-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed optionalparameters-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "source": "a3c32a694642f87781fba865609ff7fd970a51a2ff597ed71de2a5894bf939ba"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd",
+                "bounds": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff",
+                "executables": {
+                  "bounds": "6dd91a0175786710e8307718ffabfec9d7d0b2927038e7ff374815eab8fe1b9b",
+                  "consumer": "1ca1a22025735f5818f7582d9daea6e15c1ada2a39c19f67143b00dc42c08793"
+                },
+                "inner": "eeac5967896400a1fddf8a31727ca5d909cd8dd3a6cb9dfad8f284de7ae01b12",
+                "lock": "dd082591c340be29ca3767fbd6d1da74f5939a1fd37d9593f93070a6d2a98e36",
+                "manifest": "b16ae500a577465cf7a91010a0de10361584f198368e85d759c0b3da36f0c08b",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "errors": [
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 53,
+                            "byte_start": 49,
+                            "column_end": 42,
+                            "column_start": 38,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `u32`, found `Option<_>`",
+                            "line_end": 2,
+                            "line_start": 2,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 42,
+                                "highlight_start": 38,
+                                "text": "    let _ = optionalparameters::word(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    },
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 100,
+                            "byte_start": 96,
+                            "column_end": 45,
+                            "column_start": 41,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `&BigUint`, found `Option<_>`",
+                            "line_end": 3,
+                            "line_start": 3,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 45,
+                                "highlight_start": 41,
+                                "text": "    let _ = optionalparameters::natural(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    }
+                  ],
+                  "exit": 101,
+                  "lines": [
+                    2,
+                    3
+                  ],
+                  "source": "0a8f8e219c67c5ee6dfada3c2566fb621d109162766a0cfa8fa667fb2a2dc1d5"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "optionalparameters-1.0.0": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "a0a8acb011d3a162942ede44530401ab6ff3b82e04f0c42ea874c40d3a1995ce",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51336946,
+                "path": "archives/optionalparameters-1.0.0.crate",
+                "sha256": "58ff2bc96de2896970138744d0285f04e9774a7b84f7f5c4cd991150e15af0dd"
+              },
+              "pypi": {
+                "bytes": 51350514,
+                "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "10732403c22fe1381e45c7edd75b95ac029b1c8150a82b2461201d1679e3d35b"
+              },
+              "rubygems": {
+                "bytes": 50080256,
+                "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+                "sha256": "f75263f599d03980e5c8c4cb19e588f21b5e3a7f4cfc08eb58ead69296622beb"
+              }
+            },
+            "binding": "3547e13b4f1dd0859c7b4b9e4366bee50c92ce373ddf7c3eaec42c5890beb9a6",
+            "component": {
+              "artifactsSha256": "7a6bba1a0909ffa1e170c50e0a0fd0812d14a4055db711e16b9795c7296660f2",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "3c642bfd8e1fe4b86ba607b86678298dc6484da5bfa0984a45b0f9638163829e",
+              "bindingIrSha256": "3547e13b4f1dd0859c7b4b9e4366bee50c92ce373ddf7c3eaec42c5890beb9a6",
+              "componentReceiptSha256": "e6baa13126fe36d8580ca943faa5fd8bfacd8d2dc0e3fa357eabce9922a6b513",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "4c887a8ef0e25c0f23686c87eddf8857821aece09422921f5361e6134cb7bf1b",
+              "modelSha256": "4341210b02d668ec85fa835dabc0e30384dd4c105a350c646fca3eea077eeea0"
+            },
+            "model": "4341210b02d668ec85fa835dabc0e30384dd4c105a350c646fca3eea077eeea0",
+            "receipt": "e8b8ae9f6d71a51e2588b7440f1351a8a22cc1dbcd58bde5b3cf0b2b7cee5de1",
+            "sourceTree": "145ed6d23428f19e2bce45d035bf98ca09756f06b35ba75e19e6fdfc78a9a7ab",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "ordinary-source"
+        }
+      }
+    },
+    "reviewed-ir": {
+      "first": {
+        "packages": {
+          "python": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "dd93a3f9a3435a119128ccb04dda850fdcf2ed6e6173b8e8bcfd39e4efe0e330",
+            "archive": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+            "dependency": null,
+            "fileSet": "059e45730013a70b90f28b3548242514dc1d4ca4447abc76308942758a7c6d98",
+            "implementation": "546d4412029c5de27677b5e451ab6da2c17ecccecce4bee9df46dab1c90e8275",
+            "inner": "24376879c3f7912187f8218dbc9bc1ebb3c5736d57bc60e83352e2a7ea0366d2",
+            "interface": "94d3a2a93fd6c328d30740d8f0492a8c2b4f72ead7bb4c8752d8ee4fc7b28770",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "16de2d19cfad749288cf7c3eaf11e167b92a15c2ff10e877e3b587b0b3222f79",
+            "archive": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569",
+            "fileSet": "7f9018a387019cf6c4b5cdb98097b97dc95b81fac485a30bb4b1c6b7602532a2",
+            "implementation": "90b0a4fc161a2077ce309240de18d68178770fa394fff52d4ebba8013a439414",
+            "inner": "c98b075fff06e4065f6ea692938aa7242cd9ce91ac4b401ecceca055119406e2",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "e6eea68a1512e44650e13515f54afb71dcdf7fc29d5069bc8a4bed0173e7792f",
+            "archive": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997",
+            "fileSet": "e604c3c1558a0f8449ea758e86dcf8f53795c7e3a9a88f491fe3f95d46b91bbc",
+            "implementation": "98f51c3340d620946897b894a134d218ca0d9d060c4824bcf1f72f8e5f02fcc9",
+            "inner": "5690e8322cc269604a7ac3a2fd8697f9547c6f05fb2d25d5500e2ad057ea8df1",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "24376879c3f7912187f8218dbc9bc1ebb3c5736d57bc60e83352e2a7ea0366d2",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "24.0",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "24376879c3f7912187f8218dbc9bc1ebb3c5736d57bc60e83352e2a7ea0366d2",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "25.0.1",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569",
+                "bounds": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "resolution": {
+                  "archive": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569",
+                  "file": "optionalparameters-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": "optionalparameters",
+                  "specs": [
+                    "optionalparameters-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed optionalparameters-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "source": "a3c32a694642f87781fba865609ff7fd970a51a2ff597ed71de2a5894bf939ba"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997",
+                "bounds": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff",
+                "executables": {
+                  "bounds": "528503b872c58d1b31cf17453521790f3612cc475d5c7fcfac6772b3495783c0",
+                  "consumer": "d80855f31b9e78141052e68cabcef5d5a465a7feee63739db42ae1d57042177d"
+                },
+                "inner": "5690e8322cc269604a7ac3a2fd8697f9547c6f05fb2d25d5500e2ad057ea8df1",
+                "lock": "d1e49247a64f3552e3b514eeda20eea6881dbc3928d2a074daeb8eb20a4a834c",
+                "manifest": "b16ae500a577465cf7a91010a0de10361584f198368e85d759c0b3da36f0c08b",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "errors": [
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 53,
+                            "byte_start": 49,
+                            "column_end": 42,
+                            "column_start": 38,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `u32`, found `Option<_>`",
+                            "line_end": 2,
+                            "line_start": 2,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 42,
+                                "highlight_start": 38,
+                                "text": "    let _ = optionalparameters::word(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    },
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 100,
+                            "byte_start": 96,
+                            "column_end": 45,
+                            "column_start": 41,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `&BigUint`, found `Option<_>`",
+                            "line_end": 3,
+                            "line_start": 3,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 45,
+                                "highlight_start": 41,
+                                "text": "    let _ = optionalparameters::natural(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    }
+                  ],
+                  "exit": 101,
+                  "lines": [
+                    2,
+                    3
+                  ],
+                  "source": "0a8f8e219c67c5ee6dfada3c2566fb621d109162766a0cfa8fa667fb2a2dc1d5"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "optionalparameters-1.0.0": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "a0a8acb011d3a162942ede44530401ab6ff3b82e04f0c42ea874c40d3a1995ce",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51338891,
+                "path": "archives/optionalparameters-1.0.0.crate",
+                "sha256": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997"
+              },
+              "pypi": {
+                "bytes": 51353196,
+                "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58"
+              },
+              "rubygems": {
+                "bytes": 50081792,
+                "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+                "sha256": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569"
+              }
+            },
+            "binding": "8f4d072de01cbcc5b343a7e794bf52b883cbf03e18df4138ff0f771e4a667017",
+            "component": {
+              "artifactsSha256": "545df7e90de0f47e8b3fd74039fd8f6aeaa73028373abb95d86681c723d21505",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "ecd2f337a612d393269776947a5d0617dc04453f3813414a44a7e5837c195d8c",
+              "bindingIrSha256": "8f4d072de01cbcc5b343a7e794bf52b883cbf03e18df4138ff0f771e4a667017",
+              "componentReceiptSha256": "2296eb751adfc7f8ca5098aeb11fc1deb9df1aed15eba388c91aeaaa0bd5e15b",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "1d42db6442cb8e85310754124eb763960e826714c0202e13b8e7fa1f9f45a467",
+              "modelSha256": "c11200f77ad10bf6912d2de111f5738b92656c17abf7f5aea9620649faaa925b"
+            },
+            "model": "c11200f77ad10bf6912d2de111f5738b92656c17abf7f5aea9620649faaa925b",
+            "receipt": "e7b074e387601189adef005e45cf696480681c02e640237086826f4b1996c874",
+            "sourceTree": "5dfe707d8d6da26a5e6d6a54fdb82bcff06a31b6f79793efb5a064199bcb14a3",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "reviewed-ir"
+        }
+      },
+      "second": {
+        "packages": {
+          "python": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "dd93a3f9a3435a119128ccb04dda850fdcf2ed6e6173b8e8bcfd39e4efe0e330",
+            "archive": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+            "dependency": null,
+            "fileSet": "059e45730013a70b90f28b3548242514dc1d4ca4447abc76308942758a7c6d98",
+            "implementation": "546d4412029c5de27677b5e451ab6da2c17ecccecce4bee9df46dab1c90e8275",
+            "inner": "24376879c3f7912187f8218dbc9bc1ebb3c5736d57bc60e83352e2a7ea0366d2",
+            "interface": "94d3a2a93fd6c328d30740d8f0492a8c2b4f72ead7bb4c8752d8ee4fc7b28770",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "16de2d19cfad749288cf7c3eaf11e167b92a15c2ff10e877e3b587b0b3222f79",
+            "archive": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569",
+            "fileSet": "7f9018a387019cf6c4b5cdb98097b97dc95b81fac485a30bb4b1c6b7602532a2",
+            "implementation": "90b0a4fc161a2077ce309240de18d68178770fa394fff52d4ebba8013a439414",
+            "inner": "c98b075fff06e4065f6ea692938aa7242cd9ce91ac4b401ecceca055119406e2",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+            "api": "e6eea68a1512e44650e13515f54afb71dcdf7fc29d5069bc8a4bed0173e7792f",
+            "archive": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997",
+            "fileSet": "e604c3c1558a0f8449ea758e86dcf8f53795c7e3a9a88f491fe3f95d46b91bbc",
+            "implementation": "98f51c3340d620946897b894a134d218ca0d9d060c4824bcf1f72f8e5f02fcc9",
+            "inner": "5690e8322cc269604a7ac3a2fd8697f9547c6f05fb2d25d5500e2ad057ea8df1",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "24376879c3f7912187f8218dbc9bc1ebb3c5736d57bc60e83352e2a7ea0366d2",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "24.0",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                "bounds": "8ff980483e8de853d50ec48555399a518d27032e280655f6d623c4d978d153a3",
+                "dependency": null,
+                "inner": "24376879c3f7912187f8218dbc9bc1ebb3c5736d57bc60e83352e2a7ea0366d2",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-python:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolution": {
+                  "pip": "25.0.1",
+                  "requested": [
+                    "optionalparameters==1.0.0"
+                  ],
+                  "selected": [
+                    {
+                      "file": "optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                      "name": "optionalparameters",
+                      "requested": true,
+                      "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "resolvedOffline": true,
+                "source": "a7276dc8064534f7ee3571543154e4d65408d12c5ef79c8e248f2fceabcdc26c",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569",
+                "bounds": "3ebd359fafd16bc1d8c7633e674eb82aa1ecf2c97e2c795ecf8182e724c0ccc9",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-ruby:23\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "resolution": {
+                  "archive": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569",
+                  "file": "optionalparameters-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": "optionalparameters",
+                  "specs": [
+                    "optionalparameters-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed optionalparameters-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "source": "a3c32a694642f87781fba865609ff7fd970a51a2ff597ed71de2a5894bf939ba"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997",
+                "bounds": "29e1cc570c7d0d795873991f794a18171e60e49047671300c6a206f71f7ce3ff",
+                "executables": {
+                  "bounds": "4bb93a1b91c1bbea7d836c9acc054fd9385926de44f6809def15f4de37fa16df",
+                  "consumer": "52ca6ae3b4312f3b7dd8e31bccc971ef826f780eb76203576d2a6f70bcc8cb91"
+                },
+                "inner": "5690e8322cc269604a7ac3a2fd8697f9547c6f05fb2d25d5500e2ad057ea8df1",
+                "lock": "d1e49247a64f3552e3b514eeda20eea6881dbc3928d2a074daeb8eb20a4a834c",
+                "manifest": "b16ae500a577465cf7a91010a0de10361584f198368e85d759c0b3da36f0c08b",
+                "observations": [
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "optional-parameter-rust:21\n",
+                      "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "errors": [
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 53,
+                            "byte_start": 49,
+                            "column_end": 42,
+                            "column_start": 38,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `u32`, found `Option<_>`",
+                            "line_end": 2,
+                            "line_start": 2,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 42,
+                                "highlight_start": 38,
+                                "text": "    let _ = optionalparameters::word(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    },
+                    {
+                      "message": {
+                        "code": {
+                          "code": "E0308",
+                          "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+                        },
+                        "level": "error",
+                        "message": "mismatched types",
+                        "spans": [
+                          {
+                            "byte_end": 100,
+                            "byte_start": 96,
+                            "column_end": 45,
+                            "column_start": 41,
+                            "expansion": null,
+                            "file_name": "src/bin/invalid_defaults.rs",
+                            "is_primary": true,
+                            "label": "expected `&BigUint`, found `Option<_>`",
+                            "line_end": 3,
+                            "line_start": 3,
+                            "suggested_replacement": null,
+                            "suggestion_applicability": null,
+                            "text": [
+                              {
+                                "highlight_end": 45,
+                                "highlight_start": 41,
+                                "text": "    let _ = optionalparameters::natural(None);"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "compiler-message"
+                    }
+                  ],
+                  "exit": 101,
+                  "lines": [
+                    2,
+                    3
+                  ],
+                  "source": "0a8f8e219c67c5ee6dfada3c2566fb621d109162766a0cfa8fa667fb2a2dc1d5"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "optionalparameters=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "optionalparameters-1.0.0": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "a0a8acb011d3a162942ede44530401ab6ff3b82e04f0c42ea874c40d3a1995ce",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51338891,
+                "path": "archives/optionalparameters-1.0.0.crate",
+                "sha256": "3f9261645bd08fc7c219046165ca34af381245844d885819cdad514ede528997"
+              },
+              "pypi": {
+                "bytes": 51353196,
+                "path": "archives/optionalparameters-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "58592558e8b3f11d1d281067408b8b9861d3b21dda58cf17d2a5c0c1acb2ff58"
+              },
+              "rubygems": {
+                "bytes": 50081792,
+                "path": "archives/optionalparameters-1.0.0-x86_64-linux.gem",
+                "sha256": "f131eb36bf7f8ea815c0d9500392834ec4109df36260fdda1886d16ab08f7569"
+              }
+            },
+            "binding": "8f4d072de01cbcc5b343a7e794bf52b883cbf03e18df4138ff0f771e4a667017",
+            "component": {
+              "artifactsSha256": "545df7e90de0f47e8b3fd74039fd8f6aeaa73028373abb95d86681c723d21505",
+              "authenticatedDefaults": 7,
+              "bindingIrFileSha256": "ecd2f337a612d393269776947a5d0617dc04453f3813414a44a7e5837c195d8c",
+              "bindingIrSha256": "8f4d072de01cbcc5b343a7e794bf52b883cbf03e18df4138ff0f771e4a667017",
+              "componentReceiptSha256": "2296eb751adfc7f8ca5098aeb11fc1deb9df1aed15eba388c91aeaaa0bd5e15b",
+              "declarations": 7,
+              "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+              "metadataSha256": "1d42db6442cb8e85310754124eb763960e826714c0202e13b8e7fa1f9f45a467",
+              "modelSha256": "c11200f77ad10bf6912d2de111f5738b92656c17abf7f5aea9620649faaa925b"
+            },
+            "model": "c11200f77ad10bf6912d2de111f5738b92656c17abf7f5aea9620649faaa925b",
+            "receipt": "e7b074e387601189adef005e45cf696480681c02e640237086826f4b1996c874",
+            "sourceTree": "5dfe707d8d6da26a5e6d6a54fdb82bcff06a31b6f79793efb5a064199bcb14a3",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d8fe525f57a43ab7ef907fb1c060eb41a82c93820af72bf8385c9b9688751ad0",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "reviewed-ir"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "repaired-installed-portable-optional-parameters",
+  "verifier": "c9cf8e4de556d62292cf09d52193fafbcff717a7"
+}

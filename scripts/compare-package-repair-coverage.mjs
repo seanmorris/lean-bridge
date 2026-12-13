@@ -85,6 +85,7 @@ import {installedManagedUnitPositions} from "./lib/repaired-managed-unit-invento
 import {installedRecursivePerl} from "./lib/repaired-perl-recursive-installs.mjs";
 import {installedNativeUnitPositions} from "./lib/repaired-native-unit-installs.mjs";
 import {installedDirectSubtype} from "./lib/repaired-direct-subtype-installs.mjs";
+import {installedPortableSignatures} from "./lib/repaired-portable-signature-installs.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
@@ -267,6 +268,7 @@ current.push(...await installedManagedUnitPositions(bytes,new Set(current)));
 current.push(...await installedRecursivePerl(bytes,new Set(current)));
 current.push(...await installedNativeUnitPositions(bytes,new Set(current)));
 current.push(...await installedDirectSubtype(bytes,new Set(current)));
+current.push(...await installedPortableSignatures(bytes,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

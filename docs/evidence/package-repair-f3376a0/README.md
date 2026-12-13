@@ -353,6 +353,10 @@ For dependent bounds, use `dependent` in the paths and collector argument, and o
 
 The [original optional-argument installs](portable-defaults-install-control.json) establish the comparison for both author routes. Python and Ruby each ran 23 original checks, and Rust ran 21. The boundary caller exercised the default values after relocation; Rust also rejected both invalid call sites with `E0308`.
 
+The [repaired optional-argument job](https://github.com/seanmorris/lean-bridge/actions/runs/49074028842/job/150953832862) reproduced those wheels, gems and crates on four cold builds. The [independent repaired installs](portable-defaults-installs.json) selected each package by name and reproduced the public defaults, boundary values and Rust rejections after relocation. This qualifies six optional-parameter signatures.
+
+The [earlier dependent-bound installs](portable-dependent-install-control.json) checked 2,038 Python, 2,037 Ruby and 2,035 Rust outcomes per original caller, plus a boundary program on each route. These are historical controls, not repaired-product credit.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
