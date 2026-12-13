@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-import {managedControlPins} from "./managed-signature-controls.mjs";
+import {managedControlPins,originalManagedControl} from "./managed-signature-controls.mjs";
 import {managedSignatureRun,managedSignatureVerifier} from "./installed-managed-signature-origin.mjs";
 import {checkRepairedMavenResolution} from "./repaired-jvm-resolution.mjs";
 import {recursiveJvmRuntimeImage} from "./repaired-jvm-recursive-installs.mjs";
@@ -100,4 +100,23 @@ export function managedSignaturePositions(suite,group,history,pair,origin,existi
 	const shape=suite==="direct-fin"?"fin":suite==="defaults"?"optional-parameter":"dependent";
 	const ids=(group==="jvm"?["java","kotlin"]:["dotnet"]).flatMap(p=>["ordinary-source","reviewed-ir"].flatMap(r=>(shape==="fin"?["parameter","result"]:["signature"]).map(s=>[p,shape,r,s].join("/"))));
 	for(const id of ids)assert.ok(!existing.has(id),"already counted: "+id);return ids;
+}
+// Pins are taken only after assemble-managed-signature-installs authenticates the hosted comparison
+// against the published log, original archives, and both offline consumers. No GitHub access during replay.
+export const managedSignatureInstallPins={
+	"direct-fin":{jvm:"6bbc0ef47dbfc674e2f87a50a347986098a2f2867b9a8d18bc594424408345d3"}
+};
+export async function installedManagedSignatures(bytes,existing){
+	const ids=[],seen=new Set(existing);
+	for(const [suite,groups] of Object.entries(managedSignatureInstallPins)){
+		const history=await originalManagedControl(suite),before=await bytes("managed-"+suite+"-install-controls.json");
+		for(const [group,pin] of Object.entries(groups)){
+			const raw=await bytes("managed-"+suite+"-"+group+"-installs.json");assert.equal(sha256(raw),pin);
+			const r=JSON.parse(raw);assert.deepEqual([r.suite,r.group,r.control],[suite,group,sha256(before)]);
+			const control=readManagedSignatureControl(before,suite,group,history),repaired=r.repaired;
+			const positions=managedSignaturePositions(suite,group,history,{control,repaired},repaired.producer,seen);
+			assert.deepEqual(r.positions,positions);for(const id of positions){ids.push(id);seen.add(id);}
+		}
+	}
+	return ids;
 }

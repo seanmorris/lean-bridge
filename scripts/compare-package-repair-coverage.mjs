@@ -78,6 +78,7 @@ import {installedManagedProof} from "./lib/repaired-managed-proof-inventory.mjs"
 import {installedLanguageProof} from "./lib/repaired-language-proof-inventory.mjs";
 import {installedPhpNullBatch} from "./lib/repaired-php-null-inventory.mjs";
 import {installedRecursiveComposer} from "./lib/repaired-recursive-composer-inventory.mjs";
+import {installedManagedSignatures} from "./lib/repaired-managed-signature-inventory.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
@@ -93,6 +94,7 @@ const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(
 current.push(...await installedManagedNullBatch(bytes,new Set(current)));
 current.push(...await installedPhpNullBatch(bytes,new Set(current)));
 current.push(...await installedRecursiveComposer(bytes,new Set(current)));
+current.push(...await installedManagedSignatures(bytes,new Set(current)));
 const recursiveNuget=await bytes("nuget-recursive-installs.json");assert.equal(sha256(recursiveNuget),"99e9e046626afb191bb3eb4b48f4a3fca3776db64a23464f7eda289ec1ceee64");
 current.push(...await qualifyRepairedRecursiveNuget(JSON.parse(recursiveNuget),new Set(current)));
 for(const suite of Object.keys(nativeEffectReceipts))current.push(...await installedNativeEffectReceipt(suite,await bytes("native-"+suite+".json"),new Set(current)));

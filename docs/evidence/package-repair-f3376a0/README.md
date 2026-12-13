@@ -261,6 +261,8 @@ The applications use the archive selected by the stock package manager, run the 
 
 The earlier release's independent installations passed for [fixed bounds](managed-direct-fin-install-controls.json), [dependent bounds](managed-dependent-install-controls.json), and [default arguments](managed-defaults-install-controls.json). Each receipt includes the stock NuGet selection for C# and the Maven classpath used by Java and Kotlin on both authoring routes. These are comparison controls, not a claim about the repaired release.
 
+The [repaired fixed-bound Java and Kotlin installs](managed-direct-fin-jvm-installs.json) qualify eight positions: argument and result on both authoring routes in both languages. The JARs and POMs match their controls byte for byte. The Maven resolution and both installed and relocated caller outputs also match.
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
