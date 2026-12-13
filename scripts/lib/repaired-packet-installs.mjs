@@ -1,0 +1,77 @@
+/** Match each exact packet field to its verified consumer, public API and actual downstream resolution. */
+import assert from "node:assert/strict";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {portablePacketKeys} from "./candidate-portable-packet-cells.mjs";
+import {portablePacketHosts,portablePacketRoutes as routes,portablePacketPins} from "./candidate-portable-packet-inputs.mjs";
+import {comparePortableInstalls} from "./successor-portable-checked-replay.mjs";
+import {checkPortableResolver} from "./successor-portable-checked-resolution.mjs";
+const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),hosts=Object.keys(portablePacketHosts),passes=["first","second"];
+export const packetVerifier="dfeca0cf2bae534a0195008c2eead8cf5fa270c7",packetArchiveParent="3800e7b5b264d3eacb127147b8523dadf1ae37fa2026650ed499d2c83e3f7fee";
+export const packetStockImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
+export function originalPacketControl(bytes){
+	assert.equal(sha256(bytes),packetArchiveParent);const r=JSON.parse(bytes);assert.equal(portablePacketKeys(r).length,18);return r;
+}
+/** Qualify stock resolution and relocation on two Python floors, Ruby, and Rust (including two rustc type errors). */
+export function checkPacketApplications(suite,r,original,producer=null){
+	assert.ok(["aliases","variants"].includes(suite));const current=producer!==null,product=current?workshopPackageProduct:corpusCandidate;
+	assert.deepEqual([r.schemaVersion,r.suite,r.product,r.image,r.routes.map(e=>e.route)],[1,suite,product,packetStockImage,routes]);
+	const historical=original.suites[suite],facts=current?producer:historical,tools=new Map();
+	for(const [i,entry] of r.routes.entries()){
+		const route=routes[i],{origin,receipt,applications}=entry,uploads=current?producer.hosted.uploads:original.hosted.uploads;
+		const upload=uploads[current?route:suite+"-first-"+route],from=current?producer:original;
+		assert.deepEqual(origin,{product,suite,route,run:from.hosted.run,job:from.hosted.job,log:from.log,upload,release:facts.records[route].first.trial.release});
+		const {release}=origin;assert.equal(hash(receipt),release.receipt);assert.deepEqual(receipt.source,{treeSha256:release.sourceTree});
+		assert.deepEqual(receipt.packages.map(p=>p.target).sort(),["cargo","pypi","rubygems"]);assert.deepEqual(applications.map(x=>x.profile),hosts);
+		for(const [j,local] of applications.entries()){
+			const h=hosts[j],{target}=portablePacketHosts[h],pkg=receipt.packages.find(p=>p.target===target),p=facts.records[route].first.packages[h];
+			assert.deepEqual([local.product,local.suite,local.image,local.route,local.receipt],[product,suite,packetStockImage,route,release.receipt]);
+			assert.deepEqual([pkg.name,pkg.version,pkg.role,pkg.ecosystem,pkg.artifacts],[suite+"-api","1.0.0","component",target,[release.archives[target]]]);
+			assert.equal(p.archive,pkg.artifacts[0].sha256);assert.equal(local.trials.length,h==="python"?2:1);assert.equal(local.identities.length,2);
+			assert.deepEqual(local.identities.map(t=>t.file),h==="rust"?["bin/rustc","bin/cargo"]:h==="python"?["bin/python3.11","bin/python3.12"]:["bin/ruby","bin/gem"]);
+			for(const t of local.identities)hex(t.sha256);
+			if(tools.has(h))assert.deepEqual(local.identities,tools.get(h));else tools.set(h,local.identities);
+			if(h==="rust"){assert.match(local.identities[0].version,/^rustc 1\.90\.0 /u);assert.match(local.identities[1].version,/^cargo 1\.90\.0 /u);}
+			else if(h==="ruby")assert.match(local.identities[0].version,/^ruby 3\.3\.12 /u);
+			else assert.deepEqual(local.identities.map(t=>t.version),["Python 3.11.18","Python 3.12.16"]);
+			for(const [n,t] of local.trials.entries()){
+				const earlier=historical.records[route].first.trial.clients[h][n];
+				checkPortableResolver(suite+"-api",{profile:h,trace:t,pkg,client:earlier.source,bounds:earlier.bounds,vendor:release.vendor,version:["3.11.18","3.12.16"][n],requires:p.requires});
+				assert.deepEqual(t.observations,[false,true].map(relocated=>({relocated,outputs:[suite+"-packet:2\n",portablePacketPins[suite].output]})));
+				for(const k of ["archive","source","bounds","observations"])assert.deepEqual(t[k],earlier[k]);
+				if(h!=="ruby")assert.equal(t.inner,p.inner);
+				if(h==="rust"){
+					assert.deepEqual([t.probes,t.registry,t.sourceRemoved],[earlier.probes,earlier.registry,true]);
+					assert.deepEqual([t.probes.exit,t.probes.sites],[101,[3,4]]);
+				}else assert.equal(t.interpreter,local.identities[n].sha256);
+				if(current)for(const pass of passes)comparePortableInstalls(h,facts.records[route][pass].trial.clients[h][n],t);
+			}
+		}
+	}
+}
+/** Both compiled products must retain the original fields, binary archives, and observable caller behavior. */
+export function repairedPacketPositions(suite,original,control,p,current,pin,existing){
+	assert.deepEqual([p.product,p.verifier,p.suite,p.hosted,p.log],[workshopPackageProduct,packetVerifier,suite,pin.hosted,pin.log]);
+	const old=original.suites[suite];assert.deepEqual(p.fields,old.fields);assert.deepEqual(Object.keys(p.records).sort(),routes);
+	assert.deepEqual(Object.keys(p.groups).sort(),routes);const roots=new Set(),comparisons={};
+	for(const route of routes){
+		const g=p.groups[route],prior=old.groups[route];assert.deepEqual([g.candidate,g.route,g.verifier,g.sources,g.bounds],[workshopPackageProduct,route,packetVerifier,prior.sources,prior.bounds]);
+		assert.deepEqual(g.compilations.map(c=>c.pass),passes);
+		for(const [i,pass] of passes.entries()){
+			const {trial:t,packages}=p.records[route][pass],before=old.records[route][pass],b=g.compilations[i];
+			assert.deepEqual([t.pass,t.route,t.release,packages],[pass,route,before.trial.release,before.packages]);
+			assert.deepEqual([b.binding,b.archives],[t.release.binding,Object.values(t.release.archives).map(a=>a.sha256).sort()]);
+			for(const v of [b.project,b.output]){hex(v);assert.ok(!roots.has(v));roots.add(v);}
+			const semantic=Object.fromEntries(Object.entries(t.clients).map(([h,ts])=>[h,ts.map(({archive,source,bounds,observations})=>({archive,source,bounds,observations}))]));
+			assert.deepEqual(g.trials[i],{semantic:hash({release:t.release,observations:semantic}),original:hash(t)});assert.equal(g.trials[i].semantic,prior.trials[i].semantic);
+		}
+		assert.notEqual(g.trials[0].original,g.trials[1].original);comparisons[route]=hash(g);
+	}
+	assert.equal(roots.size,8);assert.equal(hash(comparisons),p.comparison);
+	checkPacketApplications(suite,control,original);checkPacketApplications(suite,current,original,p);
+	const ids=hosts.flatMap(h=>routes.flatMap(route=>p.fields.map(f=>[h,f.shape,route,f.position].join("/"))));
+	const expected=portablePacketKeys(original).filter(k=>k.includes("/alias/")===(suite==="aliases"));
+	assert.deepEqual([...ids].sort(),expected.sort());assert.equal(ids.length,suite==="aliases"?6:12);
+	for(const id of ids)assert.ok(!existing.has(id),id);return ids;
+}

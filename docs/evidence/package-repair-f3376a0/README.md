@@ -106,6 +106,19 @@ The [weighted-field receipt](portable-weighted-subtype-field.json) checks a diff
 node scripts/replay-repaired-portable-result.mjs "$SCRATCH/callback-checked-record.json" "$SCRATCH/weighted.json" --weighted-field
 ```
 
+## Packet fields in Python, Ruby and Rust
+
+The alias packet keeps its public `count` field while its value wraps around the 32-bit boundary. The variant packet carries both a single signal and a list of signals. The applications check the returned fields, reject invalid inputs and make another successful call. Rust also compiles two deliberately invalid field assignments: each must fail at the expected line with a type mismatch.
+
+The [alias control](packet-aliases-control.json) and [variant control](packet-variants-control.json) record stock installs of the earlier release. Each covers ordinary Lean source and reviewed IR, CPython 3.11 and 3.12, Ruby 3.3, and Rust 1.90. Every application requests its wheel, gem or crate by its public name from an offline feed and runs again after moving. The earlier controls alone do not count toward the repaired release.
+
+To repeat a control, set `TMPDIR` on a filesystem with space for an extracted upload and one consumer toolchain. Set the two Python paths, Ruby and RubyGems paths, and Rust and Cargo paths as described above. Use dedicated toolchain prefixes and the pinned local Linux container image recorded in the controls. For example, to replay the alias field on Rust:
+
+```sh
+node scripts/stage-original-portable-packets.mjs "$EARLIER_CHECKOUT" aliases "$TMPDIR/alias-control"
+node scripts/reinstall-portable-packet.mjs "$TMPDIR/alias-control/ordinary-source" rust "$TMPDIR/alias-rust.json"
+```
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

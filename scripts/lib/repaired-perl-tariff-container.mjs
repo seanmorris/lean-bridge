@@ -46,10 +46,16 @@ export function runTariffContainer(args,image)
 }
 export function runOfflineCpanConsumer(worker,args,files,image)
 {
+	return runOfflineLinuxConsumer(worker,args,files,image,384);
+}
+/** One unprivileged application, one CPU, no network, credentials, author checkout or daemon bind mounts. */
+export function runOfflineLinuxConsumer(worker,args,files,image,scratchMiB)
+{
 	assert.match(image,/^sha256:[a-f0-9]{64}$/u);
 	for(const f of files)assert.ok(isAbsolute(f)&&!f.includes("\n")&&!f.includes("/../"));
-	const free=statfsSync(tmpdir());assert.ok(free.bavail*free.bsize>384*1024**2,"Insufficient scratch space for one Perl handoff");
-	const scratch=mkdtempSync(join(tmpdir(),"lb-tariff-transport-"));
+	assert.ok(Number.isSafeInteger(scratchMiB)&&scratchMiB>=384);const free=statfsSync(tmpdir());
+	assert.ok(free.bavail*free.bsize>scratchMiB*1024**2,"Insufficient scratch space for one clean installation");
+	const scratch=mkdtempSync(join(tmpdir(),"lb-install-transport-"));
 	try
 	{
 		const path=join(scratch,"consumer.tar");

@@ -12,6 +12,7 @@ import {compileCopiedRubyGraphPackageModel} from "../../src/backends/ruby/copied
 import {compileCopiedRustGraphPackageModel} from "../../src/backends/rust/copied-graph-package.mjs";
 import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 import {corpusCandidate as candidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {portableDependentArchive} from "./candidate-portable-dependent-replay.mjs";
 import {portableDirectFinTrial} from "./candidate-portable-direct-fin-trial.mjs";
 import {portablePacketHosts as hosts,portablePacketRoutes as routes,portablePacketPins,packetMemberSites,packetRejections} from "./candidate-portable-packet-inputs.mjs";
@@ -28,14 +29,15 @@ export function packetProducerSpec(verifier,recursive=false){
 	uploads:Object.fromEntries(selected.flatMap(s=>["control",...packetBuilds.flatMap(p=>routes.map(r=>p+"-"+r))].map(k=>[s+"-"+k,["portable-packet-"+s+"-"+k+"-",k==="control"?24:220]])))};
 }
 
-export async function packetControl(root,suite,inputs,verifier){
+export async function packetControl(root,suite,inputs,verifier,product=candidate){
+	assert.ok(product===candidate||product===workshopPackageProduct&&portableSuites.includes(suite));
 	const lane=portablePacketPins[suite],groups={},staged={},want=[];
 	const list=await nativeArtifactPaths(root),bounds=Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)]));
 	for(const route of routes){
 		const reviewed=route==="reviewed-ir",json=f=>readTrialJson(join(root,route,f)),read=f=>readFile(join(root,route,f)),expect=f=>want.push(route+"/"+f);
 		const cfg={schemaVersion:1,modules:inputs.modules,targets:inputs.targets,...reviewed?{}:{exports:inputs.exports}};
 		const g=groups[route]=await json("group.json");expect("group.json");
-		assert.deepEqual([g.route,g.candidate,g.verifier,g.sources,g.bounds],[route,candidate,verifier,inputs.sources,bounds]);
+		assert.deepEqual([g.route,g.candidate,g.verifier,g.sources,g.bounds],[route,product,verifier,inputs.sources,bounds]);
 		assert.match(g.tools.ruby,/^ruby 3\.3\.12 /u);assert.match(g.tools.cargo,/^cargo 1\.90\.0 /u);assert.match(g.tools.rustc,/^rustc 1\.90\.0 /u);assert.equal(g.trials.length,2);
 		const vendor=await json("vendor/dependencies.json");expect("vendor/dependencies.json");assert.equal(vendor.archive,"rust-dependencies.tar.gz");expect("vendor/"+vendor.archive);
 		const registry=await read("vendor/"+vendor.archive);assert.equal(sha256(registry),vendor.sha256);
