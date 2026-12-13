@@ -170,6 +170,18 @@ LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-native-signature.mjs
   "$FAMILY" "$EARLIER_HANDOFFS" ordinary wit-wasi "$OUTPUT"
 ```
 
+## Native signatures: bounds supplied by the caller
+
+The C, C++ and Wasmtime programs pass a bound and an index to a Lean function that expects a `Fin` of that bound. The same index can be valid on one call and invalid on the next. Each program makes 2,036 checks, including repeated rejected calls followed by successful calls. The [earlier independent installations](native-dependent-signature-control.json) exercised six SDKs across both ordinary Lean source and reviewed IR. The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49058870287/job/150905452869) runs the same programs and records both uncached builds per author.
+
+To repeat a stock installation, stage the [original upload](https://github.com/seanmorris/lean-bridge/actions/runs/48906829736/job/150411810203) and use a new output path. Use `--repair` to select the repaired product once its upload is available.
+
+```sh
+node scripts/stage-dependent-sdk-installs.mjs --control "$EARLIER_HANDOFFS"
+LEAN_BRIDGE_NATIVE_REPLAY_CPU=1 node scripts/reinstall-native-signature.mjs \
+  dependent-fin "$EARLIER_HANDOFFS" reviewed cpp "$OUTPUT"
+```
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

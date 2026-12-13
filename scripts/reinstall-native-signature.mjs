@@ -7,22 +7,17 @@ import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
-import {signatureControl,checkSignatureCaptures} from "./lib/repaired-signature-builds.mjs";
-import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkStockSdkProducer,signatureTestPath} from "./lib/repaired-stock-sdk-origin.mjs";
 import {signatureImage,signatureNegative,checkSignatureApplication} from "./lib/repaired-signature-applications.mjs";
 const [family,stage,route,profile,out,...rest]=process.argv.slice(2),kind=profile==="wit-wasi"?"wit":"native",cpp=profile==="cpp";
 assert.ok(out&&!rest.length&&["c","cpp","wit-wasi"].includes(profile)&&["ordinary","reviewed"].includes(route));
-const old=await signatureControl(family),dir=await realpath(stage),bytes=await readFile(join(dir,"producer.json")),cert=JSON.parse(bytes);
-if(cert.product===old.product)assert.deepEqual(cert,old);else{
-	assert.deepEqual([cert.product,cert.verifier,cert.hosted.run,cert.hosted.job,cert.family],[workshopPackageProduct,"cff98c930313f69936d89a811767d386046ab639",49057311340,150900417436,family]);
-	const {hosted,comparison,...c}=cert;assert.equal(comparison,sha256(canonicalJson(c)));assert.equal(c.captureHash,checkSignatureCaptures(c.captures,c.rows,old));assert.deepEqual(c.tests,old.tests);
-}
+const dir=await realpath(stage),bytes=await readFile(join(dir,"producer.json")),cert=JSON.parse(bytes),old=await checkStockSdkProducer(family,cert),fin=family==="dependent-fin";
 const rows=cert.rows.filter(r=>r.profile===profile&&r.route===route);assert.equal(rows.length,1);const [row]=rows;
-const handoff=join(dir,kind+"-"+route,"handoff"),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
+const handoff=join(dir,fin?route:kind+"-"+route,"handoff"),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
 assert.equal(result.receiptSha256,row.receipt);assert.deepEqual(receipt.packages.find(p=>p.target===profile).artifacts,[row.archive]);
 const repo=fileURLToPath(new URL("..",import.meta.url)),git=(p,rev=cert.product)=>execFileSync("git",["-C",repo,"show",rev+":"+p]);
 const caller=git("tests/fixtures/"+family+"-consumers/"+profile+"."+(cpp?"cpp":"c"));assert.equal(sha256(caller),row.caller);
-const test=git("tests/"+family+"-"+kind+"-installed.test.mjs",cert.product===old.product?old.harness:cert.product);assert.equal(sha256(test),old.tests[kind]);
+const test=git(signatureTestPath(family,kind),cert.harness??cert.product);assert.equal(sha256(test),fin?old.test:old.tests[kind]);
 const image=signatureImage,scratch=await mkdtemp(join(tmpdir(),"lb-stock-signature-"));
 try{
 	await mkdir(join(scratch,"lib"));

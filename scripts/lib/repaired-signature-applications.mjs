@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 export const signatureImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 export function signatureNegative(family,profile,test){
+	assert.ok(["optional-parameter","direct-proof-erasure","dependent-fin"].includes(family));
+	if(family==="dependent-fin")return null; // The unchanged public program exercises invalid bounds itself.
 	const cpp=profile==="cpp",wit=profile==="wit-wasi";
 	if(family==="optional-parameter"&&!cpp)return null;
 	const tag=family==="optional-parameter"?"const cppNullSource = ":wit?"const negativeSource = ":"const negativeSource = profile => ";
@@ -16,10 +18,11 @@ export function checkSignatureApplication(family,cert,row,record,test){
 	const {application:a}=record;
 	assert.deepEqual([record.schemaVersion,record.family,record.product,record.hosted,record.producer,record.image],[1,family,cert.product,cert.hosted,sha256(canonicalJson(cert)),signatureImage]);
 	assert.deepEqual([a.archive,a.caller,a.profile,a.route,a.receipt],[row.archive,row.caller,row.profile,row.route,row.receipt]);
-	const wit=row.profile==="wit-wasi",checks=family==="direct-proof-erasure"?1005:row.profile==="c"?22:21;
-	assert.equal(sha256(test),cert.tests[wit?"wit":"native"]);
-	const stdout=sha256((family==="direct-proof-erasure"?"direct-proof":"optional-parameter")+"-"+row.profile+":"+checks+"\n");
-	assert.equal(stdout,row.deployment.installed.stdout);assert.deepEqual(Object.keys(a.stages).sort(),["installed","moved","reoccupied"]);
+	const fin=family==="dependent-fin",wit=row.profile==="wit-wasi",checks=fin?2036:family==="direct-proof-erasure"?1005:row.profile==="c"?22:21;
+	assert.equal(sha256(test),fin?cert.test:cert.tests[wit?"wit":"native"]);
+	const label=fin?"dependent-fin-ok":(family==="direct-proof-erasure"?"direct-proof":"optional-parameter")+"-"+row.profile;
+	const stdout=sha256(label+":"+checks+"\n");
+	assert.equal(stdout,(fin?row.deployments[0]:row.deployment).installed.stdout);assert.deepEqual(Object.keys(a.stages).sort(),["installed","moved","reoccupied"]);
 	for(const stage of ["installed","moved","reoccupied"]){
 		const clients=a.stages[stage],dir=stage==="installed"?"installed":"moved";assert.deepEqual(Object.keys(clients).sort(),wit?["pkg"]:["config","pkg"]);
 		for(const [name,t] of Object.entries(clients)){
