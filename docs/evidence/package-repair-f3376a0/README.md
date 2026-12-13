@@ -437,6 +437,8 @@ node scripts/reinstall-paired-host-workers.mjs "$HOST" "$INSTALLS" --repair "$RU
 
 The [repaired C build](https://github.com/seanmorris/lean-bridge/actions/runs/49077970304/job/150966261626) reproduced the ordinary Workshop, reviewed Workshop and Peer packages on both passes. The [separate C installs](native-host-worker-c-installs.json) verified the same callbacks, actual link order and library providers after moving the executable and SDKs. This counts four C positions: callback argument and result on both author routes.
 
+The [C++ build](https://github.com/seanmorris/lean-bridge/actions/runs/49078391814/job/150967592455) and [independent C++ installs](native-host-worker-cpp-installs.json) passed the same two-component tests with the original C++ caller. Together the two hosts qualify eight callback positions.
+
 ### C and C++ host-object arguments and returns
 
 The [original independent installations](workshop-stock-install-control.json) cover the Workshop and Peer Box APIs, not the worker callbacks. The original C and C++ clients exercise ownership, a nested call and cleanup after retiring the runtime. The C++ client also checks shared identity and the original exception. Both link orders must select the expected component libraries after moving the SDKs. The two orderings do not count as additional API positions.

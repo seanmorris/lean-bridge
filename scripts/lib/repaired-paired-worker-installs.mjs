@@ -48,7 +48,10 @@ export async function qualifyPairedWorkerInstall(h,control,producer,repaired,exp
 export const repairedWorkerInstalls={
 	c:{control:"9237b830876c90ed0346674a9ec656d06c6ea988bd7397a11cd75bca05e59360",producer:"665764d758e6358b6e7f6f6ffe6e73e689283edcb2e49da27c8893797f429abd",
 		installs:"d06793668d33a710e5ef71549f716bcbfbdce74d33fa1b2520f72bb4b0fcf911",hosted:{run:49077970304,job:150966261626,attempt:1,upload:16661196766,bytes:155175247,
-			digest:"sha256:9c36f08a5e18cc6311999f904d9139f51ff43c09b21e4d0e97d85f45a57ea294",log:"298fe91e3cebcdb5b57e4c64cb4fdf91ea01b13d7b478427b006dacee88b241b"}}
+			digest:"sha256:9c36f08a5e18cc6311999f904d9139f51ff43c09b21e4d0e97d85f45a57ea294",log:"298fe91e3cebcdb5b57e4c64cb4fdf91ea01b13d7b478427b006dacee88b241b"}},
+	cpp:{control:"815cde613ec8ccdb25e38432893732392a02789d73d90d854a1d6373b6aa0c99",producer:"0614334ff3fe12c6138e4d0de44ae2ecc1615e48ab82735b2ffd4b3e872878aa",
+		installs:"744373958aea9e24450585727ee05b6d626118712a45f159578280e57ddb135c",hosted:{run:49078391814,job:150967592455,attempt:1,upload:16661506994,bytes:156580407,
+			digest:"sha256:7aec40b59635c092448b69f16bc1ee9a04ddbfef46de402e9cdc567e303626a1",log:"c2ac7cd3335271f5b722d18fbfc08568e6e7dadec996fc71c60db539bc97cc15"}}
 };
 export async function installedPairedWorkerPositions(host,bytes,existing){
 	const pin=repairedWorkerInstalls[host];assert.ok(pin);
