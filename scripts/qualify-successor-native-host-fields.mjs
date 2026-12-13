@@ -12,6 +12,7 @@ import {inspectGauge,checkGaugeTrial,gaugePositions} from "./lib/successor-nativ
 import {nestedProduct} from "./lib/successor-native-nested.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {originalGaugeSdk,checkGaugeRebuild,gaugeConfigHashes} from "./lib/repaired-gauge-builds.mjs";
+import {captureNativeHostReceipt} from "./lib/native-host-build-receipt.mjs";
 
 const [checkout,destination,...extra]=process.argv.slice(2),repair=extra[0]==="--repair";assert.ok(destination);assert.deepEqual(extra,repair?["--repair"]:[]);
 const product=repair?workshopPackageProduct:nestedProduct,history=repair?await originalGaugeSdk():null,builds=[],roots=new Set();
@@ -51,8 +52,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			if(repair){
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(project),await realpath(release),[h]]);assert.equal(built.packages.length,1);
 				captured={product,pass,host:h,route,root,author:sha256(built.project),output:sha256(built.output),targets:built.targets,cache:options.cache,config:hash(cfg),
-					review:route==="reviewed"?hash(review):null,tree:expected[route],binding:built.bindingIrSha256,archive:built.packages[0].sha256,
-					receipt:sha256(await readFile(join(built.output,"package-set-receipt.json")))};
+					review:route==="reviewed"?hash(review):null,tree:expected[route],binding:built.bindingIrSha256,...await captureNativeHostReceipt(built,h)};
 			}
 			await mkdir(folder,{recursive: true});await retainPackageSetEvidence(release,join(folder,"handoff"));
 			for(const f of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(release,f),join(folder,f));

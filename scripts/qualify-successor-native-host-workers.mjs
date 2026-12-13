@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {nestedProduct} from "./lib/successor-native-nested.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkWorkerRebuild,checkWorkerPair,workerConfigDigests,originalNativeWorker} from "./lib/repaired-native-worker-builds.mjs";
+import {captureNativeHostReceipt} from "./lib/native-host-build-receipt.mjs";
 import {moveWorkshopPair} from "./lib/successor-workshop-move.mjs";
 import {prepareNativeWorkerAuthor,workerPins} from "./lib/successor-native-worker-project.mjs";
 import {checkWorkerHandoff,inspectWorker,workerHash,workerOrders,workerOutput,workerPositions,workerReviewBytes,workerRoutes,workerSupport} from "./lib/successor-native-worker-sdk.mjs";
@@ -41,7 +42,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			if(repair){
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(project),await realpath(release),[h]]);assert.equal(built.packages.length,1);
 				capture={product,host:h,route,pass,root,author:sha256(built.project),output:sha256(built.output),cache:options.cache,targets:built.targets,config,review:route==="reviewed"?sha256(review):null,
-					tree:inventory.sourceTreeSha256,binding:built.bindingIrSha256,archive:built.packages[0].sha256,receipt:sha256(await readFile(join(built.output,"package-set-receipt.json")))};
+					tree:inventory.sourceTreeSha256,binding:built.bindingIrSha256,...await captureNativeHostReceipt(built,h)};
 			}
 			await mkdir(dir,{recursive: true});await retainPackageSetEvidence(release,join(dir,"handoff"));
 			for(const f of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(release,f),join(dir,f));
