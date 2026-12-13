@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {containerMemberContract} from "./candidate-native-container-fields.mjs";
 import {variantPacketFields} from "./candidate-variant-packet-fields.mjs";
 import {recursiveFieldAuthor,recursiveFieldSites} from "./candidate-portable-recursive-field.mjs";
@@ -22,10 +23,10 @@ export const packetMemberSites=(suite,ir)=>{
 	assert.ok(["aliases","variants"].includes(suite));return suite==="aliases"?[containerMemberContract(ir,"aliases")]:variantPacketFields(ir);
 };
 
-async function flatPacketAuthor(cwd,suite,load,frozen,git,targets){
+async function flatPacketAuthor(cwd,suite,load,frozen,git,targets,product){
 	assert.ok(["aliases","variants"].includes(suite));const alias=suite==="aliases",ns=alias?"Aliases":"Variants",short=alias?"Alias":"Variant";
 	const fixture="tests/fixtures/onboarding/native-"+suite,base="tests/fixtures/"+(alias?"alias":"variant")+"-consumers/";
-	const files=git("ls-tree","-r","--name-only",corpusCandidate,"--",fixture).toString().trimEnd().split("\n");
+	const files=git("ls-tree","-r","--name-only",product,"--",fixture).toString().trimEnd().split("\n");
 	for(const p of files)await frozen(p);
 	const wrapper="Ruby"+ns,wrapped=await frozen(base+wrapper+".lean"),extra=alias?null:await frozen(base+"Extra.lean");
 	const modules=alias?[ns,wrapper]:[ns,ns+".Extra",wrapper];
@@ -48,16 +49,17 @@ async function flatPacketAuthor(cwd,suite,load,frozen,git,targets){
 	return {review,exports,sites,modules,configure};
 }
 
-export async function portablePacketInputs(cwd,suite){
+export async function portablePacketInputs(cwd,suite,product=corpusCandidate){
 	assert.ok(Object.hasOwn(portablePacketPins,suite));
+	assert.ok(product===corpusCandidate||product===workshopPackageProduct&&["aliases","variants"].includes(suite));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href),sources={};
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	async function frozen(p){
-		const b=git("show",corpusCandidate+":"+p);assert.deepEqual(await readFile(join(cwd,p)),b);sources[p]=sha256(b);return b;
+		const b=git("show",product+":"+p);assert.deepEqual(await readFile(join(cwd,p)),b);sources[p]=sha256(b);return b;
 	}
 	const targets=Object.fromEntries(Object.values(portablePacketHosts).map(({target})=>[target,{name:suite+"-api",version:"1.0.0"}]));
-	const {review,exports,sites,modules,configure}=suite==="recursive"?await recursiveFieldAuthor(load,frozen,targets):await flatPacketAuthor(cwd,suite,load,frozen,git,targets);
+	const {review,exports,sites,modules,configure}=suite==="recursive"?await recursiveFieldAuthor(load,frozen,targets):await flatPacketAuthor(cwd,suite,load,frozen,git,targets,product);
 	const pins=portablePacketPins[suite];assert.equal(sha256(canonicalJson(sources)),pins.author);assert.equal(sha256(canonicalJson(review)),pins.review);
 	const client={},bounds={};
 	for(const [host,{ext}] of Object.entries(portablePacketHosts)){
@@ -87,10 +89,12 @@ export function packetRejections(suite,source,messages){
 	assert.deepEqual(sites,expected);sites.forEach((line,i)=>assert.ok(lines[line-1].trim().startsWith("packet."+fields[i]+" = ")));
 	return sites;
 }
-export async function rejectRustPacket(root,env,clean,suite,source){
+export async function rejectRustPacket(root,env,clean,suite,source,resolverEnvironment){
 	await writeFile(join(root,"src/bin/invalid_packet.rs"),source,{flag:"wx"});
+	const environment=resolverEnvironment??{...clean,PATH:"/usr/bin:/bin",RUSTC:env.LEAN_BRIDGE_RUSTC,CARGO_HOME:join(root,"cargo-home"),CARGO_NET_OFFLINE:"true",CARGO_BUILD_JOBS:"1"};
+	assert.deepEqual([environment.RUSTC,environment.CARGO_NET_OFFLINE,environment.CARGO_BUILD_JOBS],[env.LEAN_BRIDGE_RUSTC,"true","1"]);
 	const p=spawnSync(env.LEAN_BRIDGE_CARGO,["check","--offline","--locked","--bin","invalid_packet","--message-format=json"],{
-		cwd:root,encoding:"utf8",timeout:120000,maxBuffer:4<<20,env:{...clean,PATH:"/usr/bin:/bin",RUSTC:env.LEAN_BRIDGE_RUSTC,CARGO_HOME:join(root,"cargo-home"),CARGO_NET_OFFLINE:"true",CARGO_BUILD_JOBS:"1"}});
+		cwd:root,encoding:"utf8",timeout:120000,maxBuffer:4<<20,env:environment});
 	if(p.error)throw p.error;assert.equal(p.signal,null);assert.equal(p.status,101,p.stdout+p.stderr);
 	const errors=p.stdout.trimEnd().split("\n").map(s=>JSON.parse(s)).filter(m=>m.reason==="compiler-message"&&m.message.level==="error").map(({message:e})=>({code:e.code?.code,level:e.level,message:e.message,primary:e.spans.filter(s=>s.is_primary)}));
 	return {source:sha256(source),exit:p.status,sites:packetRejections(suite,source,errors),errors};
