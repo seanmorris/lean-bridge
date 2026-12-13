@@ -6,7 +6,19 @@ import {finReplayLane} from "../scripts/lib/candidate-fin-replay-lanes.mjs";
 import {checkNamedPortableFin,stockPortableFinReview} from "../scripts/lib/stock-portable-fin-reviews.mjs";
 import {stockPortableCaller,stockPortableProgram} from "../scripts/lib/stock-portable-caller.mjs";
 import {portableFinBaseline} from "../scripts/lib/stock-portable-fin-origin.mjs";
+import {checkStockFinApplications} from "../scripts/lib/stock-portable-fin-handoff.mjs";
 const historical=s=>JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/"+s+".json",import.meta.url)));
+test("four stock-installed applications reproduce the ordinary bounded-argument control before and after relocation",async()=>{
+	const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/portable-fin-argument-ordinary-stock-control.json",import.meta.url));
+	assert.equal(sha256(raw),"4a9c59476406419a2fba26db27a20d3d7cce72f4ae08a832c1e25238ec35d8f3");
+	const r=JSON.parse(raw),s="language-fin",old=portableFinBaseline(s),base=old.routes.find(v=>v.route==="ordinary");
+	assert.deepEqual([r.scope,r.suite,r.route,r.product],["stock-portable-bounded-callbacks",s,base.route,old.candidate]);
+	assert.deepEqual(r.origin,{run:old.hosted.run,job:old.hosted.job,attempt:1,verifier:old.verifier,log:old.log,upload:old.hosted.uploads.ordinary});
+	for(const profile of ["python","ruby","rust"]){
+		const app=r.hosts[profile];assert.deepEqual([app.product,app.suite,app.route,app.profile,app.receipt],[old.candidate,s,base.route,profile,base.receipt]);
+		await checkStockFinApplications(s,profile,base,r.packages[profile],r.vendor,app.trials);
+	}
+});
 test("the submitted callback-argument and optional callback-reply contracts are distinct historical author inputs",async()=>{
 	for(const suite of ["language-fin","option-fin"]){
 		const lane=finReplayLane(suite),review=await stockPortableFinReview(suite);
