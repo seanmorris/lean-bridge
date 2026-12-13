@@ -1,0 +1,721 @@
+{
+  "positions": [
+    "ruby/proof/ordinary-source/parameter",
+    "ruby/proof/ordinary-source/signature",
+    "ruby/proof/reviewed-ir/parameter",
+    "ruby/proof/reviewed-ir/signature"
+  ],
+  "profile": "ruby",
+  "releases": {
+    "earlier": {
+      "application": {
+        "hosted": {
+          "attempt": 1,
+          "bytes": 100288673,
+          "digest": "sha256:51d00924d2bf3f919855dcd0e27e03e8a77452cba2ee612146fb1e6675f7e09e",
+          "job": 150918479760,
+          "log": "eccb20b754182c1bb263031ef4ac956cbe8345c1edb2b9780cc52924d4cb94d4",
+          "run": 49062915699,
+          "upload": 16655001672
+        },
+        "installs": [
+          {
+            "applications": [
+              {
+                "archive": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a",
+                "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+                "files": "13aab94d4263c7479fc187e84bcf8d886178c5c8047533a1df86e873828fa32b",
+                "inner": "a5c2f02d882a684960b9fbe84e792495e22fccce04ce576e44e2543e2f32cd72",
+                "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+                "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+                "probe": "0312c655d46fedceb18d0734a657cc9b38f7000da9bef07432da4f5993c696c7",
+                "profile": "ruby",
+                "resolution": {
+                  "archive": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a",
+                  "file": "directprooferasure-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "specs": [
+                    "directprooferasure-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed directprooferasure-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  }
+                ],
+                "version": "3.3.12"
+              }
+            ],
+            "archive": {
+              "bytes": 50071552,
+              "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+              "sha256": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+            },
+            "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+            "route": "ordinary"
+          },
+          {
+            "applications": [
+              {
+                "archive": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41",
+                "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+                "files": "3a08eb57425c75dd1060f4ab515b22624d07c3e89d182c4ab13fbf1c635ab551",
+                "inner": "10c38b846c32655b64123ebde802a8f95e98ab24c720e6a22ae23ddafa9eac65",
+                "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+                "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+                "probe": "0312c655d46fedceb18d0734a657cc9b38f7000da9bef07432da4f5993c696c7",
+                "profile": "ruby",
+                "resolution": {
+                  "archive": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41",
+                  "file": "directprooferasure-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "specs": [
+                    "directprooferasure-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed directprooferasure-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  }
+                ],
+                "version": "3.3.12"
+              }
+            ],
+            "archive": {
+              "bytes": 50072576,
+              "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+              "sha256": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+            },
+            "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "587e1044970eb4cf6ad2a23bfd45ac1073ac10df3a6d13c2e0611b6e6f60f3d3",
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "ruby",
+        "scope": "installed-proof-free-language-signature"
+      },
+      "producer": {
+        "comparison": "e8770dfad8763ee1d84153885108282a13e2473ac1ade91cc342421ca26cc6b3",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 100288673,
+          "digest": "sha256:51d00924d2bf3f919855dcd0e27e03e8a77452cba2ee612146fb1e6675f7e09e",
+          "job": 150918479760,
+          "log": "eccb20b754182c1bb263031ef4ac956cbe8345c1edb2b9780cc52924d4cb94d4",
+          "run": 49062915699,
+          "upload": 16655001672
+        },
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "ruby",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 50071552,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+                  }
+                ],
+                "author": "65fb4081d71d40801db35fde877272c7d3550229d0fdf91887e278e1eef7ae6b",
+                "binding": "d1fb44370dfc048c18507e36a87832a6d8bd683226311e822a2f2dd0406396e2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "9a5648722376926fd77d6c0cdfd43a6bb1315171365c9769280304fce8e22130",
+                "model": "eac64a34ef53fa35715a65dfeee530abb42654df702218490db3ae8af7f40b15",
+                "output": "4157e5ce8c902fea297a86d09c01bcc0194ab4a46a4d8b56d32b609ff1b2860c",
+                "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "4dd7d1aa2cac56ef735600de14ce3c29de681a298df5b907a33402cb53d680e0"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 50071552,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+                  }
+                ],
+                "author": "2c489dc5da960352b8d035f1e27c3295f46133d0927e0c7974961636d7715509",
+                "binding": "d1fb44370dfc048c18507e36a87832a6d8bd683226311e822a2f2dd0406396e2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "9a5648722376926fd77d6c0cdfd43a6bb1315171365c9769280304fce8e22130",
+                "model": "eac64a34ef53fa35715a65dfeee530abb42654df702218490db3ae8af7f40b15",
+                "output": "26d17066a2f26bc7d09f91d5f1fa143f30ddcf0aeb0760d2c8127a1f44b455bb",
+                "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "4dd7d1aa2cac56ef735600de14ce3c29de681a298df5b907a33402cb53d680e0"
+              }
+            ],
+            "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+            "dependencies": null,
+            "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "environmentSha256": "13aab94d4263c7479fc187e84bcf8d886178c5c8047533a1df86e873828fa32b",
+                "gemspecSha256": "35dd80cb3c7aabff08df7775a8515764ddf91d66f9f41b447342638d39797bb6",
+                "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "packageFileSetSha256": "2c48c66cb41c9fd795a8bbf82a04d3591dc90fccc72e5f9b89c4eb2e7a0187bf",
+                "receiptSha256": "a5c2f02d882a684960b9fbe84e792495e22fccce04ce576e44e2543e2f32cd72"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "<suite>/consumers/ruby-relocated/gems/gems/directprooferasure-1.0.0-x86_64-linux/lib/lean_bridge/directprooferasure.rb:8:in `keep': wrong number of arguments (given 3, expected 1) (ArgumentError)\n\tfrom -e:2:in `<main>'\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "ruby",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "ruby",
+            "report": "e0745acad8f2fbe679acefc312d3dfd8cf4b2071c21c2d16a76eb2cbd14a411b",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profile": "ruby",
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "72a20e818d15b0684410b45f9146f45c4b1d67e4636e59d335ca1f442fcb4cd8"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 50072576,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+                  }
+                ],
+                "author": "f71951d8fbf288b922f59e4e51b1d79f3f26b5a2f79bf1c5b92e331e985d53a3",
+                "binding": "a0d45f2dd51599c68d8dddb3ca29e98281d8c09c53848713172d579689653cb2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b107ff381c6992fecda368abedbab396ea6466c3b721f5c8bf65639b7d368ae6",
+                "model": "d596d20ee07247355e878f475c02d8bed900359054065f019ee881fb25822c52",
+                "output": "fe2e8dad4349f441f3d2ea25f552b93dbb36a9580f31917ff0b5e204fa284030",
+                "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "648c74251496e17fe0afec0db0ee85faedd6be46511788c4cf9dc1b80739da58"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 50072576,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+                  }
+                ],
+                "author": "061fb20931399942753e975c6448178f83a70ec16fe67400d158deaaf4213a1e",
+                "binding": "a0d45f2dd51599c68d8dddb3ca29e98281d8c09c53848713172d579689653cb2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b107ff381c6992fecda368abedbab396ea6466c3b721f5c8bf65639b7d368ae6",
+                "model": "d596d20ee07247355e878f475c02d8bed900359054065f019ee881fb25822c52",
+                "output": "9450348bffad1f933832a269273ed0912d6ba8dca1741d04a19708b899c709d8",
+                "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "648c74251496e17fe0afec0db0ee85faedd6be46511788c4cf9dc1b80739da58"
+              }
+            ],
+            "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+            "dependencies": null,
+            "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "environmentSha256": "3a08eb57425c75dd1060f4ab515b22624d07c3e89d182c4ab13fbf1c635ab551",
+                "gemspecSha256": "ecaec523827fa9d7d31332af83b9ae356b994f39ec17ab57636ac19330ebf11a",
+                "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "packageFileSetSha256": "2c48c66cb41c9fd795a8bbf82a04d3591dc90fccc72e5f9b89c4eb2e7a0187bf",
+                "receiptSha256": "10c38b846c32655b64123ebde802a8f95e98ab24c720e6a22ae23ddafa9eac65"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "<suite>/consumers/ruby-relocated/gems/gems/directprooferasure-1.0.0-x86_64-linux/lib/lean_bridge/directprooferasure.rb:8:in `keep': wrong number of arguments (given 3, expected 1) (ArgumentError)\n\tfrom -e:2:in `<main>'\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "ruby",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "ruby",
+            "report": "270e2ea47f9787d0e0f78c596ead30c32d57eccb76add5500acf4d8f8149d8d1",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profile": "ruby",
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "9817664335809d1159dc0c12c3708443e196df728f1ee43040a66712f388aafd"
+          }
+        ],
+        "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+        "verifier": "e2baba9d715f9580e728b512292718a4a1bd70f8"
+      }
+    },
+    "repaired": {
+      "application": {
+        "hosted": {
+          "attempt": 1,
+          "bytes": 100288673,
+          "digest": "sha256:2060bc6fe70bd00bfee5504a0793cfba2c6dc94454c2e35365ddf6c73bb86f26",
+          "job": 150918479875,
+          "log": "8c3c3aaab4431dd5f7fe0f1722c28b1ac1511886e0d02807091b429c3894f860",
+          "run": 49062915699,
+          "upload": 16654612703
+        },
+        "installs": [
+          {
+            "applications": [
+              {
+                "archive": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a",
+                "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+                "files": "13aab94d4263c7479fc187e84bcf8d886178c5c8047533a1df86e873828fa32b",
+                "inner": "a5c2f02d882a684960b9fbe84e792495e22fccce04ce576e44e2543e2f32cd72",
+                "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+                "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+                "probe": "0312c655d46fedceb18d0734a657cc9b38f7000da9bef07432da4f5993c696c7",
+                "profile": "ruby",
+                "resolution": {
+                  "archive": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a",
+                  "file": "directprooferasure-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "specs": [
+                    "directprooferasure-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed directprooferasure-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  }
+                ],
+                "version": "3.3.12"
+              }
+            ],
+            "archive": {
+              "bytes": 50071552,
+              "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+              "sha256": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+            },
+            "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+            "route": "ordinary"
+          },
+          {
+            "applications": [
+              {
+                "archive": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41",
+                "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+                "files": "3a08eb57425c75dd1060f4ab515b22624d07c3e89d182c4ab13fbf1c635ab551",
+                "inner": "10c38b846c32655b64123ebde802a8f95e98ab24c720e6a22ae23ddafa9eac65",
+                "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+                "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+                "probe": "0312c655d46fedceb18d0734a657cc9b38f7000da9bef07432da4f5993c696c7",
+                "profile": "ruby",
+                "resolution": {
+                  "archive": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41",
+                  "file": "directprooferasure-1.0.0-x86_64-linux.gem",
+                  "manager": "gem",
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "specs": [
+                    "directprooferasure-1.0.0-x86_64-linux.gemspec"
+                  ],
+                  "stdout": "Successfully installed directprooferasure-1.0.0-x86_64-linux\n1 gem installed\n",
+                  "toolVersion": "3.5.22",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "wrong number of arguments (given 3, expected 1)",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-ruby:1005\n"
+                  }
+                ],
+                "version": "3.3.12"
+              }
+            ],
+            "archive": {
+              "bytes": 50072576,
+              "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+              "sha256": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+            },
+            "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "d311110922f3e823d7e98f5383052fec04fc89f1af49227d8e941e62e70b217a",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "profile": "ruby",
+        "scope": "installed-proof-free-language-signature"
+      },
+      "producer": {
+        "comparison": "e6a1ac08d464f3ceb5ab70d9b2035c43124865d89d4db3ddf1376df7aee44e1a",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 100288673,
+          "digest": "sha256:2060bc6fe70bd00bfee5504a0793cfba2c6dc94454c2e35365ddf6c73bb86f26",
+          "job": 150918479875,
+          "log": "8c3c3aaab4431dd5f7fe0f1722c28b1ac1511886e0d02807091b429c3894f860",
+          "run": 49062915699,
+          "upload": 16654612703
+        },
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "profile": "ruby",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 50071552,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+                  }
+                ],
+                "author": "378acdfa49b18783d30ca824007263b636df1590a1966fd6c8092c69911534c1",
+                "binding": "d1fb44370dfc048c18507e36a87832a6d8bd683226311e822a2f2dd0406396e2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "9a5648722376926fd77d6c0cdfd43a6bb1315171365c9769280304fce8e22130",
+                "model": "eac64a34ef53fa35715a65dfeee530abb42654df702218490db3ae8af7f40b15",
+                "output": "c815764d93bb84f9365acca3f6111b35a2df7c94b9a0ad0cd976952032243e71",
+                "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "4dd7d1aa2cac56ef735600de14ce3c29de681a298df5b907a33402cb53d680e0"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 50071552,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "70a1ec8a1734c20dc78884e45d183cc2a4fb357324428374e2f4fdffa8dcf72a"
+                  }
+                ],
+                "author": "1dce5c471ce8104ce1de3fefe9be8061d112b913f098ab971c42874d5cf90d44",
+                "binding": "d1fb44370dfc048c18507e36a87832a6d8bd683226311e822a2f2dd0406396e2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "9a5648722376926fd77d6c0cdfd43a6bb1315171365c9769280304fce8e22130",
+                "model": "eac64a34ef53fa35715a65dfeee530abb42654df702218490db3ae8af7f40b15",
+                "output": "82665247bb4822f0312446c50759f47a81b763761978446989f2f226245ad2e1",
+                "receipt": "4abf80eb3e0117b54903e05d43dcc5f71233654c98c4cc5aad8bc21156c190a1",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "4dd7d1aa2cac56ef735600de14ce3c29de681a298df5b907a33402cb53d680e0"
+              }
+            ],
+            "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+            "dependencies": null,
+            "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "environmentSha256": "13aab94d4263c7479fc187e84bcf8d886178c5c8047533a1df86e873828fa32b",
+                "gemspecSha256": "35dd80cb3c7aabff08df7775a8515764ddf91d66f9f41b447342638d39797bb6",
+                "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "packageFileSetSha256": "2c48c66cb41c9fd795a8bbf82a04d3591dc90fccc72e5f9b89c4eb2e7a0187bf",
+                "receiptSha256": "a5c2f02d882a684960b9fbe84e792495e22fccce04ce576e44e2543e2f32cd72"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "<suite>/consumers/ruby-relocated/gems/gems/directprooferasure-1.0.0-x86_64-linux/lib/lean_bridge/directprooferasure.rb:8:in `keep': wrong number of arguments (given 3, expected 1) (ArgumentError)\n\tfrom -e:2:in `<main>'\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "ruby",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "ruby",
+            "report": "c05657c4fe83656c0cd359fb4b7a87d19d29070b680896561873b18c803fb991",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profile": "ruby",
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "6c54611f38a832b453aa42fe5fff064305358d7444244a422b037772e6681d12"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 50072576,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+                  }
+                ],
+                "author": "feb0746638a4465c48e2292b3a51489aa03bc4cf0997c3de6cd68b28827e9568",
+                "binding": "a0d45f2dd51599c68d8dddb3ca29e98281d8c09c53848713172d579689653cb2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b107ff381c6992fecda368abedbab396ea6466c3b721f5c8bf65639b7d368ae6",
+                "model": "d596d20ee07247355e878f475c02d8bed900359054065f019ee881fb25822c52",
+                "output": "55399a3695881b62ecafdaad138e28fdbb89f48ad1286f4ba9132f309680d81e",
+                "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "648c74251496e17fe0afec0db0ee85faedd6be46511788c4cf9dc1b80739da58"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 50072576,
+                    "path": "archives/directprooferasure-1.0.0-x86_64-linux.gem",
+                    "sha256": "b6c63c7c06ce8ff5e2f9f07c616e5d5f3e3c7cf7b1a0e932b9474a60d2b13e41"
+                  }
+                ],
+                "author": "8692ecbdf818057fcc8d50753b8f5f336d0c78d776cc4a079298d8a2d2a9262b",
+                "binding": "a0d45f2dd51599c68d8dddb3ca29e98281d8c09c53848713172d579689653cb2",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b107ff381c6992fecda368abedbab396ea6466c3b721f5c8bf65639b7d368ae6",
+                "model": "d596d20ee07247355e878f475c02d8bed900359054065f019ee881fb25822c52",
+                "output": "b25447fee14e4f23b5b91671a8b255097de69442c3c2c2eaf08bd44598847177",
+                "receipt": "e753fb018a4fdbe7f53f0b38b52e844d8949c4fd1c7702774ad2d0fb184b6524",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "rubygems"
+                ],
+                "tree": "648c74251496e17fe0afec0db0ee85faedd6be46511788c4cf9dc1b80739da58"
+              }
+            ],
+            "caller": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+            "dependencies": null,
+            "negative": "c6b611bead7d12a5debb10f5a62a262cf7c8d774ead993393b9b47ccbd498d91",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "environmentSha256": "3a08eb57425c75dd1060f4ab515b22624d07c3e89d182c4ab13fbf1c635ab551",
+                "gemspecSha256": "ecaec523827fa9d7d31332af83b9ae356b994f39ec17ab57636ac19330ebf11a",
+                "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "packageFileSetSha256": "2c48c66cb41c9fd795a8bbf82a04d3591dc90fccc72e5f9b89c4eb2e7a0187bf",
+                "receiptSha256": "10c38b846c32655b64123ebde802a8f95e98ab24c720e6a22ae23ddafa9eac65"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "7d063f4f5bc0cd24006aa08b955bedfc8fc33aa612694f98f4283823fadaeb09",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "<suite>/consumers/ruby-relocated/gems/gems/directprooferasure-1.0.0-x86_64-linux/lib/lean_bridge/directprooferasure.rb:8:in `keep': wrong number of arguments (given 3, expected 1) (ArgumentError)\n\tfrom -e:2:in `<main>'\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "ruby",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "ruby",
+            "report": "c0562358b625ee953906365429537c034dbf999f25c981c63730c397e611e8b6",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profile": "ruby",
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "441bb710de27974e334a418eb61aaa1939b417bed76efe28ddfd49df1500d9f4"
+          }
+        ],
+        "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+        "verifier": "e2baba9d715f9580e728b512292718a4a1bd70f8"
+      }
+    }
+  }
+}

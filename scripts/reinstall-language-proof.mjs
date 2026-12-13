@@ -11,7 +11,8 @@ import {runCopied} from "../tests/helpers/copied-fixture-install.mjs";
 import {languageProofOrigin,languageProofVerifier} from "./lib/installed-language-proof-origin.mjs";
 import {languageProofClients,languageProofTest} from "./lib/language-proof-acceptance.mjs";
 import {namedCheckedCargo} from "./lib/successor-portable-checked-cargo.mjs";
-import {runNativeConsumerBinary} from "./lib/native-consumer-binary.mjs";
+import {languageProofRustImage,runLanguageProofRust} from "./lib/language-proof-rust-runtime.mjs";
+import {languageProofBounds} from "./lib/language-proof-boundaries.mjs";
 const [stage,output,...rest]=process.argv.slice(2);assert.ok(stage&&output&&!rest.length);
 const root=await realpath(stage),raw=await readFile(join(root,"producer.json")),producer=JSON.parse(raw);
 const {comparison,hosted,...data}=producer,{profile,product}=data,c=languageProofClients[profile];assert.ok(c);
@@ -20,7 +21,7 @@ assert.deepEqual([data.verifier,data.test],[languageProofVerifier,languageProofT
 assert.deepEqual(origin.hosted,hosted);assert.equal(origin.events.at(-1),"Language proof "+profile+" paired "+comparison);
 const wrap=JSON.parse(process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON??"[]");assert.ok(Array.isArray(wrap)&&wrap.every(v=>typeof v==="string")&&(!wrap.length||isAbsolute(wrap[0])));
 const env=process.env,versions=profile==="ruby"?["3.3.12"]:["3.11.18","3.12.16"],script=fileURLToPath(new URL("./reinstall-language-proof-host.mjs",import.meta.url));
-const rustBounds=Buffer.from('fn main(){for v in [0u32,2147483647,u32::MAX]{assert_eq!(directprooferasure::keep(v).unwrap(),v);}println!("0,2147483647,4294967295");}\n');
+const rustBounds=Buffer.from(languageProofBounds.rust);
 const installs=[];
 for(const [i,route] of ["ordinary","reviewed"].entries()){
 	const row=data.rows[i],dir=join(root,route),handoff=join(dir,"handoff"),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
@@ -38,7 +39,7 @@ for(const [i,route] of ["ordinary","reviewed"].entries()){
 		const sandbox=await mkdtemp(join(tmpdir(),"proof-stock-cargo-"));
 		try{
 			const witness=await namedCheckedCargo({root:sandbox,handoff,pkg,source:src,bounds:rustBounds,env:{LEAN_BRIDGE_RUSTC:rust,LEAN_BRIDGE_CARGO:cargo},
-				deps:{record:report.dependencies,path:join(dir,"dependencies",report.dependencies.archive)},runInstalled:runNativeConsumerBinary,
+				deps:{record:report.dependencies,path:join(dir,"dependencies",report.dependencies.archive)},runInstalled:runLanguageProofRust,
 				check:(app,probe)=>{assert.deepEqual([app.stderr,probe.stderr,app.stdout,probe.stdout],["","","direct-proof-rust:1005\n","0,2147483647,4294967295\n"]);return [app.stdout,probe.stdout];},
 				async checkRejected(app,ce){
 					await writeFile(join(app,"src/bin/forbidden.rs"),invalid,{flag:"wx"});let reason;
@@ -50,7 +51,7 @@ for(const [i,route] of ["ordinary","reviewed"].entries()){
 						reason={source:sha256(invalid),exit:101,code:"E0061",message:hits[0].message.message};return true;
 					});return reason;
 				}
-			});applications=[{rustc,cargo:manager,...witness}];
+			});applications=[{rustc,cargo:manager,image:languageProofRustImage,...witness}];
 		}finally{await rm(sandbox,{recursive:true});}
 	}else{
 		const binaries=profile==="python"?[env.PY311,env.PY312]:[env.LEAN_BRIDGE_RUBY];applications=[];

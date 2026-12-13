@@ -231,6 +231,12 @@ node scripts/reinstall-language-proof.mjs "$HANDOFFS" "$OUTPUT"
 
 Supply `PY311` and `PY312` for the two Python interpreters; `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` for Ruby 3.3.12; or `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO` for Rust 1.90.0. On a host below the package's glibc floor, use the compatible guest runner described under portable Ticket installs. Count a case only after checking both product receipts and the independent installations.
 
+The [Python receipt](language-proof-python.json) qualifies four cases: proof parameters and function signatures for each authoring route. Stock pip selected each wheel by name. On both CPython versions, the installed and relocated applications each ran 1,005 calls, checked the UInt32 boundaries, and rejected the proof arguments. Neither a field nor a proof-valued result is counted here.
+
+The [Ruby receipt](language-proof-ruby.json) qualifies the same four positions for Ruby. RubyGems 3.5.22 installed the platform gem by name on Ruby 3.3.12. Its public method accepted one argument and rejected three before and after relocation. A Ruby guest must include libyaml for RubyGems to inspect and verify the original gem.
+
+The [Rust receipt](language-proof-rust.json) qualifies four Rust positions. Cargo resolved the crate by name from a closed registry, and rustc rejected the three-argument call at the original source line with `E0061`. After removing the registry and sources, the installer ran the standalone executables at the original and relocated paths. Each invocation uses the pinned Ubuntu 24.04 image (`ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391`); preload it before replay. Only the hash-checked executable enters the offline container.
+
 ## Fixed bounds, dependent bounds and defaults in managed languages
 
 Java and Kotlin use the Maven package; C# uses NuGet. The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49064291435) tests the same public callers as the earlier release for fixed bounds, dependent bounds and default arguments. Each suite has two authoring routes and two fresh builds per route.

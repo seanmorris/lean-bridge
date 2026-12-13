@@ -1,0 +1,1145 @@
+{
+  "positions": [
+    "rust/proof/ordinary-source/parameter",
+    "rust/proof/ordinary-source/signature",
+    "rust/proof/reviewed-ir/parameter",
+    "rust/proof/reviewed-ir/signature"
+  ],
+  "profile": "rust",
+  "releases": {
+    "earlier": {
+      "application": {
+        "hosted": {
+          "attempt": 1,
+          "bytes": 105437235,
+          "digest": "sha256:54b70f31ebcb9ea88f274cff123b229917bbcbf7e2d9fa74905ece4c6af3e5fe",
+          "job": 150918479760,
+          "log": "eccb20b754182c1bb263031ef4ac956cbe8345c1edb2b9780cc52924d4cb94d4",
+          "run": 49062915699,
+          "upload": 16655655127
+        },
+        "installs": [
+          {
+            "applications": [
+              {
+                "archive": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8",
+                "bounds": "0b39d980e2caeffe0f5abb132f838abe14eaf8679a5c7b3ecf29eb2a3616fb93",
+                "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+                "executables": {
+                  "bounds": "3f67a29fd7955ffaf289b9f1ffee774d3ce8707a563fc044c4449be1aafadfc9",
+                  "consumer": "6acd114dec8f5ef4dd257f0e03af07ea1bf65f49d686fb7326de9743ec3d5cc0"
+                },
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "inner": "4fe47770888ef80809652782262997cc0bb2f5f93c35ce8bc768e7d38792d763",
+                "lock": "62e3f757dc239cd810f91a90970b78e477c6431e1972e1b7fdebd046dd88356b",
+                "manifest": "da0d16a3b84f917bb43f335a1e4529c0b4ab4218b6db34b361ebaa8ada3254eb",
+                "observations": [
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "rejected": {
+                  "code": "E0061",
+                  "exit": 101,
+                  "message": "this function takes 1 argument but 3 arguments were supplied",
+                  "source": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c"
+                },
+                "resolution": {
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "directprooferasure-1.0.0": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+                "source": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+                "sourceRemoved": true
+              }
+            ],
+            "archive": {
+              "bytes": 51326412,
+              "path": "archives/directprooferasure-1.0.0.crate",
+              "sha256": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+            },
+            "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+            "route": "ordinary"
+          },
+          {
+            "applications": [
+              {
+                "archive": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c",
+                "bounds": "0b39d980e2caeffe0f5abb132f838abe14eaf8679a5c7b3ecf29eb2a3616fb93",
+                "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+                "executables": {
+                  "bounds": "50d05c4249662fe0fdc73dcecf7c9e78e01c7b04b5d4a670a63b94ad00b62c24",
+                  "consumer": "3ff9fb3401ac8309d96feb986130c5a59e29469e582e2c7e938b249f7bf7533c"
+                },
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "inner": "065fbd0b12a9b3a1db858b7ad103a558c7476dbf280eda7408a58c09ce67df09",
+                "lock": "21732a0afd4bf4fba433e0ed515cccb13fd47a04e4d35ce600e2673a32e6280b",
+                "manifest": "da0d16a3b84f917bb43f335a1e4529c0b4ab4218b6db34b361ebaa8ada3254eb",
+                "observations": [
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "rejected": {
+                  "code": "E0061",
+                  "exit": 101,
+                  "message": "this function takes 1 argument but 3 arguments were supplied",
+                  "source": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c"
+                },
+                "resolution": {
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "directprooferasure-1.0.0": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+                "source": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+                "sourceRemoved": true
+              }
+            ],
+            "archive": {
+              "bytes": 51328348,
+              "path": "archives/directprooferasure-1.0.0.crate",
+              "sha256": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+            },
+            "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "54be0d07ee6b07af5bf78823370e56ec1140749dfbcf3cdc97aaac910cef6d1a",
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "rust",
+        "scope": "installed-proof-free-language-signature"
+      },
+      "producer": {
+        "comparison": "107d778688e1c5a7af36f015be30ead0882af337c4f50887f485590e0ec706a6",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 105437235,
+          "digest": "sha256:54b70f31ebcb9ea88f274cff123b229917bbcbf7e2d9fa74905ece4c6af3e5fe",
+          "job": 150918479760,
+          "log": "eccb20b754182c1bb263031ef4ac956cbe8345c1edb2b9780cc52924d4cb94d4",
+          "run": 49062915699,
+          "upload": 16655655127
+        },
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "rust",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51326412,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+                  }
+                ],
+                "author": "30eec74f7b8222267782cb18b86d5a88fa6d604be580e771ffeff166054af053",
+                "binding": "f400b2c631192c93354b48b23bdebbd5134ffb0e1528900409b7060188468009",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a7ddecc56fbc089584e00c44d75727b2c799df2bebd8c2f45bd3a0f026879d69",
+                "model": "efc27a771b29197d7e9e956b12815b36344cb6bf8c01e055838c14d87449bfc8",
+                "output": "d95863afdd042dfdb04242253f31daad5bc1db92af5c616911d7b8fb64d577e2",
+                "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "e805022a82e21040387af69c5980225e0cb53de8a9f9eddf281b59d0c6ae04d3"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51326412,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+                  }
+                ],
+                "author": "728ccbfb67e46391029fc14324cba36d6419637be09927998892c3ebe46562cd",
+                "binding": "f400b2c631192c93354b48b23bdebbd5134ffb0e1528900409b7060188468009",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a7ddecc56fbc089584e00c44d75727b2c799df2bebd8c2f45bd3a0f026879d69",
+                "model": "efc27a771b29197d7e9e956b12815b36344cb6bf8c01e055838c14d87449bfc8",
+                "output": "7be8acf3a0ec0aa3113ba3e58f485cd1793463d479bb3387a3b44810aceaa680",
+                "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "e805022a82e21040387af69c5980225e0cb53de8a9f9eddf281b59d0c6ae04d3"
+              }
+            ],
+            "caller": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+            "dependencies": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d0c99a95005e75cdf3e90167af44d33020596cbc7ca60fcaa562dbc45eedb81e",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            },
+            "negative": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "cargoSha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+                "compilerSha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+                "executableSha256": "1691139ee1f3782df1263cdee5d3cfe72ef28162fbdf8c1e145f9ebb72704c61",
+                "packageFileSetSha256": "8fa8c12055cc0652d6ff244bd70f87b5697e0c366370ae7cd6e95a1ab73828b5",
+                "receiptSha256": "4fe47770888ef80809652782262997cc0bb2f5f93c35ce8bc768e7d38792d763"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "     Locking 15 packages to latest compatible versions\n   Compiling version_check v0.9.5\n   Compiling autocfg v1.5.1\n   Compiling typenum v1.20.1\n   Compiling cpufeatures v0.2.17\n   Compiling cfg-if v1.0.4\n   Compiling generic-array v0.14.7\n   Compiling num-traits v0.2.19\n   Compiling num-integer v0.1.47\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling digest v0.10.7\n   Compiling num-bigint v0.4.6\n   Compiling sha2 v0.10.9\n   Compiling directprooferasure v1.0.0 (<suite>/negative-rust/rust/directprooferasure-1.0.0)\n   Compiling consumer v0.0.0 (<suite>/negative-rust/rust)\nerror[E0061]: this function takes 1 argument but 3 arguments were supplied\n  --> consumer.rs:1:21\n   |\n 1 | fn main() { let _ = directprooferasure::keep(true, 0, true); }\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^ ----     ---- unexpected argument #3 of type `bool`\n   |                                              |\n   |                                              unexpected argument #1 of type `bool`\n   |\nnote: function defined here\n  --> <suite>/negative-rust/rust/directprooferasure-1.0.0/src/lib.rs:33:8\n   |\n33 | pub fn keep(arg0: u32) -> Result<u32, Error> {\n   |        ^^^^\nhelp: remove the extra arguments\n   |\n 1 - fn main() { let _ = directprooferasure::keep(true, 0, true); }\n 1 + fn main() { let _ = directprooferasure::keep(0); }\n   |\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `consumer` (bin \"consumer\") due to 1 previous error\n",
+                "rejected": true,
+                "relocated": false
+              },
+              "offlineInstall": true,
+              "profile": "rust",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "rust",
+            "report": "4792d7857ce08c95b651867fc8d73c9836a629c604dd19d6cf81aabb7a89915b",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profile": "rust",
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "988437f021b3d75be2ed212345ee60d3dbf961d3382780855f90e92efc117a2f"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51328348,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+                  }
+                ],
+                "author": "39a06ee4a82de5904ec1eac3f69323e6168f1341f2601d676ba9eac159303d88",
+                "binding": "f82bd1d18443a23d33db08d591cd3849a46969a59d9f41f45381bba4473165d7",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "73e3442423cfb46b225655b93d24f4af78b8ed93cb04b504801939c66ce44103",
+                "model": "c995759187372636fee38ad85b465b6a7863f40de9c347abf51737dab1ac1057",
+                "output": "1b4e00037fd8ebdb49349d1c79e2c1a07dd34a19a50894c0db5250ff6a88693d",
+                "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "96dbb5cfc0656fa08e0d30e8f29e4243805f1d55b5241d6cfa48bc2bc49ac56a"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51328348,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+                  }
+                ],
+                "author": "0d4836a2fa56d471384ec3917252695f0b67be7d87ca8f12b0b8ef3c5dcd5fa0",
+                "binding": "f82bd1d18443a23d33db08d591cd3849a46969a59d9f41f45381bba4473165d7",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "73e3442423cfb46b225655b93d24f4af78b8ed93cb04b504801939c66ce44103",
+                "model": "c995759187372636fee38ad85b465b6a7863f40de9c347abf51737dab1ac1057",
+                "output": "20a8562cf4320437af221aaf470228fd7a7e432be4f7e03d58a213e13e2e1a49",
+                "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "96dbb5cfc0656fa08e0d30e8f29e4243805f1d55b5241d6cfa48bc2bc49ac56a"
+              }
+            ],
+            "caller": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+            "dependencies": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d0c99a95005e75cdf3e90167af44d33020596cbc7ca60fcaa562dbc45eedb81e",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            },
+            "negative": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "cargoSha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+                "compilerSha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+                "executableSha256": "1e0c3dee4d8955c0b68dce29cb7b169361128b7dfc48736002513464e93fc050",
+                "packageFileSetSha256": "8fa8c12055cc0652d6ff244bd70f87b5697e0c366370ae7cd6e95a1ab73828b5",
+                "receiptSha256": "065fbd0b12a9b3a1db858b7ad103a558c7476dbf280eda7408a58c09ce67df09"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "     Locking 15 packages to latest compatible versions\n   Compiling version_check v0.9.5\n   Compiling typenum v1.20.1\n   Compiling autocfg v1.5.1\n   Compiling cpufeatures v0.2.17\n   Compiling cfg-if v1.0.4\n   Compiling generic-array v0.14.7\n   Compiling num-traits v0.2.19\n   Compiling num-integer v0.1.47\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling num-bigint v0.4.6\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling directprooferasure v1.0.0 (<suite>/negative-rust/rust/directprooferasure-1.0.0)\n   Compiling consumer v0.0.0 (<suite>/negative-rust/rust)\nerror[E0061]: this function takes 1 argument but 3 arguments were supplied\n  --> consumer.rs:1:21\n   |\n 1 | fn main() { let _ = directprooferasure::keep(true, 0, true); }\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^ ----     ---- unexpected argument #3 of type `bool`\n   |                                              |\n   |                                              unexpected argument #1 of type `bool`\n   |\nnote: function defined here\n  --> <suite>/negative-rust/rust/directprooferasure-1.0.0/src/lib.rs:33:8\n   |\n33 | pub fn keep(value: u32) -> Result<u32, Error> {\n   |        ^^^^\nhelp: remove the extra arguments\n   |\n 1 - fn main() { let _ = directprooferasure::keep(true, 0, true); }\n 1 + fn main() { let _ = directprooferasure::keep(0); }\n   |\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `consumer` (bin \"consumer\") due to 1 previous error\n",
+                "rejected": true,
+                "relocated": false
+              },
+              "offlineInstall": true,
+              "profile": "rust",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "rust",
+            "report": "1326ab9e20a8bff7f14daeb9e56e128d35fdaba79eda1f48379b8160fee07b38",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profile": "rust",
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "0ef73ccd4540dab27e5527704ca3133912780ae2634673c6b2365cc07eda9409"
+          }
+        ],
+        "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+        "verifier": "e2baba9d715f9580e728b512292718a4a1bd70f8"
+      }
+    },
+    "repaired": {
+      "application": {
+        "hosted": {
+          "attempt": 1,
+          "bytes": 105437237,
+          "digest": "sha256:ae7a4d7b358f2df307d7cd5f0b6ed75249dbc4fa7ef62bed8c4db671d6f65013",
+          "job": 150918479875,
+          "log": "8c3c3aaab4431dd5f7fe0f1722c28b1ac1511886e0d02807091b429c3894f860",
+          "run": 49062915699,
+          "upload": 16655331269
+        },
+        "installs": [
+          {
+            "applications": [
+              {
+                "archive": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8",
+                "bounds": "0b39d980e2caeffe0f5abb132f838abe14eaf8679a5c7b3ecf29eb2a3616fb93",
+                "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+                "executables": {
+                  "bounds": "62b6387c06c35b4b64b455b78e9f299e08b6fb7030d8ae7518ee15852c356592",
+                  "consumer": "19b2966b91d9a2b46147b26b48b2ed0e0f0f066c41222324806711d603b16aec"
+                },
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "inner": "4fe47770888ef80809652782262997cc0bb2f5f93c35ce8bc768e7d38792d763",
+                "lock": "62e3f757dc239cd810f91a90970b78e477c6431e1972e1b7fdebd046dd88356b",
+                "manifest": "da0d16a3b84f917bb43f335a1e4529c0b4ab4218b6db34b361ebaa8ada3254eb",
+                "observations": [
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "rejected": {
+                  "code": "E0061",
+                  "exit": 101,
+                  "message": "this function takes 1 argument but 3 arguments were supplied",
+                  "source": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c"
+                },
+                "resolution": {
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "directprooferasure-1.0.0": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+                "source": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+                "sourceRemoved": true
+              }
+            ],
+            "archive": {
+              "bytes": 51326412,
+              "path": "archives/directprooferasure-1.0.0.crate",
+              "sha256": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+            },
+            "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+            "route": "ordinary"
+          },
+          {
+            "applications": [
+              {
+                "archive": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c",
+                "bounds": "0b39d980e2caeffe0f5abb132f838abe14eaf8679a5c7b3ecf29eb2a3616fb93",
+                "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+                "executables": {
+                  "bounds": "414aa66c0a0b75c11c9d8be262339ada41d3d69c99a95e1b8c93ab3a2574679e",
+                  "consumer": "4ccd8c0dfbe483159d020a39375f109b687ad19afe3ed442696df3637e3287fe"
+                },
+                "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                "inner": "065fbd0b12a9b3a1db858b7ad103a558c7476dbf280eda7408a58c09ce67df09",
+                "lock": "21732a0afd4bf4fba433e0ed515cccb13fd47a04e4d35ce600e2673a32e6280b",
+                "manifest": "da0d16a3b84f917bb43f335a1e4529c0b4ab4218b6db34b361ebaa8ada3254eb",
+                "observations": [
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "direct-proof-rust:1005\n",
+                      "0,2147483647,4294967295\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "rejected": {
+                  "code": "E0061",
+                  "exit": 101,
+                  "message": "this function takes 1 argument but 3 arguments were supplied",
+                  "source": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c"
+                },
+                "resolution": {
+                  "requested": [
+                    "directprooferasure=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "directprooferasure-1.0.0": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+                "source": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+                "sourceRemoved": true
+              }
+            ],
+            "archive": {
+              "bytes": 51328348,
+              "path": "archives/directprooferasure-1.0.0.crate",
+              "sha256": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+            },
+            "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "34efcb930b066d5a7cae410fe5b5f619416654a2cb5934ea057cbfe543738694",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "profile": "rust",
+        "scope": "installed-proof-free-language-signature"
+      },
+      "producer": {
+        "comparison": "5b72bb7644c2ae08b9f35581f996ab00056bddfdb2c0fe4e0660b91f46186818",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 105437237,
+          "digest": "sha256:ae7a4d7b358f2df307d7cd5f0b6ed75249dbc4fa7ef62bed8c4db671d6f65013",
+          "job": 150918479875,
+          "log": "8c3c3aaab4431dd5f7fe0f1722c28b1ac1511886e0d02807091b429c3894f860",
+          "run": 49062915699,
+          "upload": 16655331269
+        },
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "profile": "rust",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51326412,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+                  }
+                ],
+                "author": "e917f926021991cdb8255a14a5fb56932a1bb48af87ea73e9e49abd14069d19a",
+                "binding": "f400b2c631192c93354b48b23bdebbd5134ffb0e1528900409b7060188468009",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a7ddecc56fbc089584e00c44d75727b2c799df2bebd8c2f45bd3a0f026879d69",
+                "model": "efc27a771b29197d7e9e956b12815b36344cb6bf8c01e055838c14d87449bfc8",
+                "output": "268476906bcb700a434a348573cf57803a2bae8b214e59ad44316d7ab6d7a0bc",
+                "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "e805022a82e21040387af69c5980225e0cb53de8a9f9eddf281b59d0c6ae04d3"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51326412,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+                  }
+                ],
+                "author": "5a547aa170ab10244d7ea3e306f272dca99fe40155d1c2753414deecbd672dd9",
+                "binding": "f400b2c631192c93354b48b23bdebbd5134ffb0e1528900409b7060188468009",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "a7ddecc56fbc089584e00c44d75727b2c799df2bebd8c2f45bd3a0f026879d69",
+                "model": "efc27a771b29197d7e9e956b12815b36344cb6bf8c01e055838c14d87449bfc8",
+                "output": "528943eaa7b483d106eb84b686d5ee28aa6ca3bc051fce9608730fee76b126de",
+                "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "e805022a82e21040387af69c5980225e0cb53de8a9f9eddf281b59d0c6ae04d3"
+              }
+            ],
+            "caller": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+            "dependencies": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d0c99a95005e75cdf3e90167af44d33020596cbc7ca60fcaa562dbc45eedb81e",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            },
+            "negative": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "cargoSha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+                "compilerSha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+                "executableSha256": "3d936bfee0fc791738d12e5127b425b05716becfd4126c7ba93e9ba1ecfda870",
+                "packageFileSetSha256": "8fa8c12055cc0652d6ff244bd70f87b5697e0c366370ae7cd6e95a1ab73828b5",
+                "receiptSha256": "4fe47770888ef80809652782262997cc0bb2f5f93c35ce8bc768e7d38792d763"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "     Locking 15 packages to latest compatible versions\n   Compiling version_check v0.9.5\n   Compiling autocfg v1.5.1\n   Compiling typenum v1.20.1\n   Compiling cfg-if v1.0.4\n   Compiling cpufeatures v0.2.17\n   Compiling generic-array v0.14.7\n   Compiling num-traits v0.2.19\n   Compiling num-integer v0.1.47\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling num-bigint v0.4.6\n   Compiling sha2 v0.10.9\n   Compiling directprooferasure v1.0.0 (<suite>/negative-rust/rust/directprooferasure-1.0.0)\n   Compiling consumer v0.0.0 (<suite>/negative-rust/rust)\nerror[E0061]: this function takes 1 argument but 3 arguments were supplied\n  --> consumer.rs:1:21\n   |\n 1 | fn main() { let _ = directprooferasure::keep(true, 0, true); }\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^ ----     ---- unexpected argument #3 of type `bool`\n   |                                              |\n   |                                              unexpected argument #1 of type `bool`\n   |\nnote: function defined here\n  --> <suite>/negative-rust/rust/directprooferasure-1.0.0/src/lib.rs:33:8\n   |\n33 | pub fn keep(arg0: u32) -> Result<u32, Error> {\n   |        ^^^^\nhelp: remove the extra arguments\n   |\n 1 - fn main() { let _ = directprooferasure::keep(true, 0, true); }\n 1 + fn main() { let _ = directprooferasure::keep(0); }\n   |\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `consumer` (bin \"consumer\") due to 1 previous error\n",
+                "rejected": true,
+                "relocated": false
+              },
+              "offlineInstall": true,
+              "profile": "rust",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "rust",
+            "report": "e34707f1d876e5f772eced0f6b5e0687cd17d64e205a5726b5c535c8052b9487",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profile": "rust",
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "99ce9bda9356d0f7a93ab8e07355843a1a5733730a3a591b486608e79ae73fc8"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51328348,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+                  }
+                ],
+                "author": "d56906c7d3344b5253934a6f8ea5c387fc5884206d20415ac597d2abecfc89b6",
+                "binding": "f82bd1d18443a23d33db08d591cd3849a46969a59d9f41f45381bba4473165d7",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "73e3442423cfb46b225655b93d24f4af78b8ed93cb04b504801939c66ce44103",
+                "model": "c995759187372636fee38ad85b465b6a7863f40de9c347abf51737dab1ac1057",
+                "output": "4cf626c5352b7225f7527c24163eadbf26753596358679d6625a48d1ea2373c4",
+                "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "96dbb5cfc0656fa08e0d30e8f29e4243805f1d55b5241d6cfa48bc2bc49ac56a"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51328348,
+                    "path": "archives/directprooferasure-1.0.0.crate",
+                    "sha256": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+                  }
+                ],
+                "author": "8f325df3c7e646ae2aeb7527a3c7d4d601fa7f4e1ed04a6bbb624d1314617037",
+                "binding": "f82bd1d18443a23d33db08d591cd3849a46969a59d9f41f45381bba4473165d7",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "73e3442423cfb46b225655b93d24f4af78b8ed93cb04b504801939c66ce44103",
+                "model": "c995759187372636fee38ad85b465b6a7863f40de9c347abf51737dab1ac1057",
+                "output": "8b2e5d19072b97f39c90abfd07533207e11fe39fe925e91baf6129de2a90377d",
+                "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "cargo"
+                ],
+                "tree": "96dbb5cfc0656fa08e0d30e8f29e4243805f1d55b5241d6cfa48bc2bc49ac56a"
+              }
+            ],
+            "caller": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+            "dependencies": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "d0c99a95005e75cdf3e90167af44d33020596cbc7ca60fcaa562dbc45eedb81e",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            },
+            "negative": "8a8665941700b91551c113ff7c78ab4b33ab3a04663d009585c19cf2fc6eb49c",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "cargoSha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+                "compilerSha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+                "executableSha256": "4a8ca3528bdc4f2f30ec58647c80e171f722e8dbdcf68ee9e60ee894eae6854a",
+                "packageFileSetSha256": "8fa8c12055cc0652d6ff244bd70f87b5697e0c366370ae7cd6e95a1ab73828b5",
+                "receiptSha256": "065fbd0b12a9b3a1db858b7ad103a558c7476dbf280eda7408a58c09ce67df09"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "     Locking 15 packages to latest compatible versions\n   Compiling version_check v0.9.5\n   Compiling autocfg v1.5.1\n   Compiling typenum v1.20.1\n   Compiling cpufeatures v0.2.17\n   Compiling cfg-if v1.0.4\n   Compiling generic-array v0.14.7\n   Compiling num-traits v0.2.19\n   Compiling num-integer v0.1.47\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling num-bigint v0.4.6\n   Compiling sha2 v0.10.9\n   Compiling directprooferasure v1.0.0 (<suite>/negative-rust/rust/directprooferasure-1.0.0)\n   Compiling consumer v0.0.0 (<suite>/negative-rust/rust)\nerror[E0061]: this function takes 1 argument but 3 arguments were supplied\n  --> consumer.rs:1:21\n   |\n 1 | fn main() { let _ = directprooferasure::keep(true, 0, true); }\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^ ----     ---- unexpected argument #3 of type `bool`\n   |                                              |\n   |                                              unexpected argument #1 of type `bool`\n   |\nnote: function defined here\n  --> <suite>/negative-rust/rust/directprooferasure-1.0.0/src/lib.rs:33:8\n   |\n33 | pub fn keep(value: u32) -> Result<u32, Error> {\n   |        ^^^^\nhelp: remove the extra arguments\n   |\n 1 - fn main() { let _ = directprooferasure::keep(true, 0, true); }\n 1 + fn main() { let _ = directprooferasure::keep(0); }\n   |\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `consumer` (bin \"consumer\") due to 1 previous error\n",
+                "rejected": true,
+                "relocated": false
+              },
+              "offlineInstall": true,
+              "profile": "rust",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "rust",
+            "report": "fe459acfabc75254384559b7e2cc2b9325959c74eb7e0c862c9d4a42faa9af3e",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profile": "rust",
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "1f3f9d98153f0ebd19d22d2f180dce6bcf39a4c42d33046cd6b317fe42a1601f"
+          }
+        ],
+        "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+        "verifier": "e2baba9d715f9580e728b512292718a4a1bd70f8"
+      }
+    }
+  }
+}

@@ -1,0 +1,1605 @@
+{
+  "positions": [
+    "python/proof/ordinary-source/parameter",
+    "python/proof/ordinary-source/signature",
+    "python/proof/reviewed-ir/parameter",
+    "python/proof/reviewed-ir/signature"
+  ],
+  "profile": "python",
+  "releases": {
+    "earlier": {
+      "application": {
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102831405,
+          "digest": "sha256:f2981d979724879b8b4cda1ca3dcd44d250704975ff9425d19943c83c3464ad6",
+          "job": 150918479760,
+          "log": "eccb20b754182c1bb263031ef4ac956cbe8345c1edb2b9780cc52924d4cb94d4",
+          "run": 49062915699,
+          "upload": 16654932305
+        },
+        "installs": [
+          {
+            "applications": [
+              {
+                "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "ba1cfee2019d2565ea03f7371e68f9dc89d6f4f13dfc03f99e82a8a723a3686f",
+                "inner": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.11.18",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.11.18",
+                      "python_version": "3.11",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                            "hashes": {
+                              "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.11.18"
+              },
+              {
+                "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "79fdb427a482d472abb19aaa326af7f37f0443592f4c9de6b5ef1f7a28a79968",
+                "inner": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.12.16",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.12.16",
+                      "python_version": "3.12",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                            "hashes": {
+                              "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.12.16"
+              }
+            ],
+            "archive": {
+              "bytes": 51339422,
+              "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+            },
+            "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+            "route": "ordinary"
+          },
+          {
+            "applications": [
+              {
+                "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "f9a43483522c8c4d25b027cd19d3931e99dec7ff1999409549955e57a0394d3b",
+                "inner": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.11.18",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.11.18",
+                      "python_version": "3.11",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                            "hashes": {
+                              "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.11.18"
+              },
+              {
+                "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "7bd959af9f380c18127c80881271933646ac3fc243e73cb7687eef4cd4f14762",
+                "inner": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.12.16",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.12.16",
+                      "python_version": "3.12",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                            "hashes": {
+                              "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.12.16"
+              }
+            ],
+            "archive": {
+              "bytes": 51341455,
+              "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+            },
+            "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "770ce934802760fef231cff4a6917ba0e74d1049729aeb4c8c13e816f3281a9e",
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "python",
+        "scope": "installed-proof-free-language-signature"
+      },
+      "producer": {
+        "comparison": "24e498d45f40f2fdfbe79585d4098ec9ac9224fcb58a1cd43a5ff7c9567b7341",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102831405,
+          "digest": "sha256:f2981d979724879b8b4cda1ca3dcd44d250704975ff9425d19943c83c3464ad6",
+          "job": 150918479760,
+          "log": "eccb20b754182c1bb263031ef4ac956cbe8345c1edb2b9780cc52924d4cb94d4",
+          "run": 49062915699,
+          "upload": 16654932305
+        },
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "python",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51339422,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                  }
+                ],
+                "author": "beb28edf2606702ff95294c5d379ae4388f5793c392736fb33a702e6b9fff54e",
+                "binding": "bb95c0948c8ec978f4144b62a25ba6925304629850d6f8515c7a09a21595d1d6",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "13ff57857ce1d1c4f4b2593258f454642b19b56b7d6b5175cc2d6fd07680e5e5",
+                "model": "7c30c2d96e822b85e346195ae97bf52c62dc70b15d9da83c343e089010abc644",
+                "output": "b6b4e6aa27e8fe2a65b94e9a8a40ab332c10f7047e796bfccff4e57b6ad67f1a",
+                "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "04e698a02309e097cfa464991938643291c5a3855feeb245224ca4874d1fb5b2"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51339422,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                  }
+                ],
+                "author": "8aec6fca9bf9734b9386f1a3ae0ae4db01baf78058a13b1c40786d97eedaf246",
+                "binding": "bb95c0948c8ec978f4144b62a25ba6925304629850d6f8515c7a09a21595d1d6",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "13ff57857ce1d1c4f4b2593258f454642b19b56b7d6b5175cc2d6fd07680e5e5",
+                "model": "7c30c2d96e822b85e346195ae97bf52c62dc70b15d9da83c343e089010abc644",
+                "output": "f391c1eef18a81161e3c9c73f266639174c44072c321c87fd858ded4f0ac8a37",
+                "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "04e698a02309e097cfa464991938643291c5a3855feeb245224ca4874d1fb5b2"
+              }
+            ],
+            "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+            "dependencies": null,
+            "floors": {
+              "archive": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "archiveSha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+              "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "probe": "d30a3e83540e0d8b802aeae3841bd3476f9339f53e3ee6e5c305b5318fcb8eb5",
+              "rows": [
+                {
+                  "baseline": "fb7fe0129a90d1de6fed677ff083f096053c6ad896ea0b8a17f4f30b7bf438e8",
+                  "environment": "50613ba8caf38f2184adb2cb12be8616e4c7c99bdd35794e9189506cfd5008d9",
+                  "innerReceipt": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                  "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    }
+                  ],
+                  "version": "3.11.18"
+                },
+                {
+                  "baseline": "209792bdbd4c08926df574c518c36f838c08ad0be121a1047f3a97e89f27a9e7",
+                  "environment": "dcce10a172531f2950fb458f069b3716186b7b6d72d087410d63b673cebb535f",
+                  "innerReceipt": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                  "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    }
+                  ],
+                  "version": "3.12.16"
+                }
+              ]
+            },
+            "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "baselineSha256": "5b1377bdeba1f9c8daadda809e8da0b1d71c86e59d7fc319696afe9818f96368",
+                "environmentSha256": "f95e8aa634e58aab120f44b242fc54b8a8cfafcb7d884f2e5635e2e1a253264d",
+                "interpreterSha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "python": "3.11.18"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nTypeError: keep() takes 1 positional argument but 3 were given\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "python",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "python",
+            "report": "2ddfc636a3fe41814045c89632a76da1c04feb16ab1742d1a378804b5ccc32ac",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profile": "python",
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "9d3e2e940a774893bfb2874be9174962366ae01700c9407ee413a6a4f139135e"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51341455,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                  }
+                ],
+                "author": "5e8f31c48d36f53d96649a6caa82c2404cfa134b9f4e01982887a9052de4831a",
+                "binding": "96531374d129d6d05cf174bc2e827e4ae6e3cf9f857e98ef7ce6f1ce12c12c3d",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "2df8d75b794a3da4b9cfe0d56c91b8f9721379c32789fe41822ee086432ffe23",
+                "model": "2ecf4ad8a603d8d9fc49f2a66617b30209adfd9958b462a817f778c4cef8aeca",
+                "output": "3a56e175cf4c2bca6059c5aa2be4cc5f4dce6f18c28d725928eef5af0dffe2ac",
+                "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "6150d029b08a5fd92541bef2cca3d8cbc99abcf54779d1fd26bd104caa1db546"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51341455,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                  }
+                ],
+                "author": "4261574e2d2f3078f6c3946a9fad5456bc639736eb59a4f77088badfdf6dc87d",
+                "binding": "96531374d129d6d05cf174bc2e827e4ae6e3cf9f857e98ef7ce6f1ce12c12c3d",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "2df8d75b794a3da4b9cfe0d56c91b8f9721379c32789fe41822ee086432ffe23",
+                "model": "2ecf4ad8a603d8d9fc49f2a66617b30209adfd9958b462a817f778c4cef8aeca",
+                "output": "f18a72ef82e1a73e9d9d72c8b985b13ce3e54a4e529479401725fe543f239919",
+                "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "6150d029b08a5fd92541bef2cca3d8cbc99abcf54779d1fd26bd104caa1db546"
+              }
+            ],
+            "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+            "dependencies": null,
+            "floors": {
+              "archive": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "archiveSha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+              "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "probe": "d30a3e83540e0d8b802aeae3841bd3476f9339f53e3ee6e5c305b5318fcb8eb5",
+              "rows": [
+                {
+                  "baseline": "374c8675e54b5252d866ec55bac4c9271df9c9aeba3bfa011f466453cc967813",
+                  "environment": "73e2f3dd31455c7fa874a18923f337e199ede9222ecb5637b3edb90c184700af",
+                  "innerReceipt": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                  "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    }
+                  ],
+                  "version": "3.11.18"
+                },
+                {
+                  "baseline": "fe253108b7e2ff8acc3a0be45cbdb7eff718382e19cebae9f99867f542a72e32",
+                  "environment": "07fc3d559fa99231e28f9187e9ed4c83dd568b51ccea566c7301806c85a18f4e",
+                  "innerReceipt": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                  "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    }
+                  ],
+                  "version": "3.12.16"
+                }
+              ]
+            },
+            "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "baselineSha256": "270a8ad19fbad50d0195fdf9054c77b3b452f9a84b7b8e15541ef7be5e873e3a",
+                "environmentSha256": "88c16f8cc1c012840d4c9057ce6acad0723ae522cd97a7925a81e053ffa3e11e",
+                "interpreterSha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "python": "3.11.18"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nTypeError: keep() takes 1 positional argument but 3 were given\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "python",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "python",
+            "report": "746ec38cd50049c2c6754eeb2b8bcd7d47b1ffde67cf16144f1af5cbf60dc240",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profile": "python",
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "d6ee869baf45da2fffab3574812c76e878025dd988849810b7de0cba7fb55d4b"
+          }
+        ],
+        "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+        "verifier": "e2baba9d715f9580e728b512292718a4a1bd70f8"
+      }
+    },
+    "repaired": {
+      "application": {
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102831406,
+          "digest": "sha256:a37f2d7d72490f74d7686d456eb39880521dd5283216949b7892a4eb7efeda30",
+          "job": 150918479875,
+          "log": "8c3c3aaab4431dd5f7fe0f1722c28b1ac1511886e0d02807091b429c3894f860",
+          "run": 49062915699,
+          "upload": 16655105673
+        },
+        "installs": [
+          {
+            "applications": [
+              {
+                "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "7f22162eca6711df1c55cc309ea70aae8a11b0866112339bfe88d5e66b0b7a98",
+                "inner": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.11.18",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.11.18",
+                      "python_version": "3.11",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                            "hashes": {
+                              "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.11.18"
+              },
+              {
+                "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "224ba195a18e9c6233431013ce90c605de511c87f40418272935466bf58d7b98",
+                "inner": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.12.16",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.12.16",
+                      "python_version": "3.12",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+                            "hashes": {
+                              "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.12.16"
+              }
+            ],
+            "archive": {
+              "bytes": 51339422,
+              "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+            },
+            "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+            "route": "ordinary"
+          },
+          {
+            "applications": [
+              {
+                "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "66fea6ed551a20cae89bfb264ed0cfe419abe9f4755c6aa60e2b9cea5a6688c2",
+                "inner": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.11.18",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.11.18",
+                      "python_version": "3.11",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                            "hashes": {
+                              "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.11.18"
+              },
+              {
+                "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+                "files": "80c18a3f8aa01c6d969035ddb727777ad0745ccc20991d09d0ef3cbd91a64ffc",
+                "inner": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+                "probe": "df9e4b70e6c5aa7de4105f8737f807e9565c36772ba560874455e6bc64146483",
+                "profile": "python",
+                "resolution": {
+                  "archive": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                  "file": "directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "manager": "pip",
+                  "report": {
+                    "environment": {
+                      "implementation_name": "cpython",
+                      "implementation_version": "3.12.16",
+                      "os_name": "posix",
+                      "platform_machine": "x86_64",
+                      "platform_python_implementation": "CPython",
+                      "platform_release": "7.2.15+deb14-amd64",
+                      "platform_system": "Linux",
+                      "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+                      "python_full_version": "3.12.16",
+                      "python_version": "3.12",
+                      "sys_platform": "linux"
+                    },
+                    "install": [
+                      {
+                        "download_info": {
+                          "archive_info": {
+                            "hash": "sha256=6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+                            "hashes": {
+                              "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                            }
+                          },
+                          "url": "file:///wheelhouse/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                        },
+                        "is_direct": false,
+                        "is_yanked": false,
+                        "metadata": {
+                          "description": "# lean_directprooferasure\n\nInstall the prepared platform wheel and import lean_directprooferasure. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_directprooferasure.keep: lean:DirectProofErasure.keep\n\nOption[T] is None or Some(value). Some(None) preserves a present Unit or absent inner Option; nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses with a value field. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n",
+                          "description_content_type": "text/markdown",
+                          "license_file": [
+                            "Lean-LICENSE",
+                            "Lean-LICENSES",
+                            "LeanBridge-LICENSE",
+                            "source-notices.json",
+                            "source-notices/b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca.txt"
+                          ],
+                          "metadata_version": "2.4",
+                          "name": "directprooferasure",
+                          "requires_python": ">=3.11",
+                          "summary": "Compiled Lean API with generated Python copied-value conversions",
+                          "version": "1.0.0"
+                        },
+                        "requested": true
+                      }
+                    ],
+                    "pip_version": "26.3.1",
+                    "version": "1"
+                  },
+                  "requested": [
+                    "directprooferasure==1.0.0"
+                  ],
+                  "selected": "directprooferasure",
+                  "toolVersion": "26.3.1",
+                  "version": "1.0.0"
+                },
+                "stages": [
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": false,
+                    "stdout": "direct-proof-python:1005\n"
+                  },
+                  {
+                    "bounds": "0,2147483647,4294967295\n",
+                    "rejected": {
+                      "diagnostic": "takes 1 positional argument but 3 were given",
+                      "exit": 1
+                    },
+                    "relocated": true,
+                    "stdout": "direct-proof-python:1005\n"
+                  }
+                ],
+                "version": "3.12.16"
+              }
+            ],
+            "archive": {
+              "bytes": 51341455,
+              "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+            },
+            "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "7b485acae885461749598ff2b2d9d05cfdd6a27d30f9ff1209b35825a27afbaa",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "profile": "python",
+        "scope": "installed-proof-free-language-signature"
+      },
+      "producer": {
+        "comparison": "a2b8e0dbb9d68b7e7d0650885d7653a4da22d1266f9bd3983476e893a0b4bf59",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102831406,
+          "digest": "sha256:a37f2d7d72490f74d7686d456eb39880521dd5283216949b7892a4eb7efeda30",
+          "job": 150918479875,
+          "log": "8c3c3aaab4431dd5f7fe0f1722c28b1ac1511886e0d02807091b429c3894f860",
+          "run": 49062915699,
+          "upload": 16655105673
+        },
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "profile": "python",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51339422,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                  }
+                ],
+                "author": "dd5b98adb867e1906f83f11600892d8c7fbef6c7765c93b2e3c230d1cd51543a",
+                "binding": "bb95c0948c8ec978f4144b62a25ba6925304629850d6f8515c7a09a21595d1d6",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "13ff57857ce1d1c4f4b2593258f454642b19b56b7d6b5175cc2d6fd07680e5e5",
+                "model": "7c30c2d96e822b85e346195ae97bf52c62dc70b15d9da83c343e089010abc644",
+                "output": "dc4aa20dec8030e5a3aee94ca28d8262f9bb151fb4f62433ed41c0e4a8e4e5f1",
+                "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "04e698a02309e097cfa464991938643291c5a3855feeb245224ca4874d1fb5b2"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51339422,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+                  }
+                ],
+                "author": "38f0764d9f9bee7ec8dc485ff2d3a299d41ee7de0c5de6c1350689bc2c26f90b",
+                "binding": "bb95c0948c8ec978f4144b62a25ba6925304629850d6f8515c7a09a21595d1d6",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "13ff57857ce1d1c4f4b2593258f454642b19b56b7d6b5175cc2d6fd07680e5e5",
+                "model": "7c30c2d96e822b85e346195ae97bf52c62dc70b15d9da83c343e089010abc644",
+                "output": "1da3dba18b30de728fa83e0b9dba18c32a25f2549b2584abd1245d1435f3cfe4",
+                "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "04e698a02309e097cfa464991938643291c5a3855feeb245224ca4874d1fb5b2"
+              }
+            ],
+            "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+            "dependencies": null,
+            "floors": {
+              "archive": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "archiveSha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+              "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "probe": "d30a3e83540e0d8b802aeae3841bd3476f9339f53e3ee6e5c305b5318fcb8eb5",
+              "rows": [
+                {
+                  "baseline": "cf65408f22f0723d4eb58f54f54b867a79a07e57f4872d2bc755735a823fe273",
+                  "environment": "58c4b3464775264d9fb080164890139c16af5e5cd61a31117ccdba7f99103a09",
+                  "innerReceipt": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                  "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    }
+                  ],
+                  "version": "3.11.18"
+                },
+                {
+                  "baseline": "6ad85c895845427556e9c76d5550a38f5ee5acc0a50cb568ecb6f52d9a5e0a33",
+                  "environment": "9f93c0f0270c3cf8aba9ec78e1d02388993498647c079755cd5567bcd96679be",
+                  "innerReceipt": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+                  "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "arg0",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    }
+                  ],
+                  "version": "3.12.16"
+                }
+              ]
+            },
+            "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "baselineSha256": "1422a7bfe32ab71b836c8d95e5574625a6913edb8bc661234de4dad432ddf8a7",
+                "environmentSha256": "3a44e007fba01c83ed5d2d75e9051176d68374e7d4da7a0a91bab61a2c033787",
+                "interpreterSha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "python": "3.11.18"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nTypeError: keep() takes 1 positional argument but 3 were given\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "python",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "python",
+            "report": "6ac420b355b99ce087e983e185cc806042af2380616f5edbb1550adc062a114e",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profile": "python",
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "b7271a77da907ea05aa06795b3b2e97db790f527fd34e0173a2b5600b430e155"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51341455,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                  }
+                ],
+                "author": "8ed79af9054168a8864ebd87d9bd47c2c32c1cbe45d1d1d5c00e1d8f45486ee3",
+                "binding": "96531374d129d6d05cf174bc2e827e4ae6e3cf9f857e98ef7ce6f1ce12c12c3d",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "2df8d75b794a3da4b9cfe0d56c91b8f9721379c32789fe41822ee086432ffe23",
+                "model": "2ecf4ad8a603d8d9fc49f2a66617b30209adfd9958b462a817f778c4cef8aeca",
+                "output": "f29c71266abced8716b59e66becad2bc11f84de6b210e556a4828807a2a7f26a",
+                "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "6150d029b08a5fd92541bef2cca3d8cbc99abcf54779d1fd26bd104caa1db546"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51341455,
+                    "path": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "sha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+                  }
+                ],
+                "author": "5e32c81366058863490cb79f3c72758eb2427e3cdde302b47f2f0bbe77d753d0",
+                "binding": "96531374d129d6d05cf174bc2e827e4ae6e3cf9f857e98ef7ce6f1ce12c12c3d",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "2df8d75b794a3da4b9cfe0d56c91b8f9721379c32789fe41822ee086432ffe23",
+                "model": "2ecf4ad8a603d8d9fc49f2a66617b30209adfd9958b462a817f778c4cef8aeca",
+                "output": "411d565c232a4a16d08adcb2e37c0af6c0f9008ad324c95c0aaca0b4cffba2b3",
+                "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "pypi"
+                ],
+                "tree": "6150d029b08a5fd92541bef2cca3d8cbc99abcf54779d1fd26bd104caa1db546"
+              }
+            ],
+            "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+            "dependencies": null,
+            "floors": {
+              "archive": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "archiveSha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+              "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "probe": "d30a3e83540e0d8b802aeae3841bd3476f9339f53e3ee6e5c305b5318fcb8eb5",
+              "rows": [
+                {
+                  "baseline": "43db6a8f92363d03982d0396b3564058ad846ed7bf8f6ea30709b297fbabbdf9",
+                  "environment": "31450e07441290aa1e0e7009cec4b6a2cb9cb72ee981d291a296230db8e6e492",
+                  "innerReceipt": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                  "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.11.18"
+                      }
+                    }
+                  ],
+                  "version": "3.11.18"
+                },
+                {
+                  "baseline": "9c5834e4a0d6a70193aac0a5b0940ce5fb2a23e51ae4c83a53e3b89734c7de19",
+                  "environment": "6d3fd8d215deb1002313166cb827c9008c41d5dd7da1d695330a95d910b9f493",
+                  "innerReceipt": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+                  "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                  "runs": [
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": false,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    },
+                    {
+                      "original": "direct-proof-python:1005\n",
+                      "relocated": true,
+                      "result": {
+                        "argument": "value",
+                        "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                        "recovered": 42,
+                        "values": [
+                          0,
+                          2147483647,
+                          4294967295
+                        ],
+                        "version": "3.12.16"
+                      }
+                    }
+                  ],
+                  "version": "3.12.16"
+                }
+              ]
+            },
+            "negative": "7cd4786c3a04d057c663ee51ee64d8fb2d942c05336ba9c73ca5517ffee4e7ca",
+            "observation": {
+              "checks": 1005,
+              "closure": {
+                "baselineSha256": "429a70eceb09b714fbc3494a669b2fa739dd92c9efc5ecd71ee90a9c359b8e0b",
+                "environmentSha256": "696b5e311990086c2f1fe7261849608e31bcfed0e808610113481a17ec02277b",
+                "interpreterSha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "python": "3.11.18"
+              },
+              "compilerFreePath": true,
+              "consumerSha256": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+              "executions": [
+                {
+                  "checks": 1005,
+                  "relocated": false
+                },
+                {
+                  "checks": 1005,
+                  "relocated": true
+                }
+              ],
+              "negativeProofArgument": {
+                "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nTypeError: keep() takes 1 positional argument but 3 were given\n",
+                "rejected": true,
+                "relocated": true
+              },
+              "offlineInstall": true,
+              "profile": "python",
+              "proofSlots": 0,
+              "runtimeParameters": 1
+            },
+            "profile": "python",
+            "report": "2f7c97a56f871d852507fe6f258fd064d41ad4d866f8b18be5b83b1f0a7e6836",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profile": "python",
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "a14afebb9dbfa440586800c117ef52a41c37872168f660374ae808d2cd317a40"
+          }
+        ],
+        "test": "769b9b4ad43640af3c3f451e0d89129e1680834b94e17b62a5cd5dcb0858da85",
+        "verifier": "e2baba9d715f9580e728b512292718a4a1bd70f8"
+      }
+    }
+  }
+}

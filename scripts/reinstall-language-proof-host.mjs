@@ -8,6 +8,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {installFinContainerEdgePython,runFinContainerEdgePython} from "../tests/helpers/fin-container-edge-python-closure.mjs";
 import {installFinContainerEdgeRuby,runFinContainerEdgeRuby} from "../tests/helpers/fin-container-edge-ruby-closure.mjs";
 import {installNamedReleaseGem,installNamedReleaseWheel} from "./lib/successor-scripting-null-install.mjs";
+import {languageProofBounds} from "./lib/language-proof-boundaries.mjs";
 const [profile,dir,expectedVersion,tool,gem,...rest]=process.argv.slice(2),py=profile==="python";
 assert.ok(rest.length===0&&(py?["3.11.18","3.12.16"].includes(expectedVersion)&&!gem:profile==="ruby"&&expectedVersion==="3.3.12"&&gem));
 const c=py?"python":"ruby",ext=py?"py":"rb",prefix=py?"venv":"gems",name="directprooferasure",expected="direct-proof-"+profile+":1005\n";
@@ -20,8 +21,7 @@ assert.equal(sha256(source),report.observation.consumerSha256);const base=await 
 try{
 	const root=join(base,"installed"),moved=join(base,"moved"),app=join(base,"app");await mkdir(root);await mkdir(app);
 	for(const [n,s] of [["consumer",source],["forbidden",invalid]])await writeFile(join(app,n+"."+ext),s,{flag:"wx"});
-	const probe=py?"from lean_directprooferasure import keep\nprint(','.join(str(keep(v)) for v in [0, 2147483647, 4294967295]))\n":
-		'require "lean_bridge/directprooferasure"\nputs [0, 2147483647, 4294967295].map { |v| LeanBridge::Directprooferasure.keep(v) }.join(",")\n';
+	const probe=languageProofBounds[profile];
 	await writeFile(join(app,"bounds."+ext),probe,{flag:"wx"});
 	const feed=join(base,"feed"),file=join(feed,basename(archive));await mkdir(feed);await copyFile(archive,file);
 	const options={root,archive:file,archiveSha256:a.sha256},installed=py?await installFinContainerEdgePython({...options,baseCommand:command,receiptPath:"lean_directprooferasure/lean_bridge/package-receipt.json",installByName:i=>installNamedReleaseWheel(name,i)}):
