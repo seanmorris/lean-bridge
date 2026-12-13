@@ -7,6 +7,8 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {observeSpecializationBuild,checkSpecializationBuilds} from "./lib/repaired-specialization-builds.mjs";
 import {observeCFamilyConsumer} from "./lib/candidate-c-family-relocation.mjs";
 import {nativeSpecializationProbes} from "./lib/candidate-native-specialization-probes.mjs";
 import {checkInstalledRustSpecializations,portableSignatureCounts,portableSignatureOutput,portableSignatureTrees,portableSignatureSourceSet} from "./lib/candidate-specialization-portable.mjs";
@@ -15,10 +17,11 @@ import {finLanguages} from "./lib/candidate-language-fin.mjs";
 import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {managedSignatureExt,managedSignatureSources,managedSignatureTrees,runManagedSignatureClient} from "./lib/candidate-managed-specialization-clients.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout && dest && !rest.length);
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const [checkout,dest,...rest]=args,product=repair?workshopPackageProduct:corpusCandidate;assert.ok(checkout && dest && !rest.length);
 const cwd=await realpath(checkout),verifier=process.env.GITHUB_SHA;assert.equal(await realpath(process.cwd()),cwd);assert.match(verifier,/^[a-f0-9]{40}$/u);
 const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
-const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
+const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 const {buildCanonicalProject}=await load("src/build/canonical-build.mjs"),{reviewedContractDifference}=await load("src/analyze/reviewed-source.mjs");
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
 const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
@@ -27,14 +30,15 @@ const {installSpecializationConsumer,nativeSpecializationEnvironment,nativeSpeci
 const cohort=process.env.LEAN_BRIDGE_SPECIALIZATION_COHORT??"c-family";assert.ok(["c-family","portable","managed"].includes(cohort));const portable=cohort==="portable",managed=cohort==="managed",split=portable || managed;
 const hosts=managed?Object.keys(managedSignatureExt):portable?Object.keys(finLanguages):["c","cpp"],counts=portable?portableSignatureCounts:{c: 2016,cpp: 2011},targets=Object.fromEntries(hosts.map(p=>nativeSpecializationTargets[p]));
 const fixture="tests/fixtures/onboarding/native-specializations",expected=reviewedNativeSpecializationIr();
-const sources={},files=git("ls-tree","-r","--name-only",corpusCandidate,"--",fixture).toString().trim().split("\n");
+if(repair)assert.ok(split);
+const sources={},files=git("ls-tree","-r","--name-only",product,"--",fixture).toString().trim().split("\n");
 assert.ok(files.includes(fixture+"/Specialized.lean"));
 const extension=h=>managed?managedSignatureExt[h]:portable?finLanguages[h].ext:h;
 const client=h=>"tests/fixtures/specialization-consumers/"+h+"."+extension(h);
 const boundary=h=>"scripts/fixtures/candidate-specializations/"+cohort+"."+extension(h);
 for(const p of [...files,...hosts.map(client)])
 {
-	const b=git("show",corpusCandidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);
+	const b=git("show",product+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);
 }
 const extras={};if(split)for(const h of hosts)
 {
@@ -84,17 +88,18 @@ if(portable)
 for(const route of selected?[selected]:routes)
 {
 	const dir=join(output,route);await mkdir(dir);const reviewed=route==="reviewed-ir",handoff=join(dir,"handoff"),builds=[];
-	let deps;
+	let deps;const captures=[];
 	for(const pass of ["first","second"])
 	{
 		const author=await mkdtemp(join(tmpdir(),"lb-specialized-native-")),project=join(author,"project"),release=join(author,"release");
 		try
 		{
 			console.log(route,pass,"building native packages");const cfg=await configure(project,reviewed);
-			const {sourceTreeSha256}=await inspectLeanProject(project);
+			const {sourceTreeSha256,configurationRecord}=await inspectLeanProject(project);
 			if(portable)assert.equal(sourceTreeSha256,portableSignatureTrees[route]);
 			if(managed)assert.equal(sourceTreeSha256,managedSignatureTrees[route]);
-			const built=await buildCanonicalProject({projectRoot: project,outputRoot: release,targets: Object.keys(targets),environment,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+			const options={projectRoot: project,outputRoot: release,targets: Object.keys(targets),environment,cache: {policy: "off",directory: null}};
+			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 			const bytes=await readFile(join(release,"native/component/model.json")),model=JSON.parse(bytes);
 			assert.equal(model.sourceIdentity.sourceTreeSha256,sourceTreeSha256);assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),reviewed);
 			assert.equal(reviewedContractDifference(expected,model.bindingIr),null);assert.equal(model.bindingIrSha256,built.bindingIrSha256);
@@ -102,6 +107,10 @@ for(const route of selected?[selected]:routes)
 			assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(targets).sort());assert.ok(receipt.packages.every(p=>p.role==="component" && p.artifacts.length===(p.target==="maven"?2:1)));
 			assert.equal(receipt.source.treeSha256,sourceTreeSha256);
 			const identity={receipt: result.receiptSha256,sourceTree: sourceTreeSha256,binding: built.bindingIrSha256,model: sha256(bytes),archives: receipt.packages.flatMap(p=>p.artifacts)};
+			if(repair){
+				captures.push(await observeSpecializationBuild({options,built,config:configurationRecord,route,pass,cohort,receipt,identity,model}));
+				if(pass==="second")checkSpecializationBuilds(cohort,route,captures,identity,{config:sha256(canonicalJson(cfg)),configuration:configurationRecord.sha256,runtime:receipt.profiles[0].runtimeIdentity,review:reviewed?sha256(canonicalJson(expected)):null});
+			}
 			if(!builds.length)
 			{
 				const retained=await retainPackageSetEvidence(release,handoff);assert.equal(retained.receiptSha256,identity.receipt);
@@ -174,7 +183,8 @@ for(const route of selected?[selected]:routes)
 		finally
 		{await rm(consumer,{recursive: true});}
 	}
-	const comparison={candidate: corpusCandidate,verifier,route,sources,builds,runs,...split?{tools,unavailable,cohort,contract: specializedApplications(JSON.parse(await readFile(join(dir,"model.json"))).bindingIr)}:{}};
+	if(repair)console.log(route,"observed specialization author builds",sha256(canonicalJson(captures)));
+	const comparison={candidate: product,verifier,route,sources,builds,runs,...repair?{captures}:{},...split?{tools,unavailable,cohort,contract: specializedApplications(JSON.parse(await readFile(join(dir,"model.json"))).bindingIr)}:{}};
 	await save(dir,"comparison.json",comparison);console.log(route,"candidate native specialization receipt",sha256(canonicalJson(comparison)));all.push(builds[0]);
 	if(unavailable.length)process.exitCode=1;
 }

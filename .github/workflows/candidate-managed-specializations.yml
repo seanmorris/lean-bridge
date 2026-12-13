@@ -5,13 +5,14 @@ permissions:
   actions: read
 jobs:
   languages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-specializations/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-managed-specializations/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-managed-specializations/{0}', github.sha)) }}
     name: Installed finite Lean specializations on Java, Kotlin and C#
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       LEAN_BRIDGE_SPECIALIZATION_COHORT: managed
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      REPAIR_FLAG: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-') && '--repair' || '' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -60,24 +61,37 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+      - name: Restore the digest-pinned third-party-only Maven feed
+        if: env.REPAIR_FLAG == '--repair'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
       - name: Install pinned Lean and downstream managed tools
         timeout-minutes: 30
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-native-specializations.mjs "$PWD" --preflight
+          node ../verifier/scripts/run-candidate-native-specializations.mjs ${REPAIR_FLAG:+"$REPAIR_FLAG"} "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
           unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
           seed="$RUNNER_TEMP/specialized-maven-prerequisites"
-          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
-            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
-            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          if [[ -n "$REPAIR_FLAG" ]]; then
+            archive="$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+            node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$archive"
+            node ../verifier/scripts/seed-candidate-jvm-maven.mjs "$archive" "$seed"
+          else
+            mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
+              "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+              org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          fi
           source scripts/env.sh
           {
             echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
@@ -99,7 +113,7 @@ jobs:
           set -euo pipefail
           source scripts/env.sh
           status=0
-          node ../verifier/scripts/run-candidate-native-specializations.mjs "$PWD" "$GITHUB_WORKSPACE/managed-signatures" || status=$?
+          node ../verifier/scripts/run-candidate-native-specializations.mjs ${REPAIR_FLAG:+"$REPAIR_FLAG"} "$PWD" "$GITHUB_WORKSPACE/managed-signatures" || status=$?
           if test -s "$GITHUB_WORKSPACE/managed-signatures/ordinary-source/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain ordinary-source exact releases and installed results
@@ -121,7 +135,7 @@ jobs:
           set -euo pipefail
           source scripts/env.sh
           status=0
-          node ../verifier/scripts/run-candidate-native-specializations.mjs "$PWD" "$GITHUB_WORKSPACE/managed-signatures" || status=$?
+          node ../verifier/scripts/run-candidate-native-specializations.mjs ${REPAIR_FLAG:+"$REPAIR_FLAG"} "$PWD" "$GITHUB_WORKSPACE/managed-signatures" || status=$?
           if test -s "$GITHUB_WORKSPACE/managed-signatures/reviewed-ir/comparison.json"; then echo 'captured=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
       - name: Retain reviewed-ir exact releases and installed results
