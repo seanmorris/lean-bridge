@@ -8,10 +8,11 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 export function managedSignatureRevision(flags){
 	assert.deepEqual(flags,flags.length?["--repair"]:[]);return flags.length?workshopPackageProduct:corpusCandidate;
 }
-export async function managedSignatureColdBuild(options,built,product,route,pass,modelBytes,tree){
+export async function managedSignatureColdBuild(options,built,product,route,pass,modelBytes,tree,expectedTargets=["maven","nuget"]){
 	assert.equal(product,workshopPackageProduct);assert.ok(["first","second"].includes(pass));
 	const {projectRoot,outputRoot,cache,targets}=options,author=await realpath(projectRoot),output=await realpath(outputRoot),m=JSON.parse(modelBytes);
-	assert.deepEqual(cache,{policy:"off",directory:null});assert.deepEqual(targets,["maven","nuget"]);
+	assert.ok([JSON.stringify(["maven","nuget"]),JSON.stringify(["php-native"])].includes(JSON.stringify(expectedTargets)));
+	assert.deepEqual(cache,{policy:"off",directory:null});assert.deepEqual(targets,expectedTargets);
 	assert.deepEqual([built.project,built.output,built.targets,built.profile],[author,output,targets,"native-library-v1"]);assert.notEqual(author,output);
 	const raw=await readFile(join(output,"package-set-receipt.json")),r=JSON.parse(raw),cfg=await readFile(join(author,"lean-bridge.exports.json"));
 	assert.equal(r.source.treeSha256,tree);assert.equal(m.sourceIdentity.sourceTreeSha256,tree);assert.equal(m.bindingIrSha256,built.bindingIrSha256);

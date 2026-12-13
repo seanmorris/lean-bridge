@@ -6,6 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {brickMathRepository} from "../../tests/helpers/brick-math.mjs";
+import {composerSignatures} from "./candidate-composer-signatures.mjs";
 
 /**
  * Normalize only the original temporary installation root; preserve all public results and loaded file digests.
@@ -43,6 +44,9 @@ export async function reinstallComposer(row,archive,clients,original,application
 			, subtype: ["lean-bridge/callbacksubtypes","callback-subtype-remaining-ok:14"]
 			, "owned-full": ["leanbridge/owned-checked-records","owned-checked-record-php-native:180"]
 			, "owned-result-only": ["leanbridge/owned-checked-records-result-only","owned-checked-record-result-only-php-native:4"]};
+		for(const [suite,s] of Object.entries(composerSignatures))for(const caller of ["original","boundary"]){
+			assert.ok(s[caller].endsWith("\n"));recipes["signature-"+suite+"-"+caller]=["example/"+s.package,s[caller].slice(0,-1)];
+		}
 		if(application!==null)
 		{assert.ok(Object.hasOwn(recipes,application));assert.equal(pkg,recipes[application][0]);}
 		const brick=(await brickMathRepository(dir)).package;

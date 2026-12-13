@@ -10,7 +10,8 @@ import {directFinRoutes as routes} from "./candidate-direct-fin.mjs";
 import {checkDefaultSites} from "./candidate-managed-defaults.mjs";
 import {liveRefinements} from "./candidate-managed-dependent.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
-import {composerSignatures,composerDeclarations,phpSignaturePins,composerSetting,composerObservations,phpHash as hash} from "./candidate-composer-signatures.mjs";
+import {composerSignatures,composerDeclarations,phpSignaturePins,repairedPhpSignatureSources,composerSetting,composerObservations,phpHash as hash} from "./candidate-composer-signatures.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {replayComposerPackage,checkComposerInstallations} from "./candidate-composer-package-replay.mjs";
 
 export const composerHostIds={run:48282814093,job:148229566310},phpVerifier="4d2ff15d962c425c454869b45cee5fd29b315d38";
@@ -20,17 +21,18 @@ export const composerHostSpec={groups:routes,verifier:phpVerifier,workflow:"cand
 	batches:Object.fromEntries(ids.map(id=>[id,{start:"clean native PHP "+id+" build and installed signature callers",finish:"Verified native PHP "+id+" signature routes: "}])),
 	steps:["Check out the verifier","Check out the immutable candidate","Install pinned Lean and PHP 8.3 CLI tools",...ids.flatMap(id=>["Install and run "+id+" Composer callers",...routes.map(r=>"Retain "+id+" "+r+" Composer evidence")])],
 	uploads:Object.fromEntries(ids.flatMap(id=>routes.map(r=>[id+"-"+r,["composer-signatures-"+id+"-"+r+"-"+corpusCandidate+"-",220]])))};
-export async function replayComposerRoute(root,id,route,origin,inputs,dependency){
+export async function replayComposerRoute(root,id,route,origin,inputs,dependency,repairVerifier){
+	const repair=repairVerifier!==undefined;if(repair)assert.match(repairVerifier,/^[a-f0-9]{40}$/u);
 	const s=composerSignatures[id],pins=phpSignaturePins[id],tree=pins.trees[route],{review,load}=inputs,reviewed=route==="reviewed-ir";
-	assert.ok(routes.includes(route));assert.equal(hash(inputs.sources),pins.sources);
+	assert.ok(routes.includes(route));assert.equal(hash(inputs.sources),repair?repairedPhpSignatureSources[id]:pins.sources);
 	const namespace={defaults:"LeanDefaults",dependent:"LeanDependentfin",specializations:"LeanSpecialized"}[id];
 	const reviewHash=s.reviewPin??"9eeaf66d36179833abfec6748f5bf666760af36d29a7fcbe3577e99ab956d97e";assert.equal(hash(review),reviewHash);
 	const settings=composerSetting(s),config={schemaVersion:1,modules:[s.module],...reviewed?{}:inputs.ordinary,targets:settings};
 	const group=await readTrialJson(join(root,"group.json"));
-	assert.deepEqual([group.candidate,group.verifier,group.route,group.sources,group.bounds],[corpusCandidate,phpVerifier,route,inputs.sources,{[host]:sha256(inputs.bounds[host])}]);
-	await assertTrialNames(root,["group.json","handoff","second-handoff",...passes]);const records={};
+	assert.deepEqual([group.candidate,group.verifier,group.route,group.sources,group.bounds],[repair?workshopPackageProduct:corpusCandidate,repair?repairVerifier:phpVerifier,route,inputs.sources,{[host]:sha256(inputs.bounds[host])}]);
+	await assertTrialNames(root,["group.json","handoff",...repair?[]:["second-handoff"],...passes]);const records={};
 	for(const [i,pass] of passes.entries()){
-		const dir=join(root,pass),handoff=join(root,i?"second-handoff":"handoff");
+		const dir=join(root,pass),handoff=join(root,i&&!repair?"second-handoff":"handoff");
 		await assertTrialNames(dir,[file,side,"lean-bridge.exports.json","model.json","trial.json",...reviewed?["api.binding-ir.json"]:[],...id==="defaults"?["compiler"]:[]]);
 		for(const n of [file,side])assert.deepEqual(await readFile(join(dir,n)),await readFile(join(handoff,n)));
 		assert.deepEqual(await readTrialJson(join(dir,"lean-bridge.exports.json")),config);
