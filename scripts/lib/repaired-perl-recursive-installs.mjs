@@ -11,6 +11,21 @@ import {perlRecursiveHistoryPin} from "./repaired-perl-recursive-inputs.mjs";
 import {checkRecursivePerlCaptures} from "./repaired-perl-recursive-builds.mjs";
 const hash=x=>sha256(canonicalJson(x)),digest=x=>assert.match(x,/^[a-f0-9]{64}$/u);
 export const recursivePerlInstallControlPin="b71cd91d2438741c8833f83956e948290494a475817484a1310e8b1bc41a6f38";
+export const recursivePerlBuildPin="516a0203bef01e7ba777e43a81127137c6eb6557690be91d714f716f1ab2cbee";
+/** Both archived cold builds and the 16 mode/ABI producer calls are a prerequisite, not independent install credit. */
+export function readRecursivePerlBuilds(raw,history){
+	assert.equal(sha256(raw),recursivePerlBuildPin);assert.equal(hash(history),perlRecursiveHistoryPin);
+	const r=JSON.parse(raw);assert.equal(r.candidate,workshopPackageProduct);assert.equal(r.scope,"repaired-four-abi-installed-recursive-cpan");
+	assert.deepEqual(r.hosted,{attempt:1,run:49070967501,job:150944181203,upload:16659080886,bytes:110001027,
+		digest:"sha256:cdb4a09df34d0861c888cf2837817e2af4f55c07cd01ee9dc42e062b10e19620"});
+	assert.equal(r.log,"7c6e965ec3808784a799865e57cf5408a01b8b137fd074a9dbc1e907b40675cf");
+	checkRecursivePerlCaptures(r.captures,r.rows);
+	for(const [i,row] of r.rows.entries()){
+		const normalized=v=>({...v,installs:v.installs.map(({interpreter,...mode})=>mode)});
+		assert.deepEqual(normalized(row),normalized(history.rows[i]));
+	}
+	return r;
+}
 export function checkNamedRecursivePerl(producer,receipt){
 	const pin=hash(producer),product=producer.candidate;
 	if(product===corpusCandidate)assert.equal(pin,perlRecursiveHistoryPin);

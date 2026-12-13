@@ -2,9 +2,15 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {checkNamedRecursivePerl,recursivePerlInstallControlPin,namedRecursivePerlPositions} from "../scripts/lib/repaired-perl-recursive-installs.mjs";
+import {checkNamedRecursivePerl,recursivePerlInstallControlPin,namedRecursivePerlPositions,readRecursivePerlBuilds} from "../scripts/lib/repaired-perl-recursive-installs.mjs";
 const data=p=>readFile(new URL("../docs/evidence/"+p,import.meta.url)),hash=x=>sha256(canonicalJson(x));
 const old=JSON.parse(await data("candidate-226b7fe8/perl-recursive.json")),raw=await data("package-repair-f3376a0/perl-recursive-install-control.json"),control=JSON.parse(raw);
+test("the repaired original CPAN upload authenticates both trials but cannot stand in for an independent reinstall",async()=>{
+	const b=await data("package-repair-f3376a0/perl-recursive-builds.json"),r=readRecursivePerlBuilds(b,old);
+	assert.equal(r.rows.length,2);assert.deepEqual(r.rows.map(x=>x.installs.length),[8,8]);
+	assert.throws(()=>readRecursivePerlBuilds(Buffer.concat([b,Buffer.from("\n")]),old));
+	assert.throws(()=>namedRecursivePerlPositions(old,control,r,control,new Set()));
+});
 test("the original caller ran installed and relocated on two routes, four Perl ABIs and two XS modes",()=>{
 	assert.equal(sha256(raw),recursivePerlInstallControlPin);checkNamedRecursivePerl(old,control);
 	assert.throws(()=>namedRecursivePerlPositions(old,control,old,control,new Set()));

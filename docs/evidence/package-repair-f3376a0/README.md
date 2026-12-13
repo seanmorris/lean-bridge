@@ -368,6 +368,8 @@ node scripts/reinstall-perl-recursive.mjs "$PRODUCER" "$HANDOFFS" "$PERL_BINS" "
 
 The same installer accepts the repaired handoffs. Recover them from its completed producer with `node scripts/replay-candidate-perl-recursive.mjs "$PRODUCT" "$PRODUCER" --repair "$RUN_ID" "$JOB_ID" --handoffs "$HANDOFFS"`. Both replays require the offline Linux consumer image recorded in the control, stock `cpanm`, and fresh directories. They run one ABI at a time.
 
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49070967501/job/150944181203) passed. Its [build receipt](perl-recursive-builds.json) binds the two cold builds on each route to the original component and runtime archives, Perl binding identity, ABI configurations and caller outcomes. The build receipt alone does not qualify the independent installations.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
