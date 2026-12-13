@@ -218,6 +218,19 @@ The NuGet archives reproduce within each revision, not across revisions. MSBuild
 
 The [Java and Kotlin installations](managed-proof-jvm.json) qualify eight more cases: both call sites on each route in each language. Stock Maven resolved the published component POM, Kotlin standard library and annotations from a closed feed. Each original program ran 1,005 checks on the installed and relocated classpath. Java rejected the three-argument overload; Kotlin rejected the named `_before` argument. Each route's JAR and POM match their earlier counterparts byte for byte. This receipt does not cover proof-valued record fields.
 
+## Proof arguments in wheels, gems and crates
+
+The [paired language run](https://github.com/seanmorris/lean-bridge/actions/runs/49062915699) tests each product's unchanged caller with the compiler cache disabled. Its three uploads per product are independent. A wheel must also run on both CPython 3.11 and 3.12; a gem or crate is not evidence for a different language. This run does not exercise Perl or record fields.
+
+To reproduce a completed suite, choose `python`, `ruby`, or `rust`. Stage its packages before starting the consumer. Neither command rebuilds Lean:
+
+```sh
+node scripts/stage-language-proof-installs.mjs "$REVISION" "$PROFILE" "$HANDOFFS"
+node scripts/reinstall-language-proof.mjs "$HANDOFFS" "$OUTPUT"
+```
+
+Supply `PY311` and `PY312` for the two Python interpreters; `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` for Ruby 3.3.12; or `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO` for Rust 1.90.0. On a host below the package's glibc floor, use the compatible guest runner described under portable Ticket installs. Count a case only after checking both product receipts and the independent installations.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

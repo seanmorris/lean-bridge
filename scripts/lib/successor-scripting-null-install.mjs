@@ -15,14 +15,20 @@ const files={python: "host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.wh
  */
 export function namedNullWheelReport(report,archive,digest)
 {
+	return namedReleaseWheelReport(name,report,archive,digest);
+}
+export function namedReleaseWheelReport(component,report,archive,digest)
+{
+	assert.match(component,/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
+	const wheel=component.replaceAll("-","_")+"-1.0.0-py3-none-manylinux_2_38_x86_64.whl";
 	assert.equal(report.version,"1");assert.match(report.pip_version,/^\d+\.\d+/u);
 	assert.equal(report.install.length,1);const [s]=report.install;assert.match(digest,/^[0-9a-f]{64}$/u);
 	assert.deepEqual([s.requested,s.is_direct,s.is_yanked],[true,false,false]);
-	assert.deepEqual([s.metadata.name.replace(/[-_.]+/gu,"-").toLowerCase(),s.metadata.version,s.metadata.requires_dist??[]],[name,version,[]]);
-	assert.equal(basename(archive),files.python);
+	assert.deepEqual([s.metadata.name.replace(/[-_.]+/gu,"-").toLowerCase(),s.metadata.version,s.metadata.requires_dist??[]],[component,version,[]]);
+	assert.equal(basename(archive),wheel);
 	assert.deepEqual([s.download_info.url,s.download_info.archive_info.hashes],[pathToFileURL(archive).href,{sha256: digest}]);
-	const observation={...s,download_info: {...s.download_info,url: pathToFileURL("/wheelhouse/"+files.python).href}};
-	return {requested: [name+"=="+version],selected: name,version,file: files.python,archive: digest,manager: "pip",toolVersion: report.pip_version,report: {...report,install: [observation]}};
+	const observation={...s,download_info: {...s.download_info,url: pathToFileURL("/wheelhouse/"+wheel).href}};
+	return {requested: [component+"=="+version],selected: component,version,file: wheel,archive: digest,manager: "pip",toolVersion: report.pip_version,report: {...report,install: [observation]}};
 }
 /**
  * Run stock pip with dependency resolution enabled, restricted to the original wheelhouse.
@@ -31,10 +37,15 @@ export function namedNullWheelReport(report,archive,digest)
  */
 export async function installNamedNullWheel(input)
 {
+	return installNamedReleaseWheel(name,input);
+}
+export async function installNamedReleaseWheel(component,input)
+{
 	const {archive,archiveSha256,root,runPip}=input,feed=dirname(archive),report=join(root,"pip-install.json");
-	assert.deepEqual(await readdir(feed),[files.python]);
-	await runPip(["--disable-pip-version-check","install","--no-index","--find-links",feed,"--no-cache-dir","--no-compile","--only-binary=:all:","--report",report,name+"=="+version]);
-	return namedNullWheelReport(JSON.parse(await readFile(report)),archive,archiveSha256);
+	assert.match(component,/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
+	assert.deepEqual(await readdir(feed),[component.replaceAll("-","_")+"-1.0.0-py3-none-manylinux_2_38_x86_64.whl"]);
+	await runPip(["--disable-pip-version-check","install","--no-index","--find-links",feed,"--no-cache-dir","--no-compile","--only-binary=:all:","--report",report,component+"=="+version]);
+	return namedReleaseWheelReport(component,JSON.parse(await readFile(report)),archive,archiveSha256);
 }
 /**
  * Resolve by gem name and verify the installed specification came from the original native gem.
