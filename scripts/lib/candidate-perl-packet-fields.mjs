@@ -6,6 +6,7 @@ import {join,dirname} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {containerMemberContract} from "./candidate-native-container-fields.mjs";
 import {variantPacketFields} from "./candidate-variant-packet-fields.mjs";
 import {inspectFieldPositions} from "./candidate-npm-field-positions.mjs";
@@ -37,16 +38,18 @@ export function perlPacketSites(suite,ir){
 	assert.deepEqual(sites.map(s=>[s.shape,s.field]).sort(),[["result","nested"],["tuple","products"]]);
 	return sites.map(s=>({shape:s.shape,position:"field",declaration:"lean:Compounds."+s.method,record:s.record,member:s.field}));
 }
-export async function perlPacketInputs(cwd,suite){
+export async function perlPacketInputs(cwd,suite,product=corpusCandidate){
 	const s=perlPacketSpec(suite),short={compounds:"compound",aliases:"alias",variants:"variant"}[suite];
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},files={},frozen=async p=>{const b=git("show","HEAD:"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
 	const folder="tests/fixtures/onboarding/"+s.fixture+"/",consumer="tests/fixtures/"+short+"-consumers/";
 	const paths=git("ls-tree","-r","--name-only","HEAD","--",folder).toString().trim().split("\n");assert.equal(paths.length,5);
 	for(const p of paths){assert.ok(p.startsWith(folder));files[p.slice(folder.length)]=await frozen(p);}
 	const modules=[s.module];if(suite==="variants"){files["Variants/Extra.lean"]=await frozen(consumer+"Extra.lean");modules.push("Variants.Extra");}
 	for(const f of [s.helper,"perl-"+short+"-install","checked-record-perl-install","copied-fixture-install","perl-relocated-consumer","package-set"])await frozen("tests/helpers/"+f+".mjs");
+	if(product===workshopPackageProduct)await frozen("tests/helpers/pkg-config-arguments.mjs");
 	await frozen("tests/perl-"+suite+".test.mjs");
 	const client={perl:await frozen(consumer+"perl.pl")},bounds={perl:await readFile(new URL("../../tests/fixtures/candidate-perl-packet-fields/"+suite+".pl",import.meta.url))};
 	sources["verifier:"+suite+".pl"]=sha256(bounds.perl);

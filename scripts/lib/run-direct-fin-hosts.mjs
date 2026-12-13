@@ -52,7 +52,7 @@ export async function runDirectFinHosts(checkout,dest,lane)
 				const options={projectRoot,outputRoot,targets,environment:env,cache:{policy:"off",directory:null}};
 				const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 				const modelBytes=await readFile(join(outputRoot,lane.modelPath??"native/component/model.json")),model=JSON.parse(modelBytes);
-				const capture=product===workshopPackageProduct?await managedSignatureColdBuild(options,built,product,route,pass,modelBytes,lane.trees[route],lane.captureTargets):null;
+				const capture=product===workshopPackageProduct?await (lane.captureBuild??managedSignatureColdBuild)(options,built,product,route,pass,modelBytes,lane.trees[route],lane.captureTargets):null;
 				assert.equal(model.bindingIrSha256,built.bindingIrSha256);assert.equal(reviewedContractDifference(review,model.bindingIr),null);checkDeclarations(model.bindingIr);
 				const contract=lane.checkModel?await lane.checkModel(model,route,outputRoot,load,dir):null;
 				if(!lane.checkModel){assert.equal(model.exports.length,Object.keys(refinements).length);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),refinements);}
