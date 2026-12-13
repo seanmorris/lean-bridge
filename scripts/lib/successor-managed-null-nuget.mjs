@@ -9,6 +9,7 @@ import {runIsolatedNugetDeployment} from "./isolated-nuget-deployment.mjs";
 
 const clients={
 	"host-null": ["HostNullDemo.Api","LeanBridge.HostNullDemo.dll","host-null-dotnet:22\n"]
+	, "direct-proof": ["DirectProofErasure.Api","LeanBridge.Directprooferasure.dll","direct-proof-dotnet:1005\n"]
 	, fin: ["LeanBridge.Reviewedcallbacks","LeanBridge.Reviewedcallbacks.dll","callback-fin-remaining-ok:19\n"]
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
 	, "owned-full": ["LeanBridge.OwnedCheckedRecords","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-dotnet:190\n"]

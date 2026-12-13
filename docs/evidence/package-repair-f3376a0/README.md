@@ -199,6 +199,19 @@ LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-iterator-application
 
 Repeat with `--control` for the earlier release. Together these runs qualify **six iterator signatures** (two each for C, C++ and WIT/WASI).
 
+## Managed proof arguments in NuGet and Maven
+
+The [paired managed run](https://github.com/seanmorris/lean-bridge/actions/runs/49060995977) builds C#, Java and Kotlin programs against each product separately. An accepted program passes one runtime argument. Its companion tries to supply two erased proof slots; the compiler must reject that call specifically. A missing package or toolchain is not a passing negative test. These programs exercise parameters and signatures, not record fields.
+
+After the selected product job finishes, stage a successful suite with the product's full revision, using `dotnet` or `jvm` for `GROUP`. Use separate absolute paths for each product and group.
+
+```sh
+node scripts/stage-managed-proof-installs.mjs "$REVISION" "$GROUP" "$HANDOFFS"
+node scripts/reinstall-managed-proof.mjs "$HANDOFFS" "$OUTPUT"
+```
+
+The downstream check restores by package name, recompiles the forbidden call and runs the valid client before and after relocation. Use the same locked third-party Maven feed, .NET 8.0.424 SDK, JDK 22, Kotlin 2.2.0, and offline runtime images as the other managed installs. A hosted build alone does not qualify an installed case.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

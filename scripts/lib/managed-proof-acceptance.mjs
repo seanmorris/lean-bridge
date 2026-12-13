@@ -15,6 +15,13 @@ export const managedProofTrees={
 };
 export const managedProofCallers={java:["java","a3a1d4310a0886b21571fb279c36a69e0a73989abe5c69c2e9a40ef0baf4bdef"],kotlin:["kt","b316365add95b076c304ef50ab1187e2569bb2b7a46ce14944fdce90d2a44565"],dotnet:["cs","bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16"]};
 export const managedProofTitle=(group,route)=>"installed direct proof-erasure managed packages reproduce and relocate "+group+" "+route;
+/** Read the forbidden operations from the exact public test, not from its compiler diagnostic. */
+export function managedProofNegatives(test){
+	assert.equal(sha256(test),managedProofTest);
+	const section=test.toString().split("const negativeSource = profile => ({")[1].split("})[profile];")[0];
+	const negatives=Object.fromEntries([...section.matchAll(/(dotnet|java|kotlin): \x60([^\x60]*)\x60/gu)].map(m=>[m[1],Buffer.from(m[2])]));
+	assert.deepEqual(Object.keys(negatives).sort(),["dotnet","java","kotlin"]);return negatives;
+}
 export async function inspectManagedProofRoute(folder,group,route,product){
 	const root=join(folder,"records"),read=p=>readFile(join(root,p)),tap=await readFile(join(folder,"run.tap"));
 	checkCorpusTap(tap.toString(),managedProofTitle(group,route));
