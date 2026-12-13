@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-native-signatures/{0}', github.sha) }}
-    name: Installed optional parameters and proof-erased signatures
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-repaired-native-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-dependent-sdks/{0}', github.sha)) }}
+    name: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dependent-sdks/') && 'Installed live dependent Fin signatures' || 'Installed optional parameters and proof-erased signatures' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 125
     env:
       PRODUCT: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-dependent-sdks/') && 'dependent' || 'signatures' }}
       LEAN_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -40,6 +41,7 @@ jobs:
             /site/serve.mjs
             /docs/evidence/successor-c601940/native-defaults-hosted.json
             /docs/evidence/successor-c601940/native-proof-sdk-hosted.json
+            /docs/evidence/successor-c601940/native-dependent-hosted.json
       - name: Check out immutable product
         uses: actions/checkout@v6
         with:
@@ -68,9 +70,14 @@ jobs:
           cmp package-lock.json ../verifier/package-lock.json
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          node ../verifier/scripts/qualify-repaired-signatures.mjs . optional-parameter --preflight
-          node ../verifier/scripts/qualify-repaired-signatures.mjs . direct-proof-erasure --preflight
-          node --test ../verifier/tests/helpers/repaired-signature-build-checks.mjs
+          if [[ "$SUITE" == dependent ]]; then
+            node ../verifier/scripts/qualify-successor-dependent-sdks.mjs . --repaired --preflight
+            node --test ../verifier/tests/helpers/repaired-dependent-build-checks.mjs
+          else
+            node ../verifier/scripts/qualify-repaired-signatures.mjs . optional-parameter --preflight
+            node ../verifier/scripts/qualify-repaired-signatures.mjs . direct-proof-erasure --preflight
+            node --test ../verifier/tests/helpers/repaired-signature-build-checks.mjs
+          fi
           test -s /etc/apt/sources.list.d/ubuntu.sources
           apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
           sudo apt-get "${apt_sources[@]}" update
@@ -85,6 +92,7 @@ jobs:
           echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
       - name: Build and install optional parameters twice on both author routes
         id: defaults
+        if: ${{ env.SUITE == 'signatures' }}
         run: |
           set -euo pipefail
           node_bin=$(dirname "$(command -v node)")
@@ -104,7 +112,7 @@ jobs:
           retention-days: 30
       - name: Build and install proof erasure twice on both author routes
         id: proof
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        if: ${{ !cancelled() && env.SUITE == 'signatures' && steps.setup.outcome == 'success' }}
         run: |
           set -euo pipefail
           node_bin=$(dirname "$(command -v node)")
@@ -119,6 +127,26 @@ jobs:
         with:
           name: repaired-native-proof-sdk-${{ env.PRODUCT }}-${{ github.sha }}
           path: proof-sdk/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Build and install dependent Fin twice on both author routes
+        id: dependent
+        if: ${{ !cancelled() && env.SUITE == 'dependent' && steps.setup.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          node ../verifier/scripts/qualify-successor-dependent-sdks.mjs . --repaired "$GITHUB_WORKSPACE/dependent"
+      - name: Retain the dependent signatures and exact SDKs
+        if: ${{ !cancelled() && steps.dependent.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: repaired-native-dependent-${{ env.PRODUCT }}-${{ github.sha }}
+          path: dependent/
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
