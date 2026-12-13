@@ -531,7 +531,13 @@ node scripts/replay-stock-perl-packets.mjs "$REPAIRED_CHECKOUT" "$PERL_ROOT" "$R
 
 Each client asks stock CPAN for the component module by name. CPAN must select the shared runtime, and both the original program and its field-boundary checks must pass again after moving the install. One receipt is saved per suite and author route. To repeat a single group, append its suite and route, such as `variants reviewed-ir`, and choose a new output path.
 
-The [ordinary Compounds control](perl-packet-control-compounds-ordinary.json) records eight original-release installs across four Perl configurations. The public caller read and updated both the result and tuple fields. This control does not credit the repaired release.
+The [complete historical control](perl-packet-stock-control.json.gz) records 48 installs: three suites × two author routes × four Perl configurations × two XS modes. Each program ran before and after relocation. The [ordinary Compounds receipt](perl-packet-control-compounds-ordinary.json) is also available uncompressed. The controls do not qualify the repaired release.
+
+Read the complete record with `gzip -dc perl-packet-stock-control.json.gz`. To verify all six fresh receipts against their original hosted builds and save them as one file, run:
+
+```sh
+node scripts/archive-stock-perl-packets.mjs --control "$CONTROL_RECEIPTS" "$CONTROL_RECEIPTS/control.json.gz"
+```
 
 ## Recursive callbacks in Perl
 

@@ -33,7 +33,11 @@ jobs:
             /src/
             /tests/helpers/
             /tests/fixtures/
+            /tests/stock-perl-packet-evidence.test.mjs
+            /tests/repaired-perl-packet-builds.test.mjs
             /docs/evidence/candidate-226b7fe8/perl-packet-fields.json
+            /docs/evidence/package-repair-f3376a0/perl-packet-control-compounds-ordinary.json
+            /docs/evidence/package-repair-f3376a0/perl-packet-stock-control.json.gz
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -63,7 +67,10 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           mode=()
-          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            mode=(--repair)
+            node --test --test-concurrency=1 ../verifier/tests/{repaired-perl-packet-builds,stock-perl-packet-evidence}.test.mjs
+          fi
           node ../verifier/scripts/run-candidate-perl-packet-fields.mjs "$PWD" --preflight "${mode[@]}"
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Restore the four CPAN interpreters at their original absolute prefix

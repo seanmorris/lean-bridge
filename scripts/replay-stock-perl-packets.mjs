@@ -90,7 +90,7 @@ for(const suite of Object.keys(perlPacketPins)){
 				const trial=checkPacketTrial(suite,{route,pass:"stock",release:pack.release,clients:{perl:client}},route,"stock",pack.release,{...pack.packages,interpreters},inputs);
 				assert.equal(trial.semantic,ref.group.trials[0].semantic);
 				return {product,verifier,scope:"stock-cpan-packet-fields",suite,route,upload,hosted:origin.hosted,log:origin.log,comparison:origin.comparison[suite],
-					group:pack.group,captures,release:pack.release,packages:pack.packages,originals:pack.originals,entries:pkgs,image,interpreters,stock,client,trial};
+					group:pack.group,captures,...repair?{cfg}:{},release:pack.release,packages:pack.packages,originals:pack.originals,entries:pkgs,image,interpreters,stock,client,trial};
 			});
 			checkStockPacketApplication(r,ref,inputs);await writeFile(target,canonicalJson(r),{flag:"wx"});
 		}finally{await rm(scratch,{recursive:true});}

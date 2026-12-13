@@ -10,7 +10,8 @@ const hash=v=>sha256(canonicalJson(v));
 export function checkStockPacketApplication(r,ref,inputs){
 	const {suite,route,release,packages,interpreters,client,entries,stock}=r,name="LeanBridge::"+perlPacketSpec(suite).module;
 	assert.deepEqual([r.scope,r.image,route,release],["stock-cpan-packet-fields",perlOwnerAppImage,ref.group.route,ref.release]);
-	assert.deepEqual(entries.map(p=>p.role),["component","runtime"]);assert.deepEqual(stock.map(g=>g.abi),perlProofConfigs);
+	// Package receipts may list the runtime first; both exact, distinct roles must still resolve.
+	assert.deepEqual(entries.map(p=>p.role).sort(),["component","runtime"]);assert.deepEqual(stock.map(g=>g.abi),perlProofConfigs);
 	for(const p of entries){
 		const origin=ref.packages[p.role];
 		assert.deepEqual([p.target,p.ecosystem,p.name,p.version,p.artifacts,p.requires,p.runtimeIdentity],[ "cpan","cpan",origin.name,origin.version,

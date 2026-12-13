@@ -4,6 +4,8 @@ import {readFile} from "node:fs/promises";
 import {sha256} from "../src/capsule/node.mjs";
 import {earlierPerlPackets} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 import {checkStockPacketApplication} from "../scripts/lib/stock-perl-packet-evidence.mjs";
+import {checkPacketPackageGraph} from "../scripts/lib/repaired-perl-packet-builds.mjs";
+import {checkPacketBatch,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
 test("stock packet clients must resolve both archives by component name and reuse the installed caller after the move",async()=>{
 	const read=p=>readFile(new URL("../"+p,import.meta.url)),old=await earlierPerlPackets(),ref=old.records.compounds["ordinary-source"];
 	const raw=await read("docs/evidence/package-repair-f3376a0/perl-packet-control-compounds-ordinary.json");
@@ -11,9 +13,30 @@ test("stock packet clients must resolve both archives by component name and reus
 	const control=JSON.parse(raw),inputs={client:{perl:await read("tests/fixtures/compound-consumers/perl.pl")},bounds:{perl:await read("tests/fixtures/candidate-perl-packet-fields/compounds.pl")}};
 	const check=x=>checkStockPacketApplication(x,ref,inputs);assert.equal(check(control).semantic,ref.group.trials[0].semantic);
 	assert.deepEqual([control.group,control.originals],[ref.group,ref.originals]);
-	for(const edit of [r=>r.stock.pop(),r=>r.entries.reverse(),r=>r.stock[1].resolutions[0].requested.push("LeanBridge::Runtime"),
+	const reversed=structuredClone(control);reversed.entries.reverse();assert.deepEqual(check(reversed),check(control));
+	for(const edit of [r=>r.stock.pop(),r=>r.entries[1]=r.entries[0],r=>r.entries[0].artifacts=r.entries[1].artifacts,r=>r.stock[1].resolutions[0].requested.push("LeanBridge::Runtime"),
 		r=>r.client.installs[1].relocated.output="ok",r=>r.client.installs[3].traces.component.operation="prebuilt-xs",
 		r=>r.client.installs[3].interpreter.executableSha256=r.interpreters["5.38.2-threaded"]]){
 		const bad=structuredClone(control);edit(bad);assert.throws(()=>check(bad));
+	}
+});
+test("all six authenticated packet controls agree with their hosted callers and dependency graphs",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/perl-packet-stock-control.json.gz",import.meta.url));
+	const pin="c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6";
+	const batch=unpackStockPerlPackets(raw,pin),old=await earlierPerlPackets();
+	assert.throws(()=>unpackStockPerlPackets(raw.subarray(0,-10),pin));
+	const truncated=raw.subarray(0,-10);assert.throws(()=>unpackStockPerlPackets(truncated,sha256(truncated)));
+	const ids=await checkPacketBatch(old,batch,false);assert.equal(new Set(ids).size,10);
+	assert.equal(batch.groups.flatMap(g=>g.client.installs).length,48);
+	for(const g of batch.groups){
+		checkPacketPackageGraph(g.entries);
+		const broken=structuredClone(g.entries);broken.find(p=>p.role==="component").requires[0].version="wrong";assert.throws(()=>checkPacketPackageGraph(broken));
+		assert.throws(()=>checkPacketPackageGraph([g.entries[0],g.entries[0]]));
+	}
+	await assert.rejects(()=>checkPacketBatch(old,batch,true));
+	for(const edit of [b=>b.groups.pop(),b=>b.groups[1]=b.groups[0],b=>b.groups[2].upload=b.groups[0].upload,
+		b=>b.groups[0].stock[0].abi=b.groups[0].stock[1].abi,b=>b.groups[4].client.installs[1].relocated.output="ok",
+		b=>b.groups[5].comparison="0".repeat(64)]){
+		const bad=structuredClone(batch);edit(bad);await assert.rejects(()=>checkPacketBatch(old,bad,false));
 	}
 });

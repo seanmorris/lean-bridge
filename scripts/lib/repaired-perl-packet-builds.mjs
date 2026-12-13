@@ -18,6 +18,12 @@ export function repairedPacketSources(ref){
 	return {...ref,[p]:"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
 		"tests/helpers/pkg-config-arguments.mjs":"ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0"};
 }
+/** Receipt order follows distribution names: LeanBridge-Runtime sorts ahead of LeanBridge-Variants. */
+export function checkPacketPackageGraph(packages){
+	assert.deepEqual(packages.map(p=>p.role).sort(),["component","runtime"]);
+	const component=packages.find(p=>p.role==="component"),runtime=packages.find(p=>p.role==="runtime");
+	assert.deepEqual([component.requires,runtime.requires],[[{ecosystem:"cpan",name:runtime.name,version:runtime.version}],[]]);
+}
 export async function capturePacketBuild(options,built,product,route,pass,modelBytes,tree){
 	assert.equal(product,workshopPackageProduct);const {projectRoot,outputRoot,targets,cache}=options,model=JSON.parse(modelBytes);
 	assert.deepEqual([built.project,built.output,built.targets,targets,cache],[await realpath(projectRoot),await realpath(outputRoot),["cpan"],["cpan"],{policy:"off",directory:null}]);
@@ -31,8 +37,7 @@ export async function capturePacketBuild(options,built,product,route,pass,modelB
 		assert.deepEqual([found[0].ecosystem,found[0].compilerAccess,found[0].sha256,found[0].runtimeIdentity],["cpan",false,a.sha256,built.runtimeIdentity]);
 		assert.equal(a.path,"archives/"+p.name+"-"+p.version+".tar.gz");assert.equal(p.runtimeIdentity,built.nativeRuntimeIdentity);
 	}
-	const [component,runtime]=r.packages;assert.deepEqual([component.role,runtime.role,component.requires,runtime.requires],
-		["component","runtime",[{ecosystem:"cpan",name:runtime.name,version:runtime.version}],[]]);
+	checkPacketPackageGraph(r.packages);
 	return {product,pass,route,targets,cache,author:sha256(built.project),output:sha256(built.output),tree,model:sha256(modelBytes),binding:built.bindingIrSha256,
 		config:sha256(cfg),review:model.sourceIdentity.reviewedBindingIr?.sourceSha256??null,nativeRuntime:built.nativeRuntimeIdentity,perlRuntime:built.runtimeIdentity,
 		receipt:sha256(raw),archives};
