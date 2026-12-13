@@ -67,3 +67,14 @@ export async function checkPacketBatch(old,records,repair){
 	}assert.deepEqual([roots.size,uploads.size,receipts.size,ids.length],[repair?24:0,6,6,10]);
 	for(const r of pairs)assert.equal(r.comparison,hash(groups[r.suite]));return ids;
 }
+
+/** Return the ten previously uncredited public fields, never the number of ABIs or calls. */
+export async function qualifyStockPerlPackets(old,control,installed,occupied){
+	assert.equal(control.product,corpusCandidate);assert.equal(installed.product,workshopPackageProduct);
+	const historical=await checkPacketBatch(old,control,false),ids=await checkPacketBatch(old,installed,true);
+	assert.deepEqual(ids,historical);
+	installed.groups.forEach((g,i)=>compareStockPacketInstalls(control.groups[i],g));
+	assert.equal(ids.length,new Set(ids).size);
+	for(const id of ids)assert.ok(!occupied.has(id),"CPAN field already credited: "+id);
+	return ids;
+}

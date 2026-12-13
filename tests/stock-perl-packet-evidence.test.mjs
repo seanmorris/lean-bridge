@@ -5,7 +5,7 @@ import {sha256} from "../src/capsule/node.mjs";
 import {earlierPerlPackets} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 import {checkStockPacketApplication} from "../scripts/lib/stock-perl-packet-evidence.mjs";
 import {checkPacketPackageGraph} from "../scripts/lib/repaired-perl-packet-builds.mjs";
-import {checkPacketBatch,checkStockPacketOrigin,compareStockPacketInstalls,stockPacketControlPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
+import {checkPacketBatch,checkStockPacketOrigin,compareStockPacketInstalls,qualifyStockPerlPackets,stockPacketControlPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
 test("the green repaired CPAN job binds the original upload and log to its exact suite and route",()=>{
 	const v={suite:"aliases",route:"ordinary-source",upload:{id:16667515676,bytes:52536120,digest:"sha256:19b2f87f7ad13759c67a902d01b1f97d9107f02e8ecd3aeccdc282db01010d3e"},
 		log:"f217ee2f3434309b3043127079acd15f788379f9437ff7dc72a71acabfa2c00f"};
@@ -34,6 +34,7 @@ test("all six authenticated packet controls agree with their hosted callers and 
 	assert.throws(()=>unpackStockPerlPackets(raw.subarray(0,-10),pin));
 	const truncated=raw.subarray(0,-10);assert.throws(()=>unpackStockPerlPackets(truncated,sha256(truncated)));
 	const ids=await checkPacketBatch(old,batch,false);assert.equal(new Set(ids).size,10);
+	await assert.rejects(qualifyStockPerlPackets(old,batch,batch,new Set()),assert.AssertionError);
 	assert.equal(batch.groups.flatMap(g=>g.client.installs).length,48);
 	for(const g of batch.groups){
 		checkPacketPackageGraph(g.entries);
