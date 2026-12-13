@@ -5,11 +5,12 @@ import {copyFile,lstat,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {managedSignatureRevision,managedSignatureColdBuild} from "./lib/managed-signature-cold-build.mjs";
 import {managedDefaultInputs,managedDefaultHosts as hosts,managedDefaultPins as pins,checkDefaultSites,checkManagedDefaultOutputs,defaultTargets,rejectedDefaultSites} from "./lib/candidate-managed-defaults.mjs";
 import {runManagedSignatureClient} from "./lib/candidate-managed-specialization-clients.mjs";
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
-const {load,sources,review,client,invalid,bounds}=await managedDefaultInputs(cwd),profiles=Object.keys(hosts),targets=Object.keys(defaultTargets).sort();
+const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout&&dest);const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
+const candidate=managedSignatureRevision(rest),repair=rest.length===1;
+const {load,sources,review,client,invalid,bounds}=await managedDefaultInputs(cwd,candidate),profiles=Object.keys(hosts),targets=Object.keys(defaultTargets).sort();
 const {prepareOptionalParameterProject,assertOptionalParameterNativeComponent}=await load("tests/helpers/optional-parameter-packages.mjs");
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{assertOptionalParameterIr,optionalParameterBinder}=await load("tests/helpers/optional-parameter-fixture.mjs");
 const {readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs"),{copyPackageSetHandoff,retainPackageSetEvidence}=await load("tests/helpers/package-set.mjs");
@@ -32,16 +33,19 @@ for(const route of routes){
 		console.log(route+"/"+pass+": clean managed defaults build and installed callers");const p=await prepareOptionalParameterProject(null,{route,profiles}),scratch=await mkdtemp(join(tmpdir(),"lb-default-install-"));
 		try{
 			const d=join(folder,pass),build=join(p.directory,"release"),handoff=join(scratch,"handoff");await mkdir(d);await checkAuthor(p,route);
-			const built=await buildCanonicalProject({projectRoot:p.projectRoot,outputRoot:build,targets,environment:env,cache:{policy:"off",directory:null}});
+			const options={projectRoot:p.projectRoot,outputRoot:build,targets,environment:env,cache:{policy:"off",directory:null}};
+			const built=await buildCanonicalProject(options);
 			const component=await assertOptionalParameterNativeComponent(build),modelBytes=await readFile(join(build,"native/component/model.json")),m=JSON.parse(modelBytes),binder=optionalParameterBinder(route);
 			assert.equal(m.bindingIrSha256,built.bindingIrSha256);assert.equal(m.sourceIdentity.sourceTreeSha256,pins.trees[route]);assert.equal(Boolean(m.sourceIdentity.reviewedBindingIr),route==="reviewed");
 			if(route==="reviewed")assert.deepEqual([m.sourceIdentity.reviewedBindingIr.sourceSha256,m.sourceIdentity.reviewedBindingIr.source],[pins.review,canonicalJson(review)]);
 			assertOptionalParameterIr(m.bindingIr,[binder]);const sites=checkDefaultSites(m.bindingIr,binder);
+			const capture=repair?await managedSignatureColdBuild(options,built,candidate,route,pass,modelBytes,pins.trees[route]):null;
 			await copyPackageSetHandoff(build,handoff);await rm(p.directory,{recursive:true});await assert.rejects(lstat(p.projectRoot),{code:"ENOENT"});
 			const name="package-set-receipt.json",{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,name)});
 			assert.deepEqual(receipt.packages.map(v=>v.target).sort(),targets);assert.equal(receipt.source.treeSha256,pins.trees[route]);
 			const release={tree:receipt.source.treeSha256,binding:m.bindingIrSha256,model:sha256(modelBytes),receipt:result.receiptSha256,sites,component,archives:Object.fromEntries(receipt.packages.map(pkg=>[pkg.target,pkg.artifacts]))};
-			await retainPackageSetEvidence(handoff,join(folder,pass+"-handoff"));await copyFile(join(handoff,name),join(d,name));await copyFile(join(handoff,name+".sha256"),join(d,name+".sha256"));await writeFile(join(d,"model.json"),modelBytes,{flag:"wx"});
+			if(!repair||pass==="first")await retainPackageSetEvidence(handoff,join(folder,repair?"handoff":pass+"-handoff"));
+			await copyFile(join(handoff,name),join(d,name));await copyFile(join(handoff,name+".sha256"),join(d,name+".sha256"));await writeFile(join(d,"model.json"),modelBytes,{flag:"wx"});
 			await save(join(d,"lean-bridge.exports.json"),p.configuration);if(route==="reviewed")await save(join(d,"api.binding-ir.json"),review);
 			const clients={},witness={};
 			for(const [profile,{target}] of Object.entries(hosts)){
@@ -50,7 +54,7 @@ for(const route of routes){
 				const {negative}=row;assert.equal(negative.source,sha256(invalid[profile]));assert.ok(negative.count>=2);
 				clients[profile]=row;witness[profile]={archive:row.archive,original:row.observations[0].source,boundary:row.observations[1].source,checks:row.checks,invalid:negative.source,outputs:row.observations.map(o=>[o.original,o.relocated])};
 			}
-			const trial={route,pass,release,clients};await save(join(d,"trial.json"),trial);const semantic=hash({release,witness});
+			const trial={route,pass,release,clients,...capture?{capture}:{}};await save(join(d,"trial.json"),trial);const semantic=hash({release,witness});
 			trials.push({semantic,original:hash(trial)});console.log(route+"/"+pass+" verified "+semantic);
 		}finally{await rm(p.directory,{recursive:true,force:true});await rm(scratch,{recursive:true});}
 	}

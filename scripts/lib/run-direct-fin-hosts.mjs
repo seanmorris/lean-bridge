@@ -8,6 +8,8 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {checkDirectFinDeclarations,configureDirectFin,directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
 import {portableFinReview} from "./candidate-direct-fin-portable.mjs";
+import {managedSignatureColdBuild} from "./managed-signature-cold-build.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),save=(p,v)=>writeFile(p,canonicalJson(v),{flag: "wx"});
 /** Lane-specific code supplies host tools and source-free callers; only this driver sees the author. */
@@ -15,6 +17,7 @@ export async function runDirectFinHosts(checkout,dest,lane)
 {
 	const cwd=await realpath(checkout);assert.equal(cwd,await realpath(process.cwd()));
 	const kind=lane.kind??"Fin";
+	const product=lane.product??corpusCandidate;assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
 	const inputs=await lane.inputs(cwd),{load,sources,review}=inputs,{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 	const reviewSha=lane.reviewSha??portableFinReview,checkDeclarations=lane.checkDeclarations??checkDirectFinDeclarations,refinements=lane.refinements??directFinContract;
 	assert.equal(hash(sources),lane.sources);checkDeclarations(review);assert.equal(hash(review),reviewSha);
@@ -46,8 +49,10 @@ export async function runDirectFinHosts(checkout,dest,lane)
 			{
 				const author=join(tmp,"author"),projectRoot=join(author,"project"),outputRoot=join(author,"release"),handoff=join(tmp,"handoff");await mkdir(author);
 				const cfg=await configure(projectRoot,route);
-				const built=await buildCanonicalProject({projectRoot,outputRoot,targets,environment: env,cache: {policy: "off",directory: null}}).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
+				const options={projectRoot,outputRoot,targets,environment:env,cache:{policy:"off",directory:null}};
+				const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 				const modelBytes=await readFile(join(outputRoot,lane.modelPath??"native/component/model.json")),model=JSON.parse(modelBytes);
+				const capture=product===workshopPackageProduct?await managedSignatureColdBuild(options,built,product,route,pass,modelBytes,lane.trees[route]):null;
 				assert.equal(model.bindingIrSha256,built.bindingIrSha256);assert.equal(reviewedContractDifference(review,model.bindingIr),null);checkDeclarations(model.bindingIr);
 				const contract=lane.checkModel?await lane.checkModel(model,route,outputRoot,load,dir):null;
 				if(!lane.checkModel){assert.equal(model.exports.length,Object.keys(refinements).length);assert.deepEqual(Object.fromEntries(model.exports.map(e=>[e.name,e.refinements])),refinements);}
@@ -75,17 +80,17 @@ export async function runDirectFinHosts(checkout,dest,lane)
 						clientFailures.push({route,pass,host:h,message});console.error(route+"/"+pass+"/"+h+": "+message);
 					}
 				}
-				const trial={route,pass,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
+				const trial={route,pass,release,clients,...capture?{capture}:{}},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
 				if(Object.keys(clients).length===Object.keys(lane.hosts).length){trials.push({semantic,original: hash(trial)});console.log(route+"/"+pass+" verified "+semantic);}
 			}finally{await rm(tmp,{recursive: true});}
 		}
 		if(lane.collectClientFailures && trials.length!==2)continue;
 		assert.equal(trials[0].semantic,trials[1].semantic);assert.notEqual(trials[0].original,trials[1].original);
-		const bounds=Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),group={candidate: corpusCandidate,verifier,route,sources,bounds,tools,trials};
+		const bounds=Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)])),group={candidate:product,verifier,route,sources,bounds,tools,trials};
 		await save(join(folder,"group.json"),group);groups[route]=hash(group);
 	}
 	if(clientFailures.length){
-		await save(join(output,"client-failures.json"),{candidate:corpusCandidate,verifier,clientFailures});
+		await save(join(output,"client-failures.json"),{candidate:product,verifier,clientFailures});
 		throw new Error(clientFailures.length+" failed installed client runs; incomplete comparisons cannot qualify");
 	}
 	assert.notEqual(...Object.values(groups));console.log("Verified "+lane.name+" "+kind+" routes: "+hash(groups));

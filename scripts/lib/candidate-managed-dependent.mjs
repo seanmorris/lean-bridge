@@ -6,6 +6,8 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+export const repairedManagedDependentSources="d9e057dacd4aafae7aca6621f30237618108abc591b7eba97538d5a879c35877";
 
 export const dependentManagedHosts={java:{target:"maven",ext:"java",checks:2037},kotlin:{target:"maven",ext:"kt",checks:2036},dotnet:{target:"nuget",ext:"cs",checks:2036}};
 export const dependentManagedSettings={maven:{name:"org.leanbridge:dependentfin",version:"1.0.0"},nuget:{name:"DependentFin.Api",version:"1.0.0"}};
@@ -27,12 +29,13 @@ export function liveOutputs(host,outputs){
 	const n=dependentManagedHosts[host].checks,s="dependent-fin-ok:"+n+"\n";
 	assert.deepEqual(outputs,[[s,s],[boundaryOutput,boundaryOutput]]);return n;
 }
-export async function dependentManagedInputs(cwd){
+export async function dependentManagedInputs(cwd,product=corpusCandidate){
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
-	assert.deepEqual(git("ls-tree","-r","--name-only",corpusCandidate,"--",f).toString().trim().split("\n"),files.map(n=>f+"/"+n));
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.deepEqual(git("ls-tree","-r","--name-only",product,"--",f).toString().trim().split("\n"),files.map(n=>f+"/"+n));
 	const sources={},client={},bounds={};
-	const get=async p=>{const b=git("show",corpusCandidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
+	const get=async p=>{const b=git("show",product+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
 	for(const p of [...files.map(n=>f+"/"+n),"tests/managed-dependent-fin.test.mjs","tests/helpers/managed-dependent-fin.mjs","tests/helpers/type-corpus-reviewed-ir.mjs","tests/fixtures/type-corpus/cases.mjs",
 		"tests/helpers/fin-container-edge-jvm-closure.mjs","tests/helpers/fin-container-edge-dotnet-closure.mjs","tests/helpers/jvm-maven-installed.mjs","tests/fixtures/jvm-sync-io/settings.xml","tests/fixtures/jvm-sync-io/prerequisites.xml"])await get(p);
 	for(const [h,{ext}] of Object.entries(dependentManagedHosts)){

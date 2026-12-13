@@ -14,6 +14,7 @@ export const managedFinHosts={
 export const managedFinSettings={maven: {name: "org.leanbridge:native-fin",version: "1.0.0"},nuget: {name: "native-fin",version: "1.0.0"}};
 export const managedFinTrees={"ordinary-source": "413df53f7fc5c974dcdc7084db1354c48cff7f2dd03c28315d3c4e02e21f2c44","reviewed-ir": "1f7fd2af6c04094c863786089721f9bd003994c121949adb03dece671d3d4fff"};
 export const managedFinSources="ee88f08ab14ebb0e1f9a3a63d4d98867f6cc1f617876d712e7d34832f6b48f81";
+export const repairedManagedFinSources="cc70cd7182dc98c0a9126cff280e781c49663ce944ed938dd1d466ea38511a6e";
 export function managedFinObserved(profile,client)
 {
 	const expected=managedFinHosts[profile];assert.ok(expected);assert.equal(client.checks,expected.checks);
@@ -26,9 +27,9 @@ export function checkManagedFinResults(profile,observations)
 	assert.ok(Object.hasOwn(managedFinHosts,profile));const checks=managedFinHosts[profile].checks,stdout=profile+"-fin-ok:"+checks+"\n";
 	assert.deepEqual(observations,[[stdout,stdout],[portableFinOutput,portableFinOutput]]);return checks;
 }
-export async function managedFinInputs(checkout)
+export async function managedFinInputs(checkout,repair=false)
 {
-	const {load,sources}=await directFinInputs(checkout),{reviewedScalarHostIr}=await load("tests/helpers/reviewed-scalar-host-fixture.mjs");
+	const {load,sources}=await directFinInputs(checkout,repair),{reviewedScalarHostIr}=await load("tests/helpers/reviewed-scalar-host-fixture.mjs");
 	const review=reviewedScalarHostIr();checkDirectFinDeclarations(review);assert.equal(sha256(canonicalJson(review)),portableFinReview);
 	const client={},bounds={};for(const [host,v] of Object.entries(managedFinHosts))
 	{

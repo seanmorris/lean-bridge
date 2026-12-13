@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const managedDefaultHosts={java:{target:"maven",ext:"java"},kotlin:{target:"maven",ext:"kt"},dotnet:{target:"nuget",ext:"cs"}};
 export const managedDefaultPins={sources:"00556a0ca8a61c287b40493e6c1fb5b2ca62b17a3942ea3d733e1d0f501e1cff",review:"354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",trees:{ordinary:"33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4",reviewed:"aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5"}};
 export const defaultTargets={maven:{name:"org.leanbridge:optionalparameters",version:"1.0.0"},nuget:{name:"OptionalParameters.Api",version:"1.0.0"}};
@@ -30,11 +31,12 @@ export function checkDefaultSites(ir,binder){
 	});
 	assert.equal(entries.length,7);assert.deepEqual(Object.fromEntries(entries),defaultValues);return hash(Object.fromEntries(entries));
 }
-export async function managedDefaultInputs(cwd){
+export async function managedDefaultInputs(cwd,product=corpusCandidate){
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href);
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},client={},invalid={},bounds={},f="tests/fixtures/onboarding/optional-parameters",files=["Defaults.lean","LICENSE","lakefile.toml","lean-toolchain","package.json"];
-	const get=async p=>{const b=git("show",corpusCandidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
+	const get=async p=>{const b=git("show",product+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
 	assert.deepEqual(git("ls-tree","-r","--name-only","HEAD","--",f).toString().trim().split("\n"),files.map(x=>f+"/"+x));
 	for(const p of [...files.map(x=>f+"/"+x),"tests/optional-parameter-managed-installed.test.mjs",...["optional-parameter-fixture","optional-parameter-ir","optional-parameter-packages","optional-parameter-managed-report","optional-parameter-installed-contract","type-corpus-reviewed-ir","fin-container-edge-jvm-closure","fin-container-edge-dotnet-closure","jvm-maven-installed"].map(n=>"tests/helpers/"+n+".mjs"),"tests/fixtures/type-corpus/cases.mjs","tests/fixtures/jvm-sync-io/settings.xml","tests/fixtures/jvm-sync-io/prerequisites.xml"])await get(p);
 	for(const [h,{ext}] of Object.entries(managedDefaultHosts)){
