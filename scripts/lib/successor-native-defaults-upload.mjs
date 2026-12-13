@@ -6,6 +6,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {optionalParameterMatrixCases} from "../../tests/helpers/optional-parameter-matrix.mjs";
 import {checkDefaultsMove,defaultsProduct,defaultsHarness,defaultsProfiles,defaultsSources,defaultsTrees,inspectDefaultsRoute} from "./successor-native-defaults.mjs";
 import {inspectProofRoute,proofHarness,proofPositions} from "./successor-proof-sdks.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const defaultsLane={
 	verifier: "910c1e040b446928698f42ed12bc2635c80ebe59"
@@ -40,8 +41,9 @@ const routes=["ordinary","reviewed"],kinds=["native","wit"],hash=v=>sha256(canon
  *
  * @param rows - Independently replayed package observations.
  */
-export function defaultsPositions(rows)
+export function defaultsPositions(rows,product=defaultsProduct)
 {
+	assert.ok([defaultsProduct,workshopPackageProduct].includes(product));
 	assert.equal(rows.length,6);assert.equal(new Set(rows.map(r=>r.archive.sha256)).size,6);
 	const ids=[];
 	for(const kind of kinds)for(const route of routes)
@@ -55,7 +57,7 @@ export function defaultsPositions(rows)
 			assert.deepEqual([r.tree,r.caller,r.stem,r.archive.path],[defaultsTrees[kind][route],defaultsSources[r.profile],stem,"archives/"+stem+".tar.gz"]);
 			assert.ok(Number.isSafeInteger(r.archive.bytes)&&r.archive.bytes>0);
 			for(const digest of [r.archive.sha256,r.receipt,r.model,r.binding,r.runtime,r.manifest,r.header,r.report])hex(digest);
-			assert.deepEqual(r.summary,{lane: kind,route,producerCommit: defaultsProduct,profiles,cases: optionalParameterMatrixCases,...wit?{checks: 23,executions: 2}:{checks: 43,rejections: 4,executions: 4}});
+			assert.deepEqual(r.summary,{lane: kind,route,producerCommit: product,profiles,cases: optionalParameterMatrixCases,...wit?{checks: 23,executions: 2}:{checks: 43,rejections: 4,executions: 4}});
 			checkDefaultsMove(r);ids.push([r.profile,"optional-parameter",route==="ordinary"?"ordinary-source":"reviewed-ir","signature"].join("/"));
 		}
 	}

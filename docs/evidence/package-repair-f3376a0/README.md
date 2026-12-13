@@ -163,6 +163,8 @@ Each command checks the job log, upload digest, compiler records, installed call
 
 The independent [optional-argument control](native-optional-signature-control.json) and [proof-argument control](native-proof-signature-control.json) use fresh, network-disabled containers with no author checkout. Each compiles the original public C or C++ client using pkg-config and CMake; the Wasmtime SDK publishes a pkg-config module. Each binary runs from the installed SDK, after moving the SDK, and after putting duplicate libraries at the old path. The loader must still select every library from the moved SDK. The C++ null rejection and the C, C++ and Wasmtime proof-argument rejections use the original test programs.
 
+The [repaired build and uploads](https://github.com/seanmorris/lean-bridge/actions/runs/49057311340/job/150900417436) and the independent [optional-argument](native-optional-signature.json) and [proof-erasure](native-proof-signature.json) installations verify **18 installed cases**. All 12 shipped archives match the earlier release byte for byte. Some application executables built by CI differ across runs; the independently built applications in fixed-layout containers, their actual loaded libraries, their results and their rejection diagnostics match.
+
 For example, run the ordinary Wasmtime application with the pinned local compiler image and an available CPU number:
 
 ```sh
