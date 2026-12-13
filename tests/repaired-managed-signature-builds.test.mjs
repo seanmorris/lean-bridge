@@ -29,3 +29,17 @@ test("cold capture joins both ecosystems to the one actual compiler call",async 
 	await assert.rejects(check(options,{...b,packages:[b.packages[0],b.packages[0]]}));
 	await assert.rejects(check(options,{...b,output:author}));await assert.rejects(check(options,b,"reviewed-ir"));
 });
+import {originalManagedControl,managedControlPins} from "../scripts/lib/managed-signature-controls.mjs";
+import {compareManagedNugetBuilds} from "../scripts/lib/repaired-managed-signature-builds.mjs";
+for(const suite of Object.keys(managedControlPins))test(suite+" publisher must reproduce both original NuGet files on both cold builds",async()=>{
+	const h=await originalManagedControl(suite),routes=Object.keys(suite==="direct-fin"?h.routes:h.records);
+	const record={suite,rows:routes.map(route=>{
+		const t=suite==="direct-fin"?h.routes[route].originals[0]:h.records[route].first.trial;
+		return {route,builds:["first","second"].map(pass=>({pass,archives:structuredClone(t.release.archives)}))};
+	})};
+	compareManagedNugetBuilds(suite,h,record);
+	for(const edit of [r=>r.rows.reverse(),r=>r.rows[1].builds.pop(),r=>r.rows[0].builds[1].archives.nuget[0].bytes++,
+		r=>r.rows[1].builds[0].archives.nuget=r.rows[0].builds[0].archives.nuget]){
+		const bad=structuredClone(record);edit(bad);assert.throws(()=>compareManagedNugetBuilds(suite,h,bad));
+	}
+});

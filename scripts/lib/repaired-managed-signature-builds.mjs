@@ -55,3 +55,12 @@ export async function inspectManagedSignatureBuilds(suite,folder,verifier){
 	}
 	assert.equal(roots.size,8);assert.notEqual(rows[0].builds[0].receipt,rows[1].builds[0].receipt);return {suite,product,verifier,rows};
 }
+export function compareManagedNugetBuilds(suite,history,record){
+	assert.equal(record.suite,suite);assert.deepEqual(record.rows.map(r=>r.route),Object.keys(suite==="direct-fin"?history.routes:history.records));
+	for(const {route,builds} of record.rows){
+		const old=suite==="direct-fin"?history.routes[route].originals[0]:history.records[route].first.trial;
+		assert.deepEqual(builds.map(b=>b.pass),["first","second"]);
+		for(const b of builds)assert.deepEqual(b.archives.nuget,old.release.archives.nuget,
+			suite+" "+route+" "+b.pass+" NuGet differs from the original package; inspect the SDK pin, MSBuild environment and archive members");
+	}
+}

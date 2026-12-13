@@ -263,6 +263,10 @@ The earlier release's independent installations passed for [fixed bounds](manage
 
 The [repaired fixed-bound Java and Kotlin installs](managed-direct-fin-jvm-installs.json) qualify eight positions: argument and result on both authoring routes in both languages. The JARs and POMs match their controls byte for byte. The Maven resolution and both installed and relocated caller outputs also match.
 
+The [dependent-bound JVM installs](managed-dependent-jvm-installs.json) qualify four more signatures. The boundary is supplied by another argument at runtime; these are not inferred from the fixed-bound results.
+
+The first managed build did **not** qualify the C# packages. Its job-level `PRODUCT` variable became an MSBuild property, so `AssemblyProductAttribute` contained the SHA instead of the library name. The fixed-bound producer also selected a different .NET SDK patch. The verifier now uses a namespaced revision variable, isolates the original publisher SDKs, and compares each NuGet archive against the earlier release before accepting the job. The optional [metadata inspector](../../../scripts/fixtures/managed-signature-assembly/Program.cs) explains the first run's changed attribute without executing package code; it cannot grant coverage.
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.

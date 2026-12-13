@@ -104,7 +104,8 @@ export function managedSignaturePositions(suite,group,history,pair,origin,existi
 // Pins are taken only after assemble-managed-signature-installs authenticates the hosted comparison
 // against the published log, original archives, and both offline consumers. No GitHub access during replay.
 export const managedSignatureInstallPins={
-	"direct-fin":{jvm:"6bbc0ef47dbfc674e2f87a50a347986098a2f2867b9a8d18bc594424408345d3"}
+	"direct-fin":{jvm:"6bbc0ef47dbfc674e2f87a50a347986098a2f2867b9a8d18bc594424408345d3"},
+	dependent:{jvm:"a5489c125866a0206e3a41385c323a424d6fe82fca8fc7a44166cafb94065653"}
 };
 export async function installedManagedSignatures(bytes,existing){
 	const ids=[],seen=new Set(existing);

@@ -13,7 +13,7 @@ jobs:
         shell: bash
         working-directory: candidate
     env:
-      PRODUCT: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      LEAN_BRIDGE_EVIDENCE_REVISION: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
       LEAN_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
       RAYON_NUM_THREADS: '1'
@@ -36,6 +36,9 @@ jobs:
             /tests/fixtures/
             /schema/
             /config/
+            /docs/evidence/candidate-226b7fe8/managed-direct-fin.json
+            /docs/evidence/candidate-226b7fe8/managed-dependent.json
+            /docs/evidence/candidate-226b7fe8/managed-defaults.json
             /package.json
             /package-lock.json
             /site/paths.mjs
@@ -60,6 +63,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+      # The original fixed-bound publisher picked the highest 8.0 SDK (.428).
+      # Its downstream callers still require .424, as do the other two publishers.
+      - name: Isolate the original fixed-bound publisher SDKs
+        uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-fin-dotnet
+        with:
+          dotnet-version: |
+            8.0.424
+            8.0.428
       - uses: actions/setup-dotnet@v5
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-signature-dotnet
@@ -72,7 +85,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$PRODUCT"
+          test "$(git rev-parse HEAD)" = "$LEAN_BRIDGE_EVIDENCE_REVISION"
+          # MSBuild imports environment variables as case-insensitive properties.
+          node -e 'if (Object.keys(process.env).some(k => k.toLowerCase() === "product")) throw Error("Unexpected MSBuild Product override")'
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e docs/evidence
           cmp package-lock.json ../verifier/package-lock.json
@@ -111,14 +126,18 @@ jobs:
         run: |
           node_bin=$(dirname "$(command -v node)")
           source scripts/env.sh
-          export PATH="$node_bin:$PATH"
+          export DOTNET_ROOT="$RUNNER_TEMP/managed-fin-dotnet"
+          export LEAN_BRIDGE_DOTNET="$DOTNET_ROOT/dotnet"
+          export PATH="$node_bin:$DOTNET_ROOT:$PATH"
+          test "$("$LEAN_BRIDGE_DOTNET" --version)" = 8.0.428
+          "$LEAN_BRIDGE_DOTNET" --list-sdks | grep '^8\.0\.424 '
           node ../verifier/scripts/run-candidate-managed-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/managed-direct-fin" --repair
           node ../verifier/scripts/check-managed-signature-builds.mjs direct-fin "$GITHUB_WORKSPACE/managed-direct-fin"
       - name: Retain both direct-fin SDKs and build receipts
         if: ${{ !cancelled() && steps.direct.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: repaired-managed-direct-fin-${{ env.PRODUCT }}-${{ github.sha }}
+          name: repaired-managed-direct-fin-${{ env.LEAN_BRIDGE_EVIDENCE_REVISION }}-${{ github.sha }}
           path: managed-direct-fin/
           if-no-files-found: error
           compression-level: 0
@@ -136,7 +155,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependent.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: repaired-managed-dependent-${{ env.PRODUCT }}-${{ github.sha }}
+          name: repaired-managed-dependent-${{ env.LEAN_BRIDGE_EVIDENCE_REVISION }}-${{ github.sha }}
           path: managed-dependent/
           if-no-files-found: error
           compression-level: 0
@@ -154,7 +173,7 @@ jobs:
         if: ${{ !cancelled() && steps.defaults.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: repaired-managed-defaults-${{ env.PRODUCT }}-${{ github.sha }}
+          name: repaired-managed-defaults-${{ env.LEAN_BRIDGE_EVIDENCE_REVISION }}-${{ github.sha }}
           path: managed-defaults/
           if-no-files-found: error
           compression-level: 0
