@@ -1,0 +1,1054 @@
+{
+  "clientPath": "fixed-in-private-tmpfs",
+  "compilers": {
+    "c": {
+      "command": "/usr/bin/cc",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "version": "13.3.0"
+    },
+    "cpp": {
+      "command": "/usr/bin/c++",
+      "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+      "version": "13.3.0"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 150334727723,
+    "run": 48884544379,
+    "uploads": {
+      "control": {
+        "bytes": 24855,
+        "digest": "sha256:46ffbeeaf5b11ab4c06e433a8884265573aa0375041b255a4458736902313748",
+        "upload": 16573593159
+      },
+      "first-ordinary": {
+        "bytes": 105713469,
+        "digest": "sha256:9e3f916ff5e26ab5d8574cb632b7e8553a8c94cd84d7e31de32e4da992149182",
+        "upload": 16573213723
+      },
+      "first-reviewed": {
+        "bytes": 105719776,
+        "digest": "sha256:866de0b409b93f31d6da95a01b71c376d9d793a8add48e04c27229e148d8a982",
+        "upload": 16573623060
+      },
+      "second-ordinary": {
+        "bytes": 2095,
+        "digest": "sha256:59afbe6e471cf08a3b6131741713ca4a763f9f93a4ed63c5ec255cbd78d291e5",
+        "upload": 16574373928
+      },
+      "second-reviewed": {
+        "bytes": 2095,
+        "digest": "sha256:f50644a8c6d3ae4cd3ac132f1ea25e4363d85fb19e0e0b0b6021c661282090d2",
+        "upload": 16573338612
+      }
+    }
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "log": "626736a171b431262bc5fb92123c97f604636aeb8ee672c57f8a8cca1cfb6cda",
+  "producer": "2d22c8573b61ce6b745e731e0fea77f211251b67589534e0545951d14e890d80",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "profile": "c",
+      "route": "ordinary",
+      "row": {
+        "archive": {
+          "bytes": 53902596,
+          "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+          "sha256": "af48ba19a24ff5a785d5ffe08bb7fd84a75c2b89e761f0057a4e0b82e2d27aad"
+        },
+        "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+        "callbackSubtype": true,
+        "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+        "checks": 16,
+        "libraries": [
+          "libcallbacksubtypes.so",
+          "libcallbacksubtypes_gmp.so",
+          "libcomponent_730462696d8af341b48a.so",
+          "libgmp.so.10",
+          "liblean_bridge_native.so",
+          "libleanshared.so"
+        ],
+        "manifest": "3fc3a33f3332539c9e00d9293e2e9acfc9c11fec641b47cff55419307d54b2e6",
+        "path": "ordinary",
+        "profile": "c",
+        "receipt": "ddf52b866b6f16410e88e76b0e2dd5d9adeb52a891454a6438d549aed5c0c456",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+      },
+      "trial": {
+        "archive": "af48ba19a24ff5a785d5ffe08bb7fd84a75c2b89e761f0057a4e0b82e2d27aad",
+        "binaries": {
+          "config": "41b22a7d11a17d2e81552ab398b2da0daa08ac8e1857903c45b9896d7d758563",
+          "pkg": "5b6f51bfea9cb4f3f9afad5c554161f979f24cc6f576e13663db5cb81e081d67"
+        },
+        "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+        "buildTree": {
+          "checks": 16,
+          "exit": 0,
+          "providers": {
+            "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+            "libcallbacksubtypes_gmp.so": "installed sdk/lib/libcallbacksubtypes_gmp.so",
+            "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+            "libgmp.so.10": "installed sdk/lib/libgmp.so.10",
+            "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+            "libleanshared.so": "installed sdk/lib/libleanshared.so"
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib",
+                "<trial>/installed sdk/lib",
+                ""
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+            "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+            "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+            "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+        },
+        "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+        "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+        "installed": {
+          "config": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "installed sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "installed sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          },
+          "pkg": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "installed sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "installed sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          }
+        },
+        "manifest": "3fc3a33f3332539c9e00d9293e2e9acfc9c11fec641b47cff55419307d54b2e6",
+        "receipt": "ddf52b866b6f16410e88e76b0e2dd5d9adeb52a891454a6438d549aed5c0c456",
+        "relocated": {
+          "config": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          },
+          "pkg": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          },
+          "pkg": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          }
+        },
+        "unchangedExecutables": true
+      },
+      "upload": {
+        "bytes": 105713469,
+        "digest": "sha256:9e3f916ff5e26ab5d8574cb632b7e8553a8c94cd84d7e31de32e4da992149182",
+        "upload": 16573213723
+      }
+    },
+    {
+      "profile": "cpp",
+      "route": "ordinary",
+      "row": {
+        "archive": {
+          "bytes": 51808430,
+          "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+          "sha256": "03975cdc26cf4822c55aab0c1d4f69133750ecdf834f2b352d880c9b630409ff"
+        },
+        "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+        "callbackSubtype": true,
+        "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+        "checks": 13,
+        "libraries": [
+          "libcallbacksubtypes.so",
+          "libcomponent_730462696d8af341b48a.so",
+          "liblean_bridge_native.so",
+          "libleanshared.so"
+        ],
+        "manifest": "1121e27f386270a9f3efd3c46e367b51b81958d25672960b1605924997736b52",
+        "path": "ordinary",
+        "profile": "cpp",
+        "receipt": "ddf52b866b6f16410e88e76b0e2dd5d9adeb52a891454a6438d549aed5c0c456",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+      },
+      "trial": {
+        "archive": "03975cdc26cf4822c55aab0c1d4f69133750ecdf834f2b352d880c9b630409ff",
+        "binaries": {
+          "config": "835128f5fbda01a25c8e56337b0786e90321d6b202295d43a7a2167c7afa8cb5",
+          "pkg": "98ac9c17159f5a0901ccb5e1ff44f9fc6a4ce90bcf2f043ae06077f7e61f9902"
+        },
+        "binding": "01ed5ecad5961818478ac69959782b61ff979b0798ca35cc4cef3cfa22bb1678",
+        "buildTree": {
+          "checks": 13,
+          "exit": 0,
+          "providers": {
+            "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+            "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+            "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+            "libleanshared.so": "installed sdk/lib/libleanshared.so"
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib",
+                "<trial>/installed sdk/lib",
+                ""
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+            "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+        },
+        "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+        "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+        "installed": {
+          "config": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          },
+          "pkg": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          }
+        },
+        "manifest": "1121e27f386270a9f3efd3c46e367b51b81958d25672960b1605924997736b52",
+        "receipt": "ddf52b866b6f16410e88e76b0e2dd5d9adeb52a891454a6438d549aed5c0c456",
+        "relocated": {
+          "config": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          },
+          "pkg": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          },
+          "pkg": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          }
+        },
+        "unchangedExecutables": true
+      },
+      "upload": {
+        "bytes": 105713469,
+        "digest": "sha256:9e3f916ff5e26ab5d8574cb632b7e8553a8c94cd84d7e31de32e4da992149182",
+        "upload": 16573213723
+      }
+    },
+    {
+      "profile": "c",
+      "route": "reviewed",
+      "row": {
+        "archive": {
+          "bytes": 53905455,
+          "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+          "sha256": "5a0fc5c3719212b729e76b823ef71bccf25f90c1afc20cb830b81b8127af6297"
+        },
+        "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+        "callbackSubtype": true,
+        "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+        "checks": 16,
+        "libraries": [
+          "libcallbacksubtypes.so",
+          "libcallbacksubtypes_gmp.so",
+          "libcomponent_730462696d8af341b48a.so",
+          "libgmp.so.10",
+          "liblean_bridge_native.so",
+          "libleanshared.so"
+        ],
+        "manifest": "a9ed1d4d018088f483461fbc47c3f5c61ef2d820192908586ed5049b31b2d727",
+        "path": "reviewed",
+        "profile": "c",
+        "receipt": "573e3e59160c07c405834e505d0ec053f66931baf3fed33adc8d54b396318a62",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+      },
+      "trial": {
+        "archive": "5a0fc5c3719212b729e76b823ef71bccf25f90c1afc20cb830b81b8127af6297",
+        "binaries": {
+          "config": "41b22a7d11a17d2e81552ab398b2da0daa08ac8e1857903c45b9896d7d758563",
+          "pkg": "5b6f51bfea9cb4f3f9afad5c554161f979f24cc6f576e13663db5cb81e081d67"
+        },
+        "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+        "buildTree": {
+          "checks": 16,
+          "exit": 0,
+          "providers": {
+            "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+            "libcallbacksubtypes_gmp.so": "installed sdk/lib/libcallbacksubtypes_gmp.so",
+            "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+            "libgmp.so.10": "installed sdk/lib/libgmp.so.10",
+            "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+            "libleanshared.so": "installed sdk/lib/libleanshared.so"
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib",
+                "<trial>/installed sdk/lib",
+                ""
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+            "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+            "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+            "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+        },
+        "caller": "95c6a8e8cac78b16769a29fad2eabb8607bbf4647d7530da92955ba76c409298",
+        "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+        "installed": {
+          "config": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "installed sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "installed sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          },
+          "pkg": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "installed sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "installed sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          }
+        },
+        "manifest": "a9ed1d4d018088f483461fbc47c3f5c61ef2d820192908586ed5049b31b2d727",
+        "receipt": "573e3e59160c07c405834e505d0ec053f66931baf3fed33adc8d54b396318a62",
+        "relocated": {
+          "config": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          },
+          "pkg": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          },
+          "pkg": {
+            "checks": 16,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcallbacksubtypes_gmp.so": "moved sdk/lib/libcallbacksubtypes_gmp.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "libgmp.so.10": "moved sdk/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcallbacksubtypes_gmp.so": "7030225226f2d375389ef506775eff6f705bcb92734291b23a487ab75bc5f0e0",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "6956127c6a5d12295d519cb820c05f42a95f4053889b91d3836d2a4fed83a45b"
+          }
+        },
+        "unchangedExecutables": true
+      },
+      "upload": {
+        "bytes": 105719776,
+        "digest": "sha256:866de0b409b93f31d6da95a01b71c376d9d793a8add48e04c27229e148d8a982",
+        "upload": 16573623060
+      }
+    },
+    {
+      "profile": "cpp",
+      "route": "reviewed",
+      "row": {
+        "archive": {
+          "bytes": 51811878,
+          "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+          "sha256": "2e526ad85794c2b68cc724386465dfd52a4c4d32ab01edbb6263f7d480ae2d67"
+        },
+        "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+        "callbackSubtype": true,
+        "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+        "checks": 13,
+        "libraries": [
+          "libcallbacksubtypes.so",
+          "libcomponent_730462696d8af341b48a.so",
+          "liblean_bridge_native.so",
+          "libleanshared.so"
+        ],
+        "manifest": "b6aff6cd14215768cb07ff264abbcef52b2f600a7f8a26994c42e28bf5b8b8a3",
+        "path": "reviewed",
+        "profile": "cpp",
+        "receipt": "573e3e59160c07c405834e505d0ec053f66931baf3fed33adc8d54b396318a62",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+      },
+      "trial": {
+        "archive": "2e526ad85794c2b68cc724386465dfd52a4c4d32ab01edbb6263f7d480ae2d67",
+        "binaries": {
+          "config": "835128f5fbda01a25c8e56337b0786e90321d6b202295d43a7a2167c7afa8cb5",
+          "pkg": "98ac9c17159f5a0901ccb5e1ff44f9fc6a4ce90bcf2f043ae06077f7e61f9902"
+        },
+        "binding": "f26bdfc98b128e1a704522b3faa1670640c9916259a694fa203c6dd70c453427",
+        "buildTree": {
+          "checks": 13,
+          "exit": 0,
+          "providers": {
+            "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+            "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+            "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+            "libleanshared.so": "installed sdk/lib/libleanshared.so"
+          },
+          "search": [
+            {
+              "paths": [
+                "$ORIGIN/../lib",
+                "<trial>/installed sdk/lib",
+                ""
+              ],
+              "tag": "RUNPATH"
+            }
+          ],
+          "selected": {
+            "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+            "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "status": "passed",
+          "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+        },
+        "caller": "763ba0782799449f168cb4372eb92e1e3691895aab7b7a487362599427cfe2ec",
+        "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+        "installed": {
+          "config": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          },
+          "pkg": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "installed sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "installed sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          }
+        },
+        "manifest": "b6aff6cd14215768cb07ff264abbcef52b2f600a7f8a26994c42e28bf5b8b8a3",
+        "receipt": "573e3e59160c07c405834e505d0ec053f66931baf3fed33adc8d54b396318a62",
+        "relocated": {
+          "config": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          },
+          "pkg": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          },
+          "pkg": {
+            "checks": 13,
+            "exit": 0,
+            "providers": {
+              "libcallbacksubtypes.so": "moved sdk/lib/libcallbacksubtypes.so",
+              "libcomponent_730462696d8af341b48a.so": "moved sdk/lib/libcomponent_730462696d8af341b48a.so",
+              "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+              "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "84d96133fee01de31f990503ab39df4f0e491e0e41b2a24f6d66156eb3010248"
+          }
+        },
+        "unchangedExecutables": true
+      },
+      "upload": {
+        "bytes": 105719776,
+        "digest": "sha256:866de0b409b93f31d6da95a01b71c376d9d793a8add48e04c27229e148d8a982",
+        "upload": 16573623060
+      }
+    }
+  ],
+  "scope": "independent-c-cpp-callback-subtype-installations"
+}

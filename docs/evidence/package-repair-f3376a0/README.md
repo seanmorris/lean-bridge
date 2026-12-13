@@ -409,6 +409,8 @@ node scripts/replay-candidate-native-callback-subtype.mjs "$PRODUCT" "$RUN_ID" "
 node scripts/reinstall-native-callback-subtypes.mjs "$PRODUCT" "$INSTALLS" --repair "$PRODUCER"
 ```
 
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49075855743/job/150959595889) reproduced the SDK archives from both author routes in two uncached builds. The [independent installs](native-callback-subtype-installs.json) qualified eight cases: callback argument and result in C and C++, on each route. To reproduce the downstream executable comparison as well, append `--fixed-client-path` to both install commands. That gives each compiler the same source path on a fresh private filesystem. The [earlier](native-callback-subtype-fixed-control.json) and [repaired](native-callback-subtype-fixed-installs.json) executable hashes match for both pkg-config and CMake. Each executable still ran after moving its SDK and reoccupying its old location.
+
 ### C and C++ host-object fields
 
 The [Gauge install control](native-gauge-install-control.json) checks that a record field retains the original host owner, survives copying, and rolls back on invalid input. GCC and G++ each compiled an application through pkg-config and CMake on both author routes. The applications ran with the SDK installed, moved, and with its old location occupied by another copy. The receipt identifies the loaded libraries and their initialization order. The control describes the earlier release only.
@@ -419,6 +421,8 @@ Use the same stock compiler image as for callback Subtypes. The first command re
 node scripts/reinstall-gauge-fields.mjs "$CONTROL" --control
 node scripts/reinstall-gauge-fields.mjs "$INSTALLS" --repair "$RUN_ID" "$JOB_ID" "$PRODUCER"
 ```
+
+The [repaired Gauge build](https://github.com/seanmorris/lean-bridge/actions/runs/49077324828/job/150964215955) reproduced all four SDK archives on both uncached passes. The [independent installs](native-gauge-installs.json) matched the original owners, rejected calls, recovery, and loaded libraries on both link interfaces. This qualifies the host-object field for C and C++ on both author routes, not the separate worker callback cases below.
 
 ### C and C++ host-worker callbacks
 

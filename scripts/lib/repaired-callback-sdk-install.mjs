@@ -20,8 +20,9 @@ import {requireOracleMoves} from "./repaired-native-oracle-deliveries.mjs";
  * @param selected - Library digests taken from the original package manifest.
  * @param oracleHeader - Original public client header for the Shop and Telemetry applications.
  * @param [units] - Named secondary source files for a multi-file stock application.
+ * @param [privateClientPath] - Use a repeatable compiler source path in a fresh private tmpfs.
  */
-export async function replayNativeCallbackInstall(suite,row,archive,caller,selected,oracleHeader=null,units)
+export async function replayNativeCallbackInstall(suite,row,archive,caller,selected,oracleHeader=null,units,privateClientPath=false)
 {
 	assert.equal(await deploymentFileHash(archive),row.archive.sha256);
 	assert.equal(Boolean(row.oracle),Boolean(oracleHeader));
@@ -30,6 +31,7 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 	const run=(cmd,args)=>execFileSync(cmd,args,{cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 2<<20});
 	try
 	{
+		if(privateClientPath)assert.ok(image&&row.callbackSubtype===true&&suite==="callback-subtype");
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
 		if(units)
 		{
@@ -49,7 +51,7 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 			try
 			{
 				const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;if(cpu!==undefined)assert.match(cpu,/^(?:0|[1-9]\d*)$/u);
-				output=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec nice -n 15 timeout 240 node worker.mjs"],{cwd: dir,encoding: "utf8",timeout: 300000,stdio: [payload.fd,"pipe","pipe"],maxBuffer: 2<<20});
+				output=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],...privateClientPath?["--env","LB_PRIVATE_CLIENT_PATH=1"]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec nice -n 15 timeout 240 node worker.mjs"],{cwd: dir,encoding: "utf8",timeout: 300000,stdio: [payload.fd,"pipe","pipe"],maxBuffer: 2<<20});
 			}
 			finally
 			{await payload.close();}

@@ -148,7 +148,11 @@ export async function observeSdkClient(bin,sdk,root,row,manifest,stock)
 export async function callbackSdkMove(row,archive,caller,stock)
 {
 	assert.equal(callbackBytes(caller),row.caller);assert.equal(callbackBytes(archive),row.archive.sha256);assert.equal(archive.length,row.archive.bytes);
-	const root=await mkdtemp(join(tmpdir(),"callback-sdk-")),app=join(root,"app"),sdk=join(root,"installed sdk"),moved=join(root,"moved sdk");
+	const fixed=stock?.privateClientPath===true;
+	const root=fixed?join(tmpdir(),"callback-sdk-repro"):await mkdtemp(join(tmpdir(),"callback-sdk-"));
+	// Each fixed-path replay has its own empty container tmpfs. Never reuse or clean an existing path.
+	if(fixed)await mkdir(root,{mode:0o700});
+	const app=join(root,"app"),sdk=join(root,"installed sdk"),moved=join(root,"moved sdk");
 	try
 	{
 		const tar=join(root,"input.tgz");await writeFile(tar,archive,{flag: "wx"});
@@ -197,6 +201,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 			await rename(join(root,stem),sdk);await verify(sdk);await rm(tar);
 			trial.reoccupied=await stage(moved,"reoccupied");assert.deepEqual(await hashes(moved),original);
 			trial.binaries=Object.fromEntries(binaries.map((n,i)=>[n,original[i]]));
+			if(fixed)trial.clientBuildDirectory=app;
 			if(stock.ownerSanitizer)
 			{
 				assert.equal(new Set(Object.values(sanitized).map(v=>v.binary)).size,1);trial.sanitized=sanitized;

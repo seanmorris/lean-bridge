@@ -14,7 +14,8 @@ import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.m
 import {nativeUnitImage} from "./lib/repaired-native-unit-installs.mjs";
 import {checkNativeSubtypeDelivery} from "./lib/repaired-native-subtype-installs.mjs";
 import {measureStockNativeCompilers} from "./lib/stock-native-compiler.mjs";
-const [root,out,mode,producer,...extra]=process.argv.slice(2);assert.ok(root&&out&&!extra.length&&(mode==="--control"?!producer:mode==="--repair"&&producer));
+const args=process.argv.slice(2),privateClientPath=args.at(-1)==="--fixed-client-path";if(privateClientPath)args.pop();
+const [root,out,mode,producer,...extra]=args;assert.ok(root&&out&&!extra.length&&(mode==="--control"?!producer:mode==="--repair"&&producer));
 assert.equal(process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,nativeUnitImage);
 const history=await nativeSubtypeControl(),source=await nativeSubtypeInputs(await realpath(root),workshopPackageProduct);repairedNativeSubtypeInputs(history,source);
 const current=mode==="--repair"?JSON.parse(await readFile(producer)):history,hosts=["c","cpp"],routes=["ordinary","reviewed"],rows=[],compilers=measureStockNativeCompilers();
@@ -33,13 +34,15 @@ for(const route of routes){
 			assert.deepEqual([pkg.name,pkg.version,pkg.artifacts,sha256(caller)],["callbacksubtypes","1.0.0",[f.archive],f.caller]);
 			const row={profile:h,path:route,callbackSubtype:true,archive:f.archive,caller:f.caller,receipt:packs.receipt,manifest:f.manifest,
 				binding:packs.binding,runtime:packs.runtime,checks:f.checks,libraries:Object.keys(f.libraries).sort(),stdout:sha256("callback-subtype-native-ok:"+f.checks+"\n")};
-			const t=await replayNativeCallbackInstall("callback-subtype",row,join(handoff,f.archive.path),caller,f.libraries);checkStockSubtype(t,row,f.libraries);
+			const t=await replayNativeCallbackInstall("callback-subtype",row,join(handoff,f.archive.path),caller,f.libraries,null,undefined,privateClientPath);
+			if(privateClientPath)assert.equal(t.clientBuildDirectory,"/tmp/callback-sdk-repro/app");
+			checkStockSubtype(t,row,f.libraries);
 			for(const pass of ["first","second"])for(const k of ["archive","caller","receipt","manifest","binding","unchangedExecutables","buildTree","installed","relocated","reoccupied"])
 				assert.deepEqual(t[k],current.observations[pass].traces[route][h][k]);
 			rows.push({route,profile:h,upload,row,trial:t});console.log("Verified",mode,route,h,"pkg-config and CMake before and after relocation");
 		}
 	});
 }
-const result={scope:"independent-c-cpp-callback-subtype-installations",product:current.candidate,producer:sha256(canonicalJson(current)),hosted:current.hosted,log:current.log,image:nativeUnitImage,compilers,rows};
+const result={scope:"independent-c-cpp-callback-subtype-installations",product:current.candidate,producer:sha256(canonicalJson(current)),hosted:current.hosted,log:current.log,image:nativeUnitImage,compilers,rows,...privateClientPath?{clientPath:"fixed-in-private-tmpfs"}:{}};
 await checkNativeSubtypeDelivery(current,result);const b=canonicalJson(result);
 await writeFile(out,b,{flag:"wx"});console.log("C-family callback Subtype install receipt",sha256(b));

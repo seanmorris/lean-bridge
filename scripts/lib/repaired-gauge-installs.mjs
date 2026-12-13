@@ -30,3 +30,24 @@ export async function checkGaugeInstalls(producer,receipt){
 	}
 	return old.positions;
 }
+
+export async function qualifyGaugeReleases(control,current,repaired,existing){
+	assert.equal(current.product,workshopPackageProduct);
+	assert.deepEqual(current.hosted,{run:49077324828,job:150964215955,attempt:1,upload:16660872172,bytes:206821213,
+		digest:"sha256:e7e071319e1ca3776023e8c6c3af8d4cb5575b0738fc7814c5631094fb060971",log:"301d2a43c1eaea69cc26849f4d2459948952640f4b17f2a5444e155a2c39bebb"});
+	const before=await checkGaugeInstalls(await originalGaugeSdk(),control),ids=await checkGaugeInstalls(current,repaired);
+	assert.deepEqual(ids,before);assert.equal(ids.length,4);
+	for(const [i,r] of repaired.applications.entries()){
+		const old=control.applications[i];assert.deepEqual([r.host,r.route,r.caller],[old.host,old.route,old.caller]);
+		// Each fresh consumer build records its own executable hashes. Relocation reuses those same executables.
+		for(const k of ["archive","manifest","binding","caller","receipt","unchangedExecutables","buildTree","installed","relocated","reoccupied"])
+			assert.deepEqual(r.trial[k],old.trial[k]);
+	}
+	for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);return ids;
+}
+export async function installedGaugeFields(bytes,existing){
+	const read=async(name,digest)=>{const raw=await bytes("native-gauge-"+name+".json");assert.equal(sha256(raw),digest);return JSON.parse(raw);};
+	return qualifyGaugeReleases(await read("install-control","7688ec9614f4cb1f1060d464f559cc532b51dab5a59de2fb0913fdbd20eaa008"),
+		await read("producer","77c511069317ebaa71e75fa4218a1af1a7bf5e869be5c7509958cd9662cb5e9e"),
+		await read("installs","cbc901df66bd3a421b36b5e305a683d598edc420276fbc85872720b00859bd22"),existing);
+}

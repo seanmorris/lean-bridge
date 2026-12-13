@@ -12,7 +12,7 @@ if(r.gauge){
 }
 if(r.callbackSubtype===true){
 	assert.ok(["c","cpp"].includes(r.profile));const expected="callback-subtype-native-ok:"+(r.profile==="c"?16:13)+"\n";
-	assert.equal(callbackBytes(expected),r.stdout);stock={normalize:output=>{assert.equal(output,expected);return output;}};
+	assert.equal(callbackBytes(expected),r.stdout);stock={privateClientPath:process.env.LB_PRIVATE_CLIENT_PATH==="1",normalize:output=>{assert.equal(output,expected);return output;}};
 }
 if(r.unitCallback===true){
 	const expected={c:"c: canonical zero x5; nonzero and null rejected; declared error; recovered\n",cpp:"cpp: std::monostate x5; same exception; recovered\n"}[r.profile];
