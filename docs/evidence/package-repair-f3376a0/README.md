@@ -547,6 +547,15 @@ done
 node scripts/archive-stock-recursive-envelope.mjs --control "$RUN_DIR" "$RUN_DIR/controls.json"
 ```
 
+After the [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49092805573/job/151012941334) succeeds, point `REPAIRED_CHECKOUT` at `f3376a0` and use a new `RUN_DIR`. Each command checks the original upload digest before opening either handoff. The final comparison checks the named package resolution, both producer runs and both relocated applications against the historical controls.
+
+```sh
+for route in ordinary-source reviewed-ir; do
+  node scripts/reinstall-recursive-envelope.mjs --repair "$REPAIRED_CHECKOUT" "$route" "$RUN_DIR/$route-stock.json" 49092805573 151012941334
+done
+node scripts/archive-stock-recursive-envelope.mjs --repair "$RUN_DIR" "$RUN_DIR/installs.json"
+```
+
 ## Bounded callback arguments and replies in Python, Ruby and Rust
 
 The [argument and reply fixtures](../candidate-226b7fe8/language-fin.md) test different directions. The argument check observes every `Fin 5` value Lean passes into the application. The reply check returns `Option (Fin n)` from the application, rejects out-of-range replies, and verifies that the next callback was not invoked. A bounded value returned by a Lean closure is not a substitute for that latter case.

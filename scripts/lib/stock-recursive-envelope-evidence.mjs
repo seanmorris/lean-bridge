@@ -2,14 +2,19 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {basename} from "node:path";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {envelopeReceiptHash,envelopeReceiptKeys} from "./candidate-envelope-receipts.mjs";
 import {checkEnvelopeClients,compareEnvelopePasses} from "./candidate-envelope-replay.mjs";
 import {strictFinPhp} from "./candidate-php-direct-fin.mjs";
-import {envelopeCaller,envelopeHosts,envelopePair} from "./candidate-recursive-envelope.mjs";
+import {envelopeCaller,envelopeHosts,envelopePair,envelopePins} from "./candidate-recursive-envelope.mjs";
+import {repairedEnvelopeOrigin} from "./stock-recursive-envelope-origin.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const stockEnvelopeRoutes=["ordinary-source","reviewed-ir"];
+export const stockEnvelopeControlPin="a07921272925261bdde6e7fdbb2fa537127a0057b398e3e294e0ab02ba72ff6a";
+const hash=v=>sha256(canonicalJson(v));
+const configs=["f955d274d2ca51d02d31efd1a4fee73c646a03739a662d9449a048f38b585dcf","af5ed77723694432b6d99d315a524c0555fdcb4168a54b383a7160c1cc498674"];
 const nativeImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 const phpImage="sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3";
 const dotnetHost="c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed";
@@ -73,4 +78,44 @@ export function checkStockEnvelopeControls(records){
 		checkEnvelopeStockClients(r,inputs,locks[i]);
 	}
 	return sites;
+}
+
+/** Validate the recorded compiler call, not merely matching archive hashes reported twice. */
+export function checkStockEnvelopeCapture(r,pass,c,roots){
+	const {product,route,release:v,packages}=r,i=stockEnvelopeRoutes.indexOf(route);
+	assert.ok(i>=0);assert.equal(product,workshopPackageProduct);assert.ok(["first","second"].includes(pass));
+	assert.deepEqual(c,{product,route,pass,tree:envelopePins.trees[route],author:c.author,output:c.output,cache:{policy:"off",directory:null},targets:["nuget","php-native"],
+		config:configs[i],binding:v.binding,model:v.model,review:i?envelopePins.review:null,runtime:packages.nuget.runtime,receipt:v.receipt,archives:v.archives});
+	for(const id of [c.author,c.output]){assert.match(id,/^[0-9a-f]{64}$/u);assert.ok(!roots.has(id),"reused author or build output");roots.add(id);}
+}
+
+/** The origin comes from the authenticated green run or its independently pinned archive of that run. */
+export function qualifyStockEnvelope(control,records,origin,occupied){
+	assert.equal(hash(control),stockEnvelopeControlPin);const sites=checkStockEnvelopeControls(control.records);assert.deepEqual(control.sites,sites);
+	const {verifier,run,job}=repairedEnvelopeOrigin;assert.deepEqual(origin.hosted,{run,job,attempt:1});
+	for(const key of ["uploads","builds"])keys(origin[key],stockEnvelopeRoutes);
+	assert.deepEqual(records.map(r=>r.route),stockEnvelopeRoutes);
+	const inputs=callerInputs(),roots=new Set(),uploads=new Set(),groups={};
+	for(const [i,r] of records.entries()){
+		const prior=control.records[i],{route,group,release,packages}=r;
+		assert.deepEqual([r.scope,r.product,r.verifier,r.control,r.hosted,r.upload,r.log,r.comparison],[prior.scope,workshopPackageProduct,verifier,envelopeReceiptHash,origin.hosted,origin.uploads[route],origin.log,origin.comparison]);
+		assert.match(r.log,/^[a-f0-9]{64}$/u);assert.notEqual(r.log,prior.log);
+		assert.match(r.upload.digest,/^sha256:[a-f0-9]{64}$/u);assert.ok(Number.isSafeInteger(r.upload.bytes)&&r.upload.bytes>0&&r.upload.bytes<=(300<<20));
+		assert.ok(Number.isSafeInteger(r.upload.id)&&r.upload.id>0&&r.upload.id!==prior.upload.id);uploads.add(r.upload.id);
+		// The packaging repair was not a change to the recursive field, ABI, runtime or either application.
+		assert.deepEqual([release,packages,r.observed,r.phpImage],[prior.release,prior.packages,prior.observed,prior.phpImage]);
+		assert.deepEqual([group.route,group.verifier,group.candidate,group.bounds,group.tools,hash(group.sources)],
+			[route,verifier,workshopPackageProduct,prior.group.bounds,prior.group.tools,envelopePins.repairedSources]);
+		keys(r.originals,["first","second"]);assert.equal(r.captures.length,2);
+		const trials=["first","second"].map((pass,j)=>{
+			const capture=r.captures[j];checkStockEnvelopeCapture(r,pass,capture,roots);
+			const clients=r.originals[pass],observations=checkEnvelopeClients(route,clients,inputs,group.tools,packages);
+			assert.deepEqual(r.observed,observations);return {trial:{route,pass,release,clients,capture},observations};
+		});
+		compareEnvelopePasses(group,origin.builds[route],trials);groups[route]=hash(group);
+		checkEnvelopeStockClients(r,inputs,locks[i]);
+		assert.deepEqual(r.stock,prior.stock);
+	}
+	assert.equal(hash(groups),origin.comparison);assert.equal(roots.size,8);assert.equal(uploads.size,2);assert.equal(new Set(sites).size,4);
+	for(const id of sites)assert.ok(!occupied.has(id),"recursive field already credited: "+id);return sites;
 }

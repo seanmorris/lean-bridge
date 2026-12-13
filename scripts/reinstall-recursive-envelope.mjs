@@ -12,7 +12,7 @@ import {checkEnvelopeClients,compareEnvelopePasses,openEnvelopeHandoff} from "./
 import {strictFinPhp} from "./lib/candidate-php-direct-fin.mjs";
 import {configureEnvelope,envelopeCaller,envelopeHosts,envelopeInputs,envelopePair,envelopePins,envelopeTargets} from "./lib/candidate-recursive-envelope.mjs";
 import {assertTrialNames,readTrialJson} from "./lib/candidate-trial-handoff.mjs";
-import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
+import {envelopeStockOrigin,repairedEnvelopeOrigin} from "./lib/stock-recursive-envelope-origin.mjs";
 import {reinstallComposer} from "./lib/repaired-composer-install.mjs";
 import {runNamedNullNuget} from "./lib/successor-managed-null-nuget.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
@@ -26,15 +26,10 @@ process.chdir(cwd);
 const product=repair?workshopPackageProduct:corpusCandidate,inputs=await envelopeInputs(cwd,product),hash=v=>sha256(canonicalJson(v));
 const ref=await readFile(new URL("../docs/evidence/candidate-226b7fe8/recursive-envelope.json",import.meta.url));
 assert.equal(sha256(ref),envelopeReceiptHash);const old=JSON.parse(ref);assert.equal(envelopeReceiptKeys(old).length,4);
-const prior=old.records[route],verifier=repair?"c24dee33dc6bc1c0d0577609fdb6c2c83fbadf85":old.producer;
+const prior=old.records[route],verifier=repair?repairedEnvelopeOrigin.verifier:old.producer;
 assert.equal(hash(inputs.sources),repair?envelopePins.repairedSources:envelopePins.sources);assert.equal(hash(inputs.review),envelopePins.review);
 const ids=repair?{run:Number(args[0]),job:Number(args[1])}:{run:old.hosted.run,job:old.hosted.job};
-const steps=["Check out verifier and independent callers","Check out the immutable producer without historical evidence","Verify inputs before installing downstream tools",
-	"Install isolated SDK and record tool paths","Run both clean producers and their source-free consumers","Retain ordinary-source packages and observations","Retain reviewed-IR packages and observations"];
-const spec={verifier,workflow:"candidate-recursive-envelope.yml",tag:repair?"ci/vo1224-repaired-recursive-envelope/":"ci/vo1224-recursive-envelope/",groups:routes,
-	title:"Install and relocate recursive Envelope.tree NuGet and Composer packages",start:"clean NuGet and Composer build and installed recursive Envelope.tree callers",
-	finish:"Verified NuGet and Composer recursive Envelope.tree routes: ",steps,uploads:Object.fromEntries(routes.map(r=>[r,["recursive-envelope-"+r+"-"+product+"-",300]]))};
-const origin=fetchCandidateTrialOrigin(spec,ids),a=origin.uploads[route],upload={id:a.id,bytes:a.size_in_bytes,digest:a.digest};
+const origin=envelopeStockOrigin(product,verifier,ids),a=origin.uploads[route],upload={id:a.id,bytes:a.size_in_bytes,digest:a.digest};
 if(!repair)assert.deepEqual([origin.comparison,origin.log,origin.hosted,upload],[old.comparison,old.log,old.hosted,prior.upload]);
 const temp=await mkdtemp(join(tmpdir(),"lb-stock-envelope-input-"));let config;
 try{const author=join(temp,"author");config=await configureEnvelope(cwd,author,route,inputs.review,envelopeTargets);
