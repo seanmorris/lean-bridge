@@ -12,6 +12,7 @@ import {installedStockWorkshopCases} from "./lib/stock-workshop-evidence.mjs";
 import {installedStockVariantFields} from "./lib/stock-variant-evidence.mjs";
 import {installedStockPerlFin} from "./lib/stock-perl-fin-evidence.mjs";
 import {installedStockPerlPackets} from "./lib/stock-perl-packet-batch.mjs";
+import {checkStockPerlSignatureInstalls} from "./lib/stock-perl-signature-installs.mjs";
 import {installedStockEnvelope} from "./lib/stock-recursive-envelope-evidence.mjs";
 import {installedRepairedPulls} from "./lib/repaired-zend-pulls-installs.mjs";
 import {qualifyStockNestedMaven} from "./lib/stock-nested-maven-evidence.mjs";
@@ -107,6 +108,7 @@ const previous=JSON.parse(execFileSync(process.execPath,["scripts/compare-unifie
 assert.equal(previous.product,successorNpmProduct);
 const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const bytes=f=>readFile(new URL(f,evidence));
+const stockPerlSignatureInstalls=await checkStockPerlSignatureInstalls(bytes);
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 current.push(...await installedManagedNullBatch(bytes,new Set(current)));
@@ -297,4 +299,4 @@ const proof=await readFile(new URL("proof-refusal-control.json",evidence));asser
 const controls=repairedProofControlPositions(JSON.parse(proof),await readFile(new URL("../successor-c601940/proof-refusal-control-hosted.json",evidence)));
 const installs=new Set([...Object.keys(previous.matched),...previous.remaining.map(r=>r.id),...current]);
 assert.ok(controls.every(k=>!installs.has(k)));assert.equal(controls.length,previous.compilerOnly);
-console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length,...worklist?{worklist: repairEvidenceWorklist(previous.matched,previous.remaining,current)}:{}},null,2));
+console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length,stockPerlSignatureInstalls,...worklist?{worklist: repairEvidenceWorklist(previous.matched,previous.remaining,current)}:{}},null,2));

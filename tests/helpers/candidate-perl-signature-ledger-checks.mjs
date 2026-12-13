@@ -1,8 +1,19 @@
+/** @file Regressions for Perl signature evidence ledgers and stock release installs. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addPerlSignatureCells,perlSignatureKeys} from "../../scripts/lib/candidate-perl-signature-cells.mjs";
+import {checkStockPerlSignatureInstalls} from "../../scripts/lib/stock-perl-signature-installs.mjs";
+const repairEvidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
+const readRepair=name=>readFileSync(new URL(name,repairEvidence));
+test("stock CPAN clients reproduce all three repaired signature releases without double-crediting repeated ABI/mode runs",async()=>{
+	assert.deepEqual(await checkStockPerlSignatureInstalls(readRepair),
+		{receipts: 12,installedRuns: 48,relocatedRuns: 48,duplicatePositions: 10});
+	const bytes=readRepair("perl-signatures-stock-defaults-ordinary-repair.json"),bad=Buffer.from(bytes);
+	bad[bad.length-2]^=1;
+	await assert.rejects(()=>checkStockPerlSignatureInstalls(name=>name==="perl-signatures-stock-defaults-ordinary-repair.json"?bad:readRepair(name)));
+});
 const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
 test("three CPAN receipts qualify exactly ten signature cells; a late collision cannot credit earlier suites",()=>{
 	const ledger=JSON.parse(read("ledger")),m=new Map(),want=["optional-parameter","dependent","generic","implicit","instance"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"perl/"+s+"/"+r+"/signature"));

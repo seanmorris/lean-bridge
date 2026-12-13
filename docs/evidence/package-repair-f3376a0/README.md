@@ -647,6 +647,14 @@ for suite in defaults dependent specializations; do
 done
 ```
 
+The [stock-CPAN receipt checker](../../../scripts/lib/stock-perl-signature-installs.mjs) now joins the historical and repaired archives to independent offline `cpanm` installations for all three suites and both author routes. Its 12 pinned receipts record 48 ABI/XS combinations per product (Perl 5.36.3 and 5.38.2, threaded and unthreaded, prebuilt and locally built XS); each application is rerun after relocation. The gate checks the resolved component/runtime pair, public outputs, and exact release archive identities against the original evidence. These repeat the same **10 unique signature positions** across ABIs and modes; they do not inflate the matrix count.
+
+| Suite | Ordinary source | Reviewed IR |
+| --- | --- | --- |
+| Defaults | [control](perl-signatures-stock-defaults-ordinary-control.json), [repaired](perl-signatures-stock-defaults-ordinary-repair.json) | [control](perl-signatures-stock-defaults-reviewed-control.json), [repaired](perl-signatures-stock-defaults-reviewed-repair.json) |
+| Dependent bounds | [control](perl-signatures-stock-dependent-ordinary-control.json), [repaired](perl-signatures-stock-dependent-ordinary-repair.json) | [control](perl-signatures-stock-dependent-reviewed-control.json), [repaired](perl-signatures-stock-dependent-reviewed-repair.json) |
+| Generic, implicit and instance arguments | [control](perl-signatures-stock-specializations-ordinary-control.json), [repaired](perl-signatures-stock-specializations-ordinary-repair.json) | [control](perl-signatures-stock-specializations-reviewed-control.json), [repaired](perl-signatures-stock-specializations-reviewed-repair.json) |
+
 ## Recursive callbacks in Perl
 
 The [historical CPAN control](perl-recursive-install-control.json) uses the [original two-route release](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043). The application asks stock `cpanm` for `LeanBridge::Recursive`; the installer selects `LeanBridge::Runtime` from the closed mirror. Perl 5.36.3 and 5.38.2 each ran threaded and unthreaded, with both prebuilt XS and XS built at install time. All 16 installations ran the original program before and after relocation: 206 checks per threaded invocation, 204 per unthreaded invocation. Rebuilding XS does not rebuild Lean. This receipt is the comparison control, not evidence that the repaired release passed.
