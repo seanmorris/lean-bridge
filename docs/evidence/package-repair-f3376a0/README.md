@@ -530,6 +530,12 @@ The control reproduces the previous acceptance, shape and erased-proof receipts 
 
 To check the installed locks independently, run `node scripts/check-stock-zend-owner-deliveries.mjs --control "$ORIGINAL_RECEIPTS/artifact.zip"`. It reads the primary and peer archives and recomputes the expected Composer SHA-1, npm integrity and installed file-tree hashes. On the repaired release, pass `--repair "$RECEIPTS" "$RECEIPTS/repaired-sites.json" "$OUTPUT_DIR"` after the four installations. Set `LEAN_BRIDGE_ZEND_OWNER_ZIP` to reuse a downloaded repaired Actions ZIP; all three commands still authenticate its digest against the hosted job.
 
+## Recursive record fields in NuGet and native Composer packages
+
+The field test passes an empty tree and a twelve-level tree through `Recursive.envelope`, reads the returned `Envelope.tree`, rejects a cycle, and then makes a valid call. The [.NET and PHP control](../candidate-226b7fe8/recursive-envelope.json) records the original applications before and after relocation.
+
+From the repaired checkout, run `node "$VERIFIER/scripts/run-candidate-recursive-envelope.mjs" . --preflight --repair` with `VERIFIER` pointing to this verifier checkout. It checks both author projects, the independently supplied binding IR and both consumer programs before compiling. The repaired producer then records two cache-disabled builds per author and runs both applications on each handoff. Preflight alone does not qualify either language's field cases.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.

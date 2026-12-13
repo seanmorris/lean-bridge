@@ -9,7 +9,8 @@ import {composerTools,runComposerPair} from "./lib/candidate-composer-install.mj
 import {runManagedSignatureClient} from "./lib/candidate-managed-specialization-clients.mjs";
 import {checkEnvelope,configureEnvelope,envelopeCaller,envelopeHosts,envelopeInputs,envelopeModel,envelopeObserved,envelopePair,envelopePins,envelopeTargets} from "./lib/candidate-recursive-envelope.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);
+import {managedSignatureRevision} from "./lib/managed-signature-cold-build.mjs";
+const [checkout,dest,...rest]=process.argv.slice(2),product=managedSignatureRevision(rest);assert.ok(checkout&&dest);
 if(dest!=="--preflight"){
 	assert.equal(process.env.GITHUB_ACTIONS,"true");const workspace=process.env.GITHUB_WORKSPACE;
 	assert.equal(await realpath(checkout),await realpath(join(workspace,"candidate")));assert.equal(resolve(dest),join(workspace,"recursive-envelope"));
@@ -24,6 +25,6 @@ async function run(options){
 	const observed=envelopeObserved(profile,c);assert.deepEqual(observed.callers,[sha256(source),sha256(bounds)]);
 	assert.deepEqual(options.pkg.artifacts.map(a=>a.sha256),[observed.archive]);return c;
 }
-await runDirectFinHosts(checkout,dest,{name:"NuGet and Composer",kind:"recursive Envelope.tree",hosts:envelopeHosts,settings:envelopeTargets,
-	reviewSha:envelopePins.review,trees:envelopePins.trees,sources:envelopePins.sources,inputs:envelopeInputs,configure:configureEnvelope,
+await runDirectFinHosts(checkout,dest,{product,captureTargets:["nuget","php-native"],name:"NuGet and Composer",kind:"recursive Envelope.tree",hosts:envelopeHosts,settings:envelopeTargets,
+	reviewSha:envelopePins.review,trees:envelopePins.trees,sources:rest.length?envelopePins.repairedSources:envelopePins.sources,inputs:cwd=>envelopeInputs(cwd,product),configure:configureEnvelope,
 	checkDeclarations:checkEnvelope,checkModel:envelopeModel,tools,collectClientFailures:true,retainSecond:true,run,observed:envelopeObserved});

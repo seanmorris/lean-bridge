@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {recursiveFieldSites} from "./candidate-portable-recursive-field.mjs";
 
 const fixture="tests/fixtures/onboarding/npm-recursive/",apps="tests/fixtures/structured-types/";
@@ -13,6 +14,7 @@ export const envelopeHosts={dotnet:{target:"nuget",app:"recursive-dotnet-install
 	"php-native":{target:"php-native",app:"recursive-php-installed.php",bound:"boundary.php"}};
 export const envelopeTargets={nuget:{name:"Lean.Recursive",version:"1.0.0"},"php-native":{name:"lean-bridge/recursive",version:"1.0.0"}};
 export const envelopePins={sources:"76b45e6024180231a61651c9bcab98251cfaee5c127cc7135ba918827f25667b",review:"4a8ffb84aedf7343141afa6ad07ca7e2e7aa004611e49b205c88d1e35eb63511",
+	repairedSources:"aa92649ac3c02163a02c9f7a9ee1c64f2cb483836361ed805f56e93b297ba9c0",
 	trees:{"ordinary-source":"a0e926dcea6e973d7dccfb30f26e2f89aa5e79a9ac3bc26ace0d85a6edc7ff2a","reviewed-ir":"8e64ec41d35d05f8435b378d92c3da902eda531c39b89659d264cba348b8afe5"}};
 export const envelopeSite=[{shape:"recursive",member:"tree",position:"field",record:"lean:Recursive.Envelope",declaration:"lean:Recursive.envelope"}];
 export const envelopeBoundary="envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n";
@@ -35,9 +37,10 @@ export function envelopeCaller(profile,bytes,route){
 		["json_decode(file_get_contents(__DIR__ . '/request.json'), true, 512, JSON_THROW_ON_ERROR)","['path' => '"+route+"']"];
 	assert.equal(source.split(needle).length,2);return Buffer.from(source.replace(needle,replacement));
 }
-export async function envelopeInputs(cwd){
+export async function envelopeInputs(cwd,product=corpusCandidate){
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},client={},bounds={};
 	const frozen=async p=>{const bytes=git("show","HEAD:"+p);assert.deepEqual(bytes,await readFile(join(cwd,p)));sources[p]=sha256(bytes);return bytes;};
 	for(const name of ["Recursive.lean","lakefile.toml","lean-toolchain"])await frozen(fixture+name);
@@ -49,6 +52,14 @@ export async function envelopeInputs(cwd){
 		client[h]=await frozen(apps+app);bounds[h]=await readFile(new URL("../../tests/fixtures/candidate-recursive-envelope/"+bound,import.meta.url));
 		sources["verifier:"+bound]=sha256(bounds[h]);
 		for(const route of routes)sources[route+":"+app]=sha256(envelopeCaller(h,client[h],route));
+	}
+	if(product===workshopPackageProduct){
+		const helper="tests/helpers/copied-fixture-install.mjs",flags="tests/helpers/pkg-config-arguments.mjs";
+		assert.equal(sources[helper],"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707");
+		const bytes=git("show",product+":"+flags);assert.deepEqual(bytes,await readFile(join(cwd,flags)));
+		assert.equal(sha256(bytes),"ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0");
+		// Only the shared install helper's C/C++/WIT pkg-config handling changed.
+		assert.equal(sha256(canonicalJson({...sources,[helper]:"d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5"})),envelopePins.sources);
 	}
 	return {load,sources,client,bounds,review:nativeRecursiveReviewedIr()};
 }
