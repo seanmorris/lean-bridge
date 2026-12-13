@@ -24,7 +24,7 @@ const hash=v=>sha256(canonicalJson(v)),passes=["first","second"];
  * @param events - Its authenticated job log lines.
  * @param read - Immutable product Git reader.
  */
-export async function replayEffectUpload(selection,root,events,read)
+export async function replayEffectUpload(selection,root,events,read,checkCapture)
 {
 	const {spec,lane}=selection;
 	const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw),rows=[],deployments={},trials={},inventory=["comparison.json"],order=[];
@@ -43,10 +43,14 @@ export async function replayEffectUpload(selection,root,events,read)
 			if(pass==="first")
 			{rows.push(row);inventory.push(join(rel,"handoff",row.archive.path));}else assert.deepEqual(row,rows[index]);
 			trials[pass].push(hash(trial));deployments[pass].push(trial);
-			const prefix=spec.module+" "+pass+" "+route+" "+host+" ";order.push(prefix+"started "+c.roots[pass][index],prefix+"verified "+hash({row,trial}));
+			const prefix=spec.module+" "+pass+" "+route+" "+host+" ";order.push(prefix+"started "+c.roots[pass][index]);
+			if(checkCapture)order.push(prefix+"compiler "+hash(c.captures[(pass==="second"?4:0)+index]));
+			order.push(prefix+"verified "+hash({row,trial}));
 		}
 	}
-	const checked={product,verifier: lane.verifier,roots: c.roots,rows,trials};assert.equal(raw.toString(),canonicalJson(checked));const comparison=sha256(raw);
+	const checked={product:checkCapture?lane.artifactProduct:product,verifier: lane.verifier,roots: c.roots,rows,trials,
+		...checkCapture?{captures:c.captures,captureHash:checkCapture(c.captures,rows)}:{}};
+	assert.equal(raw.toString(),canonicalJson(checked));const comparison=sha256(raw);
 	order.push(spec.module+" paired "+comparison);const selected=events.filter(l=>["first","second","paired"].some(w=>l.startsWith(spec.module+" "+w+" ")));assert.deepEqual(selected,order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	return {...checked,comparison,deployments,positions: deliveryPositions(spec,rows,deployments)};
 }

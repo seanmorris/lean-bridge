@@ -897,6 +897,19 @@ The [independent ownership controls](native-ownership-install-controls.json) com
 
 The [repaired ownership job](https://github.com/seanmorris/lean-bridge/actions/runs/49013456387/job/150757961239) built each of the four author/API variants twice with caching disabled. All eight delivered SDKs and their runtime identities matched the earlier releases. The [independent repaired installations](native-ownership.json) qualify 28 distinct ownership positions. Both linkers ran 928 assertions on each full C API and 197 on each full C++ API; the smaller result-only clients ran 14 and 3 respectively.
 
+## Tasks, cancellation and file IO in C and C++
+
+The [Pulse job](https://github.com/seanmorris/lean-bridge/actions/runs/49047374737/job/150867930341) built the C and C++ task APIs. The [Journal job](https://github.com/seanmorris/lean-bridge/actions/runs/49047373014/job/150867925187) built their synchronous IO APIs. Each job compiled both author routes twice, without a build cache. The retained compiler calls identify the input configuration, source tree, binding, runtime and exact release archive.
+
+Independent Linux consumers then compiled the original public programs with both pkg-config and CMake. They moved the installations without relinking and checked the libraries loaded even after a copy of the SDK was put back at its old path. [Pulse](native-pulse.json) verifies tasks, cancellation and demand-driven streams. [Journal](native-journal.json) verifies IO, typed errors and declared failures; a process exit code alone is insufficient, since the caller must also change its state file from `open` to `closed`. These receipts qualify 24 signatures across the two hosts and author routes.
+
+To replay, set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the recorded stock Linux image ID, then run:
+
+```sh
+node scripts/check-repaired-native-effects.mjs pulse "$scratch/native-pulse.json"
+node scripts/check-repaired-native-effects.mjs journal "$scratch/native-journal.json"
+```
+
 ## Nullable values in Python, Ruby and Perl
 
 The repaired scripting producer checks the two original author trees and all 13 source inputs before building. Each route uses two distinct project and output directories with caching disabled. Consumers request the public package by name: pip on Python 3.11 and 3.12, RubyGems on Ruby 3.3, and CPAN on threaded and unthreaded Perl 5.36 and 5.38. Perl also checks both the prebuilt extension and XS-only fallback. The interpreter and install-mode repetitions exercise the same five nullable positions per route, not additional positions.

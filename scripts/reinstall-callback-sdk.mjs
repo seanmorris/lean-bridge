@@ -64,4 +64,13 @@ if(r.siteSpec)
 		stock.checkInstalledHeader=include=>nativeSpecializationProbes(r.profile,include);
 	}
 }
+if(r.effectClient){
+	const {suite,project,stdout}=r.effectClient;assert.ok(!stock&&["pulse","journal"].includes(suite));
+	assert.equal(callbackBytes(project.source),r.cmake);assert.equal(callbackBytes(stdout),r.stdout);
+	stock={project,linkSystemApis:suite==="journal"||r.profile==="c",normalize:out=>{assert.equal(out,stdout);return out;}};
+	if(suite==="journal"){
+		stock.prepareCall=cwd=>writeFile(join(cwd,"state"),"open",{flag:"wx"});
+		stock.checkEffects=async cwd=>{const state=await readFile(join(cwd,"state"),"utf8");assert.equal(state,"closed");return {state};};
+	}
+}
 process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));

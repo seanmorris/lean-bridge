@@ -68,6 +68,7 @@ import {compareDirectRepair,directCallSites,repairedDirectFile,repairedDirectPar
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 
 import {installedManagedNullBatch} from "./lib/repaired-managed-null-inventory.mjs";
+import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
 const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
@@ -79,6 +80,7 @@ const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 current.push(...await installedManagedNullBatch(bytes,new Set(current)));
+for(const suite of Object.keys(nativeEffectReceipts))current.push(...await installedNativeEffectReceipt(suite,await bytes("native-"+suite+".json"),new Set(current)));
 for(const cohort of Object.keys(specializationInstallPins))current.push(...await installedSpecializationCases(cohort,bytes,new Set(current)));
 const io=await readFile(new URL("workshop-immediate-io.json",evidence));assert.equal(sha256(io),"ab94929a6e8f0bdf38bb768c6af81c13287320413cd2cc56d1e04bc331bc97d6");
 const immediate=JSON.parse(io),ioIds=workshopIoCases(raw,immediate);assert.deepEqual(immediate.positions,ioIds);current.push(...ioIds);
