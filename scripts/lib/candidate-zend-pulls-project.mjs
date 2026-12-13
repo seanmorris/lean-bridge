@@ -5,6 +5,7 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const pullsRoutes = [["sequence","next"],["checked","nextChecked"],["units","nextUnit"],["replies","nextReply"]];
 // The five exact source blobs from the frozen corpus. Pinning content also works
@@ -30,7 +31,7 @@ export const priorPullsProduct="a80084ffba10e1209dadb752e57b35220d083a51";
 export async function stageZendPulls(cwd, project, review = null, revision = corpusCandidate)
 {
 	const git = (...args) => execFileSync("git", args, {cwd});
-	assert.ok([corpusCandidate,priorPullsProduct,pullsProduct].includes(revision),"Unqualified PHP-Wasm iterator product");
+	assert.ok([corpusCandidate,priorPullsProduct,pullsProduct,workshopPackageProduct].includes(revision),"Unqualified PHP-Wasm iterator product");
 	assert.equal(git("rev-parse","HEAD").toString().trim(),revision);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const frozen = async path => {

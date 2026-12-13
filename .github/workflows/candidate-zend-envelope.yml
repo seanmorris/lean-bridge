@@ -7,13 +7,13 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-zend-pulls/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-envelope/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-pulls-successor/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-zend-pulls/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-zend-pulls/{0}', github.sha)) }}
     name: ${{ !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'Reproducible PHP-Wasm iterator packages in Node and Chromium' || 'Install the recursive record by name in Node and Chromium' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 245
     env:
       PULLS: ${{ !startsWith(github.event.ref, 'ci/vo1224-zend-envelope/') && 'yes' || 'no' }}
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-zend-pulls/') && 'c601940973e36c37c08b118f29538180f435b2ae' || startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-zend-pulls/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-zend-pulls/') && 'c601940973e36c37c08b118f29538180f435b2ae' || startsWith(github.event.ref, 'ci/vo1224-zend-pulls-successor/') && 'a80084ffba10e1209dadb752e57b35220d083a51' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -41,6 +41,7 @@ jobs:
             /tests/helpers/
             /tests/fixtures/
             /docs/evidence/candidate-226b7fe8/zend-pulls-*.json
+            /docs/evidence/successor-c601940/php-wasm-iterator-hosted.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -170,6 +171,7 @@ jobs:
           curl --fail --silent --show-error --retry 2 --proto '=https' --max-time 180 --max-filesize 150000000 -o "$tarball" https://registry.npmjs.org/php-wasm/-/php-wasm-0.1.0.tgz
           mode=()
           if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--unified); fi
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
           node ../verifier/scripts/qualify-successor-php-wasm-iterators.mjs . "$GITHUB_WORKSPACE/zend-pulls" "$tarball" "${mode[@]}"
       - name: Retain iterator package sets, original producer logs and installed checks
         if: ${{ !cancelled() && env.PULLS == 'yes' }}
@@ -179,6 +181,7 @@ jobs:
           path: |
             zend-pulls/*.json
             zend-pulls/*/producer.log
+            zend-pulls/*/build-capture.json
             zend-pulls/*/project/
             zend-pulls/*/release/package-set-receipt.json*
             zend-pulls/*/release/packages/php-wasm/archives/*

@@ -6,9 +6,10 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {checkPullsReview,pullsSource} from "./lib/candidate-zend-pulls-check.mjs";
 import {priorPullsProduct,pullsProduct,stageZendPulls} from "./lib/candidate-zend-pulls-project.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [checkout,revision,...extra]=process.argv.slice(2);
-assert.ok(checkout&&!extra.length&&[priorPullsProduct,pullsProduct].includes(revision));
+assert.ok(checkout&&!extra.length&&[priorPullsProduct,pullsProduct,workshopPackageProduct].includes(revision));
 const cwd=await realpath(checkout),review=await readFile(new URL("../tests/fixtures/candidate-zend-pulls/public.binding-ir.json",import.meta.url));
 checkPullsReview(review);
 const root=await mkdtemp(join(tmpdir(),"lb-php-wasm-iterator-authors-"));
