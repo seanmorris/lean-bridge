@@ -1,9 +1,11 @@
 /** Exact public Perl programs and checked observations on the four supported CPAN ABIs. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {composerSignatures,configureComposer,signatureAuthorInputs} from "./candidate-composer-signatures.mjs";
 import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
+import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const programs={
 	defaults:["optional-parameter-consumers/perl.pl","OptionalParameters","optional-parameter-perl:23\n",23],
@@ -19,14 +21,22 @@ export function perlSignatureSpec(id){
 	assert.ok(Object.hasOwn(programs,id));const [client,name,original,checks]=programs[id],module="LeanBridge::"+name;
 	return {client,module,settings:{cpan:{module,version:"1.000"}},original,checks,boundary:composerSignatures[id].boundary};
 }
-export async function perlSignatureInputs(cwd,id){
-	const {sources,load,review,ordinary,get,targets}=await signatureAuthorInputs(cwd,id),s=perlSignatureSpec(id);
+export const repairedPerlSignatureHashes={defaults:"302754e40a245e1f49538265c6a37fa262820ef9c10963c49f0f6df0cf2c3bc4",dependent:"9f3458a188e31d1df8bb72a0dc9587e68170bc4a307cfdcbdc2c97caa8e42f22",specializations:"edb0159045dec940e9eac30541a39c72adb350e296e987bc7cf056a424f0e355"};
+export async function perlSignatureInputs(cwd,id,product=corpusCandidate){
+	const {sources,load,review,ordinary,get,targets}=await signatureAuthorInputs(cwd,id,product),s=perlSignatureSpec(id);
 	assert.deepEqual(targets.perl,["cpan",s.settings.cpan]);
 	checkPerlEvidenceModule(s.module);checkPerlEvidenceModule(s.module,{archive:true});
 	for(const p of ["tests/helpers/checked-record-perl-install.mjs","tests/helpers/perl-relocated-consumer.mjs","tests/helpers/copied-fixture-install.mjs","scripts/build-perl-toolchains.mjs","src/release/cpan-install.mjs","src/release/cpan-install-trace.mjs","src/release/cpan-package.mjs"])await get(p);
 	const client=await get("tests/fixtures/"+s.client),file="candidate-perl-signatures/"+id+".pl",bounds=await readFile(new URL("../../tests/fixtures/"+file,import.meta.url));
 	for(const b of [client,bounds])assert.ok(b.toString().includes("use "+s.module+";"));
 	sources["verifier:"+file]=sha256(bounds);
+	if(product===workshopPackageProduct){
+		const path="tests/helpers/copied-fixture-install.mjs",leaf="tests/helpers/pkg-config-arguments.mjs";
+		assert.equal(sources[path],"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707");
+		assert.equal(sha256(canonicalJson({...sources,[path]:"d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5"})),perlSignaturePins[id].sources);
+		assert.equal(sha256(await get(leaf)),"ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0");
+		assert.equal(sha256(canonicalJson(sources)),repairedPerlSignatureHashes[id]);
+	}
 	return {sources,load,review,ordinary,client:{perl:client},bounds:{perl:bounds},configure:(root,route)=>configureComposer(cwd,root,id,route,review,ordinary,s.settings)};
 }
 export function perlSignatureObserved(id,inputs,profile,c){

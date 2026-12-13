@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   candidate:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-perl-signatures/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-perl-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-perl-signatures/{0}', github.sha)) }}
     name: Install CPAN signature releases on four Perl ABIs
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-perl-signatures/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      LEAN_BRIDGE_REPAIRED_PERL_SIGNATURES: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-perl-signatures/') && '1' || '0' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"

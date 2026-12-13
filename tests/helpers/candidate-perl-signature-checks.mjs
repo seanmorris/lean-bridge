@@ -6,7 +6,8 @@ import {join} from "node:path";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkPerlEvidenceModule,perlProofConfigs,perlProofModes} from "../../scripts/lib/candidate-perl-proof.mjs";
-import {perlSignatureInputs,perlSignatureObserved,perlSignaturePins,perlSignatureSpec} from "../../scripts/lib/candidate-perl-signatures.mjs";
+import {perlSignatureInputs,perlSignatureObserved,perlSignaturePins,perlSignatureSpec,repairedPerlSignatureHashes} from "../../scripts/lib/candidate-perl-signatures.mjs";
+import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
 import {composerDeclarations} from "../../scripts/lib/candidate-composer-signatures.mjs";
 import {checkGeneratedPerlSources} from "../../scripts/lib/candidate-perl-signature-replay.mjs";
 const hash=x=>sha256(canonicalJson(x));
@@ -44,8 +45,9 @@ for(const [id,pins] of Object.entries(perlSignaturePins)){
 	});
 	const cwd=process.env.LEAN_BRIDGE_PERL_SIGNATURE_INPUT;
 	if(cwd)test(id+" pins both frozen CPAN author trees and syntax-checks both Perl programs",async t=>{
-		const i=await perlSignatureInputs(cwd,id),s=perlSignatureSpec(id),{inspectLeanProject}=await i.load("src/analyze/lean-project.mjs");
-		assert.equal(hash(i.sources),pins.sources);assert.equal(hash(i.review),pins.reviewSha);composerDeclarations(id,i.review);
+		const repair=process.env.LEAN_BRIDGE_REPAIRED_PERL_SIGNATURES==="1";
+		const i=await perlSignatureInputs(cwd,id,repair?workshopPackageProduct:undefined),s=perlSignatureSpec(id),{inspectLeanProject}=await i.load("src/analyze/lean-project.mjs");
+		assert.equal(hash(i.sources),repair?repairedPerlSignatureHashes[id]:pins.sources);assert.equal(hash(i.review),pins.reviewSha);composerDeclarations(id,i.review);
 		const scratch=await mkdtemp(join(tmpdir(),"lb-cpan-signature-input-"));t.after(()=>rm(scratch,{recursive:true,force:true}));
 		for(const [route,tree] of Object.entries(pins.trees)){const root=join(scratch,route);await i.configure(root,route);assert.equal((await inspectLeanProject(root)).sourceTreeSha256,tree);}
 		// Only parse here. The hosted lane loads the genuine installed module and checks the return values.

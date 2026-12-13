@@ -9,11 +9,15 @@ import {perlFinSettings,perlFinHosts,perlFinSources,perlFinTrees,perlFinBoundary
 import {portableFinOutput} from "./lib/candidate-direct-fin-portable.mjs";
 import {adaptSubtypeCaller,checkSubtypeDeclaration,checkSubtypePair,configureSubtype,directSite,subtypePins} from "./lib/candidate-direct-subtype.mjs";
 import {perlSubtypeHosts,perlSubtypeSettings,perlSubtypePins,perlSubtypeInputs,perlSubtypeObserved} from "./lib/candidate-perl-direct-subtype.mjs";
+import {capturePacketBuild} from "./lib/repaired-perl-packet-builds.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
 const [checkout,dest,suite,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
 const subtype=suite==="direct-subtype";
 const sig=suite&&!subtype?await import("./lib/candidate-perl-signatures.mjs"):null,s=sig?.perlSignatureSpec(suite);
-const inputs=subtype?await perlSubtypeInputs(checkout):s?await sig.perlSignatureInputs(checkout,suite):null;
+const mode=process.env.LEAN_BRIDGE_REPAIRED_PERL_SIGNATURES??"0";assert.ok(["0","1"].includes(mode));const repair=mode==="1";
+if(repair)assert.ok(s,"The repaired CPAN signature job is only for defaults, dependent or specializations");
+const inputs=subtype?await perlSubtypeInputs(checkout):s?await sig.perlSignatureInputs(checkout,suite,repair?workshopPackageProduct:undefined):null;
 const observed=subtype?(h,c)=>perlSubtypeObserved(h,c,inputs,c.route):s?(profile,c)=>sig.perlSignatureObserved(suite,inputs,profile,c):perlDirectFinObserved;
 let commands;
 const environment=async(base,load)=>{
@@ -44,9 +48,13 @@ const run=async({profile,load,packages,records,handoff,source,bounds,route})=>{
 };
 const tools=async()=>({executables: Object.fromEntries(await Promise.all(Object.entries(commands).map(async([c,path])=>[c,sha256(await readFile(path))])))});
 const author=s?await import("./lib/candidate-composer-signatures.mjs"):null;
+const roots=new Set(),captureSignature=async(...args)=>{
+	const c=await capturePacketBuild(...args);for(const id of [c.author,c.output]){assert.ok(!roots.has(id),"reused CPAN author or build root");roots.add(id);}return c;
+};
 const lane=subtype?{name:"CPAN",kind:"direct Subtype",settings:perlSubtypeSettings,...perlSubtypePins,reviewSha:subtypePins.review,inputs:async()=>inputs,configure:configureSubtype,checkDeclarations:checkSubtypeDeclaration,
 	checkModel:m=>{const e=m.exports.filter(x=>x.name==="StructuralSubtypes.scalar");assert.equal(e.length,1);assert.deepEqual(e[0].refinements,directSite);return directSite;}}:
-	s?{name:"CPAN "+suite,kind:"signature",settings:s.settings,...sig.perlSignaturePins[suite],inputs:async()=>inputs,
-	configure:(_cwd,root,route)=>inputs.configure(root,route),checkDeclarations:ir=>author.composerDeclarations(suite,ir),checkModel:(...args)=>author.composerModel(suite,...args),retainSecond:true}:
+	s?{name:"CPAN "+suite,kind:"signature",settings:s.settings,...sig.perlSignaturePins[suite],...repair?{product:workshopPackageProduct,captureBuild:captureSignature,sources:sig.repairedPerlSignatureHashes[suite]}:{},inputs:async()=>inputs,
+	configure:(_cwd,root,route)=>inputs.configure(root,route),checkDeclarations:ir=>author.composerDeclarations(suite,ir),checkModel:(...args)=>author.composerModel(suite,...args),retainSecond:!repair}:
 	{name:"Perl",settings:perlFinSettings,trees:perlFinTrees,sources:perlFinSources,inputs:perlDirectFinInputs};
 await runDirectFinHosts(checkout,dest,{...lane,hosts:subtype?perlSubtypeHosts:perlFinHosts,archives:perlFinArchives,environment,tools,run,observed});
+if(repair&&dest!=="--preflight")assert.equal(roots.size,8);
