@@ -585,6 +585,8 @@ The second command replays both routes; run it once. The [repaired portable appl
 
 Select `managed` for Java, Kotlin and C#, with the JDK, Maven feed, Kotlin compiler and .NET SDK described in the ownership section. For that replay, use run `49044579584` and job `150858754178`. C# uses the ICU-equipped runtime image from the NuGet ownership controls. Set `LEAN_BRIDGE_SPECIALIZATION_NUGET_IMAGE` to an immutable, locally available image ID to select another compatible .NET execution environment.
 
+The [repaired managed applications](managed-specializations.json) and the [ordinary](managed-specializations-ordinary-source-control.json) and [reviewed](managed-specializations-reviewed-ir-control.json) controls verified 18 more signatures. Each Maven application requested only the component by coordinate; each C# application used one NuGet package reference. The original and boundary programs both ran in an offline runtime-only deployment, before and after it moved. Their outputs distinguish the four unavailable generic names, a rejected negative natural number, and an accepted value wider than 128 bits.
+
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 
 Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.

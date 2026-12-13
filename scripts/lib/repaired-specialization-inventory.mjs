@@ -14,6 +14,7 @@ import {comparePortableInstalls} from "./successor-portable-checked-replay.mjs";
 const portable=["python","ruby","rust"],managed=["java","kotlin","dotnet"],routes=["ordinary-source","reviewed-ir"];
 const hash=v=>sha256(canonicalJson(v));
 export const specializationInstallPins={
+	managed:{repaired:"245909cc419b70c122c0e25069c0c239b065af46b42feb4f15a9d289cf0e7071",run:49044579584,job:150858754178,log:"b0684eb45cb5b16354e6df30af93be402899a58fb74010eaa61d82ac7cedfa26",controls:["8e11eb51c2f8b1ff8f46181f7a4f686aa28c8ef94fe260e98dfdd2b5789075e7","1782ea8e3d93fec9098ce4d235f80febe3cf8ca9655055d8f4aff43e742dc58f"]},
 	portable:{repaired:"dfd4245967008a396bd2e05567759b3bee1ab8762abbd52e27fa10ce7e381c92",run:49044226171,job:150857582056,log:"8dba4df7d2395ba44af10d0ba8c41ce73bb1b7ce0a68fee2b6726b131c42ba8b",controls:["5462bd3d1fc19ea1458b176af2c939486aa9b5a60323172945630adbc305b089","5c7fb87d7530e091978fd4def0564d945469824f762f0ed037dc94dc3e0ebce9"]}
 };
 export async function installedSpecializationCases(cohort,read,existing){
