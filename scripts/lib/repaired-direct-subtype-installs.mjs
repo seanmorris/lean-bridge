@@ -4,7 +4,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {subtypeObserved,subtypeHosts,subtypePins} from "./candidate-direct-subtype.mjs";
-import {subtypeHistoryPin} from "./repaired-direct-subtype-inputs.mjs";
+import {originalDirectSubtype,subtypeHistoryPin} from "./repaired-direct-subtype-inputs.mjs";
 import {directSubtypeKeys} from "./candidate-direct-subtype-receipts.mjs";
 import {checkDirectSubtypeCapture} from "./repaired-direct-subtype-builds.mjs";
 import {repairedSubtypeVerifier} from "./repaired-direct-subtype-origin.mjs";
@@ -13,6 +13,9 @@ import {composerSignatureImage} from "./stock-composer-signature-callers.mjs";
 import {languageProofRustImage} from "./language-proof-rust-runtime.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),routes=["ordinary-source","reviewed-ir"];
 export const stockSubtypeControlPin="7705ad185621f033d5554236ff325491b79d83eefe966bf1ac60867dbed1e0ea";
+const repairedStockOrigin={run:49072932193,job:150950412244,attempt:1,log:"fb6cbb6685b997a010f4f1ad4b70784b5d852f4c5089dbb3edc1bd22b386ff30",uploads:{
+	"ordinary-source":{id:16659456934,bytes:206038417,digest:"sha256:3c1e6379072a3a7fec72a9b503b1570bbb0b1f64794d2a37eb770cebdaecd6a0"},
+	"reviewed-ir":{id:16659077967,bytes:206166146,digest:"sha256:d126102e90f6d191b383f174631f6b56d3f653d15ac848c833275c3c1f4edf8d"}}};
 export function checkStockSubtypeApp(h,stage,profile,r){
 	assert.equal(hash(h),subtypeHistoryPin);const {product}=stage;
 	assert.deepEqual([r.scope,r.stage,r.product,r.profile,r.rows.map(v=>v.route)],["stock-direct-subtype-applications",hash(stage),product,profile,routes]);
@@ -103,4 +106,9 @@ export function stockDirectSubtypePositions(history,controlRaw,repaired,existing
 	}
 	const ids=directSubtypeKeys(history,"native");assert.equal(new Set(ids).size,8);
 	for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);return ids;
+}
+export async function installedDirectSubtype(bytes,existing){
+	const raw=await bytes("direct-subtype-installs.json");assert.equal(sha256(raw),"59e03973ef4c0977c55ec58367ce330c8db69e05d4cedaa5e4c772e9b6d2767c");
+	const r=JSON.parse(raw);assert.deepEqual(r.stage.origin,repairedStockOrigin);
+	return stockDirectSubtypePositions(await originalDirectSubtype(),await bytes("direct-subtype-install-control.json"),r,existing);
 }
