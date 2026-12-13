@@ -1,7 +1,7 @@
 /** Reconcile both clean builds with the earlier ABI and the unmodified public Box client. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {checkWorkshopClient,checkWorkshopBuild} from "./repaired-workshop-hosts.mjs";
+import {checkWorkshopClient,checkWorkshopBuild,originalHostWorkshops} from "./repaired-workshop-hosts.mjs";
 import {stockNativeCompilers} from "./stock-native-compiler.mjs";
 import {nativeUnitImage} from "./repaired-native-unit-installs.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
@@ -33,4 +33,27 @@ export function checkStockWorkshops(old,control,producer,receipt){
 		const pair=receipt.pairs[i++];assert.deepEqual([pair.host,pair.route,pair.order],[host,route,order]);assert.ok(!Object.hasOwn(pair,"pass"));
 		for(const pass of passes)checkWorkshopClient(old,{pass,...pair});
 	}return old.positions;
+}
+
+const repairedOrigin={run:49078973320,job:150969411628,attempt:1,upload:16662010165,bytes:310082058,
+	digest:"sha256:2e3bd05dc712e13955b27a6e6b83b505cd8c7e56907ff03df0c98ada467fd4df",log:"7b061704f2c705735a2cc455501b57146584ddca4a395c504ae6051b5ca8abf6"};
+export function qualifyStockWorkshopReleases(old,build,control,producer,receipt,existing){
+	assert.equal(hash(build),old.parent);
+	assert.deepEqual([producer.product,producer.hosted],[workshopPackageProduct,repairedOrigin]);
+	const baseline=checkStockWorkshops(old,build,build,control),ids=checkStockWorkshops(old,build,producer,receipt);
+	assert.deepEqual(ids,baseline);
+	for(const [i,pair] of receipt.pairs.entries()){
+		const {trial,...spec}=pair,{trial:prior,...priorSpec}=control.pairs[i];assert.deepEqual(spec,priorSpec);
+		// Separate builds may embed different paths; each binary must itself survive relocation unchanged.
+		const {binaries,...outcome}=trial,{binaries:priorBinaries,...priorOutcome}=prior;assert.deepEqual(outcome,priorOutcome);
+	}
+	assert.equal(new Set(ids).size,8);for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);return ids;
+}
+export async function installedStockWorkshopCases(bytes,existing){
+	const old=await originalHostWorkshops();
+	const read=async(file,pin)=>{const raw=await bytes(file);assert.equal(sha256(raw),pin,file);return JSON.parse(raw);};
+	return qualifyStockWorkshopReleases(old,await read("../successor-c601940/workshop-build-hosted.json",old.parent),
+		await read("workshop-stock-install-control.json","15ae57bbf715faca5b72a7bcac415188a610bfece927410397b84b377ee894b7"),
+		await read("workshop-stock-producer.json","bd74681e55a5a4e2d585480a7a30b1fac1028e3ca4bfb6137838cfda1441cbb6"),
+		await read("workshop-stock-installs.json","a824cffa6f6d07f69645c4cd0af0d5478d0db2b74ac03e2f151724b12ef02cf1"),existing);
 }
