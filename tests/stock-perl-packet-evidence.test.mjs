@@ -5,7 +5,14 @@ import {sha256} from "../src/capsule/node.mjs";
 import {earlierPerlPackets} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 import {checkStockPacketApplication} from "../scripts/lib/stock-perl-packet-evidence.mjs";
 import {checkPacketPackageGraph} from "../scripts/lib/repaired-perl-packet-builds.mjs";
-import {checkPacketBatch,compareStockPacketInstalls,stockPacketControlPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
+import {checkPacketBatch,checkStockPacketOrigin,compareStockPacketInstalls,stockPacketControlPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
+test("the green repaired CPAN job binds the original upload and log to its exact suite and route",()=>{
+	const v={suite:"aliases",route:"ordinary-source",upload:{id:16667515676,bytes:52536120,digest:"sha256:19b2f87f7ad13759c67a902d01b1f97d9107f02e8ecd3aeccdc282db01010d3e"},
+		log:"f217ee2f3434309b3043127079acd15f788379f9437ff7dc72a71acabfa2c00f"};
+	checkStockPacketOrigin(v);
+	for(const change of [{route:"reviewed-ir"},{suite:"variants"},{log:"1".repeat(64)},{upload:{...v.upload,bytes:v.upload.bytes-1}}])
+		assert.throws(()=>checkStockPacketOrigin({...v,...change}));
+});
 test("stock packet clients must resolve both archives by component name and reuse the installed caller after the move",async()=>{
 	const read=p=>readFile(new URL("../"+p,import.meta.url)),old=await earlierPerlPackets(),ref=old.records.compounds["ordinary-source"];
 	const raw=await read("docs/evidence/package-repair-f3376a0/perl-packet-control-compounds-ordinary.json");

@@ -22,6 +22,18 @@ export const packetRoutes=Object.keys(perlPacketPins).flatMap(s=>packetSpec.grou
 export const stockPacketControlPin="c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6";
 export const repairedStockPacketOrigin={run:49087507029,job:150996308605};
 export const repairedStockPacketVerifier="f424f5d30a61da264d710b6a76855967d9b15843";
+const repairedUploads={
+	"compounds/ordinary-source":[16667455866,53553287,"8eb5cfbd121980b9ed5364e5b47f73c5e12c4fcedc2cb06b5f56d553e3061f3d"],
+	"compounds/reviewed-ir":[16667181649,54079038,"93aad932377ee1719ff8c840bc807809e12313a50286ff24903b6fe3c0f23d57"],
+	"aliases/ordinary-source":[16667515676,52536120,"19b2f87f7ad13759c67a902d01b1f97d9107f02e8ecd3aeccdc282db01010d3e"],
+	"aliases/reviewed-ir":[16667625208,52815076,"325898a37ad8eb31c0d623de455ea9537bced82c2d82280424b0fc6cd84d37f4"],
+	"variants/ordinary-source":[16667066971,52502073,"1a3bb34223fffed9523e9ba5e7b51eb5a6c4fcc6ce6463e2a79934ca0f481692"],
+	"variants/reviewed-ir":[16666528446,52675922,"85606a1c14cefd4afc3ed61c14b4f9b779f4060cbef791cf0121958336535465"]
+};
+export function checkStockPacketOrigin({suite,route,upload,log}){
+	const [id,bytes,sha]=repairedUploads[suite+"/"+route];
+	assert.deepEqual(upload,{id,bytes,digest:"sha256:"+sha});assert.equal(log,"f217ee2f3434309b3043127079acd15f788379f9437ff7dc72a71acabfa2c00f");
+}
 /** The stock installer checked each inventory against the payloads. CPAN bookkeeping files can be installation-specific. */
 export function compareStockPacketInstalls(control,installed){
 	assert.deepEqual([installed.suite,installed.route,installed.release,installed.entries,installed.image,installed.interpreters,installed.stock],
@@ -44,6 +56,7 @@ export async function checkPacketBatch(old,records,repair){
 		const common={tools:r.group.tools,log:r.log,interpreters:r.interpreters};if(shared)assert.deepEqual(common,shared);else shared=common;
 		(groups[suite]??={})[route]=hash(r.group);
 		if(repair){
+			checkStockPacketOrigin(r);
 			assert.notEqual(id,ref.upload.id);assert.equal(hash(r.cfg),configs[suite][packetSpec.groups.indexOf(route)]);
 			assert.equal(r.captures.length,2);const trials=["first","second"].map((p,i)=>({route,pass:p,capture:r.captures[i],release:r.release,clients:{perl:r.originals[p]}}));
 			checkRepairedPacketPair(suite,route,ref,r.group,trials,inputs,r.cfg,roots,verifier);
