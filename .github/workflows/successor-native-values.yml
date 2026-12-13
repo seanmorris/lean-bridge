@@ -21,6 +21,8 @@ jobs:
        github.event.ref == format('ci/vo1224-repaired-sites-pulse/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-journal/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-host-fields/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-host-worker-c/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-host-worker-cpp/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-scalar/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-subtype-field/{0}', github.sha) ||
@@ -59,6 +61,8 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-pulse/') && '["pulse"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-fields/') && '["host-fields"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-worker-c/') && '["host-worker-c"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-worker-cpp/') && '["host-worker-cpp"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-scalar/') && '["subtype-scalar"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-field/') && '["subtype-field"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-specializations/') && '["specializations"]' ||
@@ -120,6 +124,8 @@ jobs:
             /docs/evidence/successor-c601940/native-pulse-hosted.json
             /docs/evidence/successor-c601940/native-journal-hosted.json
             /docs/evidence/successor-c601940/native-host-fields-hosted.json
+            /docs/evidence/successor-c601940/native-host-worker-c-hosted.json
+            /docs/evidence/successor-c601940/native-host-worker-cpp-hosted.json
       - uses: actions/checkout@v6
         with:
           path: candidate
@@ -149,7 +155,9 @@ jobs:
             if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
             node ../verifier/scripts/qualify-successor-native-host-fields.mjs . --preflight "${args[@]}"
           elif [[ "$SUITE" == host-worker-* ]]; then
-            node ../verifier/scripts/qualify-successor-native-host-workers.mjs . --preflight "${SUITE#host-worker-}"
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-host-workers.mjs . --preflight "${SUITE#host-worker-}" "${args[@]}"
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
             args=()
             if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
@@ -184,7 +192,9 @@ jobs:
             if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
             node ../verifier/scripts/qualify-successor-native-host-fields.mjs . "$GITHUB_WORKSPACE/results" "${args[@]}"
           elif [[ "$SUITE" == host-worker-* ]]; then
-            node ../verifier/scripts/qualify-successor-native-host-workers.mjs . "$GITHUB_WORKSPACE/results" "${SUITE#host-worker-}"
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-native-host-workers.mjs . "$GITHUB_WORKSPACE/results" "${SUITE#host-worker-}" "${args[@]}"
           elif [[ "$SUITE" == pulse || "$SUITE" == journal ]]; then
             args=()
             if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
