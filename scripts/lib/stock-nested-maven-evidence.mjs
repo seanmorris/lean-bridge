@@ -9,6 +9,7 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 
 const repairVerifier="a1494b6fa536005f397466ef0665e14eb2a6930e";
 export const nestedMavenStockControl="a346af852fe6e4fea5d6d7b998f0e81ff93304350e80fd1b88c4a94612af9cec";
+export const nestedMavenStockInstalls="6dd74edbfc170525d411c9e588a05eb91455af1bf47841a145e67aab6ee4326a";
 const repairedUploads={
 	"ordinary-full":[16665369961,52408457,"4adf86ca6d8d830186f3d59cd39590d7478cfa25725dc3978b0a70aa9f96ca23"],
 	"ordinary-result-only":[16665849738,51726814,"001f25fd90a8e0b5d3f08b0b9869590a70c06da3c73a6de4a827d44f3d653ab2"],
@@ -16,6 +17,18 @@ const repairedUploads={
 	"reviewed-result-only":[16666995266,51798564,"f5800d7d0f8261bc66497be1637016df69facb840f3307cf9422e42f8a4d402d"]
 };
 const hex=v=>assert.match(v,/^[0-9a-f]{64}$/u);
+export async function qualifyStockNestedMaven(control,repaired,occupied){
+	assert.deepEqual([hash(control),hash(repaired)],[nestedMavenStockControl,nestedMavenStockInstalls]);
+	for(const [batch,product] of [[control,corpusCandidate],[repaired,workshopPackageProduct]]){
+		assert.deepEqual([batch.scope,batch.product],["stock-installed-nested-maven-applications",product]);
+		assert.ok(batch.routes.every(r=>r.product===product));
+	}
+	const all=await checkStockNestedMavenRoutes(repaired.routes,true,control.routes);
+	assert.deepEqual(control.sites,all);assert.deepEqual(repaired.sites,all);
+	const added=all.filter(k=>!k.includes("/fin/"));
+	for(const k of all)assert.equal(occupied.has(k),!added.includes(k),k);
+	assert.equal(added.length,16);return added;
+}
 export async function checkStockNestedMavenRoutes(records,repair,prior=null){
 	assert.deepEqual(records.map(r=>r.route+"-"+r.mode),nestedMavenRoutes);
 	if(repair)await checkStockNestedMavenRoutes(prior,false);

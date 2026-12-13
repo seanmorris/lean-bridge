@@ -1364,6 +1364,8 @@ node scripts/reinstall-nested-maven.mjs --control "$ORIGINAL_PRODUCT" "$EMPTY_RE
 
 The [eight historical Maven installs](nested-maven-stock-controls.json) resolved only the application coordinate and exercised the original Java and Kotlin callers before and after relocation. The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49090057693/job/151004311467) passed and retained four separate uploads. Use `--repair "$REPAIRED_CHECKOUT" "$EMPTY_RECEIPT_DIR" ordinary-full 49090057693 151004311467` for a repaired route. Once all four complete, run `node scripts/archive-stock-nested-maven.mjs --repair "$EMPTY_RECEIPT_DIR" "$NEW_RECEIPT"` to compare the two sets of applications.
 
+The [repaired installations](nested-maven-stock-installs.json) reproduced the historical callers’ outputs with only the published coordinate in each consumer POM. Across Java and Kotlin and both author routes, the callers verify four properties: a checked record works as an argument, return value and nested field, and the proof field is erased. These add 16 distinct cases. The four bounded-number fields in the same packages were already verified and do not count again.
+
 The verifier reopens the exact JAR and POM, checks the public constructors with `javap`, and checks the recorded Java and Kotlin programs and field observations. The installer then resolves the component separately for Java and Kotlin, compiles the unchanged callers against that classpath, removes their sources, and executes each in the isolated JRE before and after moving the application. Append `--inspect-only` to examine the hosted evidence without claiming a fresh install.
 
 ## Java and Kotlin host workers

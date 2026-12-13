@@ -1,0 +1,772 @@
+{
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": [
+    {
+      "baseline": "70b21f4911688276c6f5d94304d34ff092c74763e945240194365877c978698b",
+      "captures": [
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "ec5195073fe7556076f6e7c9dea974f45425bcb7895dfd3dce373d8209c33fb2",
+          "binding": "9ba32d1630e360547cc93083a2dd43bc327260eb875c2263ff70c686c521f41f",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "8d2d3fd0c43353f4f79fdfcc231ad379ca7a4a17c37c1d03435ac52a354adda1",
+          "config": "5f1c3d58b93dab2e93401968b93e0b62d7fb96bc014bb0c4b26cd3aaba4232e2",
+          "mode": "full",
+          "model": "d5d3127f8b2f2724ecaf8dc64e06547ad4243dc9847951e419ced195eefad7b2",
+          "output": "24f2d512268f22ead53d68d63d029c3f475d31de869c675956fa43cd50c3424f",
+          "pass": "first",
+          "receipt": "9e1266333cad616892d981ee4ffa2116d846e611158c20932ca5aa2ba642fe8d",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "ed7d5f99c3897fb86e280bcda2fc3129bb4064c9b2339f322dfc2c73c6163a27"
+        },
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "3a72da5ddb2b47c3ddc75ecb5767bf39be51d515cae6d6a4d91452d1d898c769",
+          "binding": "9ba32d1630e360547cc93083a2dd43bc327260eb875c2263ff70c686c521f41f",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "8d2d3fd0c43353f4f79fdfcc231ad379ca7a4a17c37c1d03435ac52a354adda1",
+          "config": "5f1c3d58b93dab2e93401968b93e0b62d7fb96bc014bb0c4b26cd3aaba4232e2",
+          "mode": "full",
+          "model": "d5d3127f8b2f2724ecaf8dc64e06547ad4243dc9847951e419ced195eefad7b2",
+          "output": "1e4a760285c8631cdb65662e08ffac5ee3132133d3a1ad9fb2edce935b074290",
+          "pass": "second",
+          "receipt": "9e1266333cad616892d981ee4ffa2116d846e611158c20932ca5aa2ba642fe8d",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "ed7d5f99c3897fb86e280bcda2fc3129bb4064c9b2339f322dfc2c73c6163a27"
+        }
+      ],
+      "checked": {
+        "build": {
+          "archives": {
+            "archives/nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1",
+            "archives/nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "bindingIrSha256": "9ba32d1630e360547cc93083a2dd43bc327260eb875c2263ff70c686c521f41f",
+          "compiledSha256": "8d2d3fd0c43353f4f79fdfcc231ad379ca7a4a17c37c1d03435ac52a354adda1",
+          "modelSha256": "d5d3127f8b2f2724ecaf8dc64e06547ad4243dc9847951e419ced195eefad7b2",
+          "receiptSha256": "9e1266333cad616892d981ee4ffa2116d846e611158c20932ca5aa2ba642fe8d"
+        },
+        "callers": {
+          "java": {
+            "api": "464230cf781e03062962b58814da0b19964b0006ce486bd4fd073914affc7486",
+            "classpath": "8ed7ff19f90dc20386cfad0084913a17c1c5d7105036fc47951829ea05be42af",
+            "counts": {
+              "checks": 3924,
+              "hostRejections": 7,
+              "recoveries": 528,
+              "rejections": 524,
+              "rounds": 256,
+              "snapshots": 1054,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/parameter",
+              "checked-record/result",
+              "checked-record/field",
+              "fin/field",
+              "proof/field"
+            ],
+            "source": "1a707c6f336c55908b17b81458b946ea078107f95c2431e2df95faa1a63d8df7"
+          },
+          "kotlin": {
+            "api": "8bf1ee435312eae9ba662436dce3b2aba493eb5ede9d2bbbbc77101941f2a79f",
+            "classpath": "6c967d8bca64fd98b8a87d3e4dd34e4e79b7b307fb5d368f815d73cc3330be70",
+            "counts": {
+              "checks": 3924,
+              "hostRejections": 7,
+              "recoveries": 528,
+              "rejections": 524,
+              "rounds": 256,
+              "snapshots": 1054,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/parameter",
+              "checked-record/result",
+              "checked-record/field",
+              "fin/field",
+              "proof/field"
+            ],
+            "source": "1ad53393117b754ac42aebfa5c0aba09e9f7e160b40ea400860e875ccdd17416"
+          }
+        },
+        "counts": {
+          "checks": 23544,
+          "executions": 6,
+          "hostRejections": 42,
+          "recoveries": 3168,
+          "rejections": 3144,
+          "snapshots": 6324
+        },
+        "mode": "full",
+        "report": "508220eb0df66804849e97335b5fce8d14762c334eceb59e241d73bdbcb9d2eb",
+        "route": "ordinary",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "tap": "568379b5a3346b3d46de59bc66c49b4a018ecc1cbc41b2d3547a74ae3be6859e",
+        "test": "95bdf280e4bc6505c62679efe97d5eae942336ae4e45fc669928d200f5544f43",
+        "tools": "badf6ec2a5ccc97070f0efe0a04884f7bb481ae73bc8d6f286d83d54e79fae22",
+        "verification": "bfd8dd35caf4e2993ab6955e8147cea004ed9326759fdffa834cf78827da1f54"
+      },
+      "clients": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "1a707c6f336c55908b17b81458b946ea078107f95c2431e2df95faa1a63d8df7"
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "1ad53393117b754ac42aebfa5c0aba09e9f7e160b40ea400860e875ccdd17416"
+        }
+      },
+      "comparison": "449980cc8b8a2f85389e8d08a7166386835a6581e224014656b1b56bda1a8cbd",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 52408457,
+        "digest": "sha256:4adf86ca6d8d830186f3d59cd39590d7478cfa25725dc3978b0a70aa9f96ca23",
+        "job": 151004311467,
+        "log": "97c901eef392bce38756041efd939ecb49b0e65c674cf7e350522b36e10ba2fa",
+        "run": 49090057693,
+        "upload": 16665369961
+      },
+      "mode": "full",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "route": "ordinary",
+      "scope": "stock-installed-nested-maven",
+      "verifier": "a1494b6fa536005f397466ef0665e14eb2a6930e"
+    },
+    {
+      "baseline": "e01015997837a184e3206a2d2b6e5e426f7338371a28b3537bbd3210b88f8e2d",
+      "captures": [
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "994fe9f3a0ed3742753a0e063db9676143ffa66e27c907963a7a92d1e7489590",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "203c975f82c92cae1764dad74f610bd709271a077ed534df63a3531bc09e2ea0",
+          "binding": "44adc75b5156f2413d93ffb11df4980ba2ff188c50c56333ee4c042423fb1c2b",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "deb2abcf71079e31e01e3a6b5bf7c16d3739482d6143ad8f1e85831ac74bda11",
+          "config": "f2cad52b13f87d6e14b54ed89fa51da363c2139e056a392303f04e19c0813723",
+          "mode": "result-only",
+          "model": "d2ef0d9eeeb13256fd4eb1cf2b6c52cc5dd37c58106ad90128c26f918d026c92",
+          "output": "e62696689f2231ae8fd861726e67fab85c1dd813a11172d2d06e3c77d84434c8",
+          "pass": "first",
+          "receipt": "7937bb1ffd0e5e7d558de12e83f09f36d69124218f8443937e3351784fafb0e2",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "65e183a621aea210236de1ffff210ed80f2d58c4c6499a9869304bc653e76b5e"
+        },
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "994fe9f3a0ed3742753a0e063db9676143ffa66e27c907963a7a92d1e7489590",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "c0aec31f93314d2ee21e8af96700af340c7b630090f9c3598a6bfe2e6ca5b712",
+          "binding": "44adc75b5156f2413d93ffb11df4980ba2ff188c50c56333ee4c042423fb1c2b",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "deb2abcf71079e31e01e3a6b5bf7c16d3739482d6143ad8f1e85831ac74bda11",
+          "config": "f2cad52b13f87d6e14b54ed89fa51da363c2139e056a392303f04e19c0813723",
+          "mode": "result-only",
+          "model": "d2ef0d9eeeb13256fd4eb1cf2b6c52cc5dd37c58106ad90128c26f918d026c92",
+          "output": "81e5978520c9e85ba2a68100b3f54a1cf5fe161feaf3f2a07e212cc9c9ca4953",
+          "pass": "second",
+          "receipt": "7937bb1ffd0e5e7d558de12e83f09f36d69124218f8443937e3351784fafb0e2",
+          "review": null,
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "65e183a621aea210236de1ffff210ed80f2d58c4c6499a9869304bc653e76b5e"
+        }
+      ],
+      "checked": {
+        "build": {
+          "archives": {
+            "archives/nestedcheckedrecords-1.0.0.jar": "994fe9f3a0ed3742753a0e063db9676143ffa66e27c907963a7a92d1e7489590",
+            "archives/nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "bindingIrSha256": "44adc75b5156f2413d93ffb11df4980ba2ff188c50c56333ee4c042423fb1c2b",
+          "compiledSha256": "deb2abcf71079e31e01e3a6b5bf7c16d3739482d6143ad8f1e85831ac74bda11",
+          "modelSha256": "d2ef0d9eeeb13256fd4eb1cf2b6c52cc5dd37c58106ad90128c26f918d026c92",
+          "receiptSha256": "7937bb1ffd0e5e7d558de12e83f09f36d69124218f8443937e3351784fafb0e2"
+        },
+        "callers": {
+          "java": {
+            "api": "464230cf781e03062962b58814da0b19964b0006ce486bd4fd073914affc7486",
+            "classpath": "b6c0c4955b283bcf912487924faaaaab35b7b8709a6b56452f82ae784a021922",
+            "counts": {
+              "checks": 1290,
+              "hostRejections": 4,
+              "recoveries": 1,
+              "rejections": 0,
+              "rounds": 256,
+              "snapshots": 1,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/result"
+            ],
+            "source": "a7e181154e90efa3e36a500f382392db2595a459978a9310ced7a0ef3ffd9681"
+          },
+          "kotlin": {
+            "api": "8bf1ee435312eae9ba662436dce3b2aba493eb5ede9d2bbbbc77101941f2a79f",
+            "classpath": "087b4b0e9da90484af597ca42fd593bfe99522c027efd3672cc82a7f6a13fdc6",
+            "counts": {
+              "checks": 1290,
+              "hostRejections": 4,
+              "recoveries": 1,
+              "rejections": 0,
+              "rounds": 256,
+              "snapshots": 1,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/result"
+            ],
+            "source": "d62bf391b30febf9b5714422e1751bfda2c7242c2d7a22c195c7a360852c9079"
+          }
+        },
+        "counts": {
+          "checks": 7740,
+          "executions": 6,
+          "hostRejections": 24,
+          "recoveries": 6,
+          "rejections": 0,
+          "snapshots": 6
+        },
+        "mode": "result-only",
+        "report": "55e4bcf3b3c1866550ee5d0dcfcd4ce47d7569042ae70ed13599ff823c390540",
+        "route": "ordinary",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "tap": "ffd30647d8e41e560f661daed94cef85ba84eb6a50164dbb0d40e786e2e4dce2",
+        "test": "95bdf280e4bc6505c62679efe97d5eae942336ae4e45fc669928d200f5544f43",
+        "tools": "badf6ec2a5ccc97070f0efe0a04884f7bb481ae73bc8d6f286d83d54e79fae22",
+        "verification": "9efa09eb6f1f3b9691cad5971870445234b29d5a9c26c23fd472e531641a8ae5"
+      },
+      "clients": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "994fe9f3a0ed3742753a0e063db9676143ffa66e27c907963a7a92d1e7489590"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "a7e181154e90efa3e36a500f382392db2595a459978a9310ced7a0ef3ffd9681"
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "994fe9f3a0ed3742753a0e063db9676143ffa66e27c907963a7a92d1e7489590"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "d62bf391b30febf9b5714422e1751bfda2c7242c2d7a22c195c7a360852c9079"
+        }
+      },
+      "comparison": "71c2f4636450de64c77f30a2faa6ba2f6e71aa629ee4bc13b4b29a33b4d4ac5a",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 51726814,
+        "digest": "sha256:001f25fd90a8e0b5d3f08b0b9869590a70c06da3c73a6de4a827d44f3d653ab2",
+        "job": 151004311467,
+        "log": "97c901eef392bce38756041efd939ecb49b0e65c674cf7e350522b36e10ba2fa",
+        "run": 49090057693,
+        "upload": 16665849738
+      },
+      "mode": "result-only",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "route": "ordinary",
+      "scope": "stock-installed-nested-maven",
+      "verifier": "a1494b6fa536005f397466ef0665e14eb2a6930e"
+    },
+    {
+      "baseline": "250a053f67dfffe968e193e6ba1dac464876975382eb0c7fc91bfce904ce9aca",
+      "captures": [
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "55086044105e0cc98c29413901de049b1a7e354259b7f804177036ef515b1b66",
+          "binding": "bcd3eac13296d660393518e0023a0ebd01ed5d1441066a50c9c1edd1160ec206",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "a2a3efebb84b783a9d3d270dda4ee42d005910d87b1d97a7be192db440f2e5a3",
+          "config": "7b6f353bfff53ca5dab90c6725e5e8848cb1f6b8add6e68be4744afc6d1aca03",
+          "mode": "full",
+          "model": "ade5645c8fec62cac745d72287a92e26712b36040c4cb4d0aac15a1325aa99c2",
+          "output": "96d691b0c361a13ea42f9cd2816c04d3d53a67c1b4f0c43f5b18c8cd0cd1a035",
+          "pass": "first",
+          "receipt": "6a0fe4f1c51fcfda2760c49144bbf4cf82841e66fa9fcec5311ce31ff5cf9c12",
+          "review": "b0248d93b1a3285cade075a4abaae2ad94f6b10e4c7a88bfc68f812de13cc3c0",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "408bdf9b8d1f294cfd2c5338f2f914a086610ea3a834f2c0a711e492fffe35d8"
+        },
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "31f6e31bef9a547847a1df597c66022bdbab749e0e52cf9807237650d55f8bd6",
+          "binding": "bcd3eac13296d660393518e0023a0ebd01ed5d1441066a50c9c1edd1160ec206",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "a2a3efebb84b783a9d3d270dda4ee42d005910d87b1d97a7be192db440f2e5a3",
+          "config": "7b6f353bfff53ca5dab90c6725e5e8848cb1f6b8add6e68be4744afc6d1aca03",
+          "mode": "full",
+          "model": "ade5645c8fec62cac745d72287a92e26712b36040c4cb4d0aac15a1325aa99c2",
+          "output": "a83e1992bb8ad0682fef555095d7811615a37b0e0714158c474d2e544cbb29e3",
+          "pass": "second",
+          "receipt": "6a0fe4f1c51fcfda2760c49144bbf4cf82841e66fa9fcec5311ce31ff5cf9c12",
+          "review": "b0248d93b1a3285cade075a4abaae2ad94f6b10e4c7a88bfc68f812de13cc3c0",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "408bdf9b8d1f294cfd2c5338f2f914a086610ea3a834f2c0a711e492fffe35d8"
+        }
+      ],
+      "checked": {
+        "build": {
+          "archives": {
+            "archives/nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d",
+            "archives/nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "bindingIrSha256": "bcd3eac13296d660393518e0023a0ebd01ed5d1441066a50c9c1edd1160ec206",
+          "compiledSha256": "a2a3efebb84b783a9d3d270dda4ee42d005910d87b1d97a7be192db440f2e5a3",
+          "modelSha256": "ade5645c8fec62cac745d72287a92e26712b36040c4cb4d0aac15a1325aa99c2",
+          "receiptSha256": "6a0fe4f1c51fcfda2760c49144bbf4cf82841e66fa9fcec5311ce31ff5cf9c12"
+        },
+        "callers": {
+          "java": {
+            "api": "464230cf781e03062962b58814da0b19964b0006ce486bd4fd073914affc7486",
+            "classpath": "02fd1043061690abf732803c21bf691f71c2e6f02ac3f62495e0b09ed0c8ed03",
+            "counts": {
+              "checks": 3924,
+              "hostRejections": 7,
+              "recoveries": 528,
+              "rejections": 524,
+              "rounds": 256,
+              "snapshots": 1054,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/parameter",
+              "checked-record/result",
+              "checked-record/field",
+              "fin/field",
+              "proof/field"
+            ],
+            "source": "295fb10de0028e2cb42a03cecd788b0cee3ff6660586bed4cbf344f38297da03"
+          },
+          "kotlin": {
+            "api": "8bf1ee435312eae9ba662436dce3b2aba493eb5ede9d2bbbbc77101941f2a79f",
+            "classpath": "2ce39ff5f431962df03edac01e4300d312aae4f512c91c79eecbaaa408910866",
+            "counts": {
+              "checks": 3924,
+              "hostRejections": 7,
+              "recoveries": 528,
+              "rejections": 524,
+              "rounds": 256,
+              "snapshots": 1054,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/parameter",
+              "checked-record/result",
+              "checked-record/field",
+              "fin/field",
+              "proof/field"
+            ],
+            "source": "abcba4ef52a1d4dfaa3c5e6c9558781fb197783d585fe48d23eb956f14af377d"
+          }
+        },
+        "counts": {
+          "checks": 23544,
+          "executions": 6,
+          "hostRejections": 42,
+          "recoveries": 3168,
+          "rejections": 3144,
+          "snapshots": 6324
+        },
+        "mode": "full",
+        "report": "14852c9c138909528eab4f900076d9e44a265a8b7b5f641e00eb525f4e98866d",
+        "route": "reviewed",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "tap": "03fb315c0746bf64681045e82335ffe65ec66f73e868b2522b304470138a5cb4",
+        "test": "95bdf280e4bc6505c62679efe97d5eae942336ae4e45fc669928d200f5544f43",
+        "tools": "badf6ec2a5ccc97070f0efe0a04884f7bb481ae73bc8d6f286d83d54e79fae22",
+        "verification": "369a2c2ee704157c03084f950de8eabbe511ebdaa64f3aaec7f5ff19240b7947"
+      },
+      "clients": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "295fb10de0028e2cb42a03cecd788b0cee3ff6660586bed4cbf344f38297da03"
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":3924,\"rejections\":524,\"hostRejections\":7,\"recoveries\":528,\"snapshots\":1054,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "abcba4ef52a1d4dfaa3c5e6c9558781fb197783d585fe48d23eb956f14af377d"
+        }
+      },
+      "comparison": "419ddf316a2540f314ad22d45e71ba4c24f11afed77301f86b348f24e8f9affd",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 52706195,
+        "digest": "sha256:c544e0693278d14c35348c04b1ec0a7adbc6dc53754927fdbcc830cc272c5b69",
+        "job": 151004311467,
+        "log": "97c901eef392bce38756041efd939ecb49b0e65c674cf7e350522b36e10ba2fa",
+        "run": 49090057693,
+        "upload": 16666490560
+      },
+      "mode": "full",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "route": "reviewed",
+      "scope": "stock-installed-nested-maven",
+      "verifier": "a1494b6fa536005f397466ef0665e14eb2a6930e"
+    },
+    {
+      "baseline": "8ae1243acce8508bee1e4c04eb133ce542fc635a4798043cde05b6a49b838dad",
+      "captures": [
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "67e85103d007442c8b346c61749c234f839b880649f675768db6ce35e2deecd7",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "ab65f8a3d8ffc0a10d88ac685662d328afe46ebbfc60060d3d54ebb3d0f471de",
+          "binding": "59712e531f921d9c01d0f97fb08ca3489acc8c7fa29d696fa300d62a8ffaede9",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "405eb9a2f580e3393cb5147440da8445422f4a14444c938ac9f1952b8d6d45ab",
+          "config": "7b6f353bfff53ca5dab90c6725e5e8848cb1f6b8add6e68be4744afc6d1aca03",
+          "mode": "result-only",
+          "model": "d30de06f5c8d82e9a0bbafd16402a582cdd2de8af87c9c44848667bab8695606",
+          "output": "ade4e8b89d07272f7e7dd1d69e8c3e20a2adb1459e7fca983304ecf3fa10e8f8",
+          "pass": "first",
+          "receipt": "9ffeb7809639f5c6656caf95c5b2ab93354e4a91be1da56002d5e59836edce65",
+          "review": "ed9473d92c605f378c8b1af7bb07a6b450d824aadfcf67935f4d65fbf956c9a0",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "13a9b892e801e93edb6c4f3ec22def6fae6ee04f6d1d03bc24275f318562f0bb"
+        },
+        {
+          "archives": {
+            "nestedcheckedrecords-1.0.0.jar": "67e85103d007442c8b346c61749c234f839b880649f675768db6ce35e2deecd7",
+            "nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "author": "904bb953ba2d8f4a0446bd02af19711878dc6d4c1b9d637743a563c44e0321d5",
+          "binding": "59712e531f921d9c01d0f97fb08ca3489acc8c7fa29d696fa300d62a8ffaede9",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "compiled": "405eb9a2f580e3393cb5147440da8445422f4a14444c938ac9f1952b8d6d45ab",
+          "config": "7b6f353bfff53ca5dab90c6725e5e8848cb1f6b8add6e68be4744afc6d1aca03",
+          "mode": "result-only",
+          "model": "d30de06f5c8d82e9a0bbafd16402a582cdd2de8af87c9c44848667bab8695606",
+          "output": "1e1d607d23598f2ab2f6718a04c9ff0bb7c44e27b3a016fe2fdd1f417dc8c73c",
+          "pass": "second",
+          "receipt": "9ffeb7809639f5c6656caf95c5b2ab93354e4a91be1da56002d5e59836edce65",
+          "review": "ed9473d92c605f378c8b1af7bb07a6b450d824aadfcf67935f4d65fbf956c9a0",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "13a9b892e801e93edb6c4f3ec22def6fae6ee04f6d1d03bc24275f318562f0bb"
+        }
+      ],
+      "checked": {
+        "build": {
+          "archives": {
+            "archives/nestedcheckedrecords-1.0.0.jar": "67e85103d007442c8b346c61749c234f839b880649f675768db6ce35e2deecd7",
+            "archives/nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+          },
+          "bindingIrSha256": "59712e531f921d9c01d0f97fb08ca3489acc8c7fa29d696fa300d62a8ffaede9",
+          "compiledSha256": "405eb9a2f580e3393cb5147440da8445422f4a14444c938ac9f1952b8d6d45ab",
+          "modelSha256": "d30de06f5c8d82e9a0bbafd16402a582cdd2de8af87c9c44848667bab8695606",
+          "receiptSha256": "9ffeb7809639f5c6656caf95c5b2ab93354e4a91be1da56002d5e59836edce65"
+        },
+        "callers": {
+          "java": {
+            "api": "464230cf781e03062962b58814da0b19964b0006ce486bd4fd073914affc7486",
+            "classpath": "14164aa525fed7abb5f4881c97cc4139cca717284f19925ec4f0c9ab1ffddb82",
+            "counts": {
+              "checks": 1290,
+              "hostRejections": 4,
+              "recoveries": 1,
+              "rejections": 0,
+              "rounds": 256,
+              "snapshots": 1,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/result"
+            ],
+            "source": "4f8c4d4757360862acda8febf97fda81cd495a06aa9b242bfb07f5ce726ae78e"
+          },
+          "kotlin": {
+            "api": "8bf1ee435312eae9ba662436dce3b2aba493eb5ede9d2bbbbc77101941f2a79f",
+            "classpath": "cf2241da66f370d83ac8879b2dd5e064464d9cc3c293e9652baa7763b5b615ce",
+            "counts": {
+              "checks": 1290,
+              "hostRejections": 4,
+              "recoveries": 1,
+              "rejections": 0,
+              "rounds": 256,
+              "snapshots": 1,
+              "wordBits": 64
+            },
+            "positions": [
+              "checked-record/result"
+            ],
+            "source": "bde9cf1990198d1b9d2ef6518c712cc29a733cb1c199402c2d7fa21f0b758311"
+          }
+        },
+        "counts": {
+          "checks": 7740,
+          "executions": 6,
+          "hostRejections": 24,
+          "recoveries": 6,
+          "rejections": 0,
+          "snapshots": 6
+        },
+        "mode": "result-only",
+        "report": "68201d5f40134e16db0030def89aa4c21bcfb2f8b2e3026063ef4f0244976d3d",
+        "route": "reviewed",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "tap": "c1d657ea2291f8c63b1f72f3d969ad26a4fc00825ac2d2a0f29909e333e61f7c",
+        "test": "95bdf280e4bc6505c62679efe97d5eae942336ae4e45fc669928d200f5544f43",
+        "tools": "badf6ec2a5ccc97070f0efe0a04884f7bb481ae73bc8d6f286d83d54e79fae22",
+        "verification": "e4278d8aba598863cf9ac46355bd963ef4ab7e522c2571e207118d2de01f35eb"
+      },
+      "clients": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "67e85103d007442c8b346c61749c234f839b880649f675768db6ce35e2deecd7"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "4f8c4d4757360862acda8febf97fda81cd495a06aa9b242bfb07f5ce726ae78e"
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "relocated": "{\"checks\":1290,\"rejections\":0,\"hostRejections\":4,\"recoveries\":1,\"snapshots\":1,\"rounds\":256,\"wordBits\":64}\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "67e85103d007442c8b346c61749c234f839b880649f675768db6ce35e2deecd7"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "bde9cf1990198d1b9d2ef6518c712cc29a733cb1c199402c2d7fa21f0b758311"
+        }
+      },
+      "comparison": "89c87225ffbae0999baae8d51d65a5db78a21a24f5e509f4a80ae3df3b5aef9d",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 51798564,
+        "digest": "sha256:f5800d7d0f8261bc66497be1637016df69facb840f3307cf9422e42f8a4d402d",
+        "job": 151004311467,
+        "log": "97c901eef392bce38756041efd939ecb49b0e65c674cf7e350522b36e10ba2fa",
+        "run": 49090057693,
+        "upload": 16666995266
+      },
+      "mode": "result-only",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "route": "reviewed",
+      "scope": "stock-installed-nested-maven",
+      "verifier": "a1494b6fa536005f397466ef0665e14eb2a6930e"
+    }
+  ],
+  "scope": "stock-installed-nested-maven-applications",
+  "sites": [
+    "java/checked-record/ordinary-source/field",
+    "java/checked-record/ordinary-source/parameter",
+    "java/checked-record/ordinary-source/result",
+    "java/checked-record/reviewed-ir/field",
+    "java/checked-record/reviewed-ir/parameter",
+    "java/checked-record/reviewed-ir/result",
+    "java/fin/ordinary-source/field",
+    "java/fin/reviewed-ir/field",
+    "java/proof/ordinary-source/field",
+    "java/proof/reviewed-ir/field",
+    "kotlin/checked-record/ordinary-source/field",
+    "kotlin/checked-record/ordinary-source/parameter",
+    "kotlin/checked-record/ordinary-source/result",
+    "kotlin/checked-record/reviewed-ir/field",
+    "kotlin/checked-record/reviewed-ir/parameter",
+    "kotlin/checked-record/reviewed-ir/result",
+    "kotlin/fin/ordinary-source/field",
+    "kotlin/fin/reviewed-ir/field",
+    "kotlin/proof/ordinary-source/field",
+    "kotlin/proof/reviewed-ir/field"
+  ]
+}
