@@ -11,6 +11,7 @@ import {repairedWorkerInstalls,installedPairedWorkerPositions} from "./lib/repai
 import {installedStockWorkshopCases} from "./lib/stock-workshop-evidence.mjs";
 import {installedStockVariantFields} from "./lib/stock-variant-evidence.mjs";
 import {installedStockPerlFin} from "./lib/stock-perl-fin-evidence.mjs";
+import {installedStockPerlPackets} from "./lib/stock-perl-packet-batch.mjs";
 import {installedRepairedPulls} from "./lib/repaired-zend-pulls-installs.mjs";
 import {qualifyStockNestedMaven} from "./lib/stock-nested-maven-evidence.mjs";
 import {installedOptionReplyCases} from "./lib/stock-option-reply-installs.mjs";
@@ -284,6 +285,7 @@ for(const host of Object.keys(repairedWorkerInstalls))current.push(...await inst
 current.push(...await installedStockWorkshopCases(bytes,new Set(current)));
 current.push(...await installedStockVariantFields(bytes,new Set(current)));
 current.push(...await installedStockPerlFin(bytes,new Set(current)));
+current.push(...await installedStockPerlPackets(bytes,new Set(current)));
 current.push(...await installedRepairedPulls(bytes,new Set(current)));
 current.push(...await qualifyStockNestedMaven(JSON.parse(await bytes("nested-maven-stock-controls.json")),JSON.parse(await bytes("nested-maven-stock-installs.json")),new Set(current)));
 current.push(...await installedOptionReplyCases(bytes,new Set(current)));

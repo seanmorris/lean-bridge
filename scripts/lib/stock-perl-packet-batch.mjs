@@ -7,7 +7,7 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {packetOrigin,packetSpec} from "./candidate-perl-packet-replay.mjs";
 import {perlPacketPins} from "./candidate-perl-packet-fields.mjs";
 import {perlPacketReceiptKeys} from "./candidate-perl-packet-receipt.mjs";
-import {checkRepairedPacketPair,repairedPacketSources} from "./repaired-perl-packet-builds.mjs";
+import {checkRepairedPacketPair,earlierPerlPackets,repairedPacketSources} from "./repaired-perl-packet-builds.mjs";
 import {checkStockPacketApplication} from "./stock-perl-packet-evidence.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
@@ -20,6 +20,7 @@ export function unpackStockPerlPackets(raw,digest){
 }
 export const packetRoutes=Object.keys(perlPacketPins).flatMap(s=>packetSpec.groups.map(r=>[s,r]));
 export const stockPacketControlPin="c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6";
+export const stockPacketRepairPin="a5f581c94fcf6f6f4d553ac0399821c14c8fd891bb555525c06ae9ee60726243";
 export const repairedStockPacketOrigin={run:49087507029,job:150996308605};
 export const repairedStockPacketVerifier="f424f5d30a61da264d710b6a76855967d9b15843";
 const repairedUploads={
@@ -77,4 +78,9 @@ export async function qualifyStockPerlPackets(old,control,installed,occupied){
 	assert.equal(ids.length,new Set(ids).size);
 	for(const id of ids)assert.ok(!occupied.has(id),"CPAN field already credited: "+id);
 	return ids;
+}
+export async function installedStockPerlPackets(bytes,occupied){
+	const c=unpackStockPerlPackets(await bytes("perl-packet-stock-control.json.gz"),stockPacketControlPin);
+	const r=unpackStockPerlPackets(await bytes("perl-packet-stock-installs.json.gz"),stockPacketRepairPin);
+	return qualifyStockPerlPackets(await earlierPerlPackets(),c,r,occupied);
 }

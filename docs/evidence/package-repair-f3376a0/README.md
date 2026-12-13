@@ -615,6 +615,8 @@ Read the complete record with `gzip -dc perl-packet-stock-control.json.gz`. To v
 node scripts/archive-stock-perl-packets.mjs --control "$CONTROL_RECEIPTS" "$CONTROL_RECEIPTS/control.json.gz"
 ```
 
+The [repaired stock installs](perl-packet-stock-installs.json.gz) qualify **ten field cases**: alias, list, result, tuple and variant on each authoring route. All 48 installs matched the control’s dependency resolution, loaded XS libraries and original and boundary outputs before and after relocation. Each repaired upload is pinned separately, so one route cannot stand in for another.
+
 ## Recursive callbacks in Perl
 
 The [historical CPAN control](perl-recursive-install-control.json) uses the [original two-route release](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043). The application asks stock `cpanm` for `LeanBridge::Recursive`; the installer selects `LeanBridge::Runtime` from the closed mirror. Perl 5.36.3 and 5.38.2 each ran threaded and unthreaded, with both prebuilt XS and XS built at install time. All 16 installations ran the original program before and after relocation: 206 checks per threaded invocation, 204 per unthreaded invocation. Rebuilding XS does not rebuild Lean. This receipt is the comparison control, not evidence that the repaired release passed.

@@ -5,7 +5,19 @@ import {sha256} from "../src/capsule/node.mjs";
 import {earlierPerlPackets} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 import {checkStockPacketApplication} from "../scripts/lib/stock-perl-packet-evidence.mjs";
 import {checkPacketPackageGraph} from "../scripts/lib/repaired-perl-packet-builds.mjs";
-import {checkPacketBatch,checkStockPacketOrigin,compareStockPacketInstalls,qualifyStockPerlPackets,stockPacketControlPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
+import {checkPacketBatch,checkStockPacketOrigin,compareStockPacketInstalls,qualifyStockPerlPackets,stockPacketControlPin,stockPacketRepairPin,unpackStockPerlPackets} from "../scripts/lib/stock-perl-packet-batch.mjs";
+test("48 independent repaired CPAN installs qualify ten unique public field positions, never a position twice",async()=>{
+	const load=async(id,pin)=>unpackStockPerlPackets(await readFile(new URL("../docs/evidence/package-repair-f3376a0/perl-packet-stock-"+id+".json.gz",import.meta.url)),pin);
+	const c=await load("control",stockPacketControlPin),r=await load("installs",stockPacketRepairPin),old=await earlierPerlPackets();
+	const ids=await qualifyStockPerlPackets(old,c,r,new Set());
+	assert.deepEqual(ids.sort(),["alias","list","result","tuple","variant"].flatMap(s=>["ordinary-source","reviewed-ir"].map(route=>"perl/"+s+"/"+route+"/field")));
+	assert.equal(r.groups.flatMap(g=>g.client.installs).length,48);
+	await assert.rejects(qualifyStockPerlPackets(old,c,r,new Set([ids[0]])),/already credited/);
+	for(const edit of [v=>v.groups.pop(),v=>{v.groups[0].captures[1].author=v.groups[0].captures[0].author;},
+		v=>{v.groups[1].upload=v.groups[0].upload;},v=>{v.groups[5].client.installs[7].relocated[1]="unobserved";}]){
+		const bad=structuredClone(r);edit(bad);await assert.rejects(checkPacketBatch(old,bad,true));
+	}
+});
 test("the green repaired CPAN job binds the original upload and log to its exact suite and route",()=>{
 	const v={suite:"aliases",route:"ordinary-source",upload:{id:16667515676,bytes:52536120,digest:"sha256:19b2f87f7ad13759c67a902d01b1f97d9107f02e8ecd3aeccdc282db01010d3e"},
 		log:"f217ee2f3434309b3043127079acd15f788379f9437ff7dc72a71acabfa2c00f"};
