@@ -23,7 +23,8 @@ const reference=file=>new URL("../docs/evidence/"+file,import.meta.url);
 const originalSites={};for(const [key,suffix,pin] of [["accepted","",zendOwnerOrigin.receipt],["shapes","-shapes",zendOwnerOrigin.shapes],["proof","-proof",zendOwnerOrigin.proof]]){
 	const v=await canonical(reference("candidate-226b7fe8/owned-php-wasm"+suffix+".json"));assert.equal(hash(v),pin);originalSites[key]=v;
 }
-const {a,h}=zendOwnerUpload(repair,"49087286973","150995630929");
+const suppliedSites=repair?await canonical(arg[1]):null;
+const {a,h}=zendOwnerUpload(repair,String(suppliedSites?.origin.run),String(suppliedSites?.origin.job));
 await withBoundedCandidateArchive(a,saved??null,160,async root=>{
 	const base=join(root,"owned-checked-record-php-wasm"),doc=await canonical(join(base,"packages.json")),rows=summarizeZendOwners(doc,repair);
 	let sites,comparison;
@@ -31,7 +32,7 @@ await withBoundedCandidateArchive(a,saved??null,160,async root=>{
 		compareZendOwnerBuilds(old.rows,rows);
 		comparison=await canonical(join(base,"repair-comparison.json"));assert.deepEqual(comparison,{scope:"repaired-installed-zend-owned-records",
 			product:workshopPackageProduct,verifier:h.verifier,report:hash(doc),tap:sha256(await readFile(join(root,"zend-owners.tap"))),rows});
-		sites=await canonical(arg[1]);
+		sites=suppliedSites;
 		assert.deepEqual([sites.scope,sites.product,sites.origin,sites.comparison,sites.accepted.hosted,sites.accepted.producer.acceptanceLogSha256],
 			["replayed-zend-owner-sites",workshopPackageProduct,h,hash(comparison),h,comparison.tap]);
 		assert.deepEqual([sites.accepted.candidate,sites.accepted.producer.producerCommit,sites.accepted.producer.reportSha256],[workshopPackageProduct,workshopPackageProduct,comparison.report]);
