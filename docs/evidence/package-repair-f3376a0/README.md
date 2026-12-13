@@ -212,6 +212,10 @@ node scripts/reinstall-managed-proof.mjs "$HANDOFFS" "$OUTPUT"
 
 The downstream check restores by package name, recompiles the forbidden call and runs the valid client before and after relocation. Use the same locked third-party Maven feed, .NET 8.0.424 SDK, JDK 22, Kotlin 2.2.0, and offline runtime images as the other managed installs. A hosted build alone does not qualify an installed case.
 
+The [C# installation receipt](managed-proof-dotnet.json) qualifies four cases: parameter and signature on both author routes. Stock NuGet selected only `DirectProofErasure.Api/1.0.0`. Each caller completed 1,005 checks both before and after relocation; the three-argument call failed because the API has no `_before` parameter.
+
+The NuGet archives reproduce within each revision, not across revisions. MSBuild embeds the Git revision in the DLL. The comparison checks every DLL byte after masking the two exact revision strings, COFF timestamp, and module version ID, then recomputes the affected package-manifest digests. All other receipted package members, including the native libraries, match without masking.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

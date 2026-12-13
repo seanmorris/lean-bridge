@@ -74,6 +74,7 @@ import {installedManagedNullBatch} from "./lib/repaired-managed-null-inventory.m
 import {installedStockSignatures} from "./lib/repaired-native-signature-inventory.mjs";
 import {installedDependentSdks} from "./lib/repaired-dependent-sdk-inventory.mjs";
 import {installedIteratorSdks} from "./lib/repaired-iterator-inventory.mjs";
+import {installedManagedProof} from "./lib/repaired-managed-proof-inventory.mjs";
 import {installedPhpNullBatch} from "./lib/repaired-php-null-inventory.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
@@ -247,6 +248,7 @@ current.push(...await installedZendPricePositions(bytes,new Set(current)));
 current.push(...await installedStockSignatures(bytes,new Set(current)));
 current.push(...await installedDependentSdks(bytes,new Set(current)));
 current.push(...await installedIteratorSdks(bytes,new Set(current)));
+current.push(...await installedManagedProof(bytes,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
