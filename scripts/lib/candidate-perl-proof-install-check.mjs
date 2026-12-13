@@ -6,7 +6,7 @@ import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
 import { assertCheckedRecordPerlIdentity } from "../../tests/helpers/checked-record-perl-install.mjs";
 import { readClosedPackageTarGz } from "../../tests/helpers/closed-package-tar.mjs";
 import { checkPerlEvidenceModule,perlProofBoundarySha256,requireProofPerlVariants } from "./candidate-perl-proof.mjs";
-import {perlCursorSealedEntry,perlPairSealedEntry,perlTariffSealedEntry,perlWorkerSealedEntry} from "./candidate-perl-worker-seal.mjs";
+import {perlCursorSealedEntry,perlOwnedRecordSealedEntry,perlPairSealedEntry,perlTariffSealedEntry,perlWorkerSealedEntry} from "./candidate-perl-worker-seal.mjs";
 
 /**
  * Authenticate the complete tar namespace and the model tied to the proof checker.
@@ -61,8 +61,9 @@ export function checkProofPerlTrace(input)
 	// retains the decoded receipt in canonical (indented) evidence JSON.
 	const encoded=JSON.stringify(JSON.parse(canonicalJson(installation)))+"\n";
 	assert.deepEqual(files[matches[0]],{bytes: Buffer.byteLength(encoded),sha256: sha256(encoded)});
-	assert.ok([input.workerLoader,input.tariffLoader,input.pairLoader,input.cursorLoader].filter(x=>x!==undefined).length<=1);
-	const sealed=input.cursorLoader!==undefined?perlCursorSealedEntry(manifest,input.cursorLoader,installation.outputSha256)
+	assert.ok([input.workerLoader,input.tariffLoader,input.pairLoader,input.cursorLoader,input.ownedRecordLoader].filter(x=>x!==undefined).length<=1);
+	const sealed=input.ownedRecordLoader!==undefined?perlOwnedRecordSealedEntry(manifest,input.ownedRecordLoader,installation.outputSha256)
+		:input.cursorLoader!==undefined?perlCursorSealedEntry(manifest,input.cursorLoader,installation.outputSha256)
 		:input.pairLoader!==undefined?perlPairSealedEntry(manifest,input.pairLoader,installation.outputSha256)
 		:input.tariffLoader!==undefined?perlTariffSealedEntry(manifest,input.tariffLoader,installation.outputSha256)
 		:input.workerLoader!==undefined?perlWorkerSealedEntry(manifest,input.workerLoader,installation.outputSha256):null;

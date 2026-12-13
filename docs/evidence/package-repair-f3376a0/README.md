@@ -502,6 +502,17 @@ The [repaired Perl job](https://github.com/seanmorris/lean-bridge/actions/runs/4
 
 For Tariff, each installation requests only `LeanBridge::TariffQuotes` from an offline CPAN mirror. Its package metadata selects the runtime. The installer runs the original field, host, incoming-callback and Ticket applications before and after moving the install. It tests threaded and unthreaded Perl 5.36.3 and 5.38.2, once with prebuilt XS and once compiling only the XS shim.
 
+For owned records, the [earlier release control](perl-owned-record-control.json) contains 32 separate stock CPAN installations. Each application asks only for `LeanBridge::OwnedCheckedRecords`, then repeats the original caller after moving the installation. The full API exercises 202 checks, including callback recovery, reusable closures and transfer failures. The narrower, result-only API exercises nine. The control alone does not qualify the repaired release.
+
+To reproduce these observations, point `EARLIER_CHECKOUT` at a clean checkout of `226b7fe8` and `PERL_PREFIXES` at the directory containing the four Perl toolchains. Use a fresh scratch directory on a filesystem with space for the hosted upload. The runner requires the pinned local Docker image, stock Debian `cpanm`, and GitHub access to read the original job and artifact. The application containers themselves have no network access.
+
+```sh
+scratch=$(mktemp -d)
+export TMPDIR="$scratch"
+node scripts/stage-perl-owned-records.mjs "$EARLIER_CHECKOUT" "$scratch/stage" --control
+node scripts/reinstall-perl-owned-record-matrix.mjs "$scratch/stage" "$PERL_PREFIXES" "$scratch/runs" "$scratch/receipt.json"
+```
+
 The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49024854729/job/150794872435) reproduced both releases and completed 32 installs. A separate consumer installed all 16 combinations and matched both hosted builds on every application result. The [verified receipt](perl-tariff.json) covers **24 Perl cases**: callbacks, closures and resources. It does not claim a separate case for each ABI or install mode.
 
 ```sh

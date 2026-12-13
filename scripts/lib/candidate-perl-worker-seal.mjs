@@ -2,6 +2,10 @@
 import assert from "node:assert/strict";
 import {sha256} from "../../src/capsule/node.mjs";
 const marker=Buffer.from("__LEAN_BRIDGE_OWNED_XS_SHA256__");
+export function perlOwnedRecordSealedEntry(manifest,source,xs){
+	assert.equal(manifest.module,"LeanBridge::OwnedCheckedRecords");assert.ok(manifest.ownedValues);
+	return sealedEntry(manifest,source,xs);
+}
 export function perlWorkerSealedEntry(manifest,source,xs){
 	assert.ok(["LeanBridge::Workshop","LeanBridge::Peer"].includes(manifest.module));
 	assert.equal(manifest.hostImports?.profile,"native-perl-task-v1");assert.ok(!manifest.ownedValues);
