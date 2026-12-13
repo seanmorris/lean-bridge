@@ -14,7 +14,11 @@ export const repairedPacketEvidence={
 	aliases:{control:"bd72d3cc989ca766123e0c70d53e124d45313033cb69aba14254760ad443191a",producer:"6a881ec760b0ace395d4fc6ecdd6137de4f205da3fb32032f984ab5cbace134e",installs:"3ba4d4100a7b3e8d4f800e5dadbc08a24a89720fda53e105b82dbe533bd7f076",
 		log:"5acdde13464cf3c7dee4bf5f2e77b85f864770178ecd08ed774b27a1a03620c1",hosted:{attempt:1,run:49053680135,job:150888436632,uploads:{
 			"ordinary-source":{upload:16651102066,bytes:154747512,digest:"sha256:a5e1cd95e2aafa32dbc75a516ba7b38d48ebeeacd7d1334bb468ea6abb2e1b97"},
-			"reviewed-ir":{upload:16651052548,bytes:155041933,digest:"sha256:bfad88c249b0d1fdc8176b987b35835be940a837233c6733194651413cd0d0ba"}}}}
+			"reviewed-ir":{upload:16651052548,bytes:155041933,digest:"sha256:bfad88c249b0d1fdc8176b987b35835be940a837233c6733194651413cd0d0ba"}}}},
+	variants:{control:"0c4f3acdae7841ded289dcd0783e78d7f3715d1f356438059747631ed41b3820",producer:"19a0d4c28dd312c249d5fba64375065941d96cff18a8eb878f4b88343d0cc318",installs:"56e3e33be4c0bfce50efdb4e509b17e62b07a063d21d882016775581d0bb7c4a",
+		log:"62a1b24b2d4fbddac02d200803d0f93b8424510b7a61ab9a6ccc5f8e8b83ce33",hosted:{attempt:1,run:49054587185,job:150891417541,uploads:{
+			"ordinary-source":{upload:16651705222,bytes:154844103,digest:"sha256:f7552bee0533e223fbf2f002070bb4d0a3f588d1b31273f083f76bffe61227c1"},
+			"reviewed-ir":{upload:16650723613,bytes:155035433,digest:"sha256:2f94040c240daf2ecc448731b3b214cf3e7b9765b4547414d5a2a379cab68d21"}}}}
 };
 export function originalPacketControl(bytes){
 	assert.equal(sha256(bytes),packetArchiveParent);const r=JSON.parse(bytes);assert.equal(portablePacketKeys(r).length,18);return r;

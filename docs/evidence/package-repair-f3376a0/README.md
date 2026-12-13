@@ -121,6 +121,8 @@ node scripts/reinstall-portable-packet.mjs "$TMPDIR/alias-control/ordinary-sourc
 
 The [repaired alias build](https://github.com/seanmorris/lean-bridge/actions/runs/49053680135) produced identical archives from two clean builds of each author route. The [producer receipt](packet-aliases-producer.json) records all four compilations. The [independent installs](packet-aliases-installs.json) verified those same package bytes through pip, RubyGems and Cargo. This qualifies **six alias-field positions**: one field on each of two author routes for each of three targets.
 
+The [repaired variant build](https://github.com/seanmorris/lean-bridge/actions/runs/49054587185/job/150891417541) repeated both author routes. Its [producer receipt](packet-variants-producer.json) identifies the exact wheel, gem and crate from each build. The [independent installs](packet-variants-installs.json) called the public API before and after relocation, checking both the single signal (`current`) and the signal list (`events`). This qualifies **12 variant-packet positions**: two field shapes on each of two routes for three targets. The second Python version tests compatibility; it does not add another position.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
