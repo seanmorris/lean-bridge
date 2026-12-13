@@ -176,7 +176,9 @@ LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-native-signature.mjs
 
 The C, C++ and Wasmtime programs pass a bound and an index to a Lean function that expects a `Fin` of that bound. The same index can be valid on one call and invalid on the next. Each program makes 2,036 checks, including repeated rejected calls followed by successful calls. The [earlier independent installations](native-dependent-signature-control.json) exercised six SDKs across both ordinary Lean source and reviewed IR. The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49058870287/job/150905452869) runs the same programs and records both uncached builds per author.
 
-To repeat a stock installation, stage the [original upload](https://github.com/seanmorris/lean-bridge/actions/runs/48906829736/job/150411810203) and use a new output path. Use `--repair` to select the repaired product once its upload is available.
+The [repaired installations](native-dependent-signature.json) verified all six cases. Each shipped archive matches its earlier counterpart byte for byte. With the source and compiler absent, each downstream executable still rejected out-of-bounds indices after the SDK moved, including when the old library path was occupied.
+
+To repeat a stock installation, stage the [original upload](https://github.com/seanmorris/lean-bridge/actions/runs/48906829736/job/150411810203) and use a new output path. Use `--repair` to select the repaired product.
 
 ```sh
 node scripts/stage-dependent-sdk-installs.mjs --control "$EARLIER_HANDOFFS"

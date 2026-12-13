@@ -4,6 +4,7 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkSignatureApplication} from "./repaired-signature-applications.mjs";
+import {signatureTestPath} from "./repaired-stock-sdk-origin.mjs";
 import {signatureControl,checkSignatureCaptures} from "./repaired-signature-builds.mjs";
 import {defaultsUploadSpec,proofSdkUploadSpec,verifiedDefaultsPositions} from "./successor-native-defaults-upload.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
@@ -12,9 +13,9 @@ export const stockSignatureControls={
 	"optional-parameter":{stem:"optional",receipt:"eea510ba43c067b2e5352b12322c380e675740f69ec2fa15ed6fa9106bb29f23",upload:16652297927,bytes:330398893,digest:"sha256:eb9357ce4396c78e42d2264b78092c25f53db93700825d13c022a5d68df7e499"},
 	"direct-proof-erasure":{stem:"proof",receipt:"948d40d97350c0be4d73c83d542705139336e924c9c54ecf13e28aaa713cbb66",upload:16652618901,bytes:324104455,digest:"sha256:edeb12d6b6edfef75ec5b238f57700d01f5e3bbe2b1cd9a65ed313d8545997a0"}
 };
-function checkStockRecord(family,cert,apps){
+export function checkStockRecord(family,cert,apps){
 	const {records,...shared}=apps;assert.equal(records.length,cert.rows.length);
-	const test=Object.fromEntries(["native","wit"].map(kind=>[kind,execFileSync("git",["-C",repo,"show",(cert.harness??cert.product)+":tests/"+family+"-"+kind+"-installed.test.mjs"])]));
+	const test=Object.fromEntries(["native","wit"].map(kind=>[kind,execFileSync("git",["-C",repo,"show",(cert.harness??cert.product)+":"+signatureTestPath(family,kind)])]));
 	for(const [i,row] of cert.rows.entries())checkSignatureApplication(family,cert,row,{...shared,application:records[i]},test[row.profile==="wit-wasi"?"wit":"native"]);
 }
 export async function repairedStockSignatureCases(family,controlBytes,cert,apps,existing){
