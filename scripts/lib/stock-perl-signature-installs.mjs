@@ -128,5 +128,5 @@ export async function checkStockPerlSignatureInstalls(bytes)
 		}
 	}
 	assert.equal(checked.length,20);assert.equal(new Set(checked).size,10);
-	return {receipts: 12,installedRuns: 48,relocatedRuns: 48,duplicatePositions: 10};
+	return {receipts: 12,products: 2,installedRunsPerProduct: 48,relocatedRunsPerProduct: 48,duplicatePositions: 10};
 }

@@ -9,7 +9,7 @@ const repairEvidence=new URL("../../docs/evidence/package-repair-f3376a0/",impor
 const readRepair=name=>readFileSync(new URL(name,repairEvidence));
 test("stock CPAN clients reproduce all three repaired signature releases without double-crediting repeated ABI/mode runs",async()=>{
 	assert.deepEqual(await checkStockPerlSignatureInstalls(readRepair),
-		{receipts: 12,installedRuns: 48,relocatedRuns: 48,duplicatePositions: 10});
+		{receipts: 12,products: 2,installedRunsPerProduct: 48,relocatedRunsPerProduct: 48,duplicatePositions: 10});
 	const bytes=readRepair("perl-signatures-stock-defaults-ordinary-repair.json"),bad=Buffer.from(bytes);
 	bad[bad.length-2]^=1;
 	await assert.rejects(()=>checkStockPerlSignatureInstalls(name=>name==="perl-signatures-stock-defaults-ordinary-repair.json"?bad:readRepair(name)));
