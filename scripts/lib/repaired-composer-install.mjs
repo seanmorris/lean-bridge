@@ -42,6 +42,8 @@ export async function reinstallComposer(row,archive,clients,original,application
 		const recipes={
 			fin: ["lean-bridge/reviewedcallbacks","callback-fin-remaining-ok:19"]
 			, subtype: ["lean-bridge/callbacksubtypes","callback-subtype-remaining-ok:14"]
+			, "direct-subtype-original":["example/structuralsubtypes",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})]
+			, "direct-subtype-boundary":["example/structuralsubtypes",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1"]
 			, "owned-full": ["leanbridge/owned-checked-records","owned-checked-record-php-native:180"]
 			, "owned-result-only": ["leanbridge/owned-checked-records-result-only","owned-checked-record-result-only-php-native:4"]};
 		for(const [suite,s] of Object.entries(composerSignatures))for(const caller of ["original","boundary"]){

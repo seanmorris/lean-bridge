@@ -18,6 +18,8 @@ const clients={
 	, "defaults-boundary": ["OptionalParameters.Api","LeanBridge.Defaults.dll","184467440737095516160\n"+String((1n<<160n)+1n)+"\n7\n"]
 	, fin: ["LeanBridge.Reviewedcallbacks","LeanBridge.Reviewedcallbacks.dll","callback-fin-remaining-ok:19\n"]
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
+	, "direct-subtype-original": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})+"\n"]
+	, "direct-subtype-boundary": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1\n"]
 	, "owned-full": ["LeanBridge.OwnedCheckedRecords","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-dotnet:190\n"]
 	, "owned-result-only": ["LeanBridge.OwnedCheckedRecords.ResultOnly","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-result-only-dotnet:4\n"]
 	, "specialization-original": ["Specialized.Api","LeanBridge.Specialized.dll","specialization-ok:2030\n"]

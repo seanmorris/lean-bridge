@@ -314,6 +314,22 @@ export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef35
 node scripts/reinstall-repaired-composer-signatures.mjs "$PRODUCT" "$SUITE" 49070690801 150943307393 "$OUTPUT"
 ```
 
+## Subtype arguments in C#, Ruby, Rust and native PHP
+
+The [historical install receipt](direct-subtype-install-control.json) covers two author routes and four package managers: NuGet, RubyGems, Cargo and Composer. Each application requested its component by name and used its public constructor. The original caller ran 4,119 checks, including 1,042 expected rejections. A separate boundary caller accepted a 131-bit positive integer and rejected zero. Both ran again after the downstream application was moved. The receipt is a baseline; it does not qualify the repaired product.
+
+To reproduce the baseline, start with a checkout of `226b7fe8`. Set `RUN_DIR` to a new, empty directory. Use the SDKs listed in the [original producer receipt](../candidate-226b7fe8/native-direct-subtype.json): set `LEAN_BRIDGE_DOTNET`, `LEAN_BRIDGE_RUBY`, `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO` to their executable paths. Preload the three replay images pinned by the installer and set `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE` as in the native PHP section. MRI 3.3.12's RubyGems needs stock libyaml for reading gem specifications; the installer verifies its digest before starting Ruby. All component and Lean libraries must come from the package.
+
+```sh
+node scripts/stage-direct-subtype-releases.mjs "$EARLIER_PRODUCT" "$RUN_DIR/control"
+for profile in dotnet ruby rust php-native; do
+  node scripts/reinstall-direct-subtype.mjs "$RUN_DIR/control" "$profile" "$RUN_DIR/control-$profile.json" || exit 1
+done
+node scripts/collect-direct-subtype-installs.mjs "$RUN_DIR" control "$RUN_DIR/earlier.json"
+```
+
+For the repaired release, stage `"$PRODUCT" "$RUN_DIR/repaired" --repair "$RUN_ID" "$JOB_ID"` and use `repaired` in place of `control` in the install and collect commands. Staging authenticates the original workflow, both uploaded archives and the four cold builds before downstream installation.
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
