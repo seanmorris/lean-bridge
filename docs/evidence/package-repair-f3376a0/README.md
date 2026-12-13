@@ -530,6 +530,8 @@ The control reproduces the previous acceptance, shape and erased-proof receipts 
 
 To check the installed locks independently, run `node scripts/check-stock-zend-owner-deliveries.mjs --control "$ORIGINAL_RECEIPTS/artifact.zip"`. It reads the primary and peer archives and recomputes the expected Composer SHA-1, npm integrity and installed file-tree hashes. On the repaired release, pass `--repair "$RECEIPTS" "$RECEIPTS/repaired-sites.json" "$OUTPUT_DIR"` after the four installations. Set `LEAN_BRIDGE_ZEND_OWNER_ZIP` to reuse a downloaded repaired Actions ZIP; all three commands still authenticate its digest against the hosted job.
 
+Once the [corrected producer](https://github.com/seanmorris/lean-bridge/actions/runs/49092726266/job/151012691831) succeeds and all four independent deliveries are saved, run `node scripts/qualify-stock-zend-owners.mjs "$SITES" "$DELIVERIES" "$INDEX"` with a new output filename. The index binds both package managers’ installed files, the previously checked primary and peer build receipts, the moved Node and Chromium results, and the packaged public API. All four routes are required; the index lists the 24 distinct positions rather than counting browser executions as extra cases.
+
 ## Recursive record fields in NuGet and native Composer packages
 
 The field test passes an empty tree and a twelve-level tree through `Recursive.envelope`, reads the returned `Envelope.tree`, rejects a cycle, and then makes a valid call. The [.NET and PHP control](../candidate-226b7fe8/recursive-envelope.json) records the original applications before and after relocation.

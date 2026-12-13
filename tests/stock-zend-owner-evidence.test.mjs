@@ -6,6 +6,17 @@ import {zendOwnerBuildControl,zendOwnerCalls} from "../scripts/lib/repaired-zend
 import {checkHistoricalZendOwnerApp,unpackZendOwnerStock,zendOwnerStockControls} from "../scripts/lib/stock-zend-owner-evidence.mjs";
 import {compareZendOwnerSites} from "../scripts/lib/zend-owner-sites.mjs";
 import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "../scripts/lib/stock-zend-owner-locks.mjs";
+import {qualifyStockZendOwnerDeliveries} from "../scripts/lib/stock-zend-owner-qualification.mjs";
+
+test("even all four passing historical PHP-Wasm apps cannot qualify a missing or stale repaired owner build",async()=>{
+	const rows=[];for(const [route,pin] of Object.entries(zendOwnerStockControls)){
+		const b=await readFile(new URL("../docs/evidence/package-repair-f3376a0/zend-owner-stock-"+route+".json.gz",import.meta.url));rows.push(unpackZendOwnerStock(b,pin));
+	}
+	const h={run:49092726266,job:151012691831,attempt:1,verifier:"a6b5d248d71534a4cee457434256fd92533b1dc2",upload:1,bytes:1,digest:"sha256:"+"0".repeat(64),log:"1".repeat(64)};
+	await assert.rejects(qualifyStockZendOwnerDeliveries({},rows.slice(1),h,new Set()),assert.AssertionError);
+	await assert.rejects(qualifyStockZendOwnerDeliveries({},rows,h,new Set()),assert.AssertionError);
+	await assert.rejects(qualifyStockZendOwnerDeliveries({},rows,{...h,job:150995630929},new Set()),assert.AssertionError);
+});
 
 test("collections runtime filename alone reproduces all four ownership digests rejected in job 150995630929",async()=>{
 	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/zend-owner-stock-ordinary-full.json.gz",import.meta.url));

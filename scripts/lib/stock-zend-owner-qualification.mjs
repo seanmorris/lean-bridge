@@ -1,0 +1,45 @@
+/** Join the independently replayed public sites, both cold producers and the installed Node/Chromium applications. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {ownedPhpWasmAllPositions} from "./candidate-owned-php-wasm-positions.mjs";
+import {compareZendOwnerBuilds,zendOwnerBuildControl,zendOwnerOrigin} from "./repaired-zend-owner-builds.mjs";
+import {checkHistoricalZendOwnerApp,checkStockZendOwnerApp,unpackZendOwnerStock,zendOwnerStockControls} from "./stock-zend-owner-evidence.mjs";
+import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "./stock-zend-owner-locks.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {compareZendOwnerSites} from "./zend-owner-sites.mjs";
+const hash=v=>sha256(canonicalJson(v)),hex=s=>assert.match(s,/^[0-9a-f]{64}$/u);
+const file=n=>readFile(new URL("../../docs/evidence/"+n,import.meta.url));
+export async function qualifyStockZendOwnerDeliveries(sites,packets,origin,occupied){
+	assert.deepEqual([origin.run,origin.job,origin.attempt,origin.verifier],[49092726266,151012691831,1,"a6b5d248d71534a4cee457434256fd92533b1dc2"]);
+	assert.ok(Number.isSafeInteger(origin.upload)&&origin.upload>0&&Number.isSafeInteger(origin.bytes)&&origin.bytes>0&&origin.bytes<=160*1024**2);
+	assert.match(origin.digest,/^sha256:[0-9a-f]{64}$/u);hex(origin.log);assert.notEqual(origin.upload,zendOwnerOrigin.upload);
+	const baseline=await Promise.all(["","-shapes","-proof"].map(s=>file("candidate-226b7fe8/owned-php-wasm"+s+".json")));
+	const ids=ownedPhpWasmAllPositions(...baseline,zendOwnerOrigin),[accepted,shapes,proof]=baseline.map(b=>JSON.parse(b)),old=await zendOwnerBuildControl();
+	const routes=Object.keys(zendOwnerStockControls).sort();assert.deepEqual(packets.map(p=>p.route).sort(),routes);
+	const rows=Object.fromEntries(packets.map(p=>[p.route,p.record.row]));
+	compareZendOwnerBuilds(old.rows,rows);compareZendOwnerSites({accepted,shapes,proof},sites,rows);
+	const product=workshopPackageProduct,producer=sites.accepted.producer;
+	assert.deepEqual([sites.accepted.scope,sites.accepted.schemaVersion,producer.kind,producer.schemaVersion,producer.lane],
+		["php-wasm-owned-checked-records",1,"owned-checked-record-hosted-replay",1,"php-wasm"]);
+	assert.deepEqual([sites.scope,sites.product,sites.origin,sites.accepted.candidate,sites.accepted.hosted,producer.producerCommit,producer.tests],
+		["replayed-zend-owner-sites",product,origin,product,origin,product,5]);
+	const report=producer.reportSha256,tap=producer.acceptanceLogSha256;hex(report);hex(tap);
+	const comparison=hash({scope:"repaired-installed-zend-owned-records",product,verifier:origin.verifier,report,tap,rows});
+	assert.equal(sites.comparison,comparison);
+	for(const p of packets){
+		const {route,record:r}=p,pin=zendOwnerStockControls[route],prior=unpackZendOwnerStock(await file("package-repair-f3376a0/zend-owner-stock-"+route+".json.gz"),pin);
+		assert.deepEqual([p.scope,p.prior,p.sites,r.scope,r.product,r.origin,r.buildSha,r.report,r.engine],
+			["repaired-stock-zend-owner-delivery",pin,hash(sites),"stock-installed-zend-owner",product,origin,comparison,report,prior.record.engine]);
+		checkHistoricalZendOwnerApp(prior,old);assert.equal(hash(installedZendOwnerPackageLocks(prior.record.app)),originalZendOwnerLocks[route]);
+		checkStockZendOwnerApp(route,r.row,p.callers,r.app);matchZendOwnerPackageLocks(r.app,p.locks);assert.deepEqual(installedZendOwnerPackageLocks(r.app),p.locks);
+		const app=r.app,control=prior.record.app;
+		assert.deepEqual([app.node,app.chromium,app.observer,app.stages.installed.calls],[control.node,control.chromium,control.observer,control.stages.installed.calls]);
+		for(const [a,b,names] of [[p.callers,prior.callers,["consumerSha256","runnerSha256","observer","reviewed"]],
+			[p.callers.crossRuntime,prior.callers.crossRuntime,["consumerSha256","runnerSha256","programSha256"]]]){
+			for(const k of names)assert.deepEqual(a[k],b[k]);
+		}
+	}
+	assert.equal(new Set(ids).size,24);for(const id of ids)assert.ok(!occupied.has(id),"PHP-Wasm ownership position already credited: "+id);
+	return ids;
+}
