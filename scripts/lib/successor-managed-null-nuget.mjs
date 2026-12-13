@@ -79,7 +79,7 @@ export function namedNugetResolution(assets,root,original,name,assembly)
  * @param options.command - Trusted .NET 8 host.
  * @param kind - Fixed resolver and expected output of the original client.
  */
-export async function runNamedNullNuget({load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,isolated=false},kind="host-null")
+export async function runNamedNullNuget({load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,isolated=false,keepDeployment=false},kind="host-null")
 {
 	const [name,assembly,expected]=client(kind),lib="lib/net8.0/"+assembly;
 	const {installFinContainerEdgeDotnet}=await load("tests/helpers/fin-container-edge-dotnet-closure.mjs");
@@ -104,7 +104,7 @@ export async function runNamedNullNuget({load,file,archive,caller,command,runtim
 			const native=Object.fromEntries(Object.entries(receipt.files).filter(([p])=>p.startsWith("runtimes/linux-x64/native/")));
 			assert.ok(Object.keys(native).length>=4);for(const [p,identity] of Object.entries(native))assert.deepEqual(context.outputs[p],identity);
 			const calls=await runIsolatedNugetDeployment({scratch,root,context,version,image,expected});
-			return {resolved,archive,caller: sha256(caller),sdk,version,image,native,runtime: receipt.runtimeIdentity,host: context.interpreter.sha256,api: api.sha256,receipt: sha256(context.receiptBytes),files: context.packageFileSetSha256,deployed: sha256(canonicalJson(context.outputs)),...calls};
+			return {resolved,archive,caller: sha256(caller),sdk,version,image,native,runtime: receipt.runtimeIdentity,host: context.interpreter.sha256,api: api.sha256,receipt: sha256(context.receiptBytes),files: context.packageFileSetSha256,deployed: sha256(canonicalJson(context.outputs)),...keepDeployment?{deployment:context.outputs}:{},...calls};
 		}
 		const check=result=>{assert.deepEqual([result.stdout,result.stderr],[expected,""]);return result.stdout;};
 		const first=check(await run());await rename(join(root,"out"),app);await rm(root,{recursive: true});

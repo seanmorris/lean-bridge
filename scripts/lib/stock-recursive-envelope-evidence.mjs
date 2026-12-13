@@ -44,10 +44,12 @@ export function checkEnvelopeStockClients(r,inputs,archiveSha512){
 			const caller=i?inputs.bounds[host]:envelopeCaller(host,inputs.client[host],route);
 			const c=calls[kind],stdout=observed[host].outputs[i][0];assert.equal(sha256(caller),observed[host].callers[i]);
 			if(host==="dotnet"){
+				const repaired=r.product===workshopPackageProduct;
+				if(repaired)checkEnvelopeDeployment(c);
 				assert.deepEqual(c,{caller:sha256(caller),archive:nuget.archive,api:nuget.api[lib],files:nuget.fileSet,receipt:nuget.manifest,
 					image:nativeImage,native,runtime:nuget.runtime,host:dotnetHost,version:"8.0.30",sdk:{version:"8.0.424",allowPrerelease:false,rollForward:"disable"},
 					resolved:{archiveSha512,compile:lib,runtime:lib,feed:"prepared-only",requested:{"Lean.Recursive":"[1.0.0, 1.0.0]"},resolved:"Lean.Recursive/1.0.0"},
-					deployed:c.deployed,first:stdout,relocated:stdout});
+					deployed:c.deployed,...repaired?{deployment:c.deployment}:{},first:stdout,relocated:stdout});
 				assert.match(c.deployed,/^[a-f0-9]{64}$/u);outputs.push([c.first,c.relocated]);
 			}else{
 				const observation={api:php.api,component:nuget.component,stdout},pair={strict:observation,weak:observation};
@@ -59,6 +61,19 @@ export function checkEnvelopeStockClients(r,inputs,archiveSha512){
 		assert.equal(envelopePair(host,outputs),observed[host].checks);
 	}
 	assert.notEqual(stock.dotnet.original.deployed,stock.dotnet.boundary.deployed);
+}
+
+/** Consumer.dll and its PDB are local build outputs, not files published in the nupkg. */
+export function checkEnvelopeDeployment(c){
+	const generated=["Consumer.deps.json","Consumer.dll","Consumer.pdb","Consumer.runtimeconfig.json"];
+	const dll="LeanBridge.Recursive.dll",xml="LeanBridge.Recursive.xml",files=c.deployment;
+	const supplied={...c.native,[dll]:{bytes:172544,sha256:c.api}};
+	// .NET may also copy the package's XML documentation; its original bytes match both author archives.
+	if(Object.hasOwn(files,xml))supplied[xml]={bytes:14483,sha256:"130a5b6502dab57caaeeec6d42087f4678e477986cc0a69493b337ea06f266ae"};
+	keys(files,[...generated,...Object.keys(supplied)]);
+	for(const [path,identity] of Object.entries(supplied))assert.deepEqual(files[path],identity,path);
+	for(const path of generated){const f=files[path];keys(f,["bytes","sha256"]);assert.ok(Number.isSafeInteger(f.bytes)&&f.bytes>0);assert.match(f.sha256,/^[a-f0-9]{64}$/u);}
+	assert.equal(hash(files),c.deployed);
 }
 
 export function checkStockEnvelopeControls(records){
@@ -114,7 +129,13 @@ export function qualifyStockEnvelope(control,records,origin,occupied){
 		});
 		compareEnvelopePasses(group,origin.builds[route],trials);groups[route]=hash(group);
 		checkEnvelopeStockClients(r,inputs,locks[i]);
-		assert.deepEqual(r.stock,prior.stock);
+		assert.deepEqual(r.stock["php-native"],prior.stock["php-native"]);
+		for(const kind of ["original","boundary"]){
+			// Independent builds of the *application* have different deployment hashes even in the historical producer's two trials.
+			// The runtime-only guest checks its complete inventory before and after moving; compare every distributed library above.
+			const {deployment,deployed,...current}=r.stock.dotnet[kind],{deployed:priorDeployment,...previous}=prior.stock.dotnet[kind];
+			assert.equal(hash(deployment),deployed);assert.match(priorDeployment,/^[a-f0-9]{64}$/u);assert.deepEqual(current,previous);
+		}
 	}
 	assert.equal(hash(groups),origin.comparison);assert.equal(roots.size,8);assert.equal(uploads.size,2);assert.equal(new Set(sites).size,4);
 	for(const id of sites)assert.ok(!occupied.has(id),"recursive field already credited: "+id);return sites;

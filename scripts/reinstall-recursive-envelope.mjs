@@ -66,7 +66,7 @@ await withBoundedCandidateArchive(a,zip,300,async root=>{
 		for(const [i,[kind,caller]] of [["original",envelopeCaller(profile,inputs.client[profile],route)],["boundary",inputs.bounds[profile]]].entries()){
 			const expected=trials[0].observations[profile].outputs[i][0];assert.equal(sha256(caller),trials[0].observations[profile].callers[i]);
 			if(profile==="dotnet"){
-				const c=await runNamedNullNuget({load:inputs.load,file,archive:ar.sha256,caller,command:await realpath(process.env.LEAN_BRIDGE_DOTNET),isolated:true},"envelope-"+kind);
+				const c=await runNamedNullNuget({load:inputs.load,file,archive:ar.sha256,caller,command:await realpath(process.env.LEAN_BRIDGE_DOTNET),isolated:true,keepDeployment:repair},"envelope-"+kind);
 				assert.deepEqual([c.api,c.receipt,c.files,c.runtime,c.first,c.relocated],[f.api["lib/net8.0/LeanBridge.Recursive.dll"],f.manifest,f.fileSet,f.runtime,expected,expected]);calls[kind]=c;
 			}else{
 				const strict=strictFinPhp(caller),sources={weak:sha256(caller),strict:sha256(strict)};const fc=f.composer;

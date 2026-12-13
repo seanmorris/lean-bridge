@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {checkStockEnvelopeCapture,checkStockEnvelopeControls,qualifyStockEnvelope} from "../scripts/lib/stock-recursive-envelope-evidence.mjs";
+import {checkEnvelopeDeployment,checkStockEnvelopeCapture,checkStockEnvelopeControls,qualifyStockEnvelope} from "../scripts/lib/stock-recursive-envelope-evidence.mjs";
 import {repairedEnvelopeOrigin} from "../scripts/lib/stock-recursive-envelope-origin.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 const bytes=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/recursive-envelope-stock-controls.json",import.meta.url));
@@ -31,6 +31,17 @@ test("old applications, even complete and relocated, cannot qualify the repaired
 	const origin={hosted:{run,job,attempt:1},uploads:Object.fromEntries(controls.records.map(r=>[r.route,r.upload])),
 		builds:Object.fromEntries(controls.records.map(r=>[r.route,r.group.trials.map(t=>t.semantic)])),log:controls.records[0].log,comparison:controls.records[0].comparison};
 	assert.throws(()=>qualifyStockEnvelope(controls,controls.records,origin,new Set()),assert.AssertionError);
+});
+test("local C# application outputs may change between builds but every shipped library and the complete moved file set are fixed",()=>{
+	const prior=controls.records[0].stock.dotnet.original,historical=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/recursive-envelope.json",import.meta.url)));
+	const runs=historical.records["ordinary-source"].originals;
+	assert.notEqual(runs.first.dotnet.observations[0].closure.deployedFilesSha256,runs.second.dotnet.observations[0].closure.deployedFilesSha256);
+	const deployment={...prior.native,"LeanBridge.Recursive.dll":{bytes:172544,sha256:prior.api}};
+	for(const name of ["Consumer.deps.json","Consumer.dll","Consumer.pdb","Consumer.runtimeconfig.json"])deployment[name]={bytes:name.length,sha256:sha256(name)};
+	const c={...prior,deployment,deployed:sha256(canonicalJson(deployment))};checkEnvelopeDeployment(c);
+	for(const edit of [v=>{delete v.deployment["Consumer.pdb"];},v=>v.deployment["LeanBridge.Recursive.dll"].bytes++,v=>v.deployment["unshipped.so"]=v.deployment["Consumer.dll"]]){
+		const wrong=structuredClone(c);edit(wrong);wrong.deployed=sha256(canonicalJson(wrong.deployment));assert.throws(()=>checkEnvelopeDeployment(wrong));
+	}
 });
 test("an incomplete, substituted or unrelocated install is not a recursive-field control",()=>{
 	for(const [reason,edit] of [
