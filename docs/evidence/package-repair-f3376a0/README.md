@@ -123,6 +123,19 @@ The [repaired alias build](https://github.com/seanmorris/lean-bridge/actions/run
 
 The [repaired variant build](https://github.com/seanmorris/lean-bridge/actions/runs/49054587185/job/150891417541) repeated both author routes. Its [producer receipt](packet-variants-producer.json) identifies the exact wheel, gem and crate from each build. The [independent installs](packet-variants-installs.json) called the public API before and after relocation, checking both the single signal (`current`) and the signal list (`events`). This qualifies **12 variant-packet positions**: two field shapes on each of two routes for three targets. The second Python version tests compatibility; it does not add another position.
 
+## PHP-Wasm prices: callbacks and returned functions
+
+The price application passes callable fields to Lean, receives another callable, and uses it after the original call. A second program exercises the same API at the 32-bit boundary. Both check that releasing a binding returns the live-handle count to zero.
+
+The [stock-installer control](zend-prices-install-control.json) reproduces the [earlier price delivery](../candidate-226b7fe8/zend-prices.json). The application asks npm for `@example/tariff-quotes`; npm resolves its Lean runtime and PHP interpreter. Composer installs `example/tariff-quotes` and its dependency by name. The test-only observer links against the **installed** runtime and must match the original observer's hash. For each author route, both programs run in Node and Chromium, using embedded or Composer bindings and startup or lazy loading. The harness moves the installed application and repeats all calls without its feeds. These 64 executions establish the earlier control, not repaired-release credit.
+
+To repeat it, use an empty output path, the original `php-wasm@0.1.0` npm tarball, the pinned PHP 8.4 headers and Emscripten SDK. Set `CHROMIUM_PATH` to the browser executable:
+
+```sh
+node scripts/reinstall-zend-prices.mjs --control "$EARLIER_PRODUCT" "$PHP_WASM_0_1_0_TARBALL" \
+  "$PHP_84_HEADERS" "$EMSDK_3_1_68" "$OUTPUT"
+```
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

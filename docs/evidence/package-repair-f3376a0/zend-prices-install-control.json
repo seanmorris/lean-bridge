@@ -1,0 +1,1473 @@
+{
+  "job": 147847353664,
+  "log": "130f61ca0adcd632a90b6a120b082c940552bfeba07f66da5f4e021501d66436",
+  "pins": {
+    "fields": {
+      "bytes": 3240,
+      "comparison": "ffd57d63a5b488d3eb78e3a8f18b7291e48f2c1c0ba11a7b3d58f620130dcf05",
+      "digest": "sha256:f49580e3cb7bd09a95094ea29ba7c03194796afed80049d0866bfe8b7e47924c",
+      "upload": 16222583799
+    },
+    "original": {
+      "bytes": 7766539,
+      "comparison": "ad4781a0c55c6c20eef36635ef4d2f34a908cbee6e1e148c9b93ceded5e26081",
+      "digest": "sha256:b63b63b2be44e80246b6ea4341fd5e098fc5c4e3a6d56697c270256e616f6cb9",
+      "upload": 16224405548
+    }
+  },
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": {
+    "ordinary": {
+      "chromium": "beb61b1a9964548e47c20b0aeb63020209dfcbbb5d038a082d7109a882266fcd",
+      "clients": {
+        "application": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb",
+        "installed-node.mjs": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+        "installed.mjs": "27293d4bc7a3538d8d32a7b5c693d8d5f98598fefe4e8cef0b1e893c1c025db4"
+      },
+      "composer": {
+        "direct": {
+          "example/tariff-quotes": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "example/tariff-quotes": {
+            "shasum": "13569b0d774fb06e4b58f6d588f1cf31b4648329",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+      "npm": {
+        "direct": {
+          "@example/tariff-quotes": "1.0.0"
+        },
+        "packages": {
+          "@example/tariff-quotes": {
+            "archive": "a6cd6b6caa6d91643d03826d9db9dd17bb7c6b0ce558784166d18fb49e5da201",
+            "dependencies": {
+              "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            "files": "372fb5737f457e48bc201d4ca5f25adf272109aa4c1326361dcbb4284598c15c",
+            "integrity": "sha512-wM+5gWtR/AphQlNeuHP5TFpHgckh7/l43i8F/55lyv9s/2Sf9Kp97ZrPsZSNORzIiYhVvAQ8dVo2RH3PsqDoNw==",
+            "version": "1.0.0"
+          },
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+            "dependencies": {},
+            "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+            "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+            "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "php-wasm": {
+            "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "dependencies": {},
+            "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "observer": {
+        "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+        "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+        "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+        "testOnly": true
+      },
+      "receipt": "078bb1022bd3c679667b3255049f79a9919840cce67837fccbc6df41be5224b5",
+      "stages": {
+        "installed": {
+          "application": {
+            "observations": [
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              }
+            ],
+            "program": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb"
+          },
+          "fields": {
+            "observations": [
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "program": "5538031c6c64b5f513c8e419492c378e1cc69e3e64839b69179d3f7c4a64eee2"
+          }
+        },
+        "relocated": "de3fb4f3caa96bbc0e5104190c90bd586d76dcf945ecf6a560e5c458e005f2c2"
+      },
+      "tree": "577c489cce306705920ebf9440c2df82b4540ff17e7df85383b0523f99d37dd6"
+    },
+    "reviewed": {
+      "chromium": "beb61b1a9964548e47c20b0aeb63020209dfcbbb5d038a082d7109a882266fcd",
+      "clients": {
+        "application": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb",
+        "installed-node.mjs": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+        "installed.mjs": "27293d4bc7a3538d8d32a7b5c693d8d5f98598fefe4e8cef0b1e893c1c025db4"
+      },
+      "composer": {
+        "direct": {
+          "example/tariff-quotes": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "example/tariff-quotes": {
+            "shasum": "b4b82bc47fe454eca00ed9a8b9c3b73a8b88c20f",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+      "npm": {
+        "direct": {
+          "@example/tariff-quotes": "1.0.0"
+        },
+        "packages": {
+          "@example/tariff-quotes": {
+            "archive": "df36914367c821d3c01fd42a21548056f1e824a916544965e4afebcfa44d4a30",
+            "dependencies": {
+              "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            "files": "7de338cfdb578730cdfbe20fa9b5abebc283d784438306840497c85a68a0060b",
+            "integrity": "sha512-jBLInIrMbPOusE6JJnYR4i+u/iOCIAVPiBzy+P/CG+P0O9HiRep5PaPi92qnyMMO4CQDNc1/OiTy6jQ+zerYfA==",
+            "version": "1.0.0"
+          },
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+            "dependencies": {},
+            "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+            "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+            "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "php-wasm": {
+            "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "dependencies": {},
+            "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "observer": {
+        "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+        "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+        "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+        "testOnly": true
+      },
+      "receipt": "7a7c6a9979504ffc5b764bb09f38b90081a94ebf82935fe39d8fde527f6fa159",
+      "stages": {
+        "installed": {
+          "application": {
+            "observations": [
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "application": [
+                    "42",
+                    "43",
+                    "47",
+                    [
+                      "0",
+                      "2",
+                      "3",
+                      "7"
+                    ]
+                  ],
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0,
+                    "expired": 0,
+                    "forward": 0,
+                    "fresh": 0,
+                    "held": 4,
+                    "nested": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ]
+                }
+              }
+            ],
+            "program": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb"
+          },
+          "fields": {
+            "observations": [
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Node",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "embedded",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "startup",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              {
+                "host": "Chromium",
+                "loading": "lazy",
+                "mode": "composer",
+                "result": {
+                  "bindingShutdown": [
+                    1,
+                    0
+                  ],
+                  "direct": {
+                    "baseline": 0
+                  },
+                  "refreshed": [
+                    "42",
+                    0
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "43",
+                      "44",
+                      "2",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "40",
+                      "43",
+                      "44",
+                      "2",
+                      "42",
+                      "43",
+                      "44"
+                    ],
+                    [
+                      "4294967294",
+                      "43",
+                      "44",
+                      "2",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "program": "5538031c6c64b5f513c8e419492c378e1cc69e3e64839b69179d3f7c4a64eee2"
+          }
+        },
+        "relocated": "de3fb4f3caa96bbc0e5104190c90bd586d76dcf945ecf6a560e5c458e005f2c2"
+      },
+      "tree": "26f1bbf40f23b09deb2c4f709bc3dececb64e19eb07895cac31b049495d1d850"
+    }
+  },
+  "run": 48170642416,
+  "schemaVersion": 1
+}
