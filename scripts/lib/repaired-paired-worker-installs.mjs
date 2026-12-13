@@ -33,3 +33,25 @@ export async function checkPairedWorkerInstall(h,producer,r){
 	}
 	const ids=workerPositions(producer.passes,h);assert.deepEqual(ids,producer.positions);assert.deepEqual(ids,old.positions);assert.equal(ids.length,4);return ids;
 }
+export async function qualifyPairedWorkerInstall(h,control,producer,repaired,expectedOrigin,existing){
+	assert.deepEqual([producer.product,producer.host,producer.hosted],[workshopPackageProduct,h,expectedOrigin]);
+	const prior=await checkPairedWorkerInstall(h,await originalNativeWorker(h),control),ids=await checkPairedWorkerInstall(h,producer,repaired);
+	assert.deepEqual(ids,prior);
+	for(const [i,p] of repaired.pairs.entries()){
+		const before=control.pairs[i],{trial,...spec}=p,{trial:old,...oldSpec}=before;assert.deepEqual(spec,oldSpec);
+		// Each consumer was compiled independently. Compare both clients' behavior and the archive/library identities.
+		// checkValueTrial and the underlying installer also require that neither client is relinked when moved.
+		const {binaries,...live}=trial,{binaries:oldBinaries,...oldLive}=old;assert.deepEqual(live,oldLive);
+	}
+	for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);return ids;
+}
+export const repairedWorkerInstalls={
+	c:{control:"9237b830876c90ed0346674a9ec656d06c6ea988bd7397a11cd75bca05e59360",producer:"665764d758e6358b6e7f6f6ffe6e73e689283edcb2e49da27c8893797f429abd",
+		installs:"d06793668d33a710e5ef71549f716bcbfbdce74d33fa1b2520f72bb4b0fcf911",hosted:{run:49077970304,job:150966261626,attempt:1,upload:16661196766,bytes:155175247,
+			digest:"sha256:9c36f08a5e18cc6311999f904d9139f51ff43c09b21e4d0e97d85f45a57ea294",log:"298fe91e3cebcdb5b57e4c64cb4fdf91ea01b13d7b478427b006dacee88b241b"}}
+};
+export async function installedPairedWorkerPositions(host,bytes,existing){
+	const pin=repairedWorkerInstalls[host];assert.ok(pin);
+	const read=async(name,digest)=>{const raw=await bytes("native-host-worker-"+host+"-"+name+".json");assert.equal(sha256(raw),digest);return JSON.parse(raw);};
+	return qualifyPairedWorkerInstall(host,await read("install-control",pin.control),await read("producer",pin.producer),await read("installs",pin.installs),pin.hosted,existing);
+}
