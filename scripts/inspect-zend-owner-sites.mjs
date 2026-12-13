@@ -24,7 +24,7 @@ assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const original=path=>git("show",product+":"+path),control=await zendOwnerBuildControl();
 const old=async suffix=>readFile(new URL("../docs/evidence/candidate-226b7fe8/owned-php-wasm"+suffix+".json",import.meta.url));
 const historical=await old("");assert.equal(sha256(historical),zendOwnerOrigin.receipt);
-const {a,h}=zendOwnerUpload(repair,...args),saved=repair?null:await realpath(args[0]);
+const {a,h}=zendOwnerUpload(repair,...args),saved=repair?(process.env.LEAN_BRIDGE_ZEND_OWNER_ZIP??null):await realpath(args[0]);
 // Producer-module replay resolves relative paths inside the exact checkout.
 const destination=resolve(output);
 process.chdir(kit);

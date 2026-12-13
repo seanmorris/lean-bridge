@@ -1,11 +1,21 @@
 /** Recheck an app's two resolved dependency graphs and every Node/Chromium result against its hosted callers. */
 import assert from "node:assert/strict";
+import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {copiedEngineIntegrity} from "./candidate-zend-npm-install.mjs";
 import {zendOwnerCalls,zendOwnerOrigin} from "./repaired-zend-owner-builds.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 const engine={version:"0.1.0",archive:"b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",integrity:copiedEngineIntegrity,
 	dependencies:{},files:"a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23"};
+export const zendOwnerStockControls=Object.freeze({
+	"ordinary-full":"b82976009e24930edcc79f446456a62243cecbe68ff5539201a435e39d84deda",
+	"ordinary-result-only":"24802ff7341059db0f2517f26bb798b019a5b56b10efb9721c5bad2a6a71eba8",
+	"reviewed-full":"2ecd77bfcf3838bc04b0ffe43c8db9ad2f11eeca22e2e57ccaaa415325190520"
+});
+export function unpackZendOwnerStock(raw,pin){
+	assert.match(pin,/^[a-f0-9]{64}$/u);assert.equal(sha256(raw),pin);
+	const b=gunzipSync(raw,{maxOutputLength:8<<20}),r=JSON.parse(b);assert.equal(b.toString(),canonicalJson(r));return r;
+}
 export function zendOwnerCallerInputs(o){
 	const browser=x=>({observations:x.observations.map(({executions,...b})=>({...b,count:executions.length}))}),x=o.crossRuntime;
 	return {reviewed:o.reviewed,observer:o.observer,consumerSha256:o.consumerSha256,runnerSha256:o.runnerSha256,browser:browser(o.browser),

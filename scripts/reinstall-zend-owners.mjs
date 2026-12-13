@@ -20,7 +20,7 @@ const git=(...a)=>execFileSync("git",a,{cwd:kit});assert.equal(git("rev-parse","
 const control=await zendOwnerBuildControl(),routes=Object.keys(control.rows),filter=options[repair?2:1];
 assert.ok(options.length===(repair?2:1)+(filter?1:0)&&(!filter||routes.includes(filter)));const selected=filter?[filter]:routes;
 for(const r of selected){const p=join(out,r+".json");if(checkOnly)assert.ok((await lstat(p)).isFile());else await assert.rejects(lstat(p),{code:"ENOENT"});}
-const {a,h}=zendOwnerUpload(repair,...options.slice(0,2)),verifier=h.verifier,saved=repair?null:await realpath(options[0]);
+const {a,h}=zendOwnerUpload(repair,...options.slice(0,2)),verifier=h.verifier,saved=repair?(process.env.LEAN_BRIDGE_ZEND_OWNER_ZIP??null):await realpath(options[0]);
 const engine=await corpusPhpEngine(await realpath(tarball)),phpSource=await realpath(php),emsdkRoot=await realpath(emsdk),load=f=>import(pathToFileURL(join(kit,f)));
 process.chdir(kit);await withBoundedCandidateArchive(a,saved,160,async rawRoot=>{
 	const base=join(rawRoot,"owned-checked-record-php-wasm"),raw=await readFile(join(base,"packages.json")),doc=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(doc));

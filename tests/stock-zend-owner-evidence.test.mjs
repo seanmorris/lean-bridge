@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {zendOwnerBuildControl} from "../scripts/lib/repaired-zend-owner-builds.mjs";
-import {checkHistoricalZendOwnerApp} from "../scripts/lib/stock-zend-owner-evidence.mjs";
+import {checkHistoricalZendOwnerApp,unpackZendOwnerStock,zendOwnerStockControls} from "../scripts/lib/stock-zend-owner-evidence.mjs";
 import {compareZendOwnerSites} from "../scripts/lib/zend-owner-sites.mjs";
+import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "../scripts/lib/stock-zend-owner-locks.mjs";
 
 test("PHP-Wasm ownership comparison binds proof and shape sites to the installed primary and peer packages",async()=>{
 	const load=async suffix=>JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/owned-php-wasm"+suffix+".json",import.meta.url)));
@@ -29,13 +29,22 @@ test("PHP-Wasm ownership comparison binds proof and shape sites to the installed
 	assert.throws(()=>check(prior,wrong));
 });
 
-for(const [route,pin] of Object.entries({"ordinary-full":"b82976009e24930edcc79f446456a62243cecbe68ff5539201a435e39d84deda","ordinary-result-only":"24802ff7341059db0f2517f26bb798b019a5b56b10efb9721c5bad2a6a71eba8"}))
+for(const [route,pin] of Object.entries(zendOwnerStockControls))
 test(route+": primary and paired PHP-Wasm installs preserve all 80 Node and Chromium calls after moving",async()=>{
 	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/zend-owner-stock-"+route+".json.gz",import.meta.url));
-	assert.equal(sha256(raw),pin);
-	const bytes=gunzipSync(raw,{maxOutputLength:8<<20}),r=JSON.parse(bytes);assert.equal(bytes.toString(),canonicalJson(r));
+	const r=unpackZendOwnerStock(raw,pin);
 	const old=await zendOwnerBuildControl(),check=value=>checkHistoricalZendOwnerApp(value,old);check(r);
 	const a=r.record.app;assert.equal(a.route,route);const s=a.stages.installed;
+	const locks=installedZendOwnerPackageLocks(a);
+	assert.equal(sha256(canonicalJson(locks)),originalZendOwnerLocks[route]);matchZendOwnerPackageLocks(a,locks);
+	for(const [manager,field] of [["npm","integrity"],["npm","files"],["composer","shasum"]]){
+		const changed=structuredClone(a);
+		for(const kind of ["primary","pair"]){
+			const m=changed.installs[kind][manager],name=Object.keys(a.installs.primary[manager].direct)[0];
+			m.packages[name][field]=m.packages[name][field].replace(/.$/u,"!");
+		}
+		assert.throws(()=>matchZendOwnerPackageLocks(changed,locks));
+	}
 	assert.deepEqual([s.node.length,s.browser.flat().length,s.peerNode.length,s.peerBrowser.flat().length],[8,8,32,32]);
 	for(const edit of [
 		x=>delete x.installs.pair.npm.packages["@lean-bridge-test/owned-checked-record-peer"],

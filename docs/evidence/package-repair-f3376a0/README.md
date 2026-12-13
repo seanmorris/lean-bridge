@@ -515,7 +515,7 @@ node scripts/reinstall-zend-owners.mjs --control "$ORIGINAL_PRODUCT" "$ENGINE_TA
 
 The first app requests only the primary package. The second requests the primary and peer together. npm resolves their shared runtime and engine; Composer resolves the public PHP APIs and their math dependency. After removing the feeds, the checker runs the original ownership callers, moves both app directories, and repeats them. Append `--check-only` to verify a saved route against the authenticated reference without installing again. Omit the route to process all four.
 
-The [ordinary full-API control](zend-owner-stock-ordinary-full.json.gz) and [ordinary result-only control](zend-owner-stock-ordinary-result-only.json.gz) each record 80 matching calls across the two installed apps and the same 80 after relocation. They cover embedded and Composer loading, startup and lazy loading, weak and strict calls, and both package load orders. Use `gzip -dc` to inspect a receipt. To reproduce the archive from the local result, run `node scripts/archive-zend-owner-control.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$RECEIPTS/ordinary-full.json" "$RECEIPTS/ordinary-full.json.gz"`. These are historical controls only.
+The [ordinary full-API](zend-owner-stock-ordinary-full.json.gz), [ordinary result-only](zend-owner-stock-ordinary-result-only.json.gz) and [reviewed full-API](zend-owner-stock-reviewed-full.json.gz) controls each record 80 matching calls across the two installed apps and the same 80 after relocation. They cover embedded and Composer loading, startup and lazy loading, weak and strict calls, and both package load orders. Use `gzip -dc` to inspect a receipt. To reproduce the archive from the local result, run `node scripts/archive-zend-owner-control.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$RECEIPTS/ordinary-full.json" "$RECEIPTS/ordinary-full.json.gz"`. These are historical controls only.
 
 For the [repaired ownership build](https://github.com/seanmorris/lean-bridge/actions/runs/49087286973/job/150995630929), use `--repair` with the repaired checkout and replace the original ZIP argument with `49087286973 150995630929`. The checker requires a successful job and authenticates its upload before running the independent installs.
 
@@ -527,6 +527,8 @@ node scripts/inspect-zend-owner-sites.mjs --repair "$REPAIRED_PRODUCT" "$RECEIPT
 ```
 
 The control reproduces the previous acceptance, shape and erased-proof receipts byte for byte. The repaired replay checks its own TAP, package receipts, and archive contents against the same public sites and behavior. Neither command substitutes for a fresh stock install.
+
+To check the installed locks independently, run `node scripts/check-stock-zend-owner-deliveries.mjs --control "$ORIGINAL_RECEIPTS/artifact.zip"`. It reads the primary and peer archives and recomputes the expected Composer SHA-1, npm integrity and installed file-tree hashes. On the repaired release, pass `--repair "$RECEIPTS" "$RECEIPTS/repaired-sites.json" "$OUTPUT_DIR"` after the four installations. Set `LEAN_BRIDGE_ZEND_OWNER_ZIP` to reuse a downloaded repaired Actions ZIP; all three commands still authenticate its digest against the hosted job.
 
 ## Optional bounded callback replies in Perl
 
