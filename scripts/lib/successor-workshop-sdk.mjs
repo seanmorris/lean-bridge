@@ -34,11 +34,12 @@ export const workshopOutput={
  * @param route - Ordinary Workshop, Peer, or reviewed Workshop.
  * @param pass - First or second fresh author root.
  */
-export async function workshopSdk(root,host,route,pass)
+export async function workshopSdk(root,host,route,pass,archivePass="first")
 {
 	assert.ok(Object.hasOwn(pins,host)&&["ordinary","peer","reviewed"].includes(route)&&["first","second"].includes(pass));
 	const raw=await readFile(new URL("../../docs/evidence/candidate-226b7fe8/workshop-"+host+".json",import.meta.url));assert.equal(sha256(raw),pins[host]);
-	const ref=JSON.parse(raw).routes.find(r=>r.route===route),dir=join(root,pass,host,route),blobs=join(root,"first",host,route,"handoff");
+	assert.ok(["first","second"].includes(archivePass));
+	const ref=JSON.parse(raw).routes.find(r=>r.route===route),dir=join(root,pass,host,route),blobs=join(root,archivePass,host,route,"handoff");
 	return inspectHostSdk({dir,blobs,ref,host,route,expectedApi: imports=>workshopReview(host,imports,route==="peer"?"peer":"workshop"),caller: workshopPins[host].caller});
 }
 /**

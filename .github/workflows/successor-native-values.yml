@@ -21,6 +21,7 @@ jobs:
        github.event.ref == format('ci/vo1224-repaired-sites-pulse/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-journal/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-host-fields/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-workshop/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-host-worker-c/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-repaired-sites-host-worker-cpp/{0}', github.sha) ||
        github.event.ref == format('ci/vo1224-unified-native-nested/{0}', github.sha) ||
@@ -61,6 +62,7 @@ jobs:
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-pulse/') && '["pulse"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-journal/') && '["journal"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-fields/') && '["host-fields"]' ||
+              startsWith(github.event.ref, 'ci/vo1224-repaired-sites-workshop/') && '["workshop"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-worker-c/') && '["host-worker-c"]' ||
               startsWith(github.event.ref, 'ci/vo1224-repaired-sites-host-worker-cpp/') && '["host-worker-cpp"]' ||
               startsWith(github.event.ref, 'ci/vo1224-unified-subtype-scalar/') && '["subtype-scalar"]' ||
@@ -124,6 +126,8 @@ jobs:
             /docs/evidence/successor-c601940/native-pulse-hosted.json
             /docs/evidence/successor-c601940/native-journal-hosted.json
             /docs/evidence/successor-c601940/native-host-fields-hosted.json
+            /docs/evidence/successor-c601940/workshop-build-hosted.json
+            /docs/evidence/successor-c601940/workshop-moves-hosted.json
             /docs/evidence/successor-c601940/native-host-worker-c-hosted.json
             /docs/evidence/successor-c601940/native-host-worker-cpp-hosted.json
       - uses: actions/checkout@v6
@@ -149,7 +153,9 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           if [[ "$SUITE" == workshop ]]; then
-            node ../verifier/scripts/qualify-successor-workshop.mjs . --preflight
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-workshop.mjs . --preflight "${args[@]}"
           elif [[ "$SUITE" == host-fields ]]; then
             args=()
             if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
@@ -186,7 +192,9 @@ jobs:
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
           if [[ "$SUITE" == workshop ]]; then
-            node ../verifier/scripts/qualify-successor-workshop.mjs . "$GITHUB_WORKSPACE/results"
+            args=()
+            if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
+            node ../verifier/scripts/qualify-successor-workshop.mjs . "$GITHUB_WORKSPACE/results" "${args[@]}"
           elif [[ "$SUITE" == host-fields ]]; then
             args=()
             if [[ "$REPAIR_SITES" == 1 ]]; then args+=(--repair); fi
