@@ -4,6 +4,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkRecursiveComposerCaptures} from "./repaired-php-recursive-builds.mjs";
+import {originalPhpRecursive} from "./repaired-php-recursive-builds.mjs";
 export const recursiveComposerControlPin="46b17786cd1ab8f1a1a341b4412ce635ace7a76045d69dbe117c7494b0ddb032";
 const sum=v=>sha256(canonicalJson(v)),component="lean-bridge/structured",image="sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3";
 export function checkStockRecursiveComposer(history,r,kind){
@@ -46,4 +47,10 @@ export function stockRecursiveComposerPositions(history,control,repaired,existin
 		for(const p of ["callback-parameter","callback-result"])keys.push(["php-native","alias",r.path,p].join("/"));
 	}
 	assert.equal(new Set(keys).size,12);for(const k of keys)assert.ok(!existing.has(k),"already counted: "+k);return keys;
+}
+export async function installedRecursiveComposer(bytes,existing){
+	const control=await bytes("php-recursive-install-control.json"),repaired=await bytes("php-recursive-installs.json");
+	assert.equal(sha256(control),recursiveComposerControlPin);
+	assert.equal(sha256(repaired),"7a0cd8f034dc206bae70f00a9f5a6fb5d12fe542d838c8bbcfcb055d4b7c0573");
+	return stockRecursiveComposerPositions(await originalPhpRecursive(),JSON.parse(control),JSON.parse(repaired),existing);
 }

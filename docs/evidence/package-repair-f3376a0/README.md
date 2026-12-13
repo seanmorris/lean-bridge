@@ -272,6 +272,8 @@ export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef35
 node scripts/reinstall-recursive-composer.mjs "$REVISION_KIND" "$OUTPUT"
 ```
 
+The [repaired Composer installs](php-recursive-installs.json) passed. Both author routes produced the same ZIP bytes as their respective controls. Composer selected those packages by name; the original weak and strict callers agreed both before and after relocation. This qualifies 12 native PHP cases: four recursive positions and two alias callback positions on each route.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
