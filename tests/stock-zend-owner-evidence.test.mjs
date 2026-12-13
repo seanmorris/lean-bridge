@@ -9,12 +9,15 @@ import {diffZendOwnerContext} from "../scripts/lib/zend-owner-context-audit.mjs"
 import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "../scripts/lib/stock-zend-owner-locks.mjs";
 import {checkStockZendOwnerDelivery,qualifyStockZendOwnerDeliveries} from "../scripts/lib/stock-zend-owner-qualification.mjs";
 
-test("fresh ordinary/full installations use the authenticated repaired ownership packages and survive relocation",async()=>{
+for(const [route,pin] of Object.entries({
+	"ordinary-full":"b5816c9944d5096815cb07c0f0f7c7310dbce6d4020a27e35ff39686e45c42a1",
+	"ordinary-result-only":"f6e7e6f654dad944e8e2f30458f72455d8ed9a111da1288ce1a6a6277ac9d882"
+}))test(route+": fresh installations use the authenticated repaired ownership packages and survive relocation",async()=>{
 	const file=n=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+n,import.meta.url));
-	const p=unpackZendOwnerStock(await file("zend-owner-delivery-ordinary-full.json.gz"),"b5816c9944d5096815cb07c0f0f7c7310dbce6d4020a27e35ff39686e45c42a1");
+	const p=unpackZendOwnerStock(await file("zend-owner-delivery-"+route+".json.gz"),pin);assert.equal(p.route,route);
 	const sites=JSON.parse(await file("zend-owner-repaired-sites.json")),old=await zendOwnerBuildControl();
 	await checkStockZendOwnerDelivery(p,sites,old);
-	for(const edit of [v=>v.record.app.stages.relocated=v.prior,v=>v.locks.receipts.peer=v.locks.receipts.primary,v=>v.route="reviewed-full"]){
+	for(const edit of [v=>v.record.app.stages.relocated=v.prior,v=>v.locks.receipts.peer=v.locks.receipts.primary,v=>v.route=route==="reviewed-full"?"ordinary-full":"reviewed-full"]){
 		const bad=structuredClone(p);edit(bad);await assert.rejects(checkStockZendOwnerDelivery(bad,sites,old));
 	}
 	await assert.rejects(qualifyStockZendOwnerDeliveries(sites,[p],sites.origin,new Set()));
