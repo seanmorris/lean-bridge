@@ -10,6 +10,12 @@ import {runIsolatedNugetDeployment} from "./isolated-nuget-deployment.mjs";
 const clients={
 	"host-null": ["HostNullDemo.Api","LeanBridge.HostNullDemo.dll","host-null-dotnet:22\n"]
 	, "direct-proof": ["DirectProofErasure.Api","LeanBridge.Directprooferasure.dll","direct-proof-dotnet:1005\n"]
+	, "direct-fin-original": ["native-fin","LeanBridge.NativeFin.dll","dotnet-fin-ok:2022\n"]
+	, "direct-fin-boundary": ["native-fin","LeanBridge.NativeFin.dll","direct-fin: 7 0 1180591620717411303423 slot:14\n"]
+	, "dependent-original": ["DependentFin.Api","LeanBridge.Dependentfin.dll","dependent-fin-ok:2036\n"]
+	, "dependent-boundary": ["DependentFin.Api","LeanBridge.Dependentfin.dll","0\narg2 is not below its dependent Fin bound arg1\nedge:"+String(2n**131n)+"\n"]
+	, "defaults-original": ["OptionalParameters.Api","LeanBridge.Defaults.dll","optional-parameter-dotnet:21\n"]
+	, "defaults-boundary": ["OptionalParameters.Api","LeanBridge.Defaults.dll","184467440737095516160\n"+String((1n<<160n)+1n)+"\n7\n"]
 	, fin: ["LeanBridge.Reviewedcallbacks","LeanBridge.Reviewedcallbacks.dll","callback-fin-remaining-ok:19\n"]
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
 	, "owned-full": ["LeanBridge.OwnedCheckedRecords","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-dotnet:190\n"]

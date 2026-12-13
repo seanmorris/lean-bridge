@@ -1,6 +1,6 @@
 /** Recover original Maven and NuGet packages by their established accepted receipts, not a rebuild. */
 import assert from "node:assert/strict";
-import {cp,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
+import {cp,mkdir,mkdtemp,rename,rm,writeFile} from "node:fs/promises";
 import {dirname,join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
@@ -8,10 +8,9 @@ import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
-const pins={"direct-fin":"c4eae519fe4ff6c640af211765b25eb070424c57649904100adbf169792757e8",dependent:"43d2c1289aa3db44b25e394a35b02f184090e4f16316badc6437d16259d185a5",defaults:"d732ce0b91f2fc6cb821177954c1075f85a85440956e2cfc8c7aa28c6d88416d"};
+import {managedControlPins as pins,originalManagedControl} from "./lib/managed-signature-controls.mjs";
 const [suite,destination,...extra]=process.argv.slice(2);assert.ok(Object.hasOwn(pins,suite)&&destination&&!extra.length);
-const raw=await readFile(new URL("../docs/evidence/candidate-226b7fe8/managed-"+suite+".json",import.meta.url));assert.equal(sha256(raw),pins[suite]);
-const r=JSON.parse(raw),direct=suite==="direct-fin",groups=direct?Object.fromEntries(Object.entries(r.routes).map(([k,v])=>[k,v.group])):r.groups;
+const r=await originalManagedControl(suite),direct=suite==="direct-fin",groups=direct?Object.fromEntries(Object.entries(r.routes).map(([k,v])=>[k,v.group])):r.groups;
 const api=p=>JSON.parse(corpusApi(p)),{run,job,attempt,uploads}=r.hosted,meta=api("runs/"+run),j=api("jobs/"+job),repo="seanmorris/lean-bridge";
 const verifier=Object.values(groups)[0].verifier;
 assert.deepEqual([meta.run_attempt,meta.head_sha,meta.repository.full_name,meta.head_repository.full_name,meta.status,meta.conclusion,meta.event],[1,verifier,repo,repo,"completed","success","create"]);

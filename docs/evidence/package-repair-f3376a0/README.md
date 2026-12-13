@@ -250,6 +250,15 @@ node scripts/stage-repaired-managed-signatures.mjs "$SUITE" "$REPAIRED_HANDOFFS"
 
 The first command recovers packages from the accepted historical uploads. The second checks the repaired job's completed build and upload steps, then reconstructs the comparison from the downloaded archive. Both verify the package-set receipt after copying. Neither staging command counts as an independent downstream installation.
 
+Run a separate application against each handoff. Select `jvm` for the Java and Kotlin callers or `dotnet` for C#. Use the locked Maven feed, JDK 22.0.2, Kotlin 2.2.0, or the .NET 8.0.424 SDK and recorded runtime image as appropriate. Each invocation needs a new output file:
+
+```sh
+node scripts/reinstall-managed-signatures.mjs "$SUITE" control "$GROUP" "$EARLIER_HANDOFFS" "$EARLIER_OUTPUT"
+node scripts/reinstall-managed-signatures.mjs "$SUITE" repaired "$GROUP" "$REPAIRED_HANDOFFS" "$REPAIRED_OUTPUT"
+```
+
+The applications use the archive selected by the stock package manager, run the original caller and a separate boundary caller after relocation, and check both invalid source lines for default arguments.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
