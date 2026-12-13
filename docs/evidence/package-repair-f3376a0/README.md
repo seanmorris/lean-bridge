@@ -530,6 +530,8 @@ The control reproduces the previous acceptance, shape and erased-proof receipts 
 
 The [corrected ownership run](https://github.com/seanmorris/lean-bridge/actions/runs/49092726266/job/151012691831) passed with the original shared runtime. Its [packaged APIs and ownership results](zend-owner-repaired-sites.json) match the control. The **whole reports** differ: they also record absolute paths, cache settings, the PHP header digest, and the resulting npm, Composer, and browser assets. The [field-by-field audit](zend-owner-context-audit.json) records the before/after hashes and the count and digest of the 259 changed leaves on each route. It rejects a changed return value, rejection, request filename or unrecognized asset. Reproduce the audit from the two untouched Actions ZIPs:
 
+The four independently reinstalled primary/peer routes qualify 24 repaired-release positions in the matrix comparator: ten checked-record positions, six resource positions, two subtype fields, and six erased-proof positions. The comparator rechecks the hosted origin, all four installed receipts, the original stock controls, package locks, Node/Chromium observations, and relocation before counting them.
+
 ```sh
 node scripts/audit-zend-owner-contexts.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$REPAIRED_ZIP" "$RECEIPTS/context-audit.json"
 ```
@@ -647,7 +649,7 @@ for suite in defaults dependent specializations; do
 done
 ```
 
-The [stock-CPAN receipt checker](../../../scripts/lib/stock-perl-signature-installs.mjs) now joins the historical and repaired archives to independent offline `cpanm` installations for all three suites and both author routes. Its 12 pinned receipts record 48 ABI/XS combinations per product (Perl 5.36.3 and 5.38.2, threaded and unthreaded, prebuilt and locally built XS); each application is rerun after relocation. The gate checks the resolved component/runtime pair, public outputs, and exact release archive identities against the original evidence. These repeat the same **10 unique signature positions** across ABIs and modes; they do not inflate the matrix count.
+The [stock-CPAN receipt checker](../../../scripts/lib/stock-perl-signature-installs.mjs) joins the historical and repaired archives to independent offline `cpanm` installations for all three suites and both author routes. Its 12 pinned receipts record 48 ABI/XS combinations per product (Perl 5.36.3 and 5.38.2, threaded and unthreaded, prebuilt and locally built XS); each application is rerun after relocation. The gate checks the resolved component/runtime pair, public outputs, and exact release archive identities against the original evidence. The repaired installations qualify **10 unique signature positions**; repeated ABIs, XS modes, and relocation runs do not inflate the count.
 
 | Suite | Ordinary source | Reviewed IR |
 | --- | --- | --- |
@@ -1618,6 +1620,8 @@ node scripts/reinstall-stock-portable-fin.mjs --repair "$SUITE" "$ROUTE" "$RECEI
 ```
 
 After all eight route receipts exist, `node scripts/qualify-stock-portable-fin.mjs "$RECEIPTS" "$NEW_INDEX"` reconstructs the two original build records from the package and caller data on each route and matches the repaired comparisons to the hosted job log.
+
+The [repaired index](portable-bounded-callback-installs.json) qualifies **12 callback positions**: bounded arguments and optional bounded replies for Python, Ruby and Rust, on both author routes. Each stock package manager installs the public component by name, resolves the exact package, and reproduces its caller before and after relocation. These callback positions are distinct from direct Fin parameters and results.
 
 The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49095244506/job/151020640734) passed both suites. The [original upload records](portable-bounded-callback-uploads.json) identify the two published CI archives and the ordinary/reviewed comparison hashes emitted immediately before each upload. Downstream replays use `RUN=49095244506` and `JOB=151020640734`; the independent installs are a separate gate.
 

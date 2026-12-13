@@ -96,13 +96,14 @@ function checkReceipt(r,old,suite,route,kind)
 }
 
 /**
- * Validate immutable historical and repaired application receipts; this does not award duplicate cells.
+ * Validate immutable historical and repaired application receipts, then qualify the signature positions.
  *
  * @param bytes - Read an evidence filename relative to the package-repair evidence folder.
+ * @param existing - Positions already contributed by other repaired evidence.
  */
-export async function checkStockPerlSignatureInstalls(bytes)
+export async function installedStockPerlSignatureInstalls(bytes,existing)
 {
-	const checked=[];
+	const checked=new Set();
 	for(const suite of suites)
 	{
 		const oldRaw=await bytes("../candidate-226b7fe8/cpan-"+suite+".json");
@@ -124,9 +125,13 @@ export async function checkStockPerlSignatureInstalls(bytes)
 				return client;
 			};
 			assert.deepEqual(publicClient(repaired),publicClient(control),suite+"/"+route+" public output");
-			checked.push(...positions);
+		}
+		for(const position of positions)
+		{
+			assert.ok(!existing.has(position),"already credited by another repaired receipt: "+position);
+			assert.ok(!checked.has(position),"duplicate Perl signature position: "+position);checked.add(position);
 		}
 	}
-	assert.equal(checked.length,20);assert.equal(new Set(checked).size,10);
-	return {receipts: 12,products: 2,installedRunsPerProduct: 48,relocatedRunsPerProduct: 48,duplicatePositions: 10};
+	assert.equal(checked.size,10);
+	return [...checked].sort();
 }

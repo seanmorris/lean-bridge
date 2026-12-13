@@ -8,8 +8,18 @@ import {stockPortableCaller,stockPortableProgram} from "../scripts/lib/stock-por
 import {portableFinBaseline} from "../scripts/lib/stock-portable-fin-origin.mjs";
 import {checkStockFinApplications} from "../scripts/lib/stock-portable-fin-handoff.mjs";
 import {checkStockFinRoute,pinnedStockFinUploads,qualifyStockFinPair} from "../scripts/lib/stock-portable-fin-evidence.mjs";
+import {installedStockPortableFinPositions} from "../scripts/lib/stock-portable-fin-install-index.mjs";
 import {portableFinUploadComparisons} from "../scripts/lib/repaired-portable-fin-uploads.mjs";
 const historical=s=>JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/"+s+".json",import.meta.url)));
+const repairedEvidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.url);
+const readRepaired=name=>readFileSync(new URL(name,repairedEvidence));
+test("the stock-installed portable callback index qualifies twelve distinct Python, Ruby and Rust positions",async()=>{
+	const positions=await installedStockPortableFinPositions(readRepaired,new Set());
+	assert.equal(positions.length,12);assert.equal(new Set(positions).size,12);
+	const raw=readRepaired("portable-bounded-callback-installs.json"),bad=Buffer.from(raw);bad[bad.length-2]^=1;
+	await assert.rejects(()=>installedStockPortableFinPositions(name=>name==="portable-bounded-callback-installs.json"?bad:readRepaired(name),new Set()));
+	await assert.rejects(()=>installedStockPortableFinPositions(readRepaired,new Set(positions)));
+});
 test("a hosted build comparison belongs only to its own bounded-callback upload",async()=>{
 	const pinned=await pinnedStockFinUploads(),events=[],uploads={};
 	for(const [suite,{origin,comparisons}] of Object.entries(pinned)){

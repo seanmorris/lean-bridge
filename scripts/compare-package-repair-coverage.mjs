@@ -12,7 +12,10 @@ import {installedStockWorkshopCases} from "./lib/stock-workshop-evidence.mjs";
 import {installedStockVariantFields} from "./lib/stock-variant-evidence.mjs";
 import {installedStockPerlFin} from "./lib/stock-perl-fin-evidence.mjs";
 import {installedStockPerlPackets} from "./lib/stock-perl-packet-batch.mjs";
-import {checkStockPerlSignatureInstalls} from "./lib/stock-perl-signature-installs.mjs";
+import {installedStockPerlSignatureInstalls} from "./lib/stock-perl-signature-installs.mjs";
+import {installedStockPortableFinPositions} from "./lib/stock-portable-fin-install-index.mjs";
+import {qualifyStockZendOwnerDeliveries} from "./lib/stock-zend-owner-qualification.mjs";
+import {unpackZendOwnerStock,zendOwnerStockControls} from "./lib/stock-zend-owner-evidence.mjs";
 import {installedStockEnvelope} from "./lib/stock-recursive-envelope-evidence.mjs";
 import {installedRepairedPulls} from "./lib/repaired-zend-pulls-installs.mjs";
 import {qualifyStockNestedMaven} from "./lib/stock-nested-maven-evidence.mjs";
@@ -108,9 +111,19 @@ const previous=JSON.parse(execFileSync(process.execPath,["scripts/compare-unifie
 assert.equal(previous.product,successorNpmProduct);
 const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const bytes=f=>readFile(new URL(f,evidence));
-const stockPerlSignatureInstalls=await checkStockPerlSignatureInstalls(bytes);
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
+const stockPerlSignaturePositions=await installedStockPerlSignatureInstalls(bytes,new Set(current));
+current.push(...stockPerlSignaturePositions);
+const portableBoundedCallbackPositions=await installedStockPortableFinPositions(bytes,new Set(current));
+current.push(...portableBoundedCallbackPositions);
+const zendOwnerSites=JSON.parse(await bytes("zend-owner-repaired-sites.json"));
+const zendOwnerDeliveries=await Promise.all(Object.keys(zendOwnerStockControls).sort().map(async route=> {
+		const raw=await bytes(`zend-owner-delivery-${route}.json.gz`);
+		return unpackZendOwnerStock(raw,sha256(raw));
+}));
+const repairedZendOwnerPositions=await qualifyStockZendOwnerDeliveries(zendOwnerSites,zendOwnerDeliveries,zendOwnerSites.origin,new Set(current));
+current.push(...repairedZendOwnerPositions);
 current.push(...await installedManagedNullBatch(bytes,new Set(current)));
 current.push(...await installedPhpNullBatch(bytes,new Set(current)));
 current.push(...await installedRecursiveComposer(bytes,new Set(current)));
@@ -202,13 +215,13 @@ current.push(...repairedScriptingNullPositions(await bytes("../successor-c601940
 const jvmEarlier=key=>bytes("../candidate-226b7fe8/jvm-"+key+".json"),jvmCurrent=key=>bytes("jvm-worker-"+key+".json");
 const jvmInstalled=await jvmCurrent("installs");assert.equal(sha256(jvmInstalled),"3c8abc19128293f83e572c2dd7484d21d6fd8caf66c35edbc4790b57b263c0bd");
 current.push(...repairedJvmWorkerPositions({
-	old:await jvmEarlier("workers")
-	, delivery:await jvmEarlier("worker-delivery")
-	, oldCursors:await jvmEarlier("async-iterators")
-	, builds:await jvmCurrent("builds")
-	, control:await jvmCurrent("install-controls")
-	, cursors:await jvmCurrent("cursor-interfaces")
-	, fresh:jvmInstalled},new Set(current)));
+	old: await jvmEarlier("workers")
+	, delivery: await jvmEarlier("worker-delivery")
+	, oldCursors: await jvmEarlier("async-iterators")
+	, builds: await jvmCurrent("builds")
+	, control: await jvmCurrent("install-controls")
+	, cursors: await jvmCurrent("cursor-interfaces")
+	, fresh: jvmInstalled},new Set(current)));
 const installedNuget=await bytes("owned-nuget-installs.json");assert.equal(sha256(installedNuget),"27c7a7f6308856f7e99bd6e4ca3263172a1eb3447032f5a7825f210395b253d0");
 current.push(...repairedManagedNugetPositions(await bytes("../candidate-226b7fe8/owned-nuget.json"),await bytes("owned-nuget-install-controls.json"),await bytes("owned-nuget.json"),installedNuget,new Set(current)));
 const ownedJvm=await bytes("owned-maven-installs.json");assert.equal(sha256(ownedJvm),"aedb8815aadc62b5bc2fd2e530c518ff3a67ba454ced7b53193d9935208daa29");
@@ -221,7 +234,8 @@ const witObjects=await bytes("wit-objects.json");assert.equal(sha256(witObjects)
 current.push(...await repairedWitObjectPositions(await bytes("../successor-c601940/wit-objects-hosted.json"),witObjects,new Set(current)));
 const recursiveSDK=await bytes("native-recursive-sdk.json");assert.equal(sha256(recursiveSDK),"854b08df2094abf43557ec7d885bd6c18248e44ad56ea20f1d48ee4756cae1e3");
 const recursiveSites=await repairedRecursiveInstalls(JSON.parse(recursiveSDK));assert.ok(recursiveSites.every(k=>!current.includes(k)));current.push(...recursiveSites);
-for(const suite of ["direct-proof","nested-records"]){
+for(const suite of ["direct-proof","nested-records"])
+{
 	const name="npm-"+suite;
 	current.push(...repairedRecordInventory(suite,await bytes("../successor-c601940/"+name+"-hosted.json"),await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set(current)).positions);
 }
@@ -299,4 +313,4 @@ const proof=await readFile(new URL("proof-refusal-control.json",evidence));asser
 const controls=repairedProofControlPositions(JSON.parse(proof),await readFile(new URL("../successor-c601940/proof-refusal-control-hosted.json",evidence)));
 const installs=new Set([...Object.keys(previous.matched),...previous.remaining.map(r=>r.id),...current]);
 assert.ok(controls.every(k=>!installs.has(k)));assert.equal(controls.length,previous.compilerOnly);
-console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length,stockPerlSignatureInstalls,...worklist?{worklist: repairEvidenceWorklist(previous.matched,previous.remaining,current)}:{}},null,2));
+console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length,stockPerlSignaturePositions,portableBoundedCallbackPositions,repairedZendOwnerPositions,...worklist?{worklist: repairEvidenceWorklist(previous.matched,previous.remaining,current)}:{}},null,2));

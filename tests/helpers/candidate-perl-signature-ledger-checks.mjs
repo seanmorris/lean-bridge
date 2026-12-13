@@ -4,15 +4,16 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {addPerlSignatureCells,perlSignatureKeys} from "../../scripts/lib/candidate-perl-signature-cells.mjs";
-import {checkStockPerlSignatureInstalls} from "../../scripts/lib/stock-perl-signature-installs.mjs";
+import {installedStockPerlSignatureInstalls} from "../../scripts/lib/stock-perl-signature-installs.mjs";
 const repairEvidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const readRepair=name=>readFileSync(new URL(name,repairEvidence));
-test("stock CPAN clients reproduce all three repaired signature releases without double-crediting repeated ABI/mode runs",async()=>{
-	assert.deepEqual(await checkStockPerlSignatureInstalls(readRepair),
-		{receipts: 12,products: 2,installedRunsPerProduct: 48,relocatedRunsPerProduct: 48,duplicatePositions: 10});
+test("stock CPAN clients reproduce all three repaired signature releases and qualify ten unique positions",async()=>{
+	const positions=await installedStockPerlSignatureInstalls(readRepair,new Set());
+	assert.equal(positions.length,10);assert.equal(new Set(positions).size,10);
 	const bytes=readRepair("perl-signatures-stock-defaults-ordinary-repair.json"),bad=Buffer.from(bytes);
 	bad[bad.length-2]^=1;
-	await assert.rejects(()=>checkStockPerlSignatureInstalls(name=>name==="perl-signatures-stock-defaults-ordinary-repair.json"?bad:readRepair(name)));
+	await assert.rejects(()=>installedStockPerlSignatureInstalls(name=>name==="perl-signatures-stock-defaults-ordinary-repair.json"?bad:readRepair(name),new Set()));
+	await assert.rejects(()=>installedStockPerlSignatureInstalls(readRepair,new Set(positions)));
 });
 const read=name=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+name+".json",import.meta.url));
 test("three CPAN receipts qualify exactly ten signature cells; a late collision cannot credit earlier suites",()=>{
