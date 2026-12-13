@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-callback-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-subtype/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-native-callback-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-native-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-native-subtype/{0}', github.sha)) }}
     name: Installed C11 and C++20 callback Subtypes
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-subtype/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -26,12 +26,16 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            tests/helpers
-            tests/fixtures
+            /package*.json
+            /scripts/
+            /src/
+            /schema/
+            /config/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/successor-c601940/native-callback-subtypes.json
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -62,6 +66,7 @@ jobs:
           node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-native-subtype-relocation-checks.mjs
           mode=()
           if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--successor); fi
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
           node ../verifier/scripts/run-candidate-native-callback-subtype.mjs "$PWD" --preflight "${mode[@]}"
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Run both independent builds and both relocated native callers
@@ -76,6 +81,7 @@ jobs:
           export LEAN_BRIDGE_LEAN_PREFIX
           mode=()
           if [[ "$CANDIDATE" = c601940973e36c37c08b118f29538180f435b2ae ]]; then mode=(--successor); fi
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
           node ../verifier/scripts/run-candidate-native-callback-subtype.mjs "$PWD" "$GITHUB_WORKSPACE/native" "${mode[@]}"
       - name: Retain the native comparison, original callers and relocation logs
         if: ${{ !cancelled() && (steps.builds.outcome == 'success' || steps.builds.outcome == 'failure') }}
@@ -113,7 +119,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: native-callback-subtype-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
-          path: native/second/evidence/ordinary/handoff/${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'package-set-receipt.json*' || '' }}
+          path: native/second/evidence/ordinary/handoff/${{ env.CANDIDATE != '226b7fe8db2bfef130b0587bcfabd9b218e1f759' && 'package-set-receipt.json*' || '' }}
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
@@ -122,7 +128,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: native-callback-subtype-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
-          path: native/second/evidence/reviewed/handoff/${{ startsWith(github.event.ref, 'ci/vo1224-unified-native-subtype/') && 'package-set-receipt.json*' || '' }}
+          path: native/second/evidence/reviewed/handoff/${{ env.CANDIDATE != '226b7fe8db2bfef130b0587bcfabd9b218e1f759' && 'package-set-receipt.json*' || '' }}
           compression-level: 0
           retention-days: 30
           if-no-files-found: error

@@ -11,6 +11,7 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {portableCheckedContract} from "./candidate-portable-checked.mjs";
 import {reviewPath,independentSubtypeReview} from "./candidate-independent-subtype.mjs";
 import {checkStockSubtype,subtypeProduct,subtypeProviders} from "./successor-native-subtype.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const nativeSubtypeTest="tests/callback-subtype-native-installed.test.mjs", nativeSubtypeTitle="ordinary and reviewed C-family callback Subtypes install from source-free archives";
 export const profiles=["c","cpp"], routes=["ordinary","reviewed"];
@@ -25,13 +26,13 @@ const fixture="tests/fixtures/onboarding/callback-subtypes",caller=p=>"tests/fix
  */
 export async function nativeSubtypeInputs(cwd,product=corpusCandidate)
 {
-	assert.ok([corpusCandidate,subtypeProduct].includes(product));
+	assert.ok([corpusCandidate,subtypeProduct,workshopPackageProduct].includes(product));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
 	const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
 	const raw=git("show",product+":"+reviewPath),review=independentSubtypeReview(raw),inputs={[reviewPath]: sha256(raw)};
 	const paths=git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n");
 	assert.deepEqual(paths.map(p=>basename(p)).sort(),["CallbackSubtypes.lean","LICENSE","lakefile.toml","lean-toolchain","package.json"]);
-	for(const path of [...paths,...profiles.map(caller),nativeSubtypeTest,...["callback-subtype-fixture","copied-fixture-install","callback-subtype-native-ci","callback-subtype-retained-packages","lake-workspace"].map(f=>"tests/helpers/"+f+".mjs")])
+	for(const path of [...paths,...profiles.map(caller),nativeSubtypeTest,...["callback-subtype-fixture","copied-fixture-install","callback-subtype-native-ci","callback-subtype-retained-packages","lake-workspace",...product===workshopPackageProduct?["pkg-config-arguments"]:[]].map(f=>"tests/helpers/"+f+".mjs")])
 	{
 		const expected=git("show",product+":"+path);assert.deepEqual(await readFile(join(cwd,path)),expected);inputs[path]=sha256(expected);
 	}
@@ -131,7 +132,7 @@ export async function checkNativeSubtypeHandoff(dir,source,route,report,observat
 		const header=sha256(get("include/"+prefix+(h==="c"?".h":".hpp")));
 		const nativeInfo=JSON.parse(native),component=nativeInfo.nativeLibrary.sha256;
 		let names;
-		if(source.product===subtypeProduct)
+		if(source.product===subtypeProduct||source.product===workshopPackageProduct)
 		{
 			const selected=subtypeProviders(h,m,nativeInfo.library);
 			checkStockSubtype(t,{profile: h,receipt: result.receiptSha256,caller,binding: profile.bindingIrSha256,archive: a,manifest: sha256(manifest),checks: r.checks,stdout: sha256("callback-subtype-native-ok:"+r.checks+"\n")},selected);
