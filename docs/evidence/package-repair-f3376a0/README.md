@@ -513,6 +513,10 @@ node scripts/stage-perl-owned-records.mjs "$EARLIER_CHECKOUT" "$scratch/stage" -
 node scripts/reinstall-perl-owned-record-matrix.mjs "$scratch/stage" "$PERL_PREFIXES" "$scratch/runs" "$scratch/receipt.json"
 ```
 
+On the repaired release, the [first build](https://github.com/seanmorris/lean-bridge/actions/runs/49051674374) and [second build](https://github.com/seanmorris/lean-bridge/actions/runs/49052147882) ran on separate runners. Their [first](perl-owned-record-first.json) and [second](perl-owned-record-second.json) receipts identify the same component and runtime archive bytes as the control on every route. The [32 fresh application installs](perl-owned-record-installs.json) selected those bytes by name and passed again after relocation. The prebuilt mode used the shipped XS library; fallback compiled only the XS glue. Neither mode rebuilt Lean.
+
+These observations qualify **20 new Perl cases** across the two author routes: resource fields; checked-record parameters, results, fields and callback arguments/results; proof fields and callback arguments/results; and subtype fields. Four direct resource parameters/results already had separate evidence and are not counted again. A record containing a resource is not evidence that the callback accepts a resource directly. To repeat the repaired replay, use a checkout of `f3376a05` and replace `--control` with `first` or `second` in the staging command above.
+
 The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49024854729/job/150794872435) reproduced both releases and completed 32 installs. A separate consumer installed all 16 combinations and matched both hosted builds on every application result. The [verified receipt](perl-tariff.json) covers **24 Perl cases**: callbacks, closures and resources. It does not claim a separate case for each ABI or install mode.
 
 ```sh

@@ -57,6 +57,7 @@ import {installedZendWorkerInventory} from "./lib/repaired-zend-worker-installs.
 import {installedRecursiveZendInventory} from "./lib/repaired-zend-recursive-inventory.mjs";
 import {installedRecursiveJvmInventory} from "./lib/repaired-jvm-recursive-inventory.mjs";
 import {installedCpanWorkerInventory} from "./lib/repaired-cpan-worker-receipts.mjs";
+import {installedPerlOwnedPositions} from "./lib/repaired-perl-owned-inventory.mjs";
 import {structuralNpmPositions} from "./lib/repaired-structural-npm-inventory.mjs";
 import {repairedRecordInventory} from "./lib/repaired-npm-record-inventory.mjs";
 import {repairedNativeFunctionPositions} from "./lib/repaired-native-function-inventory.mjs";
@@ -235,6 +236,7 @@ current.push(...await installedZendWorkerInventory(await bytes("zend-workers.jso
 current.push(...await installedRecursiveZendInventory(await bytes("zend-recursive-installs.json"),new Set(current)));
 current.push(...await installedRecursiveJvmInventory(await bytes("jvm-recursive-installs.json"),new Set(current)));
 current.push(...await installedCpanWorkerInventory(await bytes("perl-worker-installs.json"),new Set(current)));
+current.push(...await installedPerlOwnedPositions(bytes,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");
