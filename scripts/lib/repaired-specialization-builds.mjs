@@ -5,6 +5,7 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 
 const groups={portable:["cargo","pypi","rubygems"],managed:["maven","nuget"]};
+export const repairedSpecializationVerifier="0498f202e2e6421968deeed7db480a339f0a4d64";
 const hash=v=>sha256(canonicalJson(v));
 export async function observeSpecializationBuild({options,built,config,route,pass,cohort,receipt,identity,model}){
 	const author=await realpath(options.projectRoot),output=await realpath(options.outputRoot);

@@ -16,13 +16,14 @@ import {checkPortableRecursiveResult,recursiveBoundary} from "./lib/candidate-po
 import {aliasControlOutput,checkRustAliasRefusals} from "./lib/candidate-portable-alias-controls.mjs";
 import {runNamedNestedClient} from "./lib/candidate-portable-nested-clients.mjs";
 import {directPortable,portableFinBoundCallers,portableFinCaller,portableFinOutput} from "./lib/candidate-direct-fin-portable.mjs";
+import {checkInstalledRustSpecializations,portableSignatureCounts,portableSignatureOutput} from "./lib/candidate-specialization-portable.mjs";
 
 const [cwd,root,suite,profile,reviewFile,...extra]=process.argv.slice(2);
 const alias=suite==="recursive-alias",recursive=alias||suite==="recursive",nested=suite==="nested-records",mode=reviewFile,route=extra[0];
-const fin=suite==="direct-fin";assert.ok(!fin||reviewFile===undefined);
-assert.ok((nested?extra.length===1&&["ordinary","reviewed"].includes(route)&&["full","result-only"].includes(mode):!extra.length) && (nested||recursive||fin||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
+const fin=suite==="direct-fin",special=suite==="specializations";assert.ok(!(fin||special)||reviewFile===undefined);
+assert.ok((nested?extra.length===1&&["ordinary","reviewed"].includes(route)&&["full","result-only"].includes(mode):!extra.length) && (nested||recursive||fin||special||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
 const consumers="tests/fixtures/structured-callable-consumers/";
-const load=p=>import(pathToFileURL(join(cwd,p))),lane=fin?{packageName: "native-fin",bounds: ext=>"tests/fixtures/candidate-direct-fin/bounds."+ext}:nested?{
+const load=p=>import(pathToFileURL(join(cwd,p))),lane=special?{packageName:"specialized",source:(host,ext)=>"tests/fixtures/specialization-consumers/"+host+"."+ext,bounds:ext=>"scripts/fixtures/candidate-specializations/portable."+ext}:fin?{packageName: "native-fin",bounds: ext=>"tests/fixtures/candidate-direct-fin/bounds."+ext}:nested?{
 		packageName: "nestedcheckedrecords"
 		, source: (host,ext)=>"tests/fixtures/nested-checked-record-consumers/"+host+"."+ext
 		, bounds: ext=>"scripts/fixtures/candidate-nested-values/values."+ext
@@ -57,7 +58,7 @@ try
 		}
 	}
 	const supportFile=profile+"-values."+ext;
-	const policy=recursive?{
+	const policy=special?{module:"lean_specialized",resolvePython:true,success:"specialization-ok",checks:portableSignatureCounts[profile],boundary:portableSignatureOutput,checkInstalledRust:checkInstalledRustSpecializations}:recursive?{
 		module: "lean_structured"
 		, resolvePython: true
 		, parseResult: out=>checkPortableRecursiveResult(profile,out)
@@ -70,7 +71,7 @@ try
 	for(const python of floors)
 	{
 		const options={profile,load,handoff,pkg,source,bounds,env,python,deps};
-		if(fin&&profile==="rust"&&env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON)options.runInstalled=(await import("./lib/native-consumer-binary.mjs")).runNativeConsumerBinary;
+		if((fin||special)&&profile==="rust"&&env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON)options.runInstalled=(await import("./lib/native-consumer-binary.mjs")).runNativeConsumerBinary;
 		runs.push(nested?await runNamedNestedClient({...options,mode,route}):await runLanguageFinClient({...options,requestName: lane.packageName,policy}));
 	}
 }

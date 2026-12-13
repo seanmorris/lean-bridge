@@ -16,13 +16,14 @@ export const portableSignatureOutput=[4294967295,37,"left",2n*((1n<<130n)+7n),2,
  * @param app - Existing installed Cargo consumer with its locked, vendored dependencies.
  * @param tools - Pinned Cargo and rustc.
  * @param clean - Compiler-free runtime environment before adding just the Rust consumer compiler.
+ * @param consumerEnv - When using stock Cargo, retain the same locked offline consumer environment as the preceding successful build.
  */
-export async function checkInstalledRustSpecializations(app,tools,clean)
+export async function checkInstalledRustSpecializations(app,tools,clean,consumerEnv)
 {
 	const path=join(app,"src/bin/exports.rs"),cases=["echo","choose","first","duplicate"];
 	const compile=()=>spawnSync(tools.LEAN_BRIDGE_CARGO,["check","--offline","--locked","--bin","exports","--message-format=json"],{
 		cwd: app,encoding: "utf8",timeout: 120000,maxBuffer: 4<<20
-		, env: {...clean,PATH: "/usr/bin:/bin",RUSTC: tools.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(app,"cargo-home"),CARGO_NET_OFFLINE: "true",CARGO_BUILD_JOBS: "1"}
+		, env: consumerEnv??{...clean,PATH: "/usr/bin:/bin",RUSTC: tools.LEAN_BRIDGE_RUSTC,CARGO_HOME: join(app,"cargo-home"),CARGO_NET_OFFLINE: "true",CARGO_BUILD_JOBS: "1"}
 	});
 	const source=names=>"use specialized as api;\nfn main() { "+names.map(n=>"let _ = api::"+n+";").join(" ")+" }\n";
 	const good=source(["echo_word","choose_word","first_text_word","double_word"]);

@@ -13,6 +13,8 @@ const clients={
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
 	, "owned-full": ["LeanBridge.OwnedCheckedRecords","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-dotnet:190\n"]
 	, "owned-result-only": ["LeanBridge.OwnedCheckedRecords.ResultOnly","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-result-only-dotnet:4\n"]
+	, "specialization-original": ["Specialized.Api","LeanBridge.Specialized.dll","specialization-ok:2030\n"]
+	, "specialization-boundary": ["Specialized.Api","LeanBridge.Specialized.dll",[0n,(1n<<130n)+7n].map(n=>[15,4,37,n,2n*n].join(",")+"\n").join("")]
 };
 const client=kind=>{assert.ok(Object.hasOwn(clients,kind),"unknown NuGet caller");return clients[kind];};
 /**
@@ -82,7 +84,7 @@ export async function runNamedNullNuget({load,file,archive,caller,command},kind=
 		const resolved=nullNugetResolution(assets,root,original,kind),sdk=JSON.parse(await readFile(join(root,"global.json"))).sdk;
 		const receipt=JSON.parse(context.receiptBytes),api=receipt.files[lib];assert.deepEqual(context.outputs[assembly],api);
 		assert.deepEqual([receipt.name,receipt.version,receipt.assembly+".dll"],[name,"1.0.0",assembly]);
-		if(kind.startsWith("owned-"))
+		if(kind.startsWith("owned-")||kind.startsWith("specialization-"))
 		{
 			const image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,version="8.0.30";
 			assert.equal(sdk.version,"8.0.424");

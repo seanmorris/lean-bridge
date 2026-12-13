@@ -569,6 +569,18 @@ The [bounded callback-input build](https://github.com/seanmorris/lean-bridge/act
 
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.
 
+For Python, Ruby and Rust the install check requests `specialized` by name. The [ordinary](portable-specializations-ordinary-source-control.json) and [reviewed](portable-specializations-reviewed-ir-control.json) historical controls exercise the same component on CPython 3.11 and 3.12, MRI and Rust, both before and after relocation. Cargo must accept the specialized calls, reject four uninstantiated names, then accept the valid control again. Each interpreter runs 2,020 original checks and the Rust application runs 2,011; a separate program tests boundary values. Interpreter versions and repeat runs are controls, not additional signature positions.
+
+The [portable](https://github.com/seanmorris/lean-bridge/actions/runs/49044226171) and [managed](https://github.com/seanmorris/lean-bridge/actions/runs/49044579584) build jobs retain a separate upload per author route. Each upload includes both real, uncached compiler results, the reviewed inputs where applicable, and the releases selected by the original callers. To reproduce the comparison with an earlier package, run the following for each author route (`ordinary-source` or `reviewed-ir`):
+
+```sh
+node scripts/rehearse-portable-specializations.mjs "$EARLIER_PRODUCT" "$route" "$scratch/control-$route.json" portable
+node scripts/replay-candidate-native-specializations.mjs --repair "$PRODUCT" \
+  49044226171 150857582056 "$scratch/repaired-portable.json" portable
+```
+
+The second command replays both routes; run it once. Select `managed` for Java, Kotlin and C#, with the JDK, Maven feed, Kotlin compiler, .NET SDK and isolated runtime image described in the ownership section. For that replay, use run `49044579584` and job `150858754178`.
+
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 
 Run the inexpensive input check before building. It reconstructs eight authors for four suites: primitive callbacks, structured callbacks, compound values, and collections.

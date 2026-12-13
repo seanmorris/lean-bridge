@@ -12,6 +12,8 @@ import {readOwnedPerlCallbackVariantTar as openTar} from "../../tests/helpers/ow
 import {specializationFixture,specializationSelection} from "./candidate-specialization.mjs";
 import {nativeSpecializationProbes} from "./candidate-native-specialization-probes.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkSpecializationBuilds,repairedSpecializationVerifier} from "./repaired-specialization-builds.mjs";
 import {finLanguages} from "./candidate-language-fin.mjs";
 import {portableSignatureSourceSet} from "./candidate-specialization-portable.mjs";
 import {portableSignatureVerifier,replayPortableSignatureClients,signaturePortableSources} from "./candidate-portable-specialization-replay.mjs";
@@ -80,8 +82,9 @@ const inspectArchive=async({root,route,h,pkg,obs,modelBytes,binding,source,blob,
  * @param events - Authenticated first-attempt job output.
  * @param verifierBlob - Optional pinned verifier source reader for the portable cohort.
  * @param cohort - Package family whose sources and uploads must agree.
+ * @param product - Exact checkout whose immutable author and public caller sources were inspected.
  */
-export async function replayNativeSignatureRoute(root,route,blob,events,verifierBlob,cohort=verifierBlob?"portable":"c-family")
+export async function replayNativeSignatureRoute(root,route,blob,events,verifierBlob,cohort=verifierBlob?"portable":"c-family",product=corpusCandidate)
 {
 	assert.ok(nativeSignatureRoutes.includes(route));const scratch=await mkdtemp(join(tmpdir(),"lb-native-signature-check-"));
 	try
@@ -89,7 +92,9 @@ export async function replayNativeSignatureRoute(root,route,blob,events,verifier
 		const raw=await readFile(join(root,"comparison.json")),c=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(c));
 		const portable=cohort==="portable",managed=cohort==="managed",split=portable || managed;assert.ok(split || cohort==="c-family");assert.equal(Boolean(verifierBlob),split);
 		const profiles=managed?Object.keys(managedSignatureExt):portable?Object.keys(finLanguages):hosts,targets=managed?Object.keys(managedSignatureTargets):profiles.map(h=>portable?finLanguages[h].target:h);
-		assert.deepEqual([c.candidate,c.verifier,c.route],[corpusCandidate,managed?managedSignatureVerifier:portable?portableSignatureVerifier:nativeSignatureVerifier,route]);exactly(events,route+" candidate native specialization receipt "+sha256(raw));
+		assert.ok([workshopPackageProduct,corpusCandidate].includes(product));const repair=product===workshopPackageProduct;
+		if(repair)assert.ok(split);
+		assert.deepEqual([c.candidate,c.verifier,c.route],[product,repair?repairedSpecializationVerifier:managed?managedSignatureVerifier:portable?portableSignatureVerifier:nativeSignatureVerifier,route]);exactly(events,route+" candidate native specialization receipt "+sha256(raw));
 		const config=specializationSelection(route),cfg={...config.configuration,targets: managed?managedSignatureTargets:Object.fromEntries(targets.map(h=>[h,{name: "specialized",version: "1.0.0"}]))};
 		const project=join(scratch,"author"),sources={};await mkdir(project);
 		for(const name of fixtureFiles)
@@ -104,7 +109,7 @@ export async function replayNativeSignatureRoute(root,route,blob,events,verifier
 		if(managed)assert.equal(sha256(canonicalJson(sources)),managedSignatureSources);
 		for(const [file,data] of [["lean-bridge.exports.json",cfg],...config.reviewed?[["api.binding-ir.json",config.expected]]:[]])
 		{const b=await readFile(join(root,file));assert.equal(b.toString(),canonicalJson(data));await writeFile(join(project,file),b,{flag: "wx"});}
-		const {sourceTreeSha256: sourceTree}=await inspectLeanProject(project);
+		const {sourceTreeSha256: sourceTree,configurationRecord}=await inspectLeanProject(project);
 		const modelBytes=await readFile(join(root,"model.json")),model=JSON.parse(modelBytes),binding=hashBindingIr(model.bindingIr);
 		assert.deepEqual([model.sourceIdentity.sourceTreeSha256,model.bindingIrSha256],[sourceTree,binding]);assert.equal(reviewedContractDifference(config.expected,model.bindingIr),null);
 		const review=model.sourceIdentity.reviewedBindingIr;assert.equal(Boolean(review),config.reviewed);
@@ -113,8 +118,14 @@ export async function replayNativeSignatureRoute(root,route,blob,events,verifier
 		assert.equal(receipt.source.treeSha256,sourceTree);assert.deepEqual(Object.keys(c.runs).sort(),profiles.filter(h=>!split || !c.unavailable.includes(h)).sort());assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets.sort());
 		const identity={receipt: result.receiptSha256,sourceTree,binding,model: sha256(modelBytes),archives: receipt.packages.flatMap(p=>p.artifacts)};
 		assert.deepEqual(c.builds,[identity,identity]);for(const pass of ["first","second"]) exactly(events,route+" "+pass+" verified native handoff "+identity.receipt);
-		if(portable)return {route,comparison: sha256(raw),sources,...identity,...await replayPortableSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
-		if(managed)return {route,comparison: sha256(raw),sources,...identity,...await replayManagedSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
+		if(repair){
+			assert.deepEqual(c.unavailable,[]);assert.equal(receipt.profiles.length,1);
+			checkSpecializationBuilds(cohort,route,c.captures,identity,{config:configurationRecord.sourceSha256,configuration:configurationRecord.sha256,runtime:receipt.profiles[0].runtimeIdentity,review:review?.sourceSha256??null});
+			exactly(events,route+" observed specialization author builds "+sha256(canonicalJson(c.captures)));
+		}
+		const routeHeader={route,comparison:sha256(raw),sources,...identity,...repair?{captures:c.captures}:{}};
+		if(portable)return {...routeHeader,...await replayPortableSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
+		if(managed)return {...routeHeader,...await replayManagedSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
 		const rows=[];for(const h of hosts)
 		{
 			exactly(events,route+" "+h+" source-free and relocated checks "+counts[h]);
