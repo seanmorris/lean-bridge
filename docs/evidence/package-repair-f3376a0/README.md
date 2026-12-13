@@ -501,6 +501,21 @@ node scripts/check-successor-perl-fin-upload.mjs "$PRODUCER" --install "$REPAIRE
 
 Both Perl callback-result cases qualified on the repaired release. The [producer](https://github.com/seanmorris/lean-bridge/actions/runs/49081983578/job/150978851552) passed all 32 installs. The [16 independent module-name installs](perl-fin-stock-installs.json) reproduced the control’s dependency resolution, runtime and component XS traces, bounded replies, rejection and recovery. Each ran before and after relocation. To repeat the repaired run, insert `--repair 49081983578 150978851552` before `--install`.
 
+## Packet fields in Perl
+
+The original programs read and update five kinds of fields: a result and a tuple in `Compounds`, an alias in `Aliases`, and a variant and a list in `Variants`. The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49084096032/job/150985438355) builds each project twice on each author route and runs the original programs and boundary checks. It keeps one copy of matching archives and the receipts, compiler observations, and installed-file traces from both builds.
+
+To run the independent clients, use the pinned native consumer image and the four Perl interpreter prefixes described above. Choose an existing, empty receipt directory. The control uses the `226b7fe8` checkout; the repaired run uses `f3376a0`. For example:
+
+```sh
+node scripts/replay-stock-perl-packets.mjs "$ORIGINAL_PRODUCT" "$PERL_ROOT" "$CONTROL_RECEIPTS" --control
+node scripts/replay-stock-perl-packets.mjs "$REPAIRED_CHECKOUT" "$PERL_ROOT" "$REPAIRED_RECEIPTS" --repair
+```
+
+Each client asks stock CPAN for the component module by name. CPAN must select the shared runtime, and both the original program and its field-boundary checks must pass again after moving the install. One receipt is saved per suite and author route. To repeat a single group, append its suite and route, such as `variants reviewed-ir`, and choose a new output path.
+
+The [ordinary Compounds control](perl-packet-control-compounds-ordinary.json) records eight original-release installs across four Perl configurations. The public caller read and updated both the result and tuple fields. This control does not credit the repaired release.
+
 ## Recursive callbacks in Perl
 
 The [historical CPAN control](perl-recursive-install-control.json) uses the [original two-route release](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043). The application asks stock `cpanm` for `LeanBridge::Recursive`; the installer selects `LeanBridge::Runtime` from the closed mirror. Perl 5.36.3 and 5.38.2 each ran threaded and unthreaded, with both prebuilt XS and XS built at install time. All 16 installations ran the original program before and after relocation: 206 checks per threaded invocation, 204 per unthreaded invocation. Rebuilding XS does not rebuild Lean. This receipt is the comparison control, not evidence that the repaired release passed.

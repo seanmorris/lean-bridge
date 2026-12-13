@@ -7,9 +7,9 @@ import {perlProofConfigs,perlProofModes,runVerifiedPerlInstall} from "./candidat
 import {perlFinArchives} from "./candidate-perl-direct-fin.mjs";
 import {perlPacketObservation,perlPacketSpec} from "./candidate-perl-packet-fields.mjs";
 
-export function perlPacketClient(suite,client,inputs){
+export function perlPacketClient(suite,client,inputs,configurations=perlProofConfigs){
 	const caller=sha256(inputs.client.perl),probe=sha256(inputs.bounds.perl);
-	assert.deepEqual(client.installs.map(x=>[x.configuration,x.mode]),perlProofConfigs.flatMap(c=>perlProofModes.map(m=>[c,m])));
+	assert.deepEqual(client.installs.map(x=>[x.configuration,x.mode]),configurations.flatMap(c=>perlProofModes.map(m=>[c,m])));
 	assert.notEqual(client.component,client.runtime);
 	const observations=client.installs.map(row=>{
 		assert.deepEqual([row.caller,row.probe],[caller,probe]);assert.deepEqual(row.cold,row.relocated);
@@ -22,11 +22,12 @@ export function perlPacketClient(suite,client,inputs){
 	return {component:client.component,runtime:client.runtime,observations};
 }
 export async function runPerlPacketClient(options,suite,commands,inputs){
-	const {profile,load,packages,records,handoff,source,bounds}=options;assert.equal(profile,"perl");
+	const {profile,load,packages,records,handoff,source,bounds,resolveComponent,configurations=perlProofConfigs}=options;assert.equal(profile,"perl");
+	assert.ok(configurations.length&&configurations.every(c=>perlProofConfigs.includes(c))&&new Set(configurations).size===configurations.length);
 	const s=perlPacketSpec(suite),a=perlFinArchives(packages),installs=[];
-	for(const configuration of perlProofConfigs)for(const mode of perlProofModes){
-		const command=commands[configuration];console.log(suite+": "+configuration+" "+mode);
-		const row=await runVerifiedPerlInstall({load,command,configuration,mode,handoff,packages,caller:source,output:join(records,configuration,mode)},"LeanBridge::"+s.module,
+	for(const configuration of configurations)for(const mode of perlProofModes){
+		const command=commands[configuration];(options.log??console.log)(suite+": "+configuration+" "+mode);
+		const row=await runVerifiedPerlInstall({load,command,configuration,mode,handoff,packages,caller:source,resolveComponent,output:join(records,configuration,mode)},"LeanBridge::"+s.module,
 			async({root,env,runCopied})=>{
 				await writeFile(join(root,"boundary.pl"),bounds,{flag:"wx"});
 				const invoke=async dir=>{
@@ -48,5 +49,5 @@ export async function runPerlPacketClient(options,suite,commands,inputs){
 		installs.push(row);
 	}
 	const client={component:a.component.sha256,runtime:a.runtime.sha256,installs};
-	perlPacketClient(suite,client,inputs);return client;
+	perlPacketClient(suite,client,inputs,configurations);return client;
 }
