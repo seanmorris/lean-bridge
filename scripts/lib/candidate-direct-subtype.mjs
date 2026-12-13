@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const fixture="tests/fixtures/onboarding/structural-subtypes",native="tests/fixtures/structural-subtype-consumers/";
 const authorFiles=["LICENSE","StructuralSubtypes.lean","lakefile.toml","lean-toolchain","package.json"];
@@ -28,9 +29,9 @@ export function adaptSubtypeCaller(b,route){
 	assert.ok(s.includes("arg0") && s.includes("checkedPositive"));
 	return Buffer.from(route==="ordinary-source"?s:s.replaceAll(/arg([01])/gu,"value$1"));
 }
-export async function subtypeInputs(cwd,hosts=subtypeHosts,helpers=["structural-subtype-rust-fixture","structural-subtype-ruby-fixture","structural-subtype-dotnet-fixture","structural-subtype-php-fixture","type-corpus-rust","fin-container-edge-dotnet-closure","fin-container-edge-ruby-closure","fin-container-edge-php-closure"]){
+export async function subtypeInputs(cwd,hosts=subtypeHosts,helpers=["structural-subtype-rust-fixture","structural-subtype-ruby-fixture","structural-subtype-dotnet-fixture","structural-subtype-php-fixture","type-corpus-rust","fin-container-edge-dotnet-closure","fin-container-edge-ruby-closure","fin-container-edge-php-closure"],product=corpusCandidate){
 	const git=(...a)=>execFileSync("git",a,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	assert.deepEqual(git("ls-tree","-r","--name-only","HEAD","--",fixture).toString().trim().split("\n"),authorFiles.map(x=>fixture+"/"+x));
 	const sources={},client={},bounds={};
 	for(const p of [...authorFiles.map(s=>fixture+"/"+s),...Object.values(hosts).map(x=>native+x.caller),

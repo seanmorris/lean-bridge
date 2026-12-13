@@ -10,8 +10,11 @@ import {composerTools,runComposerPair} from "./lib/candidate-composer-install.mj
 import {runLanguageFinClient} from "./lib/candidate-language-fin-clients.mjs";
 import {runManagedSignatureClient} from "./lib/candidate-managed-specialization-clients.mjs";
 import {adaptSubtypeCaller,checkSubtypeDeclaration,checkSubtypePair,configureSubtype,directOutput,directSite,parseSubtypeResult,subtypeHosts,subtypeInputs,subtypeObserved,subtypePins,subtypeTargets} from "./lib/candidate-direct-subtype.mjs";
+import {managedSignatureRevision} from "./lib/managed-signature-cold-build.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,dest,...rest]=process.argv.slice(2);assert.ok(checkout&&dest&&!rest.length);
+const [checkout,dest,...flags]=process.argv.slice(2);assert.ok(checkout&&dest);
+const product=managedSignatureRevision(flags),repair=product===workshopPackageProduct;
 if(dest!=="--preflight"){
 	assert.equal(process.env.GITHUB_ACTIONS,"true");const workspace=process.env.GITHUB_WORKSPACE;
 	assert.equal(await realpath(checkout),await realpath(join(workspace,"candidate")));assert.equal(resolve(dest),join(workspace,"direct-subtype"));
@@ -46,7 +49,9 @@ async function run(options){
 	const observed=subtypeObserved(profile,client);assert.deepEqual(observed.callers,[sha256(source),sha256(bounds)]);
 	assert.deepEqual(options.pkg.artifacts.map(a=>a.sha256),[observed.archive]);return client;
 }
-await runDirectFinHosts(checkout,dest,{name:"four native package APIs",kind:"direct Subtype",hosts:subtypeHosts,settings:subtypeTargets,
-	reviewSha:subtypePins.review,trees:subtypePins.trees,sources:subtypePins.sources,inputs:subtypeInputs,configure:configureSubtype,
+const {originalDirectSubtype,repairedDirectInputs,repairedSubtypeSources}=repair?await import("./lib/repaired-direct-subtype-inputs.mjs"):{};
+const sources=repair?sha256(canonicalJson(repairedSubtypeSources((await originalDirectSubtype()).records["ordinary-source"].group.sources))):subtypePins.sources;
+await runDirectFinHosts(checkout,dest,{name:"four native package APIs",kind:"direct Subtype",hosts:subtypeHosts,settings:subtypeTargets,product,captureTargets:Object.keys(subtypeTargets).sort(),
+	reviewSha:subtypePins.review,trees:subtypePins.trees,sources,inputs:repair?repairedDirectInputs:subtypeInputs,configure:configureSubtype,
 	checkDeclarations:checkSubtypeDeclaration,checkModel,tools,packageSet:root=>{const deps=registries.get(root);assert.ok(deps);registries.delete(root);return deps;},
 	collectClientFailures:true,run,observed:subtypeObserved});

@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   direct-subtype:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-direct-subtype/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-direct-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-direct-subtype/{0}', github.sha)) }}
     name: Install and relocate direct Subtype NuGet, RubyGems, Cargo and Composer packages
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -13,7 +13,7 @@ jobs:
         working-directory: candidate
         shell: bash
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-direct-subtype/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       CARGO_BUILD_JOBS: '1'
@@ -29,12 +29,22 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            config
-            tests/fixtures/candidate-direct-subtype
+            /scripts/
+            /src/
+            /schema/
+            /config/
+            /tests/helpers/
+            /tests/fixtures/candidate-direct-subtype/
+            /tests/fixtures/structural-subtype-consumers/
+            /tests/fixtures/type-corpus/
+            /tests/repaired-direct-subtype-builds.test.mjs
+            /docs/evidence/candidate-226b7fe8/native-direct-subtype.json
+            /package.json
+            /package-lock.json
+            /site/paths.mjs
+            /site/serve.mjs
       - name: Check out the immutable producer without historical evidence
         uses: actions/checkout@v6
         with:
@@ -67,7 +77,12 @@ jobs:
           test ! -e docs/evidence
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-direct-subtype.mjs "$PWD" --preflight
+          flags=()
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            flags=(--repair)
+            node --test --test-concurrency=1 ../verifier/tests/repaired-direct-subtype-builds.test.mjs
+          fi
+          node ../verifier/scripts/run-candidate-direct-subtype.mjs "$PWD" --preflight "${flags[@]}"
       - name: Install isolated SDK and record tool paths
         timeout-minutes: 30
         run: |
@@ -75,8 +90,10 @@ jobs:
           test "$DOTNET_ROOT" = "$RUNNER_TEMP/vo1224-direct-subtype-dotnet"
           test "$(realpath "$(command -v dotnet)")" = "$DOTNET_ROOT/dotnet"
           test "$("$DOTNET_ROOT/dotnet" --version)" = "8.0.424"
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config php8.3-cli php8.3-common php8.3-zip php8.3-mbstring composer ripgrep unzip xz-utils zstd
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y build-essential cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config php8.3-cli php8.3-common php8.3-zip php8.3-mbstring composer ripgrep unzip xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
           bash scripts/bootstrap-rust-ci.sh
           {
@@ -95,7 +112,9 @@ jobs:
           source scripts/env.sh
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/run-candidate-direct-subtype.mjs "$PWD" "$GITHUB_WORKSPACE/direct-subtype"
+          flags=()
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then flags=(--repair); fi
+          node ../verifier/scripts/run-candidate-direct-subtype.mjs "$PWD" "$GITHUB_WORKSPACE/direct-subtype" "${flags[@]}"
       - name: Retain ordinary-source packages and observations
         uses: actions/upload-artifact@v7
         with:
@@ -112,6 +131,9 @@ jobs:
           retention-days: 30
           compression-level: 0
           if-no-files-found: error
+      - name: Match repaired archives and installed calls to the original Subtype releases
+        if: ${{ success() && startsWith(github.event.ref, 'ci/vo1224-repaired-direct-subtype/') }}
+        run: node ../verifier/scripts/check-repaired-direct-subtype.mjs "$PWD" "$GITHUB_WORKSPACE/direct-subtype"
       - name: Retain incomplete diagnostic records, never qualifying evidence
         if: failure()
         uses: actions/upload-artifact@v7

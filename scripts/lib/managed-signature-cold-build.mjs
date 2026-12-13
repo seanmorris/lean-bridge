@@ -11,7 +11,7 @@ export function managedSignatureRevision(flags){
 export async function managedSignatureColdBuild(options,built,product,route,pass,modelBytes,tree,expectedTargets=["maven","nuget"]){
 	assert.equal(product,workshopPackageProduct);assert.ok(["first","second"].includes(pass));
 	const {projectRoot,outputRoot,cache,targets}=options,author=await realpath(projectRoot),output=await realpath(outputRoot),m=JSON.parse(modelBytes);
-	assert.ok([JSON.stringify(["maven","nuget"]),JSON.stringify(["php-native"])].includes(JSON.stringify(expectedTargets)));
+	assert.ok([["maven","nuget"],["php-native"],["cargo","nuget","php-native","rubygems"]].some(t=>JSON.stringify(t)===JSON.stringify(expectedTargets)));
 	assert.deepEqual(cache,{policy:"off",directory:null});assert.deepEqual(targets,expectedTargets);
 	assert.deepEqual([built.project,built.output,built.targets,built.profile],[author,output,targets,"native-library-v1"]);assert.notEqual(author,output);
 	const raw=await readFile(join(output,"package-set-receipt.json")),r=JSON.parse(raw),cfg=await readFile(join(author,"lean-bridge.exports.json"));
