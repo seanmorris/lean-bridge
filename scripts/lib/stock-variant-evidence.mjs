@@ -1,7 +1,7 @@
 /** The packet's current field is a variant on both C profiles and C++; two build systems are not extra positions. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {checkVariantCapture} from "./repaired-variant-builds.mjs";
+import {checkVariantCapture,originalVariantBuilds} from "./repaired-variant-builds.mjs";
 import {stockNativeCompilers} from "./stock-native-compiler.mjs";
 import {nativeUnitImage} from "./repaired-native-unit-installs.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
@@ -35,4 +35,25 @@ export function checkStockVariantInstalls(old,p,r){
 			const expected={providers,run:runs[0]};assert.deepEqual(methods,{"variant-config":expected,"variant-pkg":expected});
 		}
 	}return old.positions;
+}
+export function qualifyVariantReleases(old,control,producer,repaired,existing){
+	assert.equal(hash(control),"c7014f28f6957db8ebca7d6e05610fc53c38128eddd51c11d1d5922361bf01e5");
+	assert.equal(producer.product,workshopPackageProduct);
+	assert.deepEqual(producer.hosted,{run:49081199922,job:150976405104,attempt:1,upload:16662348052,bytes:317792801,
+		digest:"sha256:28648fcea1739f00b774f21892db888742ad2b106fbaceaaefa1eab58d0c8150",log:"2a6264394f2e0e32bc4c2d22a204659aaf9defaf3c08880b6c69334b2b9f456e"});
+	const before=checkStockVariantInstalls(old,old,control),ids=checkStockVariantInstalls(old,producer,repaired);
+	assert.deepEqual(ids,before);
+	for(const [i,r] of repaired.records.entries()){
+		const {deployment,executableSha256,...facts}=r,{deployment:other,executableSha256:oldBinary,...prior}=control.records[i];
+		// The independently linked downstream executable may embed its own build path. It must not be relinked during the move.
+		assert.deepEqual(facts,prior);assert.deepEqual(deployment.stages,other.stages);
+	}
+	assert.equal(new Set(ids).size,4);for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);return ids;
+}
+export async function installedStockVariantFields(bytes,existing){
+	const read=async(name,digest)=>{const raw=await bytes("native-variant-stock-"+name+".json");assert.equal(sha256(raw),digest);return JSON.parse(raw);};
+	return qualifyVariantReleases(await originalVariantBuilds(),
+		await read("install-control","c7014f28f6957db8ebca7d6e05610fc53c38128eddd51c11d1d5922361bf01e5"),
+		await read("producer","675bcd62dab0ce294ecac44318f75768b2422ef77a27a3d855be05b6d5dd0db5"),
+		await read("installs","31fab34113c144eba75ca809057faec3d20b175c27742965be5b55f8569411da"),existing);
 }

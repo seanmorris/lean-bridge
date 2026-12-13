@@ -464,6 +464,8 @@ node scripts/check-successor-variant-upload.mjs "$PRODUCER" --install "$REPAIRED
 
 The two C profiles exercise the same C field; the list field in this fixture is not another variant-field result. Across both routes, only four distinct positions can qualify.
 
+All four qualified on the repaired release. The [hosted run](https://github.com/seanmorris/lean-bridge/actions/runs/49081199922/job/150976405104) checked twelve fresh builds; the [independent installs](native-variant-stock-installs.json) repeated the original C, GMP C, and C++ calls through both SDK link interfaces. To replay the repaired packages instead of the control, add `--repair 49081199922 150976405104` before `--install`.
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
