@@ -3,7 +3,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {composerSignatures} from "./candidate-composer-signatures.mjs";
-import {checkComposerSignatureBuild,composerSignatureHistoryPin} from "./repaired-composer-signature-builds.mjs";
+import {checkComposerSignatureBuild,composerSignatureHistory,composerSignatureHistoryPin} from "./repaired-composer-signature-builds.mjs";
 import {repairedComposerSignatureVerifier} from "./repaired-composer-signature-origin.mjs";
 import {composerSignatureImage} from "./stock-composer-signature-callers.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),routes=["ordinary-source","reviewed-ir"];
@@ -12,6 +12,22 @@ export const stockComposerSignatureControls={
 	dependent:"efaf9580a14c344e3d79bf07ff080a96020b6b956abc82d1317299b15a73f2e1",
 	specializations:"9bcc9f7b8fcefdc51a5f5ad4206d6e1596962db08f93029e7149df13724d0045"
 };
+const repairedPins={
+	defaults:"8951d9909accfa4024b60110c2b2f77b8b255226fce2c9fe4c0c35b2d90788b3",
+	dependent:"723be4faea806d36164f6d09bc793553be91aff6f163154aca327aa8fd64b81f",
+	specializations:"34c4d6a82a9572284cb59f4d75b071c952d27bdb6de948ed26b68e02ca5320e9"
+};
+export async function installedComposerSignatures(bytes,existing){
+	const h=await composerSignatureHistory(),seen=new Set(existing),ids=[],uploads=new Set();
+	for(const [suite,pin] of Object.entries(repairedPins)){
+		const repaired=await bytes("composer-"+suite+"-installs.json");assert.equal(sha256(repaired),pin);
+		const r=JSON.parse(repaired);
+		assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.log],[49070690801,150943307393,"6667f17d950b937c188d9aa5314757f29b8337b7115cca5f9e50e661b77a195d"]);
+		for(const a of Object.values(r.hosted.uploads)){assert.ok(!uploads.has(a.upload));uploads.add(a.upload);}
+		for(const k of stockComposerSignaturePositions(suite,h,await bytes("composer-"+suite+"-install-control.json"),r,seen)){seen.add(k);ids.push(k);}
+	}
+	assert.equal(uploads.size,6);assert.equal(ids.length,10);return ids;
+}
 export function checkStockComposerSignatureInstalls(suite,history,installs){
 	assert.equal(hash(history),composerSignatureHistoryPin);const s=composerSignatures[suite],name="example/"+s.package;
 	assert.deepEqual(installs.map(v=>v.route),routes);

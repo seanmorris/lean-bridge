@@ -305,6 +305,15 @@ To repeat a control, select `defaults`, `dependent`, or `specializations` and us
 node scripts/reinstall-composer-signature-control.mjs "$SUITE" "$OUTPUT"
 ```
 
+The [repaired Composer job](https://github.com/seanmorris/lean-bridge/actions/runs/49070690801/job/150943307393) reproduced all six release ZIPs. A separate application then requested each component by name, let Composer select `brick/math`, and repeated the original and boundary calls in both modes before and after relocation. The resulting receipts qualify ten native PHP signatures: two [default arguments](composer-defaults-installs.json), two [dependent bounds](composer-dependent-installs.json), and six [generic, implicit and instance specializations](composer-specializations-installs.json).
+
+To reproduce a repaired receipt, point `PRODUCT` at a checkout of `f3376a0` and choose a new output file:
+
+```sh
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3
+node scripts/reinstall-repaired-composer-signatures.mjs "$PRODUCT" "$SUITE" 49070690801 150943307393 "$OUTPUT"
+```
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
