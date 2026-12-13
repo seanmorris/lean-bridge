@@ -16,7 +16,7 @@ export const clrWorkerTest="tests/helpers/dotnet-worker-packages.mjs";
 export const clrWorkerFiles=[clrWorkerTest,"LICENSE","config/cli-package.v1.json",...["native-host-import-check","dotnet-worker-project","dotnet-worker-release","dotnet-host-installed","native-effect-consumers"].map(n=>"tests/helpers/"+n+".mjs"),
 	...["consumer.rb","lakefile.toml","lean-bridge.exports.json","lean-bridge.hosts.json","lean-toolchain","nominals.rb","scalars.rb","Workshop.lean"].map(n=>"tests/fixtures/ruby-host-meter/"+n),
 	"tests/fixtures/dotnet-host-workers/Workers.lean","tests/fixtures/dotnet-host-workers/Installed.cs","tests/fixtures/dotnet-sync-io/Audit.cs"];
-export function clrWorkerSourceWitness(get){
+export function clrWorkerSourceWitness(get,repaired=false){
 	const inputs=Object.fromEntries(clrWorkerFiles.map(f=>[f,sha256(get(f))])),client=inputs["tests/fixtures/dotnet-host-workers/Installed.cs"];assert.equal(client,clrWorkerClient);
 	const text=get("tests/fixtures/dotnet-host-workers/Installed.cs").toString();
 	for(const statement of ["!ReferenceEquals(x, other)","ReferenceEquals(a.IdentityNow(x), x)","(x, other), (other, x)","ReferenceEquals(arg, input) && !ReferenceEquals(arg, expected)","return expected;","ReferenceEquals(actual, expected) && !ReferenceEquals(actual, input)","Check(distinctCalls == 2)"])assert.ok(text.includes(statement),statement);
@@ -24,7 +24,15 @@ export function clrWorkerSourceWitness(get){
 		const old=JSON.parse(get("docs/evidence/dotnet-host-object-positions-20261126/"+route+".json"));assert.deepEqual([old.route,old.clientSha256,old.publicIrSha256,old.positions],[route,client,clrWorkerReview,clrWorkerPositions]);
 	}
 	const notes=get("docs/evidence/dotnet-worker-packages-20261124.md").toString();assert.ok(notes.includes(clrWorkerReview)&&notes.includes("local archive hashes, not NuGet.org or hosted CI receipts"));
-	assert.equal(sha256(canonicalJson(inputs)),"dc4e684664ad0e48675d2d672f7af989cf2230601c0497e4109933557206cffa");
+	const earlier={...inputs};
+	if(repaired){
+		// The CLI file list and an unrelated C/C++ consumer changed; the original C# client and publisher did not.
+		for(const [path,before,after] of [
+			["config/cli-package.v1.json","b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7","087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5"],
+			["tests/helpers/native-effect-consumers.mjs","7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651","3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285"]
+		]){assert.equal(inputs[path],after,path);earlier[path]=before;}
+	}
+	assert.equal(sha256(canonicalJson(earlier)),"dc4e684664ad0e48675d2d672f7af989cf2230601c0497e4109933557206cffa");
 	return inputs;
 }
 export function clrWorkerPublicContract(ir){

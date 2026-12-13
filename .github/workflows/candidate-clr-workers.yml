@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-clr-workers/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-clr-workers/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-clr-workers/{0}', github.sha)) }}
     name: Installed CLR worker identity and callbacks
     runs-on: ubuntu-24.04
     timeout-minutes: 160
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-clr-workers/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -28,11 +28,20 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            tests/helpers
-            tests/fixtures
+            /scripts/
+            /src/
+            /config/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /tests/repaired-clr-worker-builds.test.mjs
+            /docs/evidence/candidate-226b7fe8/clr-workers.json
+            /package.json
+            /package-lock.json
+            /site/paths.mjs
+            /site/serve.mjs
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -73,24 +82,32 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           test ! -e docs/evidence
-          sudo apt-get update
-          sudo apt-get install -y build-essential clang cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y build-essential clang cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-clr-workers.mjs "$PWD" --preflight
+          flags=()
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then flags=(--repair); fi
+          node ../verifier/scripts/run-candidate-clr-workers.mjs "${flags[@]}" "$PWD" --preflight
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Check the frozen CLR worker witness
-        run: node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-clr-worker-checks.mjs
+        run: node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-clr-worker-checks.mjs ../verifier/tests/repaired-clr-worker-builds.test.mjs
       - name: Build both NuGet sets and run the relocated original C# caller
         timeout-minutes: 128
         run: |
           set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
           source scripts/env.sh
+          export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
           test "$(realpath "$(command -v dotnet)")" = "$LEAN_BRIDGE_DOTNET"
           lean --version
-          node ../verifier/scripts/run-candidate-clr-workers.mjs "$PWD" "$GITHUB_WORKSPACE/clr-workers"
+          flags=()
+          if [[ "$CANDIDATE" = f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then flags=(--repair); fi
+          node ../verifier/scripts/run-candidate-clr-workers.mjs "${flags[@]}" "$PWD" "$GITHUB_WORKSPACE/clr-workers"
       - name: Keep failed-run inputs for diagnosis only
         if: failure()
         uses: actions/upload-artifact@v7
@@ -133,6 +150,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain second ordinary CLR worker evidence
+        if: env.CANDIDATE == '226b7fe8db2bfef130b0587bcfabd9b218e1f759'
         uses: actions/upload-artifact@v7
         with:
           name: clr-workers-second-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -141,6 +159,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain second peer CLR worker evidence
+        if: env.CANDIDATE == '226b7fe8db2bfef130b0587bcfabd9b218e1f759'
         uses: actions/upload-artifact@v7
         with:
           name: clr-workers-second-peer-${{ env.CANDIDATE }}-${{ github.sha }}
@@ -149,6 +168,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Retain second reviewed CLR worker evidence
+        if: env.CANDIDATE == '226b7fe8db2bfef130b0587bcfabd9b218e1f759'
         uses: actions/upload-artifact@v7
         with:
           name: clr-workers-second-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
