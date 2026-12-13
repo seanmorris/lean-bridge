@@ -150,6 +150,17 @@ node scripts/compare-recursive-zend-packages.mjs "$PACKAGE_COMPARISON" --prices 
 
 ## Proof-valued results stop at the compiler
 
+The compiler-only result below does not cover proof **arguments** in a delivered SDK. The native signature run tests that separate contract by compiling ordinary and reviewed Lean projects twice, then exercising their prebuilt C, C++ and Wasmtime packages. A second suite tests omitted and explicit optional arguments. [Earlier proof-erasure records](../successor-c601940/native-proof-sdk-hosted.json) cover 12 installed positions, and [earlier optional-argument records](../successor-c601940/native-defaults-hosted.json) cover six. Those earlier records alone do not count for the repaired release.
+
+To stage an authenticated package set for an independent application, choose `direct-proof-erasure` or `optional-parameter` and an unused destination:
+
+```sh
+node scripts/stage-signature-installs.mjs --control "$FAMILY" "$EARLIER_HANDOFFS"
+node scripts/stage-signature-installs.mjs --repair "$FAMILY" "$REPAIRED_HANDOFFS"
+```
+
+Each command checks the job log, upload digest, compiler records, installed caller output and archive bytes. It keeps just the handoffs and their receipt. Staging does not claim an independent installation.
+
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
 
 Two local passes on the repaired checkout used independent Lake workspaces and produced identical reports. The reports also match the [earlier hosted compiler run](https://github.com/seanmorris/lean-bridge/actions/runs/48923188734) byte for byte. The compact receipt references those existing bytes; it does not describe that CI run as a build of the repair.
