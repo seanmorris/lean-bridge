@@ -11,6 +11,7 @@ import {compareZendOwnerSites} from "./zend-owner-sites.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=s=>assert.match(s,/^[0-9a-f]{64}$/u);
 const file=n=>readFile(new URL("../../docs/evidence/"+n,import.meta.url));
 export async function qualifyStockZendOwnerDeliveries(sites,packets,origin,occupied){
+	assert.equal(hash(origin),"2d036bb058839c9ab0f046aa61d9fa8ac20a1ab77f5c71b7d6a6c9892400b2d3","unrecognized ownership handoff, runtime-restore log or runner");
 	assert.deepEqual([origin.run,origin.job,origin.attempt,origin.verifier],[49092726266,151012691831,1,"a6b5d248d71534a4cee457434256fd92533b1dc2"]);
 	assert.ok(Number.isSafeInteger(origin.upload)&&origin.upload>0&&Number.isSafeInteger(origin.bytes)&&origin.bytes>0&&origin.bytes<=160*1024**2);
 	assert.match(origin.digest,/^sha256:[0-9a-f]{64}$/u);hex(origin.log);assert.notEqual(origin.upload,zendOwnerOrigin.upload);

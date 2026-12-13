@@ -5,14 +5,31 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {zendOwnerBuildControl,zendOwnerCalls} from "../scripts/lib/repaired-zend-owner-builds.mjs";
 import {checkHistoricalZendOwnerApp,unpackZendOwnerStock,zendOwnerStockControls} from "../scripts/lib/stock-zend-owner-evidence.mjs";
 import {compareZendOwnerSites} from "../scripts/lib/zend-owner-sites.mjs";
+import {diffZendOwnerContext} from "../scripts/lib/zend-owner-context-audit.mjs";
 import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "../scripts/lib/stock-zend-owner-locks.mjs";
 import {qualifyStockZendOwnerDeliveries} from "../scripts/lib/stock-zend-owner-qualification.mjs";
+
+test("paired context diff preserves every observation, request identity, binary and package shape",()=>{
+	const original={peer:{receipt:{phpHeadersSha256:"old"},model:{weight:1}},executions:[{accepted:true}],
+		browser:{observations:[{executions:[{requests:[{path:"contexts-bundled/consumer.mjs",sha256:"a",bytes:12}]}]}]}};
+	const after=structuredClone(original);after.peer.receipt.phpHeadersSha256="new";after.browser.observations[0].executions[0].requests[0].sha256="b";
+	const d=diffZendOwnerContext(original,after);assert.equal(d.changed,2);assert.notEqual(d.before,d.after);
+	const swapped=diffZendOwnerContext(after,original);assert.notEqual(d.delta,swapped.delta);
+	for(const edit of [v=>v.executions[0].accepted=false,v=>v.peer.model.weight++,v=>v.executions=[],
+		v=>v.peer.receipt.extra=1,v=>v.browser.observations[0].executions[0].requests[0].path="other.mjs"]){
+		const bad=structuredClone(after);edit(bad);assert.throws(()=>diffZendOwnerContext(original,bad));
+	}
+	const different=structuredClone(original);different.browser.observations[0].executions[0].requests[0].path="engine.wasm";
+	const changed=structuredClone(different);changed.browser.observations[0].executions[0].requests[0].sha256="b";
+	assert.throws(()=>diffZendOwnerContext(different,changed),/unexpected changed browser asset/u);
+});
 
 test("even all four passing historical PHP-Wasm apps cannot qualify a missing or stale repaired owner build",async()=>{
 	const rows=[];for(const [route,pin] of Object.entries(zendOwnerStockControls)){
 		const b=await readFile(new URL("../docs/evidence/package-repair-f3376a0/zend-owner-stock-"+route+".json.gz",import.meta.url));rows.push(unpackZendOwnerStock(b,pin));
 	}
-	const h={run:49092726266,job:151012691831,attempt:1,verifier:"a6b5d248d71534a4cee457434256fd92533b1dc2",upload:1,bytes:1,digest:"sha256:"+"0".repeat(64),log:"1".repeat(64)};
+	const h={run:49092726266,job:151012691831,attempt:1,verifier:"a6b5d248d71534a4cee457434256fd92533b1dc2",upload:16668018406,bytes:29725336,
+		digest:"sha256:d799f81861ce4cc8871f304ad35ed49c223102d1ecf9e12ca8680afd7198a359",log:"ebd6f7b59c0cdc9fb3adbf2a7ebd671eb0e8b99d85578de32155fdda3d62f533"};
 	await assert.rejects(qualifyStockZendOwnerDeliveries({},rows.slice(1),h,new Set()),assert.AssertionError);
 	await assert.rejects(qualifyStockZendOwnerDeliveries({},rows,h,new Set()),assert.AssertionError);
 	await assert.rejects(qualifyStockZendOwnerDeliveries({},rows,{...h,job:150995630929},new Set()),assert.AssertionError);

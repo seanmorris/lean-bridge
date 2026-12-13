@@ -528,6 +528,12 @@ node scripts/inspect-zend-owner-sites.mjs --repair "$REPAIRED_PRODUCT" "$RECEIPT
 
 The control reproduces the previous acceptance, shape and erased-proof receipts byte for byte. The repaired replay checks its own TAP, package receipts, and archive contents against the same public sites and behavior. Neither command substitutes for a fresh stock install.
 
+The [corrected ownership run](https://github.com/seanmorris/lean-bridge/actions/runs/49092726266/job/151012691831) passed with the original shared runtime. Its [packaged APIs and ownership results](zend-owner-repaired-sites.json) match the control. The **whole reports** differ: they also record absolute paths, cache settings, the PHP header digest, and the resulting npm, Composer, and browser assets. The [field-by-field audit](zend-owner-context-audit.json) records the before/after hashes and the count and digest of the 259 changed leaves on each route. It rejects a changed return value, rejection, request filename or unrecognized asset. Reproduce the audit from the two untouched Actions ZIPs:
+
+```sh
+node scripts/audit-zend-owner-contexts.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$REPAIRED_ZIP" "$RECEIPTS/context-audit.json"
+```
+
 To check the installed locks independently, run `node scripts/check-stock-zend-owner-deliveries.mjs --control "$ORIGINAL_RECEIPTS/artifact.zip"`. It reads the primary and peer archives and recomputes the expected Composer SHA-1, npm integrity and installed file-tree hashes. On the repaired release, pass `--repair "$RECEIPTS" "$RECEIPTS/repaired-sites.json" "$OUTPUT_DIR"` after the four installations. Set `LEAN_BRIDGE_ZEND_OWNER_ZIP` to reuse a downloaded repaired Actions ZIP; all three commands still authenticate its digest against the hosted job.
 
 Once the [corrected producer](https://github.com/seanmorris/lean-bridge/actions/runs/49092726266/job/151012691831) succeeds and all four independent deliveries are saved, run `node scripts/qualify-stock-zend-owners.mjs "$SITES" "$DELIVERIES" "$INDEX"` with a new output filename. The index binds both package managers’ installed files, the previously checked primary and peer build receipts, the moved Node and Chromium results, and the packaged public API. All four routes are required; the index lists the 24 distinct positions rather than counting browser executions as extra cases.

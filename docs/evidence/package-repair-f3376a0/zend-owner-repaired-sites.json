@@ -1,0 +1,426 @@
+{
+  "accepted": {
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "hosted": {
+      "attempt": 1,
+      "bytes": 29725336,
+      "digest": "sha256:d799f81861ce4cc8871f304ad35ed49c223102d1ecf9e12ca8680afd7198a359",
+      "job": 151012691831,
+      "log": "ebd6f7b59c0cdc9fb3adbf2a7ebd671eb0e8b99d85578de32155fdda3d62f533",
+      "run": 49092726266,
+      "upload": 16668018406,
+      "verifier": "a6b5d248d71534a4cee457434256fd92533b1dc2"
+    },
+    "producer": {
+      "acceptanceLogSha256": "ea1089ab395c3a3aab5a19c41bf258d382df0ff63ed5d5fed50ce6baa19e1def",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "php-wasm",
+      "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "reportSha256": "e0b609e8ba934db1b255a3e0b029350d7748b2942e29174d858a130d769eec4f",
+      "routes": [
+        {
+          "archiveBytes": 1943967,
+          "archives": 3,
+          "checks": {
+            "chromium": [
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246
+            ],
+            "node": [
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246
+            ]
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "lean-bridge-test/owned-php-wasm-checked-record",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge-test/owned-php-wasm-checked-record",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "target": "php-wasm",
+              "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+            }
+          ],
+          "path": "evidence/full/ordinary/handoff",
+          "receiptSha256": "184d4c4a3abc6c74a8b1ca68130ca669e6aff5739804db435afe1724541cbe6d",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 1891257,
+          "archives": 3,
+          "checks": {
+            "chromium": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "node": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "lean-bridge-test/owned-php-wasm-checked-record-result-only",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge-test/owned-php-wasm-checked-record-result-only",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "target": "php-wasm",
+              "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+            }
+          ],
+          "path": "evidence/result-only/ordinary/handoff",
+          "receiptSha256": "456645d01204181f9a6c1046ebacdf8cff9f80e1c5c1b9d2752accd18aaf2e78",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 1945820,
+          "archives": 3,
+          "checks": {
+            "chromium": [
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246
+            ],
+            "node": [
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246,
+              246
+            ]
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "lean-bridge-test/owned-php-wasm-checked-record",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge-test/owned-php-wasm-checked-record",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "target": "php-wasm",
+              "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+            }
+          ],
+          "path": "evidence/full/reviewed/handoff",
+          "receiptSha256": "1a586d1ecece848d0752429ebc71388967972459390aab9f34e42d375b807fb3",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 1894463,
+          "archives": 3,
+          "checks": {
+            "chromium": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "node": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "packages": [
+            {
+              "ecosystem": "composer",
+              "name": "lean-bridge-test/owned-php-wasm-checked-record-result-only",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge-test/owned-php-wasm-checked-record-result-only",
+              "target": "php-wasm",
+              "version": "1.0.0"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "target": "php-wasm",
+              "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+            }
+          ],
+          "path": "evidence/result-only/reviewed/handoff",
+          "receiptSha256": "54ad03dd0da9260d31a191d7ceb0ec3f6b5e91b4b90162d3e0c69e46cc7b236f",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 5
+    },
+    "schemaVersion": 1,
+    "scope": "php-wasm-owned-checked-records"
+  },
+  "comparison": "efb454bdd65d09d54d42a296d32a11ad094a511635faa11dc0e4900df5aa7636",
+  "origin": {
+    "attempt": 1,
+    "bytes": 29725336,
+    "digest": "sha256:d799f81861ce4cc8871f304ad35ed49c223102d1ecf9e12ca8680afd7198a359",
+    "job": 151012691831,
+    "log": "ebd6f7b59c0cdc9fb3adbf2a7ebd671eb0e8b99d85578de32155fdda3d62f533",
+    "run": 49092726266,
+    "upload": 16668018406,
+    "verifier": "a6b5d248d71534a4cee457434256fd92533b1dc2"
+  },
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "proof": {
+    "accepted": "bd760e4766b3b00e5118ad414123bcffe975ddcc07973c83012da4db36e440ab",
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "rows": [
+      {
+        "api": "70b0474c8901a1d102dc26dc9727f473cef4c94b7ff88e039fc5f39d2778f19f",
+        "binding": "ef743120b5ae594616b901aa74a2fb266a81e8ac992119d8f4f4780eb6fae1c0",
+        "callback": {
+          "argument": "proved Claim",
+          "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+          "export": "lean:OwnedCheckedRecords.withClaimCallback",
+          "reply": "OwnedCheckedRecords.mkClaim"
+        },
+        "caller": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+        "composer": "c83796bd079f33ef970b52b57e3d313311b91649ae7d9fe3f9ee592c4c34ab47",
+        "constructor": "OwnedCheckedRecords.mkClaim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "npm": "a22dc0907517d275430e4a19414fd929b4a23ed8cb056c115021cf816fb6e05b",
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "receipt": "184d4c4a3abc6c74a8b1ca68130ca669e6aff5739804db435afe1724541cbe6d",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "route": "ordinary-full",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "cd6e0db3ef233f544f0b4c283f3b95e2b123785f3dd6970205d3b77ccb4c821c"
+      },
+      {
+        "api": "369c764304342f3da2852c5959951dd29c63af39752fce82bd598a884850747a",
+        "binding": "475a9cccf3196ae11b0c0fb59f4a9a2322332813390e6d6019edeb447ab7932e",
+        "callback": null,
+        "caller": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+        "composer": "7bae3e09b588f0916fcdd9b7a5a5bb505e26438c390c509a5c58b03a3c35bc79",
+        "constructor": null,
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "npm": "007900b54b93ef06eb11e830c995b2c59a34fc442864f2f3e3590f2ce569bba9",
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "receipt": "456645d01204181f9a6c1046ebacdf8cff9f80e1c5c1b9d2752accd18aaf2e78",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "route": "ordinary-result-only",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "58e9a02d09499cf3d265c663c390b952d36633e612c171551c9f5ed37defa819"
+      },
+      {
+        "api": "70b0474c8901a1d102dc26dc9727f473cef4c94b7ff88e039fc5f39d2778f19f",
+        "binding": "9183cbec6189a9f76291a2b30ab44444bd2d6a0f0cb0cbc0aab7a9ceb51a003c",
+        "callback": {
+          "argument": "proved Claim",
+          "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+          "export": "lean:OwnedCheckedRecords.withClaimCallback",
+          "reply": "OwnedCheckedRecords.mkClaim"
+        },
+        "caller": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+        "composer": "07f4bafa8c54f535fb2085344e822acdc5073f83a05f12835f93d9532fa1c0e4",
+        "constructor": "OwnedCheckedRecords.mkClaim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "npm": "490e7cf0a763bb783ec67c7a438d166685c4f4f14367443fd8c48bcaf81ae260",
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "receipt": "1a586d1ecece848d0752429ebc71388967972459390aab9f34e42d375b807fb3",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "route": "reviewed-full",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "76a30c294d5bc4f41a687304ac0c77949160ab9f09ce5cf98cc3fdd7423f14a0"
+      },
+      {
+        "api": "369c764304342f3da2852c5959951dd29c63af39752fce82bd598a884850747a",
+        "binding": "d39a8b6c4658aab04158365128076df65708dd84e8f2133fffcf334d09e4a8a5",
+        "callback": null,
+        "caller": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8",
+        "composer": "ab87bf35a3b6889fe7f290b21aa9f548c6df580259aa28b579ca71eac5eb2eb0",
+        "constructor": null,
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "npm": "3f21ce9ea47efa9ff6b1730c4c99f465ab2758ec4a58efede5424715f29d5466",
+        "phpClass": "4f7820d28173b8a69f812e92884e04df439fbc1255ac746eccd3c1a2143476e5",
+        "receipt": "54ad03dd0da9260d31a191d7ceb0ec3f6b5e91b4b90162d3e0c69e46cc7b236f",
+        "record": "lean:OwnedCheckedRecords.Claim",
+        "route": "reviewed-result-only",
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "23b6515c47037c5f9648c809d5744e60752d40edaa3129004a2638f7e960912f"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "owned-php-wasm-installed-proof-field",
+    "shapes": "679d8da3d6eccc7829ba600e3aa575e5a11a2f89891ce9deb8e67e60b60809b7"
+  },
+  "scope": "replayed-zend-owner-sites",
+  "shapes": {
+    "accepted": "bd760e4766b3b00e5118ad414123bcffe975ddcc07973c83012da4db36e440ab",
+    "callers": {
+      "contexts": "2bfb8fcae2fc04f1941d10a8b151c99d63e4805ad885dd133c2d97d2032d9638",
+      "full": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+      "result-only": "152b726f3f1308cb88faf56de0da49abd965775eada7ed8015524e7894bdd2f8"
+    },
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "originalReport": "e0b609e8ba934db1b255a3e0b029350d7748b2942e29174d858a130d769eec4f",
+    "rows": [
+      {
+        "binding": "ef743120b5ae594616b901aa74a2fb266a81e8ac992119d8f4f4780eb6fae1c0",
+        "checks": 194,
+        "chromium": 32,
+        "contexts": "099bdb0ed788268518707b1021044f41feaf0c57ddc77b5fdb7b59146d34d8fd",
+        "node": 32,
+        "peerReceipt": "22056cae8c8e3dfacfcb3e750fe3a9dbe9d728a9e8ce699b7b0f619c29657626",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "receipt": "184d4c4a3abc6c74a8b1ca68130ca669e6aff5739804db435afe1724541cbe6d",
+        "rejections": 45,
+        "route": "ordinary-full",
+        "runner": "12144e11b6b2d60cea57d8af368e8a12d16f90c85ac3e095d0b2c024eed656db",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        }
+      },
+      {
+        "binding": "9183cbec6189a9f76291a2b30ab44444bd2d6a0f0cb0cbc0aab7a9ceb51a003c",
+        "checks": 194,
+        "chromium": 32,
+        "contexts": "ee8ada19f7fabd85c5d628593afba55b5eb95794fe3e0fdd21c85dd22658779b",
+        "node": 32,
+        "peerReceipt": "f986787899f5f70e4b0e13d061a2e7b52dc0499eb814a611e8a5a5119f7ae22a",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "receipt": "1a586d1ecece848d0752429ebc71388967972459390aab9f34e42d375b807fb3",
+        "rejections": 45,
+        "route": "reviewed-full",
+        "runner": "e3e80098513927f84464689c4a813f69960db70e94dc7ba85c44cc74ab27b97b",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        }
+      },
+      {
+        "binding": "475a9cccf3196ae11b0c0fb59f4a9a2322332813390e6d6019edeb447ab7932e",
+        "checks": 31,
+        "chromium": 32,
+        "contexts": "0f37c4ab0f9c02077ee8ec93d53d8ec72c03fd3c2251542e7e49d84afb68bee3",
+        "node": 32,
+        "peerReceipt": "22056cae8c8e3dfacfcb3e750fe3a9dbe9d728a9e8ce699b7b0f619c29657626",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "receipt": "456645d01204181f9a6c1046ebacdf8cff9f80e1c5c1b9d2752accd18aaf2e78",
+        "rejections": 12,
+        "route": "ordinary-result-only",
+        "runner": "7afab9352bcfbd8944ad6ead5f0dfaaa0f92035ac41e9e353c3066b7ffbae9d7",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        }
+      },
+      {
+        "binding": "d39a8b6c4658aab04158365128076df65708dd84e8f2133fffcf334d09e4a8a5",
+        "checks": 31,
+        "chromium": 32,
+        "contexts": "259edcc2a7ae865f84da0ef252840e187dbbf0265b11b26241338f463f3a2f88",
+        "node": 32,
+        "peerReceipt": "f986787899f5f70e4b0e13d061a2e7b52dc0499eb814a611e8a5a5119f7ae22a",
+        "program": "fb82f5b781a32417fd7ac72d31c1a891b3cbc0de8476c55f95a978a50e7959a1",
+        "receipt": "54ad03dd0da9260d31a191d7ceb0ec3f6b5e91b4b90162d3e0c69e46cc7b236f",
+        "rejections": 12,
+        "route": "reviewed-result-only",
+        "runner": "2c3c3b83747d49075ebdcc36e56b3181a8edc086d0d4efe66549fc3b7d0285d3",
+        "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        }
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "owned-php-wasm-installed-shapes"
+  }
+}
