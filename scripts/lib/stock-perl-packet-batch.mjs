@@ -20,6 +20,8 @@ export function unpackStockPerlPackets(raw,digest){
 }
 export const packetRoutes=Object.keys(perlPacketPins).flatMap(s=>packetSpec.groups.map(r=>[s,r]));
 export const stockPacketControlPin="c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6";
+export const repairedStockPacketOrigin={run:49087507029,job:150996308605};
+export const repairedStockPacketVerifier="f424f5d30a61da264d710b6a76855967d9b15843";
 /** The stock installer checked each inventory against the payloads. CPAN bookkeeping files can be installation-specific. */
 export function compareStockPacketInstalls(control,installed){
 	assert.deepEqual([installed.suite,installed.route,installed.release,installed.entries,installed.image,installed.interpreters,installed.stock],
@@ -33,8 +35,8 @@ export async function checkPacketBatch(old,records,repair){
 	const ids=perlPacketReceiptKeys(old),pairs=records.groups;assert.deepEqual([records.scope,records.product],["verified-stock-perl-packet-applications",repair?workshopPackageProduct:corpusCandidate]);
 	assert.deepEqual(pairs.map(r=>[r.suite,r.route]),packetRoutes);const roots=new Set(),uploads=new Set(),receipts=new Set(),groups={};let shared;
 	for(const r of pairs){
-		const {suite,route}=r,ref=old.records[suite][route],verifier=repair?"d5aacd71602c764fb8d9d4fb0f57016ae0f4dd4b":packetSpec.verifier;
-		assert.deepEqual([r.product,r.verifier,r.hosted],[records.product,verifier,repair?{run:49084096032,job:150985438355,attempt:1}:{...packetOrigin,attempt:1}]);
+		const {suite,route}=r,ref=old.records[suite][route],verifier=repair?repairedStockPacketVerifier:packetSpec.verifier;
+		assert.deepEqual([r.product,r.verifier,r.hosted],[records.product,verifier,{...repair?repairedStockPacketOrigin:packetOrigin,attempt:1}]);
 		const f=p=>readFile(new URL("../../tests/fixtures/"+p,import.meta.url)),inputs={client:{perl:await f(modules[suite]+"-consumers/perl.pl")},
 			bounds:{perl:await f("candidate-perl-packet-fields/"+suite+".pl")},sources:repair?repairedPacketSources(ref.group.sources):ref.group.sources};
 		checkStockPacketApplication(r,ref,inputs);const {id,bytes,digest}=r.upload;assert.ok(Number.isSafeInteger(id)&&id>0&&Number.isSafeInteger(bytes)&&bytes>0);

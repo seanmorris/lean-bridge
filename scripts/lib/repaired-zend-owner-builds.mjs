@@ -14,7 +14,6 @@ export async function zendOwnerBuildControl(){
 }
 export function zendOwnerCalls(o,mode){
 	const x=o.crossRuntime;
-	assert.deepEqual([o.authorRemoved,o.handoffRemoved,o.sourceFreeInstallation,o.receiptVerifiedWithoutProducer,x.authorRemoved,x.sourceFreeInstallation],Array(6).fill(true));
 	const browser=(entries,n)=>{const app=[];
 		for(const {executions,sourceSha256,executableSha256,version,...setup} of entries){
 			hex(sourceSha256);hex(executableSha256);assert.ok(version);
@@ -61,7 +60,8 @@ export function summarizeZendOwners(doc,repair){
 	const roots=new Set(),rows={};assert.deepEqual(doc.reports.map(q=>q.mode),["full","result-only"]);
 	for(const {mode,observations} of doc.reports){
 		assert.deepEqual(observations.map(o=>o.reviewed),[false,true]);
-		for(const o of observations){const {reviewed}=o,route=(reviewed?"reviewed-":"ordinary-")+mode;
+		for(const o of observations){const {reviewed}=o,route=(reviewed?"reviewed-":"ordinary-")+mode,x=o.crossRuntime;
+			assert.deepEqual([o.authorRemoved,o.handoffRemoved,o.sourceFreeInstallation,o.receiptVerifiedWithoutProducer,x.authorRemoved,x.sourceFreeInstallation],Array(6).fill(true));
 			rows[route]={primary:zendOwnerBuildPair(o,reviewed,repair,roots),peer:zendOwnerBuildPair(o.crossRuntime.peer,reviewed,repair,roots),calls:zendOwnerCalls(o,mode)};
 		}
 	}assert.equal(roots.size,32);return rows;

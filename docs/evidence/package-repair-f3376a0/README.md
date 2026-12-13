@@ -506,6 +506,19 @@ The preflight matched all four primary and both distinct peer source trees, as w
 
 The [pinned control](zend-owner-build-control.json) keeps the original package receipts, build identities and hashes of the installed callers’ observations. To reproduce that file, append `--save-control NEW_FILE` to the archive-based preflight. CI uses `--control` in place of the ZIP. It sets `LEAN_BRIDGE_CACHE=off` for the installed CLI and verifies that the response to each of the 16 builds reports caching disabled. Node and Chromium must reproduce the original primary and cross-package behavior on all four routes.
 
+To independently reinstall one earlier route, point `CHROMIUM_PATH` at the browser executable and use the pinned PHP-Wasm engine tarball, PHP headers and Emscripten SDK:
+
+```sh
+node scripts/reinstall-zend-owners.mjs --control "$ORIGINAL_PRODUCT" "$ENGINE_TARBALL" "$PHP_HEADERS" \
+  "$EMSDK" "$RECEIPTS" "$ORIGINAL_RECEIPTS/artifact.zip" ordinary-full
+```
+
+The first app requests only the primary package. The second requests the primary and peer together. npm resolves their shared runtime and engine; Composer resolves the public PHP APIs and their math dependency. After removing the feeds, the checker runs the original ownership callers, moves both app directories, and repeats them. Append `--check-only` to verify a saved route against the authenticated reference without installing again. Omit the route to process all four.
+
+The [ordinary, full-API control](zend-owner-stock-ordinary-full.json.gz) records 80 matching calls across the two installed apps and the same 80 after relocation. It covers embedded and Composer loading, startup and lazy loading, weak and strict calls, and both package load orders. Use `gzip -dc` to inspect the receipt. To reproduce the archive from the local result, run `node scripts/archive-zend-owner-control.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$RECEIPTS/ordinary-full.json" "$RECEIPTS/ordinary-full.json.gz"`. This is historical evidence only.
+
+For the [repaired ownership build](https://github.com/seanmorris/lean-bridge/actions/runs/49087286973/job/150995630929), use `--repair` with the repaired checkout and replace the original ZIP argument with `49087286973 150995630929`. The checker requires a successful job and authenticates its upload before running the independent installs.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.
@@ -520,7 +533,7 @@ Both Perl callback-result cases qualified on the repaired release. The [producer
 
 ## Packet fields in Perl
 
-The original programs read and update five kinds of fields: a result and a tuple in `Compounds`, an alias in `Aliases`, and a variant and a list in `Variants`. The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49084096032/job/150985438355) builds each project twice on each author route and runs the original programs and boundary checks. It keeps one copy of matching archives and the receipts, compiler observations, and installed-file traces from both builds.
+The original programs read and update five kinds of fields: a result and a tuple in `Compounds`, an alias in `Aliases`, and a variant and a list in `Variants`. The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49087507029/job/150996308605) builds each project twice on each author route and runs the original programs and boundary checks. It keeps one copy of matching archives and the receipts, compiler observations, and installed-file traces from both builds. The [previous attempt](https://github.com/seanmorris/lean-bridge/actions/runs/49084096032/job/150985438355) stopped because its verifier expected the component to precede the runtime in every receipt. It supplies no qualifying archives.
 
 To run the independent clients, use the pinned native consumer image and the four Perl interpreter prefixes described above. Choose an existing, empty receipt directory. The control uses the `226b7fe8` checkout; the repaired run uses `f3376a0`. For example:
 

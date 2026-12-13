@@ -18,15 +18,16 @@ import {cpanResolverToolPins,perlOwnerAppImage} from "./lib/repaired-perl-owned-
 import {cpanConsumerModules,runOfflineCpanConsumer} from "./lib/repaired-perl-tariff-container.mjs";
 import {checkCpanResolution} from "./lib/successor-perl-corpus.mjs";
 import {checkStockPacketApplication} from "./lib/stock-perl-packet-evidence.mjs";
+import {repairedStockPacketOrigin,repairedStockPacketVerifier} from "./lib/stock-perl-packet-batch.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 const [kitPath,binsPath,outPath,mode,...filter]=process.argv.slice(2),repair=mode==="--repair";
 assert.ok(outPath&&(repair||mode==="--control")&&(!filter.length||filter.length===2),"Expected product checkout, four Perl prefixes, existing output directory, --control|--repair [SUITE ROUTE]");
 const kit=await realpath(kitPath),bins=await realpath(binsPath),out=await realpath(outPath),repo=fileURLToPath(new URL("../",import.meta.url));
-const product=repair?workshopPackageProduct:corpusCandidate,verifier=repair?"d5aacd71602c764fb8d9d4fb0f57016ae0f4dd4b":packetSpec.verifier;
+const product=repair?workshopPackageProduct:corpusCandidate,verifier=repair?repairedStockPacketVerifier:packetSpec.verifier;
 const git=(...args)=>execFileSync("git",args,{cwd:kit});assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const hash=v=>sha256(canonicalJson(v)),old=await earlierPerlPackets(),spec=repair?{...packetSpec,verifier,tag:"ci/vo1224-repaired-perl-packet-fields/",
 	uploads:Object.fromEntries(Object.keys(packetSpec.uploads).map(k=>[k,["perl-packet-fields-"+k+"-"+product+"-",128]]))}:packetSpec;
-const ids=repair?{run:49084096032,job:150985438355}:packetOrigin,origin=fetchCandidateTrialOrigin(spec,ids);
+const ids=repair?repairedStockPacketOrigin:packetOrigin,origin=fetchCandidateTrialOrigin(spec,ids);
 const roots=new Set(),worker=join(repo,"scripts/stock-perl-packet-client.mjs"),image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;
 assert.equal(image,perlOwnerAppImage);if(filter.length){assert.ok(Object.hasOwn(perlPacketPins,filter[0]));assert.ok(spec.groups.includes(filter[1]));}
 if(!repair)assert.deepEqual([origin.hosted,origin.log,origin.comparison],[old.hosted,old.log,old.comparison]);
