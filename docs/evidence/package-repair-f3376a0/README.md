@@ -437,6 +437,17 @@ node scripts/reinstall-paired-host-workers.mjs "$HOST" "$INSTALLS" --repair "$RU
 
 The [repaired C build](https://github.com/seanmorris/lean-bridge/actions/runs/49077970304/job/150966261626) reproduced the ordinary Workshop, reviewed Workshop and Peer packages on both passes. The [separate C installs](native-host-worker-c-installs.json) verified the same callbacks, actual link order and library providers after moving the executable and SDKs. This counts four C positions: callback argument and result on both author routes.
 
+### C and C++ host-object arguments and returns
+
+The [original independent installations](workshop-stock-install-control.json) cover the Workshop and Peer Box APIs, not the worker callbacks. The original C and C++ clients exercise ownership, a nested call and cleanup after retiring the runtime. The C++ client also checks shared identity and the original exception. Both link orders must select the expected component libraries after moving the SDKs. The two orderings do not count as additional API positions.
+
+With the stock compiler image above, run the earlier control or supply a completed repaired producer:
+
+```sh
+node scripts/reinstall-stock-workshops.mjs "$CONTROL" --control
+node scripts/reinstall-stock-workshops.mjs "$INSTALLS" --repair "$RUN_ID" "$JOB_ID" "$PRODUCER"
+```
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.

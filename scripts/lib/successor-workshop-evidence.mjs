@@ -6,6 +6,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {workshopPins} from "./successor-workshop-contract.mjs";
 import {workshopBuilder,workshopOutput,workshopSdk} from "./successor-workshop-sdk.mjs";
 import {checkValueTrial,valuesProduct as product} from "./successor-native-values.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const hosts=["c","cpp"],passes=["first","second"],authors=["ordinary","reviewed"],routes=["ordinary","peer","reviewed"];
 const hash=v=>sha256(canonicalJson(v));
@@ -15,10 +16,11 @@ const hash=v=>sha256(canonicalJson(v));
  * @param root - The authenticated producer upload.
  * @param events - Authenticated build log.
  */
-export async function workshopBuildFacts(root,events)
+export async function workshopBuildFacts(root,events,{repairedVerifier,onSdk}={})
 {
 	const raw=await readFile(join(root,"comparison.json")),data=JSON.parse(raw),{roots,rows}=data;
-	assert.equal(raw.toString(),canonicalJson({roots,rows,product,verifier: workshopBuilder.verifier}));
+	assert.equal(raw.toString(),canonicalJson({roots,rows,product:repairedVerifier?workshopPackageProduct:product,verifier:repairedVerifier??workshopBuilder.verifier,
+		...repairedVerifier?{captures:data.captures,pairs:data.pairs}:{}}));
 	assert.equal(roots.length,12);assert.equal(new Set(roots).size,12);for(const h of roots)assert.match(h,/^[0-9a-f]{64}$/u);
 	const sdks=[],lines=[];assert.equal(rows.length,6);
 	for(const pass of passes)
@@ -26,11 +28,11 @@ export async function workshopBuildFacts(root,events)
 		let i=0;
 		for(const host of hosts)for(const route of routes)
 		{
-			const {record,manifest,manifestSha256}=await workshopSdk(root,host,route,pass),{library,hostDomain}=manifest;
+			const sdkInfo=await workshopSdk(root,host,route,pass),{record,manifest,manifestSha256}=sdkInfo,{library,hostDomain}=manifest;
 			const names=[library,hostDomain,"liblean_bridge_native.so","libleanshared.so"];
 			const selected=Object.fromEntries(names.map(n=>[n,manifest.files["lib/"+n].sha256]));
 			const sdk={manifest: manifestSha256,library,domain: hostDomain,selected};
-			assert.deepEqual(record,rows[i]);if(pass==="first")sdks.push(sdk);else assert.deepEqual(sdk,sdks[i]);
+			assert.deepEqual(record,rows[i]);if(pass==="first"){sdks.push(sdk);onSdk?.(sdkInfo);}else assert.deepEqual(sdk,sdks[i]);
 			lines.push(["verified",pass,host,route,record.archive.sha256].join(" "));i++;
 		}
 	}
