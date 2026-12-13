@@ -517,13 +517,13 @@ The first app requests only the primary package. The second requests the primary
 
 The [ordinary full-API](zend-owner-stock-ordinary-full.json.gz), [ordinary result-only](zend-owner-stock-ordinary-result-only.json.gz) and [reviewed full-API](zend-owner-stock-reviewed-full.json.gz) controls each record 80 matching calls across the two installed apps and the same 80 after relocation. They cover embedded and Composer loading, startup and lazy loading, weak and strict calls, and both package load orders. Use `gzip -dc` to inspect a receipt. To reproduce the archive from the local result, run `node scripts/archive-zend-owner-control.mjs "$ORIGINAL_RECEIPTS/artifact.zip" "$RECEIPTS/ordinary-full.json" "$RECEIPTS/ordinary-full.json.gz"`. These are historical controls only.
 
-For the [repaired ownership build](https://github.com/seanmorris/lean-bridge/actions/runs/49087286973/job/150995630929), use `--repair` with the repaired checkout and replace the original ZIP argument with `49087286973 150995630929`. The checker requires a successful job and authenticates its upload before running the independent installs.
+The [first repaired ownership build](https://github.com/seanmorris/lean-bridge/actions/runs/49087286973/job/150995630929) passed all five package tests but restored the collections suite's shared runtime. Its library filename alone reproduced all four mismatched Node and Chromium observation digests. That run uploaded no packages and does not qualify. The corrected workflow restores only the runtime from the historical **ownership** upload and checks it against all eight primary and peer receipts before building any component.
 
 To check which API positions the hosted calls exercised, replay the upload against the packaged npm and Composer APIs:
 
 ```sh
 node scripts/inspect-zend-owner-sites.mjs --control "$ORIGINAL_PRODUCT" "$RECEIPTS/original-sites.json" "$ORIGINAL_RECEIPTS/artifact.zip"
-node scripts/inspect-zend-owner-sites.mjs --repair "$REPAIRED_PRODUCT" "$RECEIPTS/repaired-sites.json" 49087286973 150995630929
+node scripts/inspect-zend-owner-sites.mjs --repair "$REPAIRED_PRODUCT" "$RECEIPTS/repaired-sites.json" "$QUALIFIED_RUN" "$QUALIFIED_JOB"
 ```
 
 The control reproduces the previous acceptance, shape and erased-proof receipts byte for byte. The repaired replay checks its own TAP, package receipts, and archive contents against the same public sites and behavior. Neither command substitutes for a fresh stock install.

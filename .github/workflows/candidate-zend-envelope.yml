@@ -96,6 +96,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/candidate-runtime
+          if [[ "$LANE" == owners ]]; then
+            gh api repos/seanmorris/lean-bridge/actions/artifacts/16235563113/zip > "$RUNNER_TEMP/owned-wasm-runtime.zip"
+            node ../verifier/scripts/restore-candidate-zend-runtime.mjs "$RUNNER_TEMP/owned-wasm-runtime.zip" build/candidate-runtime/php-wasm-runtime --owners
+            echo 'prepared=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if gh api repos/seanmorris/lean-bridge/actions/artifacts/16179572744/zip > "$RUNNER_TEMP/prior-wasm-runtime.zip"; then
             node ../verifier/scripts/restore-candidate-zend-runtime.mjs "$RUNNER_TEMP/prior-wasm-runtime.zip" build/candidate-runtime/php-wasm-runtime
             echo 'prepared=true' >> "$GITHUB_OUTPUT"
@@ -233,7 +239,7 @@ jobs:
           node --test --test-reporter=tap --test-concurrency=1 tests/owned-checked-record-php-wasm-packaging.test.mjs | tee build/zend-owners.tap
           node ../verifier/scripts/check-repaired-zend-owner-builds.mjs "$PWD" build/zend-owners.tap build/owned-checked-record-php-wasm/repair-comparison.json
       - name: Retain owned PHP-Wasm packages and both original host reports
-        if: env.LANE == 'owners'
+        if: ${{ !cancelled() && env.LANE == 'owners' && hashFiles('candidate/build/zend-owners.tap') != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: repaired-zend-owners-${{ env.CANDIDATE }}-${{ github.sha }}

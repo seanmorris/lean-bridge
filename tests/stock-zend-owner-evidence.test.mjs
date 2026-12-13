@@ -2,10 +2,22 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {zendOwnerBuildControl} from "../scripts/lib/repaired-zend-owner-builds.mjs";
+import {zendOwnerBuildControl,zendOwnerCalls} from "../scripts/lib/repaired-zend-owner-builds.mjs";
 import {checkHistoricalZendOwnerApp,unpackZendOwnerStock,zendOwnerStockControls} from "../scripts/lib/stock-zend-owner-evidence.mjs";
 import {compareZendOwnerSites} from "../scripts/lib/zend-owner-sites.mjs";
 import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "../scripts/lib/stock-zend-owner-locks.mjs";
+
+test("collections runtime filename alone reproduces all four ownership digests rejected in job 150995630929",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/zend-owner-stock-ordinary-full.json.gz",import.meta.url));
+	const {callers:c,record}=unpackZendOwnerStock(raw,zendOwnerStockControls["ordinary-full"]),x=c.crossRuntime;
+	const original="liblean_bridge_php_wasm_copied_488de83b725bba40a9b4.so",collections="liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so";
+	const s=JSON.parse(JSON.stringify(record.app.stages.installed),(_k,v)=>v===original?collections:v);
+	const browser=(b,rows)=>({observations:b.observations.map(({count,...ref},i)=>({...ref,executions:rows[i]}))});
+	const calls=zendOwnerCalls({...c,executions:s.node,browser:browser(c.browser,s.browser),crossRuntime:{...x,executions:s.peerNode,browser:browser(x.browser,s.peerBrowser)}},"full");
+	assert.deepEqual(calls,{...record.row.calls,primaryNode:"92c246aa80cc38033099213af3fd3b49812b94b8801380bfa766ddc6f9fa4b2f",primaryBrowser:"56658b9aa698fac19ed4f93db09f3e81b4423de09b866cf10d616cc1a3f957ea",
+		peerNode:"7b9560bc338a3ab72e406110eaaa486d4d0c242a7ea1821ff7297154fa841582",peerBrowser:"ec753759ab86c1fe3bc5e6ad02ee12f009728a33ccea5b7b533e0f13c65da521"});
+	assert.notDeepEqual(calls,record.row.calls);
+});
 
 test("PHP-Wasm ownership comparison binds proof and shape sites to the installed primary and peer packages",async()=>{
 	const load=async suffix=>JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/owned-php-wasm"+suffix+".json",import.meta.url)));
