@@ -4,12 +4,13 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-native-variants/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-unified-native-variants/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-native-variants/{0}', github.sha)) }}
     name: Stock plain C, GMP C and C++ variant fields
     runs-on: ubuntu-24.04
     timeout-minutes: 130
     env:
-      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-variants/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      REPAIR: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-native-variants/') && '1' || '0' }}
       HARNESS: f5bd9d3ae53cb5e0e4db17f1db0ae14a5950a63e
       LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
       LEAN_NUM_THREADS: '1'
@@ -37,7 +38,9 @@ jobs:
             /tests/fixtures/
             /docs/evidence/c-variants-20260921.json
             /docs/evidence/cpp-variants-20260921.json
+            /docs/evidence/successor-c601940/native-variant-fields-hosted.json
       - name: Check out only the repaired test harness
+        if: env.REPAIR != '1'
         uses: actions/checkout@v6
         with:
           path: harness
@@ -76,7 +79,11 @@ jobs:
           test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
-          node ../verifier/scripts/qualify-successor-variants.mjs . ../harness --preflight
+          if [[ "$REPAIR" == 1 ]]; then
+            node ../verifier/scripts/qualify-successor-variants.mjs . . --preflight --repair
+          else
+            node ../verifier/scripts/qualify-successor-variants.mjs . ../harness --preflight
+          fi
           sudo apt-get update
           sudo apt-get install -y build-essential clang cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -89,7 +96,11 @@ jobs:
           export PATH="$node_bin:$PATH"
           LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
           export LEAN_BRIDGE_LEAN_PREFIX
-          node ../verifier/scripts/qualify-successor-variants.mjs . ../harness "$GITHUB_WORKSPACE/results"
+          if [[ "$REPAIR" == 1 ]]; then
+            node ../verifier/scripts/qualify-successor-variants.mjs . . "$GITHUB_WORKSPACE/results" --repair
+          else
+            node ../verifier/scripts/qualify-successor-variants.mjs . ../harness "$GITHUB_WORKSPACE/results"
+          fi
       - name: Retain both builds, public calls, provider paths and the original variant packages
         uses: actions/upload-artifact@v7
         with:
