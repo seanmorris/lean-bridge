@@ -9,18 +9,24 @@ import {basename,dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../src/build/native-artifacts.mjs";
-import {corpusCandidate as candidate} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {checkRepairedClrWorkerBuilds,repairedClrWorkerReceipt} from "./lib/repaired-clr-worker-builds.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {clrWorkerArchive} from "./lib/candidate-clr-worker-archive.mjs";
 import {sdkFreeDotnet} from "./lib/candidate-clr-field-observer.mjs";
 import {clrDonor,clrDeliveryInputs,clrProject,clrDeliverySites,clrDeliveryOutput,clrNugetCacheMembers} from "./lib/candidate-clr-worker-delivery.mjs";
-const [arg,dest,...rest]=process.argv.slice(2);assert.ok(arg&&dest&&!rest.length);
+const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const candidate=repair?workshopPackageProduct:corpusCandidate,donorPin=repair?repairedClrWorkerReceipt:clrDonor;
+const [arg,dest,...rest]=args;assert.ok(arg&&dest&&!rest.length);
 const checkout=await realpath(arg),verifier=dirname(dirname(fileURLToPath(import.meta.url))),hash=v=>sha256(canonicalJson(v));
 const git=(cwd,...args)=>execFileSync("git",args,{cwd,encoding:"utf8"}).trim();
 assert.equal(git(checkout,"rev-parse","HEAD"),candidate);assert.equal(git(checkout,"status","--porcelain","--untracked-files=no"),"");
-const raw=await readFile(join(verifier,"docs/evidence/candidate-226b7fe8/clr-workers.json"));assert.equal(sha256(raw),clrDonor);
+const original=await readFile(join(verifier,"docs/evidence/candidate-226b7fe8/clr-workers.json"));assert.equal(sha256(original),clrDonor);
+const raw=repair?await readFile(join(verifier,"docs/evidence/package-repair-f3376a0/clr-worker-builds.json")):original;assert.equal(sha256(raw),donorPin);
 const donor=JSON.parse(raw),{paths,sources}=await clrDeliveryInputs(checkout,verifier,donor);assert.equal(donor.candidate,candidate);
+if(repair)checkRepairedClrWorkerBuilds(JSON.parse(original),donor.passes);
 if(dest==="--preflight"){console.log("Verified the existing NuGet handoffs and application source identities (no compilation)");process.exit(0);}
 const rev=git(verifier,"rev-parse","HEAD");assert.equal(rev,process.env.GITHUB_SHA);
 const root=await mkdtemp(join(tmpdir(),"lb-clr-delivery-")),runtime=join(root,"runtime"),sdk=await realpath(process.env.LEAN_BRIDGE_DOTNET);
@@ -36,7 +42,9 @@ try{
 	for(const pass of stages){
 		const level=join(root,pass);await mkdir(level);const feedInputs={},closures={};
 		for(const r of ["ordinary","peer","reviewed"]){
-			const k=pass+"-"+r,pin=donor.hosted.uploads[k],meta=api("artifacts/"+pin.upload);
+			// Repaired uploads retain one archive after proving both independent builds byte-identical.
+			// The second install still creates a fresh feed, cache, project, SDK home and deployment.
+			const k=(repair?"first":pass)+"-"+r,pin=donor.hosted.uploads[k],meta=api("artifacts/"+pin.upload);
 			assert.deepEqual([meta.id,meta.digest,meta.size_in_bytes,meta.workflow_run.id,meta.expired],[pin.upload,pin.digest,pin.bytes,donor.hosted.run,false]);ids[k]=pin;
 			await withBoundedCandidateArchive(meta,null,220,async dir=>{
 				const p=await clrWorkerArchive(dir,r);assert.deepEqual(p,donor.passes[pass].packs[r]);
@@ -55,11 +63,18 @@ try{
 			for(const r of selected)await link(feedInputs[r].path,join(feed,feedInputs[r].name));
 			const env={PATH:"/usr/bin:/bin",LANG:"C.UTF-8",DOTNET_ROOT:dirname(sdk),DOTNET_CLI_HOME:home,HOME:home,NUGET_PACKAGES:cache,DOTNET_NOLOGO:"1",DOTNET_CLI_TELEMETRY_OPTOUT:"1",DOTNET_PROCESSOR_COUNT:"1",DOTNET_MULTILEVEL_LOOKUP:"0"};
 			run(sdk,["restore","--source",feed,"--configfile","NuGet.Config","--disable-parallel","-m:1","-p:NuGetAudit=false"],project,env);
-			const graph=await json(join(project,"obj/project.assets.json")),restored={},expectedFiles={};
+			const graph=await json(join(project,"obj/project.assets.json")),restored={},expectedFiles={},resolution={};
 			assert.deepEqual(Object.keys(graph.libraries).sort(),["Acme.Peer/1.0.0","Acme.Workshop/1.0.0"]);
+			if(repair){
+				assert.deepEqual(await Promise.all(Object.keys(graph.project.restore.sources).map(p=>realpath(p))),[feed]);
+				assert.deepEqual(await Promise.all(Object.keys(graph.packageFolders).map(p=>realpath(p))),[cache]);
+				const deps=graph.project.frameworks["net8.0"].dependencies;assert.deepEqual(Object.keys(deps).sort(),["Acme.Peer","Acme.Workshop"]);
+				for(const n of Object.keys(deps))assert.deepEqual([deps[n].target,deps[n].version],["Package","[1.0.0, 1.0.0]"]);
+			}
 			for(const r of selected){
 				const n=r==="peer"?"Acme.Peer":"Acme.Workshop",dir=join(cache,n.toLowerCase(),"1.0.0"),original=await readFile(join(dir,feedInputs[r].name.toLowerCase()));
 				const digest=sha256(original),sha512=createHash("sha512").update(original).digest("base64");assert.equal(digest,feedInputs[r].sha);assert.equal(graph.libraries[n+"/1.0.0"].sha512,sha512);restored[r]=digest;
+				if(repair)resolution[n]={requested:"[1.0.0, 1.0.0]",resolved:n+"/1.0.0",sha512,feed:"prepared-only"};
 				const m=await readFile(join(dir,"lean-bridge/package-receipt.json")),pack=donor.passes[pass].packs[r];assert.equal(sha256(m),pack.manifest);
 				const inner="lean-bridge/package-receipt.json",cacheZip=feedInputs[r].name.toLowerCase(),members=clrNugetCacheMembers(n,JSON.parse(m).files);
 				assert.deepEqual(await nativeArtifactPaths(dir),[...Object.keys(members),inner,cacheZip,cacheZip+".sha512",".nupkg.metadata"].sort());
@@ -84,13 +99,13 @@ try{
 				for(const arg of ["ab","ba","shutdown","delivery"])o[arg]=run(host,[join(app,"Client.dll"),arg],cwd,clean).split(/\r?\n/u);
 				clrDeliveryOutput(o);outputs[mode]=o;
 			}
-			const t={restored,expectedFiles,files,outputs};closures[route]=t;
+			const t={restored,expectedFiles,files,outputs,...repair?{resolution}:{}};closures[route]=t;
 			console.log(pass+"/"+route+" verified standalone CLR delivery "+hash(t));await rm(scratch,{recursive:true});
 		}
 		records[pass]=closures;await rm(level,{recursive:true});
 	}
 	for(const r of routes){const a=records.first[r],b=records.second[r];for(const k of ["restored","expectedFiles","files"])assert.deepEqual(a[k],b[k],r+" "+k);}
 	assert.deepEqual(site.ordinary,site.reviewed);
-	const report={schemaVersion:1,candidate,verifier:rev,donor:clrDonor,inputs:sources,project:sha256(clrProject),tools,site,ids,records};
+	const report={schemaVersion:1,candidate,verifier:rev,donor:donorPin,inputs:sources,project:sha256(clrProject),tools,site,ids,records};
 	await writeFile(resolve(dest),canonicalJson(report),{flag:"wx"});console.log("Verified installed CLR delivery "+hash(report));
 }catch(e){if(e.stderr)console.error(e.stderr.toString());if(e.stdout)console.error(e.stdout.toString());throw e;}finally{await rm(root,{recursive:true});}

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {clrDonor} from "./candidate-clr-worker-delivery.mjs";
+export const repairedClrWorkerReceipt="cb1579fcc20b54096b27135ea3ac272e87270908048b100848c95f00e446e86d";
 const routes=["ordinary","peer","reviewed"],hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 export function checkRepairedClrWorkerBuilds(history,passes){
 	assert.equal(hash(history),clrDonor);assert.deepEqual(Object.keys(passes).sort(),["first","second"]);

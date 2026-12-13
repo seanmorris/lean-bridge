@@ -271,6 +271,18 @@ The first managed build did **not** qualify the C# packages. Its job-level `PROD
 
 For C#, stage the [corrected producer](https://github.com/seanmorris/lean-bridge/actions/runs/49067801521) with `node scripts/stage-repaired-managed-signatures.mjs --nuget "$SUITE" "$REPAIRED_HANDOFFS"`. The independent C# installer rejects receipts from the first job.
 
+## C# worker identity, tasks and async streams
+
+The [worker producer](https://github.com/seanmorris/lean-bridge/actions/runs/49067292608) called the offline-installed CLI six times: two cold builds each for the primary ordinary author, its peer, and the reviewed author. The unchanged C# caller tested identity, callbacks, task failure, stream exhaustion, cancellation and shutdown. The [verified build receipt](clr-worker-builds.json) joins the original test output, package receipts, assembly and native libraries to the CLI invocations. The three repaired packages match their respective original NuGet archives byte for byte.
+
+To authenticate the producer yourself, pass a checkout of `f3376a0` and a new output file:
+
+```sh
+node scripts/replay-candidate-clr-workers.mjs --repair "$PRODUCT" "$scratch/clr-workers.json"
+```
+
+The independent delivery job starts as a downstream application. It resolves `Acme.Workshop` and `Acme.Peer` by name from the prepared feed, verifies the NuGet cache, compiles the original callers, removes the project and cache, and runs each application again after relocation. An async iterator on the peer is not evidence for the primary package's iterator.
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.
