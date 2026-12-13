@@ -8,6 +8,7 @@ import {checkDirectProofErasureNativeRecords} from "../../tests/helpers/direct-p
 import {checkDirectProofErasureWitRecords} from "../../tests/helpers/direct-proof-erasure-wit-report.mjs";
 import {checkCorpusTap} from "./candidate-npm-corpus.mjs";
 import {defaultsProduct,defaultsProfiles,inspectSignatureRecords} from "./successor-native-defaults.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 export const proofHarness="ca279e6c8af2bb1809e2b45d90982f3bf760d60f";
 export const proofTrees={native: {ordinary: "4c761fd334e42305ef082e889ae8a22dfa192ca1acd9e8bda31824e9625fdbaa",reviewed: "233718366408374fce58de2e9ead0c719384c4ddbffee8d16d58cd5c7dc52d81"},wit: {ordinary: "76cd574f9c92ce2eb587ea326a1c03108c3c1b977656f02c8b7076daf0b7ead1",reviewed: "6614df35d7d9791f73ea89e57b6626feb8c733269c60911eaed495bb40380b82"}};
@@ -54,7 +55,7 @@ export function checkProofDeployment(row)
  * @param kind - C/C++ or Wasmtime.
  * @param route - Ordinary or reviewed.
  */
-export async function inspectProofRoute(root,kind,route)
+export async function inspectProofRoute(root,kind,route,product=defaultsProduct)
 {
 	assert.ok(Object.hasOwn(proofTrees,kind)&&Object.hasOwn(proofTrees[kind],route));const wit=kind==="wit";
 	checkCorpusTap(await readFile(root+".tap","utf8"),(wit?"installed direct proof-erasure WIT package reproduces and relocates ":"installed direct proof-erasure native packages reproduce and relocate ")+route);
@@ -74,15 +75,16 @@ export async function inspectProofRoute(root,kind,route)
 			const libs=Object.fromEntries(required.map(n=>[n,m.files["lib/"+n].sha256]));
 			assert.deepEqual(r.providers,libs);Object.assign(r,{stock: o.stock??null,runtimeParameters: o.runtimeParameters,proofSlots: o.proofSlots,rejection: o.negativeProofArgument});checkProofDeployment(r);
 		}
-	});
+	},product);
 }
 /**
  * Credit proof/parameter and proof/signature, not a value parameter, proof result or compiler refusal.
  *
  * @param rows - Six deployed packages.
  */
-export function proofPositions(rows)
+export function proofPositions(rows,product=defaultsProduct)
 {
+	assert.ok([defaultsProduct,workshopPackageProduct].includes(product));
 	assert.equal(rows.length,6);assert.equal(new Set(rows.map(r=>r.archive.sha256)).size,6);assert.equal(new Set(rows.map(r=>r.receipt)).size,4);
 	const ids=[];
 	for(const [kind,trees] of Object.entries(proofTrees))for(const [route,tree] of Object.entries(trees))
@@ -95,7 +97,7 @@ export function proofPositions(rows)
 			assert.equal(r.tree,tree);assert.equal(r.archive.path,"archives/"+r.stem+".tar.gz");assert.ok(Number.isSafeInteger(r.archive.bytes)&&r.archive.bytes>0);
 			for(const id of [r.header,r.runtime,r.manifest,r.binding,r.receipt,r.model,r.report,r.archive.sha256])hex(id);
 			const facts=kind==="wit"?{profile: "wit-wasi",checks: 1005,executions: 2,rejectedProofArguments: 1}:{profiles,checks: 2010,executions: 4,rejectedProofArguments: 2};
-			assert.equal(canonicalJson(r.summary),canonicalJson({route,producerCommit: defaultsProduct,...facts}));checkProofDeployment(r);
+			assert.equal(canonicalJson(r.summary),canonicalJson({route,producerCommit:product,...facts}));checkProofDeployment(r);
 			for(const site of ["parameter","signature"])ids.push([r.profile,"proof",route==="ordinary"?"ordinary-source":"reviewed-ir",site].join("/"));
 		}
 	}

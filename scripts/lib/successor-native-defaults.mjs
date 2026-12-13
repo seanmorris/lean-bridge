@@ -1,6 +1,7 @@
 /** @file Verify the original optional-argument callers, compiler-authenticated defaults, and source-free SDK installations. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
@@ -50,11 +51,11 @@ export function checkDefaultsMove(row)
  * @param kind - Original native or WIT test.
  * @param route - Original author form.
  */
-export async function inspectDefaultsRoute(root,kind,route)
+export async function inspectDefaultsRoute(root,kind,route,product=defaultsProduct)
 {
 	assert.ok(Object.hasOwn(defaultsTrees,kind)&&Object.hasOwn(defaultsTrees[kind],route));
 	checkCorpusTap(await readFile(root+".tap","utf8"),(kind==="wit"?"installed optional-parameter WIT package reproduces and relocates ":"installed optional-parameter native packages reproduce and relocate ")+route);
-	return inspectDefaultsRecords(root,kind,route);
+	return inspectDefaultsRecords(root,kind,route,product);
 }
 /**
  * Verify a route's package and compiler evidence independently of its terminal TAP.
@@ -63,7 +64,7 @@ export async function inspectDefaultsRoute(root,kind,route)
  * @param kind - Native or WIT test family.
  * @param route - Required author route.
  */
-export async function inspectDefaultsRecords(root,kind,route)
+export async function inspectDefaultsRecords(root,kind,route,product=defaultsProduct)
 {
 	return inspectSignatureRecords(root,kind,route,{
 		tree: defaultsTrees[kind][route],sources: defaultsSources
@@ -74,7 +75,7 @@ export async function inspectDefaultsRecords(root,kind,route)
 		, ir: ir=>assertOptionalParameterIr(ir,[optionalParameterBinder(route)])
 		, extra: h=>h==="cpp"?["cpp/explicit-null-negative.cpp"]:[]
 		, finish: row=>checkDefaultsMove(row)
-	});
+	},product);
 }
 /**
  * Authenticate a native/WIT signature test's compiled records, exact package bytes and installed observations.
@@ -84,9 +85,10 @@ export async function inspectDefaultsRecords(root,kind,route)
  * @param route - Mandatory author form.
  * @param spec - Pinned fixture-specific identities, compiler checks, controls and observations.
  */
-export async function inspectSignatureRecords(root,kind,route,spec)
+export async function inspectSignatureRecords(root,kind,route,spec,product=defaultsProduct)
 {
-	const wit=kind==="wit",read=p=>readFile(join(root,p)),args={route,producerCommit: defaultsProduct};
+	assert.ok([defaultsProduct,workshopPackageProduct].includes(product));
+	const wit=kind==="wit",read=p=>readFile(join(root,p)),args={route,producerCommit:product};
 	const summary=await spec.check(read,args);
 	const bytes=await read("report.json"),report=JSON.parse(bytes),profiles=defaultsProfiles(kind),tree=spec.tree;
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(root,"handoff/package-set-receipt.json")});
