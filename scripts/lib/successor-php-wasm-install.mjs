@@ -75,20 +75,26 @@ export function copiedPhpPackages(expectedName,entries)
  * @param git - Read a pinned candidate Git blob by path.
  * @param helper - Import the selected candidate fixture helper.
  */
-export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper)
+export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper,handoff=join(dir,"handoff"))
 {
 	const entries=[];
 	for(const role of ["component","runtime"])
 	{
 		const [pkg]=row.packages.filter(p=>p.role===role);assert.equal(pkg.ecosystem,"npm");assert.equal(pkg.artifacts.length,1);
 		const [a]=pkg.artifacts;assert.match(a.path,/^packages\/php-wasm\/archives\/[\w@.+-]+\.tgz$/u);
-		const bytes=await readFile(join(dir,"handoff",a.path));assert.equal(bytes.length,a.bytes);
+		const bytes=await readFile(join(handoff,a.path));assert.equal(bytes.length,a.bytes);
 		entries.push({name: pkg.name,version: pkg.version,bytes,sha256: a.sha256});
 	}
-	const pkgs=corpusPhpPackages(slug,entries),app=pkgs[0].name,route=row.path;
+	const nullable=slug==="host-null";if(nullable)assert.deepEqual([row.profile,row.packages.length],["php-wasm",3]);
+	const pkgs=nullable?copiedPhpPackages("host-null-demo-wasm",entries):corpusPhpPackages(slug,entries),app=pkgs[0].name,route=row.path;
 	const alias={aliases: "Alias",variants: "Variant",collections: "Collection",compounds: "Compound"}[slug],e=row.phpWasm??row;
-	const sources=await embeddedPhpInputs(slug,route,git,helper),files={...sources};
-	if(alias)
+	let sources;
+	if(nullable){
+		const {phpHostNullWasmConsumer:caller,phpHostNullWasmRequest:request}=await helper("php-host-null-fixture");
+		sources={"weak.php":caller("weak",route),"strict.php":caller("strict",route),"request-embedded.json":request("embedded",route)};
+	}else sources=await embeddedPhpInputs(slug,route,git,helper);
+	const files={...sources};
+	if(alias||nullable)
 	{
 		assert.equal(sha256(files["request-embedded.json"]),e.requests.embedded);
 		for(const [file,name] of [["driver","php-wasm"],["node","php-wasm-node"]])files[file+".mjs"]=git("tests/fixtures/type-corpus/consumers/"+name+".mjs");

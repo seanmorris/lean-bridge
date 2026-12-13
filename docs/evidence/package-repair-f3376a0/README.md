@@ -952,6 +952,19 @@ The replay checks the uploaded bytes against the hosted build, installs the pack
 
 The [Java/Kotlin receipt](jvm-host-null.json) and [C# receipt](dotnet-host-null.json) qualify 30 cases: five positions × two author routes × three languages. Each caller passed 22 checks at both locations. Java and Kotlin also accepted 0 and the maximum UInt32, refused the two out-of-range values, then recovered. The cross-language comparison matched all four native libraries inside the installed JAR and NuGet package on each author route.
 
+## Nullable values in PHP CLI and PHP-Wasm
+
+The [PHP qualification job](https://github.com/seanmorris/lean-bridge/actions/runs/49048156323/job/150870493332) exercises the original weak and strict PHP callers. A 64-bit PHP CLI and a 32-bit PHP-Wasm interpreter represent integers differently; each must still distinguish an absent option from an explicit null. The wasm32 acceptance also checks startup and lazy loading and execution in Chromium. Each profile builds the source and reviewed authors twice with caching disabled.
+
+The independent CLI consumer requests only `host-null-demo/api` from Composer, runs the original callers, then moves the installation and runs them again. The embedded consumer requests only `host-null-demo-wasm` from npm. It checks the transitive runtime and interpreter packages before running the moved application under Node. For replay, set `LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE` to the stock PHP 8.3.6/Composer image ID and `LEAN_BRIDGE_NULL_PHP_ENGINE` to the original `php-wasm@0.1.0` npm tarball. The installer verifies its SHA-512 integrity.
+
+```sh
+node scripts/replay-candidate-php-host-null.mjs "$PRODUCT" php-native "$scratch/php-native-null.json" --repair
+node scripts/replay-candidate-php-host-null.mjs "$PRODUCT" php-wasm "$scratch/php-wasm-null.json" --repair
+```
+
+Use `--control` with the original `226b7fe8` checkout to exercise the same installers on the historical releases. The [PHP CLI control](php-native-null-control.json) recorded 215 checks per lexical caller; the [PHP-Wasm control](php-wasm-null-control.json) recorded 214 and verified the resolved npm package graph. A control or a completed build alone does not qualify the repaired packages.
+
 ## Direct Fin parameters and results in Python, Ruby and Rust
 
 `NativeFin` exposes seven functions. The installed clients check an empty bound (`Fin 0`), a single legal value (`Fin 1`), and values near a bound of 2⁷⁰. They also check a function whose *result* is bounded even though its argument is not. Each stock package manager requests `native-fin` by name. The same calls must pass after the installation moves.

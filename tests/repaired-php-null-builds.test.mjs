@@ -3,6 +3,15 @@ import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {phpNullBuildControl,checkPhpNullCapture} from "../scripts/lib/repaired-php-null-builds.mjs";
+import {phpNullInstallControl,checkPhpNullInstalls} from "../scripts/lib/repaired-php-null-installs.mjs";
+
+for(const profile of ["php-native","php-wasm"])test(profile+" independent historical installs reject missing executions and substituted packages",async()=>{
+	const old=await phpNullInstallControl(profile);checkPhpNullInstalls(profile,old,old);
+	for(const change of [r=>{r.installs.pop();},r=>{r.rows.reverse();},r=>{const run=r.installs[0].run;if(run.runs)run.runs.pop();else delete run.observations.relocated.weak;},
+		r=>{const run=r.installs[0].run;if(run.graph)run.graph.packages["host-null-demo-wasm"].archive=r.rows[0].binding;else run.direct={};}]){
+		const copy=structuredClone(old);change(copy);assert.throws(()=>checkPhpNullInstalls(profile,copy,old));
+	}
+});
 
 for(const profile of ["php-native","php-wasm"])test(profile+" matches both historical author routes and refuses unrelated helper or capture changes",async()=>{
 	const raw=await readFile(new URL("../docs/evidence/candidate-226b7fe8/php-host-null-"+(profile==="php-native"?"native":"wasm")+".json",import.meta.url));
