@@ -105,9 +105,9 @@ export function managedSignaturePositions(suite,group,history,pair,origin,existi
 // Pins are taken only after assemble-managed-signature-installs authenticates the hosted comparison
 // against the published log, original archives, and both offline consumers. No GitHub access during replay.
 export const managedSignatureInstallPins={
-	"direct-fin":{jvm:"6bbc0ef47dbfc674e2f87a50a347986098a2f2867b9a8d18bc594424408345d3"},
-	dependent:{jvm:"a5489c125866a0206e3a41385c323a424d6fe82fca8fc7a44166cafb94065653"},
-	defaults:{jvm:"cb67cc871ae087847437c6c0a186f975e2364a9d475a89b215bbc960e509b377"}
+	"direct-fin":{jvm:"6bbc0ef47dbfc674e2f87a50a347986098a2f2867b9a8d18bc594424408345d3",dotnet:"4030a03997b4996ea9652d0caeddfe53819df9752dde36759b5f3eda34de1956"},
+	dependent:{jvm:"a5489c125866a0206e3a41385c323a424d6fe82fca8fc7a44166cafb94065653",dotnet:"1fb1dc90b46508bd056226a36e063726053d6e9ff937b6e8ab196edd030dd554"},
+	defaults:{jvm:"cb67cc871ae087847437c6c0a186f975e2364a9d475a89b215bbc960e509b377",dotnet:"5168d5083852843e21405263c41e5cdce7e9c4af100b30fee9836d72f3649576"}
 };
 export async function installedManagedSignatures(bytes,existing){
 	const ids=[],seen=new Set(existing);

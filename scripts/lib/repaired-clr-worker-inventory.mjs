@@ -32,3 +32,19 @@ export function compareClrWorkerConsumers({oldBuilds,oldDelivery,oldCursor,newBu
 	for(const id of ids)assert.ok(!existing.has(id),"already credited: "+id);
 	return {ids,events};
 }
+
+/** Recompute the positions from the two producers and the separately hosted stock application. */
+export function verifyClrWorkerDelivery(bytes,records,existing){
+	const r=read(bytes,"83e57ef1a2fa3f3db8d30bcb93fa652ff241ed2258911bc9707115c6cdb7c82e");
+	assert.deepEqual(Object.keys(r).sort(),["comparison","hosted","log","packageHashes","positions","producer","report","scope"]);
+	assert.deepEqual([r.scope,r.producer,r.comparison],["independent-repaired-clr-delivery",repairedClrWorkerReceipt,sha256(canonicalJson(r.report))]);
+	assert.deepEqual(r.hosted,{run:49070639601,job:150943156096,attempt:1,upload:16658241457,bytes:3044,digest:"sha256:ee521f8f8b73f3fe712dbaefb9f381881f8c960dba10f196ece63a80306bf8c1"});assert.equal(r.log,"547d3403d77b9f890fb63ab65b0ce21e1d6536a0f8446cedb81ac5e5de065ade");
+	assert.deepEqual(Object.keys(r.packageHashes).sort(),["ordinary","peer","reviewed"]);
+	const verified=compareClrWorkerConsumers(records,r.report,r.packageHashes,existing);assert.deepEqual(r.positions,verified.ids);return verified.ids;
+}
+export async function installedClrWorkerPositions(bytes,existing){
+	return verifyClrWorkerDelivery(await bytes("clr-worker-delivery.json"),{
+		oldBuilds:await bytes("../candidate-226b7fe8/clr-workers.json"),oldDelivery:await bytes("../candidate-226b7fe8/clr-worker-delivery.json"),
+		oldCursor:await bytes("../candidate-226b7fe8/clr-async-iterator.json"),newBuilds:await bytes("clr-worker-builds.json")
+	},existing);
+}

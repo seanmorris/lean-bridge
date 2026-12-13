@@ -2,11 +2,18 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import test from "node:test";
-import {compareClrWorkerConsumers} from "../scripts/lib/repaired-clr-worker-inventory.mjs";
+import {compareClrWorkerConsumers,installedClrWorkerPositions} from "../scripts/lib/repaired-clr-worker-inventory.mjs";
 import {repairedClrDeliveryVerifier} from "../scripts/lib/candidate-clr-delivery-observations.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {repairedClrWorkerReceipt} from "../scripts/lib/repaired-clr-worker-builds.mjs";
 const bytes=p=>readFile(new URL("../docs/evidence/"+p,import.meta.url));
+test("the separate stock NuGet application qualifies precisely the twenty original worker and cursor sites",async()=>{
+	const file=p=>bytes("package-repair-f3376a0/"+p),real=JSON.parse(await file("clr-worker-delivery.json"));
+	const ids=await installedClrWorkerPositions(file,new Set());assert.equal(ids.length,20);assert.deepEqual(ids,real.positions);
+	await assert.rejects(installedClrWorkerPositions(file,new Set([ids.at(-1)])),/already credited/u);
+	for(const name of ["clr-worker-delivery.json","clr-worker-builds.json","../candidate-226b7fe8/clr-worker-delivery.json","../candidate-226b7fe8/clr-async-iterator.json"])
+		await assert.rejects(installedClrWorkerPositions(async p=>p===name?Buffer.concat([await file(p),Buffer.from(" ")]):file(p),new Set()));
+});
 test("a C# delivery report cannot substitute an old run, a different restore, the peer stream or a missing relocated client",async()=>{
 	const records={oldBuilds:await bytes("candidate-226b7fe8/clr-workers.json"),oldDelivery:await bytes("candidate-226b7fe8/clr-worker-delivery.json"),
 		oldCursor:await bytes("candidate-226b7fe8/clr-async-iterator.json"),newBuilds:await bytes("package-repair-f3376a0/clr-worker-builds.json")};

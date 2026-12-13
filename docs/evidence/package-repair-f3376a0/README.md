@@ -239,13 +239,17 @@ The [Rust receipt](language-proof-rust.json) qualifies four Rust positions. Carg
 
 ## Fixed bounds, dependent bounds and defaults in managed languages
 
-Java and Kotlin use the Maven package; C# uses NuGet. The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49064291435) tests the same public callers as the earlier release for fixed bounds, dependent bounds and default arguments. Each suite has two authoring routes and two fresh builds per route.
+Java and Kotlin use the [Maven build](https://github.com/seanmorris/lean-bridge/actions/runs/49064291435); C# uses the [corrected NuGet build](https://github.com/seanmorris/lean-bridge/actions/runs/49067801521). Both test the same public callers as the earlier release for fixed bounds, dependent bounds and default arguments. Each suite has two authoring routes and two fresh builds per route.
 
 To recover the originals, choose `direct-fin`, `dependent`, or `defaults` and supply two **new** directories on the same filesystem as their parents:
 
 ```sh
 node scripts/stage-managed-signature-control.mjs "$SUITE" "$EARLIER_HANDOFFS"
-node scripts/stage-repaired-managed-signatures.mjs "$SUITE" "$REPAIRED_HANDOFFS"
+if [ "$GROUP" = dotnet ]; then
+  node scripts/stage-repaired-managed-signatures.mjs --nuget "$SUITE" "$REPAIRED_HANDOFFS"
+else
+  node scripts/stage-repaired-managed-signatures.mjs "$SUITE" "$REPAIRED_HANDOFFS"
+fi
 ```
 
 The first command recovers packages from the accepted historical uploads. The second checks the repaired job's completed build and upload steps, then reconstructs the comparison from the downloaded archive. Both verify the package-set receipt after copying. Neither staging command counts as an independent downstream installation.
@@ -269,6 +273,12 @@ The [default-argument JVM installs](managed-defaults-jvm-installs.json) qualify 
 
 The first managed build did **not** qualify the C# packages. Its job-level `PRODUCT` variable became an MSBuild property, so `AssemblyProductAttribute` contained the SHA instead of the library name. The fixed-bound producer also selected a different .NET SDK patch. The verifier now uses a namespaced revision variable, isolates the original publisher SDKs, and compares each NuGet archive against the earlier release before accepting the job. The optional [metadata inspector](../../../scripts/fixtures/managed-signature-assembly/Program.cs) explains the first run's changed attribute without executing package code; it cannot grant coverage.
 
+The [corrected NuGet job](https://github.com/seanmorris/lean-bridge/actions/runs/49067801521/job/150934119373) reproduced the earlier fixed-bound packages byte for byte. The [independent C# installs](managed-direct-fin-dotnet-installs.json) then restored each package by name from the closed feed. On both authoring routes, the original caller ran 2,022 checks and the boundary caller reproduced the original values before and after relocation. That qualifies four fixed-bound positions: argument and result on each route.
+
+The [dependent-bound C# installs](managed-dependent-dotnet-installs.json) qualify two signatures. Each restored package ran the original 2,036 checks and a separate boundary program. The boundary program rejected an argument equal to its supplied bound and accepted a value at the large-integer boundary, both before and after relocation.
+
+The [C# default-argument installs](managed-defaults-dotnet-installs.json) qualify two signatures. Both packages reproduced the original 21 checks and the separate boundary program after relocation. Compiling the two invalid calls against either installed package failed at the expected source lines.
+
 For C#, stage the [corrected producer](https://github.com/seanmorris/lean-bridge/actions/runs/49067801521) with `node scripts/stage-repaired-managed-signatures.mjs --nuget "$SUITE" "$REPAIRED_HANDOFFS"`. The independent C# installer rejects receipts from the first job.
 
 ## C# worker identity, tasks and async streams
@@ -282,6 +292,8 @@ node scripts/replay-candidate-clr-workers.mjs --repair "$PRODUCT" "$scratch/clr-
 ```
 
 The independent delivery job starts as a downstream application. It resolves `Acme.Workshop` and `Acme.Peer` by name from the prepared feed, verifies the NuGet cache, compiles the original callers, removes the project and cache, and runs each application again after relocation. An async iterator on the peer is not evidence for the primary package's iterator.
+
+The [independent C# application run](https://github.com/seanmorris/lean-bridge/actions/runs/49070639601/job/150943156096) passed. Its [receipt](clr-worker-delivery.json) matches the earlier application's assemblies, native libraries and installed outputs across both load orders. It qualifies 20 positions: eight host-object boundaries, ten signatures for IO, typed errors, declared errors, tasks and cancellation, and two async-iterator signatures. The async-iterator checks are tied to the primary package's `Workers.series` stream.
 
 ## Native PHP signatures
 

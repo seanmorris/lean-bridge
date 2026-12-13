@@ -1,0 +1,563 @@
+{
+  "control": "53d0e842725ebbee74610727afbff986dfd252f67b2368a0634c46b501bbf486",
+  "group": "dotnet",
+  "positions": [
+    "dotnet/dependent/ordinary-source/signature",
+    "dotnet/dependent/reviewed-ir/signature"
+  ],
+  "repaired": {
+    "application": {
+      "group": "dotnet",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51353276,
+              "path": "archives/DependentFin.Api.1.0.0.nupkg",
+              "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "c064b0453d7e1fddade871d0af589fdb6d30c84613993f7b3a8c315ec2caace9",
+                  "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+                  "caller": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2",
+                  "deployed": "1e6a2cdcfd24ca2e60f7f73d6ea250c1425fbbae7f4246744e7992697b4eb98a",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "dependent-fin-ok:2036\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "resolved": {
+                    "archiveSha512": "+l6fATj3xXP7FyOCcnLWJiBUz1+C5FsjlHQi9ue7214nAn4ETE+hQq5O2bUk1mO6jg4yhrjdNMbfo4T/eexlGQ==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "c064b0453d7e1fddade871d0af589fdb6d30c84613993f7b3a8c315ec2caace9",
+                  "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+                  "caller": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+                  "deployed": "41c9a1d72150c13626ce37b09c5ab065566bc274f1faaaf59eae95dd57855869",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolved": {
+                    "archiveSha512": "+l6fATj3xXP7FyOCcnLWJiBUz1+C5FsjlHQi9ue7214nAn4ETE+hQq5O2bUk1mO6jg4yhrjdNMbfo4T/eexlGQ==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+          "route": "ordinary-source"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51355494,
+              "path": "archives/DependentFin.Api.1.0.0.nupkg",
+              "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "a50e96d08ee94bfaf916d57c5d1be970b8641db29efa73967ea50d496b7a67ef",
+                  "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+                  "caller": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2",
+                  "deployed": "5cbd06eade5f2b0a1e27e3af0d2884ca9e9c33ddb4f58403a6d808dd525e68c9",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "dependent-fin-ok:2036\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "resolved": {
+                    "archiveSha512": "pozS5LNmo2bCAwEDL47Ej39BkqViJcPdEtpM0T3e9a5aUWM5ZPDWh8hzk1H8yQBAF3ehfUKOcQo3t8CE6vtO/Q==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "a50e96d08ee94bfaf916d57c5d1be970b8641db29efa73967ea50d496b7a67ef",
+                  "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+                  "caller": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+                  "deployed": "8bdd7be3027d2200935472203e4cdd4f54005ba95b7ba179ab2d33168b7d7490",
+                  "files": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                  "first": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_0cd57b9b986467073201.so": {
+                      "bytes": 21464,
+                      "sha256": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249"
+                    },
+                    "runtimes/linux-x64/native/libdependentfin.so": {
+                      "bytes": 21416,
+                      "sha256": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "resolved": {
+                    "archiveSha512": "pozS5LNmo2bCAwEDL47Ej39BkqViJcPdEtpM0T3e9a5aUWM5ZPDWh8hzk1H8yQBAF3ehfUKOcQo3t8CE6vtO/Q==",
+                    "compile": "lib/net8.0/LeanBridge.Dependentfin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "DependentFin.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "DependentFin.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Dependentfin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+          "route": "reviewed-ir"
+        }
+      ],
+      "producer": "d681c853375626e00f1dd24bdbda6d8bb3be3d3f2aa27025cef5dd45d0a20820",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "scope": "independent-managed-signature-install",
+      "suite": "dependent"
+    },
+    "producer": {
+      "comparison": "5df04d8f953f3d1844ae2da824a0227d9c2ff635e736749d2fb10b801c1f3763",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 205613783,
+        "digest": "sha256:b35134466113db654d1c9b787ad7f549a1f995cccf83772857efa3e7088a1b65",
+        "job": 150934119373,
+        "log": "f3c921e94741279c15fd9e1b7e40fac94656d5d982b4266aeb8ed2dc55cb4d76",
+        "run": 49067801521,
+        "upload": 16657760421
+      },
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "rows": [
+        {
+          "builds": [
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51377321,
+                    "path": "archives/dependentfin-1.0.0.jar",
+                    "sha256": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                  },
+                  {
+                    "bytes": 622,
+                    "path": "archives/dependentfin-1.0.0.pom",
+                    "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51353276,
+                    "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                    "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+                  }
+                ]
+              },
+              "author": "5037b4fd447d563bc3ae849b23a589320073b79419dd407cc7175430c13d1899",
+              "binding": "c4bf76fc90d6fa69da6a89e2221d1d789900ab229dff5c4fe97e9911309e4205",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "44a78360cdf7dda044dc7c522c69b0244d4338cab6617d47319d6904a4c0de03",
+              "model": "6c7e7d08d8b37586ed640a441605110ca6f502cdacc70da4a216e34cc26b1248",
+              "output": "be16f16a436a1a4f5d005c8dbfbd0defaff33993512b1992afccc2b5ff382ad1",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+              "review": null,
+              "route": "ordinary-source",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "ef9773caee4cdc717873e90c5df88245b1275c2a7649ac5b35aef3681cfe62c7"
+            },
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51377321,
+                    "path": "archives/dependentfin-1.0.0.jar",
+                    "sha256": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                  },
+                  {
+                    "bytes": 622,
+                    "path": "archives/dependentfin-1.0.0.pom",
+                    "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51353276,
+                    "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                    "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+                  }
+                ]
+              },
+              "author": "81f065851de3deb79adc481269dd411c375f1d660b4ebccc001f3543dfd103a0",
+              "binding": "c4bf76fc90d6fa69da6a89e2221d1d789900ab229dff5c4fe97e9911309e4205",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "44a78360cdf7dda044dc7c522c69b0244d4338cab6617d47319d6904a4c0de03",
+              "model": "6c7e7d08d8b37586ed640a441605110ca6f502cdacc70da4a216e34cc26b1248",
+              "output": "ed1fe776fee21e6e423ce4490d8068752e85469fe9efdf65bf4de93009e20270",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+              "review": null,
+              "route": "ordinary-source",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "ef9773caee4cdc717873e90c5df88245b1275c2a7649ac5b35aef3681cfe62c7"
+            }
+          ],
+          "group": "80f49efc9a61c745a65e1b0dce5ed95d8993e903adccccddf65e32709516d1d3",
+          "programs": {
+            "dotnet": {
+              "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+              "checks": 2036,
+              "outputs": [
+                [
+                  "dependent-fin-ok:2036\n",
+                  "dependent-fin-ok:2036\n"
+                ],
+                [
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                ]
+              ]
+            },
+            "java": {
+              "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+              "checks": 2037,
+              "outputs": [
+                [
+                  "dependent-fin-ok:2037\n",
+                  "dependent-fin-ok:2037\n"
+                ],
+                [
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                ]
+              ]
+            },
+            "kotlin": {
+              "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+              "checks": 2036,
+              "outputs": [
+                [
+                  "dependent-fin-ok:2036\n",
+                  "dependent-fin-ok:2036\n"
+                ],
+                [
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                ]
+              ]
+            }
+          },
+          "route": "ordinary-source",
+          "tools": {
+            "dotnet": "8.0.424",
+            "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+            "javac": "javac 22.0.2"
+          },
+          "tree": "ef9773caee4cdc717873e90c5df88245b1275c2a7649ac5b35aef3681cfe62c7",
+          "trials": [
+            {
+              "original": "f67b1412a34ad92c05aefd30dedeb38f9e2f8d2d7f1dd52a7da39966d6ba83c6",
+              "semantic": "a781639fd395a141de3e94877c548c2eda43614b15f6f45e30c5219441223a1c"
+            },
+            {
+              "original": "d2515c1e6c280eedd8e0d5862e86c8f992afc596d5df10089247292b5db1058a",
+              "semantic": "a781639fd395a141de3e94877c548c2eda43614b15f6f45e30c5219441223a1c"
+            }
+          ]
+        },
+        {
+          "builds": [
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51379556,
+                    "path": "archives/dependentfin-1.0.0.jar",
+                    "sha256": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                  },
+                  {
+                    "bytes": 622,
+                    "path": "archives/dependentfin-1.0.0.pom",
+                    "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51355494,
+                    "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                    "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+                  }
+                ]
+              },
+              "author": "2883151ee61ca0430ba801091c594c0f84c8729f6dc1c708708ea948cdc9c1fb",
+              "binding": "77756939723713e44de847b0f7028570408d238bc143871ac8ed55afcf4f127d",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "44a78360cdf7dda044dc7c522c69b0244d4338cab6617d47319d6904a4c0de03",
+              "model": "c7017c09f1863edecf12af4829b8c9918cae6a1a42223c4bf1b077f846a1e82c",
+              "output": "93a8aaa807bb17bc876c96456bd8b8bcde897297f7d9f80b13d21b98f8ca8106",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+              "review": "f10fde74fd67949f090d6d05b4fd0d0e649d8f49912668f07cf76c0cdb7efba4",
+              "route": "reviewed-ir",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "efa9c6f74d64832c833e045677507e16341beca857baa9ad72b88f4d2d071250"
+            },
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51379556,
+                    "path": "archives/dependentfin-1.0.0.jar",
+                    "sha256": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                  },
+                  {
+                    "bytes": 622,
+                    "path": "archives/dependentfin-1.0.0.pom",
+                    "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51355494,
+                    "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                    "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+                  }
+                ]
+              },
+              "author": "561e7526eca6a7f1c9b86eca8256a49b070d249d71de2ce58dee522b3eb2da04",
+              "binding": "77756939723713e44de847b0f7028570408d238bc143871ac8ed55afcf4f127d",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "44a78360cdf7dda044dc7c522c69b0244d4338cab6617d47319d6904a4c0de03",
+              "model": "c7017c09f1863edecf12af4829b8c9918cae6a1a42223c4bf1b077f846a1e82c",
+              "output": "5cebae60a8b52f3f286c8bca48467d163d78345a5acb70d717f17b6df2bc40f4",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+              "review": "f10fde74fd67949f090d6d05b4fd0d0e649d8f49912668f07cf76c0cdb7efba4",
+              "route": "reviewed-ir",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "efa9c6f74d64832c833e045677507e16341beca857baa9ad72b88f4d2d071250"
+            }
+          ],
+          "group": "5d98ffba6120eb4504411aeeebe1960d59fe298c0cc0d99b6c7e0ae392a22594",
+          "programs": {
+            "dotnet": {
+              "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+              "checks": 2036,
+              "outputs": [
+                [
+                  "dependent-fin-ok:2036\n",
+                  "dependent-fin-ok:2036\n"
+                ],
+                [
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                ]
+              ]
+            },
+            "java": {
+              "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+              "checks": 2037,
+              "outputs": [
+                [
+                  "dependent-fin-ok:2037\n",
+                  "dependent-fin-ok:2037\n"
+                ],
+                [
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                ]
+              ]
+            },
+            "kotlin": {
+              "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+              "checks": 2036,
+              "outputs": [
+                [
+                  "dependent-fin-ok:2036\n",
+                  "dependent-fin-ok:2036\n"
+                ],
+                [
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                ]
+              ]
+            }
+          },
+          "route": "reviewed-ir",
+          "tools": {
+            "dotnet": "8.0.424",
+            "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+            "javac": "javac 22.0.2"
+          },
+          "tree": "efa9c6f74d64832c833e045677507e16341beca857baa9ad72b88f4d2d071250",
+          "trials": [
+            {
+              "original": "aa05b0478a1836ee151b3349294c7a3f225fbde3df7ea3762d65a983704bb50d",
+              "semantic": "e1d8a4b446103b2fb6ba2639507731f782619fdd6feddab18a428a038ea18edd"
+            },
+            {
+              "original": "41155bcd5dbec55f90b33fdd5a203e7c92cc1775695ba1134deff56d1c299069",
+              "semantic": "e1d8a4b446103b2fb6ba2639507731f782619fdd6feddab18a428a038ea18edd"
+            }
+          ]
+        }
+      ],
+      "suite": "dependent",
+      "verifier": "c9b7c7983f5bcdb23ddedac992a3836237b78bf0"
+    }
+  },
+  "suite": "dependent"
+}
