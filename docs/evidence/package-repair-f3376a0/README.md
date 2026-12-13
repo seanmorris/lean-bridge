@@ -136,6 +136,18 @@ node scripts/reinstall-zend-prices.mjs --control "$EARLIER_PRODUCT" "$PHP_WASM_0
   "$PHP_84_HEADERS" "$EMSDK_3_1_68" "$OUTPUT"
 ```
 
+The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49055862942/job/150895653837) compiled each author route twice with caching off. The [producer receipt](zend-prices-producer.json) identifies the four separate compiler invocations, their archives, and the original Node and Chromium results. The [independent repaired installs](zend-prices-installs.json) repeated all 64 executions against the repaired archives. They reproduced the original outputs, including the boundary prices and lifetime checks.
+
+The [file-by-file comparison](zend-prices-package-delta.json) found a different PHP-header digest in the component metadata. That changed the component identity and its references in npm and Composer. The runtime package, Wasm libraries and public PHP API did not change. This qualifies **16 installed positions**: four callback and four closure positions on each of two author routes. Neither the number of VMs nor the repeat after relocation multiplies that count.
+
+To verify the repaired release independently, use `--repair` with the repaired checkout and two new output paths:
+
+```sh
+node scripts/reinstall-zend-prices.mjs --repair "$REPAIRED_PRODUCT" "$PHP_WASM_0_1_0_TARBALL" \
+  "$PHP_84_HEADERS" "$EMSDK_3_1_68" "$INSTALL_RECEIPT" "$PRODUCER_RECEIPT"
+node scripts/compare-recursive-zend-packages.mjs "$PACKAGE_COMPARISON" --prices "$PRODUCER_RECEIPT"
+```
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.

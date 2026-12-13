@@ -1,4 +1,4 @@
-/** Compare every shipped file in both publications of a recursive or nullable PHP-Wasm release. */
+/** Compare every shipped file in two publications of a recursive, nullable or price PHP-Wasm release. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -7,8 +7,19 @@ import {readClosedPackageTarGz} from "../tests/helpers/closed-package-tar.mjs";
 import {readClosedPackageZip} from "../tests/helpers/closed-package-zip.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
-const [out,...extra]=process.argv.slice(2),nullable=extra[0]==="--php-null";assert.ok(out);assert.deepEqual(extra,nullable?["--php-null"]:[]);
-const uploads=nullable?[
+import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
+import {zendPriceControl} from "./lib/repaired-zend-price-builds.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+const [out,...extra]=process.argv.slice(2),nullable=extra[0]==="--php-null",prices=extra[0]==="--prices";assert.ok(out);
+if(prices)assert.ok(extra.length===2&&extra[1]);else assert.deepEqual(extra,nullable?["--php-null"]:[]);
+async function priceUploads(){
+	const old=await zendPriceControl(),now=JSON.parse(await readFile(extra[1]));
+	assert.deepEqual([now.candidate,now.scope,now.verifier,now.run,now.job,now.attempt,now.conclusion],[workshopPackageProduct,"installed-zend-prices","94b99564c11c0feac481cb774df11d9535414a2a",49055862942,150895653837,1,"success"]);
+	return [old,now].map((r,i)=>{const {upload:id,bytes,digest,comparison}=r.pins.original;
+		assert.equal(sha256(canonicalJson(r.groups.original)),comparison);return {run:r.run,id,bytes,digest,comparison,
+			name:(i?"repaired":"candidate")+"-zend-prices-original-"+r.candidate+"-"+r.verifier};});
+}
+const uploads=prices?await priceUploads():nullable?[
 	{run:48154452221,id:16214773116,bytes:4857950,digest:"sha256:0946a82ff7c99e9fb243b0f5cc2d26504ccf1155d7480076a9f2704f5329a647",comparison:"fb3639ada9a3e61e0cef59c6bf408fad7ba9915d0b046c35c2e17c4fe9f4174e"},
 	{run:49048156323,id:16649120928,bytes:4862018,digest:"sha256:5ee663bcc0ca25e07f60d6386fe48dca56cf635b0c6496e56cfff9cb5f9c9d61",comparison:"e609e72da6e177f868261b66cebbc5d4d82f0fac99dad97b4f69b8e355f6aa2d"}
 ]:[
@@ -18,9 +29,21 @@ const uploads=nullable?[
 const sets=[];
 for(const pin of uploads){
 	const a=JSON.parse(corpusApi("artifacts/"+pin.id));assert.deepEqual([a.workflow_run.id,a.id,a.size_in_bytes,a.digest],[pin.run,pin.id,pin.bytes,pin.digest]);
+	if(prices)assert.equal(a.name,pin.name);
 	sets.push(await withBoundedCandidateArchive(a,null,64,async dir=>{
 		const c=await readFile(join(dir,"comparison.json"));assert.equal(sha256(c),pin.comparison);
 		const comparison=JSON.parse(c),rows={};
+		if(prices){
+			assert.deepEqual(comparison.records.first.rows,comparison.records.second.rows);
+			for(const [route,key] of [["ordinary","ordinary-source"],["reviewed","reviewed-ir"]]){
+				const row=comparison.records.first.rows[route],files={},base=pass=>join(dir,pass,route);
+				for(const pass of ["first","second"]){const {result}=await readVerifiedPackageSetReceipt({receiptPath:join(base(pass),"package-set-receipt.json")});assert.equal(result.receiptSha256,row.receipt);assert.equal(result.archives,3);}
+				for(const a of row.archives){assert.equal(a.archive.split("/").length,1);
+					const path=pass=>join(base(pass),"packages/php-wasm/archives",a.archive),b=await readFile(path("first"));assert.deepEqual(b,await readFile(path("second")));assert.deepEqual([b.length,sha256(b)],[a.bytes,a.sha256]);
+					files[a.role]=a.role==="api"?readClosedPackageZip(b):readClosedPackageTarGz(b,{root:"package",maxInput:24<<20,maxBytes:72<<20});
+				}rows[key]=files;
+			}return rows;
+		}
 		if(nullable){
 			assert.deepEqual(comparison.records.map(b=>b.pass),["first","second"]);const [one,two]=comparison.records;assert.deepEqual(one.facts,two.facts);
 			for(const fact of one.facts){
@@ -69,5 +92,5 @@ for(const route of ["ordinary-source","reviewed-ir"]){
 	}
 	rows[route]=row;
 }
-const output=canonicalJson({schemaVersion:1,scope:nullable?"php-null-package-byte-comparison":"recursive-zend-package-byte-comparison",uploads,rows});
-await writeFile(out,output,{flag:"wx"});console.log("Compared "+(nullable?"nullable":"recursive")+" Zend originals: "+sha256(output));
+const output=canonicalJson({schemaVersion:1,scope:prices?"zend-price-package-byte-comparison":nullable?"php-null-package-byte-comparison":"recursive-zend-package-byte-comparison",uploads,rows});
+await writeFile(out,output,{flag:"wx"});console.log("Compared "+(prices?"price":nullable?"nullable":"recursive")+" Zend originals: "+sha256(output));
