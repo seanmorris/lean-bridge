@@ -801,6 +801,8 @@ node scripts/replay-candidate-dotnet-recursive.mjs "$PRODUCT" "$scratch/nuget-re
 
 Set `LEAN_BRIDGE_DOTNET` to the .NET 8.0.424 host and `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the pinned runtime image used by the control. To reproduce the historical control, select the `226b7fe8` checkout, pass `--control` instead, and use a fresh output file.
 
+The [current NuGet installations](nuget-recursive-installs.json) reproduced the exact package archive and assembly for each author route. The same public, cold-start and acyclic checks passed after relocation. This qualifies **12 cases**: four recursive positions and two nested-alias callback positions on each route.
+
 ## Recursive Java and Kotlin callbacks
 
 The separate recursive Maven job builds the original ordinary and reviewed authors twice at distinct paths on the repaired product. Run its fixture checks from that product checkout:

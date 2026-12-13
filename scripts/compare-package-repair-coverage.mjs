@@ -69,6 +69,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 
 import {installedManagedNullBatch} from "./lib/repaired-managed-null-inventory.mjs";
 import {installedPhpNullBatch} from "./lib/repaired-php-null-inventory.mjs";
+import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
 const cwd=fileURLToPath(new URL("../",import.meta.url));
@@ -82,6 +83,8 @@ const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),s
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
 current.push(...await installedManagedNullBatch(bytes,new Set(current)));
 current.push(...await installedPhpNullBatch(bytes,new Set(current)));
+const recursiveNuget=await bytes("nuget-recursive-installs.json");assert.equal(sha256(recursiveNuget),"99e9e046626afb191bb3eb4b48f4a3fca3776db64a23464f7eda289ec1ceee64");
+current.push(...await qualifyRepairedRecursiveNuget(JSON.parse(recursiveNuget),new Set(current)));
 for(const suite of Object.keys(nativeEffectReceipts))current.push(...await installedNativeEffectReceipt(suite,await bytes("native-"+suite+".json"),new Set(current)));
 for(const cohort of Object.keys(specializationInstallPins))current.push(...await installedSpecializationCases(cohort,bytes,new Set(current)));
 const io=await readFile(new URL("workshop-immediate-io.json",evidence));assert.equal(sha256(io),"ab94929a6e8f0bdf38bb768c6af81c13287320413cd2cc56d1e04bc331bc97d6");

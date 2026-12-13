@@ -1,5 +1,6 @@
 /** Reconcile two independent builds and public installs of each recursive C# archive. */
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {aliasPositions} from "./candidate-nested-alias.mjs";
 import {nugetRecursiveRoutes} from "./candidate-dotnet-recursive.mjs";
@@ -9,7 +10,12 @@ import {recursiveNugetImage} from "./repaired-nuget-recursive-install.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const sum=o=>sha256(canonicalJson(o)),digest=v=>assert.match(v,/^[a-f0-9]{64}$/u);
-export async function qualifyRepairedRecursiveNuget(r,control,origin,existing){
+const origin={log:"2b2ca0044281b3e09da660854243d2863a078d44472b718ef9a95cebe183867a",
+	"ordinary-source":{upload:16649232004,bytes:52888211,digest:"sha256:c51df7f74326dd6a1480524aabd838fef73ddb6e57a606bf62b06ebe7aad9637"},
+	"reviewed-ir":{upload:16649581398,bytes:53651170,digest:"sha256:acc0d8c0a04cd048ad0f6a7b3f4129717443d4254e479d76fb993618432a2e6e"}};
+export async function qualifyRepairedRecursiveNuget(r,existing){
+	const raw=await readFile(new URL("../../docs/evidence/package-repair-f3376a0/nuget-recursive-install-control.json",import.meta.url));
+	assert.equal(sha256(raw),"7164b4f2babdfb1d147319cdb5ab84a04eddfb159bd47d4fbadc5101e13c6a03");const control=JSON.parse(raw);
 	const old=await recursiveNugetControl(),{verifier,run,job}=repairedRecursiveNugetOrigin;
 	assert.deepEqual([r.scope,r.schemaVersion,r.candidate,r.verifier,r.run,r.job,r.attempt,r.conclusion,r.log],
 		["repaired-installed-nuget-recursive",1,workshopPackageProduct,verifier,run,job,1,"success",origin.log]);digest(r.log);
@@ -18,6 +24,7 @@ export async function qualifyRepairedRecursiveNuget(r,control,origin,existing){
 	assert.equal(r.tools.sdk,"8.0.424");digest(r.tools.dotnet);const roots=new Set(),ids=[];
 	for(const [i,row] of r.routes.entries()){
 		const {route,facts,package:pkg,inputs,builds,trials,upload,bytes,digest:archive}=row;
+		assert.deepEqual([facts,pkg],[old.routes[i].facts,old.routes[i].package]);
 		assert.deepEqual({upload,bytes,digest:archive},origin[route]);assert.notEqual(upload,old.routes[i].upload);
 		assert.deepEqual([row.tree,pkg.archive,pkg.manifest,pkg.api],[facts.tree,facts.archive,facts.inner,{"lib/net8.0/LeanBridge.Structured.dll":facts.assembly}]);
 		assert.deepEqual(Object.entries(facts.libraries).filter(([k])=>k.includes("/libcomponent_")).map(([,v])=>v),[pkg.component]);digest(pkg.fileSet);
