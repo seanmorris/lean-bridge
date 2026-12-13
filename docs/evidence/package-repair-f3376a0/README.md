@@ -477,6 +477,16 @@ node scripts/reinstall-recursive-composer.mjs "$REVISION_KIND" "$OUTPUT"
 
 The [repaired Composer installs](php-recursive-installs.json) passed. Both author routes produced the same ZIP bytes as their respective controls. Composer selected those packages by name; the original weak and strict callers agreed both before and after relocation. This qualifies 12 native PHP cases: four recursive positions and two alias callback positions on each route.
 
+## Optional bounded callback replies in Perl
+
+For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.
+
+Set `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the pinned native compiler image above and supply the directory containing the four Perl prefixes. Use new output paths:
+
+```sh
+node scripts/check-successor-perl-fin-upload.mjs "$PRODUCER" --install "$REPAIRED_CHECKOUT" "$PERL_ROOT" "$INSTALL_RECEIPT"
+```
+
 ## Recursive callbacks in Perl
 
 The [historical CPAN control](perl-recursive-install-control.json) uses the [original two-route release](https://github.com/seanmorris/lean-bridge/actions/runs/48248784361/job/148113739043). The application asks stock `cpanm` for `LeanBridge::Recursive`; the installer selects `LeanBridge::Runtime` from the closed mirror. Perl 5.36.3 and 5.38.2 each ran threaded and unthreaded, with both prebuilt XS and XS built at install time. All 16 installations ran the original program before and after relocation: 206 checks per threaded invocation, 204 per unthreaded invocation. Rebuilding XS does not rebuild Lean. This receipt is the comparison control, not evidence that the repaired release passed.
