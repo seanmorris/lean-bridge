@@ -479,6 +479,16 @@ node scripts/reinstall-recursive-composer.mjs "$REVISION_KIND" "$OUTPUT"
 
 The [repaired Composer installs](php-recursive-installs.json) passed. Both author routes produced the same ZIP bytes as their respective controls. Composer selected those packages by name; the original weak and strict callers agreed both before and after relocation. This qualifies 12 native PHP cases: four recursive positions and two alias callback positions on each route.
 
+## PHP-Wasm iterator lifecycle
+
+The [iterator job](https://github.com/seanmorris/lean-bridge/actions/runs/49082976781/job/150981953296) builds the ordinary Lean project and its independently reviewed interface twice. To verify the upload after the job succeeds, point `ENGINE_TARBALL` at the unmodified `php-wasm@0.1.0` npm archive and choose a new receipt path:
+
+```sh
+node scripts/replay-successor-php-wasm-iterators.mjs "$ENGINE_TARBALL" "$INSTALL_RECEIPT" --repair 49082976781 150981953296
+```
+
+The replay checks the staged source and exact package archives, installs them, and repeats the cursor calls in Node and Chromium. A successful build alone does not qualify either author route.
+
 ## Optional bounded callback replies in Perl
 
 For the narrower callback that returns an optional bounded number, the [independent Perl control](perl-fin-stock-install-control.json) requests only `LeanBridge::FinReplies`. Stock cpanm must install the matching runtime as a dependency. On both author routes, the original callers run on Perl 5.36.3 and 5.38.2, threaded and unthreaded, once with prebuilt XS and once with locally built XS. Each application checks valid and invalid replies before and after moving the installation.
