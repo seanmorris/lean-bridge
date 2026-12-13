@@ -4,6 +4,7 @@ import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {pullsReviewSha,pullsSource,pullsBinding} from "../scripts/lib/candidate-zend-pulls-check.mjs";
 import {checkPullsCompiles,checkPullsDeployments,earlierZendPulls} from "../scripts/lib/repaired-zend-pulls-builds.mjs";
+import {installedRepairedPulls,qualifyRepairedPulls} from "../scripts/lib/repaired-zend-pulls-installs.mjs";
 import {pullsInstallVerdict} from "../scripts/lib/candidate-pulls-install-verdict.mjs";
 import {workshopPackageProduct} from "../scripts/lib/workshop-package-repair.mjs";
 import {pullsRoutes} from "../scripts/lib/candidate-zend-pulls-project.mjs";
@@ -25,5 +26,15 @@ test("a repaired iterator requires matching archives, four distinct build invoca
 	}
 	for(const edit of [v=>delete v.reports["b-reviewed-ir"],v=>delete v.reports["a-ordinary-source"].runs["Chromium/composer/lazy/true"],v=>v.trace.closeTwice.pop()]){
 		const b=structuredClone(r);edit(b);assert.throws(()=>checkPullsDeployments(old,pins,b));
+	}
+});
+test("the exact repaired iterator packages must reproduce both distinct installed-app reports",async()=>{
+	const read=f=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+f,import.meta.url)),old=await earlierZendPulls();
+	const original=JSON.parse(await read("php-wasm-iterator-installs.json")),check=r=>qualifyRepairedPulls(old,r,new Set());
+	assert.deepEqual(await installedRepairedPulls(read,new Set()),old.signatures);
+	assert.throws(()=>check(old));assert.throws(()=>qualifyRepairedPulls(old,original,new Set(old.signatures)));
+	for(const edit of [r=>r.localTools=r.hostedTools,r=>r.replayReceipt=r.hostedReceipt,r=>r.pins.captures[2].author=r.pins.captures[0].author,
+		r=>delete r.reports["b-ordinary-source"].runs["Chromium/composer/lazy/true"],r=>r.signatures.pop()]){
+		const v=structuredClone(original);edit(v);assert.throws(()=>check(v));
 	}
 });

@@ -487,7 +487,7 @@ The [iterator job](https://github.com/seanmorris/lean-bridge/actions/runs/490829
 node scripts/replay-successor-php-wasm-iterators.mjs "$ENGINE_TARBALL" "$INSTALL_RECEIPT" --repair 49082976781 150981953296
 ```
 
-The replay checks the staged source and exact package archives, installs them, and repeats the cursor calls in Node and Chromium. A successful build alone does not qualify either author route.
+The [independent replay](php-wasm-iterator-installs.json) matched all 64 hosted calls. It verified the four fresh builds and repeated the cursor calls after moving the installs, in Node and Chromium, with both embedded and Composer-loaded clients. This qualifies the two iterator signatures: one on each author route.
 
 ## Optional bounded callback replies in Perl
 
