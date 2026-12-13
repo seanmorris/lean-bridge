@@ -10,6 +10,12 @@ import {checkPortableResolver} from "./successor-portable-checked-resolution.mjs
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),hosts=Object.keys(portablePacketHosts),passes=["first","second"];
 export const packetVerifier="dfeca0cf2bae534a0195008c2eead8cf5fa270c7",packetArchiveParent="3800e7b5b264d3eacb127147b8523dadf1ae37fa2026650ed499d2c83e3f7fee";
 export const packetStockImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
+export const repairedPacketEvidence={
+	aliases:{control:"bd72d3cc989ca766123e0c70d53e124d45313033cb69aba14254760ad443191a",producer:"6a881ec760b0ace395d4fc6ecdd6137de4f205da3fb32032f984ab5cbace134e",installs:"3ba4d4100a7b3e8d4f800e5dadbc08a24a89720fda53e105b82dbe533bd7f076",
+		log:"5acdde13464cf3c7dee4bf5f2e77b85f864770178ecd08ed774b27a1a03620c1",hosted:{attempt:1,run:49053680135,job:150888436632,uploads:{
+			"ordinary-source":{upload:16651102066,bytes:154747512,digest:"sha256:a5e1cd95e2aafa32dbc75a516ba7b38d48ebeeacd7d1334bb468ea6abb2e1b97"},
+			"reviewed-ir":{upload:16651052548,bytes:155041933,digest:"sha256:bfad88c249b0d1fdc8176b987b35835be940a837233c6733194651413cd0d0ba"}}}}
+};
 export function originalPacketControl(bytes){
 	assert.equal(sha256(bytes),packetArchiveParent);const r=JSON.parse(bytes);assert.equal(portablePacketKeys(r).length,18);return r;
 }
@@ -74,4 +80,14 @@ export function repairedPacketPositions(suite,original,control,p,current,pin,exi
 	const expected=portablePacketKeys(original).filter(k=>k.includes("/alias/")===(suite==="aliases"));
 	assert.deepEqual([...ids].sort(),expected.sort());assert.equal(ids.length,suite==="aliases"?6:12);
 	for(const id of ids)assert.ok(!existing.has(id),id);return ids;
+}
+export async function installedPacketPositions(bytes,existing){
+	const old=originalPacketControl(await bytes("../candidate-226b7fe8/portable-packet-fields.json")),ids=[];
+	for(const [suite,pin] of Object.entries(repairedPacketEvidence)){
+		const v={};for(const k of ["control","producer","installs"]){
+			const raw=await bytes("packet-"+suite+"-"+k+".json");assert.equal(sha256(raw),pin[k]);v[k]=JSON.parse(raw);assert.equal(canonicalJson(v[k]),raw.toString());
+		}
+		ids.push(...repairedPacketPositions(suite,old,v.control,v.producer,v.installs,pin,new Set([...existing,...ids])));
+	}
+	return ids;
 }

@@ -119,6 +119,8 @@ node scripts/stage-original-portable-packets.mjs "$EARLIER_CHECKOUT" aliases "$T
 node scripts/reinstall-portable-packet.mjs "$TMPDIR/alias-control/ordinary-source" rust "$TMPDIR/alias-rust.json"
 ```
 
+The [repaired alias build](https://github.com/seanmorris/lean-bridge/actions/runs/49053680135) produced identical archives from two clean builds of each author route. The [producer receipt](packet-aliases-producer.json) records all four compilations. The [independent installs](packet-aliases-installs.json) verified those same package bytes through pip, RubyGems and Cargo. This qualifies **six alias-field positions**: one field on each of two author routes for each of three targets.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
