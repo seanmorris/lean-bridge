@@ -8,6 +8,8 @@ import {gaugePositions,inspectGauge} from "./successor-native-host-fields.mjs";
 import {workerHash,workerPositions,inspectWorker,workerRoutes,workerOrders} from "./successor-native-worker-sdk.mjs";
 import {nestedProduct as product} from "./successor-native-nested.mjs";
 import {nestedSdkLane} from "./successor-native-nested-upload.mjs";
+import {originalGaugeSdk,checkGaugeRebuild} from "./repaired-gauge-builds.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const submissions={
 	"host-fields": ["c0c4249fc6097cb01cc5b1e6bc9887e3382574c0",48921760126,150462419815]
@@ -23,9 +25,10 @@ const json=async path=>{const bytes=await readFile(path),v=JSON.parse(bytes);ass
  * @param name - Pinned worker or record suite.
  * @param events - Original job log lines without Actions timestamps.
  */
-export async function replayNativeHost(root,name,events)
+export async function replayNativeHost(root,name,events,repair=false)
 {
-	const {verifier}=hostLanes[name],field=name==="host-fields",h=name.slice("host-worker-".length),label=field?"Gauge SDK":"Worker SDK",passes={},order=[],inventory=["comparison.json"];
+	const field=name==="host-fields",h=name.slice("host-worker-".length),label=field?"Gauge SDK":"Worker SDK",passes={},order=[],inventory=["comparison.json"];
+	if(repair)assert.ok(field);const verifier=repair?"7814a067b0991987244b1ef6c55212b5c4dd4a89":hostLanes[name].verifier;
 	for(const pass of ["first","second"])
 	{
 		const builds=[],pairs=[];passes[pass]=field?builds:{builds,pairs};
@@ -47,7 +50,13 @@ export async function replayNativeHost(root,name,events)
 		}
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
-	const result={product,verifier,...field?{}:{host: h},passes};assert.deepEqual(await json(join(root,"comparison.json")),result);
+	const retained=await json(join(root,"comparison.json"));
+	if(repair){
+		const old=await originalGaugeSdk(),roots=new Set();assert.equal(retained.builds.length,8);
+		let i=0;for(const pass of ["first","second"])for(const entry of passes[pass])checkGaugeRebuild(old,pass,entry,retained.builds[i++],roots);
+		assert.equal(roots.size,24);
+	}
+	const result={product:repair?workshopPackageProduct:product,verifier,...field?{}:{host: h},passes,...repair?{builds:retained.builds}:{}};assert.deepEqual(retained,result);
 	const comparison=workerHash(result);order.push(label+" paired "+comparison);assert.deepEqual(events.filter(l=>l.startsWith(label+" ")),order);
 	return {...result,comparison,positions: field?gaugePositions(passes):workerPositions(passes,h)};
 }

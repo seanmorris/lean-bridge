@@ -409,6 +409,17 @@ node scripts/replay-candidate-native-callback-subtype.mjs "$PRODUCT" "$RUN_ID" "
 node scripts/reinstall-native-callback-subtypes.mjs "$PRODUCT" "$INSTALLS" --repair "$PRODUCER"
 ```
 
+### C and C++ host-object fields
+
+The [Gauge install control](native-gauge-install-control.json) checks that a record field retains the original host owner, survives copying, and rolls back on invalid input. GCC and G++ each compiled an application through pkg-config and CMake on both author routes. The applications ran with the SDK installed, moved, and with its old location occupied by another copy. The receipt identifies the loaded libraries and their initialization order. The control describes the earlier release only.
+
+Use the same stock compiler image as for callback Subtypes. The first command restores the original control. For a completed repaired build, the second command authenticates the upload, reopens each SDK, and writes separate build and install receipts:
+
+```sh
+node scripts/reinstall-gauge-fields.mjs "$CONTROL" --control
+node scripts/reinstall-gauge-fields.mjs "$INSTALLS" --repair "$RUN_ID" "$JOB_ID" "$PRODUCER"
+```
+
 ## Recursive callbacks in native PHP
 
 The [earlier Composer control](php-recursive-install-control.json) installs `lean-bridge/structured` by name from the original ZIP. Composer resolves `brick/math` offline. The unchanged application passes trees and nested callback aliases through the public API in both weak and strict PHP; each run checks 1,130 outcomes, including 389 expected rejections. The control repeats each program after moving the installation and checks the identities of all four loaded native libraries. It does not cover PHP-Wasm.

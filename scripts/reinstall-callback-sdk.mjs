@@ -6,6 +6,10 @@ import {callbackBytes,callbackSdkMove} from "./lib/candidate-callback-sdk-move.m
 import {collectionOutput} from "./lib/native-value-loader-output.mjs";
 const [row,archive,caller]=await Promise.all(["row.json","sdk.tar.gz","caller"].map(file=>readFile(file)));
 const r=JSON.parse(row);let stock;
+if(r.gauge){
+	assert.equal(r.gauge.project.target,"cmake-client");assert.equal(callbackBytes(r.gauge.output),r.stdout);
+	stock={project:r.gauge.project,traceInitializers:true,expectedNeeded:[r.library],normalize:output=>{assert.equal(output,r.gauge.output);return output;}};
+}
 if(r.callbackSubtype===true){
 	assert.ok(["c","cpp"].includes(r.profile));const expected="callback-subtype-native-ok:"+(r.profile==="c"?16:13)+"\n";
 	assert.equal(callbackBytes(expected),r.stdout);stock={normalize:output=>{assert.equal(output,expected);return output;}};

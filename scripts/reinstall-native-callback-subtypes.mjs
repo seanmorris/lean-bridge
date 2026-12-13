@@ -1,6 +1,5 @@
 /** Install the exact earlier or repaired C and C++ SDKs in an offline compiler image, before and after relocation. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
 import {readFile,realpath,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
@@ -14,20 +13,15 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.mjs";
 import {nativeUnitImage} from "./lib/repaired-native-unit-installs.mjs";
 import {checkNativeSubtypeDelivery} from "./lib/repaired-native-subtype-installs.mjs";
+import {measureStockNativeCompilers} from "./lib/stock-native-compiler.mjs";
 const [root,out,mode,producer,...extra]=process.argv.slice(2);assert.ok(root&&out&&!extra.length&&(mode==="--control"?!producer:mode==="--repair"&&producer));
 assert.equal(process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,nativeUnitImage);
 const history=await nativeSubtypeControl(),source=await nativeSubtypeInputs(await realpath(root),workshopPackageProduct);repairedNativeSubtypeInputs(history,source);
-const current=mode==="--repair"?JSON.parse(await readFile(producer)):history,hosts=["c","cpp"],routes=["ordinary","reviewed"],rows=[],compilers={};
+const current=mode==="--repair"?JSON.parse(await readFile(producer)):history,hosts=["c","cpp"],routes=["ordinary","reviewed"],rows=[],compilers=measureStockNativeCompilers();
 if(mode==="--repair"){
 	assert.deepEqual([current.scope,current.candidate,current.verifier],["repaired-stock-c-family-callback-subtypes",workshopPackageProduct,"e4ecf5a8fa7704b0bc707603bd052027c7bd557f"]);
 	assert.deepEqual(checkStockSubtypeObservations(current),stockSubtypePositions(history));
 	for(const t of current.trials)for(const route of routes)repairedNativeSubtypeCalls(history,t.pass,route,t.packs[route],current.observations[t.pass].traces[route]);
-}
-for(const h of hosts){
-	const command="/usr/bin/"+(h==="c"?"cc":"c++"),raw=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--memory=128m","--entrypoint","/bin/sh",nativeUnitImage,
-		"-ec",'"$1" -dumpfullversion; sha256sum "$1"',"_",command],{encoding:"utf8",timeout:30000}).trimEnd().split("\n");
-	const expected=h==="c"?"1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26":"1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769";
-	assert.deepEqual(raw,["13.3.0",expected+"  "+command]);compilers[h]={command,sha256:expected,version:raw[0]};
 }
 for(const route of routes){
 	const upload=current.hosted.uploads["first-"+route],packs=current.trials[0].packs[route];assert.deepEqual(packs,current.trials[1].packs[route]);
