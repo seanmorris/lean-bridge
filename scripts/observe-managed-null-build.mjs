@@ -1,10 +1,12 @@
-/** Capture the immutable product's managed compiler calls for host-null and proof-erasure acceptance. */
+/** Observe cold single-package compiler calls for host-null and erased proof arguments. */
 import assert from "node:assert/strict";
 import {readFile,realpath,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {observeOracleBuilds} from "./lib/candidate-oracle-handoff.mjs";
-const proof=process.env.LEAN_BRIDGE_MANAGED_PROOF_BUILDS,dir=proof??process.env.LEAN_BRIDGE_MANAGED_NULL_BUILDS;assert.ok(dir);let n=0;
+const language=process.env.LEAN_BRIDGE_LANGUAGE_PROOF_BUILDS,managed=process.env.LEAN_BRIDGE_MANAGED_PROOF_BUILDS;
+assert.ok(!(language&&managed));
+const proof=language??managed,dir=proof??process.env.LEAN_BRIDGE_MANAGED_NULL_BUILDS;assert.ok(dir);let n=0;
 observeOracleBuilds(process.cwd(),async(built,original,actual)=>{
 	const {projectRoot,outputRoot,targets,cache}=actual;assert.deepEqual(actual,{...original,cache:{policy:"off",directory:null}});
 	const project=await realpath(projectRoot),out=await realpath(outputRoot),read=f=>readFile(join(out,f));
@@ -25,4 +27,4 @@ observeOracleBuilds(process.cwd(),async(built,original,actual)=>{
 		config:sha256(cfg),review:review?.sourceSha256??null,targets,cache,author:sha256(project),output:sha256(out)};
 	if(proof){assert.ok(n<2);observed.archives=pkg.artifacts;}
 	await writeFile(join(dir,(proof?n++:route)+".json"),canonicalJson(observed),{flag:"wx"});
-},true,proof?"direct-proof-erasure-managed-installed.test.mjs":"host-null-managed-installed.mjs");
+},true,language?"direct-proof-erasure-language-installed.test.mjs":managed?"direct-proof-erasure-managed-installed.test.mjs":"host-null-managed-installed.mjs");

@@ -1,0 +1,151 @@
+name: Installed proof arguments in wheels, gems and crates
+on: create
+permissions:
+  contents: read
+jobs:
+  product:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-installed-language-proof/{0}', github.sha) }}
+    name: Packaged language proof signatures on ${{ matrix.revision }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        revision: [c601940973e36c37c08b118f29538180f435b2ae, f3376a057d6bef9e0a88ea157d7e21c4245dfcf9]
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    env:
+      PRODUCT: ${{ matrix.revision }}
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      CARGO_BUILD_JOBS: '1'
+      RAYON_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /schema/
+            /config/
+            /package.json
+            /package-lock.json
+            /site/paths.mjs
+            /site/serve.mjs
+      - name: Check out immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Match the original fixtures and install Lean
+        id: base
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PRODUCT"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          for profile in python ruby rust; do node ../verifier/scripts/qualify-language-proof.mjs "$PRODUCT" "$profile" --preflight; done
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake libgmp-dev libuv1-dev m4 pkg-config unzip xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          source scripts/env.sh
+          printf 'LEAN_BRIDGE_LEAN_PREFIX=%s\n' "$(lean --print-prefix)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v6
+        id: py311
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-python@v6
+        id: py312
+        with:
+          python-version: '3.12.16'
+      - uses: ruby/setup-ruby@v1
+        id: mri
+        if: ${{ !cancelled() && steps.base.outcome == 'success' }}
+        with:
+          ruby-version: '3.3.12'
+      - name: Install locked Rust compiler
+        id: toolrust
+        if: ${{ !cancelled() && steps.base.outcome == 'success' }}
+        run: bash scripts/bootstrap-rust-ci.sh
+      - name: Verify the wheel on CPython 3.11 and 3.12
+        id: python
+        if: ${{ !cancelled() && steps.base.outcome == 'success' && steps.py311.outcome == 'success' && steps.py312.outcome == 'success' }}
+        env:
+          PY311: ${{ steps.py311.outputs.python-path }}
+          PY312: ${{ steps.py312.outputs.python-path }}
+          LEAN_BRIDGE_PYTHON: ${{ steps.py311.outputs.python-path }}
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/qualify-language-proof.mjs "$PRODUCT" python "$GITHUB_WORKSPACE/proof-python"
+      - name: Retain the python proof packages and installed clients
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: language-proof-python-${{ matrix.revision }}-${{ github.sha }}
+          path: proof-python/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Verify the RubyGems application
+        id: ruby
+        if: ${{ !cancelled() && steps.base.outcome == 'success' && steps.mri.outcome == 'success' }}
+        run: |
+          source scripts/env.sh
+          export LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
+          LEAN_BRIDGE_RUBY=$(command -v ruby)
+          LEAN_BRIDGE_GEM=$(command -v gem)
+          node ../verifier/scripts/qualify-language-proof.mjs "$PRODUCT" ruby "$GITHUB_WORKSPACE/proof-ruby"
+      - name: Retain the ruby proof packages and installed clients
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: language-proof-ruby-${{ matrix.revision }}-${{ github.sha }}
+          path: proof-ruby/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Verify the Cargo application
+        id: rust
+        if: ${{ !cancelled() && steps.base.outcome == 'success' && steps.toolrust.outcome == 'success' }}
+        run: |
+          source scripts/env.sh
+          node ../verifier/scripts/qualify-language-proof.mjs "$PRODUCT" rust "$GITHUB_WORKSPACE/proof-rust"
+      - name: Retain the rust proof packages and installed clients
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: language-proof-rust-${{ matrix.revision }}-${{ github.sha }}
+          path: proof-rust/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

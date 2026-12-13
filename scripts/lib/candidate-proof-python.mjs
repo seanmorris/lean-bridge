@@ -37,7 +37,12 @@ export const pythonProofProbeSha256=sha256(probe);
  */
 export function checkProofPythonFloors(rows,route)
 {
-	const [parameter,,inner]=pins[route];
+	return checkPackagedProofPythonFloors(rows,route,pins[route][2]);
+}
+export function checkPackagedProofPythonFloors(rows,route,inner)
+{
+	const [parameter]=pins[route];
+	assert.match(inner,/^[a-f0-9]{64}$/u);
 	assert.equal(rows.length,2);
 	assert.notEqual(rows[0].interpreter,rows[1].interpreter);
 	for(const [i,row] of rows.entries())
@@ -83,10 +88,15 @@ export function checkProofPythonRoute(p,route,build)
  */
 export async function pythonProofFloors(report,records,binaries)
 {
+	return installPackagedProofPythonFloors(report,records,binaries,pins[report.route][1],pins[report.route][2]);
+}
+/** Reuse the original clients with a wheel and inner receipt authenticated for this exact release. */
+export async function installPackagedProofPythonFloors(report,records,binaries,archiveSha,inner)
+{
 	const [pkg]=report.receipt.packages,[file]=pkg.artifacts;
 	assert.equal(report.receipt.packages.length,1); assert.equal(pkg.artifacts.length,1);
 	assert.equal(pkg.target,"pypi"); assert.deepEqual(pkg.requires,[]); assert.equal(pkg.runtimeDelivery,"embedded");
-	assert.equal(file.sha256,pins[report.route][1]);
+	assert.equal(file.sha256,archiveSha);
 	assert.equal(file.path,"archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl");
 	assert.deepEqual(report.builds[0].archives,{[file.path]: file.sha256}); assert.equal(binaries.length,2);
 	const caller=await readFile(join(records,"python/consumer.py")); assert.equal(sha256(caller),callerSha);
@@ -116,6 +126,6 @@ export async function pythonProofFloors(report,records,binaries)
 		finally
 		{ await rm(work,{recursive: true,force: true}); }
 	}
-	checkProofPythonFloors(rows,report.route);
+	checkPackagedProofPythonFloors(rows,report.route,inner);
 	return {archive: file.path,archiveSha256: file.sha256,caller: callerSha,probe: pythonProofProbeSha256,rows};
 }
