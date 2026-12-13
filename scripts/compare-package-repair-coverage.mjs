@@ -48,6 +48,7 @@ import {repairedRecursiveInstalls} from "./lib/repaired-recursive-sdk.mjs";
 import {installedNativeSiteInventory,repairedNativeSitePins} from "./lib/repaired-native-site-inventory.mjs";
 import {installedRecursiveWitPositions} from "./lib/repaired-recursive-wit-inventory.mjs";
 import {installedWitSitePins,installedWitSitePositions} from "./lib/repaired-wit-sites.mjs";
+import {installedSpecializationCases,specializationInstallPins} from "./lib/repaired-specialization-inventory.mjs";
 import {repairedPythonWorkerPositions} from "./lib/repaired-python-worker-installs.mjs";
 import {installedRustWorkerInventory} from "./lib/repaired-rust-worker-installs.mjs";
 import {installedRubyWorkerInventory} from "./lib/repaired-ruby-worker-installs.mjs";
@@ -76,6 +77,7 @@ const evidence=new URL("../docs/evidence/package-repair-f3376a0/",import.meta.ur
 const bytes=f=>readFile(new URL(f,evidence));
 const raw=await readFile(new URL("npm-workshop-objects-hosted.json",evidence)),settlement=await readFile(new URL("workshop-settlements-hosted.json",evidence));
 const current=[...repairedWorkshopCases(raw),...repairedWorkshopSettlementCases(raw,settlement)];
+for(const cohort of Object.keys(specializationInstallPins))current.push(...await installedSpecializationCases(cohort,bytes,new Set(current)));
 const io=await readFile(new URL("workshop-immediate-io.json",evidence));assert.equal(sha256(io),"ab94929a6e8f0bdf38bb768c6af81c13287320413cd2cc56d1e04bc331bc97d6");
 const immediate=JSON.parse(io),ioIds=workshopIoCases(raw,immediate);assert.deepEqual(immediate.positions,ioIds);current.push(...ioIds);
 const directRaw=await bytes("direct-callable-sites.json"),direct=JSON.parse(directRaw),directIds=[],priorDirect=await bytes("../successor-c601940/direct-callable-sites.json");

@@ -1,0 +1,1241 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 150857582056,
+    "run": 49044226171,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 154169000,
+        "digest": "sha256:58d8ec20a34fa956c0ab631bf3794595e0fc70fe26570293ec35536196ff2bbd",
+        "id": 16646751192
+      },
+      "reviewed-ir": {
+        "bytes": 154215701,
+        "digest": "sha256:109bf2ac212425b3192445eabc646be026a54a0ab8966c1602f19316dce64f39",
+        "id": 16646302972
+      }
+    }
+  },
+  "log": "8dba4df7d2395ba44af10d0ba8c41ce73bb1b7ce0a68fee2b6726b131c42ba8b",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 51345717,
+          "path": "archives/specialized-1.0.0.crate",
+          "sha256": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5"
+        },
+        {
+          "bytes": 51356229,
+          "path": "archives/specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f"
+        },
+        {
+          "bytes": 50088448,
+          "path": "archives/specialized-1.0.0-x86_64-linux.gem",
+          "sha256": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2"
+        }
+      ],
+      "binding": "7413320f468b75f36d9081a95242468131c4c1764b5fc489245fec73c88f5c05",
+      "captures": [
+        {
+          "author": "634065b699e0a510f53093f45949abfea820b6492e618b000ee70ee3c644e7b2",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "6230fc1a80ae5ca15b37455d576af0474e5394d9c1261f2ad32f4c1dc03d6de8",
+          "configuration": "6230fc1a80ae5ca15b37455d576af0474e5394d9c1261f2ad32f4c1dc03d6de8",
+          "identity": "7ad8eff86e65e4be469b06413f43e910194f9858aec29af0e293192b5379ecb1",
+          "output": "7470fd1b0f810e8c5c65cf5fa3f80771a54c26a373f5eb9b117a1007a0aa3e4a",
+          "pass": "first",
+          "review": null,
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "cargo",
+            "pypi",
+            "rubygems"
+          ]
+        },
+        {
+          "author": "8325860417979024ec11f15c934e88194966786837275ed06a707f4f3586ee28",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "6230fc1a80ae5ca15b37455d576af0474e5394d9c1261f2ad32f4c1dc03d6de8",
+          "configuration": "6230fc1a80ae5ca15b37455d576af0474e5394d9c1261f2ad32f4c1dc03d6de8",
+          "identity": "7ad8eff86e65e4be469b06413f43e910194f9858aec29af0e293192b5379ecb1",
+          "output": "7fc2ce3d25846dd48a1baa47af54fec21be5d1ccb6f8690ec9e0fe3a466acb30",
+          "pass": "second",
+          "review": null,
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "cargo",
+            "pypi",
+            "rubygems"
+          ]
+        }
+      ],
+      "comparison": "d9286fa95c20a45d7c6446abfb9a3de18fcf764bb0203951df3af9183c90d499",
+      "contract": {
+        "applications": {
+          "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+          "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+          "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+          "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+          "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+          "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+          "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+          "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+          "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+          "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+        },
+        "closedExports": [
+          "chooseText",
+          "chooseWord",
+          "chooseWords",
+          "doubleNat",
+          "doubleWord",
+          "echoNat",
+          "echoText",
+          "echoWord",
+          "echoWords",
+          "firstTextWord",
+          "plain"
+        ],
+        "shapes": [
+          "generic",
+          "implicit",
+          "instance"
+        ]
+      },
+      "installed": {
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 51345717,
+                "path": "archives/specialized-1.0.0.crate",
+                "sha256": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5"
+              }
+            ],
+            "ecosystem": "cargo",
+            "name": "specialized",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "cargo",
+            "version": "1.0.0"
+          },
+          {
+            "artifacts": [
+              {
+                "bytes": 51356229,
+                "path": "archives/specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "specialized",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "pypi",
+            "version": "1.0.0"
+          },
+          {
+            "artifacts": [
+              {
+                "bytes": 50088448,
+                "path": "archives/specialized-1.0.0-x86_64-linux.gem",
+                "sha256": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "specialized",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "runs": {
+          "python": [
+            {
+              "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+              "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "26.3.1",
+                "requested": [
+                  "specialized==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "specialized",
+                    "requested": true,
+                    "sha256": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+              "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "26.3.1",
+                "requested": [
+                  "specialized==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "specialized",
+                    "requested": true,
+                    "sha256": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.12.16"
+            }
+          ],
+          "ruby": [
+            {
+              "archive": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2",
+              "bounds": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+              "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2",
+                "file": "specialized-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "specialized=1.0.0"
+                ],
+                "selected": "specialized",
+                "specs": [
+                  "specialized-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed specialized-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad"
+            }
+          ],
+          "rust": [
+            {
+              "archive": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5",
+              "bounds": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+              "executables": {
+                "bounds": "c0603d1411ddd8029d2af9c9ea39bf87c745f23e1c4f60848130239328dc64fe",
+                "consumer": "1c44ef8769cdc1be0ec6a0269bfcdd8d50437f6eda4e1d0aab1500a00f47c650"
+              },
+              "inner": "0f81fef8f19e41ba01303bcf50f0d6426588fbece648ed6dce6ac659c24bea12",
+              "lock": "20bf102ba6c5e64ee11486a366fd54adbbe3f2a6ae767cd3b9855e6eef3e7801",
+              "manifest": "8cf43f1951e2aac5fcaa6852647704ea044d14537c6f2f1c5fc8c9e3cf615c90",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "probes": {
+                "accepted": "204f74beb4b265dd49e5ce75065d8dd5d5ee120eb8cea92e62d7dac953220ba7",
+                "recovery": true,
+                "refused": {
+                  "choose": "2c23e91b27ca2774a6dc933f0fffde17352ec52ff68bb9be39bd6ab36ba0b1a7",
+                  "duplicate": "b8165405909e9c9abbd83369c4b8e9aa360e6d498e6b2fe7f9d2437f2cf2b65b",
+                  "echo": "e49762436ce27345dd0f29cae6a8b3d7946f645bd0248f2c556d9e62ab2f8875",
+                  "first": "427a630294fa7f067c1dc0581b917f9f7a91319a5b2f7365e0b35f8881bef642"
+                }
+              },
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "resolution": {
+                "requested": [
+                  "specialized=1.0.0"
+                ],
+                "selected": {
+                  "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "specialized-1.0.0": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5",
+                  "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                },
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              },
+              "source": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31",
+              "sourceRemoved": true
+            }
+          ]
+        },
+        "vendor": {
+          "archive": "rust-dependencies.tar.gz",
+          "lockSha256": "fafd8417ddf459ac17224b8e05b31e38591bb9b2588e8dff330b664e46ddc9de",
+          "packages": [
+            {
+              "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "directory": "autocfg-1.5.1",
+              "files": 22,
+              "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+            },
+            {
+              "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "directory": "block-buffer-0.10.4",
+              "files": 10,
+              "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+            },
+            {
+              "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "directory": "cfg-if-1.0.4",
+              "files": 13,
+              "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+            },
+            {
+              "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "directory": "cpufeatures-0.2.17",
+              "files": 16,
+              "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+            },
+            {
+              "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "directory": "crypto-common-0.1.7",
+              "files": 9,
+              "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+            },
+            {
+              "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "directory": "digest-0.10.7",
+              "files": 21,
+              "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+            },
+            {
+              "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "directory": "generic-array-0.14.7",
+              "files": 16,
+              "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+            },
+            {
+              "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "directory": "libc-0.2.189",
+              "files": 403,
+              "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+            },
+            {
+              "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "directory": "num-bigint-0.4.6",
+              "files": 50,
+              "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+            },
+            {
+              "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "directory": "num-integer-0.1.47",
+              "files": 16,
+              "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+            },
+            {
+              "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "directory": "num-traits-0.2.19",
+              "files": 28,
+              "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+            },
+            {
+              "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "directory": "sha2-0.10.9",
+              "files": 31,
+              "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+            },
+            {
+              "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "directory": "typenum-1.20.1",
+              "files": 24,
+              "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+            },
+            {
+              "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+              "directory": "version_check-0.9.5",
+              "files": 12,
+              "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+            }
+          ],
+          "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+        }
+      },
+      "model": "0206dc846e3442ea802abfa5872a5d6dac8cddc0984607305e64955c8f15eea4",
+      "receipt": "6117bd3822526347470879e93903d6c5d4990e492e482a1b9caca7df305085ee",
+      "route": "ordinary-source",
+      "rows": {
+        "python": {
+          "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+          "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+          "inventory": "078390583627c76be0c3efcd94ed2180bce212e44743a82e936be4de3ec27e4b",
+          "observation": "3d3f616b85d0843ce61acc342b513d537c7cfbfbf7a7a1ab2a2019f28c6c2701",
+          "runs": [
+            {
+              "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.12.16"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "ruby": {
+          "archive": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2",
+          "inner": "f5b654a4ef02f2b78609797cf9e03ab290ca3eebabd050045da179a13b49c86a",
+          "inventory": "6271bbdd7b1df81f2dc69a80f4652aa19e20a55b404b14f17b04319a53f7cf74",
+          "observation": "ede18d4c8f2b43cc16045b28cb9a72168049218c717ee431f7d515a151d21342",
+          "runs": [
+            {
+              "archive": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2",
+              "bounds": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "source": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rust": {
+          "archive": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5",
+          "inner": "0f81fef8f19e41ba01303bcf50f0d6426588fbece648ed6dce6ac659c24bea12",
+          "inventory": "46448ac25c742002ca41c5492beee74914b304f7807a98bd0ff27bf7fa623926",
+          "observation": "f2b3f93bd0e32038688da60c5aaa062624a747f69173278d2570acf02a72e415",
+          "runs": [
+            {
+              "archive": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5",
+              "bounds": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+              "executables": {
+                "bounds": "3ca445f48c6b068fc8d4934f1af1835a06f9f38f4176603e61561ebf1c4da84d",
+                "consumer": "960bad06f71544cfd2ed2ac3013ff605a0f5dce629cc7386dbf4fc49c94b51fa"
+              },
+              "lock": "7489454dea80ae07db162d203738f734f7faa2553e326fbf45f3abafdb07b76d",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "probes": {
+                "accepted": "204f74beb4b265dd49e5ce75065d8dd5d5ee120eb8cea92e62d7dac953220ba7",
+                "recovery": true,
+                "refused": {
+                  "choose": "2c23e91b27ca2774a6dc933f0fffde17352ec52ff68bb9be39bd6ab36ba0b1a7",
+                  "duplicate": "b8165405909e9c9abbd83369c4b8e9aa360e6d498e6b2fe7f9d2437f2cf2b65b",
+                  "echo": "e49762436ce27345dd0f29cae6a8b3d7946f645bd0248f2c556d9e62ab2f8875",
+                  "first": "427a630294fa7f067c1dc0581b917f9f7a91319a5b2f7365e0b35f8881bef642"
+                }
+              },
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31",
+              "sourceRemoved": true
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "fafd8417ddf459ac17224b8e05b31e38591bb9b2588e8dff330b664e46ddc9de",
+            "packages": 14
+          }
+        }
+      },
+      "sourceTree": "e24e18a87915c47b1aff86b6611656bdca836f0f616b2f5a990f61ccc30e62fd",
+      "sources": {
+        "scripts/fixtures/candidate-specializations/portable.py": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+        "scripts/fixtures/candidate-specializations/portable.rb": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+        "scripts/fixtures/candidate-specializations/portable.rs": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/python.py": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+        "tests/fixtures/specialization-consumers/ruby.rb": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad",
+        "tests/fixtures/specialization-consumers/rust.rs": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": []
+    },
+    {
+      "archives": [
+        {
+          "bytes": 51347679,
+          "path": "archives/specialized-1.0.0.crate",
+          "sha256": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57"
+        },
+        {
+          "bytes": 51359375,
+          "path": "archives/specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d"
+        },
+        {
+          "bytes": 50091520,
+          "path": "archives/specialized-1.0.0-x86_64-linux.gem",
+          "sha256": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c"
+        }
+      ],
+      "binding": "061710766020108d974f64812cb35e99b0d2bc499b06da0eac477a8dc1e121cc",
+      "captures": [
+        {
+          "author": "31c8e0e1e1bcb806aed2791279ac653ea98ef725f1ca0f88556fb9c9fef7e75f",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "76e01f88bedaa9ccc316d9997e0cb39303f5cb199c616f3c8d1f36de6220aec5",
+          "configuration": "76e01f88bedaa9ccc316d9997e0cb39303f5cb199c616f3c8d1f36de6220aec5",
+          "identity": "ead5c44dc4dcbf0f85f0914280983ac796a8287c1edae1c756a5ea53f38b355f",
+          "output": "fa5074372eb604e3c6c636a8217070c93f705b00973bc6a7829c947a2afc4ace",
+          "pass": "first",
+          "review": "9eeaf66d36179833abfec6748f5bf666760af36d29a7fcbe3577e99ab956d97e",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "cargo",
+            "pypi",
+            "rubygems"
+          ]
+        },
+        {
+          "author": "8d34f3f2e17fbfaaad968265f8f779e93eff3ef630e5057d62cf6ff252458aeb",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "76e01f88bedaa9ccc316d9997e0cb39303f5cb199c616f3c8d1f36de6220aec5",
+          "configuration": "76e01f88bedaa9ccc316d9997e0cb39303f5cb199c616f3c8d1f36de6220aec5",
+          "identity": "ead5c44dc4dcbf0f85f0914280983ac796a8287c1edae1c756a5ea53f38b355f",
+          "output": "37a46c4b75a892bc1a72578630aef5b87f3cd013dea2b691577c55918c60db2a",
+          "pass": "second",
+          "review": "9eeaf66d36179833abfec6748f5bf666760af36d29a7fcbe3577e99ab956d97e",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "cargo",
+            "pypi",
+            "rubygems"
+          ]
+        }
+      ],
+      "comparison": "9aebf5e243439a2deaee36bb0eb984b48fc0d332e54d6be703292ab9e6434726",
+      "contract": {
+        "applications": {
+          "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+          "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+          "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+          "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+          "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+          "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+          "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+          "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+          "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+          "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+        },
+        "closedExports": [
+          "chooseText",
+          "chooseWord",
+          "chooseWords",
+          "doubleNat",
+          "doubleWord",
+          "echoNat",
+          "echoText",
+          "echoWord",
+          "echoWords",
+          "firstTextWord",
+          "plain"
+        ],
+        "shapes": [
+          "generic",
+          "implicit",
+          "instance"
+        ]
+      },
+      "installed": {
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 51347679,
+                "path": "archives/specialized-1.0.0.crate",
+                "sha256": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57"
+              }
+            ],
+            "ecosystem": "cargo",
+            "name": "specialized",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "cargo",
+            "version": "1.0.0"
+          },
+          {
+            "artifacts": [
+              {
+                "bytes": 51359375,
+                "path": "archives/specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "specialized",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "pypi",
+            "version": "1.0.0"
+          },
+          {
+            "artifacts": [
+              {
+                "bytes": 50091520,
+                "path": "archives/specialized-1.0.0-x86_64-linux.gem",
+                "sha256": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "specialized",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "runs": {
+          "python": [
+            {
+              "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+              "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "26.3.1",
+                "requested": [
+                  "specialized==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "specialized",
+                    "requested": true,
+                    "sha256": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+              "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "26.3.1",
+                "requested": [
+                  "specialized==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "specialized",
+                    "requested": true,
+                    "sha256": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.12.16"
+            }
+          ],
+          "ruby": [
+            {
+              "archive": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c",
+              "bounds": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+              "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c",
+                "file": "specialized-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "specialized=1.0.0"
+                ],
+                "selected": "specialized",
+                "specs": [
+                  "specialized-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed specialized-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad"
+            }
+          ],
+          "rust": [
+            {
+              "archive": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57",
+              "bounds": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+              "executables": {
+                "bounds": "98aa2347201e42fe1fba8969040e28d0cc4378aa89d1a47f54b10bf88a249af4",
+                "consumer": "8982b18232ae0f98b08469bf7c5f486003b10dd150adddf36e49916a8b2b5199"
+              },
+              "inner": "a5257b2934b6d6c3c119deb8f1aee01a89f51fec9f2ed1634f27e1b388b9bb8b",
+              "lock": "cf5f1e1360d70ba512ce7a49298b65bc65e209580f3098b9d456407ec3fe0201",
+              "manifest": "8cf43f1951e2aac5fcaa6852647704ea044d14537c6f2f1c5fc8c9e3cf615c90",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "probes": {
+                "accepted": "204f74beb4b265dd49e5ce75065d8dd5d5ee120eb8cea92e62d7dac953220ba7",
+                "recovery": true,
+                "refused": {
+                  "choose": "2c23e91b27ca2774a6dc933f0fffde17352ec52ff68bb9be39bd6ab36ba0b1a7",
+                  "duplicate": "b8165405909e9c9abbd83369c4b8e9aa360e6d498e6b2fe7f9d2437f2cf2b65b",
+                  "echo": "e49762436ce27345dd0f29cae6a8b3d7946f645bd0248f2c556d9e62ab2f8875",
+                  "first": "427a630294fa7f067c1dc0581b917f9f7a91319a5b2f7365e0b35f8881bef642"
+                }
+              },
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "resolution": {
+                "requested": [
+                  "specialized=1.0.0"
+                ],
+                "selected": {
+                  "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "specialized-1.0.0": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57",
+                  "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                },
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              },
+              "source": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31",
+              "sourceRemoved": true
+            }
+          ]
+        },
+        "vendor": {
+          "archive": "rust-dependencies.tar.gz",
+          "lockSha256": "fafd8417ddf459ac17224b8e05b31e38591bb9b2588e8dff330b664e46ddc9de",
+          "packages": [
+            {
+              "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "directory": "autocfg-1.5.1",
+              "files": 22,
+              "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+            },
+            {
+              "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "directory": "block-buffer-0.10.4",
+              "files": 10,
+              "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+            },
+            {
+              "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "directory": "cfg-if-1.0.4",
+              "files": 13,
+              "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+            },
+            {
+              "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "directory": "cpufeatures-0.2.17",
+              "files": 16,
+              "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+            },
+            {
+              "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "directory": "crypto-common-0.1.7",
+              "files": 9,
+              "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+            },
+            {
+              "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "directory": "digest-0.10.7",
+              "files": 21,
+              "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+            },
+            {
+              "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "directory": "generic-array-0.14.7",
+              "files": 16,
+              "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+            },
+            {
+              "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "directory": "libc-0.2.189",
+              "files": 403,
+              "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+            },
+            {
+              "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "directory": "num-bigint-0.4.6",
+              "files": 50,
+              "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+            },
+            {
+              "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "directory": "num-integer-0.1.47",
+              "files": 16,
+              "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+            },
+            {
+              "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "directory": "num-traits-0.2.19",
+              "files": 28,
+              "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+            },
+            {
+              "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "directory": "sha2-0.10.9",
+              "files": 31,
+              "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+            },
+            {
+              "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "directory": "typenum-1.20.1",
+              "files": 24,
+              "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+            },
+            {
+              "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+              "directory": "version_check-0.9.5",
+              "files": 12,
+              "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+            }
+          ],
+          "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+        }
+      },
+      "model": "7fd4d1591bdf1ce32e39e490a06bbeec1a3cf13be76b8db71b7ad24e44c7830d",
+      "receipt": "e4b307985cfe6394b850f6f7aea8ed235b4153ac00045e31be0f75270767657d",
+      "route": "reviewed-ir",
+      "rows": {
+        "python": {
+          "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+          "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+          "inventory": "0a83b4804c18d615a178923bb0cc06a08b6138e1daa1ad8c5cea27726f9c71da",
+          "observation": "0f9ab12469cccb175df9401bb59b1a6b384f22032b78e16a083260234836d5bc",
+          "runs": [
+            {
+              "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.12.16"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "ruby": {
+          "archive": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c",
+          "inner": "df9561172826138083bacdfb5a5d7d4261a43f9b391a1fc6fb796520f0634e29",
+          "inventory": "aca1fc11b084ae21d21b57afb663b39f2121dbb45f9b4d6a4a6a26ed399075cf",
+          "observation": "40410186eb022c391d7c7da197cf8a6b2c8a54b7d9f92796f4ccabdb6bf386a8",
+          "runs": [
+            {
+              "archive": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c",
+              "bounds": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "source": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rust": {
+          "archive": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57",
+          "inner": "a5257b2934b6d6c3c119deb8f1aee01a89f51fec9f2ed1634f27e1b388b9bb8b",
+          "inventory": "a797575cb26d900b59047eaaef197c3c16b1bf7d146710e20c737bcb11e6aaa3",
+          "observation": "f66cbb587a32e982a95df67a2064bc15f2fd15b8299a6314d0f0fb60150c61f3",
+          "runs": [
+            {
+              "archive": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57",
+              "bounds": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+              "executables": {
+                "bounds": "507a192002ca1d365a1fa081d4c47fc1acf3a039d06886ac6b3dd79e6800d890",
+                "consumer": "1219fb74cedb21abf3483ceba552ffe56c0b0a46ed86485332897cd5fbbcfcda"
+              },
+              "lock": "7489454dea80ae07db162d203738f734f7faa2553e326fbf45f3abafdb07b76d",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "probes": {
+                "accepted": "204f74beb4b265dd49e5ce75065d8dd5d5ee120eb8cea92e62d7dac953220ba7",
+                "recovery": true,
+                "refused": {
+                  "choose": "2c23e91b27ca2774a6dc933f0fffde17352ec52ff68bb9be39bd6ab36ba0b1a7",
+                  "duplicate": "b8165405909e9c9abbd83369c4b8e9aa360e6d498e6b2fe7f9d2437f2cf2b65b",
+                  "echo": "e49762436ce27345dd0f29cae6a8b3d7946f645bd0248f2c556d9e62ab2f8875",
+                  "first": "427a630294fa7f067c1dc0581b917f9f7a91319a5b2f7365e0b35f8881bef642"
+                }
+              },
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31",
+              "sourceRemoved": true
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "fafd8417ddf459ac17224b8e05b31e38591bb9b2588e8dff330b664e46ddc9de",
+            "packages": 14
+          }
+        }
+      },
+      "sourceTree": "99b47b5d34b2e769663702010d5ded6a15c506144da8d3acc9953bdf7ab7193d",
+      "sources": {
+        "scripts/fixtures/candidate-specializations/portable.py": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+        "scripts/fixtures/candidate-specializations/portable.rb": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+        "scripts/fixtures/candidate-specializations/portable.rs": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/python.py": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+        "tests/fixtures/specialization-consumers/ruby.rb": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad",
+        "tests/fixtures/specialization-consumers/rust.rs": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": []
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "repaired-portable-specializations",
+  "verifier": "0498f202e2e6421968deeed7db480a339f0a4d64"
+}

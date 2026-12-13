@@ -14,6 +14,8 @@ import {recursiveJvmRuntimeImage} from "./repaired-jvm-recursive-installs.mjs";
 import {runNamedNullNuget} from "./successor-managed-null-nuget.mjs";
 
 export const managedSpecializationParent="cd24ae2e7928a7640e6a221ec225007fa509c80b22d9e926c74cc42c14248126";
+// The validated NuGet runtime has ICU; the smaller JVM base does not. No libraries are injected into the application.
+const nugetRuntime="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 export function checkManagedSpecializationInstalls(facts,runs){
 	assert.deepEqual(facts.unavailable,[]);assert.deepEqual(Object.keys(runs).sort(),["dotnet","java","kotlin"]);
 	for(const h of ["java","kotlin","dotnet"]){
@@ -22,7 +24,7 @@ export function checkManagedSpecializationInstalls(facts,runs){
 		const outputs=runs[h].map((r,i)=>{
 			const source=facts.sources[(i?signatureManagedSources.boundary:signatureManagedSources.client)(h)],o=obs[i];assert.equal(o.source,source);
 			const pair=jvm?[r.installed,r.relocated]:[r.first,r.relocated];assert.deepEqual(pair,[o.original,o.relocated]);
-			assert.equal(r.image,recursiveJvmRuntimeImage);
+			if(jvm)assert.equal(r.image,recursiveJvmRuntimeImage);else assert.match(r.image,/^sha256:[a-f0-9]{64}$/u);
 			if(jvm){
 				assert.equal(r.source,source);checkRepairedMavenResolution("specialized",r.resolution,pkg.archive,pkg.pom);
 				assert.deepEqual(r.resolution.closure,facts.rows[h].resolution.resolved);
@@ -49,7 +51,7 @@ export async function reinstallManagedSpecializations(cwd,root,facts){
 				assert.deepEqual([sha256(code),o.source],[facts.sources[file],facts.sources[file]]);
 				if(h==="dotnet"){
 					const pkg=receipt.packages.find(p=>p.target==="nuget");assert.equal(pkg.name,"Specialized.Api");const [a]=pkg.artifacts;
-					trials.push(await runNamedNullNuget({load:p=>import(pathToFileURL(join(cwd,p))),file:join(handoff,a.path),archive:a.sha256,caller:code,command:process.env.LEAN_BRIDGE_DOTNET},"specialization-"+o.id));
+					trials.push(await runNamedNullNuget({load:p=>import(pathToFileURL(join(cwd,p))),file:join(handoff,a.path),archive:a.sha256,caller:code,command:process.env.LEAN_BRIDGE_DOTNET,runtimeImage:process.env.LEAN_BRIDGE_SPECIALIZATION_NUGET_IMAGE??nugetRuntime},"specialization-"+o.id));
 				}else trials.push(await install("specialized",handoff,expected,v=>compileResolvedMavenClient(v,h,code,o.original)));
 			}runs[h]=trials;console.error(facts.route+" "+h+": original and boundary specialization callers installed and relocated");
 		}

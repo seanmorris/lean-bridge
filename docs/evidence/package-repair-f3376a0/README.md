@@ -567,6 +567,8 @@ The [bounded record-field build](https://github.com/seanmorris/lean-bridge/actio
 
 The [bounded callback-input build](https://github.com/seanmorris/lean-bridge/actions/runs/49043546422/job/150855362286) and [installed Wasmtime results](wit-sites-fin-callback.json) reproduce the [original client control](wit-fin-callback-install-control.json): 18 checks per installation stage on each author route. This covers the two callback **parameter** positions; it does not cover bounded values returned by a callback.
 
+Returning a bounded value from a callback is a separate [build](https://github.com/seanmorris/lean-bridge/actions/runs/49045005518/job/150860152209) and [installed application](wit-sites-fin-reply.json). The fresh ordinary and reviewed clients reproduced the [original reply sequence](wit-fin-reply-install-control.json) after moving the SDK and replacing its old path. That verifies the two callback result positions.
+
 The [specialization job](https://github.com/seanmorris/lean-bridge/actions/runs/49032078697/job/150818193626) produced both repaired SDKs in independent uncached builds. The [freshly linked applications](wit-sites-specialized.json) passed the same 2,021 checks, including attempting to call unavailable generic names. That qualifies **six signature positions**: generic, implicit, and instance arguments, each on the ordinary and reviewed route.
 
 For Python, Ruby and Rust the install check requests `specialized` by name. The [ordinary](portable-specializations-ordinary-source-control.json) and [reviewed](portable-specializations-reviewed-ir-control.json) historical controls exercise the same component on CPython 3.11 and 3.12, MRI and Rust, both before and after relocation. Cargo must accept the specialized calls, reject four uninstantiated names, then accept the valid control again. Each interpreter runs 2,020 original checks and the Rust application runs 2,011; a separate program tests boundary values. Interpreter versions and repeat runs are controls, not additional signature positions.
@@ -579,7 +581,9 @@ node scripts/replay-candidate-native-specializations.mjs --repair "$PRODUCT" \
   49044226171 150857582056 "$scratch/repaired-portable.json" portable
 ```
 
-The second command replays both routes; run it once. Select `managed` for Java, Kotlin and C#, with the JDK, Maven feed, Kotlin compiler, .NET SDK and isolated runtime image described in the ownership section. For that replay, use run `49044579584` and job `150858754178`.
+The second command replays both routes; run it once. The [repaired portable applications](portable-specializations.json) selected the exact wheel, gem and crate by name, passed their original and boundary checks after relocation, and matched the historical controls. This verifies 18 signatures: generic, implicit and instance arguments for each language on each author route.
+
+Select `managed` for Java, Kotlin and C#, with the JDK, Maven feed, Kotlin compiler and .NET SDK described in the ownership section. For that replay, use run `49044579584` and job `150858754178`. C# uses the ICU-equipped runtime image from the NuGet ownership controls. Set `LEAN_BRIDGE_SPECIALIZATION_NUGET_IMAGE` to an immutable, locally available image ID to select another compatible .NET execution environment.
 
 The WIT consumer compiles a C application against the shipped Wasmtime SDK using `pkg-config`. At runtime, neither the Lean compiler nor the original source project is present. The check moves the executable and its SDK together, then installs the other author's SDK at the now-vacant path. At each location, the program must return the expected values and the loader must select all six libraries from the intended SDK.
 

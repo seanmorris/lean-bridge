@@ -66,7 +66,7 @@ export function namedNugetResolution(assets,root,original,name,assembly)
  * @param options.command - Trusted .NET 8 host.
  * @param kind - Fixed resolver and expected output of the original client.
  */
-export async function runNamedNullNuget({load,file,archive,caller,command},kind="host-null")
+export async function runNamedNullNuget({load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE},kind="host-null")
 {
 	const [name,assembly,expected]=client(kind),lib="lib/net8.0/"+assembly;
 	const {installFinContainerEdgeDotnet}=await load("tests/helpers/fin-container-edge-dotnet-closure.mjs");
@@ -86,7 +86,7 @@ export async function runNamedNullNuget({load,file,archive,caller,command},kind=
 		assert.deepEqual([receipt.name,receipt.version,receipt.assembly+".dll"],[name,"1.0.0",assembly]);
 		if(kind.startsWith("owned-")||kind.startsWith("specialization-"))
 		{
-			const image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,version="8.0.30";
+			const image=runtimeImage,version="8.0.30";
 			assert.equal(sdk.version,"8.0.424");
 			const native=Object.fromEntries(Object.entries(receipt.files).filter(([p])=>p.startsWith("runtimes/linux-x64/native/")));
 			assert.ok(Object.keys(native).length>=4);for(const [p,identity] of Object.entries(native))assert.deepEqual(context.outputs[p],identity);
