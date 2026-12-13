@@ -148,7 +148,7 @@ node scripts/reinstall-zend-prices.mjs --repair "$REPAIRED_PRODUCT" "$PHP_WASM_0
 node scripts/compare-recursive-zend-packages.mjs "$PACKAGE_COMPARISON" --prices "$PRODUCER_RECEIPT"
 ```
 
-## Proof-valued results stop at the compiler
+## Native signature SDKs: optional arguments and erased proofs
 
 The compiler-only result below does not cover proof **arguments** in a delivered SDK. The native signature run tests that separate contract by compiling ordinary and reviewed Lean projects twice, then exercising their prebuilt C, C++ and Wasmtime packages. A second suite tests omitted and explicit optional arguments. [Earlier proof-erasure records](../successor-c601940/native-proof-sdk-hosted.json) cover 12 installed positions, and [earlier optional-argument records](../successor-c601940/native-defaults-hosted.json) cover six. Those earlier records alone do not count for the repaired release.
 
@@ -160,6 +160,17 @@ node scripts/stage-signature-installs.mjs --repair "$FAMILY" "$REPAIRED_HANDOFFS
 ```
 
 Each command checks the job log, upload digest, compiler records, installed caller output and archive bytes. It keeps just the handoffs and their receipt. Staging does not claim an independent installation.
+
+The independent [optional-argument control](native-optional-signature-control.json) and [proof-argument control](native-proof-signature-control.json) use fresh, network-disabled containers with no author checkout. Each compiles the original public C or C++ client using pkg-config and CMake; the Wasmtime SDK publishes a pkg-config module. Each binary runs from the installed SDK, after moving the SDK, and after putting duplicate libraries at the old path. The loader must still select every library from the moved SDK. The C++ null rejection and the C, C++ and Wasmtime proof-argument rejections use the original test programs.
+
+For example, run the ordinary Wasmtime application with the pinned local compiler image and an available CPU number:
+
+```sh
+LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-native-signature.mjs \
+  "$FAMILY" "$EARLIER_HANDOFFS" ordinary wit-wasi "$OUTPUT"
+```
+
+## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
 
