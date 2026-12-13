@@ -231,6 +231,19 @@ node scripts/reinstall-language-proof.mjs "$HANDOFFS" "$OUTPUT"
 
 Supply `PY311` and `PY312` for the two Python interpreters; `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM` for Ruby 3.3.12; or `LEAN_BRIDGE_RUSTC` and `LEAN_BRIDGE_CARGO` for Rust 1.90.0. On a host below the package's glibc floor, use the compatible guest runner described under portable Ticket installs. Count a case only after checking both product receipts and the independent installations.
 
+## Fixed bounds, dependent bounds and defaults in managed languages
+
+Java and Kotlin use the Maven package; C# uses NuGet. The [repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49064291435) tests the same public callers as the earlier release for fixed bounds, dependent bounds and default arguments. Each suite has two authoring routes and two fresh builds per route.
+
+To recover the originals, choose `direct-fin`, `dependent`, or `defaults` and supply two **new** directories on the same filesystem as their parents:
+
+```sh
+node scripts/stage-managed-signature-control.mjs "$SUITE" "$EARLIER_HANDOFFS"
+node scripts/stage-repaired-managed-signatures.mjs "$SUITE" "$REPAIRED_HANDOFFS"
+```
+
+The first command recovers packages from the accepted historical uploads. The second checks the repaired job's completed build and upload steps, then reconstructs the comparison from the downloaded archive. Both verify the package-set receipt after copying. Neither staging command counts as an independent downstream installation.
+
 ## Proof-valued results stop at the compiler
 
 Both authoring routes asked to export a proof as a runtime value alongside a valid function. Lean identified the proof; the bridge refused to emit a runtime result for it and kept the function. The [repaired compiler receipt](proof-refusal-control.json) covers the two routes for all 17 profiles. These are **34 compiler-only controls, not 34 installed calls**.
