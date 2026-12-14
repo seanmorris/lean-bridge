@@ -62,3 +62,7 @@ export function stockPerlFinKeys(history,r,occupied){
 	}
 	assert.deepEqual([roots.size,components.size,hash(groups)],[8,2,r.comparison]);return ids;
 }
+export function installedStockPerlDirectFin(history,raw,occupied){
+	assert.equal(sha256(raw),"66691e5ebcfd224e9be7b500f7d3fa8dc3719a2d37b9054ea62aa9abe98eaef3");
+	return stockPerlFinKeys(JSON.parse(history),JSON.parse(raw),occupied);
+}

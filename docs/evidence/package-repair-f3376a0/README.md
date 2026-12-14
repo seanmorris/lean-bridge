@@ -1899,6 +1899,8 @@ Each one-ABI consumer checks both XS installation modes; the collector requires 
 
 The [independent historical scalar-Fin control](perl-direct-fin-control.json) passes all four ABIs and both installation modes on both author routes. Stock cpanm resolves the component and runtime by module name, and both the original and boundary programs pass after relocation. These earlier archives validate the installer but do not qualify the repaired release.
 
+The [repaired scalar-Fin CPAN producer](https://github.com/seanmorris/lean-bridge/actions/runs/49205956774/job/151374252947) passed. The [independent repaired installations](perl-direct-fin-installs.json) qualify four sites, a direct parameter and result on each author route. Both programs pass every ABI/mode combination before and after relocation. The original program performs 2,024 checks per execution; the boundary program exercises the wide bound, rejection and recovery. Both compiler captures and the installed trace chains retain their distinct native-runtime and CPAN-binding-runtime identities.
+
 ## PHP-Wasm direct Fin arguments and results
 
 The separate `candidate-zend-direct-fin.yml` producer accepts the scoped `ci/vo1224-repaired-zend-direct-fin/` tag for the repaired release. It checks direct `Fin` parameters and results, not value-dependent signatures or refined callbacks. Each route uses two uncached compilations; the capture binds the actual compiler return to the reviewed author snapshot, configuration, binding model, runtime, receipt and all three package roles. Its two original programs run in all 12 Node and Chromium modes.

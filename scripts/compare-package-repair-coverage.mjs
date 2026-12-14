@@ -25,6 +25,7 @@ import {installedStockJvmDirectSubtype} from "./lib/stock-jvm-direct-subtype-key
 import {installedStockNativePhpFin} from "./lib/stock-native-php-direct-fin-keys.mjs";
 import {installedStockZendSignatures} from "./lib/stock-zend-signature-keys.mjs";
 import {installedStockZendFin} from "./lib/stock-zend-direct-fin-keys.mjs";
+import {installedStockPerlDirectFin} from "./lib/stock-perl-direct-fin-keys.mjs";
 import {installedOptionReplyCases} from "./lib/stock-option-reply-installs.mjs";
 import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlementCases} from "./lib/workshop-package-repair-observations.mjs";
 import {workshopIoCases} from "./lib/repaired-workshop-io.mjs";
@@ -322,6 +323,7 @@ current.push(...installedStockJvmDirectSubtype(await bytes("maven-direct-subtype
 current.push(...installedStockNativePhpFin(await bytes("../candidate-226b7fe8/php-direct-fin.json"),await bytes("php-direct-fin-installs.json"),new Set(current)));
 current.push(...await installedStockZendSignatures(bytes,new Set(current)));
 current.push(...installedStockZendFin(await bytes("../candidate-226b7fe8/zend-direct-fin.json"),await bytes("zend-direct-fin-installs.json"),new Set(current)));
+current.push(...installedStockPerlDirectFin(await bytes("../candidate-226b7fe8/perl-direct-fin.json"),await bytes("perl-direct-fin-installs.json"),new Set(current)));
 current.push(...await installedOptionReplyCases(bytes,new Set(current)));
 current.push(...await installedStockClrPacketPositions(bytes,new Set(current)));
 current.push(...installedRepairedClrIterators(await bytes("../candidate-226b7fe8/clr-immediate.json"),await bytes("nuget-iterator-installs.json"),new Set(current)));

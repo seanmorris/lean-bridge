@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {readStockPerlFinControl,stockPerlFinKeys} from "../scripts/lib/stock-perl-direct-fin-keys.mjs";
+import {installedStockPerlDirectFin,readStockPerlFinControl,stockPerlFinKeys} from "../scripts/lib/stock-perl-direct-fin-keys.mjs";
 const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
 const history=JSON.parse(read("candidate-226b7fe8/perl-direct-fin.json")),raw=read("package-repair-f3376a0/perl-direct-fin-control.json");
 test("historical scalar Fin installs resolve both CPAN distributions and run both programs on every ABI and XS mode",()=>{
@@ -27,3 +27,22 @@ for(const [name,edit] of Object.entries({
 	s.client.installs=s.executions.flatMap(p=>p.client.installs);
 	assert.throws(()=>readStockPerlFinControl(history,Buffer.from(canonicalJson(r))));
 });
+const current=read("package-repair-f3376a0/perl-direct-fin-installs.json");
+test("the installed repaired scalar CPAN releases qualify four mathematical sites, not sixteen ABI/mode executions",()=>{
+	const want=["ordinary-source","reviewed-ir"].flatMap(r=>["parameter","result"].map(p=>"perl/fin/"+r+"/"+p));
+	assert.deepEqual(installedStockPerlDirectFin(Buffer.from(canonicalJson(history)),current,new Set()),want);
+	assert.throws(()=>stockPerlFinKeys(history,JSON.parse(current),new Set(want)));
+	assert.throws(()=>installedStockPerlDirectFin(Buffer.from(canonicalJson(history)),raw,new Set()));
+});
+for(const [name,edit] of Object.entries({
+	"historical producer":r=>r.product=JSON.parse(raw).product,
+	"wrong uploaded archive":r=>r.uploads["reviewed-ir"].id=1,
+	"missing second compile":r=>r.records["ordinary-source"].originals.pop(),
+	"reused output directory":r=>r.records["reviewed-ir"].originals[1].capture.output=r.records["reviewed-ir"].originals[0].capture.output,
+	"enabled cache":r=>r.records["ordinary-source"].originals[0].capture.cache.policy="read-write",
+	"wrong CPAN binding runtime":r=>r.records["reviewed-ir"].originals[1].capture.perlRuntime="0".repeat(64),
+	"wrong source configuration":r=>r.records["ordinary-source"].originals[0].capture.config="0".repeat(64),
+	"missing installed ABI":r=>r.records["reviewed-ir"].stock.executions.pop(),
+	"wrong fallback semantics":r=>r.records["ordinary-source"].stock.client.installs[1].traces.runtime.operation="prebuilt-xs",
+	"wrong public result":r=>r.records["ordinary-source"].stock.client.installs[0].relocated=["accepted invalid input\n"]
+}))test("reject repaired scalar CPAN evidence with "+name,()=>{const r=JSON.parse(current);edit(r);assert.throws(()=>stockPerlFinKeys(history,r,new Set()));});
