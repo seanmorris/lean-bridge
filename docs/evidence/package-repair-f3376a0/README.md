@@ -13,6 +13,17 @@ node scripts/replay-candidate-workshop-objects.mjs --successor "$PRODUCT" \
 
 Keep results for this product separate from the [c601940 inventory](../successor-c601940/README.md). The source repair alone does not certify any previously counted downstream package on the new revision.
 
+### Reproduce the NuGet packet builds
+
+The [NuGet packet workflow](../../../.github/workflows/repaired-clr-packets.yml) targets six field cases: an alias, a variant and a list, each from ordinary Lean source and reviewed IR. To check the two original C# callers and their negative fixtures without compiling packages:
+
+```sh
+LEAN_BRIDGE_CLR_PACKET_INPUT="$PRODUCT" LEAN_BRIDGE_CLR_PACKET_REPAIR=1 \
+  node --test tests/helpers/candidate-nuget-packet-checks.mjs
+```
+
+The hosted job runs the original callers against both clean builds of each route. It retains the NuGet packages, compiler captures, rejected C# programs' diagnostics and SDK-free execution logs. The preflight does not qualify an install. Count these cases only after checking the hosted artifacts and replaying the exact packages independently.
+
 The [immediate IO receipt](workshop-immediate-io.json) reuses the exact Workshop uploads to qualify ten previously unobserved signatures. `Workshop.identity : Box → IO Box` synchronously calls an application-owned object. Node, strict TypeScript, browser JavaScript, a mounted React component and a dedicated worker each checked effect order, the original thrown exception, refusal of a foreign object, and recovery on the same binding. The browser clients ran in Chromium, Firefox, and WebKit. Every application moved after installation and ran again, on both builds of both author routes. This is not evidence for a typed `EIO` payload or a new task operation.
 
 To repeat the check, use the Node, TypeScript, Playwright and browser toolchain from the original Workshop receipt. No Lean compilation or new hosted producer is needed:

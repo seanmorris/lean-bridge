@@ -13,6 +13,46 @@ import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {clrPacketMembers,clrPacketLaunches,nugetPacketPins} from "../../scripts/lib/candidate-nuget-packet-fields.mjs";
 import {clrPacketOriginals,clrPacketVerifier,replayClrPacketControls} from "../../scripts/lib/candidate-nuget-packet-replay.mjs";
 
+import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
+import {checkColdPacketPass} from "../../scripts/lib/repaired-clr-packet-builds.mjs";
+
+test("cold CLR packet captures require distinct roots and the exact installed handoffs",async t=>{
+	const dir=await mkdtemp(join(tmpdir(),"lb-clr-cold-"));t.after(()=>rm(dir,{recursive: true,force: true}));
+	const rows=[],captures=[];
+	for(const route of ["ordinary-source","reviewed-ir"])
+	{
+		const sum=k=>sha256(route+k),r={path: route,sourceTree: sum("tree"),receipt: sum("receipt"),bindingIr: sum("ir"),runtime: sum("runtime"),model: sum("model"),archive: {path: "archives/Test.nupkg",bytes: 8,sha256: sum("archive")}};
+		const cfg=join(dir,route);await mkdir(cfg);await writeFile(join(cfg,"lean-bridge.exports.json"),route+"cfg");
+		if(route==="reviewed-ir")await writeFile(join(cfg,"reviewed.binding-ir.json"),route+"review");
+		const c={
+			product: workshopPackageProduct
+			, route
+			, pass: "first"
+			, author: sum("author")
+			, output: sum("output")
+			, cache: {policy: "off",directory: null}
+			, targets: ["nuget"]
+			, tree: r.sourceTree
+			, receipt: r.receipt
+			, binding: r.bindingIr
+			, runtime: r.runtime
+			, archives: {nuget: [r.archive]}
+			, model: r.model
+			, config: sum("cfg")
+			, review: route==="reviewed-ir"?sum("review"):null
+		};
+		rows.push(r);captures.push(c);await writeFile(join(dir,route+"-build.json"),canonicalJson(c));
+	}
+	const roots=new Set();await checkColdPacketPass(dir,"first",rows,roots);assert.equal(roots.size,4);
+	await assert.rejects(checkColdPacketPass(dir,"first",rows,roots),/reused CLR packet build directory/u);
+	await assert.rejects(checkColdPacketPass(dir,"second",rows,new Set()));
+	for(const mutate of [c=>{c.cache.policy="use";},c=>{c.archives.nuget[0].sha256=rows[1].archive.sha256;},c=>{c.product=corpusCandidate;},c=>{c.output=c.author;}])
+	{
+		const c=structuredClone(captures[0]);mutate(c);await writeFile(join(dir,c.route+"-build.json"),canonicalJson(c));
+		await assert.rejects(checkColdPacketPass(dir,"first",rows,new Set()));
+	}
+});
+
 for(const s of ["aliases","variants"]){
 	const alias=s==="aliases",name=alias?"alias":"variant",pins=nugetPacketPins[s],dir="../fixtures/"+name+"-consumers/";
 	test(s+" CLR field claims bind reviewed types to the exact caller and negative programs",async()=>{
@@ -36,12 +76,13 @@ for(const s of ["aliases","variants"]){
 	});
 	const cwd=process.env.LEAN_BRIDGE_CLR_PACKET_INPUT;
 	if(cwd)test(s+" can load the byte-identical candidate test and the observer in a fresh staging directory",async t=>{
-		const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+		const repair=process.env.LEAN_BRIDGE_CLR_PACKET_REPAIR==="1",product=repair?workshopPackageProduct:corpusCandidate;
+		const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 		const scratch=await mkdtemp(join(tmpdir(),"lb-stage-clr-packets-"));t.after(()=>rm(scratch,{recursive:true,force:true}));
-		const relative="dotnet-"+s+".test.mjs",staged=await stageObservedPackageTest(cwd,relative,scratch,join(scratch,"unused-evidence"));
+		const relative="dotnet-"+s+".test.mjs",staged=await stageObservedPackageTest(cwd,relative,scratch,join(scratch,"unused-evidence"),false,"native",false,repair?"first":null);
 		const files=["tests/"+relative,"tests/fixtures/"+name+"-consumers/dotnet.cs","tests/fixtures/"+name+"-consumers/dotnet-invalid.json"];
-		for(const [i,path] of files.entries()){const b=await readFile(join(cwd,path));assert.deepEqual(git("show",corpusCandidate+":"+path),b);assert.equal(sha256(b),pins[i]);}
-		const original=await clrPacketOriginals(cwd,s);assert.deepEqual(files.map(p=>original[p]),pins);
+		for(const [i,path] of files.entries()){const b=await readFile(join(cwd,path));assert.deepEqual(git("show",product+":"+path),b);assert.equal(sha256(b),pins[i]);}
+		const original=await clrPacketOriginals(cwd,s,product);assert.deepEqual(files.map(p=>original[p]),pins);
 		assert.deepEqual(await readFile(staged),await readFile(join(cwd,files[0])));
 		// Load all imports without doing an unaccounted local SDK build.
 		const env={...process.env,["LEAN_BRIDGE_DOTNET_"+name.toUpperCase()+"_TEST"]:"0"};delete env.NODE_TEST_CONTEXT;

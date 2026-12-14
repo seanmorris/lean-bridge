@@ -21,7 +21,8 @@ import { checkPythonBuild,pythonFixtures } from "./lib/candidate-python-corpus.m
 import { runPythonCorpusRelocation } from "./lib/candidate-python-relocation.mjs";
 
 const [candidateDir,dest,lane="jvm-corpus",mode,...extra] = process.argv.slice(2);
-const repair=mode==="--repair",fieldCorpus=lane==="jvm-field-corpus";assert.ok(!fieldCorpus||repair);assert.ok(!mode||(repair&&["dotnet-corpus","jvm-corpus","jvm-field-corpus","rust-corpus","ruby-corpus","python-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
+const repair=mode==="--repair",fieldCorpus=lane==="jvm-field-corpus",coldClr=repair&&["clr-packet-aliases","clr-packet-variants"].includes(lane);
+assert.ok(!fieldCorpus||repair);assert.ok(!mode||coldClr||(repair&&["dotnet-corpus","jvm-corpus","jvm-field-corpus","rust-corpus","ruby-corpus","python-corpus"].includes(lane))||(mode==="--successor"&&["jvm-corpus","jvm-fields","jvm-packet-aliases","jvm-packet-variants","dotnet-corpus","rust-corpus","python-corpus","ruby-corpus"].includes(lane)));
 const product=repair?workshopPackageProduct:mode?successorNpmProduct:corpusCandidate;
 const suites={
 	"jvm-corpus": ["jvm",jvmFixtures,checkJvmCorpusBuild]
@@ -46,6 +47,7 @@ const clean = ()=>assert.equal(git("status","--porcelain","--untracked-files=no"
 assert.equal(git("rev-parse","HEAD").toString().trim(),product); clean();
 await mkdir(output);
 const results = {}, failures = [];
+const compilerRoots=new Set();
 for(const [fixture,[flag]] of Object.entries(fixtures))
 {
 	if(lane==="jvm-structured" && fixture!=="structured-callables") continue;
@@ -57,7 +59,7 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			await mkdir(folder,{recursive: true});
 			const namedExample=lane==="jvm-structured"||(mode&&lane==="jvm-corpus"&&fixture==="structured-callables");
 			const locked=fieldCorpus?fixture==="collections":repair&&target==="jvm"?"repaired-corpus":mode==="--successor"&&lane==="jvm-fields";
-			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",locked);
+			const relative = target+"-"+fixture+".test.mjs", test = await stageObservedPackageTest(cwd,relative,tmp,folder,namedExample,"native",locked,coldClr?pass:null);
 			const input = git("show",product+":tests/"+relative);
 			assert.deepEqual(await readFile(test),input);
 			await writeFile(join(folder,"test.sha256"),sha256(input)+"\n",{flag: "wx"});
@@ -82,6 +84,11 @@ for(const [fixture,[flag]] of Object.entries(fixtures))
 			if(target==="ruby" && fixture==="callables") await runRubyCallableRelocation(cwd,folder);
 			if(target==="python" && fixture!=="structured-callables") await runPythonCorpusRelocation(cwd,folder,fixture);
 			const rows = await checkBuild(folder,fixture);
+			if(coldClr)
+			{
+				const {checkColdPacketPass}=await import("./lib/repaired-clr-packet-builds.mjs");
+				await checkColdPacketPass(folder,pass,rows,compilerRoots);
+			}
 			if(repair&&["python","ruby"].includes(target)&&pass==="first")
 			{
 				const installs={},replay=target==="python"?replayPythonInstall:replayRubyInstall;

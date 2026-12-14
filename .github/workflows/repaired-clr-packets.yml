@@ -1,0 +1,99 @@
+name: Repaired NuGet packet fields
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-clr-packets/{0}', github.sha) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+      DOTNET_PROCESSOR_COUNT: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            config
+            schema
+            site
+            tests/helpers
+            tests/fixtures
+      - name: Check out the repaired product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/packet-dotnet
+        with:
+          dotnet-version: '8.0.424'
+      - name: Check inputs and prepare pinned toolchains
+        id: setup
+        timeout-minutes: 30
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(realpath "$(command -v dotnet)")" = "$RUNNER_TEMP/packet-dotnet/dotnet"
+          test "$(dotnet --version)" = 8.0.424
+          echo "LEAN_BRIDGE_DOTNET=$RUNNER_TEMP/packet-dotnet/dotnet" >> "$GITHUB_ENV"
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          LEAN_BRIDGE_CLR_PACKET_INPUT="$PWD" LEAN_BRIDGE_CLR_PACKET_REPAIR=1 node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-nuget-packet-checks.mjs
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential clang cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config unzip xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Install both alias builds on both routes
+        id: aliases
+        timeout-minutes: 55
+        run: |
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)" node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-aliases" clr-packet-aliases --repair
+      - name: Install both variant builds on both routes
+        id: variants
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        timeout-minutes: 55
+        run: |
+          source scripts/env.sh
+          LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)" node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/packet-variants" clr-packet-variants --repair
+      - name: Retain exact packages, compiler captures and installed observations
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: repaired-clr-packets-${{ github.sha }}
+          path: |
+            packet-aliases/
+            packet-variants/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

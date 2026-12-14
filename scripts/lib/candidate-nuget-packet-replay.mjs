@@ -9,6 +9,8 @@ import {checkNugetBuild} from "./candidate-nuget-corpus.mjs";
 import {nugetPacketPins,clrPacketLaunches} from "./candidate-nuget-packet-fields.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+
 export const clrPacketVerifier="8b457cc26feeeb71c3de14138fb956360abbf3c2",clrPacketIds={run:48295316004,job:148273055951};
 export const suites=["aliases","variants"],passes=["first","second"],routes=["ordinary-source","reviewed-ir"];
 export const clrPacketOrigin={verifier:clrPacketVerifier,workflow:"candidate-clr-packets.yml",tag:"ci/vo1224-clr-packets/",
@@ -17,12 +19,13 @@ export const clrPacketOrigin={verifier:clrPacketVerifier,workflow:"candidate-clr
 	batches:Object.fromEntries(suites.map(s=>[s,{start:"installed "+s+" callers",finish:"clr-packet-"+s+" checked: "}])),
 	uploads:Object.fromEntries(suites.flatMap(s=>[...passes,"control"].map(p=>[s+"-"+p,["candidate-clr-packet-"+s+"-"+p+"-",p==="control"?8:180]])))};
 const hash=v=>sha256(canonicalJson(v));
-export async function clrPacketOriginals(cwd,s){
+export async function clrPacketOriginals(cwd,s,product=corpusCandidate){
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));
 	assert.ok(suites.includes(s));const git=(...args)=>execFileSync("git",args,{cwd}),prefix=s==="aliases"?"alias":"variant";
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const files=["tests/dotnet-"+s+".test.mjs",...["dotnet.cs","dotnet-invalid.json"].map(n=>"tests/fixtures/"+prefix+"-consumers/"+n)];
 	const sources={};for(const path of [...files,"tests/helpers/dotnet-copied-install.mjs","tests/helpers/copied-fixture-install.mjs",...(s==="aliases"?["tests/helpers/dotnet-alias-install.mjs"]:[])]){
-		const b=git("show",corpusCandidate+":"+path);assert.deepEqual(await readFile(join(cwd,path)),b);sources[path]=sha256(b);
+		const b=git("show",product+":"+path);assert.deepEqual(await readFile(join(cwd,path)),b);sources[path]=sha256(b);
 	}
 	assert.deepEqual(files.map(p=>sources[p]),nugetPacketPins[s]);return sources;
 }
