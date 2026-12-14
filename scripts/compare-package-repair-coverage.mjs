@@ -102,6 +102,7 @@ import {installedNativeUnitPositions} from "./lib/repaired-native-unit-installs.
 import {installedStockClrPacketPositions} from "./lib/stock-clr-packet-installs.mjs";
 import {installedRepairedClrIterators,installedRepairedJvmIterators} from "./lib/repaired-managed-iterator-installs.mjs";
 import {installedRepairedClrHostFields} from "./lib/repaired-clr-host-field-keys.mjs";
+import {installedRepairedJvmHostFields} from "./lib/repaired-jvm-host-field-keys.mjs";
 import {installedDirectSubtype} from "./lib/repaired-direct-subtype-installs.mjs";
 import {installedPortableSignatures} from "./lib/repaired-portable-signature-installs.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
@@ -314,6 +315,7 @@ current.push(...await installedStockClrPacketPositions(bytes,new Set(current)));
 current.push(...installedRepairedClrIterators(await bytes("../candidate-226b7fe8/clr-immediate.json"),await bytes("nuget-iterator-installs.json"),new Set(current)));
 current.push(...installedRepairedJvmIterators(await bytes("../candidate-226b7fe8/jvm-immediate.json"),await bytes("maven-iterator-installs.json"),new Set(current)));
 current.push(...installedRepairedClrHostFields(await bytes("../candidate-226b7fe8/clr-host-fields.json"),await bytes("nuget-host-field-installs.json"),new Set(current)));
+current.push(...installedRepairedJvmHostFields(await bytes("../candidate-226b7fe8/jvm-host-fields.json"),await bytes("maven-host-field-installs.json"),new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

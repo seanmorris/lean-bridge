@@ -49,6 +49,16 @@ The [Maven build](https://github.com/seanmorris/lean-bridge/actions/runs/4919544
 node scripts/collect-repaired-managed-iterator.mjs /path/to/new-receipt.json --maven
 ```
 
+### Reproduce the Java and Kotlin host-object field installs
+
+The [original Maven job](https://github.com/seanmorris/lean-bridge/actions/runs/49195827184) retained four cold builds of `org.leanbridge:workshop:1.0.0`. The [independent restore](maven-host-field-installs.json) opened all four handoffs and installed each distinct JAR and POM into a fresh offline project. The Java and Kotlin callers checked that the record still referred to the application's original meter objects, while its data arrays were copied. Both compilers rejected a caller supplying the wrong meter type. Both valid applications passed again after moving to a second path in a networkless, JRE-only container.
+
+To reproduce, select the JDK 22.0.2 executables (`LEAN_BRIDGE_JAVA`, `LEAN_BRIDGE_JAVAC`), Kotlin 2.2.0 directory (`LEAN_BRIDGE_KOTLIN_HOME`), Maven executable (`LEAN_BRIDGE_MAVEN`), and the locked third-party Maven seed (`LEAN_BRIDGE_HOST_NULL_MAVEN_SEED`). With the [pinned container image](../../../scripts/lib/repaired-jvm-recursive-installs.mjs) available locally, run:
+
+```sh
+node scripts/replay-candidate-jvm-host-fields.mjs /path/to/new-receipt.json --repair
+```
+
 ### Reproduce the C# host-object field installs
 
 The [host-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49194271131) produced `Workshop.Host` twice on each route. Two fresh C# projects restored the exact packages from offline feeds and compiled only the original caller and its negative fixture. The C# compiler rejected a `Pair<object>` where the API required `Pair<Meter>` (CS1503). The valid caller confirmed that the two fields retained the original object identities, including after relocation, while byte arrays were copied. The [receipt](nuget-host-field-installs.json) binds both runs to the assemblies and native libraries in each package. Reproduce it with `node scripts/replay-candidate-clr-host-fields.mjs /path/to/new-receipt.json --repair`, using the same pinned .NET host and isolated runtime image as the NuGet packet replay.
