@@ -13,9 +13,9 @@ import {perlEnvelopeSpec as originalSpec,perlEnvelopeOrigin} from "./lib/candida
 import {perlEnvelopeContractHash,openStockPerlEnvelope} from "./lib/stock-perl-envelope.mjs";
 import {checkPerlEnvelopeCapture,perlEnvelopeRoutes as routes} from "./lib/repaired-perl-envelope.mjs";
 import {fetchRepairedPerlEnvelopeOrigin,perlEnvelopeRepairedProvenance,repairedPerlEnvelopeProducer as p} from "./lib/repaired-perl-envelope-origin.mjs";
-import * as evidence from "./lib/perl-envelope-evidence.mjs";
-const [mode,root,destination,...extra]=process.argv.slice(2);assert.ok(["--control","--repair"].includes(mode)&&destination&&!extra.length);const repair=mode==="--repair",read=async path=>{const raw=await readFile(path),v=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(v));return v;},stage=join(root,repair?"repair":"control"),origin=await read(join(stage,"origin.json")),old=evidence.originalPerlEnvelope(),records={},roots=new Set();let sources,provenance;if(repair)
-{assert.equal(typeof evidence.checkPerlEnvelopeRepair,"function","Authenticated repaired acceptance has not been recorded");sources=origin.sources;provenance=perlEnvelopeRepairedProvenance(fetchRepairedPerlEnvelopeOrigin());assert.deepEqual(origin.provenance,provenance);assert.deepEqual([origin.product,origin.verifier],[product,p.verifier]);}else
+import {originalPerlEnvelope,checkPerlEnvelopeControl,checkPerlEnvelopeRepair,perlEnvelopeScope} from "./lib/perl-envelope-evidence.mjs";
+const [mode,root,destination,...extra]=process.argv.slice(2);assert.ok(["--control","--repair"].includes(mode)&&destination&&!extra.length);const repair=mode==="--repair",read=async path=>{const raw=await readFile(path),v=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(v));return v;},stage=join(root,repair?"repair":"control"),origin=await read(join(stage,"origin.json")),old=originalPerlEnvelope(),records={},roots=new Set();let sources,provenance;if(repair)
+{sources=origin.sources;provenance=perlEnvelopeRepairedProvenance(fetchRepairedPerlEnvelopeOrigin());assert.deepEqual(origin.provenance,provenance);assert.deepEqual([origin.product,origin.verifier],[product,p.verifier]);}else
 {
 	const original=fetchCandidateTrialOrigin(originalSpec,perlEnvelopeOrigin);assert.deepEqual([origin.provenance.hosted,origin.provenance.log,origin.provenance.comparison],[old.hosted,old.log,old.comparison]);assert.deepEqual([original.hosted,original.log,original.comparison],[old.hosted,old.log,old.comparison]);const temporary=await mkdtemp(join(tmpdir(),"lb-envelope-receipt-auth-"));try
 	{
@@ -32,5 +32,5 @@ for(const route of routes)
 	}else
 	{assert.deepEqual(origin.records[route].original,old.records[route]);assert.deepEqual(origin.records[route].data,data);records[route]={data,opened,stock};}
 }
-const result={schemaVersion: 1,scope: evidence.perlEnvelopeScope,product: repair?product:corpusCandidate,...repair?{verifier: p.verifier}:{},sources,provenance,records};if(repair)
-{assert.equal(roots.size,8);evidence.checkPerlEnvelopeRepair(await read(join(root,"perl-envelope-control.json")),result);}else evidence.checkPerlEnvelopeControl(result);const raw=canonicalJson(result);await writeFile(resolve(destination),raw,{flag: "wx"});console.log("Verified independent full recursive Envelope "+(repair?"repaired installs":"original controls")+" "+sha256(raw));
+const result={schemaVersion: 1,scope: perlEnvelopeScope,product: repair?product:corpusCandidate,...repair?{verifier: p.verifier}:{},sources,provenance,records};if(repair)
+{assert.equal(roots.size,8);checkPerlEnvelopeRepair(await read(join(root,"perl-envelope-control.json")),result);}else checkPerlEnvelopeControl(result);const raw=canonicalJson(result);await writeFile(resolve(destination),raw,{flag: "wx"});console.log("Verified independent full recursive Envelope "+(repair?"repaired installs":"original controls")+" "+sha256(raw));
