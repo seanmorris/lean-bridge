@@ -6,6 +6,7 @@ import {dirname,join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {installVerifiedRustCrate} from "../tests/helpers/rust-task-install.mjs";
 import {rustPairManifest,rustPairWrongOwner,checkStockRustPairGraph} from "./lib/stock-rust-pair-contract.mjs";
+import {runCheckedStockChild} from "./lib/stock-checked-child.mjs";
 const [dir,rustc,cargo,...extra]=process.argv.slice(2);assert.ok(cargo&&!extra.length);const input=JSON.parse(await readFile(join(dir,"input.json"))),hash=async p=>sha256(await readFile(p)),run=(cmd,args,cwd,env)=>execFileSync(cmd,args,{cwd,env,encoding: "utf8",timeout: 600000,maxBuffer: 12<<20});assert.deepEqual(input.packages.map(p=>p.name).sort(),["inspector","lean-bridge-task-runtime","workshop"]);const version=run(rustc,["--version"],"/tmp",{}).trim(),tool=run(cargo,["--version"],"/tmp",{}).trim();assert.match(version,/^rustc 1\.90\.0 /u);assert.match(tool,/^cargo 1\.90\.0 /u);const root=await mkdtemp("/tmp/stock-rust-pair-"),build=join(root,"build"),registry=join(build,"registry"),project=join(build,"app"),home=join(build,"cargo-home"),target=join(build,"target"),cold=join(root,"installed"),moved=join(root,"relocated");
 try
 {
@@ -34,7 +35,7 @@ try
 		if(phase==="relocated")
 		{await rename(cold,moved);await assert.rejects(lstat(cold),{code: "ENOENT"});}assert.equal(await hash(join(app,"application")),executable);const calls={};for(const order of ["workshop-first","peer-first"])
 		{
-			const before=(await readdir("/tmp")).filter(n=>n.startsWith("lean-bridge-rust-")).sort(),stdout=run(join(app,"application"),[order],app,{PATH: "/unavailable",HOME: app,TMPDIR: app,CARGO_HOME: "/unavailable",RUSTC: "/unavailable",LANG: "C",LEAN_NUM_THREADS: "1"});assert.equal(stdout,order+": original Rc and error, copied fields, partial export rollback, independent peer retains final owner\n");assert.deepEqual((await readdir("/tmp")).filter(n=>n.startsWith("lean-bridge-rust-")).sort(),before);assert.deepEqual(await readdir(app),["application"]);calls[order]={caller: input.caller,stdout};
+			const before=(await readdir("/tmp")).filter(n=>n.startsWith("lean-bridge-rust-")).sort(),stdout=runCheckedStockChild(join(app,"application"),[order],app,{PATH: "/unavailable",HOME: app,TMPDIR: app,CARGO_HOME: "/unavailable",RUSTC: "/unavailable",LANG: "C",LEAN_NUM_THREADS: "1"});assert.equal(stdout,order+": original Rc and error, copied fields, partial export rollback, independent peer retains final owner\n");assert.deepEqual((await readdir("/tmp")).filter(n=>n.startsWith("lean-bridge-rust-")).sort(),before);assert.deepEqual(await readdir(app),["application"]);calls[order]={caller: input.caller,stdout};
 		}observations[phase]=calls;
 	}assert.deepEqual(observations.installed,observations.relocated);console.log(canonicalJson({version,tool,rustc: await hash(rustc),cargo: await hash(cargo),archives: Object.fromEntries(input.packages.map(p=>[p.name,p.artifacts[0].sha256])),registry: input.dependencies.sha256,manifest: sha256(rustPairManifest),inner,graph,rejected,executable,sourceRemoved: true,normalExitCleanup: true,observations}));
 }finally
