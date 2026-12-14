@@ -11,6 +11,7 @@ import {corpusPhpEngine} from "./lib/successor-php-wasm-install.mjs";
 import {zendDirectSpec,replayZendDirectRoute} from "./lib/candidate-zend-direct-fin-replay.mjs";
 import {zendDirectFinInputs} from "./lib/candidate-zend-direct-fin.mjs";
 import {installStockZendSignatures} from "./lib/stock-zend-signature-clients.mjs";
+import {stockZendFinKeys} from "./lib/stock-zend-direct-fin-keys.mjs";
 const [mode,checkout,enginePath,out,...extra]=process.argv.slice(2),repair=mode==="--repair";
 assert.ok((repair||mode==="--control")&&out&&!extra.length);
 const product=repair?workshopPackageProduct:corpusCandidate,verifier=repair?"2c193084a7da67c7c640ababb33fbee0992e04a1":zendDirectSpec.verifier;
@@ -33,4 +34,5 @@ for(const route of routes){
 }
 assert.equal(hash(groups),origin.comparison);if(repair)assert.equal(roots.size,8);else assert.equal(origin.comparison,old.comparison);
 const record={product,verifier,scope:"independent-php-wasm-direct-fin-installations",parent:sha256(raw),records,uploads,hosted:origin.hosted,comparison:origin.comparison,log:origin.log},bytes=canonicalJson(record);
+if(repair)stockZendFinKeys(old,record,new Set());
 await writeFile(out,bytes,{flag:"wx"});console.log("Verified independent PHP-Wasm direct Fin receipt "+sha256(bytes));
