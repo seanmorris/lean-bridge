@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   installed:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-clr-host-fields/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-clr-host-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-clr-host-fields/{0}', github.sha)) }}
     name: Installed CLR host-object field identity
     runs-on: ubuntu-24.04
     timeout-minutes: 125
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-clr-host-fields/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       LEAN_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -31,6 +31,9 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            config
+            schema
+            site
             tests/helpers
             tests/fixtures
       - name: Check out the immutable candidate
@@ -72,15 +75,20 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
           test ! -e docs/evidence
-          sudo apt-get update
-          sudo apt-get install -y build-essential clang cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential clang cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-clr-host-fields.mjs "$PWD" --preflight
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-clr-host-fields.mjs "$PWD" --preflight "${mode[@]}"
           bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Check the frozen CLR field and review controls
-        run: LEAN_BRIDGE_FIELD_INPUT_CHECKOUT="$PWD" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-host-record-input-checks.mjs
+        run: LEAN_BRIDGE_FIELD_INPUT_CHECKOUT="$PWD" LEAN_BRIDGE_FIELD_INPUT_PRODUCT="$CANDIDATE" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-host-record-input-checks.mjs
       - name: Run both clean builds and the relocated CLR callers
         timeout-minutes: 95
         run: |
@@ -90,7 +98,9 @@ jobs:
           export LEAN_BRIDGE_LEAN_PREFIX
           test "$(realpath "$(command -v dotnet)")" = "$LEAN_BRIDGE_DOTNET"
           lean --version
-          node ../verifier/scripts/run-candidate-clr-host-fields.mjs "$PWD" "$GITHUB_WORKSPACE/clr-host-fields"
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-clr-host-fields.mjs "$PWD" "$GITHUB_WORKSPACE/clr-host-fields" "${mode[@]}"
       - name: Retain comparison and original CLR reports
         uses: actions/upload-artifact@v7
         with:

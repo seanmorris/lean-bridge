@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {copyFile,cp,lstat,mkdir,readFile,readdir,rename,rm,writeFile} from "node:fs/promises";
 import {basename,dirname,join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {captureClrHostFieldBuild} from "./repaired-clr-host-field-build.mjs";
 
 const json=async p=>JSON.parse(await readFile(p)),missing=p=>assert.rejects(lstat(p),{code:"ENOENT"});
 const save=(p,v)=>writeFile(p,canonicalJson(v),{flag:"wx"});
@@ -16,7 +17,7 @@ export async function sdkFreeDotnet(dotnet,root){
 	}
 	return versions;
 }
-export function observeClrFieldTools({run,retain,verify,inputs,trial,temporary,dotnet,runtime}){
+export function observeClrFieldTools({run,retain,verify,inputs,trial,temporary,dotnet,runtime,repairPass}){
 	const facts={},roots={};
 	return async function observed(cmd,args,cwd,env,...rest){
 		const call=(command=cmd,arguments_=args,work=cwd,environment=env)=>run(command,arguments_,work,environment,...rest);
@@ -40,6 +41,7 @@ export function observeClrFieldTools({run,retain,verify,inputs,trial,temporary,d
 			roots[route]={parent:cwd,author,out,handoff};
 			facts[route]={receipt:result.receiptSha256,archive:pkg.artifacts[0].sha256,archiveBytes:pkg.artifacts[0].bytes,
 				tree:receipt.source.treeSha256,runtime:pkg.runtimeIdentity,binding:receipt.profiles[0].bindingIrSha256};
+			if(repairPass)await save(join(dir,"compiler.json"),await captureClrHostFieldBuild({reply,author,out,route,pass:repairPass,row:facts[route],inputs}));
 			return reply;
 		}
 		if(cmd!==dotnet||args[0]==="--version")return call();
