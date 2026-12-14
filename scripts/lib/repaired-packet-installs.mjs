@@ -23,6 +23,7 @@ export const repairedPacketEvidence={
 			"reviewed-ir":{upload:16650723613,bytes:155035433,digest:"sha256:2f94040c240daf2ecc448731b3b214cf3e7b9765b4547414d5a2a379cab68d21"}}}}
 };
 export function originalPacketControl(bytes,suite="aliases"){
+	assert.ok(Object.hasOwn(portablePacketPins,suite));
 	const recursive=suite==="recursive";
 	assert.equal(sha256(bytes),recursive?"16386c0b840f450bbe250645ebeb825f65687b5accb0c3f6ac267d2da6ce78a9":packetArchiveParent);
 	const r=JSON.parse(bytes);assert.equal((recursive?portableRecursiveFieldKeys:portablePacketKeys)(r).length,recursive?6:18);return r;

@@ -23,6 +23,8 @@ let deps;if(python){
 	const name="typing_extensions-4.16.0-py3-none-any.whl",path=join(dir,name);
 	const wheel=await readFile(path).catch(e=>{if(e.code!=="ENOENT")throw e;return null;});
 	if(wheel){assert.equal(sha256(wheel),pythonTypingWheels["4.16.0"]);const v=join(env.LEAN_BRIDGE_PYTHON_TYPING_WHEELS,"4.16.0");await mkdir(v);await cp(path,join(v,name));}
+	// The wheel installer reads its closed dependency feed from the guest process environment.
+	process.env.LEAN_BRIDGE_PYTHON_TYPING_WHEELS=env.LEAN_BRIDGE_PYTHON_TYPING_WHEELS;
 }else if(profile==="ruby"){
 	assert.equal(tools.length,2);[env.LEAN_BRIDGE_RUBY,env.LEAN_BRIDGE_GEM]=tools;assert.match(version(tools[0]),/^ruby 3\.3\.12 /u);
 }else{

@@ -1898,6 +1898,17 @@ node "$VERIFIER/scripts/run-candidate-portable-direct-fin.mjs" "$PWD" --prefligh
 
 This preflight does not qualify installed cases. Qualification requires a successful scoped producer, authentication of both uploads, and independent named installations of the exact release archives.
 
+The [recursive-field producer](https://github.com/seanmorris/lean-bridge/actions/runs/49202312857/job/151362494283) passed all four cold builds. The [independent historical controls](packet-recursive-control.json) verify both original releases on the two Python floors, Ruby and Rust, before and after relocation. Python 3.11 receives the checksummed `typing_extensions` wheel from the authenticated upload through an isolated offline wheelhouse; Python 3.12 does not require it.
+
+To stage the repaired releases for an independent consumer:
+
+```sh
+node scripts/stage-repaired-portable-packets.mjs "$PRODUCT" recursive \
+  5ed1a3549ceabf3422beaf747862d618db2cfa6c 49202312857 151362494283 "$WORK/repaired"
+```
+
+Set the pinned Python, Ruby and Rust tool paths as described in the portable signature instructions above. Run `scripts/reinstall-portable-packet.mjs` once per author route and host, then use `scripts/collect-portable-packet-installs.mjs` with `recursive` and `--repair` to validate their observations. Its optional final path retains the authenticated producer alongside the installed receipt. Use `scripts/stage-original-portable-packets.mjs "$EARLIER_PRODUCT" recursive "$WORK/control"` and `--control` to repeat the historical checks without qualifying the repaired release.
+
 ## Maven direct Subtype parameters
 
 The [scalar build](https://github.com/seanmorris/lean-bridge/actions/runs/49198402044/job/151349836768) compiled `StructuralSubtypes.scalar` twice per author route. An independent installer resolved each exact JAR and POM by coordinate and compiled four applications per route: the original and boundary callers in Java and Kotlin. Each original reported 4,119 checks, including 1,042 rejections. Each boundary caller passed a 131-bit natural, rejected zero through `checkedPositive`, and recovered on input one. All four ran again after moving the application and its JRE.

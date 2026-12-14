@@ -6,9 +6,23 @@ import {checkRecursivePacketCapture} from "../scripts/lib/repaired-recursive-pac
 import {workshopPackageProduct as product} from "../scripts/lib/workshop-package-repair.mjs";
 import {recursiveReviewedIr} from "./helpers/recursive-fixture.mjs";
 import {stockPortableProgram} from "../scripts/lib/stock-portable-caller.mjs";
-import {originalPacketControl} from "../scripts/lib/repaired-packet-installs.mjs";
+import {originalPacketControl,checkPacketApplications} from "../scripts/lib/repaired-packet-installs.mjs";
 const history=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/portable-recursive-field.json",import.meta.url)));
 const hash=v=>sha256(canonicalJson(v)),review=recursiveReviewedIr();
+const controls=JSON.parse(readFileSync(new URL("../docs/evidence/package-repair-f3376a0/packet-recursive-control.json",import.meta.url)));
+test("both original recursive releases survive named installs and relocation on both Python floors, Ruby and Rust",()=>{
+	checkPacketApplications("recursive",controls,history);
+	for(const r of controls.routes){assert.equal(r.applications.length,3);assert.equal(r.applications[0].trials.length,2);}
+});
+for(const [name,edit] of Object.entries({
+	"missing Python floor":r=>r.routes[0].applications[0].trials.pop(),
+	"wrong public wheel":r=>r.routes[0].applications[0].trials[0].resolution.requested=["other==1.0.0"],
+	"different Ruby caller":r=>r.routes[0].applications[1].trials[0].source="0".repeat(64),
+	"unrelated Rust compile error":r=>r.routes[1].applications[2].trials[0].probes.errors[0].code="E0432",
+	"missing Rust source deletion":r=>r.routes[0].applications[2].trials[0].sourceRemoved=false,
+	"rejected relocation":r=>r.routes[1].applications[1].trials[0].observations[1].outputs=["failed\n"],
+	"reused source-route upload":r=>r.routes[1].origin.upload=r.routes[0].origin.upload
+}))test("reject recursive field control with "+name,()=>{const r=structuredClone(controls);edit(r);assert.throws(()=>checkPacketApplications("recursive",r,history));});
 test("recursive stock consumers select the exact original and boundary programs for each public package",async()=>{
 	for(const host of ["python","ruby","rust"]){
 		const {source,bounds,policy}=await stockPortableProgram("recursive",host,p=>readFileSync(new URL("../"+p,import.meta.url)));
