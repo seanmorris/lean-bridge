@@ -7,8 +7,19 @@ import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,po
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkStockClrInstall,clrPacketControls,repairedClrPacketCases,installedStockClrPacketPositions} from "../../scripts/lib/stock-clr-packet-installs.mjs";
 import {installedRepairedClrIterators,repairedClrIteratorKeys} from "../../scripts/lib/repaired-clr-iterator-installs.mjs";
+import {installedRepairedClrHostFields,repairedClrHostFieldKeys} from "../../scripts/lib/repaired-clr-host-field-keys.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 const packetReceipt=(suite,kind)=>JSON.parse(readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-"+kind+".json",import.meta.url)));
+test("both concrete repaired CLR host fields require their own stock install and rejection of the wrong generic receiver",()=>{
+	const control=read("clr-host-fields"),old=JSON.parse(control),raw=readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-host-field-installs.json",import.meta.url));
+	const ids=installedRepairedClrHostFields(control,raw,new Set());assert.deepEqual(ids,["ordinary-source","reviewed-ir"].map(r=>"dotnet/host-object/"+r+"/field"));
+	assert.throws(()=>installedRepairedClrHostFields(control,raw,new Set(ids)),/already counted/u);
+	for(const edit of [r=>{r.stock.reviewed=r.stock.ordinary;},r=>{r.stock.ordinary.resolved.feed="public";},
+		r=>{r.stock.reviewed.negative="CS0227";},r=>{r.stock.ordinary.outputs["LeanBridge.Workshop.dll"].sha256=r.stock.ordinary.archive;},
+		r=>{r.stock.reviewed.relocated="";},r=>{r.hosted.run=old.hosted.run;}]){
+		const r=JSON.parse(raw);edit(r);assert.throws(()=>repairedClrHostFieldKeys(old,r,new Set()));
+	}
+});
 test("two repaired iterator signatures require the second runner, both cold roots and both C# moves",()=>{
 	const control=read("clr-immediate"),old=JSON.parse(control),raw=readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-iterator-installs.json",import.meta.url));
 	const ids=installedRepairedClrIterators(control,raw,new Set());assert.deepEqual(ids,["ordinary-source","reviewed-ir"].map(r=>"dotnet/iterator/"+r+"/signature"));
