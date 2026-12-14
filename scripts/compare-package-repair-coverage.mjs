@@ -30,6 +30,7 @@ import {installedPerlProofCases} from "./lib/perl-proof-keys.mjs";
 import {installedPerlCheckedCases} from "./lib/perl-checked-keys.mjs";
 import {installedPerlDirectSubtypeCases} from "./lib/perl-direct-subtype-keys.mjs";
 import {installedPerlEnvelopeCases} from "./lib/perl-envelope-keys.mjs";
+import {installedPerlPairCases} from "./lib/perl-pair-keys.mjs";
 import {installedPhpDialsCases} from "./lib/php-dials-keys.mjs";
 import {installedRubyDialsCases} from "./lib/ruby-dials-keys.mjs";
 import {installedRustDialsCases} from "./lib/rust-dials-keys.mjs";
@@ -344,6 +345,7 @@ current.push(...installedPerlProofCases(await bytes("perl-proof-control.json"),a
 current.push(...installedPerlCheckedCases(await bytes("perl-checked-control.json"),await bytes("perl-checked-installs.json"),new Set(current)));
 current.push(...installedPerlDirectSubtypeCases(await bytes("perl-direct-subtype-control.json"),await bytes("perl-direct-subtype-installs.json"),new Set(current)));
 current.push(...installedPerlEnvelopeCases(await bytes("perl-envelope-control.json"),await bytes("perl-envelope-installs.json"),new Set(current)));
+current.push(...installedPerlPairCases(await bytes("perl-pair-control.json"),await bytes("perl-pair-installs.json"),new Set(current)));
 current.push(...installedPhpDialsCases(await bytes("php-dials-control.json"),await bytes("php-dials-installs.json"),new Set(current)));
 current.push(...installedRubyDialsCases(await bytes("ruby-dials-control.json"),await bytes("ruby-dials-installs.json"),new Set(current)));
 current.push(...installedRustDialsCases(await bytes("rust-dials-control.json"),await bytes("rust-dials-installs.json"),new Set(current)));
