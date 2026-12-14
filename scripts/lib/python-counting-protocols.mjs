@@ -29,3 +29,18 @@ export async function checkCountingCompiledProtocols(cwd,project,evidence,api)
 	}finally
 	{await rm(request);await rm(join(project,"Counting.olean"));}
 }
+/**
+ * Independently replay the granted/ungranted/stale comparisons and bind the actual Lean refusal to its selected source/compiler.
+ *
+ * @param r - Actual hosted compiled protocol observations.
+ * @param evidence - Actual canonical compiler elaboration for this same authored module.
+ * @param api - Its independently reviewed public model.
+ */
+export function checkCountingProtocolObservation(r,evidence,api)
+{
+	assert.deepEqual(Object.keys(r).sort(),["effects","lean","source","stale","threaded","version"]);assert.equal(r.source,"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5");assert.equal(r.lean,evidence.lake.resolution.leanCompilerSha256);assert.ok(r.version.includes(pinnedCompiledLean)&&r.version.includes("4.32.2"));const changed=field=>({...evidence.selection,iterators: evidence.selection.iterators.map(s=>s.open==="Counting.numbers"?{...s,...field}:s)}),threaded=changed({next: "Counting.threaded"});assert.deepEqual(Object.keys(r.threaded).sort(),["selection","status","stderr","stdout"]);assert.equal(r.threaded.selection,hash(threaded));assert.ok(Number.isInteger(r.threaded.status)&&r.threaded.status>0);assert.equal(typeof r.threaded.stdout,"string");assert.equal(typeof r.threaded.stderr,"string");assert.match(r.threaded.stderr+r.threaded.stdout,/immediate Option, not a Task/u);const ungranted={...changed({close: "Counting.writes"}),nativeEffects: []};assert.equal(r.effects.selection,hash(ungranted));assert.deepEqual(Object.keys(r.effects).sort(),["granted","metadata","refused","selection"]);let refused;try
+	{resolveNativeHostEffects(ungranted,r.effects.metadata.nativeEffectAudit);}catch(e)
+	{refused={name: e.name,message: e.message};}assert.match(refused?.message,/Counting\.writes requires nativeEffects "filesystem"/u);assert.deepEqual(r.effects.refused,refused);const {phases}=resolveNativeHostEffects({...ungranted,nativeEffects: ["filesystem"]},r.effects.metadata.nativeEffectAudit);assert.deepEqual(phases.get("Counting.numbers"),{close: ["capability:native.filesystem"]});assert.deepEqual(r.effects.granted,Object.fromEntries(phases));const stale=structuredClone(api);stale.declarations.find(d=>d.source.declaration==="Counting.numbers").source.extensions["lean-bridge.dev/pull-protocol"].next="Counting.threaded";let staleRefusal;try
+	{reconcileHostExports({ir: null,selection: evidence.selection,metadata: evidence.metadata,component: api.component,review: {source: canonicalJson(stale)}});}catch(e)
+	{staleRefusal={name: e.name,message: e.message};}assert.match(staleRefusal?.message,/Reviewed API differs from compiled host exports/u);assert.deepEqual(r.stale,{review: hash(stale),refused: staleRefusal});return r;
+}
