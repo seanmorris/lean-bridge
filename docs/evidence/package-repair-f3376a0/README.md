@@ -1873,6 +1873,20 @@ The [direct-proof control](npm-direct-proof-install-control.json) and [nested-re
 
 The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
 
+## Perl direct Fin arguments and results
+
+The repaired scalar Fin producer uses the scoped `ci/vo1224-repaired-perl-direct-fin/` tag. Both author routes build twice without a compiler cache. Each build retains the compiler's actual project/output identities, configuration, model, receipt, native runtime and separate CPAN component/runtime archives.
+
+The original scalar caller and the wide-boundary program execute on Perl 5.36.3 and 5.38.2, each threaded and unthreaded, using both prebuilt-only installation and generated XS-only fallback. Every application runs again after relocation. These repeated ABI and install-mode checks qualify four mathematical sites in total, not one site per execution.
+
+Check both author trees without compiling from the repaired checkout:
+
+```sh
+LEAN_BRIDGE_REPAIRED_PERL_SIGNATURES=1 node "$VERIFIER/scripts/run-candidate-perl-direct-fin.mjs" "$PWD" --preflight direct-fin
+```
+
+The repaired source fingerprint retains the original Lean program and public callers. It permits only the approved installation-helper and pkg-config support changes. Qualification still requires authenticated hosted artifacts and independent installs of the exact two CPAN distributions.
+
 ## PHP-Wasm direct Fin arguments and results
 
 The separate `candidate-zend-direct-fin.yml` producer accepts the scoped `ci/vo1224-repaired-zend-direct-fin/` tag for the repaired release. It checks direct `Fin` parameters and results, not value-dependent signatures or refined callbacks. Each route uses two uncached compilations; the capture binds the actual compiler return to the reviewed author snapshot, configuration, binding model, runtime, receipt and all three package roles. Its two original programs run in all 12 Node and Chromium modes.

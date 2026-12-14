@@ -2,11 +2,20 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readDirectFinScript} from "../scripts/lib/candidate-direct-fin.mjs";
 import {portableFinOutput} from "../scripts/lib/candidate-direct-fin-portable.mjs";
-import {perlFinArchives,perlFinOriginal,perlFinBoundary,perlFinOutput,perlDirectFinObserved} from "../scripts/lib/candidate-perl-direct-fin.mjs";
+import {perlFinArchives,perlFinOriginal,perlFinBoundary,perlFinOutput,perlDirectFinObserved,repairedPerlFinSources} from "../scripts/lib/candidate-perl-direct-fin.mjs";
 import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
+import {repairedPacketSources} from "../scripts/lib/repaired-perl-packet-builds.mjs";
+test("the repaired scalar CPAN inputs retain their original Lean programs and only the approved support changes",()=>{
+	const old=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/perl-direct-fin.json",import.meta.url)));
+	for(const r of Object.values(old.routes)){
+		const sources=repairedPacketSources(r.group.sources);assert.equal(sha256(canonicalJson(sources)),repairedPerlFinSources);
+		assert.equal(sources["tests/fixtures/onboarding/native-fin/NativeFin.lean"],r.group.sources["tests/fixtures/onboarding/native-fin/NativeFin.lean"]);
+		assert.equal(sources["tests/perl-fin.test.mjs"],r.group.sources["tests/perl-fin.test.mjs"]);
+	}
+});
 
 test("the public Perl scalar Fin caller and boundary client are pinned separately",()=>{
 	const text=readFileSync("tests/perl-fin.test.mjs","utf8");
