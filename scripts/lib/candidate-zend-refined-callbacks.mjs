@@ -1,4 +1,4 @@
-/** Map each PHP-Wasm callback claim to a public declaration, its copied ABI slot and its checked Nat refinement. */
+/** @file Map each PHP-Wasm callback claim to a public declaration, its copied ABI slot and its checked Nat refinement. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {cp,readFile,writeFile} from "node:fs/promises";
@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {independentSubtypeReview,reviewPath} from "./candidate-independent-subtype.mjs";
 import {zendCallbackBoundary} from "./candidate-zend-callback-clients.mjs";
 
@@ -65,11 +66,18 @@ export function zendRefinedCallbackSites(suite,model){
 	});
 }
 
-/** Both author routes start from the frozen source; the reviewed input is never derived from this run's ordinary model. */
-export async function zendCallbackInputs(cwd,suite){
+/**
+ * Both author routes start from frozen source, never from a model inferred from this run's ordinary build.
+ *
+ * @param cwd - Clean immutable compiler checkout.
+ * @param suite - Fin or Subtype callback workload.
+ * @param product - Explicit original or repaired compiler revision.
+ */
+export async function zendCallbackInputs(cwd,suite,product=corpusCandidate)
+{
 	assert.ok(Object.hasOwn(suites,suite));const s=suites[suite],load=p=>import(pathToFileURL(join(cwd,p)));
 	const git=(...args)=>execFileSync("git",args,{cwd,maxBuffer:16*2**20});
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},frozen=async p=>{const b=git("show","HEAD:"+p);assert.deepEqual(b,await readFile(join(cwd,p)));sources[p]=sha256(b);return b;};
 	const dir="tests/fixtures/onboarding/"+s.fixture;
 	const files=git("ls-tree","-r","--name-only","HEAD","--",dir).toString().trim().split("\n");

@@ -1113,6 +1113,7 @@ const profileManifest = Object.freeze({
 		, "repaired-perl-envelope"
 		, "repaired-perl-pair"
 		, "repaired-perl-cursor"
+		, "repaired-zend-callback-builds"
 		, "stock-perl-cursor"
 		, "stock-rust-process"
 		, "perl-cursor-control"

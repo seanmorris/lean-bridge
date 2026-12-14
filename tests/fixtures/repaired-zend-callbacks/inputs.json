@@ -1,0 +1,74 @@
+{
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "suites": {
+    "fin": {
+      "authors": {
+        "ordinary-source": {
+          "configuration": "f4f5c3e7ceb111f80134dde2bab2fa40a94ea67ed66b34f724108662f6e450d1",
+          "review": null,
+          "snapshot": "b32a6f11039b4a29414aecb2f007edcb2d01890a2202d0213ff26eb3fb7976b5",
+          "tree": "f2f6dc2b46ad85e19367b2c8c29c9277393ee9349ba0e0a37a8796530981b933"
+        },
+        "reviewed-ir": {
+          "configuration": "d4d91cf5a4e97de22ed3eaec6e3e7868ea41b78c8bfe981e2a21150b1f3306b2",
+          "review": "e918ead3c6867341d18f0face2392cda39b8bfa5da2b9d3ea830d197e061bf07",
+          "snapshot": "1c1bbdb91838378a10a1e9e480a098206c6395e7ee0dd56178a87951541bfde7",
+          "tree": "c549e9a94c9da3ba7bddad736ab43060d2b82168a3772f46ca597a5bbe861788"
+        }
+      },
+      "review": "e918ead3c6867341d18f0face2392cda39b8bfa5da2b9d3ea830d197e061bf07",
+      "sources": {
+        "tests/fixtures/onboarding/reviewed-callback-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/reviewed-callback-fin/ReviewedCallbacks.lean": "86bf340d6072fc538e1c020b24194cea0a668f8839c58fe141c4fd722c07a1cd",
+        "tests/fixtures/onboarding/reviewed-callback-fin/lakefile.toml": "cadbb31efb733aff3760ddfe3d4a1813ba503e4e446998c3a457472a0e3496dd",
+        "tests/fixtures/onboarding/reviewed-callback-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/reviewed-callback-fin/package.json": "7ea341b4a43d658b7c85c828a61b86ffee0d6370d8b13b4db753976b78357b8f",
+        "tests/fixtures/php-wasm-callback-entry/callback-fin.php": "5d87cd3acb0c1df7bd14bbf640f54e607a10a760128169b4ca601515e8eb9be1",
+        "tests/fixtures/reviewed-callback-fin-consumers/php-wasm.php": "8d00407af17709821582911d5235112d7ee009390e0a232502b4877967fa0a98",
+        "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+        "tests/helpers/callback-fin-php-wasm-fixture.mjs": "2202d32d1550f9157a8c68bd0b76e1bdda7ed1bea94bca023e0582c32bdd5e31",
+        "tests/helpers/php-wasm-fin-fixtures.mjs": "f471591b2559d43ac6f7d27eabec126a2c8707dddce8dca671571b2bdf1c05f9",
+        "tests/helpers/reviewed-callback-fin-fixture.mjs": "29cee4a01cd4d7fa9abf8a4d2ffa3d18507aa368b6811ff1c72029d68822b781",
+        "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+        "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+        "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+        "verifier:installed-boundary.php": "df6167577368387fe08893c8ea11c4cbbccd286595baab9b5983d550c3c963c4"
+      }
+    },
+    "subtype": {
+      "authors": {
+        "ordinary-source": {
+          "configuration": "871ccc2376284d679d5a76e69fd9b50dab92d205185c278d69d96cdc90293f5a",
+          "review": null,
+          "snapshot": "402e5b68eee461bed2f4628d868b644ae7681839d90450a63949d3a65c943910",
+          "tree": "80ed24e93e5004b7ed9f7e0032177fc5b6c2f99dfad9a4df855ef4feef96a507"
+        },
+        "reviewed-ir": {
+          "configuration": "dcdde3764d93cc3f4e4e17d3618a25eed081bae3b4f51ade3ba851b2f9899f2d",
+          "review": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+          "snapshot": "c9bc5bd0d398cb271b966ba85816e08935c6b67267c103963ca3cf34b3804c86",
+          "tree": "8a66cb529a73f71d56b08a69e2bb4a5e1b07ee0f82ae95507939a8ffd263c106"
+        }
+      },
+      "review": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+      "sources": {
+        "docs/evidence/php-wasm-entry-hosted-20261025/artifacts/0014/output/php-wasm-callback-entry-ci/callback-subtype/reviewed/api.binding-ir.json": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+        "tests/fixtures/callback-subtype-consumers/php-wasm.php": "27cd871f5893b08677797e508c347044d5e262cd570a1b65e1a4b552b4cf1355",
+        "tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+        "tests/fixtures/onboarding/callback-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/callback-subtypes/lakefile.toml": "01dcb994e647cefcb33b8dda43b2f6888ba720334c9ab97518f3058417a2ca4e",
+        "tests/fixtures/onboarding/callback-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/callback-subtypes/package.json": "626454d19c597b2bd3f5e9916e4925431c4bfde6c5094c60a0604bd5309c8e0f",
+        "tests/fixtures/php-wasm-callback-entry/callback-subtype.php": "002b92bf8939459b585f0cef7feb366b22792fda9618d44d298fe5ebe7b18515",
+        "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+        "tests/helpers/callback-subtype-fixture.mjs": "d779631c9c668f88870e0e172e2eba6ecbd0cb5f67b2e215244797f20e62c420",
+        "tests/helpers/callback-subtype-php-wasm-fixture.mjs": "1ba598526d157eaff00cdd13f32e58f500b2ef42c554689b599b22a072e6fc99",
+        "tests/helpers/php-wasm-fin-fixtures.mjs": "f471591b2559d43ac6f7d27eabec126a2c8707dddce8dca671571b2bdf1c05f9",
+        "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+        "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+        "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+        "verifier:installed-boundary.php": "fae09f7c99f47632a0b6f31830410024293ca9f7baf835968d7d16d6d98692f5"
+      }
+    }
+  }
+}
