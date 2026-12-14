@@ -11,6 +11,7 @@ import {readOwnedPerlCallbackVariantTar as readTar} from "../../tests/helpers/ow
 import {rustLockPackages} from "../../tests/helpers/rust-task-install.mjs";
 import {readDialsCrates} from "./candidate-rust-dials-archive.mjs";
 import {dialsSites} from "./candidate-dials.mjs";
+import {rustDialsOriginal} from "./rust-dials-original.mjs";
 const hash=v=>sha256(canonicalJson(v)),inner="lean-bridge/package-receipt.json",runtimeName="lean-bridge-task-runtime";
 /**
  * Require the complete original namespace, exact runtime dependency and source-derived native adapters.
@@ -46,4 +47,33 @@ export async function openStockRustDials(handoff,data)
 	{assert.equal(b.toString().split(seed).length,2);assert.equal(runtime.get(name).toString(),b.toString().replace(seed,final));}
 	const lock=await readFile(new URL("../../src/backends/rust/sync-component.lock",import.meta.url));assert.equal(sha256(lock),"462dbe36b9617bef5c9d95b5586f0efa394999fa7e6e346f8ed67e272590757b");const dependencies=rustLockPackages(lock.toString()).filter(p=>p.source);assert.deepEqual(crates.dependencies.filter(p=>p.name!==runtimeName),dependencies);
 	return {facts: {crates,supportId,libraries,generated: hash(Object.fromEntries(Object.entries(source).map(([n,b])=>[n,sha256(b)]))),lock: sha256(lock)},files};
+}
+/**
+ * Bind both source-free placements to Cargo's exact automatic runtime selection and the original callers.
+ *
+ * @param stock - Actual isolated Cargo build and subsequent binary executions.
+ * @param opened - Complete independently reopened component/runtime inventories.
+ * @param sources - Pinned original caller inventory.
+ * @param route - Independently selected author route.
+ * @param receipt - Exact two-crate package-set receipt.
+ */
+export function checkStockRustDials(stock,opened,sources,route,receipt)
+{
+	const old=rustDialsOriginal().routes[route].trials[0].semantic.install,{component,provider}=opened.facts.crates.pair;
+	assert.deepEqual(Object.keys(stock).sort(),["archives","cargo","executables","graph","image","inner","lock","manifest","normalExitCleanup","observations","receipt","registry","resolved","rustc","sourceRemoved","tool","version"]);
+	assert.deepEqual([stock.image,stock.version,stock.tool,stock.receipt,stock.archives,stock.registry,stock.manifest,stock.lock,stock.inner,stock.graph,stock.resolved,stock.sourceRemoved,stock.normalExitCleanup],["sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",old.rustc,old.tool,hash(receipt),{component: component.artifacts[0].sha256,runtime: provider.artifacts[0].sha256},"f4f1f4f5e12f2fff28d5c79387be4fd9faf652db157e0c31ff853fa1589d6f8c",old.manifest,old.lock,opened.facts.crates.hashes,old.graph,old.resolved,true,true]);
+	for(const h of [stock.rustc,stock.cargo,...Object.values(stock.executables)])assert.match(h,/^[a-f0-9]{64}$/u);assert.deepEqual(Object.keys(stock.executables).sort(),["boundary","original"]);assert.notEqual(stock.executables.boundary,stock.executables.original);
+	const programs=Object.fromEntries([["original","tests/fixtures/native-immediate-cursor/consumer.rs"],["boundary","verifier:observations.rs"]].map(([id,key])=>[id,{caller: sources[key],stdout: old.runs[id].stdout,state: "closed"}]));assert.deepEqual(stock.observations,{installed: programs,relocated: programs});
+}
+/**
+ * Caller binaries may embed temporary build paths; no other stock evidence may differ.
+ *
+ * @param before - Checked historical stock build.
+ * @param after - Checked repaired stock build.
+ */
+export function compareStockRustDials(before,after)
+{
+	const comparable=r=>{
+		assert.deepEqual(Object.keys(r.executables).sort(),["boundary","original"]);for(const h of Object.values(r.executables))assert.match(h,/^[a-f0-9]{64}$/u);assert.notEqual(r.executables.original,r.executables.boundary);const copy=structuredClone(r);delete copy.executables;return copy;
+	};assert.deepEqual(comparable(after),comparable(before));
 }

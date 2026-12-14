@@ -1101,6 +1101,7 @@ const profileManifest = Object.freeze({
 		, "repaired-php-dials"
 		, "repaired-ruby-dials"
 		, "repaired-rust-dials"
+		, "installed-rust-dials"
 		, "installed-ruby-dials"
 		, "repaired-station-builds"
 		, "repaired-portable-owner-builds"

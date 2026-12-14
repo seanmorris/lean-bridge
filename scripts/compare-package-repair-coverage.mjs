@@ -29,6 +29,7 @@ import {installedPhpProofCases} from "./lib/php-proof-keys.mjs";
 import {installedPerlProofCases} from "./lib/perl-proof-keys.mjs";
 import {installedPhpDialsCases} from "./lib/php-dials-keys.mjs";
 import {installedRubyDialsCases} from "./lib/ruby-dials-keys.mjs";
+import {installedRustDialsCases} from "./lib/rust-dials-keys.mjs";
 import {installedStationFields} from "./lib/station-installed-keys.mjs";
 import {installedPortableOwnerFields} from "./lib/portable-owner-installs.mjs";
 import {installedStockPerlDirectFin} from "./lib/stock-perl-direct-fin-keys.mjs";
@@ -333,6 +334,7 @@ current.push(...installedPhpProofCases(await bytes("php-proof-control.json"),awa
 current.push(...installedPerlProofCases(await bytes("perl-proof-control.json"),await bytes("perl-proof-installs.json"),new Set(current)));
 current.push(...installedPhpDialsCases(await bytes("php-dials-control.json"),await bytes("php-dials-installs.json"),new Set(current)));
 current.push(...installedRubyDialsCases(await bytes("ruby-dials-control.json"),await bytes("ruby-dials-installs.json"),new Set(current)));
+current.push(...installedRustDialsCases(await bytes("rust-dials-control.json"),await bytes("rust-dials-installs.json"),new Set(current)));
 current.push(...installedStationFields(await bytes("station-control.json"),await bytes("station-installs.json"),new Set(current)));
 current.push(...installedPortableOwnerFields(await bytes("portable-owner-controls.json"),await bytes("portable-owner-installs.json"),new Set(current)));
 current.push(...installedStockPerlDirectFin(await bytes("../candidate-226b7fe8/perl-direct-fin.json"),await bytes("perl-direct-fin-installs.json"),new Set(current)));
