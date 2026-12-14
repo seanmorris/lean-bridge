@@ -1111,6 +1111,7 @@ const profileManifest = Object.freeze({
 		, "repaired-perl-checked"
 		, "repaired-perl-direct-subtype"
 		, "repaired-perl-envelope"
+		, "repaired-perl-pair"
 		, "stock-perl-envelope"
 		, "perl-envelope-control"
 		, "installed-perl-envelope"
