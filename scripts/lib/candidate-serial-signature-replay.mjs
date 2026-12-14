@@ -23,9 +23,10 @@ export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,
 	assert.deepEqual([group.candidate,group.verifier,group.route,group.sources,group.bounds],[repair?workshopPackageProduct:corpusCandidate,verifier,route,inputs.sources,{[host]:sha256(inputs.bounds[host])}]);
 	lane.tools(group.tools);
 	const config=lane.config?lane.config(route):{schemaVersion:1,modules:[composerSignatures[id].module],...reviewed?{}:inputs.ordinary,targets:settings};
-	await assertTrialNames(root,["group.json","handoff",...repair?[]:["second-handoff"],...passes]);const records={};
+	const separateSecond=lane.retainSecond??!repair;
+	await assertTrialNames(root,["group.json","handoff",...separateSecond?["second-handoff"]:[],...passes]);const records={};
 	for(const [i,pass] of passes.entries()){
-		const dir=join(root,pass),handoff=join(root,i&&!repair?"second-handoff":"handoff"),defaults=id==="defaults";
+		const dir=join(root,pass),handoff=join(root,i&&separateSecond?"second-handoff":"handoff"),defaults=id==="defaults";
 		await assertTrialNames(dir,[file,side,"model.json","lean-bridge.exports.json","trial.json","records",...reviewed?["api.binding-ir.json"]:[],...defaults?["compiler"]:[]]);
 		for(const n of [file,side])assert.deepEqual(await readFile(join(dir,n)),await readFile(join(handoff,n)));
 		assert.deepEqual(await readTrialJson(join(dir,"lean-bridge.exports.json")),config);
@@ -47,7 +48,7 @@ export async function replaySignatureRoute(root,id,route,verifier,origin,inputs,
 		const release={sourceTree:tree,binding,model:sha256(bytes),receipt:result.receiptSha256,archives,contract};
 		const {packages,check}=await lane.packages({id,dir,handoff,receipt,model,bytes,release,group,reviewed});
 		const trial=await readTrialJson(join(dir,"trial.json"));assert.deepEqual([trial.pass,trial.route,trial.release,Object.keys(trial.clients)],[pass,route,release,[host]]);
-		if(repair)lane.checkColdBuild({id,config,route,pass,trial,packages,release});
+		if(repair)lane.checkColdBuild({id,config,route,pass,trial,packages,release,model,receipt});
 		const observations={[host]:await check(trial)};
 		const semantic=hash({release,observations});assert.deepEqual(group.trials[i],{original:hash(trial),semantic});assert.equal(semantic,origin.builds[id][route][i]);
 		records[pass]={packages,trial};

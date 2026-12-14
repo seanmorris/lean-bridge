@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
-import {sha256} from "../../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {checkZendSignatureCapture,repairedZendSignatureSources} from "./repaired-zend-signature-build.mjs";
 import {assertTrialNames} from "./candidate-trial-handoff.mjs";
 import {checkDefaultSites} from "./candidate-managed-defaults.mjs";
 import {zendFinArchives} from "./candidate-zend-direct-fin.mjs";
@@ -23,7 +24,7 @@ export function checkZendSignatureClientHashes(id,[original,boundary],client,arc
 	}
 	return {archives,observations:client.rows.map(({id,source,executions})=>({id,source,executions}))};
 }
-export async function replayZendSignatureRoute(root,id,route,verifier,origin,inputs){
+export async function replayZendSignatureRoute(root,id,route,verifier,origin,inputs,repairedRoots=null){
 	const sub=id==="subtype";assert.ok(sub||Object.hasOwn(zendSignaturePins,id));
 	const settings=sub?zendSubtypeSettings:zendSignatureSettings(id);
 	const sources={};for(const [k,b] of [["original",inputs.client[host]],["boundary",inputs.bounds[host]]])
@@ -33,7 +34,10 @@ export async function replayZendSignatureRoute(root,id,route,verifier,origin,inp
 		const zend=generateCopiedPhpZendAdapter(model.bindingIr,{integerBits:32});
 		assert.equal(api,zend["src/Api.php"]);return model.bindingIr.declarations.map(d=>d.id);
 	};
-	return replaySignatureRoute(root,id,route,verifier,origin,inputs,{host,pins:sub?zendSubtypePins:zendSignaturePins[id],settings,archives:ps=>zendFinArchives(ps,settings[host]),
+	const pins=sub?zendSubtypePins:zendSignaturePins[id],repair=repairedRoots!==null;
+	if(repair)assert.ok(!sub&&repairedRoots instanceof Set);
+	return replaySignatureRoute(root,id,route,verifier,origin,inputs,{host,pins:repair?{...pins,sources:repairedZendSignatureSources(inputs.sources,pins.sources)}:pins,settings,archives:ps=>zendFinArchives(ps,settings[host]),
+		...repair?{retainSecond:true,checkColdBuild:({config,pass,trial,release,model,receipt})=>checkZendSignatureCapture(trial.capture,{suite:id,route,pass,tree:release.sourceTree,config:sha256(canonicalJson(config)),review:route==="reviewed-ir"?pins.reviewSha:null,receipt,model,roots:repairedRoots})}:{},
 		...sub?{config:inputs.config,declarations:ir=>zendSubtypeDeclarations(ir,inputs.refinements),checkModel:(m,s)=>checkShippedZendSubtypeModel(m,s,inputs,route)}:{},
 		tools(tools){assert.match(tools.node,/^v22\./u);for(const k of ["lock","nodeSha","chromium","runtime"])assert.match(tools[k],/^[a-f0-9]{64}$/u);},
 		async defaults({dir,model,reviewed}){

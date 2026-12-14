@@ -426,6 +426,19 @@ The [earlier dependent-bound installs](portable-dependent-install-control.json) 
 
 For dependent bounds, the [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49074991066/job/150956822036) reproduced the three distributions on both author routes. The [independent installed callers](portable-dependent-installs.json) verified that the accepted range changes with the value of the earlier argument, before and after relocation. This qualifies six dependent signatures, separate from the six default-argument signatures above.
 
+## PHP-Wasm signature installations
+
+The PHP-Wasm signature installer separately exercises optional arguments, value-dependent bounds and closed specializations. Each application requests only the component from npm and the API from Composer. npm resolves the shared runtime and its PHP-Wasm engine; Composer resolves Brick Math. Both original and boundary PHP programs execute in weak and strict mode, using embedded and Composer API loading, startup and lazy library loading, and Node and Chromium. The browser component is bundled with Vite. The same calls run after moving the application; phase checks verify that native libraries load at the expected point.
+
+The [historical optional-argument control](zend-signature-defaults-control.json) passed both author routes and all 12 execution modes per program, before and after relocation. It validates the installer, not the repaired release. To reproduce a control or independently check the repaired release, select `defaults`, `dependent` or `specializations`, use the Chromium version in the product lockfile, and supply the authenticated `php-wasm-0.1.0.tgz` engine archive:
+
+```sh
+node scripts/reinstall-zend-signatures.mjs --control "$EARLIER_PRODUCT" "$SUITE" "$ENGINE_ARCHIVE" "$scratch/control.json"
+node scripts/reinstall-zend-signatures.mjs --repair "$PRODUCT" "$SUITE" "$ENGINE_ARCHIVE" "$scratch/installs.json"
+```
+
+Set `CHROMIUM_PATH` if the locked browser is outside the normal Playwright cache. Each output path must be new, and the temporary directory needs at least 2 GiB of free space.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
