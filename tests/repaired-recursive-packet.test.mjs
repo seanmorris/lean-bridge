@@ -1,12 +1,28 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {checkRecursivePacketCapture} from "../../scripts/lib/repaired-recursive-packet-build.mjs";
-import {workshopPackageProduct as product} from "../../scripts/lib/workshop-package-repair.mjs";
-import {recursiveReviewedIr} from "./recursive-fixture.mjs";
-const history=JSON.parse(readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/portable-recursive-field.json",import.meta.url)));
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {checkRecursivePacketCapture} from "../scripts/lib/repaired-recursive-packet-build.mjs";
+import {workshopPackageProduct as product} from "../scripts/lib/workshop-package-repair.mjs";
+import {recursiveReviewedIr} from "./helpers/recursive-fixture.mjs";
+import {stockPortableProgram} from "../scripts/lib/stock-portable-caller.mjs";
+import {originalPacketControl} from "../scripts/lib/repaired-packet-installs.mjs";
+const history=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/portable-recursive-field.json",import.meta.url)));
 const hash=v=>sha256(canonicalJson(v)),review=recursiveReviewedIr();
+test("recursive stock consumers select the exact original and boundary programs for each public package",async()=>{
+	for(const host of ["python","ruby","rust"]){
+		const {source,bounds,policy}=await stockPortableProgram("recursive",host,p=>readFileSync(new URL("../"+p,import.meta.url)));
+		const [old]=history.suites.recursive.records["ordinary-source"].first.trial.clients[host];
+		assert.deepEqual([sha256(source),sha256(bounds)],[old.source,old.bounds]);
+		assert.deepEqual([policy.module,policy.success,policy.checks],["lean_recursive","recursive-packet",2]);
+		assert.equal(typeof policy.checkInstalledRust,host==="rust"?"function":"undefined");
+	}
+});
+test("the six-case recursive history cannot substitute for either eighteen-case flat-packet history",()=>{
+	const raw=readFileSync(new URL("../docs/evidence/candidate-226b7fe8/portable-recursive-field.json",import.meta.url));
+	assert.deepEqual(originalPacketControl(raw,"recursive"),history);
+	assert.throws(()=>originalPacketControl(raw,"aliases"));assert.throws(()=>originalPacketControl(raw,"variants"));
+});
 function fixture(route="reviewed-ir",pass="first"){
 	const release=history.suites.recursive.records[route][pass].trial.release;
 	const config={schemaVersion:1,modules:["Recursive"],targets:Object.fromEntries(["pypi","rubygems","cargo"].map(t=>[t,{name:"recursive-api",version:"1.0.0"}])),...route==="ordinary-source"?{exports:review.declarations.map(d=>d.source.declaration)}:{}};

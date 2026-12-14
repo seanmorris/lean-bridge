@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
-import {portablePacketKeys} from "./candidate-portable-packet-cells.mjs";
+import {portablePacketKeys,portableRecursiveFieldKeys} from "./candidate-portable-packet-cells.mjs";
 import {portablePacketHosts,portablePacketRoutes as routes,portablePacketPins} from "./candidate-portable-packet-inputs.mjs";
 import {comparePortableInstalls} from "./successor-portable-checked-replay.mjs";
 import {checkPortableResolver} from "./successor-portable-checked-resolution.mjs";
+import {checkRecursivePacketCapture} from "./repaired-recursive-packet-build.mjs";
+import {recursiveReviewedIr} from "../../tests/helpers/recursive-fixture.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u),hosts=Object.keys(portablePacketHosts),passes=["first","second"];
 export const packetVerifier="dfeca0cf2bae534a0195008c2eead8cf5fa270c7",packetArchiveParent="3800e7b5b264d3eacb127147b8523dadf1ae37fa2026650ed499d2c83e3f7fee";
 export const packetStockImage="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
@@ -20,12 +22,14 @@ export const repairedPacketEvidence={
 			"ordinary-source":{upload:16651705222,bytes:154844103,digest:"sha256:f7552bee0533e223fbf2f002070bb4d0a3f588d1b31273f083f76bffe61227c1"},
 			"reviewed-ir":{upload:16650723613,bytes:155035433,digest:"sha256:2f94040c240daf2ecc448731b3b214cf3e7b9765b4547414d5a2a379cab68d21"}}}}
 };
-export function originalPacketControl(bytes){
-	assert.equal(sha256(bytes),packetArchiveParent);const r=JSON.parse(bytes);assert.equal(portablePacketKeys(r).length,18);return r;
+export function originalPacketControl(bytes,suite="aliases"){
+	const recursive=suite==="recursive";
+	assert.equal(sha256(bytes),recursive?"16386c0b840f450bbe250645ebeb825f65687b5accb0c3f6ac267d2da6ce78a9":packetArchiveParent);
+	const r=JSON.parse(bytes);assert.equal((recursive?portableRecursiveFieldKeys:portablePacketKeys)(r).length,recursive?6:18);return r;
 }
 /** Qualify stock resolution and relocation on two Python floors, Ruby, and Rust (including two rustc type errors). */
 export function checkPacketApplications(suite,r,original,producer=null){
-	assert.ok(["aliases","variants"].includes(suite));const current=producer!==null,product=current?workshopPackageProduct:corpusCandidate;
+	assert.ok(Object.hasOwn(portablePacketPins,suite));const current=producer!==null,product=current?workshopPackageProduct:corpusCandidate;
 	assert.deepEqual([r.schemaVersion,r.suite,r.product,r.image,r.routes.map(e=>e.route)],[1,suite,product,packetStockImage,routes]);
 	const historical=original.suites[suite],facts=current?producer:historical,tools=new Map();
 	for(const [i,entry] of r.routes.entries()){
@@ -62,17 +66,23 @@ export function checkPacketApplications(suite,r,original,producer=null){
 }
 /** Both compiled products must retain the original fields, binary archives, and observable caller behavior. */
 export function repairedPacketPositions(suite,original,control,p,current,pin,existing){
-	assert.deepEqual([p.product,p.verifier,p.suite,p.hosted,p.log],[workshopPackageProduct,packetVerifier,suite,pin.hosted,pin.log]);
+	const recursive=suite==="recursive",verifier=recursive?"5ed1a3549ceabf3422beaf747862d618db2cfa6c":packetVerifier;
+	assert.deepEqual([p.product,p.verifier,p.suite,p.hosted,p.log],[workshopPackageProduct,verifier,suite,pin.hosted,pin.log]);
 	const old=original.suites[suite];assert.deepEqual(p.fields,old.fields);assert.deepEqual(Object.keys(p.records).sort(),routes);
 	assert.deepEqual(Object.keys(p.groups).sort(),routes);const roots=new Set(),comparisons={};
 	for(const route of routes){
-		const g=p.groups[route],prior=old.groups[route];assert.deepEqual([g.candidate,g.route,g.verifier,g.sources,g.bounds],[workshopPackageProduct,route,packetVerifier,prior.sources,prior.bounds]);
+		const g=p.groups[route],prior=old.groups[route];assert.deepEqual([g.candidate,g.route,g.verifier,g.sources,g.bounds],[workshopPackageProduct,route,verifier,prior.sources,prior.bounds]);
 		assert.deepEqual(g.compilations.map(c=>c.pass),passes);
 		for(const [i,pass] of passes.entries()){
 			const {trial:t,packages}=p.records[route][pass],before=old.records[route][pass],b=g.compilations[i];
 			assert.deepEqual([t.pass,t.route,t.release,packages],[pass,route,before.trial.release,before.packages]);
-			assert.deepEqual([b.binding,b.archives],[t.release.binding,Object.values(t.release.archives).map(a=>a.sha256).sort()]);
-			for(const v of [b.project,b.output]){hex(v);assert.ok(!roots.has(v));roots.add(v);}
+			if(recursive){
+				const review=recursiveReviewedIr(),config={schemaVersion:1,modules:["Recursive"],targets:Object.fromEntries(["pypi","rubygems","cargo"].map(target=>[target,{name:"recursive-api",version:"1.0.0"}])),...route==="ordinary-source"?{exports:review.declarations.map(d=>d.source.declaration)}:{}};
+				checkRecursivePacketCapture(b,{route,pass,config,review,release:t.release,roots});
+			}else{
+				assert.deepEqual([b.binding,b.archives],[t.release.binding,Object.values(t.release.archives).map(a=>a.sha256).sort()]);
+				for(const v of [b.project,b.output]){hex(v);assert.ok(!roots.has(v));roots.add(v);}
+			}
 			const semantic=Object.fromEntries(Object.entries(t.clients).map(([h,ts])=>[h,ts.map(({archive,source,bounds,observations})=>({archive,source,bounds,observations}))]));
 			assert.deepEqual(g.trials[i],{semantic:hash({release:t.release,observations:semantic}),original:hash(t)});assert.equal(g.trials[i].semantic,prior.trials[i].semantic);
 		}
@@ -81,8 +91,8 @@ export function repairedPacketPositions(suite,original,control,p,current,pin,exi
 	assert.equal(roots.size,8);assert.equal(hash(comparisons),p.comparison);
 	checkPacketApplications(suite,control,original);checkPacketApplications(suite,current,original,p);
 	const ids=hosts.flatMap(h=>routes.flatMap(route=>p.fields.map(f=>[h,f.shape,route,f.position].join("/"))));
-	const expected=portablePacketKeys(original).filter(k=>k.includes("/alias/")===(suite==="aliases"));
-	assert.deepEqual([...ids].sort(),expected.sort());assert.equal(ids.length,suite==="aliases"?6:12);
+	const expected=recursive?portableRecursiveFieldKeys(original):portablePacketKeys(original).filter(k=>k.includes("/alias/")===(suite==="aliases"));
+	assert.deepEqual([...ids].sort(),expected.sort());assert.equal(ids.length,suite==="variants"?12:6);
 	for(const id of ids)assert.ok(!existing.has(id),id);return ids;
 }
 export async function installedPacketPositions(bytes,existing){

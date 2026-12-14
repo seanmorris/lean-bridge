@@ -14,8 +14,8 @@ export function stockPortableCaller(suite,profile){
 			edge:folder+(reply?"candidate-option-fin-consumers/":"candidate-fin-consumers/")+"bounds."+ext,
 			...reply?optionReplyClient:{module:"lean_reviewedcallbacks",success:"callback-fin-language-ok",checks:finLanguages[profile].checks,boundary:finBoundaryOutput}};
 	}
-	assert.ok(["aliases","variants","defaults","dependent"].includes(suite));
-	const packet=suite==="aliases"||suite==="variants",defaults=suite==="defaults";
+	assert.ok(["aliases","variants","recursive","defaults","dependent"].includes(suite));
+	const packet=Object.hasOwn(portablePacketPins,suite),defaults=suite==="defaults";
 	const base="tests/fixtures/",prefix=base+(packet?"candidate-portable-packets/"+suite:defaults?"optional-parameter-consumers/":"dependent-fin-consumers/");
 	const main=prefix+(packet?"."+ext:profile+"."+ext),edge=packet?main:base+"candidate-portable-"+suite+"/bounds."+ext;
 	const negative=rust&&(packet||defaults)?prefix+(packet?"-invalid.rs":"rust-invalid.rs"):null;

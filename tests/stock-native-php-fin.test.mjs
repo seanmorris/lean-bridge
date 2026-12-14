@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {installedStockNativePhpFin,stockNativePhpFinKeys} from "../../scripts/lib/stock-native-php-direct-fin-keys.mjs";
-const read=p=>readFileSync(new URL("../../docs/evidence/"+p,import.meta.url));
+import {installedStockNativePhpFin,stockNativePhpFinKeys} from "../scripts/lib/stock-native-php-direct-fin-keys.mjs";
+const read=p=>readFileSync(new URL("../docs/evidence/"+p,import.meta.url));
 const old=read("candidate-226b7fe8/php-direct-fin.json"),raw=read("package-repair-f3376a0/php-direct-fin-installs.json"),history=JSON.parse(old);
 test("the exact installed Composer ZIPs qualify four native PHP Fin cases, not the C sibling or repeated strictness modes",()=>{
 	const ids=["ordinary-source","reviewed-ir"].flatMap(r=>["parameter","result"].map(s=>"php-native/fin/"+r+"/"+s));

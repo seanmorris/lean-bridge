@@ -30,7 +30,7 @@ export function packetProducerSpec(verifier,recursive=false){
 }
 
 export async function packetControl(root,suite,inputs,verifier,product=candidate){
-	assert.ok(product===candidate||product===workshopPackageProduct&&portableSuites.includes(suite));
+	assert.ok(product===candidate||product===workshopPackageProduct&&Object.hasOwn(portablePacketPins,suite));
 	const lane=portablePacketPins[suite],groups={},staged={},want=[];
 	const list=await nativeArtifactPaths(root),bounds=Object.fromEntries(Object.entries(inputs.bounds).map(([h,b])=>[h,sha256(b)]));
 	for(const route of routes){

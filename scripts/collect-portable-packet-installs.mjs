@@ -12,6 +12,6 @@ for(const route of portablePacketRoutes){
 	const applications=await Promise.all(Object.keys(portablePacketHosts).map(h=>read(join(dir,suite+"-"+route+"-"+h+".json"))));rows.push({route,origin,receipt,applications});
 }
 const result={schemaVersion:1,suite,product:rows[0].origin.product,image:packetStockImage,routes:rows};
-const old=originalPacketControl(await readFile(new URL("../docs/evidence/candidate-226b7fe8/portable-packet-fields.json",import.meta.url)));
+const old=originalPacketControl(await readFile(new URL("../docs/evidence/candidate-226b7fe8/portable-"+(suite==="recursive"?"recursive-field":"packet-fields")+".json",import.meta.url)),suite);
 checkPacketApplications(suite,result,old,mode==="--repair"?await read(join(stage,"producer.json")):null);await writeFile(dest,canonicalJson(result),{flag:"wx"});
 console.log("Verified",suite,mode,"on two author routes, two Python floors, Ruby and Rust");
