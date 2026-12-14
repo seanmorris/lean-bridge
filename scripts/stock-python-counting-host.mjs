@@ -6,6 +6,7 @@ import {dirname,join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {pythonCountingCounts,pythonCountingOutputs} from "./lib/python-counting-observations.mjs";
+import {runCheckedStockChild} from "./lib/stock-checked-child.mjs";
 const [dir,...pythons]=process.argv.slice(2);assert.equal(pythons.length,2);const input=JSON.parse(await readFile(join(dir,"input.json"))),hash=async p=>sha256(await readFile(p)),run=(cmd,args,cwd,env)=>execFileSync(cmd,args,{cwd,env,encoding: "utf8",timeout: 180000,maxBuffer: 8<<20}),root=await mkdtemp("/tmp/stock-python-counting-"),results=[];
 const inventory=async(root,prefix="")=>{
 	const files={};for(const e of await readdir(join(root,prefix),{withFileTypes: true}))
@@ -33,7 +34,7 @@ try
 			if(phase==="relocated")
 			{await rename(cold,moved);await assert.rejects(lstat(cold),{code: "ENOENT"});}assert.deepEqual(await inventory(join(app,"site")),actual);const programs={};for(const id of ["client","fork","boundary"])
 			{
-				const receipt=join(app,"observed.json"),stdout=run(python,["-S","-B",join(app,"observe.py"),join(app,id+".py"),join(app,"site"),receipt,JSON.stringify(input.libraries[abi]),pythonLibrary],app,{PATH: "/unavailable",HOME: app,PYTHONPATH: join(app,"site"),PYTHONNOUSERSITE: "1",PYTHONDONTWRITEBYTECODE: "1",LD_LIBRARY_PATH: pythonLib,LEAN_PATH: "/unavailable",LEAN_SYSROOT: "/unavailable",TMPDIR: app,LANG: "C.UTF-8",LEAN_NUM_THREADS: "1"}),observed=JSON.parse(await readFile(receipt));assert.deepEqual(observed,{libraries: input.libraries[abi],pythonLibrary: await hash(pythonLibrary),api: "lean_counting/__init__.py",runtime: "lean_bridge_host_runtime/__init__.py",counts: pythonCountingCounts[id]});assert.equal(stdout,pythonCountingOutputs[id]);await rm(receipt);let marker=null;if(id!=="boundary")
+				const receipt=join(app,"observed.json"),stdout=runCheckedStockChild(python,["-S","-B",join(app,"observe.py"),join(app,id+".py"),join(app,"site"),receipt,JSON.stringify(input.libraries[abi]),pythonLibrary],app,{PATH: "/unavailable",HOME: app,PYTHONPATH: join(app,"site"),PYTHONNOUSERSITE: "1",PYTHONDONTWRITEBYTECODE: "1",LD_LIBRARY_PATH: pythonLib,LEAN_PATH: "/unavailable",LEAN_SYSROOT: "/unavailable",TMPDIR: app,LANG: "C.UTF-8",LEAN_NUM_THREADS: "1"}),observed=JSON.parse(await readFile(receipt));assert.deepEqual(observed,{libraries: input.libraries[abi],pythonLibrary: await hash(pythonLibrary),api: "lean_counting/__init__.py",runtime: "lean_bridge_host_runtime/__init__.py",counts: pythonCountingCounts[id]});assert.equal(stdout,pythonCountingOutputs[id]);await rm(receipt);let marker=null;if(id!=="boundary")
 				{marker=await readFile(join(app,"iterator-finalizer"),"utf8");assert.equal(marker,"closed");await rm(join(app,"iterator-finalizer"));}assert.deepEqual((await readdir(app)).sort(),["boundary.py","client.py","fork.py","observe.py","site"]);programs[id]={caller: input.callers[id],stdout,marker,observed};
 			}observations[phase]=programs;
 		}assert.deepEqual(observations.installed,observations.relocated);results.push({abi,version,python: await hash(python),pythonLibrary: await hash(pythonLibrary),pip: resolved.pip_version,requested: ["lean-counting==1.0.0"],selected,files: actual,sourceRemoved: true,observations});await rm(moved,{recursive: true});
