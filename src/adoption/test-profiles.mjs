@@ -1113,6 +1113,7 @@ const profileManifest = Object.freeze({
 		, "repaired-perl-envelope"
 		, "repaired-perl-pair"
 		, "repaired-perl-cursor"
+		, "stock-perl-cursor"
 		, "stock-cpan-pair-resolver"
 		, "stock-perl-pair"
 		, "perl-pair-control"
