@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {clrDialsPackage,checkClrDialsObservations} from "../../scripts/lib/candidate-clr-immediate-install.mjs";
 import {clrDialsBinaryDigest,checkClrDialsInstall} from "../../scripts/lib/candidate-clr-dials-archive.mjs";
-import {recordClrDialsCompiler,repairedClrDialsReview,checkClrDialsCompiler} from "../../scripts/lib/repaired-clr-dials-build.mjs";
+import {recordManagedDialsCompiler,repairedManagedDialsReview,checkManagedDialsCompiler} from "../../scripts/lib/repaired-managed-dials-build.mjs";
 import {canonicalJson} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
@@ -14,7 +14,7 @@ const clients=Object.fromEntries([["InstalledCursor.cs","native-immediate-cursor
 test("Dials repaired compiler evidence rejects reused roots, cached builds and unrelated manifests",async()=>{
 	const tmp=await mkdtemp(join(tmpdir(),"dials-capture-control-")),hash=v=>sha256(canonicalJson(v));
 	try{
-		const ir=await repairedClrDialsReview(),binding=hashBindingIr(ir),tree=sha256("source tree"),runtime=sha256("runtime"),cfg={schemaVersion:1};
+		const ir=await repairedManagedDialsReview(),binding=hashBindingIr(ir),tree=sha256("source tree"),runtime=sha256("runtime"),cfg={schemaVersion:1};
 		const project=join(tmp,"project"),output=join(tmp,"result");await mkdir(project);await mkdir(output);
 		const p={runtimeIdentity:runtime,artifacts:[{path:"archives/Acme.Dials.1.0.0.nupkg",sha256:sha256("archive")}]};
 		const receipt={source:{treeSha256:tree},packages:[p],profiles:[{id:"native-dotnet-io-v1",bindingIrSha256:binding,runtimeIdentity:runtime}]};
@@ -24,16 +24,16 @@ test("Dials repaired compiler evidence rejects reused roots, cached builds and u
 		await save(output,"package-set-receipt.json",receipt);await save(output,"native-release.json",manifest);
 		const options={projectRoot:project,outputRoot:output,targets:["nuget"],cache:{policy:"off",directory:null}};
 		const built={...manifest,project,output,targets:["nuget"]};
-		const args={options,built,route:"reviewed-ir",pass:"first",tree,receipt,receiptSha256:hash(receipt),ir,ev:{sourceTreeSha256:tree,reviewedSourceSha256:hash(ir)},cfg,roots:new Set()};
-		const capture=await recordClrDialsCompiler(args);
-		const replay={...args,roots:new Set()};checkClrDialsCompiler(capture,replay);
-		assert.throws(()=>checkClrDialsCompiler(capture,replay),/reused compiler/u);
+		const args={target:"nuget",options,built,route:"reviewed-ir",pass:"first",tree,receipt,receiptSha256:hash(receipt),ir,ev:{sourceTreeSha256:tree,reviewedSourceSha256:hash(ir)},cfg,roots:new Set()};
+		const capture=await recordManagedDialsCompiler(args);
+		const replay={...args,roots:new Set()};checkManagedDialsCompiler(capture,replay);
+		assert.throws(()=>checkManagedDialsCompiler(capture,replay),/reused compiler/u);
 		for(const changed of [{author:capture.output},{pass:"second"},{config:hash(ir)},{receipt:hash(manifest)},{review:null},{archives:[]}])
-			assert.throws(()=>checkClrDialsCompiler({...capture,...changed},{...args,roots:new Set()}));
+			assert.throws(()=>checkManagedDialsCompiler({...capture,...changed},{...args,roots:new Set()}));
 		assert.deepEqual([capture.author,capture.output,capture.manifest,capture.receipt,capture.review],[sha256(project),sha256(output),hash(manifest),hash(receipt),hash(ir)]);
-		await assert.rejects(recordClrDialsCompiler({...args,pass:"second"}),/reused compiler/u);
+		await assert.rejects(recordManagedDialsCompiler({...args,pass:"second"}),/reused compiler/u);
 		for(const change of [{options:{...options,cache:{policy:"use",directory:null}}},{built:{...built,project:output}},{receiptSha256:hash(manifest)},{route:"ordinary-source"},{cfg:{}}])
-			await assert.rejects(recordClrDialsCompiler({...args,...change,roots:new Set()}));
+			await assert.rejects(recordManagedDialsCompiler({...args,...change,roots:new Set()}));
 	}finally{await rm(tmp,{recursive:true});}
 });
 test("the C# Dials consumer must install the exact NuGet component with its embedded runtime",()=>{

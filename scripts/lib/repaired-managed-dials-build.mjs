@@ -1,4 +1,4 @@
-/** @file Bind the Dials iterator build to its inputs, compiler result and retained NuGet handoff. */
+/** @file Bind each managed Dials iterator build to its actual compiler result and package handoff. */
 import assert from "node:assert/strict";
 import {readFile,realpath} from "node:fs/promises";
 import {join} from "node:path";
@@ -9,6 +9,11 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 const hash = x=>sha256(canonicalJson(x));
 const reviewHash = "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1";
 const runner = "tests/helpers/native-effect-consumers.mjs";
+const profiles={nuget: "native-dotnet-io-v1",maven: "native-jvm-io-v1"};
+export const managedDialsReviewTrees={
+	nuget: "3da64ffcb0cb41fa74a1cc84099ac47c52f1bef7151d0688fc24ebd77fcb032e"
+	, maven: "f9b45f839241dad5792fe6c4113f292032fd3c77c6536a5601350548ef7ebc5a"
+};
 
 /**
  * Pin the single input change (C/C++ install paths); every caller and Lean source keeps its control hash.
@@ -23,7 +28,7 @@ export function assertRepairedDialsSources(sources,control)
 }
 
 /** Load the independent managed Dials review rather than deriving it from an ordinary build in this run. */
-export async function repairedClrDialsReview()
+export async function repairedManagedDialsReview()
 {
 	const raw=await readFile(new URL("../../tests/fixtures/candidate-perl-immediate/Dials.binding-ir.json",import.meta.url));
 	assert.equal(sha256(raw),reviewHash);
@@ -35,21 +40,21 @@ export async function repairedClrDialsReview()
  *
  * @param args - Compiler invocation, return, handoff and evidence read before installing.
  */
-export async function recordClrDialsCompiler(args)
+export async function recordManagedDialsCompiler(args)
 {
 	const {options,built,route,pass,tree,receipt,receiptSha256,ir,ev,cfg,roots}=args;
 	const author=await realpath(options.projectRoot),output=await realpath(options.outputRoot);
 	assert.deepEqual(options.cache,{policy: "off",directory: null});
-	assert.deepEqual(options.targets,["nuget"]);
+	const {target}=args;assert.ok(Object.hasOwn(profiles,target));assert.deepEqual(options.targets,[target]);
 	assert.deepEqual([built.project,built.output,built.targets],[author,output,options.targets]);
 	assert.ok(["ordinary-source","reviewed-ir"].includes(route)&&["first","second"].includes(pass));
 	const raw=await readFile(join(output,"native-release.json"));
 	const manifest=JSON.parse(raw),binding=hashBindingIr(ir);
 	const review=route==="reviewed-ir"?reviewHash:null;
-	assert.deepEqual(built,{...manifest,project: author,output,targets: ["nuget"]});
+	assert.deepEqual(built,{...manifest,project: author,output,targets: [target]});
 	assert.deepEqual(manifest,{
 		schemaVersion: 1
-		, profile: "native-dotnet-io-v1"
+		, profile: profiles[target]
 		, component: ir.component
 		, packages: receipt.packages
 		, configurationSha256: hash(cfg)
@@ -87,19 +92,20 @@ export async function recordClrDialsCompiler(args)
 }
 
 /**
- * Reconstruct the original compiler manifest from a separately opened NuGet handoff,
+ * Reconstruct the original compiler manifest from a separately opened package handoff,
  * its checked IR and the selected author's configuration. Reject overlapping build roots.
  *
  * @param capture - Producer's invocation record.
  * @param args - Independently read receipt, trial selection, configuration and already seen roots.
  */
-export function checkClrDialsCompiler(capture,args)
+export function checkManagedDialsCompiler(capture,args)
 {
 	const {receipt,ir,cfg,tree,pass,route,roots}=args;
+	const {target}=args;assert.ok(Object.hasOwn(profiles,target));
 	const binding=hashBindingIr(ir),[pkg]=receipt.packages,review=route==="reviewed-ir"?reviewHash:null;
 	assert.equal(hash(ir),reviewHash);
 	const manifest={
-		schemaVersion: 1,profile: "native-dotnet-io-v1",component: ir.component
+		schemaVersion: 1,profile: profiles[target],component: ir.component
 		, packages: [pkg],configurationSha256: hash(cfg)
 		, nativeRuntimeIdentity: pkg.runtimeIdentity
 		, bindingIrSha256: binding,...review?{reviewedBindingIrSha256: binding}:{}
@@ -107,7 +113,7 @@ export function checkClrDialsCompiler(capture,args)
 	assert.deepEqual(capture,{
 		product: workshopPackageProduct,route,pass,author: capture.author
 		, output: capture.output,cache: {policy: "off",directory: null}
-		, targets: ["nuget"],tree,review,config: hash(cfg)
+		, targets: [target],tree,review,config: hash(cfg)
 		, manifest: hash(manifest),binding,runtime: pkg.runtimeIdentity
 		, receipt: hash(receipt),archives: pkg.artifacts
 	});

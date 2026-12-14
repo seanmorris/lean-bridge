@@ -59,7 +59,7 @@ export async function dialsInputs(cwd,target="rubygems",product=corpusCandidate)
 	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"],nuget:["clr",null,"dotnet-io-package","Acme.Dials"],cpan:["perl","pl","perl-io-package","LeanBridge::Dials"]};
 	assert.ok(Object.hasOwn(targets,target));const [language,ext,producer,name]=targets[target];
 	assert.equal(await realpath(process.cwd()),await realpath(cwd));
-	assert.ok(product===corpusCandidate||(target==="nuget"&&product===workshopPackageProduct));
+	assert.ok(product===corpusCandidate||(["maven","nuget"].includes(target)&&product===workshopPackageProduct));
 	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},read=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,git("show","HEAD:"+p));sources[p]=sha256(b);return b;};

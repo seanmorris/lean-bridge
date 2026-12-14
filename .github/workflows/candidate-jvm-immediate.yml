@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   jvm:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-immediate/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-immediate/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-immediate/{0}', github.sha)) }}
     name: Install the exact Dials Maven release and exercise Java and Kotlin synchronous iterators
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -14,7 +14,7 @@ jobs:
         shell: bash
     env:
       LEAN_BRIDGE_CACHE: 'off'
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-immediate/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       MAKEFLAGS: -j1
@@ -29,7 +29,11 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            config
+            schema
+            site
             tests/helpers
+            tests/fixtures/candidate-perl-immediate
             tests/fixtures/candidate-jvm-immediate
             tests/fixtures/candidate-jvm-packets
       - name: Check out the immutable candidate
@@ -62,9 +66,16 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" ../verifier/node_modules
           node --test ../verifier/tests/helpers/candidate-jvm-immediate-checks.mjs
-          node ../verifier/scripts/run-candidate-jvm-immediate.mjs "$PWD" --preflight
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            mode=(--repair)
+            "$JAVA_HOME/bin/jlink" -J-XX:ActiveProcessorCount=1 --add-modules java.base --no-header-files --no-man-pages --output "$RUNNER_TEMP/dials-jre"
+            echo "LEAN_BRIDGE_DIALS_JRE=$RUNNER_TEMP/dials-jre" >> "$GITHUB_ENV"
+          fi
+          node ../verifier/scripts/run-candidate-jvm-immediate.mjs "$PWD" --preflight "${mode[@]}"
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
@@ -95,7 +106,9 @@ jobs:
         timeout-minutes: 100
         run: |
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-jvm-immediate.mjs "$PWD" "$GITHUB_WORKSPACE/evidence"
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-jvm-immediate.mjs "$PWD" "$GITHUB_WORKSPACE/evidence" "${mode[@]}"
       - name: Retain ordinary-source Dials JARs, POMs and observations
         uses: actions/upload-artifact@v7
         with:

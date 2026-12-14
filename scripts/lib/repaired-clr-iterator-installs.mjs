@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {clrImmediateKeys} from "./candidate-clr-immediate-cells.mjs";
-import {assertRepairedDialsSources} from "./repaired-clr-dials-build.mjs";
+import {assertRepairedDialsSources} from "./repaired-managed-dials-build.mjs";
 import {clrDialsInputs} from "./candidate-clr-immediate-install.mjs";
 import {dialsRoutes} from "./candidate-dials.mjs";
 

@@ -12,17 +12,17 @@ import {withBoundedCandidateArchive} from "./candidate-bounded-archive.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 import {checkFinHandoffTree} from "./candidate-direct-fin-host-replay.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
-import {assertRepairedDialsSources,checkClrDialsCompiler,repairedClrDialsReview} from "./repaired-clr-dials-build.mjs";
+import {assertRepairedDialsSources,checkManagedDialsCompiler,repairedManagedDialsReview} from "./repaired-managed-dials-build.mjs";
 export async function replayDials({target,treePin,sourcesPin,producer,scope,title,spec,readArchive,packageFields,check,install,compareBuilds,compareInstalled,repair=false}){
 	const {verifier,run,job}=producer,hash=v=>sha256(canonicalJson(v)),limit=192;
 	const [checkout,out,...extra]=process.argv.slice(2);assert.ok(checkout&&out);
-	assert.deepEqual(extra,repair&&target==="nuget"?["--repair"]:[]);
+	assert.deepEqual(extra,repair&&["nuget","maven"].includes(target)?["--repair"]:[]);
 	const product=repair?workshopPackageProduct:corpusCandidate;
 	const inputs=await dialsInputs(await realpath(checkout),target,product),sources=inputs.sources;
 	if(repair)assertRepairedDialsSources(sources,sourcesPin);else assert.equal(hash(sources),sourcesPin);
 	const {inspectLeanProject}=await inputs.load("src/analyze/lean-project.mjs"),origin=fetchCandidateTrialOrigin(spec,{run,job});
 	const routes={},uploads={},groups={},reinstalled={};
-	const roots=new Set();let publicReview=repair?await repairedClrDialsReview():null;
+	const roots=new Set();let publicReview=repair?await repairedManagedDialsReview():null;
 	for(const route of dialsRoutes){
 		const upload=origin.uploads[route];uploads[route]={id:upload.id,bytes:upload.size_in_bytes,digest:upload.digest};
 		const reviewed=route==="reviewed-ir",scratch=await mkdtemp(join(tmpdir(),"dials-replay-author-"));
@@ -45,7 +45,7 @@ export async function replayDials({target,treePin,sourcesPin,producer,scope,titl
 					await checkFinHandoffTree(handoff,["package-set-receipt.json","package-set-receipt.json.sha256",...receipt.packages.flatMap(p=>p.artifacts.map(a=>a.path))]);
 					const trial=await readTrialJson(join(folder,"trial.json")),observed=trial.semantic.install;check(observed,crates,inputs);
 					const semantic={tree,receipt:result.receiptSha256,ir:hash(ir),elaboration:hash(ev),...packageFields(crates),sites,install:observed};
-					if(repair)checkClrDialsCompiler(trial.compiler,{receipt,ir,cfg,tree,pass,route,roots});
+					if(repair)checkManagedDialsCompiler(trial.compiler,{target,receipt,ir,cfg,tree,pass,route,roots});
 					assert.deepEqual(trial,{candidate:product,verifier,route,pass,sources,semantic,...repair?{compiler:trial.compiler}:{}});
 					assert.equal(hash(semantic),origin.builds[route][i]);matched.push({original:hash(trial),semantic:hash(semantic)});trials.push(trial);
 					if(i===0){

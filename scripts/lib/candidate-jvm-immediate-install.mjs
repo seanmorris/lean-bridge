@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {constants} from "node:fs";
-import {access,cp,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
+import {access,copyFile,cp,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename,delimiter,join,relative,resolve} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
@@ -30,7 +30,7 @@ export function checkJvmDialsRuns(observed,inputs){
 	}
 	assert.notEqual(observed.Java.classSha256,observed.Kotlin.classSha256);
 }
-export async function installJvmDials(handoff,packages,inputs,ir,ev){
+export async function installJvmDials(handoff,packages,inputs,ir,ev,{repeatRelocated=false}={}){
 	const p=jvmDialsPackage(packages),scratch=await mkdtemp(join(tmpdir(),"jvm-dials-")),env=process.env;
 	const {runNativeTool:run}=await inputs.load("tests/helpers/native-effect-consumers.mjs");
 	const java=env.LEAN_BRIDGE_JAVA,javac=env.LEAN_BRIDGE_JAVAC,maven=env.LEAN_BRIDGE_MAVEN,sdk=env.LEAN_BRIDGE_KOTLIN_HOME;
@@ -70,20 +70,37 @@ export async function installJvmDials(handoff,packages,inputs,ir,ev){
 			else await run(java,["-XX:ActiveProcessorCount=1","-Xmx384m","-cp",join(sdk,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",sdk,"-jdk-home",env.JAVA_HOME,"-no-stdlib","-no-reflect","-Werror","-jvm-target","22","-classpath",classpath,"-d",classes,...files],build,env);
 			await rename(classes,join(app,lang));
 		}
-		await rename(repo,join(app,"repo"));await rm(build,{recursive:true});await assert.rejects(access(build),{code:"ENOENT"});
-		const observations={};
-		for(const [lang,files] of Object.entries(clients)){
-			const main=lang+"CursorWitness",classes=join(app,lang),obs={classSha256:sha256(await readFile(join(classes,main+".class"))),sources:Object.fromEntries(files.map(n=>[n,sha256(inputs.clients[n])]))};
-			const cp=[classes,...relativeJars.map(n=>join(app,"repo",n))].join(delimiter);
-			for(const mode of ["iterate","shutdown"]){
-				const home=await mkdtemp(join(app,"client-"));await writeFile(join(home,"state"),"open",{flag:"wx"});
-				const isolated={HOME:home,PATH:"/no-build-tools",TMPDIR:home,LANG:"C.UTF-8",LEAN_NUM_THREADS:"1"};
-				const stdout=await run(java,["-XX:ActiveProcessorCount=1","-XX:+UseSerialGC","-Xmx160m","-Djava.io.tmpdir="+home,"--enable-native-access=ALL-UNNAMED","-cp",cp,main,mode],home,isolated,90000);
-				obs[mode]={stdout,state:await readFile(join(home,"state"),"utf8")};
+		const runtime=repeatRelocated?join(env.LEAN_BRIDGE_DIALS_JRE,"bin/java"):java;
+		if(repeatRelocated){
+			assert.equal(await run(runtime,["--list-modules"],scratch,{LANG:"C",PATH:"/no-build-tools"}),"java.base@22.0.2");
+			await assert.rejects(access(join(env.LEAN_BRIDGE_DIALS_JRE,"bin/javac")),{code:"ENOENT"});
+			await mkdir(join(app,"lib"));
+			assert.equal(new Set(relativeJars.map(n=>basename(n))).size,relativeJars.length);
+			for(const path of paths)await copyFile(path,join(app,"lib",basename(path)));
+		}else await rename(repo,join(app,"repo"));
+		await rm(build,{recursive:true});await assert.rejects(access(build),{code:"ENOENT"});
+		const launch=async root=>{
+			const observations={},jars=relativeJars.map(n=>repeatRelocated?join(root,"lib",basename(n)):join(root,"repo",n));
+			for(const [i,path] of jars.entries())assert.equal(sha256(await readFile(path)),resolved[relativeJars[i]]);
+			for(const [lang,files] of Object.entries(clients)){
+				const main=lang+"CursorWitness",classes=join(root,lang),obs={classSha256:sha256(await readFile(join(classes,main+".class"))),sources:Object.fromEntries(files.map(n=>[n,sha256(inputs.clients[n])]))};
+				const cp=[classes,...jars].join(delimiter);
+				for(const mode of ["iterate","shutdown"]){
+					const home=await mkdtemp(join(scratch,"client-"));await writeFile(join(home,"state"),"open",{flag:"wx"});
+					const isolated={HOME:home,PATH:"/no-build-tools",TMPDIR:home,LANG:"C.UTF-8",LEAN_NUM_THREADS:"1"};
+					const stdout=await run(runtime,["-XX:ActiveProcessorCount=1","-XX:+UseSerialGC","-Xmx160m","-Djava.io.tmpdir="+home,"--enable-native-access=ALL-UNNAMED","-cp",cp,main,mode],home,isolated,90000);
+					obs[mode]={stdout,state:await readFile(join(home,"state"),"utf8")};
+				}
+				observations[lang]=obs;
 			}
-			observations[lang]=obs;
+			checkJvmDialsRuns(observations,inputs);return observations;
+		};
+		const observations=await launch(app),extra={};
+		if(repeatRelocated){
+			const moved=join(scratch,"relocated");await rename(app,moved);await assert.rejects(access(app),{code:"ENOENT"});
+			extra.relocated=await launch(moved);assert.deepEqual(extra.relocated,observations);
+			extra.runtimeModules=["java.base@22.0.2"];
 		}
-		checkJvmDialsRuns(observations,inputs);
-		return {resolved,facades,inner:sha256(inner),applicationPom:sha256(pom),javac:toolRelease,kotlin:kotlin.version,observations};
+		return {resolved,facades,inner:sha256(inner),applicationPom:sha256(pom),javac:toolRelease,kotlin:kotlin.version,observations,...extra};
 	}finally{await rm(scratch,{recursive:true,force:true});}
 }

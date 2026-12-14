@@ -7,15 +7,15 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {dialsInputs,dialsSites,dialsRoutes} from "./candidate-dials.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
-import {assertRepairedDialsSources,repairedClrDialsReview,recordClrDialsCompiler} from "./repaired-clr-dials-build.mjs";
+import {assertRepairedDialsSources,repairedManagedDialsReview,recordManagedDialsCompiler,managedDialsReviewTrees} from "./repaired-managed-dials-build.mjs";
 export async function runDialsProducer({target,treePin,sourcesPin,start,installed,finish,inspect,install}){
 const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout&&dest);
-const repaired=extra.length>0;assert.deepEqual(extra,repaired&&target==="nuget"?["--repair"]:[]);
+const repaired=extra.length>0;assert.deepEqual(extra,repaired&&["nuget","maven"].includes(target)?["--repair"]:[]);
 const product=repaired?workshopPackageProduct:corpusCandidate;
 const cwd=await realpath(checkout),inputs=await dialsInputs(cwd,target,product),sources=inputs.sources;
 const {inspectLeanProject}=await inputs.load("src/analyze/lean-project.mjs"),hash=x=>sha256(canonicalJson(x)),save=(p,obj)=>writeFile(p,canonicalJson(obj),{flag:"wx"});
 if(repaired)assertRepairedDialsSources(sources,sourcesPin);else assert.equal(hash(sources),sourcesPin);
-const independent=repaired?await repairedClrDialsReview():null;
+const independent=repaired?await repairedManagedDialsReview():null;
 const tmp=await mkdtemp(join(tmpdir(),"lb-dials-"));
 try{
 	if(dest==="--preflight"){
@@ -23,7 +23,7 @@ try{
 		assert.equal((await inspectLeanProject(d)).sourceTreeSha256,treePin);
 		if(repaired){
 			const reviewed=join(tmp,"reviewed");await inputs.configure(reviewed,"reviewed-ir",independent);
-			assert.equal((await inspectLeanProject(reviewed)).sourceTreeSha256,"3da64ffcb0cb41fa74a1cc84099ac47c52f1bef7151d0688fc24ebd77fcb032e");
+			assert.equal((await inspectLeanProject(reviewed)).sourceTreeSha256,managedDialsReviewTrees[target]);
 		}
 		console.log("Verified Dials inputs "+hash(sources)+ " and "+target+" author tree "+treePin);
 	}else{
@@ -51,7 +51,7 @@ try{
 				if(acceptedReview)assert.deepEqual(ir,acceptedReview);else acceptedReview=ir;
 				await save(join(evidence,"lean-bridge.exports.json"),cfg);
 				if(reviewed)await copyFile(join(source,"dials.binding-ir.json"),join(evidence,"dials.binding-ir.json"));
-				const compiler=repaired?await recordClrDialsCompiler({options,built,route,pass,tree,receipt,receiptSha256,ir,ev,cfg,roots}):null;
+				const compiler=repaired?await recordManagedDialsCompiler({target,options,built,route,pass,tree,receipt,receiptSha256,ir,ev,cfg,roots}):null;
 				await rm(work,{recursive:true});
 				const observation=await install(join(evidence,"handoff"),receipt.packages,inputs,irBytes,evBytes,...repaired?[{repeatRelocated:true}]:[]);
 				const semantic={tree,receipt:receiptSha256,ir:hash(ir),elaboration:hash(ev),...packageInfo,sites,install:observation};
