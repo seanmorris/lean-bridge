@@ -16,6 +16,7 @@ import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
 import {openProofChecker,verifyProofRoute} from "./lib/candidate-proof-checker.mjs";
 import {directProofErasureHostedLanes} from "../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
 import {checkDirectProofErasurePhpComponentRecords} from "../tests/helpers/direct-proof-erasure-packages.mjs";
+import {checkPhpProofControl,phpProofCases} from "./lib/php-proof-keys.mjs";
 const [mode,checkout,enginePath,out,...args]=process.argv.slice(2),repair=mode==="--repair";
 assert.ok((repair||mode==="--control")&&out);assert.equal(args.length,repair?2:1);
 const hash=v=>sha256(canonicalJson(v)),read=async p=>JSON.parse(await readFile(p)),cwd=await realpath(checkout),product=repair?workshopPackageProduct:corpusCandidate;
@@ -89,5 +90,8 @@ if(!repair)
 	}
 	assert.equal(roots.size,8);assert.equal(hash(groups),origin.comparison);
 }
-const result={schemaVersion: 1,scope: "independent-installed-php-proof-parameter-and-signature",product,verifier,provenance,sources: inputs.sources,records},raw=canonicalJson(result);
+const result={schemaVersion: 1,scope: "independent-installed-php-proof-parameter-and-signature",product,verifier,provenance,sources: inputs.sources,records};
+if(repair)phpProofCases(await read(new URL("../docs/evidence/package-repair-f3376a0/php-proof-control.json",import.meta.url)),result,new Set());
+else checkPhpProofControl(result);
+const raw=canonicalJson(result);
 await writeFile(out,raw,{flag: "wx"});console.log("Verified "+(repair?"repaired":"control")+" PHP proof installations "+sha256(raw));

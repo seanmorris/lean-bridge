@@ -1,6 +1,7 @@
 # Exact native PHP and PHP-Wasm proof-erasure release gate
 
-This is work toward VO #1224, not a completed installed-release receipt.
+This records eight installed proof-erasure cases toward VO #1224. It does not
+qualify other type families or close the full release gate.
 The immutable product is `f3376a057d6bef9e0a88ea157d7e21c4245dfcf9`.
 
 The existing `DirectProofErasure.keep` fixture takes a UInt32 between two
@@ -61,6 +62,41 @@ because the old upload did not retain that packager inventory. Neither is
 presented as a new compiler result or a historical execution observation.
 No repaired-product cells are counted from this control.
 
-The repaired producer is run `49210264902`, job `151388100131`, verifier
-`48b97366c16c5b0e20bccc8d2321ff0361f086dc`. It must finish successfully and
-its own uploads must pass independent installed execution before acceptance.
+## Repaired release acceptance
+
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49210264902/job/151388100131)
+passed at verifier `48b97366c16c5b0e20bccc8d2321ff0361f086dc`.
+The exact original uploads are:
+
+| Route | Actions artifact | ZIP SHA-256 |
+|---|---|---|
+| Ordinary source | `16716791733` | `8fa069cba3add6bff9ec3ed95486b89de0dc532dd7131a7a09c12203c3e3ec71` |
+| Reviewed IR | `16716333060` | `74f5b4f01fad03a31100685876012b6b4d86e8f7305c4bf2af6aca7ca2b4b66c` |
+
+Independent authentication checked the exact workflow/tag/SHA, successful
+first-attempt job, ordered build logs and upload events. Both actual compiler
+captures per route passed source/configuration/Lake snapshot, ABI, witness,
+model, receipt and archive checks. The retained profile-local receipts match
+the combined release and the actual handoff bytes.
+
+Fresh public-name installations then passed the same original and boundary
+callers as the control: weak/strict native PHP and all 12 PHP-Wasm modes,
+before and after relocation, for both author routes. The repaired packages
+carry their own captured inventory; no inventory was substituted from the
+historical release. Both erased argument names and UInt32 bounds reject, and
+a subsequent valid call succeeds.
+
+The complete repaired receipt is `package-repair-f3376a0/php-proof-installs.json`,
+SHA-256 `5408db1d923ad70fc72ff7457c148f145d40729254f029823b3fa37f03e08c21`.
+`installedPhpProofCases` checks both exact receipts and counts eight distinct
+sites: parameter and signature, native PHP and PHP-Wasm, ordinary and reviewed.
+It does not count repeated hosts, loading modes or relocation runs as extra
+matrix cells. The focused proof and shared PHP-Wasm regressions pass 96/96,
+including refusal of historical-product credit, changed archive provenance,
+reused/cached compiler captures, extra proof slots, missing browser phases,
+manual runtime dependencies and stale relocation results.
+
+The complete ledger now verifies **6,626 of 6,698 installed cases**, with
+**72 remaining**. All 34 separately counted compiler refusal controls pass.
+The remaining proof-erasure cases are Perl's ordinary/reviewed parameter and
+signature sites, requiring every declared Perl ABI and both installation modes.

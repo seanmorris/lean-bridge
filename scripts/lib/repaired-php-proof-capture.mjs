@@ -25,6 +25,10 @@ export function checkPhpProofCapture(c,d,roots){
 	zendFinArchives(zend.receipt.packages,phpProofZendSettings["php-wasm"]);
 	for(const p of profiles){
 		const {model,receipt:r,release}=p.data,si=model.sourceIdentity;
+		const fact=d.components[p.name==="native"?"native":"phpWasm"];
+		assert.deepEqual([fact.modelSha256,fact.bindingIrSha256,fact.bindingIrFileSha256,fact.erasedProofs,fact.runtimeParameters,
+			fact[p.name==="native"?"nativeComponentReceiptSha256":"componentReceiptSha256"]],
+			[hash(model),model.bindingIrSha256,hash(model.bindingIr),2,1,p.data.componentReceipt]);
 		checkPhpProofModel(model,route);assert.deepEqual([model.profile,model.pointerBits,model.byteOrder,model.bindingIrSha256],[p.id,p.bits,"little",hashBindingIr(model.bindingIr)]);
 		assert.deepEqual([si.sourceTreeSha256,si.exportConfigurationSource,si.exportConfigurationSha256,si.lakeDependencies.snapshotSha256],[pin.tree,canonicalJson(configuration),pin.config,pin.snapshot]);
 		assert.equal(si.reviewedBindingIr?.sourceSha256??null,route==="reviewed-ir"?phpProofPins.review:null);

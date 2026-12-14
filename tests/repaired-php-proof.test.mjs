@@ -23,7 +23,7 @@ function sample(route){
 	const component=ir.component,binding=hashBindingIr(ir),source={treeSha256:pin.tree},base={schemaVersion:1,component,source};
 	const profiles=[{name:"native",target:"php-native",id:"native-library-v1",bits:64,prefix:"profiles/native/",runtime:sha256("native runtime")},
 		{name:"zend",target:"php-wasm",id:"php-wasm-copied-v1",bits:32,prefix:"profiles/php-wasm/",runtime:sha256("wasm runtime")}];
-	const data={configuration,manifest:{schemaVersion:2,kind:"lean-bridge-multi-profile-release",component,
+	const data={configuration,components:{},manifest:{schemaVersion:2,kind:"lean-bridge-multi-profile-release",component,
 		source:{treeSha256:pin.tree,lakeSnapshotSha256:pin.snapshot,configurationSha256:pin.config,toolchain:"leanprover/lean4:v4.32.2"},
 		...route==="reviewed-ir"?{reviewedBindingIrSha256:binding}:{},sourceApiSha256:sourceApiIdentity(ir).sha256,
 		profiles:[],packages:[],policies:{sourceReadOnly:true,profilesCompiledOnce:true,componentBinariesRebuiltByProjection:false}},receipt:{...base,profiles:[],packages:[]}};
@@ -42,6 +42,8 @@ function sample(route){
 		const archives=[...packages].reverse().map(e=>({...coord(e),role:e.role,archive:e.artifacts[0].path.split("/").at(-1),bytes:21,sha256:e.artifacts[0].sha256}));
 		const release={configurationSha256:pin.config,bindingIrSha256:binding,component,profile:p.id,packages:archives,...p.name==="native"?{nativeRuntimeIdentity:p.runtime}:{runtimeIdentity:p.runtime}};
 		const part={model,receipt,release,componentReceipt:sha256(p.name+" compiler receipt"),...p.name==="zend"?{packageSet:{archives}}:{}};data[p.name]=part;
+		data.components[p.name==="native"?"native":"phpWasm"]={modelSha256:hash(model),bindingIrSha256:binding,bindingIrFileSha256:hash(ir),erasedProofs:2,runtimeParameters:1,
+			[p.name==="native"?"nativeComponentReceiptSha256":"componentReceiptSha256"]:part.componentReceipt};
 		data.manifest.profiles.push({profile:p.id,target:p.target,path:p.prefix.slice(0,-1),bindingIrSha256:binding,evidence:{path:p.prefix+(p.name==="native"?"native/component/native-component.json":"php-wasm/component/php-wasm-component.json"),sha256:part.componentReceipt}});
 		data.manifest.packages.push({target:p.target,path:p.prefix+(p.name==="native"?"archives":"packages/php-wasm"),receipt:{path:p.prefix+(p.name==="native"?"native-release.json":"packages/php-wasm/php-wasm-package-set.json"),sha256:hash(p.name==="native"?release:part.packageSet)},archives:archives.map(a=>({path:p.prefix+prefix+a.archive,sha256:a.sha256}))});
 		data.receipt.profiles.push(abi);data.receipt.packages.push(...packages.map(e=>({...e,artifacts:e.artifacts.map(a=>({...a,path:p.prefix+a.path}))})));
@@ -66,6 +68,11 @@ test("proof captures bind component archives and transitive runtime closure, not
 	for(const edit of [d=>{d.receipt.packages[0].artifacts[0].bytes++;},d=>{d.zend.release.packages[0].sha256="0".repeat(64);},d=>{d.zend.packageSet.archives=[];},
 		d=>{d.zend.receipt.packages.find(p=>p.role==="api").requires.pop();},d=>{d.native.receipt.packages[0].name="example/other";},d=>{d.native.receipt.component={id:"other"};}
 	]){const d=sample("reviewed-ir");edit(d);assert.throws(()=>checkPhpProofCapture(capture(d,"reviewed-ir"),d,new Set()));}
+});
+test("proof captures bind both retained compiler model hashes and erased witness counts",()=>{
+	for(const edit of [d=>{d.components.native.modelSha256="0".repeat(64);},d=>{d.components.phpWasm.runtimeParameters=3;},
+		d=>{d.components.phpWasm.erasedProofs=0;},d=>{d.components.native.nativeComponentReceiptSha256="0".repeat(64);}
+	]){const d=sample("ordinary-source");edit(d);assert.throws(()=>checkPhpProofCapture(capture(d,"ordinary-source"),d,new Set()));}
 });
 test("both erased argument names and UInt32 boundaries are checked by real public PHP calls",()=>{
 	const raw=readFileSync(new URL("./fixtures/candidate-php-proof/boundary.php",import.meta.url));

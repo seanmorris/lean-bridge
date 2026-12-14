@@ -14,6 +14,10 @@ import {checkStockZendSignatureResult} from "./stock-zend-signature-results.mjs"
 const hash=v=>sha256(canonicalJson(v)),hex=h=>assert.match(h,/^[a-f0-9]{64}$/u);
 const verifier="48b97366c16c5b0e20bccc8d2321ff0361f086dc";
 const scope="independent-installed-php-proof-parameter-and-signature";
+export const phpProofUploads={
+	"ordinary-source":{id:16716791733,bytes:53447138,digest:"sha256:8fa069cba3add6bff9ec3ed95486b89de0dc532dd7131a7a09c12203c3e3ec71"},
+	"reviewed-ir":{id:16716333060,bytes:53486261,digest:"sha256:74f5b4f01fad03a31100685876012b6b4d86e8f7305c4bf2af6aca7ca2b4b66c"}
+};
 /** Reconstruct caller identities from the same frozen source and route-specific API names. */
 function callerSources(sources,route,profile)
 {
@@ -72,12 +76,12 @@ export function checkPhpProofControl(r)
 	return r;
 }
 /** Check the actual repaired compiler captures and both installed profiles before counting eight distinct sites. */
-export function phpProofCases(control,r,uploads,occupied)
+export function phpProofCases(control,r,occupied)
 {
 	checkPhpProofControl(control);assert.deepEqual([r.schemaVersion,r.scope,r.product,r.verifier],[1,scope,product,verifier]);assert.equal(hash(r.sources),phpProofPins.sources);
 	assert.deepEqual(Object.keys(r.records).sort(),phpProofRoutes);const provenance=r.provenance;
 	assert.deepEqual([provenance.kind,provenance.hosted],["authenticated-repaired-producer",{run:49210264902,job:151388100131,attempt:1}]);hex(provenance.log);
-	assert.deepEqual(provenance.uploads,uploads);assert.equal(new Set(Object.values(uploads).map(a=>a.id)).size,2);
+	assert.deepEqual(provenance.uploads,phpProofUploads);assert.equal(new Set(Object.values(provenance.uploads).map(a=>a.id)).size,2);
 	const roots=new Set(),groups={},keys=[];
 	for(const route of phpProofRoutes){
 		const row=r.records[route],{group,trials,installed,...data}=row;
@@ -97,4 +101,12 @@ export function phpProofCases(control,r,uploads,occupied)
 		for(const profile of phpProofProfiles)for(const site of ["parameter","signature"]){const key=[profile,"proof",route,site].join("/");assert.ok(!occupied.has(key),"already counted: "+key);keys.push(key);}
 	}
 	assert.equal(roots.size,8);assert.equal(hash(groups),provenance.comparison);return keys;
+}
+/** Admit only the exact separately executed control and repaired receipts into the full release ledger. */
+export function installedPhpProofCases(control,raw,occupied)
+{
+	assert.equal(sha256(control),"6f1b7dd2b051a332b6e21fd2dc1e58eac15a2102905c399470dc7ea1184428c6");
+	assert.equal(sha256(raw),"5408db1d923ad70fc72ff7457c148f145d40729254f029823b3fa37f03e08c21");
+	const c=JSON.parse(control),r=JSON.parse(raw);assert.equal(control.toString(),canonicalJson(c));assert.equal(raw.toString(),canonicalJson(r));
+	return phpProofCases(c,r,occupied);
 }
