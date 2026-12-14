@@ -4,12 +4,12 @@ permissions:
   contents: read
 jobs:
   packages:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-host-fields/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-host-fields/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-host-fields/{0}', github.sha)) }}
     name: Installed Java and Kotlin host-object field identity
     runs-on: ubuntu-24.04
     timeout-minutes: 170
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-host-fields/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_NUM_THREADS: "1"
       CMAKE_BUILD_PARALLEL_LEVEL: "1"
       OMP_NUM_THREADS: "1"
@@ -29,7 +29,10 @@ jobs:
           sparse-checkout: |
             scripts
             src
+            config
+            schema
             tests/helpers
+            tests/fixtures/candidate-jvm-packets
       - name: Check out the immutable candidate
         uses: actions/checkout@v6
         with:
@@ -55,20 +58,22 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config unzip xz-utils zstd
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config unzip xz-utils zstd
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-candidate-jvm-host-fields.mjs "$PWD" --preflight
-          LEAN_BRIDGE_FIELD_INPUT_CHECKOUT="$PWD" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-host-record-input-checks.mjs ../verifier/tests/helpers/candidate-jvm-host-field-checks.mjs
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-jvm-host-fields.mjs "$PWD" --preflight "${mode[@]}"
+          LEAN_BRIDGE_FIELD_INPUT_CHECKOUT="$PWD" LEAN_BRIDGE_FIELD_INPUT_PRODUCT="$CANDIDATE" node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-host-record-input-checks.mjs ../verifier/tests/helpers/candidate-jvm-host-field-checks.mjs
           bash scripts/bootstrap-toolchains.sh --lean-only
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
           unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
           seed="$RUNNER_TEMP/field-maven-prerequisites"
-          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
-            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
-            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
           source scripts/env.sh
           {
             echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
@@ -79,12 +84,24 @@ jobs:
             echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
             echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
           } >> "$GITHUB_ENV"
+      - name: Restore the digest-pinned third-party Maven feed
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+      - name: Verify the offline Maven seed
+        run: |
+          archive="$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+          node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$archive"
+          node ../verifier/scripts/seed-candidate-jvm-maven.mjs "$archive" "$LEAN_BRIDGE_JVM_IO_M2_SEED"
       - name: Run both clean builds and the relocated JVM callers
         timeout-minutes: 132
         run: |
           set -euo pipefail
           source scripts/env.sh
-          node ../verifier/scripts/run-candidate-jvm-host-fields.mjs "$PWD" "$GITHUB_WORKSPACE/jvm-host-fields"
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/run-candidate-jvm-host-fields.mjs "$PWD" "$GITHUB_WORKSPACE/jvm-host-fields" "${mode[@]}"
       - name: Retain comparison and original JVM reports
         uses: actions/upload-artifact@v7
         with:

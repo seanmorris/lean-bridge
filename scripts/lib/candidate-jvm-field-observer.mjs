@@ -13,7 +13,8 @@ const missing=p=>assert.rejects(lstat(p),{code:"ENOENT"});
 const execute=promisify(execFile);
 const save=(p,v)=>writeFile(p,canonicalJson(v),{flag:"wx"});
 const files=async root=>Object.fromEntries(await Promise.all((await nativeArtifactPaths(root)).map(async k=>[k,sha256(await readFile(join(root,k)))])));
-export function observeJvmFieldTools({run,retain,inputs,trial,temporary,deployment}){
+import {captureManagedHostFieldBuild} from "./repaired-managed-host-field-build.mjs";
+export function observeJvmFieldTools({run,retain,inputs,trial,temporary,deployment,repairPass}){
 	const roots=new Map();
 	return async (cmd,args,cwd,env,...rest)=>{
 		const call=(argv=args)=>run(cmd,argv,cwd,env,...rest);
@@ -25,7 +26,12 @@ export function observeJvmFieldTools({run,retain,inputs,trial,temporary,deployme
 			assert.equal(out,join(stage,"handoff"));assert.ok(!roots.has(stage));
 			if(route==="reviewed")assert.equal(sha256(await readFile(join(project,"records.binding-ir.json"))),inputs.reviewedInput);
 			const reply=await call([...args,"--no-cache"]);const dir=join(trial,route),handoff=join(dir,"handoff");await mkdir(dir);
-			const {receipt}=await retain(out,handoff);assert.equal(receipt.source.treeSha256,inputs.history.default[route].tree);
+			const {receipt,receiptSha256}=await retain(out,handoff);assert.equal(receipt.source.treeSha256,inputs.history.default[route].tree);
+			if(repairPass){
+				const [p]=receipt.packages,[profile]=receipt.profiles;
+				const row={tree:receipt.source.treeSha256,runtime:p.runtimeIdentity,binding:profile.bindingIrSha256,receipt:receiptSha256,artifacts:p.artifacts};
+				await save(join(dir,"compiler.json"),await captureManagedHostFieldBuild({target:"maven",reply,author:project,out,route,pass:repairPass,row,inputs}));
+			}
 			roots.set(stage,{route,project,out,handoff,rejections:[],receipt});return reply;
 		}
 		const ctx=roots.get(cwd);assert.ok(ctx,"unexpected original field-caller command");const {route,project,out,receipt}=ctx;

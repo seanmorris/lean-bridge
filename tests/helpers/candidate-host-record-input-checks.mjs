@@ -5,7 +5,7 @@ import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {hostRecordInputs,recordFieldLanes} from "../../scripts/lib/candidate-host-record-inputs.mjs";
 import {checkClrFieldContract} from "../../scripts/lib/candidate-clr-field-archive.mjs";
 import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
-import {checkClrHostFieldBuilds} from "../../scripts/lib/repaired-clr-host-field-build.mjs";
+import {checkManagedHostFieldBuilds} from "../../scripts/lib/repaired-managed-host-field-build.mjs";
 import {sha256} from "../../src/capsule/node.mjs";
 const product=process.env.LEAN_BRIDGE_FIELD_INPUT_PRODUCT??corpusCandidate;assert.ok([workshopPackageProduct,corpusCandidate].includes(product));
 const read=p=>execFileSync("git",["show",product+":"+p],{cwd:process.env.LEAN_BRIDGE_FIELD_INPUT_CHECKOUT??new URL("../../",import.meta.url)});
@@ -18,9 +18,18 @@ test("host-field credit requires independent compiler roots for the exact packag
 		}
 		return {pass,packs,captures};
 	});
-	checkClrHostFieldBuilds(trials);
+	checkManagedHostFieldBuilds(trials);
+	const maven=structuredClone(trials);
+	for(const t of maven)for(const route of ["ordinary","reviewed"]){
+		const p=t.packs[route],c=t.captures[route];delete p.archive;delete c.archive;
+		p.jar=sha256(route+"jar");p.pom=sha256("external pom");p.artifacts=[{sha256:p.jar},{sha256:p.pom}];c.artifacts=structuredClone(p.artifacts);
+	}
+	checkManagedHostFieldBuilds(maven,"maven");
+	for(const edit of [t=>{t[1].captures.reviewed.artifacts.pop();},t=>{t[1].captures.ordinary.artifacts[1].sha256=t[0].packs.ordinary.jar;},t=>{t[1].packs.reviewed.jar=t[1].packs.ordinary.jar;}]){
+		const c=structuredClone(maven);edit(c);assert.throws(()=>checkManagedHostFieldBuilds(c,"maven"));
+	}
 	for(const edit of [t=>{t[1].captures.ordinary.author=t[0].captures.ordinary.author;},t=>{t[1].captures.reviewed=t[1].captures.ordinary;},t=>{t[0].packs.ordinary.archive=t[0].packs.reviewed.archive;},t=>{t[1].captures.reviewed.cache.policy="use";}]){
-		const c=structuredClone(trials);edit(c);assert.throws(()=>checkClrHostFieldBuilds(c));
+		const c=structuredClone(trials);edit(c);assert.throws(()=>checkManagedHostFieldBuilds(c));
 	}
 });
 test("seven original field callers have independent review pins, including both supported CPython builds",()=>{

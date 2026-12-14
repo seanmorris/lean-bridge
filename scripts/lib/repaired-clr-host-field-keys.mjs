@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {clrHostFieldKeys} from "./candidate-clr-host-field-cells.mjs";
 import {clrPacketRuntimeImage} from "./stock-clr-packet-installs.mjs";
-import {checkClrHostFieldBuilds} from "./repaired-clr-host-field-build.mjs";
+import {checkManagedHostFieldBuilds} from "./repaired-managed-host-field-build.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 /**
@@ -24,7 +24,7 @@ export function repairedClrHostFieldKeys(old,r,occupied)
 	assert.deepEqual([r.hosted.run,r.hosted.job,r.hosted.attempt],[49194271131,151336439222,1]);
 	assert.equal(r.comparison,hash({schemaVersion,candidate,verifier,inputs,controls,tools,trials}));
 	assert.equal(hash({inputs,controls}),"0dcb4fbc6f689ff62c2b63a4e9f4a8c3792b20d0139289ca7a76cfd8bfbe5b42");
-	assert.deepEqual(inputs,old.inputs);checkClrHostFieldBuilds(trials);
+	assert.deepEqual(inputs,old.inputs);checkManagedHostFieldBuilds(trials);
 	assert.deepEqual(trials[0].packs,trials[1].packs);assert.deepEqual(Object.keys(r.stock).sort(),["ordinary","reviewed"]);
 	assert.deepEqual(Object.fromEntries(Object.entries(r.hosted.uploads).map(([k,v])=>[k,v.upload])),{
 		control: 16709447412,"first-ordinary": 16709781380

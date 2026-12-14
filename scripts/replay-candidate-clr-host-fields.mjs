@@ -11,7 +11,7 @@ import {checkClrFieldArchive} from "./lib/candidate-clr-field-archive.mjs";
 import {callbackUploads} from "./lib/candidate-callback-upload-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
-import {checkClrHostFieldBuilds} from "./lib/repaired-clr-host-field-build.mjs";
+import {checkManagedHostFieldBuilds} from "./lib/repaired-managed-host-field-build.mjs";
 import {reinstallClrHostFields} from "./lib/repaired-clr-host-field-install.mjs";
 
 const [out,...rest]=process.argv.slice(2);assert.ok(out,"Expected a new compact receipt path");
@@ -33,7 +33,7 @@ const routes=["ordinary","reviewed"],{comparison,control}=await withBoundedCandi
 	for(const version of Object.values(c.tools.versions))assert.match(version,/^8\.0\.\d+$/u);
 	assert.deepEqual(c.trials.map(t=>t.pass),["first","second"]);assert.deepEqual(c.trials[0].packs,c.trials[1].packs);
 	assert.notEqual(c.trials[0].packs.ordinary.receipt,c.trials[0].packs.reviewed.receipt);
-	if(repair)checkClrHostFieldBuilds(c.trials);
+	if(repair)checkManagedHostFieldBuilds(c.trials);
 	for(const t of c.trials){
 		const prefix=t.pass+"/",tap=await readFile(join(root,prefix+"run.tap"));expected.push(prefix+"run.tap");
 		assert.equal(sha256(tap),t.tap);checkCorpusTap(tap.toString(),"installed NuGet records separate copied CLR arrays from application-owned fields");

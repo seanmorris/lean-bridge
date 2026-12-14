@@ -11,7 +11,7 @@ import {hostRecordInputs} from "./lib/candidate-host-record-inputs.mjs";
 import {sdkFreeDotnet} from "./lib/candidate-clr-field-observer.mjs";
 import {checkClrFieldArchive} from "./lib/candidate-clr-field-archive.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
-import {checkClrHostFieldBuilds} from "./lib/repaired-clr-host-field-build.mjs";
+import {checkManagedHostFieldBuilds} from "./lib/repaired-managed-host-field-build.mjs";
 
 const [checkout,destination,...rest]=process.argv.slice(2);assert.ok(checkout&&destination);
 const repair=rest.length>0;assert.deepEqual(rest,repair?["--repair"]:[]);const product=repair?workshopPackageProduct:corpusCandidate;
@@ -80,7 +80,7 @@ try{
 			trials.push({pass,packs,observations,tap:sha256(tap),...repair?{captures}:{}});guard();
 		}
 		assert.deepEqual(trials[0].packs,trials[1].packs);assert.notEqual(trials[0].packs.ordinary.receipt,trials[0].packs.reviewed.receipt);
-		if(repair)checkClrHostFieldBuilds(trials);
+		if(repair)checkManagedHostFieldBuilds(trials);
 		const report={schemaVersion:1,candidate:product,verifier,inputs,controls,tools,trials};await save(join(control,"comparison.json"),report);
 		console.log("CLR host fields verified "+sha(report));
 	}
