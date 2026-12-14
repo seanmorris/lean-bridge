@@ -45,6 +45,8 @@ export async function reinstallComposer(row,archive,clients,original,application
 			, "envelope-boundary":["lean-bridge/recursive","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0"]
 			, subtype: ["lean-bridge/callbacksubtypes","callback-subtype-remaining-ok:14"]
 			, "direct-subtype-original":["example/structuralsubtypes",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})]
+			, "direct-fin-original":["lean-bridge-fixtures/native-fin","php-fin-ok:2028"]
+			, "direct-fin-boundary":["lean-bridge-fixtures/native-fin","direct-fin: 7 0 1180591620717411303423 slot:14"]
 			, "option-fin-valid":["lean-bridge/finreplies","option-fin-valid:8"]
 			, "option-fin-bounds":["lean-bridge/finreplies","option-fin-bounds:6-refused:6-recovered:continuation-suppressed"]
 			, "direct-subtype-boundary":["example/structuralsubtypes",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1"]

@@ -1854,6 +1854,21 @@ The [direct-proof control](npm-direct-proof-install-control.json) and [nested-re
 
 The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
 
+## Native PHP direct Fin arguments and results
+
+The [native PHP producer](https://github.com/seanmorris/lean-bridge/actions/runs/49200761117/job/151357527353) passed both independent builds on each author route. The [independent installed receipt](php-direct-fin-installs.json) qualifies four cases: direct `Fin` parameters and results on ordinary and reviewed routes. The co-produced C archive supplies no additional PHP cases.
+
+Each clean application requests only `lean-bridge-fixtures/native-fin`; Composer resolves its pinned Brick Math dependency. The original caller completes 2,028 checks. A second program checks the large bound and returns `direct-fin: 7 0 1180591620717411303423 slot:14`. Both run in weak and strict PHP before and after relocation. The verifier authenticates the compiler captures, both hosted uploads and the exact installed ZIP and shared libraries.
+
+To reproduce the repaired install in the pinned offline PHP 8.3 consumer image:
+
+```sh
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3
+node scripts/reinstall-native-php-direct-fin.mjs --repair "$scratch/php-direct-fin-installs.json"
+```
+
+Use `--control` instead of `--repair` to exercise the earlier release without qualifying repaired cases. The earlier control passed both routes and both programs before the repaired installer ran.
+
 ## Portable recursive record fields
 
 The `recursive` suite in `repaired-portable-packets.yml` checks `Recursive.Envelope.tree` through the public `envelope` operation, separately from direct tree parameters and results. It builds both author routes twice, with compiler caching disabled, and installs the wheel by name on Python 3.11 and 3.12, the gem through RubyGems, and the crate through Cargo. Both valid and boundary programs run again after relocation. The Rust check must reject the two specific ill-typed `tree` assignments, not merely fail to compile.

@@ -64,7 +64,8 @@ if ($application !== null) {
         'envelope-original' => 'lean-bridge/recursive', 'envelope-boundary' => 'lean-bridge/recursive',
         'workers' => 'lean-bridge/workshop', 'direct-subtype-original' => 'example/structuralsubtypes',
         'direct-subtype-boundary' => 'example/structuralsubtypes', 'option-fin-valid' => 'lean-bridge/finreplies',
-        'option-fin-bounds' => 'lean-bridge/finreplies'];
+        'option-fin-bounds' => 'lean-bridge/finreplies',
+        'direct-fin-original' => 'lean-bridge-fixtures/native-fin', 'direct-fin-boundary' => 'lean-bridge-fixtures/native-fin'];
     foreach (['defaults' => 'optionalparameters', 'dependent' => 'dependentfin', 'specializations' => 'specialized'] as $suite => $componentName)
         foreach (['original', 'boundary'] as $caller) $packages["signature-$suite-$caller"] = "example/$componentName";
     requireSame($packages[$application] ?? null, $name, 'incorrect application component');

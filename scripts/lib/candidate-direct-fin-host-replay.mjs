@@ -8,6 +8,7 @@ import {reviewedContractDifference} from "../../src/analyze/reviewed-source.mjs"
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {reviewedScalarHostIr} from "../../tests/helpers/reviewed-scalar-host-fixture.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 import {checkDirectFinDeclarations,directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
 import {portableFinReview} from "./candidate-direct-fin-portable.mjs";
@@ -28,8 +29,9 @@ export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 	assert.ok(directFinRoutes.includes(route));const reviewed=route==="reviewed-ir",handoff=join(root,"handoff"),group=await readTrialJson(join(root,"group.json"));
 	const component=lane.component??"native-fin",review=reviewedScalarHostIr(component),reviewSha=lane.reviewSha??portableFinReview;
 	await assertTrialNames(root,["handoff","group.json",...passes]);
-	assert.deepEqual([group.candidate,group.verifier,group.route,hash(group.sources),group.bounds],[corpusCandidate,lane.verifier,route,lane.sources,lane.bounds]);
-	for(const [p,d] of Object.entries(group.sources))assert.equal(sha256(blob(corpusCandidate,p)),d);
+	const product=lane.product??corpusCandidate;assert.ok(product===corpusCandidate||(product===workshopPackageProduct&&typeof lane.checkCapture==="function"));
+	assert.deepEqual([group.candidate,group.verifier,group.route,hash(group.sources),group.bounds],[product,lane.verifier,route,lane.sources,lane.bounds]);
+	for(const [p,d] of Object.entries(group.sources))assert.equal(sha256(blob(product,p)),d);
 	lane.inputs(group,blob);
 	const name="package-set-receipt.json",side=name+".sha256",{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,name)});
 	assert.equal(receipt.source.treeSha256,lane.trees[route]);assert.deepEqual([...new Set(receipt.packages.map(p=>p.target))].sort(),Object.keys(lane.settings).sort());
@@ -48,7 +50,8 @@ export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 		for(const f of [name,side])assert.deepEqual(await readFile(join(dir,f)),await readFile(join(handoff,f)));
 		assert.deepEqual(await readFile(join(dir,"model.json")),modelBytes);
 		assert.deepEqual(await readTrialJson(join(dir,"lean-bridge.exports.json")),lane.config?.(route)??{schemaVersion: 1,modules: ["NativeFin"],targets: lane.settings});if(reviewed)assert.deepEqual(await readTrialJson(join(dir,"api.binding-ir.json")),review);
-		const t=await readTrialJson(join(dir,"trial.json")),row=await lane.trial(t,route,pass,release,facts,dir,replayContext);
+		const t=await readTrialJson(join(dir,"trial.json"));if(lane.checkCapture)lane.checkCapture(t.capture,{route,pass,release,receipt,model,config:await readTrialJson(join(dir,"lean-bridge.exports.json"))});
+		const row=await lane.trial(t,route,pass,release,facts,dir,replayContext);
 		assert.deepEqual(row,group.trials[i]);assert.equal(row.semantic,origin.builds[route][i]);originals.push(t);
 	}
 	assert.equal(group.trials.length,2);assert.equal(group.trials[0].semantic,group.trials[1].semantic);assert.notEqual(group.trials[0].original,group.trials[1].original);

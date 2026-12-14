@@ -11,7 +11,8 @@ import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
 import {directFinPackage} from "./candidate-direct-fin-package.mjs";
 import {replayDirectFinHostRoute} from "./candidate-direct-fin-host-replay.mjs";
-import {phpFinTrees,phpFinSettings,phpFinSources,phpFinOriginal,phpFinBoundary,phpDirectFinObserved,readPhpFinCaller,strictFinPhp} from "./candidate-php-direct-fin.mjs";
+import {phpFinTrees,phpFinSettings,phpFinSources,repairedPhpFinSources,phpFinOriginal,phpFinBoundary,phpDirectFinObserved,readPhpFinCaller,strictFinPhp} from "./candidate-php-direct-fin.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),id=b=>({bytes: Buffer.byteLength(b),sha256: sha256(b)}),hex=s=>assert.match(s,/^[0-9a-f]{64}$/u);
 export const phpDirectVerifier="a6745b51a5c47f17e3d46badbf312a344acb04ca";
@@ -85,7 +86,19 @@ export function phpDirectFinTrial(t,route,pass,release,packages)
 	}
 	const observed=phpDirectFinObserved("php-native",client);return {original: hash(t),semantic: hash({release,observations: {"php-native": observed}})};
 }
-export function replayPhpDirectRoute(root,route,origin,blob)
+export function replayPhpDirectRoute(root,route,origin,blob,repair=null)
 {
-	return replayDirectFinHostRoute(root,route,origin,blob,{verifier: phpDirectVerifier,sources: phpFinSources,trees: phpFinTrees,settings: phpFinSettings,bounds,inputs,open,trial: (t,r,p,release,facts)=>phpDirectFinTrial(t,r,p,release,facts.packages)});
+	return replayDirectFinHostRoute(root,route,origin,blob,{verifier:repair?.verifier??phpDirectVerifier,sources:repair?repairedPhpFinSources:phpFinSources,trees:phpFinTrees,settings:phpFinSettings,bounds,
+		inputs(g,b){
+			inputs(g,b);
+			if(repair){
+				assert.deepEqual(b(workshopPackageProduct,"tests/php-fin.test.mjs"),b(corpusCandidate,"tests/php-fin.test.mjs"));
+				assert.deepEqual(b(repair.verifier,"tests/fixtures/candidate-direct-fin/bounds.php"),boundary(b));
+				assert.deepEqual(b(workshopPackageProduct,"src/backends/php/brick-math.source.json"),b(corpusCandidate,"src/backends/php/brick-math.source.json"));
+			}
+		},open,trial:(t,r,p,release,facts)=>phpDirectFinTrial(t,r,p,release,facts.packages),
+		...repair?{product:workshopPackageProduct,checkCapture:(c,{route,pass,release,receipt,model,config})=>{
+			assert.deepEqual(c,{product:workshopPackageProduct,route,pass,tree:release.sourceTree,author:c.author,output:c.output,cache:{policy:"off",directory:null},targets:["c","php-native"],config:hash(config),binding:release.binding,model:release.model,review:model.sourceIdentity.reviewedBindingIr?.sourceSha256??null,runtime:receipt.profiles[0].runtimeIdentity,receipt:release.receipt,archives:release.archives});
+			for(const h of [c.author,c.output]){hex(h);assert.ok(!repair.roots.has(h));repair.roots.add(h);}
+		}}:{}});
 }
