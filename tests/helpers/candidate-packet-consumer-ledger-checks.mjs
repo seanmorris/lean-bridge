@@ -5,7 +5,31 @@ import {readFileSync} from "node:fs";
 import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-nuget-packet-cells.mjs";
 import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,portableRecursiveFieldKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {checkStockClrInstall,clrPacketControls} from "../../scripts/lib/stock-clr-packet-installs.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+for(const [suite,digest] of Object.entries(clrPacketControls))
+	test(suite+" stock NuGet control binds resolver, package, caller and both runtime launches",()=>{
+		const raw=readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-control.json",import.meta.url));
+		assert.equal(sha256(raw),digest);
+		const r=JSON.parse(raw),prior=JSON.parse(read("nuget-packet-fields"));
+		assert.equal(r.mode,"--control");assert.equal(r.product,prior.candidate);
+		assert.deepEqual(r.rows,prior.suites[suite].rows);
+		for(const row of r.rows)
+		{
+			const stock=r.stock[row.path];checkStockClrInstall(suite,row,stock);
+			for(const mutate of [
+				x=>{x.archive=r.stock[r.rows.find(other=>other.path!==row.path).path].archive;}
+				, x=>{x.resolved.feed="public";}
+				, x=>{x.caller="unrelated";}
+				, x=>{x.deployment={};}
+				, x=>{x.relocated="";}
+			])
+			{
+				const copy=structuredClone(stock);mutate(copy);
+				assert.throws(()=>checkStockClrInstall(suite,row,copy));
+			}
+		}
+	});
 test("only six installed recursive fields qualify; repeated routes or callers cannot fill another cell",()=>{
 	const name="portable-recursive-field",want=["python","ruby","rust"].flatMap(h=>["ordinary-source","reviewed-ir"].map(r=>h+"/recursive/"+r+"/field")).sort();
 	const m=new Map();assert.equal(addPortableRecursiveFields(m,ledger,read),6);assert.deepEqual([...m.keys()].sort(),want);

@@ -24,6 +24,17 @@ LEAN_BRIDGE_CLR_PACKET_INPUT="$PRODUCT" LEAN_BRIDGE_CLR_PACKET_REPAIR=1 \
 
 The hosted job runs the original callers against both clean builds of each route. It retains the NuGet packages, compiler captures, rejected C# programs' diagnostics and SDK-free execution logs. The preflight does not qualify an install. Count these cases only after checking the hosted artifacts and replaying the exact packages independently.
 
+The [alias control](nuget-packets-aliases-control.json) and [variant control](nuget-packets-variants-control.json) used the earlier product, `226b7fe8`. A new project requested only the component by name from an offline feed. Without the project, feed or SDK, the alias program passed 3,876 checks and the variant program passed 209,519, both before and after moving the deployment, on each author route. These controls test the installer; they don't count toward the repaired product.
+
+To repeat the checks, set `LEAN_BRIDGE_DOTNET` to the .NET 8.0.424 executable and `TMPDIR` to a scratch filesystem with at least 3 GiB free. The runtime-only executions use the pinned local image `sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6`. Each invocation authenticates the original Actions upload and writes a new receipt only after both routes pass:
+
+```sh
+node scripts/reinstall-clr-packets.mjs --control "$EARLIER_CHECKOUT" aliases "$TMPDIR/control-aliases.json"
+node scripts/reinstall-clr-packets.mjs --control "$EARLIER_CHECKOUT" variants "$TMPDIR/control-variants.json"
+```
+
+For the repaired product, use `--repair "$PRODUCT"` with fresh output names. This mode requires [the pinned repaired build](https://github.com/seanmorris/lean-bridge/actions/runs/49191480131) to have succeeded. It checks both independently built sets of package bytes and their compiler receipts before repeating the stock NuGet installs.
+
 The [immediate IO receipt](workshop-immediate-io.json) reuses the exact Workshop uploads to qualify ten previously unobserved signatures. `Workshop.identity : Box → IO Box` synchronously calls an application-owned object. Node, strict TypeScript, browser JavaScript, a mounted React component and a dedicated worker each checked effect order, the original thrown exception, refusal of a foreign object, and recovery on the same binding. The browser clients ran in Chromium, Firefox, and WebKit. Every application moved after installation and ran again, on both builds of both author routes. This is not evidence for a typed `EIO` payload or a new task operation.
 
 To repeat the check, use the Node, TypeScript, Playwright and browser toolchain from the original Workshop receipt. No Lean compilation or new hosted producer is needed:

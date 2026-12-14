@@ -30,8 +30,8 @@ export async function clrPacketOriginals(cwd,s,product=corpusCandidate){
 	assert.deepEqual(files.map(p=>sources[p]),nugetPacketPins[s]);return sources;
 }
 
-export async function replayClrPacketBuild(root,s){
-	await assertTrialNames(root,[...routes,"test.sha256","run.tap","report.json"]);
+export async function replayClrPacketBuild(root,s,{cold=false}={}){
+	await assertTrialNames(root,[...routes,"test.sha256","run.tap","report.json",...cold?routes.map(r=>r+"-build.json"):[]]);
 	const rows=await checkNugetBuild(root,s),report=await readTrialJson(join(root,"report.json")),launches={};
 	assert.deepEqual(rows.map(r=>r.path),routes);
 	for(const row of rows){
